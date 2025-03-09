@@ -1,10 +1,10 @@
 "use client";
 
-import {useEffect, useState} from 'react';
-import {Badge, Box, Button, Flex, Heading, Input, Text, Textarea, VStack} from '@chakra-ui/react';
+import {useEffect, useState, useRef} from 'react';
+import {Badge, Box, Button, Flex, Heading, Input, Text, Textarea, VStack, Dialog, Portal} from '@chakra-ui/react';
 import Link from 'next/link';
 import {v4 as uuidv4} from 'uuid';
-import {BookMarked, BookOpen, FileText, Home, PenLine, Plus, ChevronRight} from 'lucide-react';
+import {BookMarked, BookOpen, FileText, Home, PenLine, Plus, ChevronRight, Trash2, AlertTriangle} from 'lucide-react';
 import {useThemeValues, useColorMode} from '@/components/ui/color-mode';
 import {toaster} from '@/components/ui/toaster';
 import {ColorModeButton} from '@/components/ui/color-mode';
@@ -31,6 +31,13 @@ export default function EditorPage() {
   
   // Add a new state for tracking expanded books
   const [expandedBooks, setExpandedBooks] = useState<Record<string, boolean>>({});
+  
+  // State for delete dialogs
+  const [isDeleteBookDialogOpen, setIsDeleteBookDialogOpen] = useState(false);
+  const [isDeleteChapterDialogOpen, setIsDeleteChapterDialogOpen] = useState(false);
+  const [bookToDelete, setBookToDelete] = useState<Book | null>(null);
+  const [chapterToDelete, setChapterToDelete] = useState<Chapter | null>(null);
+  const cancelRef = useRef(null);
   
   // Load books from localStorage on component mount
   useEffect(() => {
@@ -86,6 +93,10 @@ export default function EditorPage() {
       description = 'Your new book has been created. Start adding content!';
     } else if (message.includes('Chapter created')) {
       description = 'New chapter added. Your book is growing!';
+    } else if (message.includes('Book deleted')) {
+      description = 'Your book has been deleted.';
+    } else if (message.includes('Chapter deleted')) {
+      description = 'Your chapter has been deleted.';
     } else if (message.includes('title')) {
       description = 'Your changes have been saved.';
     } else if (message.includes('content')) {
@@ -209,15 +220,114 @@ export default function EditorPage() {
       } else {
         setCurrentChapter(null);
       }
+
+      // Expand the selected book and collapse all others
+      const newExpandedState: Record<string, boolean> = {};
+      books.forEach(b => {
+        newExpandedState[b.id] = b.id === bookId;
+      });
+      setExpandedBooks(newExpandedState);
     }
   };
 
-  // Add a toggle function for expanding/collapsing books
+  // Toggle function for expanding/collapsing books
   const toggleBookExpand = (bookId: string) => {
-    setExpandedBooks({
-      ...expandedBooks,
-      [bookId]: !expandedBooks[bookId]
-    });
+    // If the book is already expanded, just collapse it
+    // If it's collapsed, expand it and collapse all others
+    const isCurrentlyExpanded = expandedBooks[bookId];
+    
+    if (isCurrentlyExpanded) {
+      // Just collapse this book
+      setExpandedBooks({
+        ...expandedBooks,
+        [bookId]: false
+      });
+    } else {
+      // Expand this book and collapse all others
+      const newExpandedState: Record<string, boolean> = {};
+      books.forEach(b => {
+        newExpandedState[b.id] = b.id === bookId;
+      });
+      setExpandedBooks(newExpandedState);
+      
+      // Also switch to this book if it's not the current book
+      if (currentBook?.id !== bookId) {
+        switchBook(bookId);
+      }
+    }
+  };
+
+  // Open confirmation dialog for deleting a book
+  const confirmDeleteBook = (book: Book) => {
+    setBookToDelete(book);
+    setIsDeleteBookDialogOpen(true);
+  };
+
+  // Delete a book
+  const deleteBook = () => {
+    if (!bookToDelete) return;
+    
+    const updatedBooks = books.filter(book => book.id !== bookToDelete.id);
+    setBooks(updatedBooks);
+    
+    // If the deleted book was the current book, set a new current book if available
+    if (currentBook && currentBook.id === bookToDelete.id) {
+      if (updatedBooks.length > 0) {
+        setCurrentBook(updatedBooks[0]);
+        if (updatedBooks[0].chapters.length > 0) {
+          setCurrentChapter(updatedBooks[0].chapters[0]);
+        } else {
+          setCurrentChapter(null);
+        }
+      } else {
+        setCurrentBook(null);
+        setCurrentChapter(null);
+      }
+    }
+    
+    setIsDeleteBookDialogOpen(false);
+    setBookToDelete(null);
+    showToast('Book deleted successfully', 'success');
+  };
+
+  // Open confirmation dialog for deleting a chapter
+  const confirmDeleteChapter = (chapter: Chapter) => {
+    setChapterToDelete(chapter);
+    setIsDeleteChapterDialogOpen(true);
+  };
+
+  // Delete a chapter
+  const deleteChapter = () => {
+    if (!chapterToDelete || !currentBook) return;
+    
+    const updatedChapters = currentBook.chapters.filter(
+      chapter => chapter.id !== chapterToDelete.id
+    );
+    
+    const updatedBook = {
+      ...currentBook,
+      chapters: updatedChapters
+    };
+    
+    const updatedBooks = books.map(book => 
+      book.id === currentBook.id ? updatedBook : book
+    );
+    
+    setBooks(updatedBooks);
+    setCurrentBook(updatedBook);
+    
+    // If the deleted chapter was the current chapter, set a new current chapter if available
+    if (currentChapter && currentChapter.id === chapterToDelete.id) {
+      if (updatedChapters.length > 0) {
+        setCurrentChapter(updatedChapters[0]);
+      } else {
+        setCurrentChapter(null);
+      }
+    }
+    
+    setIsDeleteChapterDialogOpen(false);
+    setChapterToDelete(null);
+    showToast('Chapter deleted successfully', 'success');
   };
 
   return (
@@ -372,9 +482,11 @@ export default function EditorPage() {
                           toggleBookExpand(book.id);
                         }
                       }}
+                      role="group"
                       size="md"
                       py={3}
                       px={3}
+                      width="100%"
                       borderRadius="md"
                       fontWeight={currentBook?.id === book.id ? "semibold" : "normal"}
                       bg={currentBook?.id === book.id ? colors.activeItemBg : 'transparent'}
@@ -391,6 +503,7 @@ export default function EditorPage() {
                       boxShadow={currentBook?.id === book.id ? 'inset 0 0 0 1px rgba(79, 209, 197, 0.3)' : 'none'}
                       position="relative"
                       pl={currentBook?.id === book.id ? 4 : 3}
+                      className="book-item"
                     >
                       <Flex align="center" width="100%">
                         {currentBook?.id === book.id && (
@@ -417,18 +530,39 @@ export default function EditorPage() {
                           {book.title}
                         </Text>
                       </Flex>
-                      <Box 
-                        transform={expandedBooks[book.id] ? 'rotate(90deg)' : 'rotate(0)'}
-                        transition="transform 0.2s"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          toggleBookExpand(book.id);
-                        }}
-                        ml={1}
-                        flexShrink={0}
-                      >
-                        <ChevronRight size={14} />
-                      </Box>
+                      <Flex>
+                        {currentBook?.id === book.id && <Box 
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            confirmDeleteBook(book);
+                          }}
+                          p={1}
+                          borderRadius="md"
+                          _hover={{
+                            bg: colorMode === 'dark' ? 'rgba(255, 0, 0, 0.1)' : 'rgba(255, 0, 0, 0.05)',
+                          }}
+                          mr={1}
+                          opacity="0.7"
+                          _groupHover={{ opacity: 0.7 }}
+                          transition="all 0.2s"
+                          display="inline-flex"
+                          alignItems="center"
+                        >
+                          <Trash2 size={14} color={colorMode === 'dark' ? '#f87171' : '#ef4444'} />
+                        </Box>}
+                        <Box 
+                          transform={expandedBooks[book.id] ? 'rotate(90deg)' : 'rotate(0)'}
+                          transition="transform 0.2s"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleBookExpand(book.id);
+                          }}
+                          ml={1}
+                          flexShrink={0}
+                        >
+                          <ChevronRight size={14} />
+                        </Box>
+                      </Flex>
                     </Button>
                     
                     {/* Nested chapters */}
@@ -449,7 +583,7 @@ export default function EditorPage() {
                             }}
                             size="sm"
                             variant="ghost"
-                            justifyContent="flex-start"
+                            justifyContent="space-between"
                             borderRadius="md"
                             bg={currentChapter?.id === chapter.id && currentBook?.id === book.id
                               ? (colorMode === 'dark' ? 'rgba(20, 120, 130, 0.2)' : 'rgba(49, 151, 149, 0.1)') 
@@ -497,6 +631,23 @@ export default function EditorPage() {
                                 {chapter.title}
                               </Text>
                             </Flex>
+                            <Box 
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                confirmDeleteChapter(chapter);
+                              }}
+                              p={1}
+                              borderRadius="md"
+                              _hover={{
+                                bg: colorMode === 'dark' ? 'rgba(255, 0, 0, 0.1)' : 'rgba(255, 0, 0, 0.05)',
+                              }}
+                              opacity={0.7}
+                              transition="all 0.2s"
+                              display="inline-flex"
+                              alignItems="center"
+                            >
+                              <Trash2 size={10} color={colorMode === 'dark' ? '#f87171' : '#ef4444'} />
+                            </Box>
                           </Button>
                         ))}
                         <Button
@@ -882,6 +1033,191 @@ export default function EditorPage() {
           </Flex>
         )}
       </Flex>
+
+      {/* Delete Book Confirmation Dialog */}
+      <Dialog.Root open={isDeleteBookDialogOpen} onOpenChange={(e) => setIsDeleteBookDialogOpen(e.open)}>
+        <Portal>
+          <Dialog.Backdrop 
+            bg="blackAlpha.600"
+            backdropFilter="blur(4px)"
+            transition="all 0.2s ease-in-out"
+          />
+          <Dialog.Positioner>
+            <Box pt="10vh">
+              <Dialog.Content
+                bg={colors.contentBgColor}
+                borderColor={colors.borderColor}
+                borderWidth="1px"
+                borderRadius="lg"
+                boxShadow={elementStyles.boxShadowXl}
+                p={0}
+                maxW="420px"
+                overflow="hidden"
+                animation="dialogIn 0.2s ease-out"
+                style={{
+                  animationName: 'dialogIn',
+                  animationDuration: '0.2s',
+                  animationTimingFunction: 'ease-out'
+                }}
+              >
+                <Box 
+                  bg={colorMode === 'dark' ? 'red.900' : 'red.50'} 
+                  p={4}
+                  borderBottomWidth="1px"
+                  borderBottomColor={colorMode === 'dark' ? 'red.800' : 'red.100'}
+                >
+                  <Flex align="center" gap={3}>
+                    <Box
+                      bg={colorMode === 'dark' ? 'red.500' : 'red.500'}
+                      p={2}
+                      borderRadius="full"
+                      display="flex"
+                      alignItems="center"
+                      justifyContent="center"
+                    >
+                      <AlertTriangle size={18} color={colorMode === 'dark' ? 'white' : 'white'} />
+                    </Box>
+                    <Dialog.Title
+                      fontWeight="bold"
+                      fontSize="xl"
+                      color={colorMode === 'dark' ? 'white' : 'red.700'}
+                    >
+                      Delete Book
+                    </Dialog.Title>
+                  </Flex>
+                </Box>
+                
+                <Box px={6} py={5}>
+                  <Dialog.Body p={0} mb={5}>
+                    <Text fontWeight="medium" fontSize="md">
+                      Are you sure you want to delete "{bookToDelete?.title}"? This action cannot be undone.
+                    </Text>
+                    <Text mt={3} fontSize="sm" color={colors.mutedTextColor}>
+                      All chapters within this book will be permanently deleted.
+                    </Text>
+                  </Dialog.Body>
+                  
+                  <Dialog.Footer gap={3} p={0} display="flex" justifyContent="flex-end">
+                    <Dialog.CloseTrigger asChild>
+                      <Button 
+                        variant="ghost"
+                        size="sm"
+                        ref={cancelRef}
+                        color="white"
+                        aria-label="Close"
+                        minW="auto"
+                        h="auto"
+                        p={1}
+                        _hover={{
+                          bg: 'transparent',
+                          color: 'white',
+                          opacity: 0.8,
+                        }}
+                        position="absolute"
+                        top="12px"
+                        right="12px"
+                      >
+                        <Box as="span" fontSize="2xl" fontWeight="bold">×</Box>
+                      </Button>
+                    </Dialog.CloseTrigger>
+                    <Button 
+                      colorScheme="red"
+                      size="md"
+                      onClick={deleteBook}
+                      _hover={{
+                        bg: colorMode === 'dark' ? 'red.500' : 'red.400',
+                      }}
+                      _active={{
+                        bg: colorMode === 'dark' ? 'red.600' : 'red.500',
+                      }}
+                      fontWeight="medium"
+                      transition="all 0.2s"
+                      px={5}
+                      py={2.5}
+                      borderRadius="md"
+                      boxShadow={colorMode === 'dark' ? 
+                        '0 2px 10px rgba(254, 178, 178, 0.15)' : 
+                        '0 2px 10px rgba(254, 178, 178, 0.2)'}
+                      bg={colorMode === 'dark' ? 'red.600' : 'red.500'}
+                      border="none"
+                    >
+                      <Flex align="center" gap={2}>
+                        <Text as="span" color="white">Delete</Text>
+                        <Trash2 size={16} color="white" />
+                      </Flex>
+                    </Button>
+                  </Dialog.Footer>
+                </Box>
+              </Dialog.Content>
+            </Box>
+          </Dialog.Positioner>
+        </Portal>
+      </Dialog.Root>
+
+      {/* Delete Chapter Confirmation Dialog */}
+      <Dialog.Root open={isDeleteChapterDialogOpen} onOpenChange={(e) => setIsDeleteChapterDialogOpen(e.open)}>
+        <Portal>
+          <Dialog.Backdrop 
+            bg="blackAlpha.600"
+            backdropFilter="blur(4px)"
+          />
+          <Dialog.Positioner>
+            <Dialog.Content
+              bg={colors.contentBgColor}
+              borderColor={colors.borderColor}
+              borderWidth="1px"
+              borderRadius="md"
+              boxShadow={elementStyles.boxShadowXl}
+              p={6}
+              maxW="420px"
+            >
+              <Dialog.Header>
+                <Dialog.Title
+                  fontWeight="bold"
+                  fontSize="xl"
+                  color={colors.headingColor}
+                >
+                  Delete Chapter
+                </Dialog.Title>
+              </Dialog.Header>
+              <Dialog.Body py={4}>
+                <Text>
+                  Are you sure you want to delete "{chapterToDelete?.title}"? This action cannot be undone.
+                </Text>
+                <Text mt={2} fontSize="sm" color={colors.mutedTextColor}>
+                  All content within this chapter will be permanently deleted.
+                </Text>
+              </Dialog.Body>
+              <Dialog.Footer gap={3}>
+                <Dialog.CloseTrigger asChild>
+                  <Button 
+                    variant="outline"
+                    size="md"
+                    ref={cancelRef}
+                    color={colors.textColor}
+                    borderColor={colors.borderColor}
+                    _hover={{
+                      bg: colorMode === 'dark' ? 'rgba(45, 55, 72, 0.3)' : 'rgba(237, 242, 247, 0.8)',
+                    }}
+                  >
+                    Cancel
+                  </Button>
+                </Dialog.CloseTrigger>
+                <Button 
+                  colorScheme="red"
+                  size="md"
+                  onClick={deleteChapter}
+                  _hover={{
+                    bg: colorMode === 'dark' ? 'red.600' : 'red.500',
+                  }}
+                >
+                  Delete
+                </Button>
+              </Dialog.Footer>
+            </Dialog.Content>
+          </Dialog.Positioner>
+        </Portal>
+      </Dialog.Root>
     </Flex>
   );
 } 
