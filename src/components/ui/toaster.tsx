@@ -15,17 +15,17 @@ export const toaster = createToaster({
 const ToastIcon = ({ type }: { type: string }) => {
   switch (type) {
     case 'success':
-      return <Icon as={CheckCircle} boxSize={6} color="green.400" />
+      return <Icon as={CheckCircle} boxSize={{ base: 5, md: 6 }} color="green.400" />
     case 'error':
-      return <Icon as={AlertCircle} boxSize={6} color="red.400" />
+      return <Icon as={AlertCircle} boxSize={{ base: 5, md: 6 }} color="red.400" />
     case 'warning':
-      return <Icon as={AlertTriangle} boxSize={6} color="orange.400" />
+      return <Icon as={AlertTriangle} boxSize={{ base: 5, md: 6 }} color="orange.400" />
     case 'info':
-      return <Icon as={Info} boxSize={6} color="blue.400" />
+      return <Icon as={Info} boxSize={{ base: 5, md: 6 }} color="blue.400" />
     case 'loading':
-      return <Spinner size="md" color="blue.400" />
+      return <Spinner size={{ base: "sm", md: "md" }} color="blue.400" />
     default:
-      return <Icon as={Info} boxSize={6} color="blue.400" />
+      return <Icon as={Info} boxSize={{ base: 5, md: 6 }} color="blue.400" />
   }
 }
 
@@ -43,9 +43,9 @@ export const Toaster = () => {
     <Portal>
       <ChakraToaster 
         toaster={toaster} 
-        insetInline={{ mdDown: "6" }}
-        insetBlock={{ mdDown: "6" }}
-        gap="5"
+        insetInline={{ base: "4", md: "6" }}
+        insetBlock={{ base: "4", md: "6" }}
+        gap={{ base: "3", md: "5" }}
       >
         {(toast) => {
           const type = toast.type || 'info';
@@ -53,8 +53,8 @@ export const Toaster = () => {
           
           return (
             <Toast.Root 
-              minWidth="550px"
-              maxWidth="700px"
+              minWidth={{ base: "auto", md: "550px" }}
+              maxWidth={{ base: "calc(100vw - 32px)", md: "700px" }}
               width="100%"
               bg={theme.colors.contentBgColor}
               color={theme.colors.textColor}
@@ -65,11 +65,11 @@ export const Toaster = () => {
               boxShadow="0 4px 12px rgba(0, 0, 0, 0.15)"
               backdropFilter="blur(8px)"
               overflow="hidden"
-              px={8}  // Increased horizontal padding
+              px={{ base: 4, md: 8 }}  // Responsive horizontal padding
               py={5}  // Increased vertical padding
               display="flex"
               alignItems="flex-start"  // Align to top for better multi-line appearance
-              gap={4}
+              gap={{ base: 3, md: 4 }}
               mb={1}  // Slight bottom margin
               transition="all 0.2s ease"
               _hover={{
@@ -91,7 +91,7 @@ export const Toaster = () => {
                   <Toast.Title
                     color={theme.colors.headingColor}
                     fontWeight="bold"
-                    fontSize="lg"
+                    fontSize={{ base: "md", md: "lg" }}
                     lineHeight="shorter"
                   >
                     {toast.title}
@@ -100,7 +100,7 @@ export const Toaster = () => {
                 {toast.description && (
                   <Toast.Description
                     color={theme.colors.textColor}
-                    fontSize="md"
+                    fontSize={{ base: "sm", md: "md" }}
                     mt={-0.5}  // Pull closer to title
                     lineHeight="tall"
                     opacity={0.9}
@@ -127,10 +127,10 @@ export const Toaster = () => {
               
               {toast.meta?.closable !== false && (
                 <Toast.CloseTrigger 
-                  ml={3}
-                  mr={3}
+                  ml={2}
+                  mr={{ base: 1, md: 3 }}
                   mt={1}
-                  p={1.5}
+                  p={{ base: 1, md: 1.5 }}
                   borderRadius="md"
                   color="gray.400" 
                   _hover={{ 
@@ -138,7 +138,7 @@ export const Toaster = () => {
                     bg: "rgba(255, 255, 255, 0.1)"
                   }}
                 >
-                  <Icon as={X} boxSize={4} />
+                  <Icon as={X} boxSize={{ base: 3.5, md: 4 }} />
                 </Toast.CloseTrigger>
               )}
             </Toast.Root>

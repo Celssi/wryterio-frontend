@@ -4,7 +4,7 @@ import {useEffect, useState, useRef} from 'react';
 import {Badge, Box, Button, Flex, Heading, Input, Text, Textarea, VStack, Dialog, Portal} from '@chakra-ui/react';
 import Link from 'next/link';
 import {v4 as uuidv4} from 'uuid';
-import {BookMarked, BookOpen, FileText, Home, PenLine, Plus, ChevronRight, Trash2, AlertTriangle} from 'lucide-react';
+import {BookMarked, BookOpen, FileText, Home, PenLine, Plus, ChevronRight, Trash2, AlertTriangle, Menu, X} from 'lucide-react';
 import {useThemeValues, useColorMode} from '@/components/ui/color-mode';
 import {toaster} from '@/components/ui/toaster';
 import {ColorModeButton} from '@/components/ui/color-mode';
@@ -32,12 +32,27 @@ export default function EditorPage() {
   // Add a new state for tracking expanded books
   const [expandedBooks, setExpandedBooks] = useState<Record<string, boolean>>({});
   
+  // Add state for mobile sidebar
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  
   // State for delete dialogs
   const [isDeleteBookDialogOpen, setIsDeleteBookDialogOpen] = useState(false);
   const [isDeleteChapterDialogOpen, setIsDeleteChapterDialogOpen] = useState(false);
   const [bookToDelete, setBookToDelete] = useState<Book | null>(null);
   const [chapterToDelete, setChapterToDelete] = useState<Chapter | null>(null);
   const cancelRef = useRef(null);
+  
+  // Toggle sidebar function
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+  };
+  
+  // Close sidebar on mobile when switching chapters only (for better UX)
+  const closeSidebarOnMobile = () => {
+    if (window.innerWidth < 768) {
+      setIsSidebarOpen(false);
+    }
+  };
   
   // Load books from localStorage on component mount
   useEffect(() => {
@@ -82,6 +97,7 @@ export default function EditorPage() {
     setCurrentChapter(newBook.chapters[0]);
     
     showToast('Book created successfully', 'success');
+    closeSidebarOnMobile();
   };
 
   // Toast notification function
@@ -198,7 +214,7 @@ export default function EditorPage() {
     setCurrentChapter({ ...currentChapter, content });
   };
 
-  // Switch to a different chapter
+  // Modify the switchChapter function to close sidebar on mobile
   const switchChapter = (chapterId: string) => {
     if (!currentBook) return;
     
@@ -206,9 +222,10 @@ export default function EditorPage() {
     if (chapter) {
       setCurrentChapter(chapter);
     }
+    closeSidebarOnMobile();
   };
 
-  // Switch to a different book
+  // Modify the switchBook function to close sidebar on mobile
   const switchBook = (bookId: string) => {
     const book = books.find(b => b.id === bookId);
     if (book) {
@@ -342,7 +359,23 @@ export default function EditorPage() {
       <Box {...elementStyles.accentGlow} />
       <Box {...elementStyles.secondaryGlow} />
 
-      {/* Sidebar */}
+      {/* Mobile burger menu */}
+      <Box 
+        display={{ base: "flex", md: "none" }}
+        position="absolute"
+        top="1rem"
+        left="1rem"
+        zIndex="20"
+        onClick={toggleSidebar}
+        p={2}
+        borderRadius="md"
+        cursor="pointer"
+        transition="all 0.2s"
+      >
+        <Menu size={28} color={colorMode === 'dark' ? 'white' : 'black'} />
+      </Box>
+
+      {/* Sidebar - modified for responsive behavior */}
       <Box 
         w={{ base: "250px", lg: "280px" }}
         h="100%" 
@@ -352,9 +385,11 @@ export default function EditorPage() {
         bg={colors.sidebarBg}
         overflowY="auto"
         boxShadow={elementStyles.boxShadowLg}
-        position="relative"
+        position={{ base: "fixed", md: "relative" }}
+        left={{ base: isSidebarOpen ? "0" : "-100%", md: "0" }}
         zIndex="10"
         backgroundImage={elementStyles.sidebarGradient}
+        transition="left 0.3s ease-in-out"
         _after={{
           content: '""',
           position: 'absolute',
@@ -366,9 +401,32 @@ export default function EditorPage() {
           opacity: colorMode === 'dark' ? 0.3 : 0.15
         }}
       >
-        <Flex justify="space-between" align="center" mb={8}>
+        {/* Sidebar close button - only on mobile */}
+        <Box 
+          display={{ base: "flex", md: "none" }}
+          position="absolute"
+          top="1rem"
+          right="1rem"
+          zIndex="11"
+          onClick={toggleSidebar}
+          p={2}
+          borderRadius="md"
+          cursor="pointer"
+          transition="all 0.2s"
+        >
+          <X size={24} color={colorMode === 'dark' ? 'white' : 'black'} />
+        </Box>
+        
+        {/* Sidebar header with title and theme toggle */}
+        <Flex 
+          justify="space-between" 
+          align="center" 
+          mb={8} 
+          mt={{ base: 10, md: 0 }}
+          flexDirection={{ base: "column", md: "row" }}
+        >
           <Link href="/" passHref>
-            <Flex align="center" gap={2}>
+            <Flex align="center" gap={2} mb={{ base: 4, md: 0 }}>
               <Heading
                 as="h1"
                 fontWeight="extrabold"
@@ -484,8 +542,8 @@ export default function EditorPage() {
                       }}
                       role="group"
                       size="md"
-                      py={3}
-                      px={3}
+                      py={{ base: 2, md: 3 }}
+                      px={{ base: 2, md: 3 }}
                       width="100%"
                       borderRadius="md"
                       fontWeight={currentBook?.id === book.id ? "semibold" : "normal"}
@@ -559,6 +617,8 @@ export default function EditorPage() {
                           }}
                           ml={1}
                           flexShrink={0}
+                          display="inline-flex"
+                          alignItems="center"
                         >
                           <ChevronRight size={14} />
                         </Box>
@@ -569,9 +629,9 @@ export default function EditorPage() {
                     {expandedBooks[book.id] && (
                       <VStack 
                         align="stretch" 
-                        ml={6} 
-                        mt={1}
-                        gap={1}
+                        ml={{ base: 2, md: 6 }} 
+                        mt={{ base: 0, md: 1 }}
+                        gap={{ base: 0, md: 1 }}
                         transition="all 0.3s"
                       >
                         {book.chapters.map(chapter => (
@@ -599,8 +659,8 @@ export default function EditorPage() {
                                 : (colorMode === 'dark' ? 'rgba(45, 55, 72, 0.3)' : 'rgba(237, 242, 247, 0.8)')
                             }}
                             fontWeight={currentChapter?.id === chapter.id && currentBook?.id === book.id ? "medium" : "normal"}
-                            py={1}
-                            px={2}
+                            py={{ base: 0, md: 1 }}
+                            px={{ base: 0.5, md: 2 }}
                             position="relative"
                             overflow="hidden"
                             transition="all 0.2s"
@@ -618,7 +678,7 @@ export default function EditorPage() {
                                   borderRightRadius="full"
                                 />
                               )}
-                              <Box display="inline-flex" mr={1.5} alignItems="center" flexShrink={0}>
+                              <Box display="inline-flex" mr={{ base: 1, md: 1.5 }} alignItems="center" flexShrink={0}>
                                 <FileText 
                                   size={12} 
                                   color={currentChapter?.id === chapter.id && currentBook?.id === book.id
@@ -687,7 +747,22 @@ export default function EditorPage() {
         </VStack>
       </Box>
 
-      {/* Main content */}
+      {/* Overlay for mobile - closes sidebar when clicking outside */}
+      {isSidebarOpen && (
+        <Box 
+          display={{ base: "block", md: "none" }}
+          position="fixed"
+          top="0"
+          left="0"
+          right="0"
+          bottom="0"
+          bg="blackAlpha.600"
+          zIndex="9"
+          onClick={toggleSidebar}
+        />
+      )}
+
+      {/* Main content - adjust padding for mobile */}
       <Flex 
         flex={1} 
         direction="column" 
@@ -695,21 +770,21 @@ export default function EditorPage() {
         bg={colors.contentBgColor} 
         position="relative" 
         zIndex="5"
+        pt={{ base: "4.5rem", md: 0 }}
       >
         {currentBook ? (
           <>
-            {/* Top bar */}
+            {/* Book header with title and new chapter button */}
             <Flex 
-              p={5} 
+              px={{ base: 3, md: 6 }}
+              py={{ base: 2, md: 4 }}
+              justify="space-between" 
+              align="center" 
               borderBottom="1px" 
-              borderColor={colors.borderColor} 
-              justify="space-between"
-              align="center"
-              boxShadow={elementStyles.boxShadowLg}
+              borderColor={colors.borderColor}
               bg={colors.headerBg}
               position="relative"
-              zIndex="5"
-              backgroundImage={elementStyles.headerGradient}
+              mt={{ base: 2, md: 0 }}
             >
               <Box position="relative" width="400px">
                 <Flex align="center" gap={0}>
@@ -727,8 +802,8 @@ export default function EditorPage() {
                     fontSize="lg"
                     placeholder="Book title"
                     bg={colors.inputBg}
-                    p={2.5}
-                    pl={3}
+                    p={{ base: 1.5, md: 2.5 }}
+                    pl={{ base: 2, md: 3 }}
                     border="1px"
                     borderColor={colors.inputBorderColor}
                     _hover={{ bg: colors.textareaHoverBg }}
@@ -776,11 +851,11 @@ export default function EditorPage() {
             </Flex>
 
             {/* Content editor */}
-            <Flex direction="column" overflow="auto" p={2} flex={1}>
+            <Flex direction="column" overflow="auto" p={{ base: 0, md: 2 }} flex={1}>
               {currentChapter ? (
                 <Flex direction="column" flex={1} overflow="hidden" position="relative">
                   <Box 
-                    p={5} 
+                    p={{ base: 2, md: 5 }}
                     borderBottom="1px" 
                     borderColor={colors.borderColor}
                     borderRadius="sm"
@@ -792,7 +867,7 @@ export default function EditorPage() {
                       <Box 
                         display="inline-flex" 
                         alignItems="center"
-                        p={2}
+                        p={{ base: 1, md: 2 }}
                       >
                         <PenLine size={18} color={colors.iconColor} />
                       </Box>
@@ -804,8 +879,8 @@ export default function EditorPage() {
                         fontSize="md"
                         w="full"
                         maxWidth="500px"
-                        p={2.5}
-                        pl={3}
+                        p={{ base: 1, md: 2.5 }}
+                        pl={{ base: 1.5, md: 3 }}
                         border="1px"
                         borderColor={colors.inputBorderColor}
                         _hover={{ bg: colors.textareaHoverBg }}

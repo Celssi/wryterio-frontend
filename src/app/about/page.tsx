@@ -26,7 +26,7 @@ export default function AboutPage() {
       {/* Decorative elements */}
       <Box {...elementStyles.accentGlow} />
       <Box {...elementStyles.secondaryGlow} />
-      <Container maxW="container.lg" py={20} centerContent position="relative">
+      <Container maxW="container.lg" py={20} px={{ base: 6, md: 4 }} centerContent position="relative">
         {/* Color Mode Toggle */}
         <Box 
           position="absolute" 
