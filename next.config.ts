@@ -1,9 +1,19 @@
 /** @type {import("next").NextConfig} */
-const config = {
+import withPWA from 'next-pwa';
+import { NextConfig } from 'next';
+
+const pwaConfig = {
+  dest: 'public',
+  register: true,
+  skipWaiting: true,
+  disable: process.env.NODE_ENV === 'development'
+};
+
+const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["@chakra-ui/react"],
   },
-  output: 'standalone',
+  output: 'standalone' as const,
 };
 
-export default config;
+export default withPWA(pwaConfig)(nextConfig);

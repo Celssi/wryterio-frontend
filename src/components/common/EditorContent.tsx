@@ -1,0 +1,354 @@
+import { Box, Flex, Text, Input, Textarea, Button as ChakraButton, BoxProps } from '@chakra-ui/react';
+import { useColorMode } from '@/components/ui/color-mode';
+import { useThemeValues } from '@/components/ui/color-mode';
+import { ReactNode } from 'react';
+import { BookOpen, FileText, PenLine, Plus } from 'lucide-react';
+
+export interface Chapter {
+  id: string;
+  title: string;
+  content: string;
+}
+
+export interface Book {
+  id: string;
+  title: string;
+  chapters: Chapter[];
+}
+
+export interface EditorContentProps extends BoxProps {
+  currentBook: Book | null;
+  currentChapter: Chapter | null;
+  onUpdateBookTitle: (title: string) => void;
+  onUpdateChapterTitle: (title: string) => void;
+  onUpdateChapterContent: (content: string) => void;
+  onCreateNewChapter: () => void;
+}
+
+export const EditorContent = ({
+  currentBook,
+  currentChapter,
+  onUpdateBookTitle,
+  onUpdateChapterTitle,
+  onUpdateChapterContent,
+  onCreateNewChapter,
+  ...props
+}: EditorContentProps) => {
+  const { colors, elementStyles, animations } = useThemeValues();
+  const { colorMode } = useColorMode();
+
+  if (!currentBook) {
+    // Render empty state when no book is selected
+    return (
+      <Box 
+        flex={1} 
+        bg={colors.contentBgColor}
+        p={10}
+        backgroundImage={elementStyles.editorGradient}
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+        h="100%"
+        {...props}
+      >
+        <Box textAlign="center">
+          <Box 
+            position="relative" 
+            mb={8}
+            width="100%"
+          >
+            <Box 
+              position="absolute" 
+              width="150px" 
+              height="150px" 
+              top="-40px" 
+              left="calc(50% - 75px)" 
+              bgGradient="radial(teal.900, transparent 70%)" 
+              opacity="0.4" 
+              filter="blur(30px)" 
+              zIndex="1"
+            />
+            <Text 
+              fontSize="3xl" 
+              mb={4}
+              bgGradient={colors.titleGradient}
+              bgClip="text"
+              fontWeight="extrabold"
+              position="relative"
+              zIndex="2"
+            >
+              Welcome to Wryterio
+            </Text>
+          </Box>
+          <Text fontSize="lg" mb={6} maxW="600px" textAlign="center" color={colors.mutedTextColor}>
+            Create a new book to get started with your writing journey. Your work will be saved automatically in your browser.
+          </Text>
+        </Box>
+      </Box>
+    );
+  }
+
+  return (
+    <Box 
+      flex={1} 
+      overflow="hidden" 
+      bg={colors.contentBgColor} 
+      position="relative" 
+      zIndex="5"
+      pt={{ base: "4.5rem", md: 0 }}
+      display="flex"
+      flexDirection="column"
+      h="100%"
+      {...props}
+    >
+      {/* Book header with title and new chapter button */}
+      <Flex 
+        px={{ base: 3, md: 6 }}
+        py={{ base: 2, md: 4 }}
+        justify="space-between" 
+        align="center" 
+        borderBottom="1px" 
+        borderColor={colors.borderColor}
+        bg={colors.headerBg}
+        position="relative"
+        mt={{ base: 2, md: 0 }}
+      >
+        <Box position="relative" width="400px">
+          <Flex align="center" gap={0}>
+            <Box 
+              display="inline-flex" 
+              alignItems="center"
+              p={2}
+            >
+              <BookOpen size={18} color={colors.iconColor} />
+            </Box>
+            <Input 
+              value={currentBook.title}
+              onChange={(e) => onUpdateBookTitle(e.target.value)}
+              fontWeight="bold"
+              fontSize="lg"
+              placeholder="Book title"
+              bg={colors.inputBg}
+              p={{ base: 1.5, md: 2.5 }}
+              pl={{ base: 2, md: 3 }}
+              border="1px"
+              borderColor={colors.inputBorderColor}
+              _hover={{ bg: colors.textareaHoverBg }}
+              _focus={{ 
+                boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)', 
+                bg: colors.textareaHoverBg,
+                borderColor: colors.inputFocusBorderColor
+              }}
+              borderRadius="md"
+              color={colors.headingColor}
+            />
+          </Flex>
+          <Box 
+            position="absolute" 
+            bottom="-6px" 
+            left="28px" 
+            width="40px" 
+            height="2px" 
+            bgGradient={colors.accentGradient}
+            borderRadius="full"
+          />
+        </Box>
+        
+        <ChakraButton
+          size="sm"
+          colorScheme="teal"
+          borderRadius="md"
+          bg={colors.primaryButtonBg}
+          color="white"
+          _hover={{
+            bg: colors.primaryButtonHoverBg,
+          }}
+          onClick={onCreateNewChapter}
+          py={1.5}
+          px={3}
+          fontWeight="medium"
+          boxShadow={elementStyles.boxShadowSm}
+          height="auto"
+        >
+          <Flex align="center">
+            <Plus size={14} style={{ marginRight: '6px' }} />
+            <Text fontSize="sm">New Chapter</Text>
+          </Flex>
+        </ChakraButton>
+      </Flex>
+
+      {/* Content editor */}
+      <Box overflow="auto" p={{ base: 0, md: 2 }} flex={1} h="calc(100% - 72px)">
+        {currentChapter ? (
+          <Box flex={1} overflow="hidden" position="relative" display="flex" flexDirection="column" h="100%">
+            <Box 
+              p={{ base: 2, md: 5 }}
+              borderBottom="1px" 
+              borderColor={colors.borderColor}
+              borderRadius="sm"
+              bg={colors.subHeaderBg}
+              position="relative"
+              zIndex="3"
+            >
+              <Flex align="center" gap={0}>
+                <Box 
+                  display="inline-flex" 
+                  alignItems="center"
+                  p={{ base: 1, md: 2 }}
+                >
+                  <PenLine size={18} color={colors.iconColor} />
+                </Box>
+                <Input 
+                  value={currentChapter.title}
+                  onChange={(e) => onUpdateChapterTitle(e.target.value)}
+                  placeholder="Chapter title"
+                  fontWeight="semibold"
+                  fontSize="md"
+                  w="full"
+                  maxWidth="500px"
+                  p={{ base: 1, md: 2.5 }}
+                  pl={{ base: 1.5, md: 3 }}
+                  border="1px"
+                  borderColor={colors.inputBorderColor}
+                  _hover={{ bg: colors.textareaHoverBg }}
+                  _focus={{ 
+                    boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)', 
+                    bg: colors.textareaHoverBg,
+                    borderColor: colors.inputFocusBorderColor
+                  }}
+                  borderRadius="md"
+                  color={colors.headingColor}
+                />
+              </Flex>
+            </Box>
+            
+            <Box 
+              flex={1} 
+              overflowY="auto" 
+              p={0} 
+              bg={colors.editorBgColor}
+              position="relative"
+              display="flex"
+              flexDirection="column"
+              alignItems="center"
+              backgroundImage={elementStyles.editorGradient}
+              h="calc(100% - 84px)"
+            >
+              <Box 
+                maxW="800px"
+                w="100%" 
+                h="100%" 
+                mx="auto" 
+                position="relative"
+                display="flex"
+                flexDirection="column"
+                pt={8}
+                pb={10}
+                px={4}
+              >
+                <Box
+                  bg={colorMode === 'dark' ? "rgba(15, 23, 30, 0.7)" : "rgba(255, 255, 255, 0.9)"}
+                  borderWidth="1px"
+                  borderColor={colors.inputBorderColor}
+                  borderRadius="md"
+                  h="100%" 
+                  position="relative"
+                  boxShadow={elementStyles.editorShadow}
+                  overflow="hidden"
+                  display="flex"
+                  flexDirection="column"
+                  _before={{
+                    content: '""',
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: '8px',
+                    bgGradient: colorMode === 'dark' 
+                      ? 'linear(to-r, rgba(45, 55, 72, 0.3), rgba(45, 55, 72, 0.2), rgba(45, 55, 72, 0.3))' 
+                      : 'linear(to-r, rgba(226, 232, 240, 0.5), rgba(203, 213, 224, 0.3), rgba(226, 232, 240, 0.5))'
+                  }}
+                >
+                  <Textarea
+                    value={currentChapter.content}
+                    onChange={(e) => onUpdateChapterContent(e.target.value)}
+                    placeholder="Start writing your chapter here..."
+                    size="lg"
+                    resize="none"
+                    border="none"
+                    h="100%"
+                    fontSize="md"
+                    lineHeight="1.6rem"
+                    p={8}
+                    _focus={{ boxShadow: 'none' }}
+                    bg="transparent"
+                    borderRadius="md"
+                    color={colorMode === 'dark' ? colors.textColor : 'gray.800'}
+                    fontFamily="Georgia, serif"
+                    letterSpacing="0.01em"
+                    background={colorMode === 'dark' 
+                      ? 'linear-gradient(transparent 98%, rgba(255, 255, 255, 0.08) 100%)'
+                      : 'linear-gradient(transparent 98%, rgba(0, 0, 0, 0.05) 100%)'}
+                    _placeholder={{ 
+                      color: colorMode === 'dark' ? 'gray.500' : 'gray.400'
+                    }}
+                  />
+                </Box>
+              </Box>
+            </Box>
+          </Box>
+        ) : (
+          <Flex 
+            justify="center" 
+            align="center" 
+            flex={1} 
+            h="100%"
+            bg={colors.editorBgColor} 
+            color={colors.textColor}
+            backgroundImage={elementStyles.editorGradient}
+          >
+            <Box textAlign="center" maxW="500px" p={10}>
+              <Box 
+                borderWidth="1px" 
+                borderColor={colors.inputBorderColor} 
+                borderRadius="full" 
+                width="80px" 
+                height="80px" 
+                display="flex" 
+                alignItems="center" 
+                justifyContent="center"
+                mx="auto"
+                mb={6}
+                bgGradient="radial(rgba(45, 55, 72, 0.3), transparent 70%)"
+              >
+                <Plus size={28} color={colors.iconColor} />
+              </Box>
+              <Text fontSize="lg" mb={2}>No chapter selected.</Text>
+              <Text fontSize="md" color={colors.mutedTextColor} mb={6}>Create a new chapter to get started with your writing.</Text>
+              <ChakraButton
+                onClick={onCreateNewChapter}
+                size="sm"
+                colorScheme="teal"
+                variant="outline"
+                borderRadius="full"
+                px={6}
+                fontWeight="medium"
+                color={colorMode === 'dark' ? "teal.200" : "teal.600"}
+                borderColor={colorMode === 'dark' ? "teal.400" : "teal.500"}
+                _hover={{
+                  bg: colorMode === 'dark' ? "rgba(45, 212, 191, 0.1)" : "rgba(45, 212, 191, 0.08)",
+                  borderColor: colorMode === 'dark' ? "teal.300" : "teal.400"
+                }}
+              >
+                <Flex align="center">
+                  <FileText size={14} style={{ marginRight: '8px' }} />
+                  <Text>Add Chapter</Text>
+                </Flex>
+              </ChakraButton>
+            </Box>
+          </Flex>
+        )}
+      </Box>
+    </Box>
+  );
+}; 
