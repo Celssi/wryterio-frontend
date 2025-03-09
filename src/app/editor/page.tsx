@@ -1,0 +1,887 @@
+"use client";
+
+import {useEffect, useState} from 'react';
+import {Badge, Box, Button, Flex, Heading, Input, Text, Textarea, VStack} from '@chakra-ui/react';
+import Link from 'next/link';
+import {v4 as uuidv4} from 'uuid';
+import {BookMarked, BookOpen, FileText, Home, PenLine, Plus, ChevronRight} from 'lucide-react';
+import {useThemeValues, useColorMode} from '@/components/ui/color-mode';
+import {toaster} from '@/components/ui/toaster';
+import {ColorModeButton} from '@/components/ui/color-mode';
+
+// Types
+interface Chapter {
+  id: string;
+  title: string;
+  content: string;
+}
+
+interface Book {
+  id: string;
+  title: string;
+  chapters: Chapter[];
+}
+
+export default function EditorPage() {
+  const [books, setBooks] = useState<Book[]>([]);
+  const [currentBook, setCurrentBook] = useState<Book | null>(null);
+  const [currentChapter, setCurrentChapter] = useState<Chapter | null>(null);
+  const { colors, elementStyles, animations } = useThemeValues();
+  const { colorMode } = useColorMode();
+  
+  // Add a new state for tracking expanded books
+  const [expandedBooks, setExpandedBooks] = useState<Record<string, boolean>>({});
+  
+  // Load books from localStorage on component mount
+  useEffect(() => {
+    const savedBooks = localStorage.getItem('wryterio_books');
+    if (savedBooks) {
+      const parsedBooks = JSON.parse(savedBooks);
+      setBooks(parsedBooks);
+      
+      // Set the first book as current if available
+      if (parsedBooks.length > 0) {
+        setCurrentBook(parsedBooks[0]);
+        
+        // Set the first chapter as current if available
+        if (parsedBooks[0].chapters.length > 0) {
+          setCurrentChapter(parsedBooks[0].chapters[0]);
+        }
+      }
+    }
+  }, []);
+
+  // Save books to localStorage whenever they change
+  useEffect(() => {
+    if (books.length > 0) {
+      localStorage.setItem('wryterio_books', JSON.stringify(books));
+    }
+  }, [books]);
+
+  // Create a new book
+  const createNewBook = () => {
+    const newBook: Book = {
+      id: uuidv4(),
+      title: 'Untitled Book',
+      chapters: [{
+        id: uuidv4(),
+        title: 'Chapter 1',
+        content: ''
+      }]
+    };
+    
+    setBooks([...books, newBook]);
+    setCurrentBook(newBook);
+    setCurrentChapter(newBook.chapters[0]);
+    
+    showToast('Book created successfully', 'success');
+  };
+
+  // Toast notification function
+  const showToast = (message: string, type: 'info' | 'warning' | 'success' | 'error' = 'info') => {
+    let description = '';
+    
+    // Add helpful descriptions based on the message context
+    if (message.includes('Book created')) {
+      description = 'Your new book has been created. Start adding content!';
+    } else if (message.includes('Chapter created')) {
+      description = 'New chapter added. Your book is growing!';
+    } else if (message.includes('title')) {
+      description = 'Your changes have been saved.';
+    } else if (message.includes('content')) {
+      description = 'Your content has been saved automatically.';
+    }
+    
+    // Calculate duration based on content length (longer messages stay longer)
+    const baseTime = 3000; // Base 3 seconds
+    const extraTime = description ? Math.min(description.length * 20, 3000) : 0; // Up to 3 extra seconds for long descriptions
+    const duration = baseTime + extraTime;
+    
+    toaster.create({
+      title: message,
+      description: description,
+      type: type,
+      duration: duration,
+    });
+  };
+
+  // Update book title
+  const updateBookTitle = (title: string) => {
+    if (!currentBook) return;
+    
+    const updatedBooks = books.map(book => 
+      book.id === currentBook.id ? { ...book, title } : book
+    );
+    
+    setBooks(updatedBooks);
+    setCurrentBook({ ...currentBook, title });
+  };
+
+  // Create a new chapter
+  const createNewChapter = () => {
+    if (!currentBook) return;
+    
+    const newChapter: Chapter = {
+      id: uuidv4(),
+      title: `Chapter ${currentBook.chapters.length + 1}`,
+      content: ''
+    };
+    
+    const updatedBook = {
+      ...currentBook,
+      chapters: [...currentBook.chapters, newChapter]
+    };
+    
+    const updatedBooks = books.map(book => 
+      book.id === currentBook.id ? updatedBook : book
+    );
+    
+    setBooks(updatedBooks);
+    setCurrentBook(updatedBook);
+    setCurrentChapter(newChapter);
+    
+    showToast('Chapter created successfully', 'success');
+  };
+
+  // Update chapter title
+  const updateChapterTitle = (title: string) => {
+    if (!currentBook || !currentChapter) return;
+    
+    const updatedChapters = currentBook.chapters.map(chapter => 
+      chapter.id === currentChapter.id ? { ...chapter, title } : chapter
+    );
+    
+    const updatedBook = {
+      ...currentBook,
+      chapters: updatedChapters
+    };
+    
+    const updatedBooks = books.map(book => 
+      book.id === currentBook.id ? updatedBook : book
+    );
+    
+    setBooks(updatedBooks);
+    setCurrentBook(updatedBook);
+    setCurrentChapter({ ...currentChapter, title });
+  };
+
+  // Update chapter content
+  const updateChapterContent = (content: string) => {
+    if (!currentBook || !currentChapter) return;
+    
+    const updatedChapters = currentBook.chapters.map(chapter => 
+      chapter.id === currentChapter.id ? { ...chapter, content } : chapter
+    );
+    
+    const updatedBook = {
+      ...currentBook,
+      chapters: updatedChapters
+    };
+    
+    const updatedBooks = books.map(book => 
+      book.id === currentBook.id ? updatedBook : book
+    );
+    
+    setBooks(updatedBooks);
+    setCurrentBook(updatedBook);
+    setCurrentChapter({ ...currentChapter, content });
+  };
+
+  // Switch to a different chapter
+  const switchChapter = (chapterId: string) => {
+    if (!currentBook) return;
+    
+    const chapter = currentBook.chapters.find(ch => ch.id === chapterId);
+    if (chapter) {
+      setCurrentChapter(chapter);
+    }
+  };
+
+  // Switch to a different book
+  const switchBook = (bookId: string) => {
+    const book = books.find(b => b.id === bookId);
+    if (book) {
+      setCurrentBook(book);
+      
+      // Set the first chapter as current if available
+      if (book.chapters.length > 0) {
+        setCurrentChapter(book.chapters[0]);
+      } else {
+        setCurrentChapter(null);
+      }
+    }
+  };
+
+  // Add a toggle function for expanding/collapsing books
+  const toggleBookExpand = (bookId: string) => {
+    setExpandedBooks({
+      ...expandedBooks,
+      [bookId]: !expandedBooks[bookId]
+    });
+  };
+
+  return (
+    <Flex 
+      h="100vh" 
+      overflow="hidden" 
+      bg={colors.bgColor} 
+      position="relative"
+      backgroundImage={elementStyles.backgroundGradient}
+    >
+      {/* Decorative elements */}
+      <Box {...elementStyles.accentGlow} />
+      <Box {...elementStyles.secondaryGlow} />
+
+      {/* Sidebar */}
+      <Box 
+        w={{ base: "250px", lg: "280px" }}
+        h="100%" 
+        p={5} 
+        borderRight="1px" 
+        borderColor={colors.borderColor}
+        bg={colors.sidebarBg}
+        overflowY="auto"
+        boxShadow={elementStyles.boxShadowLg}
+        position="relative"
+        zIndex="10"
+        backgroundImage={elementStyles.sidebarGradient}
+        _after={{
+          content: '""',
+          position: 'absolute',
+          top: 0,
+          right: 0,
+          bottom: 0,
+          width: '1px',
+          bgGradient: 'linear(to-b, transparent, teal.500, transparent)',
+          opacity: colorMode === 'dark' ? 0.3 : 0.15
+        }}
+      >
+        <Flex justify="space-between" align="center" mb={8}>
+          <Link href="/" passHref>
+            <Flex align="center" gap={2}>
+              <Heading
+                as="h1"
+                fontWeight="extrabold"
+                letterSpacing="tight"
+                textShadow={colorMode === 'dark' ?
+                  '0 0 20px rgba(0, 150, 255, 0.6), 0 0 40px rgba(0, 100, 255, 0.4)' :
+                  '0 0 25px rgba(100, 180, 255, 0.3)'}
+                color={colorMode === 'dark' ?
+                  'white' :
+                  'rgba(30, 60, 110, 0.9)'}
+                position="relative"
+              >
+                Wryterio
+              </Heading>
+            </Flex>
+          </Link>
+          <ColorModeButton 
+            size="sm" 
+            variant="outline"
+            rounded="md"
+            px={4}
+            borderColor={colors.secondaryAccent}
+            color={colors.secondaryAccent}
+            _hover={{ 
+              borderColor: colors.secondaryAccentHover,
+              color: colors.secondaryAccentHover,
+              bg: colorMode === 'dark' ? 'rgba(8, 145, 178, 0.1)' : 'rgba(8, 145, 178, 0.05)'
+            }}
+            transition="all 0.2s"
+          />
+        </Flex>
+
+        <VStack align="stretch" gap={6}>
+          <Button 
+            size="md" 
+            onClick={createNewBook}
+            w="full"
+            fontWeight="medium"
+            py={4}
+            borderRadius="md"
+            borderWidth="2px"
+            borderColor={colors.primaryButtonBorder}
+            bg={colors.primaryButtonBg}
+            color={colorMode === 'dark' ? "white" : "white"}
+            _hover={{ 
+              ...animations.buttonHover,
+              boxShadow: elementStyles.buttonShadow,
+              bg: colors.primaryButtonHoverBg,
+              borderColor: colors.primaryButtonHoverBorder
+            }}
+            transition="all 0.2s"
+            boxShadow={elementStyles.boxShadowLg}
+            position="relative"
+            overflow="hidden"
+            _before={{
+              content: '""',
+              position: 'absolute',
+              top: '0',
+              left: '0',
+              width: '100%',
+              height: '100%',
+              bgGradient: 'linear(to-r, transparent, rgba(255, 255, 255, 0.1), transparent)',
+              transform: 'translateX(-100%)',
+            }}
+            _active={{
+              ...animations.buttonActive,
+              bg: colors.primaryButtonActiveBg,
+            }}
+          >
+            <Box display="inline-flex" mr={2} alignItems="center">
+              <BookOpen size={15} />
+            </Box>
+            <Text fontSize="sm" fontWeight="medium">New Book</Text>
+          </Button>
+
+          {books.length > 0 && (
+            <>
+              <Flex align="center" mt={2}>
+                <Text 
+                  fontWeight="bold" 
+                  fontSize="md" 
+                  color={colors.secondaryAccent} 
+                  letterSpacing="wide" 
+                  textTransform="uppercase"
+                  flexShrink={0}
+                >
+                  Your Books
+                </Text>
+                <Box flex="1" height="1px" bgGradient="linear(to-r, cyan.700, transparent)" ml={3} />
+                <Badge 
+                  bg={colorMode === 'dark' ? "rgba(8, 145, 178, 0.2)" : "rgba(79, 209, 197, 0.1)"} 
+                  color={colorMode === 'dark' ? "cyan.200" : "teal.600"} 
+                  fontSize="xs" 
+                  px={2} 
+                  py={1} 
+                  borderRadius="full"
+                  letterSpacing="0.5px"
+                >
+                  {books.length}
+                </Badge>
+              </Flex>
+              <VStack align="stretch" gap={2} mt={2}>
+                {books.map(book => (
+                  <Box key={book.id}>
+                    <Button
+                      variant={currentBook?.id === book.id ? "solid" : "ghost"}
+                      justifyContent="space-between"
+                      onClick={() => {
+                        switchBook(book.id);
+                        if (!expandedBooks[book.id]) {
+                          toggleBookExpand(book.id);
+                        }
+                      }}
+                      size="md"
+                      py={3}
+                      px={3}
+                      borderRadius="md"
+                      fontWeight={currentBook?.id === book.id ? "semibold" : "normal"}
+                      bg={currentBook?.id === book.id ? colors.activeItemBg : 'transparent'}
+                      color={currentBook?.id === book.id ? colors.headingColor : colors.textColor}
+                      _hover={{ 
+                        bg: currentBook?.id === book.id ? colors.activeItemHoverBg : colors.inactiveItemHoverBg,
+                        transform: currentBook?.id === book.id ? 'none' : 'translateX(5px)',
+                        transition: 'all 0.2s'
+                      }}
+                      transition="all 0.2s"
+                      overflow="hidden"
+                      textOverflow="ellipsis"
+                      whiteSpace="nowrap"
+                      boxShadow={currentBook?.id === book.id ? 'inset 0 0 0 1px rgba(79, 209, 197, 0.3)' : 'none'}
+                      position="relative"
+                      pl={currentBook?.id === book.id ? 4 : 3}
+                    >
+                      <Flex align="center" width="100%">
+                        {currentBook?.id === book.id && (
+                          <Box 
+                            position="absolute" 
+                            left="0" 
+                            top="25%" 
+                            height="50%" 
+                            width="2px"
+                            bgGradient={colors.activeIndicatorGradient}
+                            borderRightRadius="full"
+                          />
+                        )}
+                        <Box mr={2} display="inline-flex" alignItems="center" flexShrink={0}>
+                          <BookMarked size={14} color="#63b3ed" />
+                        </Box>
+                        <Text 
+                          maxWidth="130px" 
+                          overflow="hidden" 
+                          textOverflow="ellipsis" 
+                          whiteSpace="nowrap"
+                          fontSize="sm"
+                        >
+                          {book.title}
+                        </Text>
+                      </Flex>
+                      <Box 
+                        transform={expandedBooks[book.id] ? 'rotate(90deg)' : 'rotate(0)'}
+                        transition="transform 0.2s"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleBookExpand(book.id);
+                        }}
+                        ml={1}
+                        flexShrink={0}
+                      >
+                        <ChevronRight size={14} />
+                      </Box>
+                    </Button>
+                    
+                    {/* Nested chapters */}
+                    {expandedBooks[book.id] && (
+                      <VStack 
+                        align="stretch" 
+                        ml={6} 
+                        mt={1}
+                        gap={1}
+                        transition="all 0.3s"
+                      >
+                        {book.chapters.map(chapter => (
+                          <Button
+                            key={chapter.id}
+                            onClick={() => {
+                              switchBook(book.id);
+                              switchChapter(chapter.id);
+                            }}
+                            size="sm"
+                            variant="ghost"
+                            justifyContent="flex-start"
+                            borderRadius="md"
+                            bg={currentChapter?.id === chapter.id && currentBook?.id === book.id
+                              ? (colorMode === 'dark' ? 'rgba(20, 120, 130, 0.2)' : 'rgba(49, 151, 149, 0.1)') 
+                              : 'transparent'
+                            }
+                            color={currentChapter?.id === chapter.id && currentBook?.id === book.id
+                              ? (colorMode === 'dark' ? 'teal.200' : 'teal.600')
+                              : (colorMode === 'dark' ? 'gray.300' : 'gray.600')
+                            }
+                            _hover={{
+                              bg: currentChapter?.id === chapter.id && currentBook?.id === book.id
+                                ? (colorMode === 'dark' ? 'rgba(20, 120, 130, 0.3)' : 'rgba(49, 151, 149, 0.15)')
+                                : (colorMode === 'dark' ? 'rgba(45, 55, 72, 0.3)' : 'rgba(237, 242, 247, 0.8)')
+                            }}
+                            fontWeight={currentChapter?.id === chapter.id && currentBook?.id === book.id ? "medium" : "normal"}
+                            py={1}
+                            px={2}
+                            position="relative"
+                            overflow="hidden"
+                            transition="all 0.2s"
+                            textAlign="left"
+                          >
+                            <Flex align="center" width="100%">
+                              {currentChapter?.id === chapter.id && currentBook?.id === book.id && (
+                                <Box 
+                                  position="absolute" 
+                                  left="0" 
+                                  top="25%" 
+                                  height="50%" 
+                                  width="2px" 
+                                  bgGradient={colors.activeIndicatorGradient}
+                                  borderRightRadius="full"
+                                />
+                              )}
+                              <Box display="inline-flex" mr={1.5} alignItems="center" flexShrink={0}>
+                                <FileText 
+                                  size={12} 
+                                  color={currentChapter?.id === chapter.id && currentBook?.id === book.id
+                                    ? (colorMode === 'dark' ? '#4FD1C5' : '#2c7a7b') 
+                                    : (colorMode === 'dark' ? 'gray.400' : 'gray.500')
+                                  } 
+                                />
+                              </Box>
+                              <Text maxWidth="140px" fontSize="xs" overflow="hidden" textOverflow="ellipsis" whiteSpace="nowrap">
+                                {chapter.title}
+                              </Text>
+                            </Flex>
+                          </Button>
+                        ))}
+                        <Button
+                          size="xs"
+                          variant="ghost"
+                          onClick={() => {
+                            switchBook(book.id);
+                            createNewChapter();
+                          }}
+                          justifyContent="flex-start"
+                          px={2}
+                          py={0.5}
+                          mt={0.5}
+                          borderRadius="md"
+                          height="20px"
+                          minHeight="20px"
+                          opacity={0.8}
+                          color={colorMode === 'dark' ? 'gray.400' : 'gray.600'}
+                          _hover={{
+                            bg: colorMode === 'dark' ? 'rgba(45, 55, 72, 0.3)' : 'rgba(237, 242, 247, 0.8)',
+                            opacity: 1
+                          }}
+                          fontWeight="normal"
+                        >
+                          <Flex align="center" fontSize="xs">
+                            <Plus size={10} style={{marginRight: '4px'}} />
+                            <Text>Add Chapter</Text>
+                          </Flex>
+                        </Button>
+                      </VStack>
+                    )}
+                  </Box>
+                ))}
+              </VStack>
+            </>
+          )}
+        </VStack>
+      </Box>
+
+      {/* Main content */}
+      <Flex 
+        flex={1} 
+        direction="column" 
+        overflow="hidden" 
+        bg={colors.contentBgColor} 
+        position="relative" 
+        zIndex="5"
+      >
+        {currentBook ? (
+          <>
+            {/* Top bar */}
+            <Flex 
+              p={5} 
+              borderBottom="1px" 
+              borderColor={colors.borderColor} 
+              justify="space-between"
+              align="center"
+              boxShadow={elementStyles.boxShadowLg}
+              bg={colors.headerBg}
+              position="relative"
+              zIndex="5"
+              backgroundImage={elementStyles.headerGradient}
+            >
+              <Box position="relative" width="400px">
+                <Flex align="center" gap={0}>
+                  <Box 
+                    display="inline-flex" 
+                    alignItems="center"
+                    p={2}
+                  >
+                    <BookOpen size={18} color={colors.iconColor} />
+                  </Box>
+                  <Input 
+                    value={currentBook.title}
+                    onChange={(e) => updateBookTitle(e.target.value)}
+                    fontWeight="bold"
+                    fontSize="lg"
+                    placeholder="Book title"
+                    bg={colors.inputBg}
+                    p={2.5}
+                    pl={3}
+                    border="1px"
+                    borderColor={colors.inputBorderColor}
+                    _hover={{ bg: colors.textareaHoverBg }}
+                    _focus={{ 
+                      boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)', 
+                      bg: colors.textareaHoverBg,
+                      borderColor: colors.inputFocusBorderColor
+                    }}
+                    borderRadius="md"
+                    color={colors.headingColor}
+                  />
+                </Flex>
+                <Box 
+                  position="absolute" 
+                  bottom="-6px" 
+                  left="28px" 
+                  width="40px" 
+                  height="2px" 
+                  bgGradient={colors.accentGradient}
+                  borderRadius="full"
+                />
+              </Box>
+              
+              <Button
+                size="sm"
+                colorScheme="teal"
+                borderRadius="md"
+                bg={colors.primaryButtonBg}
+                color="white"
+                _hover={{
+                  bg: colors.primaryButtonHoverBg,
+                }}
+                onClick={createNewChapter}
+                py={1.5}
+                px={3}
+                fontWeight="medium"
+                boxShadow={elementStyles.boxShadowSm}
+                height="auto"
+              >
+                <Box display="inline-flex" mr={1.5} alignItems="center">
+                  <Plus size={14} />
+                </Box>
+                <Text fontSize="sm">New Chapter</Text>
+              </Button>
+            </Flex>
+
+            {/* Content editor */}
+            <Flex direction="column" overflow="auto" p={2} flex={1}>
+              {currentChapter ? (
+                <Flex direction="column" flex={1} overflow="hidden" position="relative">
+                  <Box 
+                    p={5} 
+                    borderBottom="1px" 
+                    borderColor={colors.borderColor}
+                    borderRadius="sm"
+                    bg={colors.subHeaderBg}
+                    position="relative"
+                    zIndex="3"
+                  >
+                    <Flex align="center" gap={0}>
+                      <Box 
+                        display="inline-flex" 
+                        alignItems="center"
+                        p={2}
+                      >
+                        <PenLine size={18} color={colors.iconColor} />
+                      </Box>
+                      <Input 
+                        value={currentChapter.title}
+                        onChange={(e) => updateChapterTitle(e.target.value)}
+                        placeholder="Chapter title"
+                        fontWeight="semibold"
+                        fontSize="md"
+                        w="full"
+                        maxWidth="500px"
+                        p={2.5}
+                        pl={3}
+                        border="1px"
+                        borderColor={colors.inputBorderColor}
+                        _hover={{ bg: colors.textareaHoverBg }}
+                        _focus={{ 
+                          boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)', 
+                          bg: colors.textareaHoverBg,
+                          borderColor: colors.inputFocusBorderColor
+                        }}
+                        borderRadius="md"
+                        color={colors.headingColor}
+                      />
+                    </Flex>
+                  </Box>
+                  
+                  <Box 
+                    flex={1} 
+                    overflowY="auto" 
+                    p={0} 
+                    bg={colors.editorBgColor}
+                    position="relative"
+                    display="flex"
+                    flexDirection="column"
+                    alignItems="center"
+                    backgroundImage={elementStyles.editorGradient}
+                  >
+                    <Box 
+                      maxW="800px"
+                      w="100%" 
+                      h="100%"
+                      mx="auto" 
+                      position="relative"
+                      display="flex"
+                      flexDirection="column"
+                      pt={8}
+                      pb={10}
+                      px={4}
+                    >
+                      <Box
+                        bg={colorMode === 'dark' ? "rgba(15, 23, 30, 0.7)" : "rgba(255, 255, 255, 0.9)"}
+                        borderWidth="1px"
+                        borderColor={colors.inputBorderColor}
+                        borderRadius="md"
+                        h="calc(100% - 20px)"
+                        position="relative"
+                        boxShadow={elementStyles.editorShadow}
+                        overflow="hidden"
+                        display="flex"
+                        flexDirection="column"
+                        _before={{
+                          content: '""',
+                          position: 'absolute',
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          height: '8px',
+                          bgGradient: colorMode === 'dark' 
+                            ? 'linear(to-r, rgba(45, 55, 72, 0.3), rgba(45, 55, 72, 0.2), rgba(45, 55, 72, 0.3))' 
+                            : 'linear(to-r, rgba(226, 232, 240, 0.5), rgba(203, 213, 224, 0.3), rgba(226, 232, 240, 0.5))'
+                        }}
+                      >
+                        <Textarea
+                          value={currentChapter.content}
+                          onChange={(e) => updateChapterContent(e.target.value)}
+                          placeholder="Start writing your chapter here..."
+                          size="lg"
+                          resize="none"
+                          border="none"
+                          h="100%"
+                          fontSize="md"
+                          lineHeight="1.6rem"
+                          p={8}
+                          _focus={{ boxShadow: 'none' }}
+                          bg="transparent"
+                          borderRadius="md"
+                          color={colorMode === 'dark' ? colors.textColor : 'gray.800'}
+                          fontFamily="Georgia, serif"
+                          letterSpacing="0.01em"
+                          className="editor-textarea"
+                          background={colorMode === 'dark' 
+                            ? 'linear-gradient(transparent 98%, rgba(255, 255, 255, 0.08) 100%)'
+                            : 'linear-gradient(transparent 98%, rgba(0, 0, 0, 0.05) 100%)'}
+                          _placeholder={{ 
+                            color: colorMode === 'dark' ? 'gray.500' : 'gray.400'
+                          }}
+                        />
+                      </Box>
+                    </Box>
+                  </Box>
+                </Flex>
+              ) : (
+                <Flex 
+                  justify="center" 
+                  align="center" 
+                  flex={1} 
+                  bg={colors.editorBgColor} 
+                  color={colors.textColor}
+                  backgroundImage={elementStyles.editorGradient}
+                >
+                  <Box textAlign="center" maxW="500px" p={10}>
+                    <Box 
+                      borderWidth="1px" 
+                      borderColor={colors.inputBorderColor} 
+                      borderRadius="full" 
+                      width="80px" 
+                      height="80px" 
+                      display="flex" 
+                      alignItems="center" 
+                      justifyContent="center"
+                      mx="auto"
+                      mb={6}
+                      bgGradient="radial(rgba(45, 55, 72, 0.3), transparent 70%)"
+                    >
+                      <Plus size={28} color={colors.iconColor} />
+                    </Box>
+                    <Text fontSize="lg" mb={2}>No chapter selected.</Text>
+                    <Text fontSize="md" color={colors.mutedTextColor} mb={6}>Create a new chapter to get started with your writing.</Text>
+                    <Button
+                      onClick={createNewChapter}
+                      size="sm"
+                      colorScheme="teal"
+                      variant="outline"
+                      borderRadius="full"
+                      px={6}
+                      fontWeight="medium"
+                      color={colorMode === 'dark' ? "teal.200" : "teal.600"}
+                      borderColor={colorMode === 'dark' ? "teal.400" : "teal.500"}
+                      _hover={{
+                        bg: colorMode === 'dark' ? "rgba(45, 212, 191, 0.1)" : "rgba(45, 212, 191, 0.08)",
+                        borderColor: colorMode === 'dark' ? "teal.300" : "teal.400"
+                      }}
+                    >
+                      <Box display="inline-flex" mr={2} alignItems="center">
+                        <FileText size={14} />
+                      </Box>
+                      Add Chapter
+                    </Button>
+                  </Box>
+                </Flex>
+              )}
+            </Flex>
+          </>
+        ) : (
+          <Flex 
+            justify="center" 
+            align="center" 
+            flex={1} 
+            direction="column" 
+            gap={8}
+            bg={colors.contentBgColor}
+            p={10}
+            backgroundImage={elementStyles.editorGradient}
+          >
+            <Box 
+              position="relative" 
+              mb={4}
+            >
+              <Box 
+                position="absolute" 
+                width="150px" 
+                height="150px" 
+                top="-40px" 
+                left="-30px" 
+                bgGradient="radial(teal.900, transparent 70%)" 
+                opacity="0.4" 
+                filter="blur(30px)" 
+                zIndex="1"
+              />
+              <Heading 
+                size="xl" 
+                mb={2}
+                bgGradient={colors.titleGradient}
+                bgClip="text"
+                fontWeight="extrabold"
+                position="relative"
+                zIndex="2"
+              >
+                Welcome to Wryterio
+              </Heading>
+            </Box>
+            <Text fontSize="lg" mb={6} maxW="600px" textAlign="center" color={colors.mutedTextColor}>
+              Create a new book to get started with your writing journey. Your work will be saved automatically in your browser.
+            </Text>
+            <Button 
+              size="lg"
+              onClick={createNewBook}
+              px={10}
+              py={7}
+              fontSize="md"
+              fontWeight="medium"
+              borderRadius="md"
+              borderWidth="2px"
+              borderColor={colors.primaryButtonBorder}
+              bg={colors.primaryButtonBg}
+              color={colors.headingColor}
+              _hover={{ 
+                ...animations.buttonHover,
+                boxShadow: elementStyles.buttonShadow,
+                bg: colors.primaryButtonHoverBg,
+                borderColor: colors.primaryButtonHoverBorder
+              }}
+              transition="all 0.2s"
+              boxShadow={elementStyles.boxShadowLg}
+              position="relative"
+              overflow="hidden"
+              _before={{
+                content: '""',
+                position: 'absolute',
+                top: '0',
+                left: '0',
+                width: '100%',
+                height: '100%',
+                bgGradient: 'linear(to-r, transparent, rgba(255, 255, 255, 0.1), transparent)',
+                transform: 'translateX(-100%)',
+              }}
+              _active={{
+                ...animations.buttonActive,
+                bg: colors.primaryButtonActiveBg,
+              }}
+            >
+              <Box display="inline-flex" mr={2} alignItems="center">
+                <BookOpen size={18} />
+              </Box>
+              Create Your First Book
+            </Button>
+          </Flex>
+        )}
+      </Flex>
+    </Flex>
+  );
+} 
