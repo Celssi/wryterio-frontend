@@ -226,7 +226,7 @@ export const animations = {
 };
 
 // Export theme object with both variants
-export default {
+const themeConfig = {
   colors: darkColors,
   elementStyles: darkElementStyles,
   animations,
@@ -239,3 +239,5 @@ export default {
     elementStyles: darkElementStyles,
   },
 };
+
+export default themeConfig;

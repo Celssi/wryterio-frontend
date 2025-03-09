@@ -4,7 +4,7 @@ import {useEffect, useState, useRef} from 'react';
 import {Badge, Box, Button, Flex, Heading, Input, Text, Textarea, VStack, Dialog, Portal} from '@chakra-ui/react';
 import Link from 'next/link';
 import {v4 as uuidv4} from 'uuid';
-import {BookMarked, BookOpen, FileText, Home, PenLine, Plus, ChevronRight, Trash2, AlertTriangle, Menu, X} from 'lucide-react';
+import {BookMarked, BookOpen, FileText, PenLine, Plus, ChevronRight, Trash2, AlertTriangle, Menu, X} from 'lucide-react';
 import {useThemeValues, useColorMode} from '@/components/ui/color-mode';
 import {toaster} from '@/components/ui/toaster';
 import {ColorModeButton} from '@/components/ui/color-mode';
@@ -1165,7 +1165,7 @@ export default function EditorPage() {
                 <Box px={6} py={5}>
                   <Dialog.Body p={0} mb={5}>
                     <Text fontWeight="medium" fontSize="md">
-                      Are you sure you want to delete "{bookToDelete?.title}"? This action cannot be undone.
+                      Are you sure you want to delete &quot;{bookToDelete?.title}&quot;? This action cannot be undone.
                     </Text>
                     <Text mt={3} fontSize="sm" color={colors.mutedTextColor}>
                       All chapters within this book will be permanently deleted.
@@ -1257,7 +1257,7 @@ export default function EditorPage() {
               </Dialog.Header>
               <Dialog.Body py={4}>
                 <Text>
-                  Are you sure you want to delete "{chapterToDelete?.title}"? This action cannot be undone.
+                  Are you sure you want to delete &quot;{chapterToDelete?.title}&quot;? This action cannot be undone.
                 </Text>
                 <Text mt={2} fontSize="sm" color={colors.mutedTextColor}>
                   All content within this chapter will be permanently deleted.

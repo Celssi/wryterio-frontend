@@ -9,7 +9,7 @@ interface FutureFeatureProps {
 }
 
 export function FutureFeature({ children, icon }: FutureFeatureProps) {
-  const { colors, elementStyles } = useThemeValues();
+  const { colors } = useThemeValues();
   
   // Choose the icon
   const renderIcon = () => {
