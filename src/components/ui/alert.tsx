@@ -174,7 +174,7 @@ export const AlertProvider = ({ children }: { children: ReactNode }) => {
           right="24px"
           zIndex={9999}
           maxWidth="sm"
-          width="auto"
+          width="full"
         >
           {alerts.map(alert => (
             <AlertItem key={alert.id} alert={alert} onDismiss={dismissAlert} />
