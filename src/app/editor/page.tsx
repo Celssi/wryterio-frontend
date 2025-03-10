@@ -110,13 +110,11 @@ const EditorPage = observer(() => {
         // If clicking on an expanded book, collapse it
         return {
           ...prev,
-          [bookId]: false
+          [bookId]: false,
         };
       } else {
         // Collapse all books and expand only the clicked one
-        return Object.fromEntries(
-          books.map(book => [book.id, book.id === bookId])
-        );
+        return Object.fromEntries(books.map(book => [book.id, book.id === bookId]));
       }
     });
   };
@@ -132,10 +130,7 @@ const EditorPage = observer(() => {
   const switchBook = (bookId: string) => {
     bookStore.selectBook(bookId);
     // Always expand the selected book and collapse others
-    setExpandedBooks(
-      Object.fromEntries(books.map(book => [book.id, book.id === bookId]))
-    );
-    closeSidebarOnMobile();
+    setExpandedBooks(Object.fromEntries(books.map(book => [book.id, book.id === bookId])));
   };
 
   const switchChapter = (chapterId: string) => {
