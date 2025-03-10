@@ -29,7 +29,9 @@ export default function Home() {
         <Box position="absolute" top="4" right="4" zIndex="5">
           <ColorModeButton
             size="md"
-            boxShadow={isDark ? '0 2px 10px rgba(0, 0, 0, 0.3)' : '0 2px 10px rgba(100, 150, 200, 0.15)'}
+            boxShadow={
+              isDark ? '0 2px 10px rgba(0, 0, 0, 0.3)' : '0 2px 10px rgba(100, 150, 200, 0.15)'
+            }
           />
         </Box>
 

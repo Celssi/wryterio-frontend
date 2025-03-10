@@ -5,7 +5,7 @@
  * Any color changes should be made here to ensure consistency across all pages.
  */
 
-import { ThemeAnimations, ThemeColors, ThemeConfig, ThemeElementStyles } from '@/types';
+import { ThemeAnimations, ThemeColors, ThemeConfig, ThemeElementStyles } from '@/models/theme';
 
 // Animation definitions (shared between themes)
 export const animations: ThemeAnimations = {
@@ -232,7 +232,7 @@ const themeConfig: ThemeConfig = {
   colors: darkColors,
   elementStyles: darkElementStyles,
   animations,
-  
+
   // Theme variants
   light: {
     colors: lightColors,

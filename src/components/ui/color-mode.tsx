@@ -31,10 +31,10 @@ export function useColorMode() {
 // Hook to get theme values based on color mode
 export function useThemeValues() {
   const { colorMode, mounted } = useColorMode();
-  
+
   // Use the appropriate theme based on color mode
   const themeValues = colorMode === 'dark' ? theme.dark : theme.light;
-  
+
   return {
     colors: mounted ? themeValues.colors : theme.colors,
     elementStyles: mounted ? themeValues.elementStyles : theme.elementStyles,
@@ -73,7 +73,7 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       variant="outline"
       size="sm"
-      minWidth={{ base: "unset", md: "100px" }}
+      minWidth={{ base: 'unset', md: '100px' }}
       px={{ base: 3, md: 4 }}
       py={2}
       borderRadius="md"
@@ -102,12 +102,7 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {isDark ? <Sun size={16} /> : <Moon size={16} />}
       </Box>
-      <Text
-        fontSize="sm"
-        fontWeight="medium"
-        whiteSpace="nowrap"
-        color={styles.textColor}
-      >
+      <Text fontSize="sm" fontWeight="medium" whiteSpace="nowrap" color={styles.textColor}>
         {isDark ? 'Light' : 'Dark'}
       </Text>
     </Button>

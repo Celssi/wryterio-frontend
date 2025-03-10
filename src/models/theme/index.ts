@@ -1,39 +1,57 @@
 /**
- * Common Types and Interfaces for Wryterio
+ * Theme Models
  *
- * This file contains shared types used across the application
+ * This file contains models related to theming and styling.
  */
 
-import { ReactNode } from 'react';
-
+/**
+ * Color definitions for a theme
+ */
 export interface ThemeColors {
+  // Background colors
   bgColor: string;
   contentBgColor: string;
   editorBgColor: string;
   sidebarBg: string;
   headerBg: string;
   subHeaderBg: string;
+
+  // Border colors
   borderColor: string;
+
+  // Input fields
   inputBg: string;
   textareaHoverBg: string;
   inputBorderColor: string;
   inputFocusBorderColor: string;
+
+  // Accent colors
   accentColor: string;
   accentHoverColor: string;
   accentActiveColor: string;
   secondaryAccent: string;
   secondaryAccentHover: string;
+
+  // Text colors
   headingColor: string;
   textColor: string;
   mutedTextColor: string;
+
+  // States
   activeItemBg: string;
   activeItemHoverBg: string;
   inactiveItemHoverBg: string;
+
+  // Gradients
   titleGradient: string;
   accentGradient: string;
   activeIndicatorGradient: string;
   chapterIndicatorGradient: string;
+
+  // Icon colors
   iconColor: string;
+
+  // Button colors
   primaryButtonBg: string;
   primaryButtonHoverBg: string;
   primaryButtonActiveBg: string;
@@ -41,11 +59,17 @@ export interface ThemeColors {
   primaryButtonHoverBorder: string;
 }
 
+/**
+ * Element style definitions for a theme
+ */
 export interface ThemeElementStyles {
+  // Gradients
   backgroundGradient: string;
   headerGradient: string;
   sidebarGradient: string;
   editorGradient: string;
+
+  // Shadows
   buttonShadow: string;
   boxShadowSm: string;
   boxShadowMd: string;
@@ -53,6 +77,8 @@ export interface ThemeElementStyles {
   boxShadowXl: string;
   boxShadow2xl: string;
   editorShadow: string;
+
+  // Effects
   accentGlow: {
     position: string;
     top: string;
@@ -77,6 +103,9 @@ export interface ThemeElementStyles {
   };
 }
 
+/**
+ * Animation definitions
+ */
 export interface ThemeAnimations {
   buttonHover: {
     transform: string;
@@ -87,10 +116,16 @@ export interface ThemeAnimations {
   };
 }
 
+/**
+ * Complete theme configuration
+ */
 export interface ThemeConfig {
+  // Default theme (used for SSR)
   colors: ThemeColors;
   elementStyles: ThemeElementStyles;
   animations: ThemeAnimations;
+
+  // Theme variants
   light: {
     colors: ThemeColors;
     elementStyles: ThemeElementStyles;
@@ -100,6 +135,3 @@ export interface ThemeConfig {
     elementStyles: ThemeElementStyles;
   };
 }
-
-// Common utility types
-export type WithChildren<T = object> = T & { children: ReactNode };

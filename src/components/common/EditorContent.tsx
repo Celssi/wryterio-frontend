@@ -10,19 +10,8 @@ import {
 } from '@chakra-ui/react';
 import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
 import { BookOpen, FileText, Plus } from 'lucide-react';
+import { Book, Chapter } from '@/models/content';
 import { ReactNode } from 'react';
-
-export interface Chapter {
-  id: string;
-  title: string;
-  content: string;
-}
-
-export interface Book {
-  id: string;
-  title: string;
-  chapters: Chapter[];
-}
 
 export interface EditorContentProps extends BoxProps {
   currentBook: Book | null;
@@ -103,6 +92,7 @@ export const EditorContent = ({
 }: EditorContentProps) => {
   const { colors, elementStyles } = useThemeValues();
   const { colorMode } = useColorMode();
+  const isDark = colorMode === 'dark';
   const iconSize = useBreakpointValue({ base: 12, md: 14 }) as number;
 
   if (!currentBook) {
@@ -284,7 +274,7 @@ export const EditorContent = ({
                 px={4}
               >
                 <Box
-                  bg={colorMode === 'dark' ? 'rgba(15, 23, 30, 0.7)' : 'rgba(255, 255, 255, 0.9)'}
+                  bg={isDark ? 'rgba(15, 23, 30, 0.7)' : 'rgba(255, 255, 255, 0.9)'}
                   borderWidth="1px"
                   borderColor={colors.inputBorderColor}
                   borderRadius="md"
@@ -301,10 +291,9 @@ export const EditorContent = ({
                     left: 0,
                     right: 0,
                     height: '8px',
-                    bgGradient:
-                      colorMode === 'dark'
-                        ? 'linear(to-r, rgba(45, 55, 72, 0.3), rgba(45, 55, 72, 0.2), rgba(45, 55, 72, 0.3))'
-                        : 'linear(to-r, rgba(226, 232, 240, 0.5), rgba(203, 213, 224, 0.3), rgba(226, 232, 240, 0.5))',
+                    bgGradient: isDark
+                      ? 'linear(to-r, rgba(45, 55, 72, 0.3), rgba(45, 55, 72, 0.2), rgba(45, 55, 72, 0.3))'
+                      : 'linear(to-r, rgba(226, 232, 240, 0.5), rgba(203, 213, 224, 0.3), rgba(226, 232, 240, 0.5))',
                   }}
                 >
                   <Textarea
@@ -321,16 +310,16 @@ export const EditorContent = ({
                     _focus={{ boxShadow: 'none' }}
                     bg="transparent"
                     borderRadius="md"
-                    color={colorMode === 'dark' ? colors.textColor : 'gray.800'}
+                    color={isDark ? colors.textColor : 'gray.800'}
                     fontFamily="Georgia, serif"
                     letterSpacing="0.01em"
                     background={
-                      colorMode === 'dark'
+                      isDark
                         ? 'linear-gradient(transparent 98%, rgba(255, 255, 255, 0.08) 100%)'
                         : 'linear-gradient(transparent 98%, rgba(0, 0, 0, 0.05) 100%)'
                     }
                     _placeholder={{
-                      color: colorMode === 'dark' ? 'gray.500' : 'gray.400',
+                      color: isDark ? 'gray.500' : 'gray.400',
                     }}
                   />
                 </Box>
@@ -377,11 +366,11 @@ export const EditorContent = ({
                 borderRadius="full"
                 px={6}
                 fontWeight="medium"
-                color={colorMode === 'dark' ? 'teal.200' : 'teal.600'}
-                borderColor={colorMode === 'dark' ? 'teal.400' : 'teal.500'}
+                color={isDark ? 'teal.200' : 'teal.600'}
+                borderColor={isDark ? 'teal.400' : 'teal.500'}
                 _hover={{
-                  bg: colorMode === 'dark' ? 'rgba(45, 212, 191, 0.1)' : 'rgba(45, 212, 191, 0.08)',
-                  borderColor: colorMode === 'dark' ? 'teal.300' : 'teal.400',
+                  bg: isDark ? 'rgba(45, 212, 191, 0.1)' : 'rgba(45, 212, 191, 0.08)',
+                  borderColor: isDark ? 'teal.300' : 'teal.400',
                 }}
                 title="Add Chapter"
               >

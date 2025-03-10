@@ -5,20 +5,7 @@ import { createContext, ReactNode, useContext, useState } from 'react';
 import { AlertCircle, AlertTriangle, CheckCircle, Info } from 'lucide-react';
 import { useColorMode } from './color-mode';
 import { keyframes } from '@emotion/react';
-
-type AlertType = 'success' | 'error' | 'warning' | 'info';
-
-interface AlertData {
-  id: string;
-  message: string;
-  type: AlertType;
-  title?: string;
-  duration?: number;
-}
-
-interface AlertContextType {
-  showAlert: (message: string, type?: AlertType, title?: string, duration?: number) => void;
-}
+import { AlertContextType, AlertData, AlertType } from '@/models/alert';
 
 const AlertContext = createContext<AlertContextType | undefined>(undefined);
 

@@ -4,7 +4,7 @@ import React from 'react';
 import { ChakraProvider, defaultSystem } from '@chakra-ui/react';
 import { ThemeProvider as NextThemeProvider } from 'next-themes';
 import { AlertProvider } from './alert';
-import { WithChildren } from '@/types';
+import { WithChildren } from '@/models/common';
 
 /**
  * Main application provider component
@@ -23,9 +23,7 @@ export function Provider({ children }: WithChildren) {
       storageKey="theme"
     >
       <ChakraProvider value={defaultSystem}>
-        <AlertProvider>
-          {children}
-        </AlertProvider>
+        <AlertProvider>{children}</AlertProvider>
       </ChakraProvider>
     </NextThemeProvider>
   );

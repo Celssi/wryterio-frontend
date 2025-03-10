@@ -9,15 +9,14 @@ import { useAlert } from '@/components/ui/alert';
 
 // Import our new components
 import {
-  Book,
   BookItem,
-  Chapter,
   ChapterItem,
   ConfirmationDialog,
   EditorContent,
   Header,
   Sidebar,
 } from '@/components/common';
+import { Book, Chapter } from '@/models';
 
 export default function EditorPage() {
   // Type imports and state setup
