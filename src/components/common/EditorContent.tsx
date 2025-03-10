@@ -10,17 +10,9 @@ import {
 } from '@chakra-ui/react';
 import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
 import { BookOpen, FileText, Plus } from 'lucide-react';
-import { Book, Chapter } from '@/models/content';
 import { ReactNode } from 'react';
-
-export interface EditorContentProps extends BoxProps {
-  currentBook: Book | null;
-  currentChapter: Chapter | null;
-  onUpdateBookTitle: (title: string) => void;
-  onUpdateChapterTitle: (title: string) => void;
-  onUpdateChapterContent: (content: string) => void;
-  onCreateNewChapter: () => void;
-}
+import { observer } from 'mobx-react-lite';
+import { useBookStore } from '@/stores';
 
 // Reusable styled components
 const EmptyStateContainer = (props: BoxProps) => {
@@ -51,14 +43,15 @@ const GlowEffect = ({
   return (
     <Box
       position="absolute"
-      width="150px"
-      height="150px"
       top={top}
       left={left}
+      w="150px"
+      h="150px"
+      borderRadius="full"
       bgGradient="radial(teal.900, transparent 70%)"
-      opacity="0.4"
-      filter="blur(30px)"
-      zIndex="1"
+      filter="blur(40px)"
+      opacity={0.5}
+      zIndex={0}
     />
   );
 };
@@ -68,32 +61,55 @@ const GradientTitle = ({ children }: { children: ReactNode }) => {
 
   return (
     <Text
-      fontSize="3xl"
-      mb={4}
+      fontSize={{ base: '2xl', md: '3xl' }}
+      fontWeight="bold"
       bgGradient={colors.titleGradient}
       bgClip="text"
-      fontWeight="extrabold"
+      textAlign="center"
       position="relative"
-      zIndex="2"
+      zIndex={1}
+      letterSpacing="tight"
     >
       {children}
     </Text>
   );
 };
 
-export const EditorContent = ({
-  currentBook,
-  currentChapter,
-  onUpdateBookTitle,
-  onUpdateChapterTitle,
-  onUpdateChapterContent,
-  onCreateNewChapter,
-  ...props
-}: EditorContentProps) => {
+export const EditorContent = observer(({ ...props }: BoxProps) => {
+  // Use the bookStore directly
+  const bookStore = useBookStore();
+  const { currentBook, currentChapter } = bookStore;
+
   const { colors, elementStyles } = useThemeValues();
   const { colorMode } = useColorMode();
   const isDark = colorMode === 'dark';
   const iconSize = useBreakpointValue({ base: 12, md: 14 }) as number;
+
+  // Handle book title update
+  const handleBookTitleUpdate = (title: string) => {
+    bookStore.updateBookTitle(title);
+  };
+
+  // Handle chapter title update
+  const handleChapterTitleUpdate = (title: string) => {
+    if (currentChapter) {
+      bookStore.updateChapterTitle(currentChapter.id, title);
+    }
+  };
+
+  // Handle chapter content update
+  const handleChapterContentUpdate = (content: string) => {
+    if (currentChapter) {
+      bookStore.updateChapterContent(currentChapter.id, content);
+    }
+  };
+
+  // Create new chapter
+  const handleCreateNewChapter = () => {
+    if (currentBook) {
+      bookStore.addChapter(`Chapter ${currentBook.chapters.length + 1}`);
+    }
+  };
 
   if (!currentBook) {
     // Render empty state when no book is selected
@@ -126,7 +142,6 @@ export const EditorContent = ({
       h="100%"
       {...props}
     >
-      {/* Book header with title and new chapter button */}
       <Flex
         px={{ base: 2, md: 6 }}
         py={{ base: 2, md: 4 }}
@@ -145,7 +160,7 @@ export const EditorContent = ({
             </Box>
             <Input
               value={currentBook.title}
-              onChange={e => onUpdateBookTitle(e.target.value)}
+              onChange={e => handleBookTitleUpdate(e.target.value)}
               fontWeight="bold"
               fontSize="lg"
               placeholder="Book title"
@@ -187,7 +202,7 @@ export const EditorContent = ({
           _hover={{
             bg: colors.primaryButtonHoverBg,
           }}
-          onClick={onCreateNewChapter}
+          onClick={handleCreateNewChapter}
           py={{ base: 1, md: 1.5 }}
           px={{ base: 2, md: 3 }}
           fontWeight="medium"
@@ -226,7 +241,7 @@ export const EditorContent = ({
                 </Box>
                 <Input
                   value={currentChapter.title}
-                  onChange={e => onUpdateChapterTitle(e.target.value)}
+                  onChange={e => handleChapterTitleUpdate(e.target.value)}
                   placeholder="Chapter title"
                   fontWeight="semibold"
                   fontSize="md"
@@ -298,7 +313,7 @@ export const EditorContent = ({
                 >
                   <Textarea
                     value={currentChapter.content}
-                    onChange={e => onUpdateChapterContent(e.target.value)}
+                    onChange={e => handleChapterContentUpdate(e.target.value)}
                     placeholder="Start writing your chapter here..."
                     size="lg"
                     resize="none"
@@ -359,7 +374,7 @@ export const EditorContent = ({
                 Create a new chapter to get started with your writing.
               </Text>
               <ChakraButton
-                onClick={onCreateNewChapter}
+                onClick={handleCreateNewChapter}
                 size="sm"
                 colorScheme="teal"
                 variant="outline"
@@ -383,4 +398,4 @@ export const EditorContent = ({
       </Box>
     </Box>
   );
-};
+});

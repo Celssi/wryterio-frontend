@@ -148,7 +148,6 @@ export const BookItem = ({
         </Flex>
       </Button>
 
-      {/* Collapsible chapters */}
       {isExpanded && (
         <Box
           pl={{ base: 1, md: 6 }}

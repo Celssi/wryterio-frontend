@@ -42,14 +42,12 @@ export const Header = ({
           alignItems="center"
           mb={isCompact ? 4 : 6}
         >
-          {/* Title */}
           <Box flexGrow={1} textAlign="center">
             <TitleLink title={title} titleLink={titleLink} isCompact={isCompact} />
           </Box>
         </Flex>
       )}
 
-      {/* Tagline for split layout - only shown if not in centered layout */}
       <Tagline visible={showTagline && !isCompact && !isCentered} subtitle={subtitle} />
     </Box>
   );

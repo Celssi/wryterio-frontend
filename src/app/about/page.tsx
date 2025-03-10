@@ -32,7 +32,6 @@ export default function AboutPage() {
           />
         </Box>
 
-        {/* Header Section */}
         <Header
           layout="centered"
           title="About Wryterio"
@@ -41,7 +40,6 @@ export default function AboutPage() {
           mb={16}
         />
 
-        {/* Mission Section */}
         <Box
           mb={12}
           bg={colors.contentBgColor}
@@ -70,10 +68,8 @@ export default function AboutPage() {
           </Text>
         </Box>
 
-        {/* Key Features Section */}
         <KeyFeaturesSection />
 
-        {/* Future Plans Section */}
         <Box
           mb={12}
           bg={colors.contentBgColor}
@@ -114,7 +110,6 @@ export default function AboutPage() {
           </SimpleGrid>
         </Box>
 
-        {/* Action Buttons */}
         <Flex gap={{ base: 2, md: 8 }} justify="center">
           <Link href="/editor" passHref>
             <Button variant="primary" size="lg">

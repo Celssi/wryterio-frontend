@@ -5,6 +5,7 @@ import { ChakraProvider, defaultSystem } from '@chakra-ui/react';
 import { ThemeProvider as NextThemeProvider } from 'next-themes';
 import { AlertProvider } from './alert';
 import { WithChildren } from '@/models/common';
+import { StoreProvider } from '../StoreProvider';
 
 /**
  * Main application provider component
@@ -12,6 +13,7 @@ import { WithChildren } from '@/models/common';
  * - Next-themes for theme management
  * - ChakraUI for UI components
  * - Alert provider for toast notifications
+ * - MobX store provider for state management
  */
 export function Provider({ children }: WithChildren) {
   return (
@@ -23,7 +25,9 @@ export function Provider({ children }: WithChildren) {
       storageKey="theme"
     >
       <ChakraProvider value={defaultSystem}>
-        <AlertProvider>{children}</AlertProvider>
+        <StoreProvider>
+          <AlertProvider>{children}</AlertProvider>
+        </StoreProvider>
       </ChakraProvider>
     </NextThemeProvider>
   );

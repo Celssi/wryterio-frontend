@@ -6,7 +6,6 @@ import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import theme from '@/theme/colors';
 
-// Custom hook to use color mode
 export function useColorMode() {
   const [mounted, setMounted] = useState(false);
   const { resolvedTheme, theme: nextTheme, setTheme } = useTheme();
@@ -28,11 +27,9 @@ export function useColorMode() {
   return { colorMode, toggleColorMode, mounted };
 }
 
-// Hook to get theme values based on color mode
 export function useThemeValues() {
   const { colorMode, mounted } = useColorMode();
 
-  // Use the appropriate theme based on color mode
   const themeValues = colorMode === 'dark' ? theme.dark : theme.light;
 
   return {
@@ -42,7 +39,6 @@ export function useThemeValues() {
   };
 }
 
-// Color mode toggle button
 export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
   const { colorMode, toggleColorMode, mounted } = useColorMode();
   const isDark = colorMode === 'dark';
@@ -56,7 +52,6 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
     );
   }
 
-  // Define theme-dependent styles
   const styles = {
     borderColor: isDark ? 'teal.600' : 'teal.500',
     hoverBorderColor: isDark ? 'teal.500' : 'teal.400',

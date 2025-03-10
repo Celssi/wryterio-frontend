@@ -2,10 +2,11 @@
 
 import { RefObject, useEffect, useRef, useState } from 'react';
 import { Badge, Box, Button as ChakraButton, Flex, Text, VStack } from '@chakra-ui/react';
-import { v4 as uuidv4 } from 'uuid';
 import { BookOpen, FileText, Menu, Plus } from 'lucide-react';
 import { ColorModeButton, useColorMode, useThemeValues } from '@/components/ui/color-mode';
 import { useAlert } from '@/components/ui/alert';
+import { observer } from 'mobx-react-lite';
+import { useBookStore } from '@/stores';
 
 // Import our new components
 import {
@@ -18,226 +19,92 @@ import {
 } from '@/components/common';
 import { Book, Chapter } from '@/models';
 
-export default function EditorPage() {
-  // Type imports and state setup
-  const [books, setBooks] = useState<Book[]>([]);
-  const [currentBook, setCurrentBook] = useState<Book | null>(null);
-  const [currentChapter, setCurrentChapter] = useState<Chapter | null>(null);
+const EditorPage = observer(() => {
+  const bookStore = useBookStore();
+  const { books, currentBook, currentChapter } = bookStore;
+
   const { colors, elementStyles, animations } = useThemeValues();
   const { colorMode } = useColorMode();
   const { showAlert } = useAlert();
 
-  // State for tracking expanded books
   const [expandedBooks, setExpandedBooks] = useState<Record<string, boolean>>({});
 
-  // State for mobile sidebar
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  // State for delete dialogs
   const [isDeleteBookDialogOpen, setIsDeleteBookDialogOpen] = useState(false);
   const [isDeleteChapterDialogOpen, setIsDeleteChapterDialogOpen] = useState(false);
   const [bookToDelete, setBookToDelete] = useState<Book | null>(null);
   const [chapterToDelete, setChapterToDelete] = useState<Chapter | null>(null);
 
-  // Create a mutable ref as HTMLButtonElement
   const cancelRef = useRef<HTMLButtonElement>(null);
 
-  // Toggle sidebar function
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
   };
 
-  // Close sidebar on mobile when switching chapters only (for better UX)
   const closeSidebarOnMobile = () => {
     if (window.innerWidth < 768) {
       setIsSidebarOpen(false);
     }
   };
 
-  // Function stubs for the updated component
   const confirmDeleteChapter = (chapter: Chapter) => {
     setChapterToDelete(chapter);
     setIsDeleteChapterDialogOpen(true);
   };
 
   const handleDeleteChapter = () => {
-    if (!chapterToDelete || !currentBook) return;
+    if (!chapterToDelete) return;
 
-    // Remove the chapter from the book
-    const updatedChapters = currentBook.chapters.filter(c => c.id !== chapterToDelete.id);
-
-    // Update the book with the filtered chapters
-    const updatedBooks = books.map(book => {
-      if (book.id === currentBook.id) {
-        return {
-          ...book,
-          chapters: updatedChapters,
-        };
-      }
-      return book;
-    });
-
-    setBooks(updatedBooks);
-
-    // Update currentBook reference
-    const updatedCurrentBook = {
-      ...currentBook,
-      chapters: updatedChapters,
-    };
-    setCurrentBook(updatedCurrentBook);
-
-    // If the deleted chapter was the current one, switch to the first chapter
-    if (currentChapter && currentChapter.id === chapterToDelete.id) {
-      if (updatedChapters.length > 0) {
-        setCurrentChapter(updatedChapters[0]);
-      } else {
-        setCurrentChapter(null);
-      }
-    }
+    bookStore.deleteChapter(chapterToDelete.id);
 
     showToast('Success!', 'Chapter deleted successfully', 'success');
     setIsDeleteChapterDialogOpen(false);
   };
 
   const createNewChapter = (bookId: string) => {
-    if (!currentBook) return;
-
-    // Find the right book (in case we're adding to a non-current book)
-    const targetBook = books.find(b => b.id === bookId) || currentBook;
-
-    // Create a new chapter
-    const newChapter: Chapter = {
-      id: uuidv4(),
-      title: `Chapter ${targetBook.chapters.length + 1}`,
-      content: '',
-    };
-
-    // Add the chapter to the book
-    const updatedBooks = books.map(book => {
-      if (book.id === targetBook.id) {
-        return {
-          ...book,
-          chapters: [...book.chapters, newChapter],
-        };
-      }
-      return book;
-    });
-
-    setBooks(updatedBooks);
-
-    // If updating the current book, also update currentBook reference
-    if (targetBook.id === currentBook.id) {
-      const updatedCurrentBook = {
-        ...currentBook,
-        chapters: [...currentBook.chapters, newChapter],
-      };
-      setCurrentBook(updatedCurrentBook);
-      setCurrentChapter(newChapter);
+    if (currentBook?.id !== bookId) {
+      bookStore.selectBook(bookId);
     }
 
+    bookStore.addChapter(
+      `Chapter ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`
+    );
+
     showToast('Success!', 'Chapter created successfully', 'success');
+    closeSidebarOnMobile();
   };
 
   // Update book title
   const updateBookTitle = (title: string) => {
-    if (!currentBook) return;
-
-    const updatedBooks = books.map(book =>
-      book.id === currentBook.id ? { ...book, title } : book
-    );
-
-    setBooks(updatedBooks);
-    setCurrentBook({ ...currentBook, title });
+    bookStore.updateBookTitle(title);
   };
 
   // Update chapter title
   const updateChapterTitle = (title: string) => {
-    if (!currentBook || !currentChapter) return;
-
-    const updatedChapters = currentBook.chapters.map(chapter =>
-      chapter.id === currentChapter.id ? { ...chapter, title } : chapter
-    );
-
-    const updatedBook = {
-      ...currentBook,
-      chapters: updatedChapters,
-    };
-
-    const updatedBooks = books.map(book => (book.id === currentBook.id ? updatedBook : book));
-
-    setBooks(updatedBooks);
-    setCurrentBook(updatedBook);
-    setCurrentChapter({ ...currentChapter, title });
+    if (!currentChapter) return;
+    bookStore.updateChapterTitle(currentChapter.id, title);
   };
 
   // Update chapter content
   const updateChapterContent = (content: string) => {
-    if (!currentBook || !currentChapter) return;
-
-    const updatedChapters = currentBook.chapters.map(chapter =>
-      chapter.id === currentChapter.id ? { ...chapter, content } : chapter
-    );
-
-    const updatedBook = {
-      ...currentBook,
-      chapters: updatedChapters,
-    };
-
-    const updatedBooks = books.map(book => (book.id === currentBook.id ? updatedBook : book));
-
-    setBooks(updatedBooks);
-    setCurrentBook(updatedBook);
-    setCurrentChapter({ ...currentChapter, content });
+    if (!currentChapter) return;
+    bookStore.updateChapterContent(currentChapter.id, content);
   };
 
   // Load books from localStorage on component mount
   useEffect(() => {
-    const savedBooks = localStorage.getItem('wryterio_books');
-    if (savedBooks) {
-      const parsedBooks = JSON.parse(savedBooks);
-      setBooks(parsedBooks);
-
-      // Set the first book as current if available
-      if (parsedBooks.length > 0) {
-        setCurrentBook(parsedBooks[0]);
-
-        // Set the first chapter as current if available
-        if (parsedBooks[0].chapters.length > 0) {
-          setCurrentChapter(parsedBooks[0].chapters[0]);
-        }
-      }
-    }
+    bookStore.initialize();
   }, []);
-
-  // Save books to localStorage whenever they change
-  useEffect(() => {
-    if (books.length > 0) {
-      localStorage.setItem('wryterio_books', JSON.stringify(books));
-    }
-  }, [books]);
 
   // Create a new book
   const createNewBook = () => {
-    const newBook: Book = {
-      id: uuidv4(),
-      title: 'Untitled Book',
-      chapters: [
-        {
-          id: uuidv4(),
-          title: 'Chapter 1',
-          content: '',
-        },
-      ],
-    };
-
-    setBooks([...books, newBook]);
-    setCurrentBook(newBook);
-    setCurrentChapter(newBook.chapters[0]);
+    const newBook = bookStore.createBook('Untitled Book');
+    bookStore.addChapter('Chapter 1');
 
     showToast('Success!', 'Book created successfully', 'success');
     closeSidebarOnMobile();
 
-    // Auto-expand the new book
     setExpandedBooks(prev => ({
       ...prev,
       [newBook.id]: true,
@@ -252,7 +119,6 @@ export default function EditorPage() {
     }));
   };
 
-  // Show toast message
   const showToast = (
     title: string,
     message: string,
@@ -261,61 +127,26 @@ export default function EditorPage() {
     showAlert(message, type, title);
   };
 
-  // Function to switch books
   const switchBook = (bookId: string) => {
-    const book = books.find(b => b.id === bookId);
-    if (book) {
-      setCurrentBook(book);
-
-      // Set the first chapter of the book as current
-      if (book.chapters.length > 0) {
-        setCurrentChapter(book.chapters[0]);
-      } else {
-        setCurrentChapter(null);
-      }
-    }
+    bookStore.selectBook(bookId);
+    closeSidebarOnMobile();
   };
 
-  // Function to switch chapters
   const switchChapter = (chapterId: string) => {
     if (!currentBook) return;
-
-    const chapter = currentBook.chapters.find(c => c.id === chapterId);
-    if (chapter) {
-      setCurrentChapter(chapter);
-      closeSidebarOnMobile();
-    }
+    bookStore.selectChapter(chapterId);
+    closeSidebarOnMobile();
   };
 
-  // Delete book functionality - Show dialog
   const confirmDeleteBook = (book: Book) => {
     setBookToDelete(book);
     setIsDeleteBookDialogOpen(true);
   };
 
-  // Delete book - Handle confirmation
   const handleDeleteBook = () => {
     if (!bookToDelete) return;
 
-    const updatedBooks = books.filter(b => b.id !== bookToDelete.id);
-    setBooks(updatedBooks);
-
-    // If the current book is deleted, set the first book as current
-    if (currentBook && currentBook.id === bookToDelete.id) {
-      if (updatedBooks.length > 0) {
-        setCurrentBook(updatedBooks[0]);
-
-        // Set the first chapter of the new current book as current
-        if (updatedBooks[0].chapters.length > 0) {
-          setCurrentChapter(updatedBooks[0].chapters[0]);
-        } else {
-          setCurrentChapter(null);
-        }
-      } else {
-        setCurrentBook(null);
-        setCurrentChapter(null);
-      }
-    }
+    bookStore.deleteBook(bookToDelete.id);
 
     showToast('Success!', 'Book deleted successfully', 'success');
     setIsDeleteBookDialogOpen(false);
@@ -350,9 +181,7 @@ export default function EditorPage() {
         <Menu size={28} color={colorMode === 'dark' ? 'white' : 'black'} />
       </Box>
 
-      {/* Sidebar - using our new Sidebar component */}
       <Sidebar isOpen={isSidebarOpen} onClose={toggleSidebar} h="100vh">
-        {/* Sidebar header with title and theme toggle */}
         <Header variant="compact" mb={8} mt={{ base: 10, md: 0 }} layout="split" />
 
         <VStack align="stretch" gap={6} h="calc(100% - 70px)">
@@ -479,18 +308,9 @@ export default function EditorPage() {
         </VStack>
       </Sidebar>
 
-      {/* Main content area with editor */}
-      <EditorContent
-        currentBook={currentBook}
-        currentChapter={currentChapter}
-        onUpdateBookTitle={updateBookTitle}
-        onUpdateChapterTitle={updateChapterTitle}
-        onUpdateChapterContent={updateChapterContent}
-        onCreateNewChapter={() => currentBook && createNewChapter(currentBook.id)}
-        h="100vh"
-      />
+      {/* Main content area with editor - simplified props */}
+      <EditorContent h="100vh" />
 
-      {/* For TypeScript to be happy with the refs, we need to be explicit about types */}
       {isDeleteBookDialogOpen && (
         <ConfirmationDialog
           isOpen={true}
@@ -524,4 +344,6 @@ export default function EditorPage() {
       )}
     </Flex>
   );
-}
+});
+
+export default EditorPage;
