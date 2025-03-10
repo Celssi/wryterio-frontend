@@ -1,7 +1,7 @@
 import React from 'react';
-import {Box, Heading, Text, Flex} from '@chakra-ui/react';
-import {IconComponent} from './IconComponent';
-import {useThemeValues} from './color-mode';
+import { Box, Flex, Heading, Text } from '@chakra-ui/react';
+import { IconComponent } from './IconComponent';
+import { useThemeValues } from './color-mode';
 
 interface FeatureBoxProps {
   title: string;
@@ -11,11 +11,11 @@ interface FeatureBoxProps {
 
 export function FeatureBox({ title, description, iconName }: FeatureBoxProps) {
   const { colors, elementStyles } = useThemeValues();
-  
+
   return (
-    <Box 
-      p={8} 
-      borderRadius="xl" 
+    <Box
+      p={8}
+      borderRadius="xl"
       bg={colors.contentBgColor}
       boxShadow={elementStyles.boxShadowLg}
       borderWidth="1px"
@@ -46,7 +46,7 @@ export function FeatureBox({ title, description, iconName }: FeatureBoxProps) {
         borderColor: colors.secondaryAccent,
         _after: {
           opacity: 1,
-        }
+        },
       }}
     >
       <Flex
@@ -64,10 +64,10 @@ export function FeatureBox({ title, description, iconName }: FeatureBoxProps) {
       >
         <IconComponent name={iconName} />
       </Flex>
-      
-      <Heading 
-        as="h3" 
-        size="md" 
+
+      <Heading
+        as="h3"
+        size="md"
         color={colors.headingColor}
         mb={4}
         fontWeight="bold"
@@ -75,14 +75,10 @@ export function FeatureBox({ title, description, iconName }: FeatureBoxProps) {
       >
         {title}
       </Heading>
-      
-      <Text 
-        color={colors.textColor}
-        fontSize="md"
-        lineHeight="1.7"
-      >
+
+      <Text color={colors.textColor} fontSize="md" lineHeight="1.7">
         {description}
       </Text>
     </Box>
   );
-} 
+}

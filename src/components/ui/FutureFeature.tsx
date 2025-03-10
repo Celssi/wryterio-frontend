@@ -1,7 +1,7 @@
 import React from 'react';
-import {Box} from '@chakra-ui/react';
-import {BarChart, Cloud, FileText, Settings, Sparkles, Star, Users, Zap} from 'lucide-react';
-import {useThemeValues} from './color-mode';
+import { Box } from '@chakra-ui/react';
+import { BarChart, Cloud, FileText, Settings, Sparkles, Star, Users, Zap } from 'lucide-react';
+import { useThemeValues } from './color-mode';
 
 interface FutureFeatureProps {
   children: React.ReactNode;
@@ -10,7 +10,7 @@ interface FutureFeatureProps {
 
 export function FutureFeature({ children, icon }: FutureFeatureProps) {
   const { colors } = useThemeValues();
-  
+
   // Choose the icon
   const renderIcon = () => {
     switch (icon) {
@@ -32,21 +32,15 @@ export function FutureFeature({ children, icon }: FutureFeatureProps) {
         return <Zap size={16} />;
     }
   };
-  
+
   return (
-    <Box 
-      display="flex" 
-      alignItems="center" 
-      gap={2} 
-      mb={3}
-      color={colors.textColor}
-    >
-      <Box 
-        borderRadius="full" 
-        bg={`rgba(79, 209, 197, 0.1)`} 
-        p={2} 
-        display="flex" 
-        alignItems="center" 
+    <Box display="flex" alignItems="center" gap={2} mb={3} color={colors.textColor}>
+      <Box
+        borderRadius="full"
+        bg={`rgba(79, 209, 197, 0.1)`}
+        p={2}
+        display="flex"
+        alignItems="center"
         justifyContent="center"
         color={colors.iconColor}
       >
@@ -55,4 +49,4 @@ export function FutureFeature({ children, icon }: FutureFeatureProps) {
       {children}
     </Box>
   );
-} 
+}

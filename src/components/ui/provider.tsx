@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
 import React from 'react';
-import {ChakraProvider, defaultSystem} from '@chakra-ui/react';
-import {Toaster} from './toaster';
-import {ThemeProvider} from 'next-themes';
-import {ColorModeProvider} from './color-mode';
+import { ChakraProvider, defaultSystem } from '@chakra-ui/react';
+import { Toaster } from './toaster';
+import { ThemeProvider } from 'next-themes';
+import { ColorModeProvider } from './color-mode';
 
 export function Provider({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider 
-      attribute="class" 
-      defaultTheme="system" 
-      enableSystem 
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
       disableTransitionOnChange
       storageKey="theme"
     >
@@ -23,4 +23,4 @@ export function Provider({ children }: { children: React.ReactNode }) {
       </ColorModeProvider>
     </ThemeProvider>
   );
-} 
+}

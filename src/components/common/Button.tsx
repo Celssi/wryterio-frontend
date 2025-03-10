@@ -1,6 +1,5 @@
 import { Button as ChakraButton, ButtonProps as ChakraButtonProps } from '@chakra-ui/react';
-import { useColorMode } from '@/components/ui/color-mode';
-import { useThemeValues } from '@/components/ui/color-mode';
+import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
 import { ReactNode } from 'react';
 
 export interface ButtonProps extends Omit<ChakraButtonProps, 'variant'> {
@@ -11,7 +10,7 @@ export interface ButtonProps extends Omit<ChakraButtonProps, 'variant'> {
 export const Button = ({ variant = 'primary', children, ...props }: ButtonProps) => {
   const { colorMode } = useColorMode();
   const { colors, elementStyles, animations } = useThemeValues();
-  
+
   // Base button properties
   const baseProps = {
     size: props.size || 'md',
@@ -26,7 +25,7 @@ export const Button = ({ variant = 'primary', children, ...props }: ButtonProps)
     },
     ...props,
   };
-  
+
   // Primary button style
   if (variant === 'primary') {
     return (
@@ -38,21 +37,20 @@ export const Button = ({ variant = 'primary', children, ...props }: ButtonProps)
         color={colorMode === 'dark' ? colors.headingColor : 'white'}
         _hover={{
           transform: animations.buttonHover.transform,
-          boxShadow: colorMode === 'dark'
-            ? elementStyles.buttonShadow
-            : '0 5px 15px rgba(0, 180, 160, 0.3)',
+          boxShadow:
+            colorMode === 'dark' ? elementStyles.buttonShadow : '0 5px 15px rgba(0, 180, 160, 0.3)',
           bg: colorMode === 'dark' ? colors.primaryButtonHoverBg : 'rgba(30, 190, 180, 1)',
           borderColor: colors.primaryButtonHoverBorder,
         }}
-        boxShadow={colorMode === 'dark'
-          ? elementStyles.boxShadowLg
-          : '0 4px 12px rgba(0, 180, 160, 0.2)'}
+        boxShadow={
+          colorMode === 'dark' ? elementStyles.boxShadowLg : '0 4px 12px rgba(0, 180, 160, 0.2)'
+        }
       >
         {children}
       </ChakraButton>
     );
   }
-  
+
   // Secondary button style
   if (variant === 'secondary') {
     return (
@@ -64,15 +62,17 @@ export const Button = ({ variant = 'primary', children, ...props }: ButtonProps)
         color={colorMode === 'dark' ? colors.secondaryAccent : 'rgba(50, 120, 180, 0.9)'}
         _hover={{
           transform: animations.buttonHover.transform,
-          boxShadow: colorMode === 'dark'
-            ? elementStyles.buttonShadow
-            : '0 5px 15px rgba(100, 180, 230, 0.2)',
-          borderColor: colorMode === 'dark' ? colors.secondaryAccentHover : 'rgba(80, 160, 220, 0.9)',
+          boxShadow:
+            colorMode === 'dark'
+              ? elementStyles.buttonShadow
+              : '0 5px 15px rgba(100, 180, 230, 0.2)',
+          borderColor:
+            colorMode === 'dark' ? colors.secondaryAccentHover : 'rgba(80, 160, 220, 0.9)',
           color: colorMode === 'dark' ? colors.secondaryAccentHover : 'rgba(40, 110, 170, 1)',
         }}
-        boxShadow={colorMode === 'dark'
-          ? elementStyles.boxShadowMd
-          : '0 4px 12px rgba(100, 180, 230, 0.15)'}
+        boxShadow={
+          colorMode === 'dark' ? elementStyles.boxShadowMd : '0 4px 12px rgba(100, 180, 230, 0.15)'
+        }
         backdropFilter="blur(5px)"
         bg={colorMode === 'dark' ? 'transparent' : 'rgba(255, 255, 255, 0.3)'}
       >
@@ -80,7 +80,7 @@ export const Button = ({ variant = 'primary', children, ...props }: ButtonProps)
       </ChakraButton>
     );
   }
-  
+
   // Outline button style
   if (variant === 'outline') {
     return (
@@ -96,7 +96,7 @@ export const Button = ({ variant = 'primary', children, ...props }: ButtonProps)
       </ChakraButton>
     );
   }
-  
+
   // Ghost button style (default fallback)
   return (
     <ChakraButton
@@ -109,4 +109,4 @@ export const Button = ({ variant = 'primary', children, ...props }: ButtonProps)
       {children}
     </ChakraButton>
   );
-}; 
+};

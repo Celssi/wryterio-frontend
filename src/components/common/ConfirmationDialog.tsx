@@ -1,13 +1,5 @@
-import {
-  Box,
-  Button,
-  Dialog,
-  Portal,
-  Text,
-  Flex,
-} from '@chakra-ui/react';
-import { useColorMode } from '@/components/ui/color-mode';
-import { useThemeValues } from '@/components/ui/color-mode';
+import { Box, Button, Dialog, Flex, Portal, Text } from '@chakra-ui/react';
+import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
 import { ReactNode, RefObject } from 'react';
 import { AlertTriangle, Trash2 } from 'lucide-react';
 
@@ -31,18 +23,17 @@ export const ConfirmationDialog = ({
   title,
   message,
   confirmButtonText = 'Confirm',
-  cancelButtonText = 'Cancel',
   cancelRef,
   isDestructive = false,
   additionalMessage,
 }: ConfirmationDialogProps) => {
   const { colors, elementStyles } = useThemeValues();
   const { colorMode } = useColorMode();
-  
+
   return (
-    <Dialog.Root open={isOpen} onOpenChange={(e) => e?.open === false && onClose()}>
+    <Dialog.Root open={isOpen} onOpenChange={e => e?.open === false && onClose()}>
       <Portal>
-        <Dialog.Backdrop 
+        <Dialog.Backdrop
           bg="blackAlpha.600"
           backdropFilter="blur(4px)"
           transition="all 0.2s ease-in-out"
@@ -62,11 +53,11 @@ export const ConfirmationDialog = ({
               style={{
                 animationName: 'dialogIn',
                 animationDuration: '0.2s',
-                animationTimingFunction: 'ease-out'
+                animationTimingFunction: 'ease-out',
               }}
             >
-              <Box 
-                bg={colorMode === 'dark' ? 'red.900' : 'red.50'} 
+              <Box
+                bg={colorMode === 'dark' ? 'red.900' : 'red.50'}
                 p={4}
                 borderBottomWidth="1px"
                 borderBottomColor={colorMode === 'dark' ? 'red.800' : 'red.100'}
@@ -91,24 +82,24 @@ export const ConfirmationDialog = ({
                   </Dialog.Title>
                 </Flex>
               </Box>
-              
+
               <Box px={6} py={5}>
                 <Dialog.Body p={0} mb={5}>
                   <Flex flexDirection="column" gap={2}>
-                  <Text fontWeight="medium" fontSize="md">
-                    {message}
-                  </Text>
-                  {additionalMessage && (
-                    <Text mt={3} fontSize="sm" color={colors.mutedTextColor}>
-                      {additionalMessage}
+                    <Text fontWeight="medium" fontSize="md">
+                      {message}
                     </Text>
-                  )}
+                    {additionalMessage && (
+                      <Text mt={3} fontSize="sm" color={colors.mutedTextColor}>
+                        {additionalMessage}
+                      </Text>
+                    )}
                   </Flex>
                 </Dialog.Body>
-                
+
                 <Dialog.Footer gap={3} p={0} display="flex" justifyContent="flex-end" mt={8}>
                   <Dialog.CloseTrigger asChild>
-                    <Button 
+                    <Button
                       variant="ghost"
                       size="sm"
                       ref={cancelRef}
@@ -126,10 +117,12 @@ export const ConfirmationDialog = ({
                       top="18px"
                       right="16px"
                     >
-                      <Box as="span" fontSize="3xl" fontWeight="normal">×</Box>
+                      <Box as="span" fontSize="3xl" fontWeight="normal">
+                        ×
+                      </Box>
                     </Button>
                   </Dialog.CloseTrigger>
-                  <Button 
+                  <Button
                     colorScheme="red"
                     size="md"
                     onClick={() => {
@@ -147,14 +140,18 @@ export const ConfirmationDialog = ({
                     px={5}
                     py={2.5}
                     borderRadius="md"
-                    boxShadow={colorMode === 'dark' ? 
-                      '0 2px 10px rgba(254, 178, 178, 0.15)' : 
-                      '0 2px 10px rgba(254, 178, 178, 0.2)'}
+                    boxShadow={
+                      colorMode === 'dark'
+                        ? '0 2px 10px rgba(254, 178, 178, 0.15)'
+                        : '0 2px 10px rgba(254, 178, 178, 0.2)'
+                    }
                     bg={colorMode === 'dark' ? 'red.600' : 'red.500'}
                     border="none"
                   >
                     <Flex align="center" gap={2}>
-                      <Text as="span" color="white">{confirmButtonText}</Text>
+                      <Text as="span" color="white">
+                        {confirmButtonText}
+                      </Text>
                       {isDestructive && <Trash2 size={16} color="white" />}
                     </Flex>
                   </Button>
@@ -166,4 +163,4 @@ export const ConfirmationDialog = ({
       </Portal>
     </Dialog.Root>
   );
-}; 
+};

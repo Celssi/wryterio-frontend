@@ -8,7 +8,16 @@ import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
 import { toaster } from '@/components/ui/toaster';
 
 // Import our new components
-import { BookItem, ChapterItem, ConfirmationDialog, Header, Sidebar, EditorContent, Chapter, Book } from '@/components/common';
+import {
+  Book,
+  BookItem,
+  Chapter,
+  ChapterItem,
+  ConfirmationDialog,
+  EditorContent,
+  Header,
+  Sidebar,
+} from '@/components/common';
 
 export default function EditorPage() {
   // Type imports and state setup
@@ -132,11 +141,11 @@ export default function EditorPage() {
   // Update book title
   const updateBookTitle = (title: string) => {
     if (!currentBook) return;
-    
-    const updatedBooks = books.map(book => 
+
+    const updatedBooks = books.map(book =>
       book.id === currentBook.id ? { ...book, title } : book
     );
-    
+
     setBooks(updatedBooks);
     setCurrentBook({ ...currentBook, title });
   };
@@ -144,20 +153,18 @@ export default function EditorPage() {
   // Update chapter title
   const updateChapterTitle = (title: string) => {
     if (!currentBook || !currentChapter) return;
-    
-    const updatedChapters = currentBook.chapters.map(chapter => 
+
+    const updatedChapters = currentBook.chapters.map(chapter =>
       chapter.id === currentChapter.id ? { ...chapter, title } : chapter
     );
-    
+
     const updatedBook = {
       ...currentBook,
-      chapters: updatedChapters
+      chapters: updatedChapters,
     };
-    
-    const updatedBooks = books.map(book => 
-      book.id === currentBook.id ? updatedBook : book
-    );
-    
+
+    const updatedBooks = books.map(book => (book.id === currentBook.id ? updatedBook : book));
+
     setBooks(updatedBooks);
     setCurrentBook(updatedBook);
     setCurrentChapter({ ...currentChapter, title });
@@ -166,20 +173,18 @@ export default function EditorPage() {
   // Update chapter content
   const updateChapterContent = (content: string) => {
     if (!currentBook || !currentChapter) return;
-    
-    const updatedChapters = currentBook.chapters.map(chapter => 
+
+    const updatedChapters = currentBook.chapters.map(chapter =>
       chapter.id === currentChapter.id ? { ...chapter, content } : chapter
     );
-    
+
     const updatedBook = {
       ...currentBook,
-      chapters: updatedChapters
+      chapters: updatedChapters,
     };
-    
-    const updatedBooks = books.map(book => 
-      book.id === currentBook.id ? updatedBook : book
-    );
-    
+
+    const updatedBooks = books.map(book => (book.id === currentBook.id ? updatedBook : book));
+
     setBooks(updatedBooks);
     setCurrentBook(updatedBook);
     setCurrentChapter({ ...currentChapter, content });
@@ -488,9 +493,7 @@ export default function EditorPage() {
           onClose={() => setIsDeleteBookDialogOpen(false)}
           onConfirm={handleDeleteBook}
           title="Delete Book"
-          message={
-            `Are you sure you want to delete "${bookToDelete?.title}"? This action cannot be undone.`
-          }
+          message={`Are you sure you want to delete "${bookToDelete?.title}"? This action cannot be undone.`}
           additionalMessage="All chapters within this book will be permanently deleted."
           confirmButtonText="Delete"
           cancelRef={cancelRef as RefObject<HTMLButtonElement>}

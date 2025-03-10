@@ -1,6 +1,5 @@
 import { Container, ContainerProps } from '@chakra-ui/react';
 import { useColorMode } from '@/components/ui/color-mode';
-import { useThemeValues } from '@/components/ui/color-mode';
 import { ReactNode } from 'react';
 
 export interface ContentContainerProps extends ContainerProps {
@@ -13,9 +12,8 @@ export const ContentContainer = ({
   withBlur = true,
   ...props
 }: ContentContainerProps) => {
-  const { colors } = useThemeValues();
   const { colorMode } = useColorMode();
-  
+
   return (
     <Container
       maxW={props.maxW || 'container.xl'}
@@ -31,4 +29,4 @@ export const ContentContainer = ({
       {children}
     </Container>
   );
-}; 
+};

@@ -1,6 +1,6 @@
 declare module 'next-pwa' {
   import { NextConfig } from 'next';
-  
+
   type PWAConfig = {
     dest?: string;
     register?: boolean;
@@ -10,8 +10,8 @@ declare module 'next-pwa' {
     scope?: string;
     [key: string]: unknown;
   };
-  
+
   function withPWA(config?: PWAConfig): (nextConfig: NextConfig) => NextConfig;
-  
+
   export = withPWA;
-} 
+}

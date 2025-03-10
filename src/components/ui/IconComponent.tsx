@@ -1,7 +1,7 @@
 import React from 'react';
-import {Box} from '@chakra-ui/react';
-import {BookOpen, Cloud, Moon, PenLine, Save, Settings, Share2, Users} from 'lucide-react';
-import {useThemeValues} from './color-mode';
+import { Box } from '@chakra-ui/react';
+import { BookOpen, Cloud, Moon, PenLine, Save, Settings, Share2, Users } from 'lucide-react';
+import { useThemeValues } from './color-mode';
 
 interface IconComponentProps {
   name: string;
@@ -9,7 +9,7 @@ interface IconComponentProps {
 
 export function IconComponent({ name }: IconComponentProps) {
   const { colors } = useThemeValues();
-  
+
   return (
     <Box
       width="60px"
@@ -34,4 +34,4 @@ export function IconComponent({ name }: IconComponentProps) {
       {name === 'UsersIcon' && <Users size={24} />}
     </Box>
   );
-} 
+}

@@ -1,39 +1,34 @@
-"use client";
+'use client';
 
-import {Box, Container, Flex, Grid, SimpleGrid, Text, useBreakpointValue, Heading} from '@chakra-ui/react';
+import { Box, Flex, SimpleGrid, Text, useBreakpointValue } from '@chakra-ui/react';
 import Link from 'next/link';
-import {useThemeValues, useColorMode, ColorModeButton} from '@/components/ui/color-mode';
-import {FeatureBox} from '@/components/ui/FeatureBox';
-import {FutureFeature} from '@/components/ui/FutureFeature';
+import { ColorModeButton, useColorMode, useThemeValues } from '@/components/ui/color-mode';
+import { FutureFeature } from '@/components/ui/FutureFeature';
 import {
-  Button,
   BackgroundContainer,
+  Button,
   ContentContainer,
+  Header,
   SectionHeading,
-  Header
 } from '@/components/common';
 import { KeyFeaturesSection } from '@/components/sections';
 
 export default function AboutPage() {
-  const columnCount = useBreakpointValue({ base: 1, md: 1, lg: 3 });
   const futureFeatureColumns = useBreakpointValue({ base: 1, sm: 2, md: 3 });
-  const { colors, elementStyles, animations } = useThemeValues();
+  const { colors, elementStyles } = useThemeValues();
   const { colorMode } = useColorMode();
 
   return (
     <BackgroundContainer>
       <ContentContainer>
-        <Box 
-          position="absolute" 
-          top="4" 
-          right="4"
-          zIndex="5"
-        >
-          <ColorModeButton 
+        <Box position="absolute" top="4" right="4" zIndex="5">
+          <ColorModeButton
             size="md"
-            boxShadow={colorMode === 'dark' ? 
-              '0 2px 10px rgba(0, 0, 0, 0.3)' : 
-              '0 2px 10px rgba(100, 150, 200, 0.15)'}
+            boxShadow={
+              colorMode === 'dark'
+                ? '0 2px 10px rgba(0, 0, 0, 0.3)'
+                : '0 2px 10px rgba(100, 150, 200, 0.15)'
+            }
           />
         </Box>
 
@@ -47,61 +42,55 @@ export default function AboutPage() {
         />
 
         {/* Mission Section */}
-        <Box 
-          mb={12} 
+        <Box
+          mb={12}
           bg={colors.contentBgColor}
-          p={10} 
-          borderRadius="xl" 
-          boxShadow={elementStyles.boxShadowXl} 
-          width="100%" 
+          p={10}
+          borderRadius="xl"
+          boxShadow={elementStyles.boxShadowXl}
+          width="100%"
           position="relative"
           borderTop="4px solid"
           borderColor={colors.accentColor}
         >
-          <SectionHeading
-            color={colors.accentColor}
-            textAlign="center"
-          >
+          <SectionHeading color={colors.accentColor} textAlign="center">
             Our Mission
           </SectionHeading>
-          <Text 
-            fontSize="lg" 
-            lineHeight="tall" 
+          <Text
+            fontSize="lg"
+            lineHeight="tall"
             color={colors.textColor}
             textAlign="center"
             maxW="container.md"
             mx="auto"
           >
-            Wryterio was created with a simple goal: to provide writers with a distraction-free 
-            environment where they can focus on what matters most - writing their story. We believe 
+            Wryterio was created with a simple goal: to provide writers with a distraction-free
+            environment where they can focus on what matters most - writing their story. We believe
             that the writing process should be simple, intuitive, and enjoyable.
           </Text>
         </Box>
 
         {/* Key Features Section */}
-        <KeyFeaturesSection mb={12} />
+        <KeyFeaturesSection />
 
         {/* Future Plans Section */}
-        <Box 
-          mb={12} 
-          bg={colors.contentBgColor} 
-          p={10} 
-          borderRadius="xl" 
-          boxShadow={elementStyles.boxShadowXl} 
+        <Box
+          mb={12}
+          bg={colors.contentBgColor}
+          p={10}
+          borderRadius="xl"
+          boxShadow={elementStyles.boxShadowXl}
           width="100%"
           position="relative"
           borderTop="4px solid"
           borderColor={colors.secondaryAccent}
         >
-          <SectionHeading
-            color={colors.secondaryAccent}
-            textAlign="center"
-          >
+          <SectionHeading color={colors.secondaryAccent} textAlign="center">
             Future Plans
           </SectionHeading>
-          <Text 
-            fontSize="lg" 
-            mb={10} 
+          <Text
+            fontSize="lg"
+            mb={10}
             color={colors.textColor}
             textAlign="center"
             maxW="container.md"
@@ -109,10 +98,10 @@ export default function AboutPage() {
           >
             Wryterio is constantly evolving. We plan to add more features in the future, including:
           </Text>
-          
-          <SimpleGrid 
-            columns={futureFeatureColumns} 
-            gap={6} 
+
+          <SimpleGrid
+            columns={futureFeatureColumns}
+            gap={6}
             mt={8}
             width="100%"
             justifyItems="center"
@@ -127,21 +116,19 @@ export default function AboutPage() {
 
         {/* Action Buttons */}
         <Flex gap={{ base: 2, md: 8 }} justify="center">
-            <Link href="/editor" passHref>
-              <Button variant="primary" size="lg">
-                Start Writing
-              </Button>
-            </Link>
+          <Link href="/editor" passHref>
+            <Button variant="primary" size="lg">
+              Start Writing
+            </Button>
+          </Link>
 
-            <Link href="/" passHref>
-              <Button variant="secondary" size="lg">
-                Back to Home
-              </Button>
-            </Link>
-          </Flex>
+          <Link href="/" passHref>
+            <Button variant="secondary" size="lg">
+              Back to Home
+            </Button>
+          </Link>
+        </Flex>
       </ContentContainer>
     </BackgroundContainer>
   );
 }
-
-// Custom IconComponent using Lucide icons

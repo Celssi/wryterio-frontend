@@ -1,8 +1,7 @@
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
-import { useColorMode } from '@/components/ui/color-mode';
-import { useThemeValues } from '@/components/ui/color-mode';
+import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
 import { ReactNode } from 'react';
-import { ChevronRight, Trash2, BookMarked } from 'lucide-react';
+import { BookMarked, ChevronRight, Trash2 } from 'lucide-react';
 
 export interface BookItemProps {
   id: string;
@@ -27,11 +26,11 @@ export const BookItem = ({
 }: BookItemProps) => {
   const { colors } = useThemeValues();
   const { colorMode } = useColorMode();
-  
+
   return (
     <Box>
       <Button
-        variant={isActive ? "solid" : "ghost"}
+        variant={isActive ? 'solid' : 'ghost'}
         justifyContent="space-between"
         onClick={() => {
           onSelect(id);
@@ -45,19 +44,23 @@ export const BookItem = ({
         px={{ base: 2, md: 3 }}
         width="100%"
         borderRadius="md"
-        fontWeight={isActive ? "semibold" : "normal"}
-        bg={isActive ? 
-          (colorMode === 'dark' ? 'rgba(45, 55, 72, 0.4)' : 'rgba(226, 232, 240, 0.8)') : 
-          'transparent'
+        fontWeight={isActive ? 'semibold' : 'normal'}
+        bg={
+          isActive
+            ? colorMode === 'dark'
+              ? 'rgba(45, 55, 72, 0.4)'
+              : 'rgba(226, 232, 240, 0.8)'
+            : 'transparent'
         }
-        color={isActive ? 
-          (colorMode === 'dark' ? 'cyan.100' : 'cyan.800') : 
-          colors.textColor
-        }
-        _hover={{ 
-          bg: isActive 
-            ? (colorMode === 'dark' ? 'rgba(45, 55, 72, 0.5)' : 'rgba(226, 232, 240, 0.9)') 
-            : (colorMode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.04)'),
+        color={isActive ? (colorMode === 'dark' ? 'cyan.100' : 'cyan.800') : colors.textColor}
+        _hover={{
+          bg: isActive
+            ? colorMode === 'dark'
+              ? 'rgba(45, 55, 72, 0.5)'
+              : 'rgba(226, 232, 240, 0.9)'
+            : colorMode === 'dark'
+              ? 'rgba(255, 255, 255, 0.08)'
+              : 'rgba(0, 0, 0, 0.04)',
           transform: isActive ? 'none' : 'translateX(5px)',
         }}
         position="relative"
@@ -71,26 +74,34 @@ export const BookItem = ({
       >
         <Flex align="center" width="100%">
           {isActive && (
-            <Box 
-              position="absolute" 
-              left="0" 
-              top="25%" 
-              height="50%" 
+            <Box
+              position="absolute"
+              left="0"
+              top="25%"
+              height="50%"
               width="2px"
               bgGradient={colors.activeIndicatorGradient || 'linear(to-b, teal.200, teal.500)'}
               borderRightRadius="full"
             />
           )}
           <Box mr={2} display="inline-flex" alignItems="center" flexShrink={0}>
-            <BookMarked size={14} color={isActive 
-              ? (colorMode === 'dark' ? '#76E4F7' : '#0987A0') 
-              : (colorMode === 'dark' ? '#63b3ed' : '#3182ce')
-            } />
+            <BookMarked
+              size={14}
+              color={
+                isActive
+                  ? colorMode === 'dark'
+                    ? '#76E4F7'
+                    : '#0987A0'
+                  : colorMode === 'dark'
+                    ? '#63b3ed'
+                    : '#3182ce'
+              }
+            />
           </Box>
-          <Text 
-            maxWidth="130px" 
-            overflow="hidden" 
-            textOverflow="ellipsis" 
+          <Text
+            maxWidth="130px"
+            overflow="hidden"
+            textOverflow="ellipsis"
             whiteSpace="nowrap"
             fontSize="sm"
           >
@@ -99,8 +110,8 @@ export const BookItem = ({
         </Flex>
         <Flex>
           {onDelete && (
-            <Box 
-              onClick={(e) => {
+            <Box
+              onClick={e => {
                 e.stopPropagation();
                 onDelete(id);
               }}
@@ -108,7 +119,7 @@ export const BookItem = ({
               borderRadius="md"
               _hover={{
                 bg: colorMode === 'dark' ? 'rgba(255, 0, 0, 0.15)' : 'rgba(255, 0, 0, 0.1)',
-                color: colorMode === 'dark' ? 'red.300' : 'red.500'
+                color: colorMode === 'dark' ? 'red.300' : 'red.500',
               }}
               mr={1}
               opacity={isActive ? 0.6 : 0.3}
@@ -122,10 +133,10 @@ export const BookItem = ({
               <Trash2 size={14} />
             </Box>
           )}
-          <Box 
+          <Box
             transform={isExpanded ? 'rotate(90deg)' : 'rotate(0)'}
             transition="transform 0.2s"
-            onClick={(e) => {
+            onClick={e => {
               e.stopPropagation();
               onToggleExpand(id);
             }}
@@ -139,13 +150,18 @@ export const BookItem = ({
           </Box>
         </Flex>
       </Button>
-      
+
       {/* Collapsible chapters */}
       {isExpanded && (
-        <Box pl={{ base: 2, md: 6 }} mt={{ base: 0, md: 1 }} borderLeft="1px" borderColor={colors.borderColor}>
+        <Box
+          pl={{ base: 2, md: 6 }}
+          mt={{ base: 0, md: 1 }}
+          borderLeft="1px"
+          borderColor={colors.borderColor}
+        >
           {children}
         </Box>
       )}
     </Box>
   );
-}; 
+};
