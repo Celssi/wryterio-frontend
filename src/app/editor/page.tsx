@@ -94,18 +94,31 @@ const EditorPage = observer(() => {
     showToast(toastData.title, toastData.message, 'success');
     closeSidebarOnMobile();
 
-    setExpandedBooks(prev => ({
-      ...prev,
-      [newBook.id]: true,
-    }));
+    // Set only the new book to be expanded
+    setExpandedBooks(
+      Object.fromEntries(books.concat(newBook).map(book => [book.id, book.id === newBook.id]))
+    );
   };
 
   // Toggle book expansion
   const toggleBookExpand = (bookId: string) => {
-    setExpandedBooks(prev => ({
-      ...prev,
-      [bookId]: !prev[bookId],
-    }));
+    // If the book is already expanded, collapse it
+    // If not, collapse all others and expand this one
+    setExpandedBooks(prev => {
+      const isCurrentlyExpanded = prev[bookId];
+      if (isCurrentlyExpanded) {
+        // If clicking on an expanded book, collapse it
+        return {
+          ...prev,
+          [bookId]: false
+        };
+      } else {
+        // Collapse all books and expand only the clicked one
+        return Object.fromEntries(
+          books.map(book => [book.id, book.id === bookId])
+        );
+      }
+    });
   };
 
   const showToast = (
@@ -118,6 +131,10 @@ const EditorPage = observer(() => {
 
   const switchBook = (bookId: string) => {
     bookStore.selectBook(bookId);
+    // Always expand the selected book and collapse others
+    setExpandedBooks(
+      Object.fromEntries(books.map(book => [book.id, book.id === bookId]))
+    );
     closeSidebarOnMobile();
   };
 

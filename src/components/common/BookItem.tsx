@@ -34,9 +34,6 @@ export const BookItem = ({
         justifyContent="space-between"
         onClick={() => {
           onSelect(id);
-          if (!isExpanded) {
-            onToggleExpand(id);
-          }
         }}
         role="group"
         size="md"
