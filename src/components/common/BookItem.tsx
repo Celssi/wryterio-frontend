@@ -98,7 +98,7 @@ export const BookItem = ({
             />
           </Box>
           <Text
-            maxWidth="130px"
+            maxWidth={{ base: '100%', md: '130px' }}
             overflow="hidden"
             textOverflow="ellipsis"
             whiteSpace="nowrap"
