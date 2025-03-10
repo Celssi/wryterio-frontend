@@ -45,6 +45,7 @@ export function useThemeValues() {
 // Color mode toggle button
 export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
   const { colorMode, toggleColorMode, mounted } = useColorMode();
+  const isDark = colorMode === 'dark';
 
   // Use a simpler button during SSR to prevent hydration mismatches
   if (!mounted) {
@@ -55,11 +56,21 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
     );
   }
 
+  // Define theme-dependent styles
+  const styles = {
+    borderColor: isDark ? 'teal.600' : 'teal.500',
+    hoverBorderColor: isDark ? 'teal.500' : 'teal.400',
+    bg: isDark ? 'rgba(20, 90, 90, 0.2)' : 'rgba(129, 230, 217, 0.1)',
+    hoverBg: isDark ? 'rgba(20, 90, 90, 0.3)' : 'rgba(129, 230, 217, 0.2)',
+    iconColor: isDark ? 'yellow.300' : 'cyan.600',
+    textColor: isDark ? 'gray.100' : 'gray.700',
+  };
+
   return (
     <Button
       ref={ref}
       onClick={toggleColorMode}
-      title={colorMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       variant="outline"
       size="sm"
       minWidth={{ base: "unset", md: "100px" }}
@@ -72,11 +83,11 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
       display="flex"
       alignItems="center"
       justifyContent="center"
-      borderColor={colorMode === 'dark' ? 'teal.600' : 'teal.500'}
-      bg={colorMode === 'dark' ? 'rgba(20, 90, 90, 0.2)' : 'rgba(129, 230, 217, 0.1)'}
+      borderColor={styles.borderColor}
+      bg={styles.bg}
       _hover={{
-        borderColor: colorMode === 'dark' ? 'teal.500' : 'teal.400',
-        bg: colorMode === 'dark' ? 'rgba(20, 90, 90, 0.3)' : 'rgba(129, 230, 217, 0.2)',
+        borderColor: styles.hoverBorderColor,
+        bg: styles.hoverBg,
       }}
       _active={{
         transform: 'scale(0.98)',
@@ -87,17 +98,17 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
         display="inline-flex"
         mr={{ base: 1, md: 2 }}
         alignItems="center"
-        color={colorMode === 'dark' ? 'yellow.300' : 'cyan.600'}
+        color={styles.iconColor}
       >
-        {colorMode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+        {isDark ? <Sun size={16} /> : <Moon size={16} />}
       </Box>
       <Text
         fontSize="sm"
         fontWeight="medium"
         whiteSpace="nowrap"
-        color={colorMode === 'dark' ? 'gray.100' : 'gray.700'}
+        color={styles.textColor}
       >
-        {colorMode === 'dark' ? 'Light' : 'Dark'}
+        {isDark ? 'Light' : 'Dark'}
       </Text>
     </Button>
   );

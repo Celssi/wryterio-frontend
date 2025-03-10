@@ -1,7 +1,7 @@
 import { Provider } from '@/components/ui/provider';
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { ReactNode } from 'react';
+import { WithChildren } from '@/types';
 
 export const metadata: Metadata = {
   title: 'Wryterio - A Writing App for Authors',
@@ -61,11 +61,7 @@ const themeDetectionScript = `
   })();
 `;
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: ReactNode;
-}>) {
+export default function RootLayout({ children }: WithChildren) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>

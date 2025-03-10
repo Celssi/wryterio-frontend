@@ -2,12 +2,20 @@
 
 import React from 'react';
 import { ChakraProvider, defaultSystem } from '@chakra-ui/react';
-import { ThemeProvider } from 'next-themes';
+import { ThemeProvider as NextThemeProvider } from 'next-themes';
 import { AlertProvider } from './alert';
+import { WithChildren } from '@/types';
 
-export function Provider({ children }: { children: React.ReactNode }) {
+/**
+ * Main application provider component
+ * Wraps the application with all necessary providers:
+ * - Next-themes for theme management
+ * - ChakraUI for UI components
+ * - Alert provider for toast notifications
+ */
+export function Provider({ children }: WithChildren) {
   return (
-    <ThemeProvider
+    <NextThemeProvider
       attribute="class"
       defaultTheme="system"
       enableSystem
@@ -19,6 +27,6 @@ export function Provider({ children }: { children: React.ReactNode }) {
           {children}
         </AlertProvider>
       </ChakraProvider>
-    </ThemeProvider>
+    </NextThemeProvider>
   );
 }

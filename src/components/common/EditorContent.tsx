@@ -10,6 +10,7 @@ import {
 } from '@chakra-ui/react';
 import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
 import { BookOpen, FileText, Plus } from 'lucide-react';
+import { ReactNode } from 'react';
 
 export interface Chapter {
   id: string;
@@ -32,6 +33,65 @@ export interface EditorContentProps extends BoxProps {
   onCreateNewChapter: () => void;
 }
 
+// Reusable styled components
+const EmptyStateContainer = (props: BoxProps) => {
+  const { colors, elementStyles } = useThemeValues();
+
+  return (
+    <Box
+      flex={1}
+      bg={colors.contentBgColor}
+      p={10}
+      backgroundImage={elementStyles.editorGradient}
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
+      h="100%"
+      {...props}
+    />
+  );
+};
+
+const GlowEffect = ({
+  top = '-40px',
+  left = 'calc(50% - 75px)',
+}: {
+  top?: string;
+  left?: string;
+}) => {
+  return (
+    <Box
+      position="absolute"
+      width="150px"
+      height="150px"
+      top={top}
+      left={left}
+      bgGradient="radial(teal.900, transparent 70%)"
+      opacity="0.4"
+      filter="blur(30px)"
+      zIndex="1"
+    />
+  );
+};
+
+const GradientTitle = ({ children }: { children: ReactNode }) => {
+  const { colors } = useThemeValues();
+
+  return (
+    <Text
+      fontSize="3xl"
+      mb={4}
+      bgGradient={colors.titleGradient}
+      bgClip="text"
+      fontWeight="extrabold"
+      position="relative"
+      zIndex="2"
+    >
+      {children}
+    </Text>
+  );
+};
+
 export const EditorContent = ({
   currentBook,
   currentChapter,
@@ -48,48 +108,18 @@ export const EditorContent = ({
   if (!currentBook) {
     // Render empty state when no book is selected
     return (
-      <Box
-        flex={1}
-        bg={colors.contentBgColor}
-        p={10}
-        backgroundImage={elementStyles.editorGradient}
-        display="flex"
-        alignItems="center"
-        justifyContent="center"
-        h="100%"
-        {...props}
-      >
+      <EmptyStateContainer {...props}>
         <Box textAlign="center">
           <Box position="relative" mb={8} width="100%">
-            <Box
-              position="absolute"
-              width="150px"
-              height="150px"
-              top="-40px"
-              left="calc(50% - 75px)"
-              bgGradient="radial(teal.900, transparent 70%)"
-              opacity="0.4"
-              filter="blur(30px)"
-              zIndex="1"
-            />
-            <Text
-              fontSize="3xl"
-              mb={4}
-              bgGradient={colors.titleGradient}
-              bgClip="text"
-              fontWeight="extrabold"
-              position="relative"
-              zIndex="2"
-            >
-              Welcome to Wryterio
-            </Text>
+            <GlowEffect />
+            <GradientTitle>Welcome to Wryterio</GradientTitle>
           </Box>
           <Text fontSize="lg" mb={6} maxW="600px" textAlign="center" color={colors.mutedTextColor}>
             Create a new book to get started with your writing journey. Your work will be saved
             automatically in your browser.
           </Text>
         </Box>
-      </Box>
+      </EmptyStateContainer>
     );
   }
 

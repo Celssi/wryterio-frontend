@@ -5,8 +5,10 @@
  * Any color changes should be made here to ensure consistency across all pages.
  */
 
+import { ThemeAnimations, ThemeColors, ThemeConfig, ThemeElementStyles } from '@/types';
+
 // Animation definitions (shared between themes)
-export const animations = {
+export const animations: ThemeAnimations = {
   buttonHover: {
     transform: 'translateY(-2px)',
     transition: 'all 0.2s',
@@ -17,7 +19,7 @@ export const animations = {
 };
 
 // Dark theme colors
-export const darkColors = {
+export const darkColors: ThemeColors = {
   // Background colors
   bgColor: 'black',
   contentBgColor: '#111418', // slightly blue-tinted dark background
@@ -72,7 +74,7 @@ export const darkColors = {
 };
 
 // Light theme colors - significantly lighter
-export const lightColors = {
+export const lightColors: ThemeColors = {
   // Background colors
   bgColor: '#ffffff',
   contentBgColor: '#f8fafc', // very light blue-gray with more clarity
@@ -127,7 +129,7 @@ export const lightColors = {
 };
 
 // Dark theme element-specific styling
-export const darkElementStyles = {
+export const darkElementStyles: ThemeElementStyles = {
   // Common gradients
   backgroundGradient:
     'radial-gradient(circle at 25% 10%, rgba(10, 60, 80, 0.1) 0%, transparent 50%), radial-gradient(circle at 75% 90%, rgba(16, 70, 90, 0.08) 0%, transparent 50%)',
@@ -178,7 +180,7 @@ export const darkElementStyles = {
 };
 
 // Light theme element-specific styling
-export const lightElementStyles = {
+export const lightElementStyles: ThemeElementStyles = {
   // Common gradients - softer and more subtle
   backgroundGradient:
     'radial-gradient(circle at 25% 10%, rgba(100, 200, 230, 0.05) 0%, transparent 50%), radial-gradient(circle at 75% 90%, rgba(79, 209, 197, 0.04) 0%, transparent 50%)',
@@ -225,7 +227,7 @@ export const lightElementStyles = {
 };
 
 // Export theme object with both variants
-const themeConfig = {
+const themeConfig: ThemeConfig = {
   // Default colors (used during SSR)
   colors: darkColors,
   elementStyles: darkElementStyles,

@@ -1,9 +1,10 @@
 'use client';
 
-import { Box, CloseButton, Flex, Icon, Portal, Stack } from '@chakra-ui/react';
+import { Box, CloseButton, Flex, Icon, Portal } from '@chakra-ui/react';
 import { createContext, ReactNode, useContext, useState } from 'react';
 import { AlertCircle, AlertTriangle, CheckCircle, Info } from 'lucide-react';
 import { useColorMode } from './color-mode';
+import { keyframes } from '@emotion/react';
 
 type AlertType = 'success' | 'error' | 'warning' | 'info';
 
@@ -30,13 +31,16 @@ export const useAlert = () => {
 };
 
 // Color schemes for different alert types
-const alertStyles: Record<AlertType, {
-  bg: string;
-  borderColor: string;
-  icon: typeof AlertCircle;
-  iconColor: string;
-  iconBg: string;
-}> = {
+const alertStyles: Record<
+  AlertType,
+  {
+    bg: string;
+    borderColor: string;
+    icon: typeof AlertCircle;
+    iconColor: string;
+    iconBg: string;
+  }
+> = {
   success: {
     bg: 'rgba(47, 133, 90, 0.8)',
     borderColor: 'green.500',
@@ -69,7 +73,7 @@ const alertStyles: Record<AlertType, {
 
 const AlertIconComponent = ({ type }: { type: AlertType }) => {
   const style = alertStyles[type];
-  
+
   return (
     <Flex
       flexShrink={0}
@@ -87,24 +91,25 @@ const AlertIconComponent = ({ type }: { type: AlertType }) => {
 };
 
 // Alert component that displays a single alert
-const AlertItem = ({ 
-  alert, 
-  onDismiss 
-}: { 
-  alert: AlertData; 
-  onDismiss: (id: string) => void 
-}) => {
+const AlertItem = ({ alert, onDismiss }: { alert: AlertData; onDismiss: (id: string) => void }) => {
   const { colorMode } = useColorMode();
+  const isDark = colorMode === 'dark';
   const { id, type, title, message } = alert;
   const style = alertStyles[type];
-  
+
+  // Animation for alert entry
+  const fadeInUpAnimation = keyframes`
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  `;
+
   return (
     <Box
       p={4}
       borderRadius="md"
       bg={style.bg}
       color="white"
-      boxShadow="md"
+      boxShadow={isDark ? '0 4px 12px rgba(0, 0, 0, 0.3)' : '0 4px 12px rgba(0, 0, 0, 0.1)'}
       position="relative"
       backdropFilter="blur(8px)"
       border="1px solid"
@@ -112,6 +117,7 @@ const AlertItem = ({
       maxWidth="sm"
       width="full"
       transition="all 0.3s"
+      animation={`${fadeInUpAnimation} 0.3s ease-out`}
       _hover={{ transform: 'translateY(-2px)', boxShadow: 'lg' }}
     >
       <CloseButton
@@ -124,10 +130,10 @@ const AlertItem = ({
         opacity={0.7}
         _hover={{ opacity: 1 }}
       />
-      
+
       <Flex align="flex-start">
         <AlertIconComponent type={type} />
-        
+
         <Box>
           {title && (
             <Box fontWeight="bold" fontSize="md" mb={title ? 1 : 0}>
@@ -154,8 +160,8 @@ export const AlertProvider = ({ children }: { children: ReactNode }) => {
   ) => {
     const id = Math.random().toString(36).substring(2, 9);
     const newAlert: AlertData = { id, message, type, title, duration };
-    
-    setAlerts((prevAlerts) => [...prevAlerts, newAlert]);
+
+    setAlerts(prevAlerts => [...prevAlerts, newAlert]);
 
     if (duration > 0) {
       setTimeout(() => {
@@ -165,13 +171,13 @@ export const AlertProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const dismissAlert = (id: string) => {
-    setAlerts((prevAlerts) => prevAlerts.filter((alert) => alert.id !== id));
+    setAlerts(prevAlerts => prevAlerts.filter(alert => alert.id !== id));
   };
 
   return (
     <AlertContext.Provider value={{ showAlert }}>
       {children}
-      
+
       <Portal>
         <Flex
           direction="column"
@@ -183,12 +189,8 @@ export const AlertProvider = ({ children }: { children: ReactNode }) => {
           maxWidth="sm"
           width="auto"
         >
-          {alerts.map((alert) => (
-            <AlertItem 
-              key={alert.id} 
-              alert={alert} 
-              onDismiss={dismissAlert} 
-            />
+          {alerts.map(alert => (
+            <AlertItem key={alert.id} alert={alert} onDismiss={dismissAlert} />
           ))}
         </Flex>
       </Portal>
