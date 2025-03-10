@@ -68,7 +68,6 @@ export const BookItem = ({
         textOverflow="ellipsis"
         whiteSpace="nowrap"
         boxShadow={isActive ? 'inset 0 0 0 1px rgba(79, 209, 197, 0.3)' : 'none'}
-        pl={isActive ? 4 : 3}
         transition="all 0.2s"
         className="book-item"
       >
@@ -121,7 +120,6 @@ export const BookItem = ({
                 bg: colorMode === 'dark' ? 'rgba(255, 0, 0, 0.15)' : 'rgba(255, 0, 0, 0.1)',
                 color: colorMode === 'dark' ? 'red.300' : 'red.500',
               }}
-              mr={1}
               opacity={isActive ? 0.6 : 0.3}
               _groupHover={{ opacity: 0.8 }}
               transition="all 0.2s"
@@ -140,7 +138,6 @@ export const BookItem = ({
               e.stopPropagation();
               onToggleExpand(id);
             }}
-            ml={1}
             flexShrink={0}
             display="inline-flex"
             alignItems="center"
@@ -154,7 +151,7 @@ export const BookItem = ({
       {/* Collapsible chapters */}
       {isExpanded && (
         <Box
-          pl={{ base: 2, md: 6 }}
+          pl={{ base: 1, md: 6 }}
           mt={{ base: 0, md: 1 }}
           borderLeft="1px"
           borderColor={colors.borderColor}

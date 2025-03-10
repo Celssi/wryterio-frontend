@@ -22,7 +22,7 @@ export const ChapterItem = ({ id, title, isActive, onSelect, onDelete }: Chapter
       role="group"
       size="sm"
       py={{ base: 0, md: 1 }}
-      px={{ base: 0.5, md: 2 }}
+      px={{ base: 2, md: 3 }}
       width="100%"
       mt={1}
       borderRadius="md"
@@ -76,7 +76,7 @@ export const ChapterItem = ({ id, title, isActive, onSelect, onDelete }: Chapter
             }
           />
         </Box>
-        <Text maxWidth="140px" overflow="hidden" textOverflow="ellipsis" whiteSpace="nowrap">
+        <Text maxWidth="136px" overflow="hidden" textOverflow="ellipsis" whiteSpace="nowrap">
           {title}
         </Text>
       </Flex>

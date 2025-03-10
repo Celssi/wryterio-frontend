@@ -357,7 +357,6 @@ export default function EditorPage() {
         <Header variant="compact" mb={8} mt={{ base: 10, md: 0 }} layout="split" />
 
         <VStack align="stretch" gap={6} h="calc(100% - 70px)">
-          {/* Use Chakra Button for consistency */}
           <ChakraButton
             onClick={createNewBook}
             w="full"
