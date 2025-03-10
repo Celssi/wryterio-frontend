@@ -291,9 +291,9 @@ const EditorPage = observer(() => {
           <Box flex="1" />
 
           {/* Settings buttons */}
-          <Box pb={4} display="flex" flexDirection="column" gap={2}>
-            <LanguageSelector width="full" variant="outline" borderRadius="md" />
-            <ColorModeButton width="full" variant="outline" borderRadius="md" />
+          <Box pb={4} display="flex" flexDirection="row" gap={2} justifyContent="center">
+            <LanguageSelector variant="outline" borderRadius="md" />
+            <ColorModeButton variant="outline" borderRadius="md" />
           </Box>
         </VStack>
       </Sidebar>
