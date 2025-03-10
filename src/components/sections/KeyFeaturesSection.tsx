@@ -6,10 +6,12 @@ import { keyframes } from '@emotion/react';
 import { SectionHeading } from '@/components/common';
 import { FeatureBox } from '@/components/ui/FeatureBox';
 import { useThemeValues } from '@/components/ui/color-mode';
+import { useLocalization } from '@/hooks/useLocalization';
 
 export function KeyFeaturesSection() {
   const columnCount = useBreakpointValue({ base: 1, md: 1, lg: 3 });
   const { colors } = useThemeValues();
+  const { t } = useLocalization();
 
   // Define animations
   const fadeIn = keyframes`
@@ -18,6 +20,28 @@ export function KeyFeaturesSection() {
   `;
 
   const featureBoxDelay = (index: number) => `${0.2 + index * 0.15}s`;
+
+  // Feature data with translations
+  const features = [
+    {
+      title: t('features.chapterManagement.title'),
+      description: t('features.chapterManagement.description'),
+      iconName: 'BookIcon',
+      index: 0,
+    },
+    {
+      title: t('features.distractionFree.title'),
+      description: t('features.distractionFree.description'),
+      iconName: 'EditorIcon',
+      index: 1,
+    },
+    {
+      title: t('features.darkMode.title'),
+      description: t('features.darkMode.description'),
+      iconName: 'MoonIcon',
+      index: 2,
+    },
+  ];
 
   return (
     <Box mb={12} width="100%" position="relative" py={12}>
@@ -66,7 +90,7 @@ export function KeyFeaturesSection() {
           fontWeight="bold"
           mb={8}
         >
-          Key Features
+          {t('features.sectionTitle')}
         </SectionHeading>
 
         <Grid
@@ -75,29 +99,7 @@ export function KeyFeaturesSection() {
           maxW="container.lg"
           width="100%"
         >
-          {[
-            {
-              title: 'Chapter Management',
-              description:
-                'Organize your book into chapters and easily navigate between them. Wryterio helps you keep your writing structured and organized, making it easier to manage large writing projects.',
-              iconName: 'BookIcon',
-              index: 0,
-            },
-            {
-              title: 'Distraction-Free Writing',
-              description:
-                'Our clean, minimalist interface helps you focus on your writing without unnecessary distractions. The simple design puts your content front and center.',
-              iconName: 'EditorIcon',
-              index: 1,
-            },
-            {
-              title: 'Dark & Light Mode',
-              description:
-                'Write comfortably day or night with theme support. Choose the visual theme that works best for your environment and preferences.',
-              iconName: 'MoonIcon',
-              index: 2,
-            },
-          ].map((feature, index) => (
+          {features.map((feature, index) => (
             <Box
               key={feature.title}
               animation={`${fadeIn} 0.8s ease-out forwards`}

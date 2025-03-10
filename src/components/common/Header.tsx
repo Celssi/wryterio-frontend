@@ -1,6 +1,7 @@
 import { Box, BoxProps, Flex } from '@chakra-ui/react';
 import { TitleLink } from '@/components/common/TitleLink';
 import { Tagline } from '@/components/common/TagLine';
+import { useLocalization } from '@/hooks/useLocalization';
 
 export interface HeaderProps extends BoxProps {
   variant?: 'full' | 'compact';
@@ -15,13 +16,18 @@ export const Header = ({
   variant = 'full',
   showTagline = true,
   layout = 'split',
-  title = 'Wryterio',
-  subtitle = 'Let your words flow',
+  title,
+  subtitle,
   titleLink = '/',
   ...props
 }: HeaderProps) => {
+  const { t } = useLocalization();
   const isCompact = variant === 'compact';
   const isCentered = layout === 'centered';
+
+  // Use translations for default values if not provided
+  const translatedTitle = title || t('app.name');
+  const translatedSubtitle = subtitle || t('app.description');
 
   return (
     <Box position="relative" width="100%" {...props}>
@@ -29,10 +35,10 @@ export const Header = ({
       {isCentered ? (
         // Centered layout for landing page
         <Box textAlign="center" mb={isCompact ? 4 : 6} mt={isCompact ? 10 : { base: 6, md: 20 }}>
-          <TitleLink title={title} titleLink={titleLink} isCompact={isCompact} />
+          <TitleLink title={translatedTitle} titleLink={titleLink} isCompact={isCompact} />
 
           {/* Tagline for centered layout */}
-          <Tagline visible={showTagline && !isCompact} subtitle={subtitle} />
+          <Tagline visible={showTagline && !isCompact} subtitle={translatedSubtitle} />
         </Box>
       ) : (
         // Split layout with Flex (for dashboard/editor pages)
@@ -43,12 +49,12 @@ export const Header = ({
           mb={isCompact ? 4 : 6}
         >
           <Box flexGrow={1} textAlign="center">
-            <TitleLink title={title} titleLink={titleLink} isCompact={isCompact} />
+            <TitleLink title={translatedTitle} titleLink={titleLink} isCompact={isCompact} />
           </Box>
         </Flex>
       )}
 
-      <Tagline visible={showTagline && !isCompact && !isCentered} subtitle={subtitle} />
+      <Tagline visible={showTagline && !isCompact && !isCentered} subtitle={translatedSubtitle} />
     </Box>
   );
 };

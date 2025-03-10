@@ -1,4 +1,4 @@
-import { Book } from '../models';
+import { Book } from '@/models';
 
 const BOOKS_STORAGE_KEY = 'wryterio_books';
 
@@ -30,17 +30,6 @@ export class StorageService {
       console.error('Error loading books from localStorage:', error);
     }
     return [];
-  }
-
-  /**
-   * Clear all stored books
-   */
-  clearBooks(): void {
-    try {
-      localStorage.removeItem(BOOKS_STORAGE_KEY);
-    } catch (error) {
-      console.error('Error clearing books from localStorage:', error);
-    }
   }
 }
 

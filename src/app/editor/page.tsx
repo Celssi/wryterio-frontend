@@ -7,6 +7,7 @@ import { ColorModeButton, useColorMode, useThemeValues } from '@/components/ui/c
 import { useAlert } from '@/components/ui/alert';
 import { observer } from 'mobx-react-lite';
 import { useBookStore } from '@/stores';
+import { useLocalization } from '@/hooks/useLocalization';
 
 // Import our new components
 import {
@@ -18,6 +19,7 @@ import {
   Sidebar,
 } from '@/components/common';
 import { Book, Chapter } from '@/models';
+import { LanguageSelector } from '@/components/ui/language-selector';
 
 const EditorPage = observer(() => {
   const bookStore = useBookStore();
@@ -26,6 +28,7 @@ const EditorPage = observer(() => {
   const { colors, elementStyles, animations } = useThemeValues();
   const { colorMode } = useColorMode();
   const { showAlert } = useAlert();
+  const { t } = useLocalization();
 
   const [expandedBooks, setExpandedBooks] = useState<Record<string, boolean>>({});
 
@@ -58,7 +61,8 @@ const EditorPage = observer(() => {
 
     bookStore.deleteChapter(chapterToDelete.id);
 
-    showToast('Success!', 'Chapter deleted successfully', 'success');
+    const toastData = t.raw('editor.toasts.chapterDeleted') as { title: string; message: string };
+    showToast(toastData.title, toastData.message, 'success');
     setIsDeleteChapterDialogOpen(false);
   };
 
@@ -68,41 +72,26 @@ const EditorPage = observer(() => {
     }
 
     bookStore.addChapter(
-      `Chapter ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`
+      `${t('editor.newChapter')} ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`
     );
 
-    showToast('Success!', 'Chapter created successfully', 'success');
+    const toastData = t.raw('editor.toasts.chapterCreated') as { title: string; message: string };
+    showToast(toastData.title, toastData.message, 'success');
     closeSidebarOnMobile();
-  };
-
-  // Update book title
-  const updateBookTitle = (title: string) => {
-    bookStore.updateBookTitle(title);
-  };
-
-  // Update chapter title
-  const updateChapterTitle = (title: string) => {
-    if (!currentChapter) return;
-    bookStore.updateChapterTitle(currentChapter.id, title);
-  };
-
-  // Update chapter content
-  const updateChapterContent = (content: string) => {
-    if (!currentChapter) return;
-    bookStore.updateChapterContent(currentChapter.id, content);
   };
 
   // Load books from localStorage on component mount
   useEffect(() => {
     bookStore.initialize();
-  }, []);
+  }, [bookStore]);
 
   // Create a new book
   const createNewBook = () => {
-    const newBook = bookStore.createBook('Untitled Book');
-    bookStore.addChapter('Chapter 1');
+    const newBook = bookStore.createBook(t('editor.placeholders.bookTitle'));
+    bookStore.addChapter(`${t('editor.newChapter')} 1`);
 
-    showToast('Success!', 'Book created successfully', 'success');
+    const toastData = t.raw('editor.toasts.bookCreated') as { title: string; message: string };
+    showToast(toastData.title, toastData.message, 'success');
     closeSidebarOnMobile();
 
     setExpandedBooks(prev => ({
@@ -207,7 +196,7 @@ const EditorPage = observer(() => {
             <Flex align="center">
               <BookOpen size={15} style={{ marginRight: '8px' }} />
               <Text fontSize="sm" fontWeight="medium">
-                New Book
+                {t('editor.newBook')}
               </Text>
             </Flex>
           </ChakraButton>
@@ -223,7 +212,7 @@ const EditorPage = observer(() => {
                   textTransform="uppercase"
                   flexShrink={0}
                 >
-                  Your Books
+                  {t('editor.yourBooks')}
                 </Text>
                 <Box
                   flex="1"
@@ -287,7 +276,7 @@ const EditorPage = observer(() => {
                             : 'rgba(8, 145, 178, 0.05)',
                         color: colors.secondaryAccentHover,
                       }}
-                      title="Add Chapter"
+                      title={t('editor.actions.addChapter')}
                     >
                       <Plus size={12} />
                       <FileText size={12} />
@@ -301,8 +290,9 @@ const EditorPage = observer(() => {
           {/* This spacer pushes the color mode button to the bottom */}
           <Box flex="1" />
 
-          {/* Color Mode Toggle Button */}
-          <Box pb={4}>
+          {/* Settings buttons */}
+          <Box pb={4} display="flex" flexDirection="column" gap={2}>
+            <LanguageSelector width="full" variant="outline" borderRadius="md" />
             <ColorModeButton width="full" variant="outline" borderRadius="md" />
           </Box>
         </VStack>
@@ -316,10 +306,10 @@ const EditorPage = observer(() => {
           isOpen={true}
           onClose={() => setIsDeleteBookDialogOpen(false)}
           onConfirm={handleDeleteBook}
-          title="Delete Book"
-          message={`Are you sure you want to delete "${bookToDelete?.title}"? This action cannot be undone.`}
-          additionalMessage="All chapters within this book will be permanently deleted."
-          confirmButtonText="Delete"
+          title={t('editor.dialogs.deleteBook.title')}
+          message={t('editor.dialogs.deleteBook.message', { title: bookToDelete?.title })}
+          additionalMessage={t('editor.dialogs.deleteBook.additionalMessage')}
+          confirmButtonText={t('editor.dialogs.deleteBook.confirmButton')}
           cancelRef={cancelRef as RefObject<HTMLButtonElement>}
           isDestructive={true}
         />
@@ -330,14 +320,15 @@ const EditorPage = observer(() => {
           isOpen={true}
           onClose={() => setIsDeleteChapterDialogOpen(false)}
           onConfirm={handleDeleteChapter}
-          title="Delete Chapter"
+          title={t('editor.dialogs.deleteChapter.title')}
           message={
             <Text>
-              Are you sure you want to delete <strong>{chapterToDelete?.title}</strong>? This action
-              cannot be undone.
+              {t.rich('editor.dialogs.deleteChapter.message', {
+                title: () => <strong>{chapterToDelete?.title}</strong>,
+              })}
             </Text>
           }
-          confirmButtonText="Delete Chapter"
+          confirmButtonText={t('editor.dialogs.deleteChapter.confirmButton')}
           cancelRef={cancelRef as RefObject<HTMLButtonElement>}
           isDestructive={true}
         />

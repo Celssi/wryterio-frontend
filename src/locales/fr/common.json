@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "Wryterio",
+    "description": "Une application d'écriture pour les auteurs"
+  },
+  "nav": {
+    "home": "Accueil",
+    "editor": "Éditeur",
+    "about": "À propos"
+  },
+  "languages": {
+    "en": "Anglais",
+    "fi": "Finnois",
+    "de": "Allemand",
+    "fr": "Français"
+  },
+  "languageSelector": {
+    "label": "Sélectionner la langue"
+  },
+  "theme": {
+    "light": "Clair",
+    "dark": "Sombre",
+    "lightMode": "Mode clair",
+    "darkMode": "Mode sombre"
+  },
+  "home": {
+    "tagline": "Une application d'écriture moderne pour les auteurs qui vous aide à organiser et à écrire vos livres facilement.",
+    "startWriting": "Commencer à Écrire",
+    "learnMore": "En Savoir Plus"
+  },
+  "about": {
+    "title": "À propos de Wryterio",
+    "subtitle": "Une application d'écriture moderne conçue pour les auteurs qui veulent se concentrer sur ce qui compte le plus - leurs mots.",
+    "mission": {
+      "title": "Notre Mission",
+      "description": "Wryterio a été créé avec un objectif simple : offrir aux écrivains un environnement sans distraction où ils peuvent se concentrer sur l'essentiel - écrire leur histoire. Nous croyons que le processus d'écriture devrait être simple, intuitif et agréable."
+    },
+    "futurePlans": {
+      "title": "Plans Futurs",
+      "description": "Wryterio évolue constamment. Nous prévoyons d'ajouter plus de fonctionnalités à l'avenir, notamment :",
+      "features": {
+        "cloud": "Sauvegarde dans le cloud et synchronisation",
+        "export": "Exportation vers plusieurs formats (PDF, EPUB)",
+        "formatting": "Options de formatage avancées",
+        "statistics": "Objectifs de nombre de mots et statistiques",
+        "collaboration": "Fonctionnalités de collaboration"
+      }
+    },
+    "startWriting": "Commencer à Écrire",
+    "backToHome": "Retour à l'Accueil"
+  },
+  "editor": {
+    "newBook": "Nouveau Livre",
+    "newChapter": "Nouveau Chapitre",
+    "books": "Livres",
+    "myBooks": "Mes Livres",
+    "yourBooks": "Vos Livres",
+    "chapters": "Chapitres",
+    "noBooks": "Pas encore de livres. Créez votre premier livre pour commencer à écrire.",
+    "noChapters": "Pas encore de chapitres. Créez votre premier chapitre pour commencer à écrire.",
+    "placeholders": {
+      "bookTitle": "Titre du Livre",
+      "chapterTitle": "Titre du Chapitre",
+      "chapterContent": "Commencez à écrire votre histoire..."
+    },
+    "actions": {
+      "createBook": "Créer un Livre",
+      "createChapter": "Créer un Chapitre",
+      "addChapter": "Ajouter un Chapitre",
+      "delete": "Supprimer",
+      "save": "Enregistrer",
+      "edit": "Modifier"
+    },
+    "confirmDelete": {
+      "book": "Êtes-vous sûr de vouloir supprimer ce livre ? Cette action ne peut pas être annulée.",
+      "chapter": "Êtes-vous sûr de vouloir supprimer ce chapitre ? Cette action ne peut pas être annulée."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Supprimer le Livre",
+        "message": "Êtes-vous sûr de vouloir supprimer \"{title}\" ? Cette action ne peut pas être annulée.",
+        "additionalMessage": "Tous les chapitres de ce livre seront définitivement supprimés.",
+        "confirmButton": "Supprimer"
+      },
+      "deleteChapter": {
+        "title": "Supprimer le Chapitre",
+        "message": "Êtes-vous sûr de vouloir supprimer {title} ? Cette action ne peut pas être annulée.",
+        "confirmButton": "Supprimer le Chapitre"
+      },
+      "confirm": "Confirmer",
+      "cancel": "Annuler"
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "Succès !",
+        "message": "Livre créé avec succès"
+      },
+      "chapterCreated": {
+        "title": "Succès !",
+        "message": "Chapitre créé avec succès"
+      },
+      "chapterDeleted": {
+        "title": "Succès !",
+        "message": "Chapitre supprimé avec succès"
+      }
+    }
+  },
+  "features": {
+    "sectionTitle": "Fonctionnalités Clés",
+    "chapterManagement": {
+      "title": "Gestion des Chapitres",
+      "description": "Organisez votre livre en chapitres et naviguez facilement entre eux. Wryterio vous aide à garder votre écriture structurée et organisée, ce qui facilite la gestion de grands projets d'écriture."
+    },
+    "distractionFree": {
+      "title": "Écriture Sans Distraction",
+      "description": "Notre interface épurée et minimaliste vous aide à vous concentrer sur votre écriture sans distractions inutiles. La conception simple met votre contenu au premier plan."
+    },
+    "darkMode": {
+      "title": "Mode Sombre & Clair",
+      "description": "Écrivez confortablement jour et nuit avec le support de thème. Choisissez le thème visuel qui convient le mieux à votre environnement et à vos préférences."
+    }
+  }
+} 

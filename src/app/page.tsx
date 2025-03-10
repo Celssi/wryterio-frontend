@@ -1,11 +1,13 @@
 'use client';
 
-import { Box, Flex, Text } from '@chakra-ui/react';
+import { Flex, Text } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
 import Link from 'next/link';
-import { ColorModeButton, useColorMode, useThemeValues } from '@/components/ui/color-mode';
+import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
 import { BackgroundContainer, Button, ContentContainer, Header } from '@/components/common';
 import { KeyFeaturesSection } from '@/components/sections';
+import { SettingsButtons } from '@/components/ui/settings-buttons';
+import { useLocalization } from '@/hooks/useLocalization';
 
 // Define a single animation to be reused
 const fadeInAnimation = keyframes`
@@ -16,6 +18,7 @@ const fadeInAnimation = keyframes`
 export default function Home() {
   const { colors } = useThemeValues();
   const { colorMode } = useColorMode();
+  const { t } = useLocalization();
   const isDark = colorMode === 'dark';
 
   // Text color based on theme
@@ -25,15 +28,8 @@ export default function Home() {
   return (
     <BackgroundContainer>
       <ContentContainer>
-        {/* Theme toggle button */}
-        <Box position="absolute" top="4" right="4" zIndex="5">
-          <ColorModeButton
-            size="md"
-            boxShadow={
-              isDark ? '0 2px 10px rgba(0, 0, 0, 0.3)' : '0 2px 10px rgba(100, 150, 200, 0.15)'
-            }
-          />
-        </Box>
+        {/* Settings buttons */}
+        <SettingsButtons />
 
         <Header position="relative" width="100%" px={4} pt={6} pb={2} layout="centered" />
 
@@ -57,25 +53,27 @@ export default function Home() {
             animation={`${fadeInAnimation} 1.5s ease-out`}
             letterSpacing="tight"
           >
-            A modern writing app for authors that helps you organize and write your books with ease.
+            {t('home.tagline')}
           </Text>
 
           {/* CTA buttons */}
           <Flex
             gap={{ base: 2, md: 8 }}
             mb={10}
+            m={4}
             justify="center"
             animation={`${fadeInAnimation} 1.7s ease-out`}
+            flexDirection={{ base: 'column', md: 'row' }}
           >
             <Link href="/editor" passHref>
-              <Button variant="primary" size="lg">
-                Start Writing
+              <Button variant="primary" size="lg" w="100%">
+                {t('home.startWriting')}
               </Button>
             </Link>
 
             <Link href="/about" passHref>
-              <Button variant="secondary" size="lg">
-                Learn More
+              <Button variant="secondary" size="lg" w="100%">
+                {t('home.learnMore')}
               </Button>
             </Link>
           </Flex>

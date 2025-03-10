@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "Wryterio",
+    "description": "Kirjoitussovellus Kirjailijoille"
+  },
+  "nav": {
+    "home": "Etusivu",
+    "editor": "Editori",
+    "about": "Tietoa"
+  },
+  "languages": {
+    "en": "Englanti",
+    "fi": "Suomi",
+    "de": "Saksa",
+    "fr": "Ranska"
+  },
+  "languageSelector": {
+    "label": "Valitse kieli"
+  },
+  "theme": {
+    "light": "Vaalea",
+    "dark": "Tumma",
+    "lightMode": "Vaalea tila",
+    "darkMode": "Tumma tila"
+  },
+  "home": {
+    "tagline": "Moderni kirjoitussovellus, joka auttaa sinua järjestämään ja kirjoittamaan kirjojasi helposti.",
+    "startWriting": "Aloita Kirjoittaminen",
+    "learnMore": "Lue Lisää"
+  },
+  "about": {
+    "title": "Tietoa Wryteriosta",
+    "subtitle": "Moderni kirjoitussovellus, joka on suunniteltu kirjailijoille, jotka haluavat keskittyä olennaiseen - sanoihinsa.",
+    "mission": {
+      "title": "Tehtävämme",
+      "description": "Wryterio luotiin yksinkertaisella tavoitteella: tarjota kirjoittajille häiriötön ympäristö, jossa he voivat keskittyä tärkeimpään - tarinansa kirjoittamiseen. Uskomme, että kirjoitusprosessin tulisi olla yksinkertainen, intuitiivinen ja nautinnollinen."
+    },
+    "futurePlans": {
+      "title": "Tulevaisuuden Suunnitelmat",
+      "description": "Wryterio kehittyy jatkuvasti. Suunnittelemme lisäävämme lisää ominaisuuksia tulevaisuudessa, mukaan lukien:",
+      "features": {
+        "cloud": "Pilvitallennus ja synkronointi",
+        "export": "Vienti useisiin muotoihin (PDF, EPUB)",
+        "formatting": "Edistyneet muotoiluvaihtoehdot",
+        "statistics": "Sanamäärätavoitteet ja tilastot",
+        "collaboration": "Yhteistyöominaisuudet"
+      }
+    },
+    "startWriting": "Aloita Kirjoittaminen",
+    "backToHome": "Takaisin Etusivulle"
+  },
+  "editor": {
+    "newBook": "Uusi Kirja",
+    "newChapter": "Uusi Luku",
+    "books": "Kirjat",
+    "myBooks": "Omat Kirjani",
+    "yourBooks": "Kirjasi",
+    "chapters": "Luvut",
+    "noBooks": "Ei vielä kirjoja. Luo ensimmäinen kirjasi aloittaaksesi kirjoittamisen.",
+    "noChapters": "Ei vielä lukuja. Luo ensimmäinen lukusi aloittaaksesi kirjoittamisen.",
+    "placeholders": {
+      "bookTitle": "Kirjan Otsikko",
+      "chapterTitle": "Luvun Otsikko",
+      "chapterContent": "Aloita tarinasi kirjoittaminen..."
+    },
+    "actions": {
+      "createBook": "Luo Kirja",
+      "createChapter": "Luo Luku",
+      "addChapter": "Lisää Luku",
+      "delete": "Poista",
+      "save": "Tallenna",
+      "edit": "Muokkaa"
+    },
+    "confirmDelete": {
+      "book": "Oletko varma, että haluat poistaa tämän kirjan? Tätä toimintoa ei voi kumota.",
+      "chapter": "Oletko varma, että haluat poistaa tämän luvun? Tätä toimintoa ei voi kumota."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Poista Kirja",
+        "message": "Oletko varma, että haluat poistaa kirjan \"{title}\"? Tätä toimintoa ei voi kumota.",
+        "additionalMessage": "Kaikki tämän kirjan luvut poistetaan pysyvästi.",
+        "confirmButton": "Poista"
+      },
+      "deleteChapter": {
+        "title": "Poista Luku",
+        "message": "Oletko varma, että haluat poistaa luvun {title}? Tätä toimintoa ei voi kumota.",
+        "confirmButton": "Poista Luku"
+      },
+      "confirm": "Vahvista",
+      "cancel": "Peruuta"
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "Onnistui!",
+        "message": "Kirja luotu onnistuneesti"
+      },
+      "chapterCreated": {
+        "title": "Onnistui!",
+        "message": "Luku luotu onnistuneesti"
+      },
+      "chapterDeleted": {
+        "title": "Onnistui!",
+        "message": "Luku poistettu onnistuneesti"
+      }
+    }
+  },
+  "features": {
+    "sectionTitle": "Avainominaisuudet",
+    "chapterManagement": {
+      "title": "Lukujen Hallinta",
+      "description": "Järjestä kirjasi lukuihin ja navigoi niiden välillä helposti. Wryterio auttaa pitämään kirjoituksesi järjestyksessä, mikä helpottaa suurten kirjoitusprojektien hallintaa."
+    },
+    "distractionFree": {
+      "title": "Häiriötön Kirjoittaminen",
+      "description": "Puhdas, minimalistinen käyttöliittymämme auttaa sinua keskittymään kirjoittamiseen ilman tarpeettomia häiriötekijöitä. Yksinkertainen muotoilu asettaa sisältösi etusijalle."
+    },
+    "darkMode": {
+      "title": "Tumma & Vaalea Tila",
+      "description": "Kirjoita mukavasti päivällä tai yöllä teematuen avulla. Valitse visuaalinen teema, joka toimii parhaiten ympäristössäsi ja mieltymyksissäsi."
+    }
+  }
+} 

@@ -5,6 +5,7 @@ import { Box, Button, ButtonProps, Text } from '@chakra-ui/react';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import theme from '@/theme/colors';
+import { useLocalization } from '@/hooks/useLocalization';
 
 export function useColorMode() {
   const [mounted, setMounted] = useState(false);
@@ -42,6 +43,7 @@ export function useThemeValues() {
 export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
   const { colorMode, toggleColorMode, mounted } = useColorMode();
   const isDark = colorMode === 'dark';
+  const { t } = useLocalization();
 
   // Use a simpler button during SSR to prevent hydration mismatches
   if (!mounted) {
@@ -65,7 +67,7 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
     <Button
       ref={ref}
       onClick={toggleColorMode}
-      title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={isDark ? t('theme.lightMode') : t('theme.darkMode')}
       variant="outline"
       size="sm"
       minWidth={{ base: 'unset', md: '100px' }}
@@ -98,7 +100,7 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {isDark ? <Sun size={16} /> : <Moon size={16} />}
       </Box>
       <Text fontSize="sm" fontWeight="medium" whiteSpace="nowrap" color={styles.textColor}>
-        {isDark ? 'Light' : 'Dark'}
+        {isDark ? t('theme.light') : t('theme.dark')}
       </Text>
     </Button>
   );

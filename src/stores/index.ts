@@ -1,19 +1,25 @@
 import { createContext, useContext } from 'react';
 import { bookStore, BookStore } from './bookStore';
+import { LanguageStore } from './languageStore';
 
 /**
  * Root store interface
  */
 export interface RootStore {
   bookStore: BookStore;
+  languageStore: LanguageStore;
   // Add other stores here as needed
 }
+
+// Create language store instance
+export const languageStore = new LanguageStore();
 
 /**
  * Root store containing all application stores
  */
 export const rootStore: RootStore = {
   bookStore,
+  languageStore,
   // Add other store instances here
 };
 

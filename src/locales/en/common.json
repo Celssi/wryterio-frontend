@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "Wryterio",
+    "description": "A Writing App for Authors"
+  },
+  "nav": {
+    "home": "Home",
+    "editor": "Editor",
+    "about": "About"
+  },
+  "languages": {
+    "en": "English",
+    "fi": "Finnish",
+    "de": "German",
+    "fr": "French"
+  },
+  "languageSelector": {
+    "label": "Select language"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode"
+  },
+  "home": {
+    "tagline": "A modern writing app for authors that helps you organize and write your books with ease.",
+    "startWriting": "Start Writing",
+    "learnMore": "Learn More"
+  },
+  "about": {
+    "title": "About Wryterio",
+    "subtitle": "A modern writing application designed for authors who want to focus on what matters most - their words.",
+    "mission": {
+      "title": "Our Mission",
+      "description": "Wryterio was created with a simple goal: to provide writers with a distraction-free environment where they can focus on what matters most - writing their story. We believe that the writing process should be simple, intuitive, and enjoyable."
+    },
+    "futurePlans": {
+      "title": "Future Plans",
+      "description": "Wryterio is constantly evolving. We plan to add more features in the future, including:",
+      "features": {
+        "cloud": "Cloud saving and synchronization",
+        "export": "Export to multiple formats (PDF, EPUB)",
+        "formatting": "Advanced formatting options",
+        "statistics": "Word count goals and statistics",
+        "collaboration": "Collaboration features"
+      }
+    },
+    "startWriting": "Start Writing",
+    "backToHome": "Back to Home"
+  },
+  "editor": {
+    "newBook": "New Book",
+    "newChapter": "New Chapter",
+    "books": "Books",
+    "myBooks": "My Books",
+    "yourBooks": "Your Books",
+    "chapters": "Chapters",
+    "noBooks": "No books yet. Create your first book to start writing.",
+    "noChapters": "No chapters yet. Create your first chapter to start writing.",
+    "placeholders": {
+      "bookTitle": "Book Title",
+      "chapterTitle": "Chapter Title",
+      "chapterContent": "Start writing your story..."
+    },
+    "actions": {
+      "createBook": "Create Book",
+      "createChapter": "Create Chapter",
+      "addChapter": "Add Chapter",
+      "delete": "Delete",
+      "save": "Save",
+      "edit": "Edit"
+    },
+    "confirmDelete": {
+      "book": "Are you sure you want to delete this book? This action cannot be undone.",
+      "chapter": "Are you sure you want to delete this chapter? This action cannot be undone."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Delete Book",
+        "message": "Are you sure you want to delete \"{title}\"? This action cannot be undone.",
+        "additionalMessage": "All chapters within this book will be permanently deleted.",
+        "confirmButton": "Delete"
+      },
+      "deleteChapter": {
+        "title": "Delete Chapter",
+        "message": "Are you sure you want to delete {title}? This action cannot be undone.",
+        "confirmButton": "Delete Chapter"
+      },
+      "confirm": "Confirm",
+      "cancel": "Cancel"
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "Success!",
+        "message": "Book created successfully"
+      },
+      "chapterCreated": {
+        "title": "Success!",
+        "message": "Chapter created successfully"
+      },
+      "chapterDeleted": {
+        "title": "Success!",
+        "message": "Chapter deleted successfully"
+      }
+    }
+  },
+  "features": {
+    "sectionTitle": "Key Features",
+    "chapterManagement": {
+      "title": "Chapter Management",
+      "description": "Organize your book into chapters and easily navigate between them. Wryterio helps you keep your writing structured and organized, making it easier to manage large writing projects."
+    },
+    "distractionFree": {
+      "title": "Distraction-Free Writing",
+      "description": "Our clean, minimalist interface helps you focus on your writing without unnecessary distractions. The simple design puts your content front and center."
+    },
+    "darkMode": {
+      "title": "Dark & Light Mode",
+      "description": "Write comfortably day or night with theme support. Choose the visual theme that works best for your environment and preferences."
+    }
+  }
+} 

@@ -63,7 +63,7 @@ const themeDetectionScript = `
 
 export default function RootLayout({ children }: WithChildren) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html suppressHydrationWarning>
       <head>
         <title>Wryterio - A Writing App for Authors</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>

@@ -2,6 +2,7 @@ import { Box, Button, Dialog, Flex, Portal, Text } from '@chakra-ui/react';
 import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
 import { ReactNode, RefObject } from 'react';
 import { AlertTriangle, Trash2 } from 'lucide-react';
+import { useLocalization } from '@/hooks/useLocalization';
 
 export interface ConfirmationDialogProps {
   isOpen: boolean;
@@ -22,13 +23,17 @@ export const ConfirmationDialog = ({
   onConfirm,
   title,
   message,
-  confirmButtonText = 'Confirm',
+  confirmButtonText,
   cancelRef,
   isDestructive = false,
   additionalMessage,
 }: ConfirmationDialogProps) => {
   const { colors, elementStyles } = useThemeValues();
   const { colorMode } = useColorMode();
+  const { t } = useLocalization();
+
+  // Default confirm button text if not provided
+  const defaultConfirmText = t('editor.dialogs.confirm');
 
   return (
     <Dialog.Root open={isOpen} onOpenChange={e => e?.open === false && onClose()}>
@@ -104,7 +109,7 @@ export const ConfirmationDialog = ({
                       size="sm"
                       ref={cancelRef}
                       color={colorMode === 'dark' ? 'gray.300' : 'gray.600'}
-                      aria-label="Close"
+                      aria-label={t('editor.dialogs.cancel')}
                       minW="auto"
                       h="auto"
                       p={1}
@@ -150,7 +155,7 @@ export const ConfirmationDialog = ({
                   >
                     <Flex align="center" gap={2}>
                       <Text as="span" color="white">
-                        {confirmButtonText}
+                        {confirmButtonText || defaultConfirmText}
                       </Text>
                       {isDestructive && <Trash2 size={16} color="white" />}
                     </Flex>

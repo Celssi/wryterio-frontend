@@ -13,6 +13,8 @@ import { BookOpen, FileText, Plus } from 'lucide-react';
 import { ReactNode } from 'react';
 import { observer } from 'mobx-react-lite';
 import { useBookStore } from '@/stores';
+import { useLocalization } from '@/hooks/useLocalization';
+import { useAlert } from '@/components/ui/alert';
 
 // Reusable styled components
 const EmptyStateContainer = (props: BoxProps) => {
@@ -80,10 +82,12 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
   const bookStore = useBookStore();
   const { currentBook, currentChapter } = bookStore;
 
+  const { showAlert } = useAlert();
   const { colors, elementStyles } = useThemeValues();
   const { colorMode } = useColorMode();
   const isDark = colorMode === 'dark';
   const iconSize = useBreakpointValue({ base: 12, md: 14 }) as number;
+  const { t } = useLocalization();
 
   // Handle book title update
   const handleBookTitleUpdate = (title: string) => {
@@ -104,11 +108,22 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
     }
   };
 
+  const showToast = (
+    title: string,
+    message: string,
+    type: 'success' | 'error' | 'info' = 'info'
+  ) => {
+    showAlert(message, type, title);
+  };
+
   // Create new chapter
-  const handleCreateNewChapter = () => {
-    if (currentBook) {
-      bookStore.addChapter(`Chapter ${currentBook.chapters.length + 1}`);
-    }
+  const createNewChapter = () => {
+    bookStore.addChapter(
+      `${t('editor.newChapter')} ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`
+    );
+
+    const toastData = t.raw('editor.toasts.chapterCreated') as { title: string; message: string };
+    showToast(toastData.title, toastData.message, 'success');
   };
 
   if (!currentBook) {
@@ -202,7 +217,7 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
           _hover={{
             bg: colors.primaryButtonHoverBg,
           }}
-          onClick={handleCreateNewChapter}
+          onClick={createNewChapter}
           py={{ base: 1, md: 1.5 }}
           px={{ base: 2, md: 3 }}
           fontWeight="medium"
@@ -314,7 +329,7 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
                   <Textarea
                     value={currentChapter.content}
                     onChange={e => handleChapterContentUpdate(e.target.value)}
-                    placeholder="Start writing your chapter here..."
+                    placeholder={t('editor.placeholders.chapterContent')}
                     size="lg"
                     resize="none"
                     border="none"
@@ -374,7 +389,7 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
                 Create a new chapter to get started with your writing.
               </Text>
               <ChakraButton
-                onClick={handleCreateNewChapter}
+                onClick={createNewChapter}
                 size="sm"
                 colorScheme="teal"
                 variant="outline"
