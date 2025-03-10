@@ -6,6 +6,7 @@ import {
   Input,
   Text,
   Textarea,
+  useBreakpointValue,
 } from '@chakra-ui/react';
 import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
 import { BookOpen, FileText, PenLine, Plus } from 'lucide-react';
@@ -42,6 +43,7 @@ export const EditorContent = ({
 }: EditorContentProps) => {
   const { colors, elementStyles } = useThemeValues();
   const { colorMode } = useColorMode();
+  const iconSize = useBreakpointValue({ base: 12, md: 14 }) as number;
 
   if (!currentBook) {
     // Render empty state when no book is selected
@@ -106,7 +108,7 @@ export const EditorContent = ({
     >
       {/* Book header with title and new chapter button */}
       <Flex
-        px={{ base: 3, md: 6 }}
+        px={{ base: 2, md: 6 }}
         py={{ base: 2, md: 4 }}
         justify="space-between"
         align="center"
@@ -116,7 +118,7 @@ export const EditorContent = ({
         position="relative"
         mt={{ base: 2, md: 0 }}
       >
-        <Box position="relative" width="400px">
+        <Box position="relative" width="100%">
           <Flex align="center" gap={0}>
             <Box display="inline-flex" alignItems="center" p={2}>
               <BookOpen size={18} color={colors.iconColor} />
@@ -129,7 +131,7 @@ export const EditorContent = ({
               placeholder="Book title"
               bg={colors.inputBg}
               p={{ base: 1.5, md: 2.5 }}
-              pl={{ base: 2, md: 3 }}
+              pl={{ base: 1, md: 3 }}
               border="1px"
               borderColor={colors.inputBorderColor}
               _hover={{ bg: colors.textareaHoverBg }}
@@ -140,6 +142,9 @@ export const EditorContent = ({
               }}
               borderRadius="md"
               color={colors.headingColor}
+              textOverflow="ellipsis"
+              whiteSpace="nowrap"
+              mr={2}
             />
           </Flex>
           <Box
@@ -154,7 +159,7 @@ export const EditorContent = ({
         </Box>
 
         <ChakraButton
-          size="sm"
+          size={{ base: 'xs', md: 'sm' }}
           colorScheme="teal"
           borderRadius="md"
           bg={colors.primaryButtonBg}
@@ -163,16 +168,15 @@ export const EditorContent = ({
             bg: colors.primaryButtonHoverBg,
           }}
           onClick={onCreateNewChapter}
-          py={1.5}
-          px={3}
+          py={{ base: 1, md: 1.5 }}
+          px={{ base: 2, md: 3 }}
           fontWeight="medium"
           boxShadow={elementStyles.boxShadowSm}
           height="auto"
+          title="New Chapter"
         >
-          <Flex align="center">
-            <Plus size={14} style={{ marginRight: '6px' }} />
-            <Text fontSize="sm">New Chapter</Text>
-          </Flex>
+          <Plus size={iconSize} />
+          <BookOpen size={iconSize} />
         </ChakraButton>
       </Flex>
 
@@ -207,7 +211,6 @@ export const EditorContent = ({
                   fontWeight="semibold"
                   fontSize="md"
                   w="full"
-                  maxWidth="500px"
                   p={{ base: 1, md: 2.5 }}
                   pl={{ base: 1.5, md: 3 }}
                   border="1px"
@@ -220,6 +223,8 @@ export const EditorContent = ({
                   }}
                   borderRadius="md"
                   color={colors.headingColor}
+                  textOverflow="ellipsis"
+                  whiteSpace="nowrap"
                 />
               </Flex>
             </Box>
@@ -348,11 +353,10 @@ export const EditorContent = ({
                   bg: colorMode === 'dark' ? 'rgba(45, 212, 191, 0.1)' : 'rgba(45, 212, 191, 0.08)',
                   borderColor: colorMode === 'dark' ? 'teal.300' : 'teal.400',
                 }}
+                title="Add Chapter"
               >
-                <Flex align="center">
-                  <FileText size={14} style={{ marginRight: '8px' }} />
-                  <Text>Add Chapter</Text>
-                </Flex>
+                <Plus size={14} />
+                <FileText size={14} />
               </ChakraButton>
             </Box>
           </Flex>

@@ -3,7 +3,7 @@
 import { RefObject, useEffect, useRef, useState } from 'react';
 import { Badge, Box, Button as ChakraButton, Flex, Text, VStack } from '@chakra-ui/react';
 import { v4 as uuidv4 } from 'uuid';
-import { BookOpen, Menu, Plus } from 'lucide-react';
+import { BookOpen, FileText, Menu, Plus } from 'lucide-react';
 import { ColorModeButton, useColorMode, useThemeValues } from '@/components/ui/color-mode';
 import { useAlert } from '@/components/ui/alert';
 
@@ -459,11 +459,10 @@ export default function EditorPage() {
                             : 'rgba(8, 145, 178, 0.05)',
                         color: colors.secondaryAccentHover,
                       }}
+                      title="Add Chapter"
                     >
-                      <Flex align="center">
-                        <Plus size={12} style={{ marginRight: '4px' }} />
-                        <Text>Add Chapter</Text>
-                      </Flex>
+                      <Plus size={12} />
+                      <FileText size={12} />
                     </ChakraButton>
                   </BookItem>
                 ))}
