@@ -114,6 +114,10 @@
       "chapterDeleted": {
         "title": "Succès !",
         "message": "Chapitre supprimé avec succès"
+      },
+      "bookDeleted": {
+        "title": "Succès !",
+        "message": "Livre supprimé avec succès"
       }
     }
   },

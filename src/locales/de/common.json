@@ -114,6 +114,10 @@
       "chapterDeleted": {
         "title": "Erfolg!",
         "message": "Kapitel erfolgreich gelöscht"
+      },
+      "bookDeleted": {
+        "title": "Erfolg!",
+        "message": "Buch erfolgreich gelöscht"
       }
     }
   },

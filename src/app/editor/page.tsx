@@ -137,7 +137,8 @@ const EditorPage = observer(() => {
 
     bookStore.deleteBook(bookToDelete.id);
 
-    showToast('Success!', 'Book deleted successfully', 'success');
+    const toastData = t.raw('editor.toasts.bookDeleted') as { title: string; message: string };
+    showToast(toastData.title, toastData.message, 'success');
     setIsDeleteBookDialogOpen(false);
     setBookToDelete(null);
   };

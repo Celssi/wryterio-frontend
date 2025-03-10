@@ -114,6 +114,10 @@
       "chapterDeleted": {
         "title": "Onnistui!",
         "message": "Luku poistettu onnistuneesti"
+      },
+      "bookDeleted": {
+        "title": "Onnistui!",
+        "message": "Kirja poistettu onnistuneesti"
       }
     }
   },
