@@ -58,10 +58,22 @@
     "chapters": "Chapitres",
     "noBooks": "Pas encore de livres. Créez votre premier livre pour commencer à écrire.",
     "noChapters": "Pas encore de chapitres. Créez votre premier chapitre pour commencer à écrire.",
+    "welcome": {
+      "title": "Bienvenue sur Wryterio",
+      "description": "Créez un nouveau livre pour commencer votre voyage d'écriture. Votre travail sera automatiquement sauvegardé dans votre navigateur."
+    },
+    "noChapter": {
+      "title": "Aucun chapitre sélectionné.",
+      "description": "Créez un nouveau chapitre pour commencer à écrire."
+    },
     "placeholders": {
       "bookTitle": "Titre du Livre",
       "chapterTitle": "Titre du Chapitre",
       "chapterContent": "Commencez à écrire votre histoire..."
+    },
+    "tooltips": {
+      "newChapter": "Nouveau Chapitre",
+      "addChapter": "Ajouter un Chapitre"
     },
     "actions": {
       "createBook": "Créer un Livre",

@@ -55,9 +55,7 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
   }
 
   const styles = {
-    borderColor: isDark ? 'teal.600' : 'teal.500',
     hoverBorderColor: isDark ? 'teal.500' : 'teal.400',
-    bg: isDark ? 'rgba(20, 90, 90, 0.2)' : 'rgba(129, 230, 217, 0.1)',
     hoverBg: isDark ? 'rgba(20, 90, 90, 0.3)' : 'rgba(129, 230, 217, 0.2)',
     iconColor: isDark ? 'yellow.300' : 'cyan.600',
     textColor: isDark ? 'gray.100' : 'gray.700',

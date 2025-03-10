@@ -58,10 +58,22 @@
     "chapters": "Luvut",
     "noBooks": "Ei vielä kirjoja. Luo ensimmäinen kirjasi aloittaaksesi kirjoittamisen.",
     "noChapters": "Ei vielä lukuja. Luo ensimmäinen lukusi aloittaaksesi kirjoittamisen.",
+    "welcome": {
+      "title": "Tervetuloa Wryterioon",
+      "description": "Luo uusi kirja aloittaaksesi kirjoittamisen. Työsi tallennetaan automaattisesti selaimeesi."
+    },
+    "noChapter": {
+      "title": "Ei lukua valittuna.",
+      "description": "Luo uusi luku aloittaaksesi kirjoittamisen."
+    },
     "placeholders": {
       "bookTitle": "Kirjan Otsikko",
       "chapterTitle": "Luvun Otsikko",
       "chapterContent": "Aloita tarinasi kirjoittaminen..."
+    },
+    "tooltips": {
+      "newChapter": "Uusi Luku",
+      "addChapter": "Lisää Luku"
     },
     "actions": {
       "createBook": "Luo Kirja",

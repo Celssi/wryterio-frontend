@@ -58,10 +58,22 @@
     "chapters": "Chapters",
     "noBooks": "No books yet. Create your first book to start writing.",
     "noChapters": "No chapters yet. Create your first chapter to start writing.",
+    "welcome": {
+      "title": "Welcome to Wryterio",
+      "description": "Create a new book to get started with your writing journey. Your work will be saved automatically in your browser."
+    },
+    "noChapter": {
+      "title": "No chapter selected.",
+      "description": "Create a new chapter to get started with your writing."
+    },
     "placeholders": {
       "bookTitle": "Book Title",
       "chapterTitle": "Chapter Title",
       "chapterContent": "Start writing your story..."
+    },
+    "tooltips": {
+      "newChapter": "New Chapter",
+      "addChapter": "Add Chapter"
     },
     "actions": {
       "createBook": "Create Book",

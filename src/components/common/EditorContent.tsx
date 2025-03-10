@@ -133,11 +133,10 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
         <Box textAlign="center">
           <Box position="relative" mb={8} width="100%">
             <GlowEffect />
-            <GradientTitle>Welcome to Wryterio</GradientTitle>
+            <GradientTitle>{t('editor.welcome.title')}</GradientTitle>
           </Box>
           <Text fontSize="lg" mb={6} maxW="600px" textAlign="center" color={colors.mutedTextColor}>
-            Create a new book to get started with your writing journey. Your work will be saved
-            automatically in your browser.
+            {t('editor.welcome.description')}
           </Text>
         </Box>
       </EmptyStateContainer>
@@ -178,7 +177,7 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
               onChange={e => handleBookTitleUpdate(e.target.value)}
               fontWeight="bold"
               fontSize="lg"
-              placeholder="Book title"
+              placeholder={t('editor.placeholders.bookTitle')}
               bg={colors.inputBg}
               p={{ base: 1.5, md: 2.5 }}
               pl={{ base: 1, md: 3 }}
@@ -223,7 +222,7 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
           fontWeight="medium"
           boxShadow={elementStyles.boxShadowSm}
           height="auto"
-          title="New Chapter"
+          title={t('editor.tooltips.newChapter')}
         >
           <Plus size={iconSize} />
           <FileText size={iconSize} />
@@ -257,7 +256,7 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
                 <Input
                   value={currentChapter.title}
                   onChange={e => handleChapterTitleUpdate(e.target.value)}
-                  placeholder="Chapter title"
+                  placeholder={t('editor.placeholders.chapterTitle')}
                   fontWeight="semibold"
                   fontSize="md"
                   w="full"
@@ -383,10 +382,10 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
                 <Plus size={28} color={colors.iconColor} />
               </Box>
               <Text fontSize="lg" mb={2}>
-                No chapter selected.
+                {t('editor.noChapter.title')}
               </Text>
               <Text fontSize="md" color={colors.mutedTextColor} mb={6}>
-                Create a new chapter to get started with your writing.
+                {t('editor.noChapter.description')}
               </Text>
               <ChakraButton
                 onClick={createNewChapter}
@@ -402,7 +401,7 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
                   bg: isDark ? 'rgba(45, 212, 191, 0.1)' : 'rgba(45, 212, 191, 0.08)',
                   borderColor: isDark ? 'teal.300' : 'teal.400',
                 }}
-                title="Add Chapter"
+                title={t('editor.tooltips.addChapter')}
               >
                 <Plus size={14} />
                 <FileText size={14} />

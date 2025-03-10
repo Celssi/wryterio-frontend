@@ -171,6 +171,12 @@ const EditorPage = observer(() => {
       </Box>
 
       <Sidebar isOpen={isSidebarOpen} onClose={toggleSidebar} h="100vh">
+        {/* Settings buttons */}
+        <Box pb={4} display="flex" flexDirection="row" gap={2} justifyContent="center">
+          <LanguageSelector />
+          <ColorModeButton variant="outline" borderRadius="md" />
+        </Box>
+
         <Header variant="compact" mb={8} mt={{ base: 10, md: 0 }} layout="split" />
 
         <VStack align="stretch" gap={6} h="calc(100% - 70px)">
@@ -286,15 +292,6 @@ const EditorPage = observer(() => {
               </VStack>
             </>
           )}
-
-          {/* This spacer pushes the color mode button to the bottom */}
-          <Box flex="1" />
-
-          {/* Settings buttons */}
-          <Box pb={4} display="flex" flexDirection="row" gap={2} justifyContent="center">
-            <LanguageSelector variant="outline" borderRadius="md" />
-            <ColorModeButton variant="outline" borderRadius="md" />
-          </Box>
         </VStack>
       </Sidebar>
 
