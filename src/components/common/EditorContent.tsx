@@ -9,7 +9,7 @@ import {
   useBreakpointValue,
 } from '@chakra-ui/react';
 import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
-import { BookOpen, FileText, PenLine, Plus } from 'lucide-react';
+import { BookOpen, FileText, Plus } from 'lucide-react';
 
 export interface Chapter {
   id: string;
@@ -176,7 +176,7 @@ export const EditorContent = ({
           title="New Chapter"
         >
           <Plus size={iconSize} />
-          <BookOpen size={iconSize} />
+          <FileText size={iconSize} />
         </ChakraButton>
       </Flex>
 
@@ -202,7 +202,7 @@ export const EditorContent = ({
             >
               <Flex align="center" gap={0}>
                 <Box display="inline-flex" alignItems="center" p={{ base: 1, md: 2 }}>
-                  <PenLine size={18} color={colors.iconColor} />
+                  <FileText size={18} color={colors.iconColor} />
                 </Box>
                 <Input
                   value={currentChapter.title}

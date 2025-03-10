@@ -2,6 +2,8 @@ import { Button as ChakraButton, ButtonProps as ChakraButtonProps } from '@chakr
 import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
 import { ReactNode } from 'react';
 
+type ChakraVariant = NonNullable<ChakraButtonProps['variant']>;
+
 export interface ButtonProps extends Omit<ChakraButtonProps, 'variant'> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
   children: ReactNode;
@@ -10,6 +12,7 @@ export interface ButtonProps extends Omit<ChakraButtonProps, 'variant'> {
 export const Button = ({ variant = 'primary', children, ...props }: ButtonProps) => {
   const { colorMode } = useColorMode();
   const { colors, elementStyles, animations } = useThemeValues();
+  const isDark = colorMode === 'dark';
 
   // Base button properties
   const baseProps = {
@@ -26,85 +29,62 @@ export const Button = ({ variant = 'primary', children, ...props }: ButtonProps)
     ...props,
   };
 
-  // Primary button style
-  if (variant === 'primary') {
-    return (
-      <ChakraButton
-        {...baseProps}
-        borderWidth="2px"
-        borderColor={colors.primaryButtonBorder}
-        bg={colorMode === 'dark' ? colors.primaryButtonBg : 'rgba(40, 180, 170, 0.95)'}
-        color={colorMode === 'dark' ? colors.headingColor : 'white'}
-        _hover={{
-          transform: animations.buttonHover.transform,
-          boxShadow:
-            colorMode === 'dark' ? elementStyles.buttonShadow : '0 5px 15px rgba(0, 180, 160, 0.3)',
-          bg: colorMode === 'dark' ? colors.primaryButtonHoverBg : 'rgba(30, 190, 180, 1)',
-          borderColor: colors.primaryButtonHoverBorder,
-        }}
-        boxShadow={
-          colorMode === 'dark' ? elementStyles.boxShadowLg : '0 4px 12px rgba(0, 180, 160, 0.2)'
-        }
-      >
-        {children}
-      </ChakraButton>
-    );
-  }
+  // Define variant styles
+  const variantStyles = {
+    primary: {
+      borderWidth: "2px",
+      borderColor: colors.primaryButtonBorder,
+      bg: isDark ? colors.primaryButtonBg : 'rgba(40, 180, 170, 0.95)',
+      color: isDark ? colors.headingColor : 'white',
+      _hover: {
+        transform: animations.buttonHover.transform,
+        boxShadow: isDark ? elementStyles.buttonShadow : '0 5px 15px rgba(0, 180, 160, 0.3)',
+        bg: isDark ? colors.primaryButtonHoverBg : 'rgba(30, 190, 180, 1)',
+        borderColor: colors.primaryButtonHoverBorder,
+      },
+      boxShadow: isDark ? elementStyles.boxShadowLg : '0 4px 12px rgba(0, 180, 160, 0.2)'
+    },
+    secondary: {
+      borderWidth: "2px",
+      borderColor: isDark ? colors.secondaryAccent : 'rgba(100, 180, 230, 0.8)',
+      color: isDark ? colors.secondaryAccent : 'rgba(50, 120, 180, 0.9)',
+      _hover: {
+        transform: animations.buttonHover.transform,
+        boxShadow: isDark ? elementStyles.buttonShadow : '0 5px 15px rgba(100, 180, 230, 0.2)',
+        borderColor: isDark ? colors.secondaryAccentHover : 'rgba(80, 160, 220, 0.9)',
+        color: isDark ? colors.secondaryAccentHover : 'rgba(40, 110, 170, 1)',
+      },
+      boxShadow: isDark ? elementStyles.boxShadowMd : '0 4px 12px rgba(100, 180, 230, 0.15)',
+      backdropFilter: "blur(5px)",
+      bg: isDark ? 'transparent' : 'rgba(255, 255, 255, 0.3)'
+    },
+    outline: {
+      borderColor: colors.borderColor,
+      _hover: {
+        bg: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.02)',
+      }
+    },
+    ghost: {
+      _hover: {
+        bg: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.02)',
+      }
+    }
+  };
 
-  // Secondary button style
-  if (variant === 'secondary') {
-    return (
-      <ChakraButton
-        {...baseProps}
-        variant="outline"
-        borderWidth="2px"
-        borderColor={colorMode === 'dark' ? colors.secondaryAccent : 'rgba(100, 180, 230, 0.8)'}
-        color={colorMode === 'dark' ? colors.secondaryAccent : 'rgba(50, 120, 180, 0.9)'}
-        _hover={{
-          transform: animations.buttonHover.transform,
-          boxShadow:
-            colorMode === 'dark'
-              ? elementStyles.buttonShadow
-              : '0 5px 15px rgba(100, 180, 230, 0.2)',
-          borderColor:
-            colorMode === 'dark' ? colors.secondaryAccentHover : 'rgba(80, 160, 220, 0.9)',
-          color: colorMode === 'dark' ? colors.secondaryAccentHover : 'rgba(40, 110, 170, 1)',
-        }}
-        boxShadow={
-          colorMode === 'dark' ? elementStyles.boxShadowMd : '0 4px 12px rgba(100, 180, 230, 0.15)'
-        }
-        backdropFilter="blur(5px)"
-        bg={colorMode === 'dark' ? 'transparent' : 'rgba(255, 255, 255, 0.3)'}
-      >
-        {children}
-      </ChakraButton>
-    );
-  }
+  // Map our custom variants to Chakra variants
+  const chakraVariantMap: Record<ButtonProps['variant'] & string, ChakraVariant> = {
+    primary: 'solid',
+    secondary: 'outline',
+    outline: 'outline',
+    ghost: 'ghost'
+  };
 
-  // Outline button style
-  if (variant === 'outline') {
-    return (
-      <ChakraButton
-        {...baseProps}
-        variant="outline"
-        borderColor={colors.borderColor}
-        _hover={{
-          bg: colorMode === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.02)',
-        }}
-      >
-        {children}
-      </ChakraButton>
-    );
-  }
-
-  // Ghost button style (default fallback)
+  // Apply the selected variant style
   return (
-    <ChakraButton
-      {...baseProps}
-      variant="ghost"
-      _hover={{
-        bg: colorMode === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.02)',
-      }}
+    <ChakraButton 
+      {...baseProps} 
+      {...variantStyles[variant]} 
+      variant={chakraVariantMap[variant]}
     >
       {children}
     </ChakraButton>

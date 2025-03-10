@@ -31,27 +31,15 @@ export function useColorMode() {
 // Hook to get theme values based on color mode
 export function useThemeValues() {
   const { colorMode, mounted } = useColorMode();
-
-  if (!mounted) {
-    // Default to dark theme during SSR
-    return {
-      colors: theme.colors,
-      elementStyles: theme.elementStyles,
-      animations: theme.animations,
-    };
-  }
-
-  return colorMode === 'dark'
-    ? {
-        colors: theme.dark.colors,
-        elementStyles: theme.dark.elementStyles,
-        animations: theme.animations,
-      }
-    : {
-        colors: theme.light.colors,
-        elementStyles: theme.light.elementStyles,
-        animations: theme.animations,
-      };
+  
+  // Use the appropriate theme based on color mode
+  const themeValues = colorMode === 'dark' ? theme.dark : theme.light;
+  
+  return {
+    colors: mounted ? themeValues.colors : theme.colors,
+    elementStyles: mounted ? themeValues.elementStyles : theme.elementStyles,
+    animations: theme.animations,
+  };
 }
 
 // Color mode toggle button
@@ -116,8 +104,3 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
 });
 
 ColorModeButton.displayName = 'ColorModeButton';
-
-// ColorModeProvider
-export function ColorModeProvider({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
-}

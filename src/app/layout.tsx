@@ -36,6 +36,31 @@ export const viewport: Viewport = {
   maximumScale: 1,
 };
 
+// Script for early theme detection to prevent flickering
+const themeDetectionScript = `
+  (function() {
+    try {
+      // Try to get the theme from localStorage
+      let theme = localStorage.getItem('theme');
+      const systemDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      
+      // If theme is not set, use system preference
+      if (!theme) {
+        theme = systemDarkMode ? 'dark' : 'light';
+      }
+      
+      // Apply the theme class to html element
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    } catch (e) {
+      // Fail silently - this is just for early theme application
+    }
+  })();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -49,31 +74,7 @@ export default function RootLayout({
 
         {/* Script to prevent theme flickering - suppressHydrationWarning to avoid hydration mismatch */}
         <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  // Try to get the theme from localStorage
-                  let theme = localStorage.getItem('theme');
-                  const systemDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                  
-                  // If theme is not set, use system preference
-                  if (!theme) {
-                    theme = systemDarkMode ? 'dark' : 'light';
-                  }
-                  
-                  // Apply the theme class to html element
-                  if (theme === 'dark') {
-                    document.documentElement.classList.add('dark');
-                  } else {
-                    document.documentElement.classList.remove('dark');
-                  }
-                } catch (e) {
-                  // Fail silently - this is just for early theme application
-                }
-              })();
-            `,
-          }}
+          dangerouslySetInnerHTML={{ __html: themeDetectionScript }}
           suppressHydrationWarning
         />
         <meta name="application-name" content="Wryterio" />

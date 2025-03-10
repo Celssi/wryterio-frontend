@@ -5,6 +5,17 @@
  * Any color changes should be made here to ensure consistency across all pages.
  */
 
+// Animation definitions (shared between themes)
+export const animations = {
+  buttonHover: {
+    transform: 'translateY(-2px)',
+    transition: 'all 0.2s',
+  },
+  buttonActive: {
+    transform: 'translateY(0)',
+  },
+};
+
 // Dark theme colors
 export const darkColors = {
   // Background colors
@@ -213,23 +224,14 @@ export const lightElementStyles = {
   },
 };
 
-// Animation definitions (shared between themes)
-export const animations = {
-  buttonHover: {
-    transform: 'translateY(-2px)',
-    transition: 'all 0.2s',
-  },
-
-  buttonActive: {
-    transform: 'translateY(0)',
-  },
-};
-
 // Export theme object with both variants
 const themeConfig = {
+  // Default colors (used during SSR)
   colors: darkColors,
   elementStyles: darkElementStyles,
   animations,
+  
+  // Theme variants
   light: {
     colors: lightColors,
     elementStyles: lightElementStyles,

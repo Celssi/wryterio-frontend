@@ -3,7 +3,7 @@
 import { Box, CloseButton, Flex, Icon, Portal, Stack } from '@chakra-ui/react';
 import { createContext, ReactNode, useContext, useState } from 'react';
 import { AlertCircle, AlertTriangle, CheckCircle, Info } from 'lucide-react';
-import theme from '@/theme/colors';
+import { useColorMode } from './color-mode';
 
 type AlertType = 'success' | 'error' | 'warning' | 'info';
 
@@ -30,7 +30,13 @@ export const useAlert = () => {
 };
 
 // Color schemes for different alert types
-const alertStyles = {
+const alertStyles: Record<AlertType, {
+  bg: string;
+  borderColor: string;
+  icon: typeof AlertCircle;
+  iconColor: string;
+  iconBg: string;
+}> = {
   success: {
     bg: 'rgba(47, 133, 90, 0.8)',
     borderColor: 'green.500',
@@ -61,27 +67,84 @@ const alertStyles = {
   },
 };
 
-// Custom alert icon component
 const AlertIconComponent = ({ type }: { type: AlertType }) => {
   const style = alertStyles[type];
-
+  
   return (
     <Flex
+      flexShrink={0}
       alignItems="center"
       justifyContent="center"
+      width="32px"
+      height="32px"
       borderRadius="full"
+      mr={2}
       bg={style.iconBg}
-      p={2}
-      boxSize="32px"
     >
-      <Icon as={style.icon} boxSize={4} color={style.iconColor} />
+      <Icon as={style.icon} color={style.iconColor} boxSize="18px" />
     </Flex>
+  );
+};
+
+// Alert component that displays a single alert
+const AlertItem = ({ 
+  alert, 
+  onDismiss 
+}: { 
+  alert: AlertData; 
+  onDismiss: (id: string) => void 
+}) => {
+  const { colorMode } = useColorMode();
+  const { id, type, title, message } = alert;
+  const style = alertStyles[type];
+  
+  return (
+    <Box
+      p={4}
+      borderRadius="md"
+      bg={style.bg}
+      color="white"
+      boxShadow="md"
+      position="relative"
+      backdropFilter="blur(8px)"
+      border="1px solid"
+      borderColor={style.borderColor}
+      maxWidth="sm"
+      width="full"
+      transition="all 0.3s"
+      _hover={{ transform: 'translateY(-2px)', boxShadow: 'lg' }}
+    >
+      <CloseButton
+        size="sm"
+        position="absolute"
+        right={2}
+        top={2}
+        onClick={() => onDismiss(id)}
+        color="white"
+        opacity={0.7}
+        _hover={{ opacity: 1 }}
+      />
+      
+      <Flex align="flex-start">
+        <AlertIconComponent type={type} />
+        
+        <Box>
+          {title && (
+            <Box fontWeight="bold" fontSize="md" mb={title ? 1 : 0}>
+              {title}
+            </Box>
+          )}
+          <Box fontSize="sm" opacity={0.9}>
+            {message}
+          </Box>
+        </Box>
+      </Flex>
+    </Box>
   );
 };
 
 export const AlertProvider = ({ children }: { children: ReactNode }) => {
   const [alerts, setAlerts] = useState<AlertData[]>([]);
-  const [exiting, setExiting] = useState<Record<string, boolean>>({});
 
   const showAlert = (
     message: string,
@@ -90,18 +153,11 @@ export const AlertProvider = ({ children }: { children: ReactNode }) => {
     duration: number = 5000
   ) => {
     const id = Math.random().toString(36).substring(2, 9);
-    const newAlert: AlertData = {
-      id,
-      message,
-      type,
-      title,
-      duration,
-    };
+    const newAlert: AlertData = { id, message, type, title, duration };
+    
+    setAlerts((prevAlerts) => [...prevAlerts, newAlert]);
 
-    setAlerts(prevAlerts => [...prevAlerts, newAlert]);
-
-    // Auto dismiss after duration
-    if (duration !== 0) {
+    if (duration > 0) {
       setTimeout(() => {
         dismissAlert(id);
       }, duration);
@@ -109,84 +165,32 @@ export const AlertProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const dismissAlert = (id: string) => {
-    // Mark the alert as exiting to trigger animation
-    setExiting(prev => ({ ...prev, [id]: true }));
-
-    // Remove after animation completes
-    setTimeout(() => {
-      setAlerts(prevAlerts => prevAlerts.filter(alert => alert.id !== id));
-      setExiting(prev => {
-        const newState = { ...prev };
-        delete newState[id];
-        return newState;
-      });
-    }, 300); // Animation duration
+    setAlerts((prevAlerts) => prevAlerts.filter((alert) => alert.id !== id));
   };
 
   return (
     <AlertContext.Provider value={{ showAlert }}>
       {children}
+      
       <Portal>
-        <Box position="fixed" top="1rem" right="1rem" zIndex={9999} maxWidth="400px" width="100%">
-          <Stack gap={3}>
-            {alerts.map(alert => {
-              const style = alertStyles[alert.type];
-
-              return (
-                <Box
-                  key={alert.id}
-                  opacity={exiting[alert.id] ? 0 : 1}
-                  transform={exiting[alert.id] ? 'translateX(20px)' : 'translateX(0)'}
-                  transition="all 0.3s ease"
-                  _hover={{ transform: 'translateY(-2px)', boxShadow: 'lg' }}
-                >
-                  <Box
-                    borderRadius="lg"
-                    overflow="hidden"
-                    boxShadow="md"
-                    bg={style.bg}
-                    border="1px solid"
-                    borderColor={style.borderColor}
-                    borderLeftWidth="4px"
-                    position="relative"
-                    backdropFilter="blur(8px)"
-                  >
-                    <Flex p={4} alignItems="flex-start">
-                      <Box mr={4}>
-                        <AlertIconComponent type={alert.type} />
-                      </Box>
-                      <Box flex="1">
-                        {alert.title && (
-                          <Box
-                            as="h3"
-                            fontWeight="bold"
-                            fontSize="md"
-                            mb={1}
-                            color={theme.colors.headingColor}
-                          >
-                            {alert.title}
-                          </Box>
-                        )}
-                        <Box fontSize="sm" color={theme.colors.headingColor} opacity={0.9}>
-                          {alert.message}
-                        </Box>
-                      </Box>
-                      <CloseButton
-                        size="sm"
-                        onClick={() => dismissAlert(alert.id)}
-                        position="relative"
-                        top="-4px"
-                        right="-4px"
-                        opacity={0.7}
-                        _hover={{ opacity: 1 }}
-                      />
-                    </Flex>
-                  </Box>
-                </Box>
-              );
-            })}
-          </Stack>
-        </Box>
+        <Flex
+          direction="column"
+          gap={4}
+          position="fixed"
+          bottom="24px"
+          right="24px"
+          zIndex={9999}
+          maxWidth="sm"
+          width="auto"
+        >
+          {alerts.map((alert) => (
+            <AlertItem 
+              key={alert.id} 
+              alert={alert} 
+              onDismiss={dismissAlert} 
+            />
+          ))}
+        </Flex>
       </Portal>
     </AlertContext.Provider>
   );

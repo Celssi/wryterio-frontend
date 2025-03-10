@@ -1,6 +1,6 @@
 import React from 'react';
 import { Box } from '@chakra-ui/react';
-import { BookOpen, Cloud, Moon, PenLine, Save, Settings, Share2, Users } from 'lucide-react';
+import { BookOpen, Cloud, FileText, Moon, Save, Settings, Share2, Users } from 'lucide-react';
 import { useThemeValues } from './color-mode';
 
 interface IconComponentProps {
@@ -25,7 +25,7 @@ export function IconComponent({ name }: IconComponentProps) {
       mb={6}
     >
       {name === 'BookIcon' && <BookOpen size={24} />}
-      {name === 'EditorIcon' && <PenLine size={24} />}
+      {name === 'EditorIcon' && <FileText size={24} />}
       {name === 'MoonIcon' && <Moon size={24} />}
       {name === 'CloudIcon' && <Cloud size={24} />}
       {name === 'SaveIcon' && <Save size={24} />}
