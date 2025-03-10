@@ -78,8 +78,6 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
       display="flex"
       alignItems="center"
       justifyContent="center"
-      borderColor={styles.borderColor}
-      bg={styles.bg}
       _hover={{
         borderColor: styles.hoverBorderColor,
         bg: styles.hoverBg,
