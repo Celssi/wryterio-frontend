@@ -2,9 +2,9 @@
 
 import React from 'react';
 import { ChakraProvider, defaultSystem } from '@chakra-ui/react';
-import { Toaster } from './toaster';
 import { ThemeProvider } from 'next-themes';
 import { ColorModeProvider } from './color-mode';
+import { AlertProvider } from './alert';
 
 export function Provider({ children }: { children: React.ReactNode }) {
   return (
@@ -17,8 +17,9 @@ export function Provider({ children }: { children: React.ReactNode }) {
     >
       <ColorModeProvider>
         <ChakraProvider value={defaultSystem}>
-          {children}
-          <Toaster />
+          <AlertProvider>
+            {children}
+          </AlertProvider>
         </ChakraProvider>
       </ColorModeProvider>
     </ThemeProvider>

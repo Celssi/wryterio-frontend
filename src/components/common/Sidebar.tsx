@@ -40,7 +40,6 @@ export const Sidebar = ({ children, isOpen = true, onClose, ...props }: SidebarP
       }}
       {...props}
     >
-      {/* Sidebar close button - only on mobile */}
       {onClose && (
         <Box
           display={{ base: 'flex', md: 'none' }}

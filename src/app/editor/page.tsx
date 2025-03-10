@@ -4,8 +4,8 @@ import { RefObject, useEffect, useRef, useState } from 'react';
 import { Badge, Box, Button as ChakraButton, Flex, Text, VStack } from '@chakra-ui/react';
 import { v4 as uuidv4 } from 'uuid';
 import { BookOpen, Menu, Plus } from 'lucide-react';
-import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
-import { toaster } from '@/components/ui/toaster';
+import { ColorModeButton, useColorMode, useThemeValues } from '@/components/ui/color-mode';
+import { useAlert } from '@/components/ui/alert';
 
 // Import our new components
 import {
@@ -26,6 +26,7 @@ export default function EditorPage() {
   const [currentChapter, setCurrentChapter] = useState<Chapter | null>(null);
   const { colors, elementStyles, animations } = useThemeValues();
   const { colorMode } = useColorMode();
+  const { showAlert } = useAlert();
 
   // State for tracking expanded books
   const [expandedBooks, setExpandedBooks] = useState<Record<string, boolean>>({});
@@ -95,7 +96,7 @@ export default function EditorPage() {
       }
     }
 
-    showToast('Chapter deleted successfully', 'success');
+    showToast('Success!', 'Chapter deleted successfully', 'success');
     setIsDeleteChapterDialogOpen(false);
   };
 
@@ -135,7 +136,7 @@ export default function EditorPage() {
       setCurrentChapter(newChapter);
     }
 
-    showToast('Chapter created successfully', 'success');
+    showToast('Success!', 'Chapter created successfully', 'success');
   };
 
   // Update book title
@@ -234,7 +235,7 @@ export default function EditorPage() {
     setCurrentBook(newBook);
     setCurrentChapter(newBook.chapters[0]);
 
-    showToast('Book created successfully', 'success');
+    showToast('Success!', 'Book created successfully', 'success');
     closeSidebarOnMobile();
 
     // Auto-expand the new book
@@ -253,12 +254,12 @@ export default function EditorPage() {
   };
 
   // Show toast message
-  const showToast = (message: string, type: 'success' | 'error' | 'info' = 'info') => {
-    toaster.create({
-      title: message,
-      type: type,
-      duration: 3000,
-    });
+  const showToast = (
+    title: string,
+    message: string,
+    type: 'success' | 'error' | 'info' = 'info'
+  ) => {
+    showAlert(message, type, title);
   };
 
   // Function to switch books
@@ -273,8 +274,6 @@ export default function EditorPage() {
       } else {
         setCurrentChapter(null);
       }
-
-      closeSidebarOnMobile();
     }
   };
 
@@ -319,7 +318,7 @@ export default function EditorPage() {
       }
     }
 
-    showToast('Book deleted successfully', 'success');
+    showToast('Success!', 'Book deleted successfully', 'success');
     setIsDeleteBookDialogOpen(false);
     setBookToDelete(null);
   };
@@ -357,7 +356,7 @@ export default function EditorPage() {
         {/* Sidebar header with title and theme toggle */}
         <Header variant="compact" mb={8} mt={{ base: 10, md: 0 }} layout="split" />
 
-        <VStack align="stretch" gap={6}>
+        <VStack align="stretch" gap={6} h="calc(100% - 70px)">
           {/* Use Chakra Button for consistency */}
           <ChakraButton
             onClick={createNewBook}
@@ -472,6 +471,14 @@ export default function EditorPage() {
               </VStack>
             </>
           )}
+
+          {/* This spacer pushes the color mode button to the bottom */}
+          <Box flex="1" />
+
+          {/* Color Mode Toggle Button */}
+          <Box pb={4}>
+            <ColorModeButton width="full" variant="outline" borderRadius="md" />
+          </Box>
         </VStack>
       </Sidebar>
 

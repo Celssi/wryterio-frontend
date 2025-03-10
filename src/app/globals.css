@@ -77,3 +77,14 @@ a {
     transform: scale(1); 
   }
 }
+
+/* Text selection styling */
+::selection {
+  background-color: rgba(79, 209, 197, 0.3); /* Teal color with opacity */
+  color: var(--foreground);
+}
+
+.dark ::selection {
+  background-color: rgba(79, 209, 197, 0.4); /* Slightly more opaque in dark mode */
+  color: var(--foreground);
+}
