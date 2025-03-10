@@ -21,7 +21,6 @@ export const Sidebar = ({ children, isOpen = true, onClose, ...props }: SidebarP
       borderRight="1px"
       borderColor={colors.borderColor}
       bg={colors.sidebarBg}
-      overflowY="auto"
       boxShadow={elementStyles.boxShadowLg}
       position={{ base: 'fixed', md: 'relative' }}
       left={{ base: isOpen ? '0' : '-100%', md: '0' }}

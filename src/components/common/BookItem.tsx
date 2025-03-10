@@ -71,7 +71,7 @@ export const BookItem = ({
         transition="all 0.2s"
         className="book-item"
       >
-        <Flex align="center" width="100%">
+        <Flex align="center" width="calc(100% - 30px)">
           {isActive && (
             <Box
               position="absolute"
@@ -98,7 +98,7 @@ export const BookItem = ({
             />
           </Box>
           <Text
-            maxWidth={{ base: '100%', md: '130px' }}
+            maxWidth={{ base: 'calc(100% - 30px)', md: '130px' }}
             overflow="hidden"
             textOverflow="ellipsis"
             whiteSpace="nowrap"

@@ -50,7 +50,7 @@ export const ChapterItem = ({ id, title, isActive, onSelect, onDelete }: Chapter
       transition="all 0.2s"
       textAlign="left"
     >
-      <Flex align="center" width="100%">
+      <Flex align="center" width="calc(100% - 30px)">
         {isActive && (
           <Box
             position="absolute"
@@ -76,7 +76,12 @@ export const ChapterItem = ({ id, title, isActive, onSelect, onDelete }: Chapter
             }
           />
         </Box>
-        <Text maxWidth="136px" overflow="hidden" textOverflow="ellipsis" whiteSpace="nowrap">
+        <Text
+          maxWidth={{ base: 'calc(100% - 30px)', md: '130px' }}
+          overflow="hidden"
+          textOverflow="ellipsis"
+          whiteSpace="nowrap"
+        >
           {title}
         </Text>
       </Flex>

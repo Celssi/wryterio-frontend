@@ -74,13 +74,16 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
       title={colorMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       variant="outline"
       size="sm"
-      minWidth="100px"
-      px={4}
+      minWidth={{ base: "unset", md: "100px" }}
+      px={{ base: 3, md: 4 }}
       py={2}
       borderRadius="md"
       transition="all 0.2s ease"
       position="relative"
-      overflow="visible"
+      overflow="hidden"
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
       borderColor={colorMode === 'dark' ? 'teal.600' : 'teal.500'}
       bg={colorMode === 'dark' ? 'rgba(20, 90, 90, 0.2)' : 'rgba(129, 230, 217, 0.1)'}
       _hover={{
@@ -94,7 +97,7 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
     >
       <Box
         display="inline-flex"
-        mr={2}
+        mr={{ base: 1, md: 2 }}
         alignItems="center"
         color={colorMode === 'dark' ? 'yellow.300' : 'cyan.600'}
       >
