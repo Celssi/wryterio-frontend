@@ -1,10 +1,20 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { observer } from 'mobx-react-lite';
 import { useStores } from '@/stores';
 import { WithChildren } from '@/models/common';
+
+// Define a recursive type for translation messages
+type NestedMessages = {
+  [key: string]: string | NestedMessages;
+};
+
+// Define a type for the root level messages object
+type TranslationMessages = {
+  [key: string]: NestedMessages;
+};
 
 // Language provider component that dynamically loads translations
 export const LanguageProvider = observer(({ children }: WithChildren) => {
@@ -16,18 +26,18 @@ export const LanguageProvider = observer(({ children }: WithChildren) => {
   }, [languageStore]);
 
   // Dynamic import of locale file
-  const [messages, setMessages] = React.useState<Record<string, any> | null>(null);
+  const [messages, setMessages] = useState<TranslationMessages | null>(null);
 
   useEffect(() => {
     async function loadMessages() {
       try {
         const locale = languageStore.currentLocale;
-        const messages = await import(`@/locales/${locale}/common.json`);
+        const messages = (await import(`@/locales/${locale}/common.json`)).default;
         setMessages(messages);
       } catch (error) {
         console.error('Failed to load messages:', error);
         // Fallback to English
-        const messages = await import('@/locales/en/common.json');
+        const messages = (await import('@/locales/en/common.json')).default;
         setMessages(messages);
       }
     }

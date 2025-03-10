@@ -5,9 +5,15 @@ import { observer } from 'mobx-react-lite';
 import { Button, Flex, MenuContent, MenuItem, MenuRoot, MenuTrigger, Text } from '@chakra-ui/react';
 import { useLocalization } from '@/hooks/useLocalization';
 import { ChevronDown } from 'lucide-react';
+import { SupportedLocale } from '@/stores/languageStore';
 
 export const LanguageSelector = observer(() => {
-  const { currentLocale, supportedLocales, changeLocale, flags } = useLocalization();
+  const { currentLocale, supportedLocales, changeLocale, flags }: {
+    currentLocale: SupportedLocale;
+    supportedLocales: SupportedLocale[];
+    changeLocale: (locale: SupportedLocale) => void;
+    flags: Record<SupportedLocale, string>;
+  } = useLocalization();
 
   return (
     <MenuRoot positioning={{ placement: 'bottom-end', flip: true, gutter: 2 }}>
