@@ -1,7 +1,7 @@
 'use client';
 
 import { RefObject, useEffect, useRef, useState } from 'react';
-import { Badge, Box, Button as ChakraButton, Flex, Text, VStack } from '@chakra-ui/react';
+import { Badge, Box, Button as ChakraButton, Flex, Text, VStack, Separator } from '@chakra-ui/react';
 import { BookOpen, FileText, Menu, Plus } from 'lucide-react';
 import { ColorModeButton, useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useAlert } from '@/components/ui/feedback/Alert';
@@ -14,6 +14,7 @@ import { ConfirmationDialog } from '@/components/ui/feedback';
 import { EditorContent } from '@/components/editor';
 import { Book, Chapter } from '@/models';
 import { LanguageSelector } from '@/components/ui/controls';
+import React from 'react';
 
 const EditorPage = observer(() => {
   const bookStore = useBookStore();
@@ -255,55 +256,62 @@ const EditorPage = observer(() => {
                 </Badge>
               </Flex>
               <VStack align="stretch" gap={2} mt={2}>
-                {books.map(book => (
-                  <BookItem
-                    key={book.id}
-                    id={book.id}
-                    title={book.title}
-                    isActive={currentBook?.id === book.id}
-                    isExpanded={expandedBooks[book.id] || false}
-                    onSelect={switchBook}
-                    onToggleExpand={toggleBookExpand}
-                    onDelete={() => confirmDeleteBook(book)}
-                  >
-                    {/* Render chapters as children */}
-                    {book.chapters.map(chapter => (
-                      <ChapterItem
-                        key={chapter.id}
-                        id={chapter.id}
-                        title={chapter.title}
-                        isActive={currentChapter?.id === chapter.id}
-                        onSelect={switchChapter}
-                        onDelete={
-                          book.chapters.length > 1 ? () => confirmDeleteChapter(chapter) : undefined
-                        }
+                {books.map((book, index) => (
+                  <React.Fragment key={book.id}>
+                    {index > 0 && (
+                      <Separator 
+                        my={2} 
+                        borderColor={colorMode === 'dark' ? 'rgba(8, 145, 178, 0.2)' : 'rgba(79, 209, 197, 0.3)'} 
                       />
-                    ))}
-                    {/* Add New Chapter button */}
-                    <ChakraButton
-                      variant="ghost"
-                      size="sm"
-                      mt={2}
-                      py={2}
-                      h="30px"
-                      fontSize="xs"
-                      width="full"
-                      onClick={() => createNewChapter(book.id)}
-                      fontWeight="normal"
-                      color={colors.secondaryAccent}
-                      _hover={{
-                        bg:
-                          colorMode === 'dark'
-                            ? 'rgba(8, 145, 178, 0.1)'
-                            : 'rgba(8, 145, 178, 0.05)',
-                        color: colors.secondaryAccentHover,
-                      }}
-                      title={t('editor.actions.addChapter')}
+                    )}
+                    <BookItem
+                      id={book.id}
+                      title={book.title}
+                      isActive={currentBook?.id === book.id}
+                      isExpanded={expandedBooks[book.id] || false}
+                      onSelect={switchBook}
+                      onToggleExpand={toggleBookExpand}
+                      onDelete={() => confirmDeleteBook(book)}
                     >
-                      <Plus size={12} />
-                      <FileText size={12} />
-                    </ChakraButton>
-                  </BookItem>
+                      {/* Render chapters as children */}
+                      {book.chapters.map(chapter => (
+                        <ChapterItem
+                          key={chapter.id}
+                          id={chapter.id}
+                          title={chapter.title}
+                          isActive={currentChapter?.id === chapter.id}
+                          onSelect={switchChapter}
+                          onDelete={
+                            book.chapters.length > 1 ? () => confirmDeleteChapter(chapter) : undefined
+                          }
+                        />
+                      ))}
+                      {/* Add New Chapter button */}
+                      <ChakraButton
+                        variant="ghost"
+                        size="sm"
+                        mt={2}
+                        py={2}
+                        h="30px"
+                        fontSize="xs"
+                        width="full"
+                        onClick={() => createNewChapter(book.id)}
+                        fontWeight="normal"
+                        color={colors.secondaryAccent}
+                        _hover={{
+                          bg:
+                            colorMode === 'dark'
+                              ? 'rgba(8, 145, 178, 0.1)'
+                              : 'rgba(8, 145, 178, 0.05)',
+                          color: colors.secondaryAccentHover,
+                        }}
+                        title={t('editor.actions.addChapter')}
+                      >
+                        <Plus size={12} />
+                        <FileText size={12} />
+                      </ChakraButton>
+                    </BookItem>
+                  </React.Fragment>
                 ))}
               </VStack>
             </>
