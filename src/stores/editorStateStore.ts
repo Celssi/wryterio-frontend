@@ -13,8 +13,13 @@ export class EditorStateStore {
   // Whether the sidebar is open (especially important for mobile)
   isSidebarOpen: boolean = false;
 
+  // Edit bar mount point element
+  editBarMount: HTMLElement | null = null;
+
   constructor() {
-    makeAutoObservable(this);
+    makeAutoObservable(this, {
+      editBarMount: false // Don't make this observable as it's a DOM element
+    });
   }
 
   /**
@@ -36,6 +41,7 @@ export class EditorStateStore {
    */
   toggleSettingsBar() {
     this.showSettingsBar = !this.showSettingsBar;
+    this.updateEditBarMount();
   }
 
   /**
@@ -73,6 +79,7 @@ export class EditorStateStore {
    */
   setShowSettingsBar(show: boolean) {
     this.showSettingsBar = show;
+    this.updateEditBarMount();
   }
 
   /**
@@ -83,12 +90,39 @@ export class EditorStateStore {
   }
 
   /**
+   * Set the edit bar mount element
+   */
+  setEditBarMount() {
+    this.updateEditBarMount();
+  }
+
+  /**
+   * Update the edit bar mount element
+   */
+  private updateEditBarMount() {
+    if (this.showSettingsBar) {
+      const mountPoint = document.getElementById('chapter-edit-placeholder');
+      this.editBarMount = mountPoint;
+    } else {
+      this.editBarMount = null;
+    }
+  }
+
+  /**
+   * Get the edit bar mount element
+   */
+  getEditBarMount(): HTMLElement | null {
+    return this.editBarMount;
+  }
+
+  /**
    * Reset the editor state
    */
   reset() {
     this.isFullscreen = false;
     this.showSettingsBar = true;
     this.isSidebarOpen = false;
+    this.editBarMount = null;
     document.body.style.overflow = '';
   }
 } 

@@ -11,7 +11,7 @@ import {
 } from '@chakra-ui/react';
 import { BookOpen, FileText, Menu, Plus } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
-import React, { RefObject, useEffect, useRef, useState } from 'react';
+import React, { RefObject, useEffect, useRef } from 'react';
 
 import { EditorContent } from '@/components/editor';
 import { Header, Sidebar } from '@/components/layout';
@@ -20,9 +20,9 @@ import { LanguageSelector } from '@/components/ui/controls';
 import { ConfirmationDialog } from '@/components/ui/feedback';
 import { ColorModeButton, useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
-import { useToast } from '@/hooks/useToast';
 import { Book, Chapter } from '@/models';
 import { useBookStore, useEditorStateStore, useUIStateStore } from '@/stores';
+import { bookOperationsService, dialogService } from '@/services';
 
 const EditorPage = observer(() => {
   const bookStore = useBookStore();
@@ -32,7 +32,6 @@ const EditorPage = observer(() => {
 
   const { colors, elementStyles, animations } = useThemeValues();
   const { colorMode } = useColorMode();
-  const toast = useToast();
   const { t } = useLocalization();
 
   // Use UI store for expanded books instead of local state
@@ -41,13 +40,13 @@ const EditorPage = observer(() => {
   // Use editor state for sidebar and fullscreen instead of local state
   const { isSidebarOpen, isFullscreen } = editorStateStore;
 
-  // Dialog state can stay in UI store or local state for now
-  const [isDeleteBookDialogOpen, setIsDeleteBookDialogOpen] = useState(false);
-  const [isDeleteChapterDialogOpen, setIsDeleteChapterDialogOpen] = useState(false);
-  const [bookToDelete, setBookToDelete] = useState<Book | null>(null);
-  const [chapterToDelete, setChapterToDelete] = useState<Chapter | null>(null);
+  // Use dialog service instead of local state
+  const isDeleteBookDialogOpen = dialogService.isDialogOpen('deleteBook');
+  const isDeleteChapterDialogOpen = dialogService.isDialogOpen('deleteChapter');
+  const bookToDelete = dialogService.getDialogData<Book>('deleteBook');
+  const chapterToDelete = dialogService.getDialogData<Chapter>('deleteChapter');
 
-  const cancelRef = useRef<HTMLButtonElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null) as RefObject<HTMLButtonElement>;
 
   const toggleSidebar = () => {
     editorStateStore.toggleSidebar();
@@ -65,18 +64,16 @@ const EditorPage = observer(() => {
   };
 
   const confirmDeleteChapter = (chapter: Chapter) => {
-    setChapterToDelete(chapter);
-    setIsDeleteChapterDialogOpen(true);
+    dialogService.openDialog('deleteChapter', chapter);
   };
 
   const handleDeleteChapter = () => {
-    if (!chapterToDelete) return;
+    const chapter = dialogService.getDialogData<Chapter>('deleteChapter');
+    if (!chapter) return;
 
-    bookStore.deleteChapter(chapterToDelete.id);
-
-    const toastData = t.raw('editor.toasts.chapterDeleted') as { title: string; message: string };
-    toast.success(toastData.title, toastData.message);
-    setIsDeleteChapterDialogOpen(false);
+    // Use BookOperationsService
+    bookOperationsService.deleteChapterWithToast(chapter.id, t);
+    dialogService.closeDialog('deleteChapter');
   };
 
   const createNewChapter = (bookId: string) => {
@@ -84,12 +81,9 @@ const EditorPage = observer(() => {
       bookStore.selectBook(bookId);
     }
 
-    bookStore.addChapter(
-      `${t('editor.newChapter')} ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`
-    );
-
-    const toastData = t.raw('editor.toasts.chapterCreated') as { title: string; message: string };
-    toast.success(toastData.title, toastData.message);
+    // Use BookOperationsService
+    const chapterTitle = `${t('editor.newChapter')} ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`;
+    bookOperationsService.addChapterWithToast(chapterTitle, t);
     closeSidebarOnMobile();
   };
 
@@ -108,19 +102,22 @@ const EditorPage = observer(() => {
     }
   }, [bookStore, uiStateStore]); // Dependencies updated
 
-  // Create a new book
+  // Create a new book - use BookOperationsService
   const createNewBook = () => {
-    const newBook = bookStore.createBook(t('editor.placeholders.bookTitle'));
-    bookStore.addChapter(`${t('editor.newChapter')} 1`);
-
-    const toastData = t.raw('editor.toasts.bookCreated') as { title: string; message: string };
-    toast.success(toastData.title, toastData.message);
+    bookOperationsService.createBookWithToast(
+      t('editor.placeholders.bookTitle'),
+      `${t('editor.newChapter')} 1`,
+      t
+    );
     closeSidebarOnMobile();
 
-    // Set only the new book to be expanded
-    books.concat(newBook).forEach(book => {
-      uiStateStore.setBookExpanded(book.id, book.id === newBook.id);
-    });
+    // Set only the new book to be expanded - needs to happen after the book is created
+    const newBook = bookStore.currentBook;
+    if (newBook) {
+      books.concat([newBook]).forEach(book => {
+        uiStateStore.setBookExpanded(book.id, book.id === newBook.id);
+      });
+    }
   };
 
   // Toggle book expansion
@@ -141,7 +138,9 @@ const EditorPage = observer(() => {
   };
 
   const switchBook = (bookId: string) => {
-    bookStore.selectBook(bookId);
+    // Use BookOperationsService
+    bookOperationsService.selectBook(bookId);
+
     // Always expand the selected book and collapse others
     books.forEach(book => {
       uiStateStore.setBookExpanded(book.id, book.id === bookId);
@@ -155,19 +154,16 @@ const EditorPage = observer(() => {
   };
 
   const confirmDeleteBook = (book: Book) => {
-    setBookToDelete(book);
-    setIsDeleteBookDialogOpen(true);
+    dialogService.openDialog('deleteBook', book);
   };
 
   const handleDeleteBook = () => {
-    if (!bookToDelete) return;
+    const book = dialogService.getDialogData<Book>('deleteBook');
+    if (!book) return;
 
-    bookStore.deleteBook(bookToDelete.id);
-
-    const toastData = t.raw('editor.toasts.bookDeleted') as { title: string; message: string };
-    toast.success(toastData.title, toastData.message);
-    setIsDeleteBookDialogOpen(false);
-    setBookToDelete(null);
+    // Use BookOperationsService
+    bookOperationsService.deleteBookWithToast(book.id, t);
+    dialogService.closeDialog('deleteBook');
   };
 
   return (
@@ -347,38 +343,38 @@ const EditorPage = observer(() => {
         w={isFullscreen ? '100%' : undefined}
       />
 
-      {isDeleteBookDialogOpen && (
-        <ConfirmationDialog
-          isOpen={true}
-          onClose={() => setIsDeleteBookDialogOpen(false)}
-          onConfirm={handleDeleteBook}
-          title={t('editor.dialogs.deleteBook.title')}
-          message={t('editor.dialogs.deleteBook.message', { title: bookToDelete?.title })}
-          additionalMessage={t('editor.dialogs.deleteBook.additionalMessage')}
-          confirmButtonText={t('editor.dialogs.deleteBook.confirmButton')}
-          cancelRef={cancelRef as RefObject<HTMLButtonElement>}
-          isDestructive={true}
-        />
-      )}
+      {/* Delete Book Confirmation Dialog */}
+      <ConfirmationDialog
+        isOpen={isDeleteBookDialogOpen}
+        onClose={() => dialogService.closeDialog('deleteBook')}
+        onConfirm={handleDeleteBook}
+        title={t('editor.dialogs.deleteBook.title')}
+        message={
+          bookToDelete
+            ? t('editor.dialogs.deleteBook.message', { title: bookToDelete.title })
+            : ''
+        }
+        confirmButtonText={t('editor.dialogs.deleteBook.confirmButton')}
+        additionalMessage={t('editor.dialogs.deleteBook.additionalMessage')}
+        cancelRef={cancelRef}
+        isDestructive={true}
+      />
 
-      {isDeleteChapterDialogOpen && (
-        <ConfirmationDialog
-          isOpen={true}
-          onClose={() => setIsDeleteChapterDialogOpen(false)}
-          onConfirm={handleDeleteChapter}
-          title={t('editor.dialogs.deleteChapter.title')}
-          message={
-            <Text>
-              {t.rich('editor.dialogs.deleteChapter.message', {
-                title: () => <strong>{chapterToDelete?.title}</strong>,
-              })}
-            </Text>
-          }
-          confirmButtonText={t('editor.dialogs.deleteChapter.confirmButton')}
-          cancelRef={cancelRef as RefObject<HTMLButtonElement>}
-          isDestructive={true}
-        />
-      )}
+      {/* Delete Chapter Confirmation Dialog */}
+      <ConfirmationDialog
+        isOpen={isDeleteChapterDialogOpen}
+        onClose={() => dialogService.closeDialog('deleteChapter')}
+        onConfirm={handleDeleteChapter}
+        title={t('editor.dialogs.deleteChapter.title')}
+        message={
+          chapterToDelete
+            ? t('editor.dialogs.deleteChapter.message', { title: chapterToDelete.title })
+            : ''
+        }
+        confirmButtonText={t('editor.dialogs.deleteChapter.confirmButton')}
+        cancelRef={cancelRef}
+        isDestructive={true}
+      />
     </Flex>
   );
 });

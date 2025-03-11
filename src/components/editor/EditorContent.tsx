@@ -13,12 +13,13 @@ import {
 } from '@chakra-ui/react';
 import { BookOpen, FileText, Minimize2, Plus } from 'lucide-react';
 import { observer } from 'mobx-react';
-import { ReactNode, useEffect, useState } from 'react';
+import { ReactNode, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
 import { useToast } from '@/hooks/useToast';
-import { useBookStore } from '@/stores';
+import { useBookStore, useEditorStateStore } from '@/stores';
 import { countWords } from '@/utils/textUtils';
 
 import { EditorTabs } from './EditorTabs';
@@ -90,6 +91,7 @@ const GradientTitle = ({ children }: { children: ReactNode }) => {
 
 export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorContentProps) => {
   const bookStore = useBookStore();
+  const editorStateStore = useEditorStateStore();
   const { currentBook, currentChapter, openChapters } = bookStore;
 
   const toast = useToast();
@@ -98,47 +100,27 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   const isDark = colorMode === 'dark';
   const iconSize = useBreakpointValue({ base: 12, md: 14 }) as number;
   const { t } = useLocalization();
-  const [showSettingsBar, setShowSettingsBar] = useState(true);
-  const [editBarMount, setEditBarMount] = useState<HTMLElement | null>(null);
-  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  // Use EditorStateStore for settings bar and fullscreen
+  const { isFullscreen, showSettingsBar } = editorStateStore;
+
+  // Get the edit bar mount from the store
+  useEffect(() => {
+    editorStateStore.setEditBarMount();
+  }, [showSettingsBar, editorStateStore]);
+
+  // Get the mount element from the store
+  const editBarMount = editorStateStore.getEditBarMount();
 
   // Toggle fullscreen function
   const toggleFullscreen = () => {
     const newFullscreenState = !isFullscreen;
-    setIsFullscreen(newFullscreenState);
+    editorStateStore.setFullscreen(newFullscreenState);
     // Notify parent component about fullscreen state change
     if (onFullscreenChange) {
       onFullscreenChange(newFullscreenState);
     }
   };
-
-  // Handle body styles when in fullscreen mode
-  useEffect(() => {
-    if (isFullscreen) {
-      // When entering fullscreen, prevent body scrolling
-      document.body.style.overflow = 'hidden';
-    } else {
-      // When exiting fullscreen, restore normal scrolling
-      document.body.style.overflow = '';
-    }
-
-    // Cleanup on unmount
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isFullscreen]);
-
-  // Find the portal mount point when settings bar is visible
-  useEffect(() => {
-    if (showSettingsBar) {
-      const mountPoint = document.getElementById('chapter-edit-placeholder');
-      if (mountPoint) {
-        setEditBarMount(mountPoint);
-      }
-    } else {
-      setEditBarMount(null);
-    }
-  }, [showSettingsBar]);
 
   // Handle book title update
   const handleBookTitleUpdate = (title: string) => {
@@ -173,15 +155,17 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
     toast.success(toastData.title, toastData.message);
   };
 
-  // Handle changing tabs
   const handleTabChange = (chapterId: string) => {
     bookStore.selectChapter(chapterId);
   };
 
-  // Handle closing a tab
   const handleCloseTab = (e: MouseEvent, chapterId: string) => {
     e.stopPropagation(); // Prevent tab selection when clicking the close button
     bookStore.closeChapter(chapterId);
+  };
+
+  const toggleSettingsBar = () => {
+    editorStateStore.toggleSettingsBar();
   };
 
   if (!currentBook) {
@@ -302,7 +286,7 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                 onCloseTab={handleCloseTab}
                 onChapterTitleUpdate={handleChapterTitleUpdate}
                 showSettingsBar={showSettingsBar}
-                setShowSettingsBar={setShowSettingsBar}
+                setShowSettingsBar={toggleSettingsBar}
                 isFullscreen={isFullscreen}
                 onFullscreenToggle={toggleFullscreen}
               />
