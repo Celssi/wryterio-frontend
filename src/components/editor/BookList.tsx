@@ -2,10 +2,11 @@ import { Badge, Box, Button, Flex, Separator, Text, VStack } from '@chakra-ui/re
 import { Plus } from 'lucide-react';
 import React from 'react';
 
-import { BookItem, SortableChapterList } from '@/components/ui/cards';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
 import { Book, Chapter } from '@/models';
+
+import { BookItem, SortableChapterList } from '@/components/ui/cards';
 
 /**
  * Displays a list of books with expandable chapter lists
@@ -37,7 +38,7 @@ export const BookList = ({
   onReorderChapters,
   onCreateChapter,
 }: BookListProps) => {
-  const { colors, elementStyles } = useThemeValues();
+  const { colors } = useThemeValues();
   const { colorMode } = useColorMode();
   const { t } = useLocalization();
 

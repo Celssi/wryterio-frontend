@@ -1,8 +1,8 @@
 import { Box } from '@chakra-ui/react';
 
+import { Header } from '@/components/layout';
 import { LanguageSelector } from '@/components/ui/controls';
 import { ColorModeButton } from '@/components/ui/providers/ColorMode';
-import { Header } from '@/components/layout';
 
 /**
  * Header section for the editor sidebar

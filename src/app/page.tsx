@@ -1,14 +1,13 @@
 'use client';
 
-import { Flex, Text } from '@chakra-ui/react';
-import { keyframes } from '@emotion/react';
-import Link from 'next/link';
-
 import { useColorMode, useThemeValues } from '@/components';
 import { KeyFeaturesSection } from '@/components/features';
 import { BackgroundContainer, ContentContainer, Header } from '@/components/layout';
 import { Button, SettingsButtons } from '@/components/ui/buttons';
 import { useLocalization } from '@/hooks/useLocalization';
+import { Flex, Text } from '@chakra-ui/react';
+import { keyframes } from '@emotion/react';
+import Link from 'next/link';
 
 // Define a single animation to be reused
 const fadeInAnimation = keyframes`

@@ -23,20 +23,6 @@ export class EditorStateStore {
   }
 
   /**
-   * Toggle fullscreen mode
-   */
-  toggleFullscreen() {
-    this.isFullscreen = !this.isFullscreen;
-
-    // When entering fullscreen, handle document body styles
-    if (this.isFullscreen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-  }
-
-  /**
    * Toggle settings bar visibility
    */
   toggleSettingsBar() {
@@ -75,14 +61,6 @@ export class EditorStateStore {
   }
 
   /**
-   * Set settings bar visibility explicitly
-   */
-  setShowSettingsBar(show: boolean) {
-    this.showSettingsBar = show;
-    this.updateEditBarMount();
-  }
-
-  /**
    * Set sidebar visibility explicitly
    */
   setSidebarOpen(isOpen: boolean) {
@@ -101,8 +79,7 @@ export class EditorStateStore {
    */
   private updateEditBarMount() {
     if (this.showSettingsBar) {
-      const mountPoint = document.getElementById('chapter-edit-placeholder');
-      this.editBarMount = mountPoint;
+      this.editBarMount = document.getElementById('chapter-edit-placeholder');
     } else {
       this.editBarMount = null;
     }
@@ -113,16 +90,5 @@ export class EditorStateStore {
    */
   getEditBarMount(): HTMLElement | null {
     return this.editBarMount;
-  }
-
-  /**
-   * Reset the editor state
-   */
-  reset() {
-    this.isFullscreen = false;
-    this.showSettingsBar = true;
-    this.isSidebarOpen = false;
-    this.editBarMount = null;
-    document.body.style.overflow = '';
   }
 }

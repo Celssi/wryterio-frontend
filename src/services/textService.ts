@@ -1,24 +1,59 @@
 /**
+ * Type definition for translation function
+ */
+type TranslationFunction = {
+  (key: string, params?: object): string;
+};
+
+/**
+ * Result of word count analysis
+ */
+type WordCountAnalysis = {
+  targetCount: number;
+  percentDifference: number;
+  isValid: boolean;
+  isUnder: boolean;
+};
+
+/**
  * Service for text-related functionality
  */
 export class TextService {
   /**
-   * Counts the number of words in a given text
+   * Analyze the word count difference between current and target
    * 
-   * @param text The text to count words in
-   * @returns The number of words in the text
+   * @param currentWordCount The current word count
+   * @param targetWordCount The target word count (string or number)
+   * @returns Analysis of the word count comparison
    */
-  countWords(text: string): number {
-    if (!text) return 0;
-    return text
-      .trim()
-      .split(/\s+/)
-      .filter(word => word.length > 0).length;
+  private analyzeWordCount(
+    currentWordCount: number,
+    targetWordCount: number | string | undefined | null
+  ): WordCountAnalysis {
+    // Check if target is set
+    if (!targetWordCount) {
+      return { targetCount: 0, percentDifference: 0, isValid: false, isUnder: false };
+    }
+
+    // Convert target to number if it's a string
+    const targetCount =
+      typeof targetWordCount === 'string' ? parseInt(targetWordCount, 10) : targetWordCount;
+
+    // Check if target is valid
+    if (isNaN(targetCount) || targetCount <= 0) {
+      return { targetCount: 0, percentDifference: 0, isValid: false, isUnder: false };
+    }
+
+    // Calculate percentage difference
+    const percentDifference = Math.abs((currentWordCount - targetCount) / targetCount) * 100;
+    const isUnder = currentWordCount < targetCount;
+
+    return { targetCount, percentDifference, isValid: true, isUnder };
   }
 
   /**
    * Calculate the status color based on current word count compared to target word count
-   * 
+   *
    * @param currentWordCount The current word count
    * @param targetWordCount The target word count (string or number)
    * @param defaultColor The default color to return if no target is set or invalid
@@ -29,24 +64,15 @@ export class TextService {
     targetWordCount: number | string | undefined | null,
     defaultColor: string = 'inherit'
   ): string {
-    // Return default color if no target is set
-    if (!targetWordCount) return defaultColor;
-
-    // Convert target to number if it's a string
-    const targetCount =
-      typeof targetWordCount === 'string' ? parseInt(targetWordCount, 10) : targetWordCount;
-
-    // Return default if target is not a valid number
-    if (isNaN(targetCount) || targetCount <= 0) return defaultColor;
-
-    // Calculate percentage difference
-    const percentDifference = Math.abs((currentWordCount - targetCount) / targetCount) * 100;
+    const analysis = this.analyzeWordCount(currentWordCount, targetWordCount);
+    
+    if (!analysis.isValid) return defaultColor;
 
     // Determine color based on percentage difference
-    if (percentDifference <= 10) {
+    if (analysis.percentDifference <= 10) {
       // Within 10% of target - green
       return 'green.500';
-    } else if (percentDifference <= 20) {
+    } else if (analysis.percentDifference <= 20) {
       // Between 10-20% of target - yellow
       return 'yellow.500';
     } else {
@@ -57,7 +83,7 @@ export class TextService {
 
   /**
    * Get a status message based on word count comparison
-   * 
+   *
    * @param currentWordCount The current word count
    * @param targetWordCount The target word count
    * @param t Translation function
@@ -66,27 +92,21 @@ export class TextService {
   getWordCountStatusMessage(
     currentWordCount: number,
     targetWordCount: number | string,
-    t: any
+    t: TranslationFunction
   ): string {
-    // Convert target to number if it's a string
-    const targetCount =
-      typeof targetWordCount === 'string' ? parseInt(targetWordCount, 10) : targetWordCount;
-
-    // Skip if target is not a valid number
-    if (isNaN(targetCount) || targetCount <= 0) return '';
-
-    // Calculate percentage difference
-    const percentDifference = Math.abs((currentWordCount - targetCount) / targetCount) * 100;
+    const analysis = this.analyzeWordCount(currentWordCount, targetWordCount);
+    
+    if (!analysis.isValid) return '';
 
     // Determine status message
-    if (percentDifference <= 10) {
+    if (analysis.percentDifference <= 10) {
       return t('editor.wordCount.goodProgress');
-    } else if (percentDifference <= 20) {
-      return currentWordCount < targetCount
+    } else if (analysis.percentDifference <= 20) {
+      return analysis.isUnder
         ? t('editor.wordCount.underTarget')
         : t('editor.wordCount.overTarget');
     } else {
-      return currentWordCount < targetCount
+      return analysis.isUnder
         ? t('editor.wordCount.farUnderTarget')
         : t('editor.wordCount.farOverTarget');
     }
@@ -94,4 +114,4 @@ export class TextService {
 }
 
 // Export a singleton instance
-export const textService = new TextService(); 
+export const textService = new TextService();

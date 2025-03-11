@@ -181,12 +181,12 @@ export class BookStore {
   }
 
   /**
-   * Update chapter content
+   * Common method to handle chapter updates
+   * 
+   * @param chapterId ID of the chapter to update
+   * @param updatedBook Book with the updated chapter
    */
-  updateChapterContent(chapterId: string, content: string) {
-    if (!this.currentBook) return;
-
-    const updatedBook = bookService.updateChapterContent(this.currentBook, chapterId, content);
+  private handleChapterUpdate(chapterId: string, updatedBook: Book) {
     const updatedChapter = updatedBook.chapters.find(c => c.id === chapterId) || null;
 
     runInAction(() => {
@@ -202,24 +202,23 @@ export class BookStore {
   }
 
   /**
+   * Update chapter content
+   */
+  updateChapterContent(chapterId: string, content: string) {
+    if (!this.currentBook) return;
+
+    const updatedBook = bookService.updateChapterContent(this.currentBook, chapterId, content);
+    this.handleChapterUpdate(chapterId, updatedBook);
+  }
+
+  /**
    * Update chapter title
    */
   updateChapterTitle(chapterId: string, title: string) {
     if (!this.currentBook) return;
 
     const updatedBook = bookService.updateChapterTitle(this.currentBook, chapterId, title);
-    const updatedChapter = updatedBook.chapters.find(c => c.id === chapterId) || null;
-
-    runInAction(() => {
-      this.updateBookInState(updatedBook);
-      this.currentBook = updatedBook;
-      if (this.currentChapter?.id === chapterId) {
-        this.currentChapter = updatedChapter;
-      }
-      // Also update in open chapters
-      this.updateOpenChapter(updatedChapter);
-    });
-    this.saveToStorage();
+    this.handleChapterUpdate(chapterId, updatedBook);
   }
 
   /**
@@ -236,18 +235,7 @@ export class BookStore {
       ),
     };
 
-    const updatedChapter = updatedBook.chapters.find(c => c.id === chapterId) || null;
-
-    runInAction(() => {
-      this.updateBookInState(updatedBook);
-      this.currentBook = updatedBook;
-      if (this.currentChapter?.id === chapterId) {
-        this.currentChapter = updatedChapter;
-      }
-      // Also update in open chapters
-      this.updateOpenChapter(updatedChapter);
-    });
-    this.saveToStorage();
+    this.handleChapterUpdate(chapterId, updatedBook);
   }
 
   /**

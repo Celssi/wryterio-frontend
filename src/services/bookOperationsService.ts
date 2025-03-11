@@ -1,13 +1,31 @@
-import { chapterService } from './chapterService';
+import { Book } from '@/models';
+import { bookStore } from '@/stores/bookStore';
+
 import { toastService } from './toastService';
 
-import { Book, Chapter } from '@/models';
-import { bookStore } from '@/stores/bookStore';
+/**
+ * Type definition for translation function
+ */
+export type TranslationFunction = {
+  (key: string, params?: object): string;
+  raw: (key: string) => { title: string; message: string };
+};
 
 /**
  * Service for handling book operations with UI-level logic
  */
 export class BookOperationsService {
+  /**
+   * Helper method to show a toast notification using a translation key
+   *
+   * @param translationKey The key for the toast message in translations
+   * @param t Translation function
+   */
+  private showToastNotification(translationKey: string, t: TranslationFunction): void {
+    const toastData = t.raw(translationKey) as { title: string; message: string };
+    toastService.success(toastData.title, toastData.message);
+  }
+
   /**
    * Create a new book and display a toast notification
    *
@@ -16,12 +34,11 @@ export class BookOperationsService {
    * @param t Translation function
    * @returns The newly created book
    */
-  createBookWithToast(bookTitle: string, chapterTitle: string, t: any): Book {
+  createBookWithToast(bookTitle: string, chapterTitle: string, t: TranslationFunction): Book {
     const newBook = bookStore.createBook(bookTitle);
     bookStore.addChapter(chapterTitle);
 
-    const toastData = t.raw('editor.toasts.bookCreated') as { title: string; message: string };
-    toastService.success(toastData.title, toastData.message);
+    this.showToastNotification('editor.toasts.bookCreated', t);
 
     return newBook;
   }
@@ -32,13 +49,12 @@ export class BookOperationsService {
    * @param chapterTitle The title for the new chapter
    * @param t Translation function
    */
-  addChapterWithToast(chapterTitle: string, t: any): void {
+  addChapterWithToast(chapterTitle: string, t: TranslationFunction): void {
     if (!bookStore.currentBook) return;
 
     bookStore.addChapter(chapterTitle);
 
-    const toastData = t.raw('editor.toasts.chapterCreated') as { title: string; message: string };
-    toastService.success(toastData.title, toastData.message);
+    this.showToastNotification('editor.toasts.chapterCreated', t);
   }
 
   /**
@@ -47,14 +63,13 @@ export class BookOperationsService {
    * @param bookId The ID of the book to delete
    * @param t Translation function
    */
-  deleteBookWithToast(bookId: string, t: any): void {
+  deleteBookWithToast(bookId: string, t: TranslationFunction): void {
     const bookExists = bookStore.books.some(book => book.id === bookId);
     if (!bookExists) return;
 
     bookStore.deleteBook(bookId);
 
-    const toastData = t.raw('editor.toasts.bookDeleted') as { title: string; message: string };
-    toastService.success(toastData.title, toastData.message);
+    this.showToastNotification('editor.toasts.bookDeleted', t);
   }
 
   /**
@@ -63,7 +78,7 @@ export class BookOperationsService {
    * @param chapterId The ID of the chapter to delete
    * @param t Translation function
    */
-  deleteChapterWithToast(chapterId: string, t: any): void {
+  deleteChapterWithToast(chapterId: string, t: TranslationFunction): void {
     if (!bookStore.currentBook) return;
 
     const chapterExists = bookStore.currentBook.chapters.some(chapter => chapter.id === chapterId);
@@ -71,8 +86,7 @@ export class BookOperationsService {
 
     bookStore.deleteChapter(chapterId);
 
-    const toastData = t.raw('editor.toasts.chapterDeleted') as { title: string; message: string };
-    toastService.success(toastData.title, toastData.message);
+    this.showToastNotification('editor.toasts.chapterDeleted', t);
   }
 
   /**
@@ -87,27 +101,6 @@ export class BookOperationsService {
     if (chapterId) {
       bookStore.selectChapter(chapterId);
     }
-  }
-
-  /**
-   * Get the word count for a chapter
-   *
-   * @param chapter The chapter to count words for
-   * @returns The word count
-   */
-  getChapterWordCount(chapter: Chapter): number {
-    return chapterService.getWordCount(chapter);
-  }
-
-  /**
-   * Get the word count status for a chapter
-   *
-   * @param chapter The chapter to get status for
-   * @param defaultColor Default color if no target is set
-   * @returns The status color
-   */
-  getChapterWordCountStatus(chapter: Chapter, defaultColor: string = 'inherit'): string {
-    return chapterService.getWordCountStatusColor(chapter, defaultColor);
   }
 }
 

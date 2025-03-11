@@ -6,7 +6,7 @@ export class ToastService {
 
   /**
    * Register a toast handler function
-   * 
+   *
    * @param showToastFn The function to call when showing a toast
    */
   registerToastHandler(showToastFn: (title: string, message: string, type: ToastType) => void) {
@@ -15,7 +15,7 @@ export class ToastService {
 
   /**
    * Show a toast notification
-   * 
+   *
    * @param title The toast title
    * @param message The toast message
    * @param type The toast type (success, error, info)
@@ -30,7 +30,7 @@ export class ToastService {
 
   /**
    * Show a success toast
-   * 
+   *
    * @param title The toast title
    * @param message The toast message
    */
@@ -40,26 +40,16 @@ export class ToastService {
 
   /**
    * Show an error toast
-   * 
+   *
    * @param title The toast title
    * @param message The toast message
    */
   error(title: string, message: string) {
     this.showToast(title, message, 'error');
   }
-
-  /**
-   * Show an info toast
-   * 
-   * @param title The toast title
-   * @param message The toast message
-   */
-  info(title: string, message: string) {
-    this.showToast(title, message, 'info');
-  }
 }
 
 export type ToastType = 'success' | 'error' | 'info';
 
 // Export a singleton instance
-export const toastService = new ToastService(); 
+export const toastService = new ToastService();

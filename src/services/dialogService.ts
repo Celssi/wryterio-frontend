@@ -3,6 +3,11 @@ import { makeAutoObservable } from 'mobx';
 type DialogType = 'deleteBook' | 'deleteChapter' | 'createBook' | 'about' | 'settings';
 
 /**
+ * Type for data that can be associated with dialogs
+ */
+type DialogDataType = string | number | boolean | object | null | undefined;
+
+/**
  * Service for managing dialog visibility and state
  */
 export class DialogService {
@@ -16,7 +21,7 @@ export class DialogService {
   };
 
   // Store data associated with dialogs
-  private dialogData: Record<string, any> = {};
+  private dialogData: Record<string, DialogDataType> = {};
 
   constructor() {
     makeAutoObservable(this);
@@ -28,7 +33,7 @@ export class DialogService {
    * @param dialogType The type of dialog to open
    * @param data Optional data to associate with the dialog
    */
-  openDialog(dialogType: DialogType, data?: any): void {
+  openDialog(dialogType: DialogType, data?: DialogDataType): void {
     this.openDialogs[dialogType] = true;
     if (data !== undefined) {
       this.dialogData[dialogType] = data;
@@ -63,16 +68,6 @@ export class DialogService {
    */
   getDialogData<T>(dialogType: DialogType): T | undefined {
     return this.dialogData[dialogType] as T;
-  }
-
-  /**
-   * Close all dialogs
-   */
-  closeAllDialogs(): void {
-    Object.keys(this.openDialogs).forEach(key => {
-      this.openDialogs[key as DialogType] = false;
-    });
-    this.dialogData = {};
   }
 }
 

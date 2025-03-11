@@ -16,18 +16,18 @@ const eslintConfig = [
   {
     ignores: ['.next/**', 'node_modules/**', 'public/**'],
     rules: {
-      // Import sorting rules
-      'import/order': [
-        'error',
-        {
-          groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
-          'newlines-between': 'always',
-          alphabetize: {
-            order: 'asc',
-            caseInsensitive: true,
-          },
-        },
-      ],
+      // Import sorting rules - commented out as Prettier is now handling this
+      // 'import/order': [
+      //   'error',
+      //   {
+      //     groups: ['builtin', 'external', 'internal', 'parent', 'sibling', 'index'],
+      //     'newlines-between': 'always',
+      //     alphabetize: {
+      //       order: 'asc',
+      //       caseInsensitive: true,
+      //     },
+      //   },
+      // ],
     },
     plugins: {
       import: importPlugin,

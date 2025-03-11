@@ -16,17 +16,16 @@ import { observer } from 'mobx-react';
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
+import { EditorControls, EmptyStateContainer } from '@/components';
+import { GlowEffect } from '@/components/ui/effects';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { GradientTitle } from '@/components/ui/typography';
 import { useLocalization } from '@/hooks/useLocalization';
 import { useToast } from '@/hooks/useToast';
 import { useBookStore, useEditorStateStore } from '@/stores';
 import { countWords } from '@/utils/textUtils';
 
 import { EditorTabs } from './EditorTabs';
-import { EmptyStateContainer } from './EmptyStateContainer';
-import { EditorControls } from './EditorControls';
-import { GlowEffect } from '@/components/ui/effects';
-import { GradientTitle } from '@/components/ui/typography';
 import WordCountIndicator from './WordCountIndicator';
 
 interface EditorContentProps extends BoxProps {

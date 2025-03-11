@@ -1,18 +1,17 @@
 'use client';
 
+import { BookList, CreateBookButton, EditorContent, SidebarHeader } from '@/components/editor';
+import { Sidebar } from '@/components/layout';
+import { ConfirmationDialog } from '@/components/ui/feedback';
+import { useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useLocalization } from '@/hooks/useLocalization';
+import { Book, Chapter } from '@/models';
+import { bookOperationsService, dialogService, TranslationFunction } from '@/services';
+import { useBookStore, useEditorStateStore, useUIStateStore } from '@/stores';
 import { Box, Flex, VStack } from '@chakra-ui/react';
 import { Menu } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 import React, { RefObject, useEffect, useRef } from 'react';
-
-import { BookList, CreateBookButton, EditorContent, SidebarHeader } from '@/components/editor';
-import { Sidebar } from '@/components/layout';
-import { ConfirmationDialog } from '@/components/ui/feedback';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { useLocalization } from '@/hooks/useLocalization';
-import { Book, Chapter } from '@/models';
-import { useBookStore, useEditorStateStore, useUIStateStore } from '@/stores';
-import { bookOperationsService, dialogService } from '@/services';
 
 const EditorPage = observer(() => {
   const bookStore = useBookStore();
@@ -20,15 +19,14 @@ const EditorPage = observer(() => {
   const uiStateStore = useUIStateStore();
   const { books, currentBook, currentChapter } = bookStore;
 
-  const { colors, elementStyles, animations } = useThemeValues();
-  const { colorMode } = useColorMode();
+  const { colors, elementStyles } = useThemeValues();
   const { t } = useLocalization();
 
   // Use UI store for expanded books instead of local state
   const { expandedBookIds } = uiStateStore;
 
   // Use editor state for sidebar and fullscreen instead of local state
-  const { isSidebarOpen, isFullscreen } = editorStateStore;
+  const { isSidebarOpen } = editorStateStore;
 
   // Use dialog service instead of local state
   const isDeleteBookDialogOpen = dialogService.isDialogOpen('deleteBook');
@@ -50,7 +48,7 @@ const EditorPage = observer(() => {
     if (!chapter) return;
 
     // Use BookOperationsService
-    bookOperationsService.deleteChapterWithToast(chapter.id, t);
+    bookOperationsService.deleteChapterWithToast(chapter.id, t as TranslationFunction);
     dialogService.closeDialog('deleteChapter');
   };
 
@@ -61,7 +59,7 @@ const EditorPage = observer(() => {
 
     // Use BookOperationsService
     const chapterTitle = `${t('editor.newChapter')} ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`;
-    bookOperationsService.addChapterWithToast(chapterTitle, t);
+    bookOperationsService.addChapterWithToast(chapterTitle, t as TranslationFunction);
     editorStateStore.closeSidebarOnMobile();
   };
 
@@ -85,7 +83,7 @@ const EditorPage = observer(() => {
     bookOperationsService.createBookWithToast(
       t('editor.placeholders.bookTitle'),
       `${t('editor.newChapter')} 1`,
-      t
+      t as TranslationFunction
     );
     editorStateStore.closeSidebarOnMobile();
 
@@ -136,7 +134,7 @@ const EditorPage = observer(() => {
     if (!book) return;
 
     // Use BookOperationsService
-    bookOperationsService.deleteBookWithToast(book.id, t);
+    bookOperationsService.deleteBookWithToast(book.id, t as TranslationFunction);
     dialogService.closeDialog('deleteBook');
   };
 
