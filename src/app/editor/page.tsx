@@ -3,23 +3,17 @@
 import { RefObject, useEffect, useRef, useState } from 'react';
 import { Badge, Box, Button as ChakraButton, Flex, Text, VStack } from '@chakra-ui/react';
 import { BookOpen, FileText, Menu, Plus } from 'lucide-react';
-import { ColorModeButton, useColorMode, useThemeValues } from '@/components/ui/color-mode';
-import { useAlert } from '@/components/ui/alert';
+import { ColorModeButton, useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useAlert } from '@/components/ui/feedback/Alert';
 import { observer } from 'mobx-react-lite';
 import { useBookStore } from '@/stores';
 import { useLocalization } from '@/hooks/useLocalization';
-
-// Import our new components
-import {
-  BookItem,
-  ChapterItem,
-  ConfirmationDialog,
-  EditorContent,
-  Header,
-  Sidebar,
-} from '@/components/common';
+import { Header, Sidebar } from '@/components/layout';
+import { BookItem, ChapterItem } from '@/components/ui/cards';
+import { ConfirmationDialog } from '@/components/ui/feedback';
+import { EditorContent } from '@/components/editor';
 import { Book, Chapter } from '@/models';
-import { LanguageSelector } from '@/components/ui/language-selector';
+import { LanguageSelector } from '@/components/ui/controls';
 
 const EditorPage = observer(() => {
   const bookStore = useBookStore();

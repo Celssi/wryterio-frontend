@@ -1,7 +1,7 @@
-import { Provider } from '@/components/ui/provider';
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { WithChildren } from '@/models/common';
+import { Provider } from '@/components';
 
 export const metadata: Metadata = {
   title: 'Wryterio - A Writing App for Authors',

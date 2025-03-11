@@ -3,10 +3,11 @@
 import { Flex, Text } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
 import Link from 'next/link';
-import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
-import { BackgroundContainer, Button, ContentContainer, Header } from '@/components/common';
-import { KeyFeaturesSection } from '@/components/sections';
-import { SettingsButtons } from '@/components/ui/settings-buttons';
+import { useColorMode, useThemeValues } from '@/components/ui/providers/color-mode';
+import { BackgroundContainer, ContentContainer, Header } from '@/components/layout';
+import { Button } from '@/components/ui/buttons';
+import { KeyFeaturesSection } from '@/components/features';
+import { SettingsButtons } from '@/components/ui/buttons/settings-buttons';
 import { useLocalization } from '@/hooks/useLocalization';
 
 // Define a single animation to be reused
