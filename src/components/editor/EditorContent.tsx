@@ -12,12 +12,13 @@ import {
 } from '@chakra-ui/react';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { BookOpen, FileText, Plus } from 'lucide-react';
-import { ReactNode } from 'react';
+import { ReactNode, useState, useEffect } from 'react';
 import { observer } from 'mobx-react';
 import { useBookStore } from '@/stores';
 import { useLocalization } from '@/hooks/useLocalization';
 import { useAlert } from '@/components/ui/feedback/Alert';
 import { EditorTabs } from './EditorTabs';
+import { createPortal } from 'react-dom';
 
 const EmptyStateContainer = (props: BoxProps) => {
   const { colors, elementStyles } = useThemeValues();
@@ -89,6 +90,20 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
   const isDark = colorMode === 'dark';
   const iconSize = useBreakpointValue({ base: 12, md: 14 }) as number;
   const { t } = useLocalization();
+  const [showSettingsBar, setShowSettingsBar] = useState(false);
+  const [editBarMount, setEditBarMount] = useState<HTMLElement | null>(null);
+
+  // Find the portal mount point when settings bar is visible
+  useEffect(() => {
+    if (showSettingsBar) {
+      const mountPoint = document.getElementById('chapter-edit-placeholder');
+      if (mountPoint) {
+        setEditBarMount(mountPoint);
+      }
+    } else {
+      setEditBarMount(null);
+    }
+  }, [showSettingsBar]);
 
   // Handle book title update
   const handleBookTitleUpdate = (title: string) => {
@@ -248,6 +263,9 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
               currentChapter={currentChapter}
               onTabChange={handleTabChange}
               onCloseTab={handleCloseTab}
+              onChapterTitleUpdate={handleChapterTitleUpdate}
+              showSettingsBar={showSettingsBar}
+              setShowSettingsBar={setShowSettingsBar}
             />
 
             {/* Tab content */}
@@ -261,33 +279,67 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
                   flexDirection="column"
                   flex={1}
                 >
-                  <Box
-                    p={{ base: 2, md: 5 }}
-                    borderBottom="1px"
-                    borderColor={colors.borderColor}
-                    borderRadius="sm"
-                    bg={colors.subHeaderBg}
-                    position="relative"
-                    zIndex="3"
-                  >
-                    <Flex align="center" gap={0}>
-                      <Box display="inline-flex" alignItems="center" p={{ base: 1, md: 2 }}>
-                        <FileText size={18} color={colors.iconColor} />
-                      </Box>
+                  {/* Render chapter title input in settings bar when settings bar is open */}
+                  {showSettingsBar && currentChapter?.id === chapter.id ? (
+                    <Box id="chapter-title-placeholder" />
+                  ) : (
+                    <Box
+                      p={{ base: 2, md: 5 }}
+                      borderBottom="1px"
+                      borderColor={colors.borderColor}
+                      borderRadius="sm"
+                      bg={colors.subHeaderBg}
+                      position="relative"
+                      zIndex="3"
+                    >
+                      <Flex align="center" gap={0}>
+                        <Box display="inline-flex" alignItems="center" p={{ base: 1, md: 2 }}>
+                          <FileText size={18} color={colors.iconColor} />
+                        </Box>
+                        <Input
+                          value={chapter.title}
+                          onChange={e => {
+                            if (chapter.id === currentChapter?.id) {
+                              handleChapterTitleUpdate(e.target.value);
+                            } else {
+                              bookStore.updateChapterTitle(chapter.id, e.target.value);
+                            }
+                          }}
+                          placeholder={t('editor.placeholders.chapterTitle')}
+                          fontWeight="semibold"
+                          fontSize="md"
+                          w="full"
+                          p={{ base: 1, md: 2.5 }}
+                          pl={{ base: 1.5, md: 3 }}
+                          border="1px"
+                          borderColor={colors.inputBorderColor}
+                          _hover={{ bg: colors.textareaHoverBg }}
+                          _focus={{
+                            boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)',
+                            bg: colors.textareaHoverBg,
+                            borderColor: colors.inputFocusBorderColor,
+                          }}
+                          borderRadius="md"
+                          color={colors.headingColor}
+                          textOverflow="ellipsis"
+                          whiteSpace="nowrap"
+                        />
+                      </Flex>
+                    </Box>
+                  )}
+
+                  {/* Portal for chapter title input in settings bar */}
+                  {editBarMount && currentChapter?.id === chapter.id &&
+                    createPortal(
                       <Input
                         value={chapter.title}
-                        onChange={e => {
-                          if (chapter.id === currentChapter?.id) {
-                            handleChapterTitleUpdate(e.target.value);
-                          } else {
-                            bookStore.updateChapterTitle(chapter.id, e.target.value);
-                          }
-                        }}
+                        onChange={e => handleChapterTitleUpdate(e.target.value)}
                         placeholder={t('editor.placeholders.chapterTitle')}
                         fontWeight="semibold"
                         fontSize="md"
-                        w="full"
-                        p={{ base: 1, md: 2.5 }}
+                        flex="1"
+                        maxWidth="500px"
+                        p={{ base: 1, md: 2 }}
                         pl={{ base: 1.5, md: 3 }}
                         border="1px"
                         borderColor={colors.inputBorderColor}
@@ -301,9 +353,10 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
                         color={colors.headingColor}
                         textOverflow="ellipsis"
                         whiteSpace="nowrap"
-                      />
-                    </Flex>
-                  </Box>
+                      />,
+                      editBarMount
+                    )
+                  }
 
                   <Box
                     flex={1}
