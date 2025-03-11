@@ -93,6 +93,8 @@ export const SortableChapterList: React.FC<SortableChapterListProps> = ({
               key={chapter.id}
               id={chapter.id}
               title={chapter.title}
+              content={chapter.content}
+              targetWordCount={chapter.targetWordCount}
               isActive={currentChapterId === chapter.id}
               onSelect={onChapterSelect}
               onDelete={

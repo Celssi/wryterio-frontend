@@ -6,11 +6,14 @@ import { FileText, GripVertical, Trash2 } from 'lucide-react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import React from 'react';
+import { countWords, getWordCountStatusColor } from '@/utils/textUtils';
 
 export interface SortableChapterItemProps {
   id: string;
   title: string;
   isActive: boolean;
+  content?: string;
+  targetWordCount?: string | number;
   onSelect: (id: string) => void;
   onDelete?: (id: string) => void;
 }
@@ -19,6 +22,8 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
   id,
   title,
   isActive,
+  content = '',
+  targetWordCount,
   onSelect,
   onDelete,
 }) => {
@@ -43,6 +48,34 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
     position: 'relative',
     zIndex: isDragging ? 2 : 1,
   } as React.CSSProperties;
+
+  // Determine the icon color based on word count status or default
+  const getChapterIconColor = () => {
+    // Default colors based on active state
+    const defaultColor = isActive
+      ? colorMode === 'dark'
+        ? '#4FD1C5'
+        : '#2c7a7b'
+      : colorMode === 'dark'
+        ? '#a0aec0'
+        : '#718096';
+    
+    // If we have both content and target word count, calculate status color
+    if (content && targetWordCount) {
+      const wordCount = countWords(content);
+      const statusColor = getWordCountStatusColor(wordCount, targetWordCount, defaultColor);
+      
+      // Convert theme colors (like 'green.500') to hex values
+      if (statusColor === 'green.500') return colorMode === 'dark' ? '#48BB78' : '#38A169';
+      if (statusColor === 'yellow.500') return colorMode === 'dark' ? '#ECC94B' : '#D69E2E';
+      if (statusColor === 'red.500') return colorMode === 'dark' ? '#F56565' : '#E53E3E';
+      
+      return statusColor; // Return the calculated color if it's already in hex
+    }
+    
+    // Otherwise use default color based on active state
+    return defaultColor;
+  };
 
   return (
     <Flex
@@ -131,15 +164,7 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
           <Box display="inline-flex" mr={{ base: 1.5, md: 2 }} alignItems="center" flexShrink={0}>
             <FileText
               size={14}
-              color={
-                isActive
-                  ? colorMode === 'dark'
-                    ? '#4FD1C5'
-                    : '#2c7a7b'
-                  : colorMode === 'dark'
-                    ? '#a0aec0'
-                    : '#718096'
-              }
+              color={getChapterIconColor()}
             />
           </Box>
           <Text

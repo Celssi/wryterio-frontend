@@ -20,7 +20,7 @@ import { useLocalization } from '@/hooks/useLocalization';
 import { useAlert } from '@/components/ui/feedback/Alert';
 import { EditorTabs } from './EditorTabs';
 import { createPortal } from 'react-dom';
-import { WordCountIndicator } from './WordCountIndicator';
+import WordCountIndicator from './WordCountIndicator';
 import { countWords } from '@/utils/textUtils';
 
 interface EditorContentProps extends BoxProps {
@@ -293,7 +293,7 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
             title={t('editor.tooltips.newChapter')}
           >
             <Plus size={iconSize} />
-            <FileText size={iconSize} />
+            <FileText size={iconSize} color={colors.iconColor} />
           </ChakraButton>
         </Flex>
 
@@ -616,7 +616,7 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                   title={t('editor.tooltips.addChapter')}
                 >
                   <Plus size={14} />
-                  <FileText size={14} />
+                  <FileText size={14} color={isDark ? 'teal.200' : 'teal.600'} />
                 </ChakraButton>
               </Box>
             </Flex>

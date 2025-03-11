@@ -1,5 +1,6 @@
 import { Box, Text } from '@chakra-ui/react';
 import { useLocalization } from '@/hooks/useLocalization';
+import { getWordCountStatusColor } from '@/utils/textUtils';
 
 interface WordCountIndicatorProps {
   currentWordCount: number;
@@ -32,24 +33,19 @@ export const WordCountIndicator = ({
   // Calculate percentage difference
   const percentDifference = Math.abs((currentWordCount - targetCount) / targetCount) * 100;
 
-  // Determine color based on percentage difference
-  let statusColor;
+  // Get status color
+  const statusColor = getWordCountStatusColor(currentWordCount, targetWordCount);
+  
+  // Determine status message
   let statusMessage;
-
   if (percentDifference <= 10) {
-    // Within 10% of target - green
-    statusColor = 'green.500';
     statusMessage = t('editor.wordCount.goodProgress');
   } else if (percentDifference <= 20) {
-    // Between 10-20% of target - yellow
-    statusColor = 'yellow.500';
     statusMessage =
       currentWordCount < targetCount
         ? t('editor.wordCount.underTarget')
         : t('editor.wordCount.overTarget');
   } else {
-    // More than 20% off target - red
-    statusColor = 'red.500';
     statusMessage =
       currentWordCount < targetCount
         ? t('editor.wordCount.farUnderTarget')

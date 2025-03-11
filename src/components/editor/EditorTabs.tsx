@@ -4,9 +4,10 @@ import { Box, Button as ChakraButton, Flex, Text } from '@chakra-ui/react';
 import { FileText, Settings, X, Maximize2, Minimize2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { Chapter } from '@/models/content';
+import { Chapter } from '@/models';
 import { useState } from 'react';
 import { useLocalization } from '@/hooks/useLocalization';
+import { countWords, getWordCountStatusColor } from '@/utils/textUtils';
 
 interface EditorTabsProps {
   openChapters: Chapter[];
@@ -47,6 +48,36 @@ export const EditorTabs = observer(
       } else {
         setLocalShowEditBar(!localShowEditBar);
       }
+    };
+    
+    // Function to get icon color based on word count status
+    const getChapterIconColor = (chapter: Chapter): string => {
+      const isActive = currentChapter?.id === chapter.id;
+      const defaultColor = isActive ? (isDark ? 'teal.200' : 'teal.600') : colors.textColor;
+      
+      // If no content or no target, use default color
+      if (!chapter.content || !chapter.targetWordCount) {
+        return isActive 
+          ? (isDark ? '#4FD1C5' : '#2C7A7B') // teal.200 or teal.600
+          : (isDark ? '#A0AEC0' : '#718096'); // Default text colors
+      }
+      
+      const wordCount = countWords(chapter.content);
+      const statusColor = getWordCountStatusColor(wordCount, chapter.targetWordCount, defaultColor);
+      
+      // Convert theme colors (like 'green.500') to hex values
+      if (statusColor === 'green.500') return isDark ? '#48BB78' : '#38A169';
+      if (statusColor === 'yellow.500') return isDark ? '#ECC94B' : '#D69E2E';
+      if (statusColor === 'red.500') return isDark ? '#F56565' : '#E53E3E';
+      if (statusColor === 'teal.200') return '#4FD1C5';
+      if (statusColor === 'teal.600') return '#2C7A7B';
+      
+      // For text color from colors object
+      if (statusColor === colors.textColor) {
+        return isDark ? '#A0AEC0' : '#718096';
+      }
+      
+      return statusColor; // Return as is if it's already a valid color
     };
 
     return (
@@ -112,7 +143,7 @@ export const EditorTabs = observer(
                 role="tab"
                 aria-selected={currentChapter?.id === chapter.id}
               >
-                <FileText size={14} />
+                <FileText size={14} color={getChapterIconColor(chapter)} />
                 <Text
                   maxW={currentChapter?.id === chapter.id ? 'auto' : '160px'}
                   overflow="hidden"
