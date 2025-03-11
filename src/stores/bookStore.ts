@@ -36,33 +36,34 @@ export class BookStore {
 
     runInAction(() => {
       this.books = savedBooks;
-      
+
       if (savedBooks.length > 0) {
         // If we have a saved state, restore it
         if (savedState) {
           // Restore current book
-          const bookToRestore = savedState.currentBookId 
-            ? savedBooks.find(b => b.id === savedState.currentBookId) 
+          const bookToRestore = savedState.currentBookId
+            ? savedBooks.find(b => b.id === savedState.currentBookId)
             : null;
-          
+
           this.currentBook = bookToRestore || savedBooks[0];
-          
+
           if (this.currentBook) {
             // Restore current chapter
             if (savedState.currentChapterId) {
-              this.currentChapter = this.currentBook.chapters.find(
-                c => c.id === savedState.currentChapterId
-              ) || this.currentBook.chapters[0] || null;
+              this.currentChapter =
+                this.currentBook.chapters.find(c => c.id === savedState.currentChapterId) ||
+                this.currentBook.chapters[0] ||
+                null;
             } else {
               this.currentChapter = this.currentBook.chapters[0] || null;
             }
-            
+
             // Restore open chapters
             if (savedState.openChapterIds.length > 0) {
               this.openChapters = savedState.openChapterIds
                 .map(id => this.currentBook!.chapters.find(c => c.id === id))
                 .filter(Boolean) as Chapter[];
-                
+
               // If no open chapters were restored, open the current chapter
               if (this.openChapters.length === 0 && this.currentChapter) {
                 this.openChapters = [this.currentChapter];
@@ -80,7 +81,7 @@ export class BookStore {
           }
         }
       }
-      
+
       this.initialized = true;
     });
   }
@@ -102,7 +103,7 @@ export class BookStore {
       currentChapterId: this.currentChapter?.id || null,
       openChapterIds: this.openChapters.map(c => c.id),
     };
-    
+
     localStorage.setItem('bookStoreState', JSON.stringify(state));
   }
 
@@ -112,10 +113,11 @@ export class BookStore {
   private loadState(): BookStoreState | null {
     const savedState = localStorage.getItem('bookStoreState');
     if (!savedState) return null;
-    
+
     try {
       return JSON.parse(savedState) as BookStoreState;
     } catch (e) {
+      console.warn(e);
       return null;
     }
   }
@@ -230,10 +232,10 @@ export class BookStore {
     runInAction(() => {
       this.updateBookInState(updatedBook);
       this.currentBook = updatedBook;
-      
+
       // Remove from open chapters
       this.closeChapter(chapterId);
-      
+
       // If the deleted chapter was the current one, select another open chapter or the first chapter
       if (this.currentChapter?.id === chapterId) {
         if (this.openChapters.length > 0) {
@@ -263,7 +265,7 @@ export class BookStore {
       if (this.currentBook?.id === bookId) {
         // Clear open chapters
         this.openChapters = [];
-        
+
         if (this.books.length > 0) {
           this.currentBook = this.books[0];
           this.currentChapter = this.books[0].chapters[0] || null;
@@ -318,10 +320,10 @@ export class BookStore {
    */
   openChapter(chapterId: string) {
     if (!this.currentBook) return;
-    
+
     const chapter = this.currentBook.chapters.find(c => c.id === chapterId) || null;
     if (!chapter) return;
-    
+
     runInAction(() => {
       if (!this.isChapterOpen(chapterId)) {
         this.openChapters.push(chapter);
@@ -330,7 +332,7 @@ export class BookStore {
     });
     this.saveToStorage();
   }
-  
+
   /**
    * Close a chapter tab
    */
@@ -339,7 +341,7 @@ export class BookStore {
       const index = this.openChapters.findIndex(c => c.id === chapterId);
       if (index >= 0) {
         this.openChapters.splice(index, 1);
-        
+
         // If we closed the current chapter, select another open chapter
         if (this.currentChapter?.id === chapterId) {
           if (this.openChapters.length > 0) {
@@ -354,20 +356,20 @@ export class BookStore {
     });
     this.saveToStorage();
   }
-  
+
   /**
    * Check if a chapter is already open
    */
   isChapterOpen(chapterId: string): boolean {
     return this.openChapters.some(c => c.id === chapterId);
   }
-  
+
   /**
    * Update an open chapter when it changes
    */
   private updateOpenChapter(updatedChapter: Chapter | null) {
     if (!updatedChapter) return;
-    
+
     const index = this.openChapters.findIndex(c => c.id === updatedChapter.id);
     if (index >= 0) {
       this.openChapters[index] = updatedChapter;

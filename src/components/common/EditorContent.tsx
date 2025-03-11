@@ -7,10 +7,9 @@ import {
   Text,
   Textarea,
   useBreakpointValue,
-  IconButton,
 } from '@chakra-ui/react';
 import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
-import { BookOpen, FileText, Plus, X } from 'lucide-react';
+import { BookOpen, FileText, Plus } from 'lucide-react';
 import { ReactNode } from 'react';
 import { observer } from 'mobx-react-lite';
 import { useBookStore } from '@/stores';
@@ -130,7 +129,7 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
   };
 
   // Handle closing a tab
-  const handleCloseTab = (e: React.MouseEvent, chapterId: string) => {
+  const handleCloseTab = (e: MouseEvent, chapterId: string) => {
     e.stopPropagation(); // Prevent tab selection when clicking the close button
     bookStore.closeChapter(chapterId);
   };
@@ -252,11 +251,11 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
             {/* Tab content */}
             <Flex flex={1} direction="column" overflow="hidden">
               {openChapters.map(chapter => (
-                <Box 
-                  key={chapter.id} 
-                  h="100%" 
-                  p={0} 
-                  display={currentChapter?.id === chapter.id ? "flex" : "none"}
+                <Box
+                  key={chapter.id}
+                  h="100%"
+                  p={0}
+                  display={currentChapter?.id === chapter.id ? 'flex' : 'none'}
                   flexDirection="column"
                   flex={1}
                 >
