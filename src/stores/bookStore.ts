@@ -252,6 +252,36 @@ export class BookStore {
   }
 
   /**
+   * Reorder chapters in the current book
+   */
+  reorderChapters(reorderedChapterIds: string[]) {
+    if (!this.currentBook) return;
+
+    const updatedBook = bookService.reorderChapters(this.currentBook, reorderedChapterIds);
+
+    runInAction(() => {
+      this.updateBookInState(updatedBook);
+      this.currentBook = updatedBook;
+      
+      // Update current chapter if it's still in the book
+      if (this.currentChapter) {
+        this.currentChapter = updatedBook.chapters.find(c => c.id === this.currentChapter?.id) || null;
+      }
+      
+      // Update open chapters to maintain their order in the tabs
+      if (this.openChapters.length > 0) {
+        this.openChapters = this.openChapters
+          .map(openChapter => 
+            updatedBook.chapters.find(c => c.id === openChapter.id)
+          )
+          .filter(Boolean) as Chapter[];
+      }
+    });
+    
+    this.saveToStorage();
+  }
+
+  /**
    * Delete a book
    */
   deleteBook(bookId: string) {

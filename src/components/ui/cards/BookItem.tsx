@@ -1,3 +1,5 @@
+'use client';
+
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { ReactNode } from 'react';
@@ -28,7 +30,7 @@ export const BookItem = ({
   const { colorMode } = useColorMode();
 
   return (
-    <Box>
+    <Box mb={2}>
       <Button
         variant={isActive ? 'solid' : 'ghost'}
         justifyContent="space-between"
@@ -37,8 +39,8 @@ export const BookItem = ({
         }}
         role="group"
         size="md"
-        py={{ base: 2, md: 3 }}
-        px={{ base: 2, md: 3 }}
+        py={{ base: 2.5, md: 3.5 }}
+        px={{ base: 3, md: 4 }}
         width="100%"
         borderRadius="md"
         fontWeight={isActive ? 'semibold' : 'normal'}
@@ -75,14 +77,14 @@ export const BookItem = ({
               left="0"
               top="25%"
               height="50%"
-              width="2px"
+              width="3px"
               bgGradient={colors.activeIndicatorGradient || 'linear(to-b, teal.200, teal.500)'}
               borderRightRadius="full"
             />
           )}
-          <Box mr={2} display="inline-flex" alignItems="center" flexShrink={0}>
+          <Box mr={2.5} display="inline-flex" alignItems="center" flexShrink={0}>
             <BookMarked
-              size={14}
+              size={16}
               color={
                 isActive
                   ? colorMode === 'dark'
@@ -95,11 +97,11 @@ export const BookItem = ({
             />
           </Box>
           <Text
-            maxWidth={{ base: 'calc(100% - 30px)', md: '130px' }}
+            maxWidth={{ base: 'calc(100% - 40px)', md: '160px' }}
             overflow="hidden"
             textOverflow="ellipsis"
             whiteSpace="nowrap"
-            fontSize="sm"
+            fontSize={{ base: 'sm', md: 'md' }}
           >
             {title}
           </Text>
@@ -111,7 +113,7 @@ export const BookItem = ({
                 e.stopPropagation();
                 onDelete(id);
               }}
-              p={1}
+              p={1.5}
               borderRadius="md"
               _hover={{
                 bg: colorMode === 'dark' ? 'rgba(255, 0, 0, 0.15)' : 'rgba(255, 0, 0, 0.1)',
@@ -135,22 +137,31 @@ export const BookItem = ({
               e.stopPropagation();
               onToggleExpand(id);
             }}
+            p={1.5}
+            ml={0.5}
             flexShrink={0}
             display="inline-flex"
             alignItems="center"
             cursor="pointer"
+            borderRadius="full"
+            _hover={{
+              bg: colorMode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.04)',
+            }}
           >
-            <ChevronRight size={14} />
+            <ChevronRight size={16} />
           </Box>
         </Flex>
       </Button>
 
       {isExpanded && (
         <Box
-          pl={{ base: 1, md: 6 }}
-          mt={{ base: 0, md: 1 }}
+          pl={{ base: 0, md: 2 }}
+          mt={{ base: 2, md: 2 }}
+          mb={2}
           borderLeft="1px"
           borderColor={colors.borderColor}
+          maxWidth="100%"
+          overflow="hidden"
         >
           {children}
         </Box>

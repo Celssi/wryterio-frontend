@@ -1,7 +1,15 @@
 'use client';
 
-import { RefObject, useEffect, useRef, useState } from 'react';
-import { Badge, Box, Button as ChakraButton, Flex, Text, VStack, Separator } from '@chakra-ui/react';
+import React, { RefObject, useEffect, useRef, useState } from 'react';
+import {
+  Badge,
+  Box,
+  Button as ChakraButton,
+  Flex,
+  Separator,
+  Text,
+  VStack,
+} from '@chakra-ui/react';
 import { BookOpen, FileText, Menu, Plus } from 'lucide-react';
 import { ColorModeButton, useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useAlert } from '@/components/ui/feedback/Alert';
@@ -9,12 +17,11 @@ import { observer } from 'mobx-react-lite';
 import { useBookStore } from '@/stores';
 import { useLocalization } from '@/hooks/useLocalization';
 import { Header, Sidebar } from '@/components/layout';
-import { BookItem, ChapterItem } from '@/components/ui/cards';
+import { BookItem, SortableChapterList } from '@/components/ui/cards';
 import { ConfirmationDialog } from '@/components/ui/feedback';
 import { EditorContent } from '@/components/editor';
 import { Book, Chapter } from '@/models';
 import { LanguageSelector } from '@/components/ui/controls';
-import React from 'react';
 
 const EditorPage = observer(() => {
   const bookStore = useBookStore();
@@ -259,9 +266,13 @@ const EditorPage = observer(() => {
                 {books.map((book, index) => (
                   <React.Fragment key={book.id}>
                     {index > 0 && (
-                      <Separator 
-                        my={2} 
-                        borderColor={colorMode === 'dark' ? 'rgba(8, 145, 178, 0.2)' : 'rgba(79, 209, 197, 0.3)'} 
+                      <Separator
+                        my={2}
+                        borderColor={
+                          colorMode === 'dark'
+                            ? 'rgba(8, 145, 178, 0.2)'
+                            : 'rgba(79, 209, 197, 0.3)'
+                        }
                       />
                     )}
                     <BookItem
@@ -273,19 +284,19 @@ const EditorPage = observer(() => {
                       onToggleExpand={toggleBookExpand}
                       onDelete={() => confirmDeleteBook(book)}
                     >
-                      {/* Render chapters as children */}
-                      {book.chapters.map(chapter => (
-                        <ChapterItem
-                          key={chapter.id}
-                          id={chapter.id}
-                          title={chapter.title}
-                          isActive={currentChapter?.id === chapter.id}
-                          onSelect={switchChapter}
-                          onDelete={
-                            book.chapters.length > 1 ? () => confirmDeleteChapter(chapter) : undefined
+                      <SortableChapterList
+                        chapters={book.chapters}
+                        currentChapterId={currentChapter?.id || null}
+                        onChapterSelect={switchChapter}
+                        onChapterDelete={chapterId => {
+                          const chapter = book.chapters.find(c => c.id === chapterId);
+                          if (chapter) {
+                            confirmDeleteChapter(chapter);
                           }
-                        />
-                      ))}
+                        }}
+                        onChaptersReorder={reorderedIds => bookStore.reorderChapters(reorderedIds)}
+                      />
+
                       {/* Add New Chapter button */}
                       <ChakraButton
                         variant="ghost"

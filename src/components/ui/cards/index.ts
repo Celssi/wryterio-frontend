@@ -1,2 +1,5 @@
+'use client';
+
 export { BookItem } from './BookItem';
-export { ChapterItem } from './ChapterItem'; 
+export { SortableChapterItem } from './SortableChapterItem';
+export { SortableChapterList } from './SortableChapterList';

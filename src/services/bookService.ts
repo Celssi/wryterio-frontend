@@ -75,6 +75,30 @@ export class BookService {
       title,
     };
   }
+
+  /**
+   * Reorder chapters in a book
+   */
+  reorderChapters(book: Book, reorderedChapterIds: string[]): Book {
+    // Create a map of chapters by ID for quick lookup
+    const chaptersMap = book.chapters.reduce<Record<string, Chapter>>(
+      (map, chapter) => {
+        map[chapter.id] = chapter;
+        return map;
+      },
+      {}
+    );
+
+    // Create a new array of chapters in the specified order
+    const reorderedChapters = reorderedChapterIds
+      .map(id => chaptersMap[id])
+      .filter(Boolean); // Filter out any IDs that don't match existing chapters
+
+    return {
+      ...book,
+      chapters: reorderedChapters,
+    };
+  }
 }
 
 // Create a singleton instance
