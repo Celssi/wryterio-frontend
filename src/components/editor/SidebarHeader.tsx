@@ -1,8 +1,7 @@
-import { Box } from '@chakra-ui/react';
-
 import { Header } from '@/components/layout';
 import { LanguageSelector } from '@/components/ui/controls';
 import { ColorModeButton } from '@/components/ui/providers/ColorMode';
+import { Box } from '@chakra-ui/react';
 
 /**
  * Header section for the editor sidebar
@@ -14,7 +13,7 @@ export const SidebarHeader = () => {
         <LanguageSelector />
         <ColorModeButton variant="outline" borderRadius="md" />
       </Box>
-      <Header variant="compact" mb={8} mt={{ base: 10, md: 0 }} layout="split" />
+      <Header variant="compact" mb={8} mt={{ base: 2, md: 0 }} layout="split" />
     </>
   );
 };

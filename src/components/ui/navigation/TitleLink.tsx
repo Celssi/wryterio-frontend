@@ -1,7 +1,6 @@
+import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { Box, Heading } from '@chakra-ui/react';
 import Link from 'next/link';
-
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 
 export const TitleLink = ({
   title,
@@ -20,7 +19,7 @@ export const TitleLink = ({
       <Box>
         <Heading
           as="h1"
-          size={isCompact ? 'md' : { base: '3xl', md: '4xl' }}
+          size={isCompact ? { base: 'lg', md: '2xl' } : { base: '3xl', md: '5xl' }}
           fontWeight="extrabold"
           letterSpacing="tight"
           textShadow={

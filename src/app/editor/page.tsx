@@ -154,17 +154,13 @@ const EditorPage = observer(() => {
       <Box
         display={{ base: 'flex', md: 'none' }}
         position="absolute"
-        top="1rem"
+        top="1.1rem"
         left="1rem"
         zIndex={100}
-        p={2}
-        bg={colors.bgColor}
-        boxShadow={elementStyles.boxShadowLg}
-        borderRadius="md"
         cursor="pointer"
         onClick={editorStateStore.toggleSidebar}
       >
-        <Menu size={22} />
+        <Menu size={36} />
       </Box>
 
       {/* Main content area */}
