@@ -69,7 +69,8 @@
     "placeholders": {
       "bookTitle": "Book Title",
       "chapterTitle": "Chapter Title",
-      "chapterContent": "Start writing your story..."
+      "chapterContent": "Start writing your story...",
+      "targetWordCount": "Target Word Count"
     },
     "tooltips": {
       "newChapter": "New Chapter",
@@ -77,6 +78,13 @@
       "fullscreen": "Enter fullscreen mode",
       "exitFullscreen": "Exit fullscreen mode",
       "settings": "Chapter settings"
+    },
+    "wordCount": {
+      "goodProgress": "Good progress! Your word count is within 10% of the target.",
+      "underTarget": "Getting closer! You're between 10-20% under your target word count.",
+      "overTarget": "You've exceeded your target by 10-20%. Great work!",
+      "farUnderTarget": "You're more than 20% below your target word count.",
+      "farOverTarget": "You've exceeded your target by more than 20%. Excellent!"
     },
     "actions": {
       "createBook": "Create Book",

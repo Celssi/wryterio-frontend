@@ -69,7 +69,8 @@
     "placeholders": {
       "bookTitle": "Kirjan Otsikko",
       "chapterTitle": "Luvun Otsikko",
-      "chapterContent": "Aloita tarinasi kirjoittaminen..."
+      "chapterContent": "Aloita tarinasi kirjoittaminen...",
+      "targetWordCount": "Tavoitesanamäärä"
     },
     "tooltips": {
       "newChapter": "Uusi Luku",
@@ -77,6 +78,13 @@
       "fullscreen": "Siirry koko näytön tilaan",
       "exitFullscreen": "Poistu koko näytön tilasta",
       "settings": "Luvun asetukset"
+    },
+    "wordCount": {
+      "goodProgress": "Hyvää edistystä! Sanamääräsi on 10% sisällä tavoitteesta.",
+      "underTarget": "Olet pääsemässä lähemmäksi! Olet 10-20% alle tavoitesanamäärän.",
+      "overTarget": "Olet ylittänyt tavoitteesi 10-20%. Hienoa työtä!",
+      "farUnderTarget": "Olet yli 20% alle tavoitesanamäärän.",
+      "farOverTarget": "Olet ylittänyt tavoitteesi yli 20%. Erinomaista!"
     },
     "actions": {
       "createBook": "Luo Kirja",

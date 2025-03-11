@@ -4,6 +4,7 @@ import {
   Box,
   BoxProps,
   Button as ChakraButton,
+  Field,
   Flex,
   Input,
   Text,
@@ -19,6 +20,8 @@ import { useLocalization } from '@/hooks/useLocalization';
 import { useAlert } from '@/components/ui/feedback/Alert';
 import { EditorTabs } from './EditorTabs';
 import { createPortal } from 'react-dom';
+import { WordCountIndicator } from './WordCountIndicator';
+import { countWords } from '@/utils/textUtils';
 
 interface EditorContentProps extends BoxProps {
   onFullscreenChange?: (isFullscreen: boolean) => void;
@@ -151,6 +154,12 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   const handleChapterContentUpdate = (content: string) => {
     if (currentChapter) {
       bookStore.updateChapterContent(currentChapter.id, content);
+    }
+  };
+
+  const handleChapterTargetWordCountUpdate = (targetWordCount: string) => {
+    if (currentChapter) {
+      bookStore.updateChapterTargetWordCount(currentChapter.id, targetWordCount);
     }
   };
 
@@ -329,38 +338,72 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                         position="relative"
                         zIndex="3"
                       >
-                        <Flex align="center" gap={0}>
-                          <Box display="inline-flex" alignItems="center" p={{ base: 1, md: 2 }}>
-                            <FileText size={18} color={colors.iconColor} />
-                          </Box>
-                          <Input
-                            value={chapter.title}
-                            onChange={e => {
-                              if (chapter.id === currentChapter?.id) {
-                                handleChapterTitleUpdate(e.target.value);
-                              } else {
-                                bookStore.updateChapterTitle(chapter.id, e.target.value);
-                              }
-                            }}
-                            placeholder={t('editor.placeholders.chapterTitle')}
-                            fontWeight="semibold"
-                            fontSize="md"
-                            w="full"
-                            p={{ base: 1, md: 2.5 }}
-                            pl={{ base: 1.5, md: 3 }}
-                            border="1px"
-                            borderColor={colors.inputBorderColor}
-                            _hover={{ bg: colors.textareaHoverBg }}
-                            _focus={{
-                              boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)',
-                              bg: colors.textareaHoverBg,
-                              borderColor: colors.inputFocusBorderColor,
-                            }}
-                            borderRadius="md"
-                            color={colors.headingColor}
-                            textOverflow="ellipsis"
-                            whiteSpace="nowrap"
-                          />
+                        <Flex gap={4} flexDirection={{ base: 'column', md: 'row' }} p={2}>
+                          <Field.Root>
+                            <Field.Label>{t('editor.placeholders.chapterTitle')}</Field.Label>
+                            <Input
+                              value={chapter.title}
+                              onChange={e => {
+                                if (chapter.id === currentChapter?.id) {
+                                  handleChapterTitleUpdate(e.target.value);
+                                } else {
+                                  bookStore.updateChapterTitle(chapter.id, e.target.value);
+                                }
+                              }}
+                              placeholder={t('editor.placeholders.chapterTitle')}
+                              fontWeight="semibold"
+                              fontSize="md"
+                              w="full"
+                              p={{ base: 1, md: 2.5 }}
+                              pl={{ base: 1.5, md: 3 }}
+                              border="1px"
+                              borderColor={colors.inputBorderColor}
+                              _hover={{ bg: colors.textareaHoverBg }}
+                              _focus={{
+                                boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)',
+                                bg: colors.textareaHoverBg,
+                                borderColor: colors.inputFocusBorderColor,
+                              }}
+                              borderRadius="md"
+                              color={colors.headingColor}
+                              textOverflow="ellipsis"
+                              whiteSpace="nowrap"
+                            />
+                          </Field.Root>
+                          <Field.Root maxWidth={'200px'}>
+                            <Field.Label>{t('editor.placeholders.targetWordCount')}</Field.Label>
+                            <Input
+                              value={chapter.targetWordCount || ''}
+                              onChange={e => {
+                                if (chapter.id === currentChapter?.id) {
+                                  handleChapterTargetWordCountUpdate(e.target.value);
+                                } else {
+                                  bookStore.updateChapterTargetWordCount(
+                                    chapter.id,
+                                    e.target.value
+                                  );
+                                }
+                              }}
+                              placeholder={t('editor.placeholders.targetWordCount')}
+                              fontWeight="semibold"
+                              fontSize="md"
+                              w="full"
+                              p={{ base: 1, md: 2.5 }}
+                              pl={{ base: 1.5, md: 3 }}
+                              border="1px"
+                              borderColor={colors.inputBorderColor}
+                              _hover={{ bg: colors.textareaHoverBg }}
+                              _focus={{
+                                boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)',
+                                bg: colors.textareaHoverBg,
+                                borderColor: colors.inputFocusBorderColor,
+                              }}
+                              borderRadius="md"
+                              color={colors.headingColor}
+                              textOverflow="ellipsis"
+                              whiteSpace="nowrap"
+                            />
+                          </Field.Root>
                         </Flex>
                       </Box>
                     )}
@@ -394,7 +437,6 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                         />,
                         editBarMount
                       )}
-
                     <Box
                       flex={1}
                       overflowY="auto"
@@ -426,6 +468,16 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                         pb={10}
                         px={4}
                       >
+                        {/* Word count indicator */}
+                        {chapter.targetWordCount && (
+                          <Flex justifyContent="center" mb={4}>
+                            <WordCountIndicator
+                              currentWordCount={countWords(chapter.content)}
+                              targetWordCount={chapter.targetWordCount}
+                            />
+                          </Flex>
+                        )}
+
                         <Box
                           bg={isDark ? 'rgba(15, 23, 30, 0.7)' : 'rgba(255, 255, 255, 0.9)'}
                           borderWidth="1px"

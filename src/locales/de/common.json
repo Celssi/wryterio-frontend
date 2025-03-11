@@ -69,7 +69,8 @@
     "placeholders": {
       "bookTitle": "Buchtitel",
       "chapterTitle": "Kapiteltitel",
-      "chapterContent": "Beginnen Sie Ihre Geschichte zu schreiben..."
+      "chapterContent": "Beginnen Sie Ihre Geschichte zu schreiben...",
+      "targetWordCount": "Zielwortzahl"
     },
     "tooltips": {
       "newChapter": "Neues Kapitel",
@@ -77,6 +78,13 @@
       "fullscreen": "Vollbildmodus aktivieren",
       "exitFullscreen": "Vollbildmodus beenden",
       "settings": "Kapiteleinstellungen"
+    },
+    "wordCount": {
+      "goodProgress": "Guter Fortschritt! Ihre Wortzahl liegt innerhalb von 10% des Ziels.",
+      "underTarget": "Sie kommen näher! Sie sind 10-20% unter Ihrer Zielwortzahl.",
+      "overTarget": "Sie haben Ihr Ziel um 10-20% überschritten. Gute Arbeit!",
+      "farUnderTarget": "Sie sind mehr als 20% unter Ihrer Zielwortzahl.",
+      "farOverTarget": "Sie haben Ihr Ziel um mehr als 20% überschritten. Ausgezeichnet!"
     },
     "actions": {
       "createBook": "Buch Erstellen",

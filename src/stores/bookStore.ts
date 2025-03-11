@@ -222,6 +222,34 @@ export class BookStore {
   }
 
   /**
+   * Update the target word count for a chapter
+   */
+  updateChapterTargetWordCount(chapterId: string, targetWordCount: string) {
+    if (!this.currentBook) return;
+
+    // Create updated book with the new target word count
+    const updatedBook = {
+      ...this.currentBook,
+      chapters: this.currentBook.chapters.map(chapter =>
+        chapter.id === chapterId ? { ...chapter, targetWordCount } : chapter
+      ),
+    };
+
+    const updatedChapter = updatedBook.chapters.find(c => c.id === chapterId) || null;
+
+    runInAction(() => {
+      this.updateBookInState(updatedBook);
+      this.currentBook = updatedBook;
+      if (this.currentChapter?.id === chapterId) {
+        this.currentChapter = updatedChapter;
+      }
+      // Also update in open chapters
+      this.updateOpenChapter(updatedChapter);
+    });
+    this.saveToStorage();
+  }
+
+  /**
    * Delete a chapter
    */
   deleteChapter(chapterId: string) {
@@ -262,22 +290,21 @@ export class BookStore {
     runInAction(() => {
       this.updateBookInState(updatedBook);
       this.currentBook = updatedBook;
-      
+
       // Update current chapter if it's still in the book
       if (this.currentChapter) {
-        this.currentChapter = updatedBook.chapters.find(c => c.id === this.currentChapter?.id) || null;
+        this.currentChapter =
+          updatedBook.chapters.find(c => c.id === this.currentChapter?.id) || null;
       }
-      
+
       // Update open chapters to maintain their order in the tabs
       if (this.openChapters.length > 0) {
         this.openChapters = this.openChapters
-          .map(openChapter => 
-            updatedBook.chapters.find(c => c.id === openChapter.id)
-          )
+          .map(openChapter => updatedBook.chapters.find(c => c.id === openChapter.id))
           .filter(Boolean) as Chapter[];
       }
     });
-    
+
     this.saveToStorage();
   }
 
