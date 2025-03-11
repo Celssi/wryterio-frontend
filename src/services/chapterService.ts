@@ -9,7 +9,7 @@ import { textService } from './textService';
 export class ChapterService {
   /**
    * Create a new chapter with default values
-   * 
+   *
    * @param title The chapter title
    * @param content Optional initial content
    * @param targetWordCount Optional target word count
@@ -26,7 +26,7 @@ export class ChapterService {
 
   /**
    * Get the current word count for a chapter
-   * 
+   *
    * @param chapter The chapter to count words for
    * @returns The word count
    */
@@ -36,19 +36,23 @@ export class ChapterService {
 
   /**
    * Get the word count status color for a chapter
-   * 
+   *
    * @param chapter The chapter to get status for
    * @param defaultColor Default color to return if no target
    * @returns The status color
    */
   getWordCountStatusColor(chapter: Chapter, defaultColor: string = 'inherit'): string {
     const wordCount = this.getWordCount(chapter);
-    return textService.getWordCountStatusColor(wordCount, chapter.targetWordCount || '', defaultColor);
+    return textService.getWordCountStatusColor(
+      wordCount,
+      chapter.targetWordCount || '',
+      defaultColor
+    );
   }
 
   /**
    * Get the word count status message for a chapter
-   * 
+   *
    * @param chapter The chapter to get status for
    * @param t Translation function
    * @returns The status message
@@ -60,7 +64,7 @@ export class ChapterService {
 
   /**
    * Update a chapter with new values
-   * 
+   *
    * @param chapter The chapter to update
    * @param updates The updates to apply
    * @returns The updated chapter
@@ -74,4 +78,4 @@ export class ChapterService {
 }
 
 // Export a singleton instance
-export const chapterService = new ChapterService(); 
+export const chapterService = new ChapterService();

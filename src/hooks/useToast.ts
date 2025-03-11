@@ -5,7 +5,7 @@ import { toastService, ToastType } from '@/services';
 
 /**
  * Hook for using the toast service in components
- * 
+ *
  * This hook registers the alert component's show function with the toast service
  * and returns the toast service for use in components.
  */
@@ -17,11 +17,11 @@ export function useToast() {
     const showToast = (title: string, message: string, type: ToastType) => {
       showAlert(message, type, title);
     };
-    
+
     toastService.registerToastHandler(showToast);
-    
+
     // No cleanup needed as we're using a singleton service
   }, [showAlert]);
 
   return toastService;
-} 
+}

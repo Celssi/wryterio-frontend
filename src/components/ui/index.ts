@@ -1,6 +1,7 @@
 // Core UI components
 export * from './elements';
 export * from './typography';
+export * from './effects';
 
 // Nested UI components
 export * from './buttons';

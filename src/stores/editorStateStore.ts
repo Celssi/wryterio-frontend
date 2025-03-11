@@ -18,7 +18,7 @@ export class EditorStateStore {
 
   constructor() {
     makeAutoObservable(this, {
-      editBarMount: false // Don't make this observable as it's a DOM element
+      editBarMount: false, // Don't make this observable as it's a DOM element
     });
   }
 
@@ -125,4 +125,4 @@ export class EditorStateStore {
     this.editBarMount = null;
     document.body.style.overflow = '';
   }
-} 
+}

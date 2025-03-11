@@ -1,2 +1,9 @@
-export { EditorTabs } from './EditorTabs';
 export { EditorContent } from './EditorContent';
+export { EditorTabs } from './EditorTabs';
+export { WordCountIndicator } from './WordCountIndicator';
+export { EmptyStateContainer } from './EmptyStateContainer';
+export { EditorControls } from './EditorControls';
+export { EditorHeader } from './EditorHeader';
+export { SidebarHeader } from './SidebarHeader';
+export { CreateBookButton } from './CreateBookButton';
+export { BookList } from './BookList';

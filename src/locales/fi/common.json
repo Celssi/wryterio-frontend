@@ -58,6 +58,8 @@
     "chapters": "Luvut",
     "noBooks": "Ei vielä kirjoja. Luo ensimmäinen kirjasi aloittaaksesi kirjoittamisen.",
     "noChapters": "Ei vielä lukuja. Luo ensimmäinen lukusi aloittaaksesi kirjoittamisen.",
+    "noBookSelected": "Ei kirjaa valittuna",
+    "addChapter": "Lisää Luku",
     "welcome": {
       "title": "Tervetuloa Wryterioon",
       "description": "Luo uusi kirja aloittaaksesi kirjoittamisen. Työsi tallennetaan automaattisesti selaimeesi."

@@ -24,7 +24,7 @@ export class DialogService {
 
   /**
    * Open a dialog with optional data
-   * 
+   *
    * @param dialogType The type of dialog to open
    * @param data Optional data to associate with the dialog
    */
@@ -37,7 +37,7 @@ export class DialogService {
 
   /**
    * Close a dialog
-   * 
+   *
    * @param dialogType The type of dialog to close
    */
   closeDialog(dialogType: DialogType): void {
@@ -47,7 +47,7 @@ export class DialogService {
 
   /**
    * Check if a dialog is open
-   * 
+   *
    * @param dialogType The type of dialog to check
    * @returns Whether the dialog is open
    */
@@ -57,7 +57,7 @@ export class DialogService {
 
   /**
    * Get data associated with a dialog
-   * 
+   *
    * @param dialogType The type of dialog
    * @returns The data associated with the dialog, or undefined if none
    */
@@ -77,4 +77,4 @@ export class DialogService {
 }
 
 // Export a singleton instance
-export const dialogService = new DialogService(); 
+export const dialogService = new DialogService();

@@ -6,7 +6,7 @@ import { Book } from '@/models';
 export class ExportService {
   /**
    * Export a book as plain text
-   * 
+   *
    * @param book The book to export
    * @returns Text content of the book
    */
@@ -24,7 +24,7 @@ export class ExportService {
 
   /**
    * Export a book as Markdown
-   * 
+   *
    * @param book The book to export
    * @returns Markdown content of the book
    */
@@ -34,7 +34,7 @@ export class ExportService {
 
   /**
    * Export a book as HTML
-   * 
+   *
    * @param book The book to export
    * @returns HTML content of the book
    */
@@ -45,7 +45,9 @@ export class ExportService {
     html.push('<head>');
     html.push(`<title>${this.escapeHtml(book.title)}</title>`);
     html.push('<style>');
-    html.push('body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; }');
+    html.push(
+      'body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; }'
+    );
     html.push('h1 { text-align: center; margin-bottom: 40px; }');
     html.push('h2 { margin-top: 30px; margin-bottom: 10px; }');
     html.push('p { margin-bottom: 20px; }');
@@ -73,7 +75,7 @@ export class ExportService {
 
   /**
    * Download a book in the specified format
-   * 
+   *
    * @param book The book to download
    * @param format The format to download in
    */
@@ -102,7 +104,7 @@ export class ExportService {
 
     const fileName = `${book.title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.${fileExtension}`;
     const blob = new Blob([content], { type: mimeType });
-    
+
     // Create a download link and click it
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
@@ -114,7 +116,7 @@ export class ExportService {
 
   /**
    * Helper function to escape HTML special characters
-   * 
+   *
    * @param text The text to escape
    * @returns Escaped HTML
    */
@@ -129,4 +131,4 @@ export class ExportService {
 }
 
 // Export a singleton instance
-export const exportService = new ExportService(); 
+export const exportService = new ExportService();

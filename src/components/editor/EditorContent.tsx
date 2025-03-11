@@ -13,7 +13,7 @@ import {
 } from '@chakra-ui/react';
 import { BookOpen, FileText, Minimize2, Plus } from 'lucide-react';
 import { observer } from 'mobx-react';
-import { ReactNode, useEffect } from 'react';
+import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
@@ -23,71 +23,15 @@ import { useBookStore, useEditorStateStore } from '@/stores';
 import { countWords } from '@/utils/textUtils';
 
 import { EditorTabs } from './EditorTabs';
+import { EmptyStateContainer } from './EmptyStateContainer';
+import { EditorControls } from './EditorControls';
+import { GlowEffect } from '@/components/ui/effects';
+import { GradientTitle } from '@/components/ui/typography';
 import WordCountIndicator from './WordCountIndicator';
 
 interface EditorContentProps extends BoxProps {
   onFullscreenChange?: (isFullscreen: boolean) => void;
 }
-
-const EmptyStateContainer = (props: BoxProps) => {
-  const { colors, elementStyles } = useThemeValues();
-
-  return (
-    <Box
-      flex={1}
-      bg={colors.contentBgColor}
-      p={10}
-      backgroundImage={elementStyles.editorGradient}
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
-      h="100%"
-      {...props}
-    />
-  );
-};
-
-const GlowEffect = ({
-  top = '-40px',
-  left = 'calc(50% - 75px)',
-}: {
-  top?: string;
-  left?: string;
-}) => {
-  return (
-    <Box
-      position="absolute"
-      top={top}
-      left={left}
-      w="150px"
-      h="150px"
-      borderRadius="full"
-      bgGradient="radial(teal.900, transparent 70%)"
-      filter="blur(40px)"
-      opacity={0.5}
-      zIndex={0}
-    />
-  );
-};
-
-const GradientTitle = ({ children }: { children: ReactNode }) => {
-  const { colors } = useThemeValues();
-
-  return (
-    <Text
-      fontSize={{ base: '2xl', md: '3xl' }}
-      fontWeight="bold"
-      bgGradient={colors.titleGradient}
-      bgClip="text"
-      textAlign="center"
-      position="relative"
-      zIndex={1}
-      letterSpacing="tight"
-    >
-      {children}
-    </Text>
-  );
-};
 
 export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorContentProps) => {
   const bookStore = useBookStore();
@@ -155,17 +99,9 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
     toast.success(toastData.title, toastData.message);
   };
 
-  const handleTabChange = (chapterId: string) => {
-    bookStore.selectChapter(chapterId);
-  };
-
   const handleCloseTab = (e: MouseEvent, chapterId: string) => {
     e.stopPropagation(); // Prevent tab selection when clicking the close button
     bookStore.closeChapter(chapterId);
-  };
-
-  const toggleSettingsBar = () => {
-    editorStateStore.toggleSettingsBar();
   };
 
   if (!currentBook) {
@@ -174,7 +110,7 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
         <Box textAlign="center">
           <Box position="relative" mb={8} width="100%">
             <GlowEffect />
-            <GradientTitle>{t('editor.welcome.title')}</GradientTitle>
+            <GradientTitle>{t('editor.noBookSelected')}</GradientTitle>
           </Box>
           <Text fontSize="lg" mb={6} maxW="600px" textAlign="center" color={colors.mutedTextColor}>
             {t('editor.welcome.description')}
@@ -282,11 +218,11 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
               <EditorTabs
                 openChapters={openChapters}
                 currentChapter={currentChapter}
-                onTabChange={handleTabChange}
+                onTabChange={chapterId => bookStore.selectChapter(chapterId)}
                 onCloseTab={handleCloseTab}
                 onChapterTitleUpdate={handleChapterTitleUpdate}
                 showSettingsBar={showSettingsBar}
-                setShowSettingsBar={toggleSettingsBar}
+                setShowSettingsBar={editorStateStore.toggleSettingsBar}
                 isFullscreen={isFullscreen}
                 onFullscreenToggle={toggleFullscreen}
               />
@@ -600,6 +536,9 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
           )}
         </Box>
       </Flex>
+
+      {/* Use EditorControls for fullscreen controls */}
+      <EditorControls isFullscreen={isFullscreen} onToggleFullscreen={toggleFullscreen} />
     </Box>
   );
 });

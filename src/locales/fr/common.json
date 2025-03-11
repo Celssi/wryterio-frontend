@@ -58,6 +58,8 @@
     "chapters": "Chapitres",
     "noBooks": "Pas encore de livres. Créez votre premier livre pour commencer à écrire.",
     "noChapters": "Pas encore de chapitres. Créez votre premier chapitre pour commencer à écrire.",
+    "noBookSelected": "Aucun livre sélectionné",
+    "addChapter": "Ajouter un chapitre",
     "welcome": {
       "title": "Bienvenue sur Wryterio",
       "description": "Créez un nouveau livre pour commencer votre voyage d'écriture. Votre travail sera automatiquement sauvegardé dans votre navigateur."

@@ -92,4 +92,4 @@ export class UIStateStore {
     };
     this.selectedItemId = null;
   }
-} 
+}

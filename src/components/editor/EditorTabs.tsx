@@ -1,7 +1,7 @@
 'use client';
 
 import { Box, Button as ChakraButton, Flex, Text } from '@chakra-ui/react';
-import { FileText, Settings, X, Maximize2, Minimize2 } from 'lucide-react';
+import { FileText, Maximize2, Minimize2, Settings, X } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useState } from 'react';
 
