@@ -15,10 +15,9 @@ import { BookOpen, FileText, Minimize2, Plus } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { ReactNode, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-
-import { useAlert } from '@/components/ui/feedback/Alert';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
+import { useToast } from '@/hooks/useToast';
 import { useBookStore } from '@/stores';
 import { countWords } from '@/utils/textUtils';
 
@@ -93,7 +92,7 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   const bookStore = useBookStore();
   const { currentBook, currentChapter, openChapters } = bookStore;
 
-  const { showAlert } = useAlert();
+  const toast = useToast();
   const { colors, elementStyles } = useThemeValues();
   const { colorMode } = useColorMode();
   const isDark = colorMode === 'dark';
@@ -165,21 +164,13 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
     }
   };
 
-  const showToast = (
-    title: string,
-    message: string,
-    type: 'success' | 'error' | 'info' = 'info'
-  ) => {
-    showAlert(message, type, title);
-  };
-
   const createNewChapter = () => {
     bookStore.addChapter(
       `${t('editor.newChapter')} ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`
     );
 
     const toastData = t.raw('editor.toasts.chapterCreated') as { title: string; message: string };
-    showToast(toastData.title, toastData.message, 'success');
+    toast.success(toastData.title, toastData.message);
   };
 
   // Handle changing tabs

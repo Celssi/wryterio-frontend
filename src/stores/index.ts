@@ -3,7 +3,9 @@
 import { createContext, useContext } from 'react';
 
 import { bookStore, BookStore } from './bookStore';
+import { EditorStateStore } from './editorStateStore';
 import { LanguageStore } from './languageStore';
+import { UIStateStore } from './uiStateStore';
 
 /**
  * Root store interface
@@ -11,19 +13,18 @@ import { LanguageStore } from './languageStore';
 export interface RootStore {
   bookStore: BookStore;
   languageStore: LanguageStore;
-  // Add other stores here as needed
+  editorStateStore: EditorStateStore;
+  uiStateStore: UIStateStore;
 }
-
-// Create language store instance
-export const languageStore = new LanguageStore();
 
 /**
  * Root store containing all application stores
  */
 export const rootStore: RootStore = {
   bookStore,
-  languageStore,
-  // Add other store instances here
+  languageStore: new LanguageStore(),
+  editorStateStore: new EditorStateStore(),
+  uiStateStore: new UIStateStore(),
 };
 
 /**
@@ -50,5 +51,24 @@ export function useBookStore(): BookStore {
   return bookStore;
 }
 
+/**
+ * Hook to use the editor state store
+ */
+export function useEditorStateStore(): EditorStateStore {
+  const { editorStateStore } = useStores();
+  return editorStateStore;
+}
+
+/**
+ * Hook to use the UI state store
+ */
+export function useUIStateStore(): UIStateStore {
+  const { uiStateStore } = useStores();
+  return uiStateStore;
+}
+
 // Export individual stores
 export * from './bookStore';
+export * from './languageStore';
+export * from './editorStateStore';
+export * from './uiStateStore';

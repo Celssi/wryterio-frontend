@@ -1,7 +1,7 @@
 import { Box, Text } from '@chakra-ui/react';
 
 import { useLocalization } from '@/hooks/useLocalization';
-import { getWordCountStatusColor } from '@/utils/textUtils';
+import { textService } from '@/services';
 
 interface WordCountIndicatorProps {
   currentWordCount: number;
@@ -31,27 +31,11 @@ export const WordCountIndicator = ({
   // Skip if target is not a valid number
   if (isNaN(targetCount) || targetCount <= 0) return null;
 
-  // Calculate percentage difference
-  const percentDifference = Math.abs((currentWordCount - targetCount) / targetCount) * 100;
+  // Get status color using the TextService
+  const statusColor = textService.getWordCountStatusColor(currentWordCount, targetWordCount);
 
-  // Get status color
-  const statusColor = getWordCountStatusColor(currentWordCount, targetWordCount);
-
-  // Determine status message
-  let statusMessage;
-  if (percentDifference <= 10) {
-    statusMessage = t('editor.wordCount.goodProgress');
-  } else if (percentDifference <= 20) {
-    statusMessage =
-      currentWordCount < targetCount
-        ? t('editor.wordCount.underTarget')
-        : t('editor.wordCount.overTarget');
-  } else {
-    statusMessage =
-      currentWordCount < targetCount
-        ? t('editor.wordCount.farUnderTarget')
-        : t('editor.wordCount.farOverTarget');
-  }
+  // Get status message using the TextService
+  const statusMessage = textService.getWordCountStatusMessage(currentWordCount, targetWordCount, t);
 
   return (
     <Box

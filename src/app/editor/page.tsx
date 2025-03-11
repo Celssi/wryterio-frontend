@@ -18,47 +18,49 @@ import { Header, Sidebar } from '@/components/layout';
 import { BookItem, SortableChapterList } from '@/components/ui/cards';
 import { LanguageSelector } from '@/components/ui/controls';
 import { ConfirmationDialog } from '@/components/ui/feedback';
-import { useAlert } from '@/components/ui/feedback/Alert';
 import { ColorModeButton, useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
+import { useToast } from '@/hooks/useToast';
 import { Book, Chapter } from '@/models';
-import { useBookStore } from '@/stores';
+import { useBookStore, useEditorStateStore, useUIStateStore } from '@/stores';
 
 const EditorPage = observer(() => {
   const bookStore = useBookStore();
+  const editorStateStore = useEditorStateStore();
+  const uiStateStore = useUIStateStore();
   const { books, currentBook, currentChapter } = bookStore;
 
   const { colors, elementStyles, animations } = useThemeValues();
   const { colorMode } = useColorMode();
-  const { showAlert } = useAlert();
+  const toast = useToast();
   const { t } = useLocalization();
 
-  const [expandedBooks, setExpandedBooks] = useState<Record<string, boolean>>({});
+  // Use UI store for expanded books instead of local state
+  const { expandedBookIds } = uiStateStore;
 
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  // Use editor state for sidebar and fullscreen instead of local state
+  const { isSidebarOpen, isFullscreen } = editorStateStore;
 
+  // Dialog state can stay in UI store or local state for now
   const [isDeleteBookDialogOpen, setIsDeleteBookDialogOpen] = useState(false);
   const [isDeleteChapterDialogOpen, setIsDeleteChapterDialogOpen] = useState(false);
   const [bookToDelete, setBookToDelete] = useState<Book | null>(null);
   const [chapterToDelete, setChapterToDelete] = useState<Chapter | null>(null);
-  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const cancelRef = useRef<HTMLButtonElement>(null);
 
   const toggleSidebar = () => {
-    setIsSidebarOpen(!isSidebarOpen);
+    editorStateStore.toggleSidebar();
   };
 
   const closeSidebarOnMobile = () => {
-    if (window.innerWidth < 768) {
-      setIsSidebarOpen(false);
-    }
+    editorStateStore.closeSidebarOnMobile();
   };
 
   const handleFullscreenChange = (fullscreenState: boolean) => {
-    setIsFullscreen(fullscreenState);
+    editorStateStore.setFullscreen(fullscreenState);
     if (fullscreenState) {
-      setIsSidebarOpen(false); // Close sidebar when entering fullscreen mode
+      editorStateStore.setSidebarOpen(false); // Close sidebar when entering fullscreen mode
     }
   };
 
@@ -73,7 +75,7 @@ const EditorPage = observer(() => {
     bookStore.deleteChapter(chapterToDelete.id);
 
     const toastData = t.raw('editor.toasts.chapterDeleted') as { title: string; message: string };
-    showToast(toastData.title, toastData.message, 'success');
+    toast.success(toastData.title, toastData.message);
     setIsDeleteChapterDialogOpen(false);
   };
 
@@ -87,7 +89,7 @@ const EditorPage = observer(() => {
     );
 
     const toastData = t.raw('editor.toasts.chapterCreated') as { title: string; message: string };
-    showToast(toastData.title, toastData.message, 'success');
+    toast.success(toastData.title, toastData.message);
     closeSidebarOnMobile();
   };
 
@@ -97,13 +99,14 @@ const EditorPage = observer(() => {
 
     // Set the current book to be expanded
     if (bookStore.currentBook) {
-      setExpandedBooks(
-        Object.fromEntries(
-          bookStore.books.map(book => [book.id, book.id === bookStore.currentBook?.id])
-        )
+      const expandedState = Object.fromEntries(
+        bookStore.books.map(book => [book.id, book.id === bookStore.currentBook?.id])
       );
+      Object.entries(expandedState).forEach(([bookId, isExpanded]) => {
+        uiStateStore.setBookExpanded(bookId, isExpanded);
+      });
     }
-  }, [bookStore]); // Empty dependency array since we only want to run this on mount
+  }, [bookStore, uiStateStore]); // Dependencies updated
 
   // Create a new book
   const createNewBook = () => {
@@ -111,46 +114,38 @@ const EditorPage = observer(() => {
     bookStore.addChapter(`${t('editor.newChapter')} 1`);
 
     const toastData = t.raw('editor.toasts.bookCreated') as { title: string; message: string };
-    showToast(toastData.title, toastData.message, 'success');
+    toast.success(toastData.title, toastData.message);
     closeSidebarOnMobile();
 
     // Set only the new book to be expanded
-    setExpandedBooks(
-      Object.fromEntries(books.concat(newBook).map(book => [book.id, book.id === newBook.id]))
-    );
+    books.concat(newBook).forEach(book => {
+      uiStateStore.setBookExpanded(book.id, book.id === newBook.id);
+    });
   };
 
   // Toggle book expansion
   const toggleBookExpand = (bookId: string) => {
     // If the book is already expanded, collapse it
     // If not, collapse all others and expand this one
-    setExpandedBooks(prev => {
-      const isCurrentlyExpanded = prev[bookId];
-      if (isCurrentlyExpanded) {
-        // If clicking on an expanded book, collapse it
-        return {
-          ...prev,
-          [bookId]: false,
-        };
-      } else {
-        // Collapse all books and expand only the clicked one
-        return Object.fromEntries(books.map(book => [book.id, book.id === bookId]));
-      }
-    });
-  };
+    const isCurrentlyExpanded = uiStateStore.isBookExpanded(bookId);
 
-  const showToast = (
-    title: string,
-    message: string,
-    type: 'success' | 'error' | 'info' = 'info'
-  ) => {
-    showAlert(message, type, title);
+    if (isCurrentlyExpanded) {
+      // If clicking on an expanded book, collapse it
+      uiStateStore.setBookExpanded(bookId, false);
+    } else {
+      // Collapse all books and expand only the clicked one
+      books.forEach(book => {
+        uiStateStore.setBookExpanded(book.id, book.id === bookId);
+      });
+    }
   };
 
   const switchBook = (bookId: string) => {
     bookStore.selectBook(bookId);
     // Always expand the selected book and collapse others
-    setExpandedBooks(Object.fromEntries(books.map(book => [book.id, book.id === bookId])));
+    books.forEach(book => {
+      uiStateStore.setBookExpanded(book.id, book.id === bookId);
+    });
   };
 
   const switchChapter = (chapterId: string) => {
@@ -170,7 +165,7 @@ const EditorPage = observer(() => {
     bookStore.deleteBook(bookToDelete.id);
 
     const toastData = t.raw('editor.toasts.bookDeleted') as { title: string; message: string };
-    showToast(toastData.title, toastData.message, 'success');
+    toast.success(toastData.title, toastData.message);
     setIsDeleteBookDialogOpen(false);
     setBookToDelete(null);
   };
@@ -291,7 +286,7 @@ const EditorPage = observer(() => {
                         id={book.id}
                         title={book.title}
                         isActive={currentBook?.id === book.id}
-                        isExpanded={expandedBooks[book.id] || false}
+                        isExpanded={expandedBookIds[book.id] || false}
                         onSelect={switchBook}
                         onToggleExpand={toggleBookExpand}
                         onDelete={() => confirmDeleteBook(book)}
