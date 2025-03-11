@@ -137,6 +137,9 @@ export const BookItem = ({
             onClick={e => {
               e.stopPropagation();
               onToggleExpand(id);
+              if (!isActive) {
+                onSelect(id);
+              }
             }}
             p={1.5}
             ml={0.5}
