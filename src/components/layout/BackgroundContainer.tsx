@@ -13,7 +13,7 @@ export interface BackgroundContainerProps extends BoxProps {
 export const BackgroundContainer = ({
   children,
   showVideo = true,
-  videoSrc = '/background.mp4',
+  videoSrc = '/background.mov',
   videoOpacity,
   ...props
 }: BackgroundContainerProps) => {
