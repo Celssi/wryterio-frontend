@@ -1,6 +1,7 @@
 import { Heading, HeadingProps } from '@chakra-ui/react';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { ReactNode } from 'react';
+
+import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 
 export interface SectionHeadingProps extends HeadingProps {
   children: ReactNode;

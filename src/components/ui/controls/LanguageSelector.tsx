@@ -1,10 +1,11 @@
 'use client';
 
-import React from 'react';
-import { observer } from 'mobx-react-lite';
 import { Button, Flex, MenuContent, MenuItem, MenuRoot, MenuTrigger, Text } from '@chakra-ui/react';
-import { useLocalization } from '@/hooks/useLocalization';
 import { ChevronDown } from 'lucide-react';
+import { observer } from 'mobx-react-lite';
+import React from 'react';
+
+import { useLocalization } from '@/hooks/useLocalization';
 import { SupportedLocale } from '@/stores/languageStore';
 
 export const LanguageSelector = observer(() => {

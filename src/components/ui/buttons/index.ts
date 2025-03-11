@@ -1,2 +1,2 @@
 export { Button } from './Button';
-export { SettingsButtons } from './SettingsButtons'; 
+export { SettingsButtons } from './SettingsButtons';

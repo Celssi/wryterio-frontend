@@ -8,4 +8,4 @@ export * from './editor';
 export * from './ui';
 
 // Feature components
-export * from './features'; 
+export * from './features';

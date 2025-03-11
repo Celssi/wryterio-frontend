@@ -18,7 +18,7 @@ export function countWords(text: string): number {
 
 /**
  * Calculate the status color based on current word count compared to target word count
- * 
+ *
  * @param currentWordCount The current word count
  * @param targetWordCount The target word count (string or number)
  * @param defaultColor The default color to return if no target is set or invalid

@@ -1,4 +1,5 @@
 import { Box, Text } from '@chakra-ui/react';
+
 import { useLocalization } from '@/hooks/useLocalization';
 import { getWordCountStatusColor } from '@/utils/textUtils';
 
@@ -35,7 +36,7 @@ export const WordCountIndicator = ({
 
   // Get status color
   const statusColor = getWordCountStatusColor(currentWordCount, targetWordCount);
-  
+
   // Determine status message
   let statusMessage;
   if (percentDifference <= 10) {

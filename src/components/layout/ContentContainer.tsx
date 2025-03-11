@@ -1,6 +1,7 @@
 import { Container, ContainerProps } from '@chakra-ui/react';
-import { useColorMode } from '@/components/ui/providers/ColorMode';
 import { ReactNode } from 'react';
+
+import { useColorMode } from '@/components/ui/providers/ColorMode';
 
 export interface ContentContainerProps extends ContainerProps {
   children: ReactNode;

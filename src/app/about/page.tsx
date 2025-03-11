@@ -2,13 +2,14 @@
 
 import { Box, Flex, SimpleGrid, Text, useBreakpointValue } from '@chakra-ui/react';
 import Link from 'next/link';
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
+
+import { KeyFeaturesSection } from '@/components/features';
 import { FutureFeature } from '@/components/features/FutureFeature';
 import { BackgroundContainer, ContentContainer, Header } from '@/components/layout';
 import { Button } from '@/components/ui/buttons';
-import { SectionHeading } from '@/components/ui/typography/SectionHeading';
-import { KeyFeaturesSection } from '@/components/features';
 import { SettingsButtons } from '@/components/ui/buttons/SettingsButtons';
+import { useThemeValues } from '@/components/ui/providers/ColorMode';
+import { SectionHeading } from '@/components/ui/typography/SectionHeading';
 import { useLocalization } from '@/hooks/useLocalization';
 
 export default function AboutPage() {

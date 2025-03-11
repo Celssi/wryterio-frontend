@@ -1,5 +1,6 @@
 import { Box, Heading } from '@chakra-ui/react';
 import Link from 'next/link';
+
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 
 export const TitleLink = ({

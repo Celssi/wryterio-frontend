@@ -1,10 +1,11 @@
 'use client';
 
-import React from 'react';
 import { ChakraProvider, defaultSystem } from '@chakra-ui/react';
 import { ThemeProvider as NextThemeProvider } from 'next-themes';
-import { WithChildren } from '@/models';
+import React from 'react';
+
 import { AlertProvider, LanguageProvider, StoreProvider, TranslationProvider } from '@/components';
+import { WithChildren } from '@/models';
 
 /**
  * Main application provider component

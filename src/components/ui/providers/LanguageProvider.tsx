@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
-import { NextIntlClientProvider } from 'next-intl';
 import { observer } from 'mobx-react-lite';
-import { useStores } from '@/stores';
+import { NextIntlClientProvider } from 'next-intl';
+import React, { useEffect, useState } from 'react';
+
 import { WithChildren } from '@/models/common';
+import { useStores } from '@/stores';
 
 // Define a recursive type for translation messages
 type NestedMessages = {

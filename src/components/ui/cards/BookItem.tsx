@@ -1,9 +1,10 @@
 'use client';
 
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { ReactNode } from 'react';
 import { BookMarked, ChevronRight, Trash2 } from 'lucide-react';
+import { ReactNode } from 'react';
+
+import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 
 export interface BookItemProps {
   id: string;

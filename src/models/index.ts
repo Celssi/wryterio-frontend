@@ -1,6 +1,6 @@
 /**
  * Models Index
- * 
+ *
  * This file re-exports all models from the various model directories
  * to provide a single import point.
  */
@@ -15,4 +15,4 @@ export * from './alert';
 export * from './theme';
 
 // Common utility types
-export * from './common'; 
+export * from './common';

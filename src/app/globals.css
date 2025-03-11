@@ -4,7 +4,7 @@
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 214, 219, 220;
   --background-end-rgb: 255, 255, 255;
-  
+
   /* Light mode scrollbar colors */
   --scrollbar-thumb: rgba(79, 209, 197, 0.2);
   --scrollbar-thumb-hover: rgba(79, 209, 197, 0.3);
@@ -17,7 +17,7 @@
   --foreground-rgb: 255, 255, 255;
   --background-start-rgb: 0, 0, 0;
   --background-end-rgb: 0, 0, 0;
-  
+
   /* Dark mode scrollbar colors */
   --scrollbar-thumb: rgba(79, 209, 197, 0.3);
   --scrollbar-thumb-hover: rgba(79, 209, 197, 0.5);
@@ -68,13 +68,13 @@ a {
 
 /* Dialog animations */
 @keyframes dialogIn {
-  0% { 
-    opacity: 0; 
-    transform: scale(0.95); 
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
   }
-  100% { 
-    opacity: 1; 
-    transform: scale(1); 
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 

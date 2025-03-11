@@ -1,9 +1,10 @@
 'use client';
 
 import { Box, BoxProps } from '@chakra-ui/react';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { ReactNode } from 'react';
 import { keyframes } from '@emotion/react';
+import { ReactNode } from 'react';
+
+import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 
 export interface BackgroundContainerProps extends BoxProps {
   children: ReactNode;

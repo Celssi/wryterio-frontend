@@ -1,6 +1,6 @@
 /**
  * Services Index
- * 
+ *
  * This file re-exports all services to provide a single import point.
  */
 
@@ -8,4 +8,4 @@
 export * from './bookService';
 
 // Storage service
-export * from './storageService'; 
+export * from './storageService';

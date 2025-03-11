@@ -1,5 +1,6 @@
-import { Book, Chapter } from '@/models';
 import { v4 as uuidv4 } from 'uuid';
+
+import { Book, Chapter } from '@/models';
 
 /**
  * Service for handling book operations
@@ -81,18 +82,13 @@ export class BookService {
    */
   reorderChapters(book: Book, reorderedChapterIds: string[]): Book {
     // Create a map of chapters by ID for quick lookup
-    const chaptersMap = book.chapters.reduce<Record<string, Chapter>>(
-      (map, chapter) => {
-        map[chapter.id] = chapter;
-        return map;
-      },
-      {}
-    );
+    const chaptersMap = book.chapters.reduce<Record<string, Chapter>>((map, chapter) => {
+      map[chapter.id] = chapter;
+      return map;
+    }, {});
 
     // Create a new array of chapters in the specified order
-    const reorderedChapters = reorderedChapterIds
-      .map(id => chaptersMap[id])
-      .filter(Boolean); // Filter out any IDs that don't match existing chapters
+    const reorderedChapters = reorderedChapterIds.map(id => chaptersMap[id]).filter(Boolean); // Filter out any IDs that don't match existing chapters
 
     return {
       ...book,

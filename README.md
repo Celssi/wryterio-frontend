@@ -26,17 +26,20 @@ Wryterio is a modern writing application designed for authors to organize and wr
 ### Installation
 
 1. Clone the repository
+
 ```bash
 git clone https://github.com/yourusername/wryterio.git
 cd wryterio
 ```
 
 2. Install dependencies
+
 ```bash
 npm install
 ```
 
 3. Run the development server
+
 ```bash
 npm run dev
 ```

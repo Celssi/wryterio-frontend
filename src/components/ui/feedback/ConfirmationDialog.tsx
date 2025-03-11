@@ -1,7 +1,8 @@
 import { Box, Button, Dialog, Flex, Portal, Text } from '@chakra-ui/react';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { ReactNode, RefObject } from 'react';
 import { AlertTriangle, Trash2 } from 'lucide-react';
+import { ReactNode, RefObject } from 'react';
+
+import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
 
 export interface ConfirmationDialogProps {

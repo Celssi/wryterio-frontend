@@ -1,11 +1,12 @@
 'use client';
 
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { FileText, GripVertical, Trash2 } from 'lucide-react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { FileText, GripVertical, Trash2 } from 'lucide-react';
 import React from 'react';
+
+import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { countWords, getWordCountStatusColor } from '@/utils/textUtils';
 
 export interface SortableChapterItemProps {
@@ -29,17 +30,12 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
 }) => {
   const { colors } = useThemeValues();
   const { colorMode } = useColorMode();
-  
+
   // Use the useSortable hook from dnd-kit to make the item draggable
-  const {
-    attributes,
-    listeners,
-    setNodeRef,
-    transform,
-    transition,
-    isDragging,
-  } = useSortable({ id });
-  
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+    id,
+  });
+
   // Apply styles from dnd-kit
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -59,20 +55,20 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
       : colorMode === 'dark'
         ? '#a0aec0'
         : '#718096';
-    
+
     // If we have both content and target word count, calculate status color
     if (content && targetWordCount) {
       const wordCount = countWords(content);
       const statusColor = getWordCountStatusColor(wordCount, targetWordCount, defaultColor);
-      
+
       // Convert theme colors (like 'green.500') to hex values
       if (statusColor === 'green.500') return colorMode === 'dark' ? '#48BB78' : '#38A169';
       if (statusColor === 'yellow.500') return colorMode === 'dark' ? '#ECC94B' : '#D69E2E';
       if (statusColor === 'red.500') return colorMode === 'dark' ? '#F56565' : '#E53E3E';
-      
+
       return statusColor; // Return the calculated color if it's already in hex
     }
-    
+
     // Otherwise use default color based on active state
     return defaultColor;
   };
@@ -96,7 +92,7 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
         justifyContent="center"
         p={1}
         cursor="grab"
-        _active={{ cursor: "grabbing" }}
+        _active={{ cursor: 'grabbing' }}
         opacity={0.6}
         _hover={{ opacity: 0.9 }}
         mr={1}
@@ -106,15 +102,15 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
         className="chapter-drag-handle"
         userSelect="none"
         style={{
-          WebkitTouchCallout: "none",
-          WebkitUserSelect: "none",
-          MozUserSelect: "none",
-          msUserSelect: "none",
+          WebkitTouchCallout: 'none',
+          WebkitUserSelect: 'none',
+          MozUserSelect: 'none',
+          msUserSelect: 'none',
         }}
       >
         <GripVertical size={15} />
       </Box>
-      
+
       <Button
         variant={isActive ? 'solid' : 'ghost'}
         justifyContent="flex-start"
@@ -162,10 +158,7 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
             />
           )}
           <Box display="inline-flex" mr={{ base: 1.5, md: 2 }} alignItems="center" flexShrink={0}>
-            <FileText
-              size={14}
-              color={getChapterIconColor()}
-            />
+            <FileText size={14} color={getChapterIconColor()} />
           </Box>
           <Text
             flex="1"
@@ -176,7 +169,7 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
           >
             {title}
           </Text>
-          
+
           {onDelete && (
             <Box
               onClick={e => {
@@ -205,4 +198,4 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
       </Button>
     </Flex>
   );
-}; 
+};

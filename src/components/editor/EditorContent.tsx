@@ -11,17 +11,19 @@ import {
   Textarea,
   useBreakpointValue,
 } from '@chakra-ui/react';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { BookOpen, FileText, Minimize2, Plus } from 'lucide-react';
-import { ReactNode, useEffect, useState } from 'react';
 import { observer } from 'mobx-react';
-import { useBookStore } from '@/stores';
-import { useLocalization } from '@/hooks/useLocalization';
-import { useAlert } from '@/components/ui/feedback/Alert';
-import { EditorTabs } from './EditorTabs';
+import { ReactNode, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import WordCountIndicator from './WordCountIndicator';
+
+import { useAlert } from '@/components/ui/feedback/Alert';
+import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useLocalization } from '@/hooks/useLocalization';
+import { useBookStore } from '@/stores';
 import { countWords } from '@/utils/textUtils';
+
+import { EditorTabs } from './EditorTabs';
+import WordCountIndicator from './WordCountIndicator';
 
 interface EditorContentProps extends BoxProps {
   onFullscreenChange?: (isFullscreen: boolean) => void;

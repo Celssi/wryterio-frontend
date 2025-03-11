@@ -1,4 +1,5 @@
 import { Box, BoxProps, Flex } from '@chakra-ui/react';
+
 import { TitleLink } from '@/components/ui/navigation/TitleLink';
 import { Tagline } from '@/components/ui/typography/Tagline';
 import { useLocalization } from '@/hooks/useLocalization';

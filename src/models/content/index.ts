@@ -1,6 +1,6 @@
 /**
  * Content Models
- * 
+ *
  * This file contains models related to the content structure of books and chapters.
  */
 
@@ -21,4 +21,4 @@ export interface Book {
   id: string;
   title: string;
   chapters: Chapter[];
-} 
+}

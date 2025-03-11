@@ -1,6 +1,6 @@
 /**
  * Alert Models
- * 
+ *
  * This file contains models related to the alert/notification system.
  */
 
@@ -25,4 +25,4 @@ export interface AlertData {
  */
 export interface AlertContextType {
   showAlert: (message: string, type?: AlertType, title?: string, duration?: number) => void;
-} 
+}

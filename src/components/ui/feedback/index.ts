@@ -1,2 +1,2 @@
 export { ConfirmationDialog } from './ConfirmationDialog';
-export { useAlert, AlertProvider } from './Alert'; 
+export { useAlert, AlertProvider } from './Alert';

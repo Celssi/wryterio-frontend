@@ -1,6 +1,7 @@
-import React from 'react';
 import { Box } from '@chakra-ui/react';
 import { BookOpen, Cloud, FileText, Moon, Save, Settings, Share2, Users } from 'lucide-react';
+import React from 'react';
+
 import { useThemeValues } from '@/components';
 
 interface IconProps {

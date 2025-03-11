@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext } from 'react';
+
 import { useLocalization } from '@/hooks/useLocalization';
 
 // Context to provide translation functionality

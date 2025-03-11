@@ -1,6 +1,5 @@
 'use client';
 
-import React, { RefObject, useEffect, useRef, useState } from 'react';
 import {
   Badge,
   Box,
@@ -11,17 +10,19 @@ import {
   VStack,
 } from '@chakra-ui/react';
 import { BookOpen, FileText, Menu, Plus } from 'lucide-react';
-import { ColorModeButton, useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { useAlert } from '@/components/ui/feedback/Alert';
 import { observer } from 'mobx-react-lite';
-import { useBookStore } from '@/stores';
-import { useLocalization } from '@/hooks/useLocalization';
+import React, { RefObject, useEffect, useRef, useState } from 'react';
+
+import { EditorContent } from '@/components/editor';
 import { Header, Sidebar } from '@/components/layout';
 import { BookItem, SortableChapterList } from '@/components/ui/cards';
-import { ConfirmationDialog } from '@/components/ui/feedback';
-import { EditorContent } from '@/components/editor';
-import { Book, Chapter } from '@/models';
 import { LanguageSelector } from '@/components/ui/controls';
+import { ConfirmationDialog } from '@/components/ui/feedback';
+import { useAlert } from '@/components/ui/feedback/Alert';
+import { ColorModeButton, useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useLocalization } from '@/hooks/useLocalization';
+import { Book, Chapter } from '@/models';
+import { useBookStore } from '@/stores';
 
 const EditorPage = observer(() => {
   const bookStore = useBookStore();
@@ -305,7 +306,9 @@ const EditorPage = observer(() => {
                               confirmDeleteChapter(chapter);
                             }
                           }}
-                          onChaptersReorder={reorderedIds => bookStore.reorderChapters(reorderedIds)}
+                          onChaptersReorder={reorderedIds =>
+                            bookStore.reorderChapters(reorderedIds)
+                          }
                         />
 
                         {/* Add New Chapter button */}
@@ -343,10 +346,10 @@ const EditorPage = observer(() => {
       )}
 
       {/* Main content area with editor - simplified props */}
-      <EditorContent 
-        h="100vh" 
-        onFullscreenChange={handleFullscreenChange} 
-        w={isFullscreen ? "100%" : undefined}
+      <EditorContent
+        h="100vh"
+        onFullscreenChange={handleFullscreenChange}
+        w={isFullscreen ? '100%' : undefined}
       />
 
       {isDeleteBookDialogOpen && (
