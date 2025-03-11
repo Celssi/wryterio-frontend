@@ -1,14 +1,24 @@
+import { Provider } from '@/components';
+import { WithChildren } from '@/models/common';
 import type { Metadata, Viewport } from 'next';
 
 import './globals.css';
-import { Provider } from '@/components';
-import { WithChildren } from '@/models/common';
 
 export const metadata: Metadata = {
   title: 'Wryterio - A Writing App for Authors',
   description:
-    'A modern writing app that helps authors organize and write books with multiple chapters.',
+    'Wryterio is a modern writing app that helps authors organize and write books with multiple chapters. Use powerful organizational tools to structure your novels, stories, and non-fiction works.',
+  keywords: [
+    'writing app',
+    'author tools',
+    'novel writing',
+    'book writing',
+    'chapter organization',
+    'writing software',
+    'manuscript editor',
+  ],
   manifest: '/manifest.json',
+  metadataBase: new URL('https://www.wryterio.com'),
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
@@ -24,9 +34,34 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: 'https://www.wryterio.com/',
-    title: 'Wryterio',
-    description: 'A Writing App for Authors',
+    title: 'Wryterio - A Writing App for Authors',
+    description:
+      'Empower your writing process with Wryterio, a modern app that helps authors organize and write books with multiple chapters.',
     siteName: 'Wryterio',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Wryterio - A Writing App for Authors',
+    description:
+      'Empower your writing process with Wryterio, a modern app that helps authors organize and write books with multiple chapters.',
+  },
+  alternates: {
+    canonical: 'https://www.wryterio.com',
+    languages: {
+      'en-US': 'https://www.wryterio.com',
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+      'max-snippet': -1,
+    },
   },
 };
 
