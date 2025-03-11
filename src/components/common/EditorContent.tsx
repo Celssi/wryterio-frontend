@@ -16,6 +16,7 @@ import { observer } from 'mobx-react-lite';
 import { useBookStore } from '@/stores';
 import { useLocalization } from '@/hooks/useLocalization';
 import { useAlert } from '@/components/ui/alert';
+import { EditorTabs } from './EditorTabs';
 
 const EmptyStateContainer = (props: BoxProps) => {
   const { colors, elementStyles } = useThemeValues();
@@ -241,78 +242,12 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
         {openChapters.length > 0 ? (
           <Flex direction="column" h="100%">
             {/* Custom Tabs */}
-            <Flex 
-              overflowX="auto" 
-              overflowY="hidden" 
-              whiteSpace="nowrap"
-              bg={colors.subHeaderBg}
-              borderBottom="1px"
-              borderColor={colors.borderColor}
-              css={{
-                '&::-webkit-scrollbar': {
-                  width: '8px',
-                  height: '8px',
-                  background: 'transparent',
-                },
-                '&::-webkit-scrollbar-thumb': {
-                  background: isDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.2)',
-                  borderRadius: 'full',
-                },
-              }}
-            >
-              {openChapters.map(chapter => (
-                <Flex 
-                  key={chapter.id}
-                  direction="row"
-                  align="center"
-                  py={3}
-                  px={4}
-                  cursor="pointer"
-                  onClick={() => handleTabChange(chapter.id)}
-                  fontWeight="medium"
-                  fontSize="sm"
-                  color={currentChapter?.id === chapter.id 
-                    ? (isDark ? 'teal.200' : 'teal.600')
-                    : colors.textColor
-                  }
-                  borderBottomWidth="2px"
-                  borderBottomColor={currentChapter?.id === chapter.id 
-                    ? (isDark ? 'teal.200' : 'teal.500')
-                    : 'transparent'
-                  }
-                  bg={currentChapter?.id === chapter.id 
-                    ? (isDark ? 'rgba(45, 212, 191, 0.1)' : 'rgba(45, 212, 191, 0.08)')
-                    : 'transparent'
-                  }
-                  transition="all 0.2s"
-                  _hover={{
-                    color: isDark ? 'teal.200' : 'teal.600',
-                  }}
-                  role="tab"
-                  aria-selected={currentChapter?.id === chapter.id}
-                >
-                  <FileText size={14} />
-                  <Text maxW="160px" overflow="hidden" textOverflow="ellipsis" ml={2}>
-                    {chapter.title}
-                  </Text>
-                  <ChakraButton
-                    aria-label="Close tab"
-                    size="xs"
-                    variant="ghost"
-                    ml={1}
-                    onClick={(e) => handleCloseTab(e, chapter.id)}
-                    borderRadius="full"
-                    minW="auto"
-                    p={1}
-                    _hover={{
-                      bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
-                    }}
-                  >
-                    <X size={14} />
-                  </ChakraButton>
-                </Flex>
-              ))}
-            </Flex>
+            <EditorTabs
+              openChapters={openChapters}
+              currentChapter={currentChapter}
+              onTabChange={handleTabChange}
+              onCloseTab={handleCloseTab}
+            />
 
             {/* Tab content */}
             <Flex flex={1} direction="column" overflow="hidden">
