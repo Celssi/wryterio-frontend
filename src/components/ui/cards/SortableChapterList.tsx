@@ -3,14 +3,14 @@
 import React from 'react';
 import { Box } from '@chakra-ui/react';
 import {
-  DndContext,
   closestCenter,
+  DndContext,
+  DragEndEvent,
   KeyboardSensor,
   PointerSensor,
+  TouchSensor,
   useSensor,
   useSensors,
-  DragEndEvent,
-  TouchSensor,
 } from '@dnd-kit/core';
 import {
   arrayMove,
@@ -19,7 +19,7 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { Chapter } from '@/models';
-import { SortableChapterItem } from './SortableChapterItem';
+import { SortableChapterItem } from '@/components';
 
 interface SortableChapterListProps {
   chapters: Chapter[];
@@ -60,21 +60,21 @@ export const SortableChapterList: React.FC<SortableChapterListProps> = ({
   // Handle drag end to reorder chapters
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
-    
+
     if (over && active.id !== over.id) {
       const oldIndex = chapters.findIndex(chapter => chapter.id === active.id);
       const newIndex = chapters.findIndex(chapter => chapter.id === over.id);
-      
+
       // Use arrayMove utility from dnd-kit to reorder the array
       const newChapters = arrayMove(chapters, oldIndex, newIndex);
-      
+
       // Call the callback with the reordered chapter IDs
       onChaptersReorder(newChapters.map(chapter => chapter.id));
     }
   };
 
   return (
-    <Box 
+    <Box
       pl={{ base: 1, md: 3 }}
       mt={{ base: 2, md: 3 }}
       pt={1}
@@ -83,11 +83,7 @@ export const SortableChapterList: React.FC<SortableChapterListProps> = ({
       position="relative"
       width="100%"
     >
-      <DndContext
-        sensors={sensors}
-        collisionDetection={closestCenter}
-        onDragEnd={handleDragEnd}
-      >
+      <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
         <SortableContext
           items={chapters.map(chapter => chapter.id)}
           strategy={verticalListSortingStrategy}
@@ -110,4 +106,4 @@ export const SortableChapterList: React.FC<SortableChapterListProps> = ({
       </DndContext>
     </Box>
   );
-}; 
+};
