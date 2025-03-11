@@ -73,7 +73,10 @@
     },
     "tooltips": {
       "newChapter": "Nouveau Chapitre",
-      "addChapter": "Ajouter un Chapitre"
+      "addChapter": "Ajouter un Chapitre",
+      "fullscreen": "Passer en mode plein écran",
+      "exitFullscreen": "Quitter le mode plein écran",
+      "settings": "Paramètres du chapitre"
     },
     "actions": {
       "createBook": "Créer un Livre",

@@ -73,7 +73,10 @@
     },
     "tooltips": {
       "newChapter": "Uusi Luku",
-      "addChapter": "Lisää Luku"
+      "addChapter": "Lisää Luku",
+      "fullscreen": "Siirry koko näytön tilaan",
+      "exitFullscreen": "Poistu koko näytön tilasta",
+      "settings": "Luvun asetukset"
     },
     "actions": {
       "createBook": "Luo Kirja",

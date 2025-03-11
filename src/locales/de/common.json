@@ -73,7 +73,10 @@
     },
     "tooltips": {
       "newChapter": "Neues Kapitel",
-      "addChapter": "Kapitel Hinzufügen"
+      "addChapter": "Kapitel Hinzufügen",
+      "fullscreen": "Vollbildmodus aktivieren",
+      "exitFullscreen": "Vollbildmodus beenden",
+      "settings": "Kapiteleinstellungen"
     },
     "actions": {
       "createBook": "Buch Erstellen",

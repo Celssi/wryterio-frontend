@@ -1,11 +1,12 @@
 'use client';
 
 import { Box, Button as ChakraButton, Flex, Text } from '@chakra-ui/react';
-import { FileText, Settings, X } from 'lucide-react';
+import { FileText, Settings, X, Maximize2, Minimize2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { Chapter } from '@/models/content';
 import { useState } from 'react';
+import { useLocalization } from '@/hooks/useLocalization';
 
 interface EditorTabsProps {
   openChapters: Chapter[];
@@ -15,6 +16,8 @@ interface EditorTabsProps {
   onChapterTitleUpdate?: (title: string) => void;
   showSettingsBar?: boolean;
   setShowSettingsBar?: (show: boolean) => void;
+  isFullscreen?: boolean;
+  onFullscreenToggle?: () => void;
 }
 
 export const EditorTabs = observer(
@@ -25,11 +28,14 @@ export const EditorTabs = observer(
     onCloseTab,
     showSettingsBar = false,
     setShowSettingsBar,
+    isFullscreen = false,
+    onFullscreenToggle,
   }: EditorTabsProps) => {
     const { colors } = useThemeValues();
     const { colorMode } = useColorMode();
     const isDark = colorMode === 'dark';
     const [localShowEditBar, setLocalShowEditBar] = useState(false);
+    const { t } = useLocalization();
 
     // Use external state if provided, otherwise use local state
     const isEditBarVisible = showSettingsBar !== undefined ? showSettingsBar : localShowEditBar;
@@ -136,21 +142,40 @@ export const EditorTabs = observer(
           </Flex>
 
           {currentChapter && (
-            <ChakraButton
-              aria-label="Chapter settings"
-              size="sm"
-              variant="ghost"
-              mr={2}
-              alignSelf="center"
-              onClick={e => toggleEditBar(e as unknown as MouseEvent)}
-              borderRadius="full"
-              p={2}
-              _hover={{
-                bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
-              }}
-            >
-              <Settings size={16} />
-            </ChakraButton>
+            <Flex>
+              <ChakraButton
+                aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+                size="sm"
+                variant="ghost"
+                mr={2}
+                alignSelf="center"
+                onClick={onFullscreenToggle}
+                borderRadius="full"
+                p={2}
+                _hover={{
+                  bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
+                }}
+                title={isFullscreen ? t('editor.tooltips.exitFullscreen') : t('editor.tooltips.fullscreen')}
+              >
+                {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
+              </ChakraButton>
+              <ChakraButton
+                aria-label="Chapter settings"
+                size="sm"
+                variant="ghost"
+                mr={2}
+                alignSelf="center"
+                onClick={e => toggleEditBar(e as unknown as MouseEvent)}
+                borderRadius="full"
+                p={2}
+                _hover={{
+                  bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
+                }}
+                title={t('editor.tooltips.settings')}
+              >
+                <Settings size={16} />
+              </ChakraButton>
+            </Flex>
           )}
         </Flex>
       </Box>
