@@ -1,7 +1,6 @@
-import { Box, Text } from '@chakra-ui/react';
-
 import { useLocalization } from '@/hooks/useLocalization';
-import { textService } from '@/services';
+import { textService, TranslationFunction } from '@/services';
+import { Box, Text } from '@chakra-ui/react';
 
 interface WordCountIndicatorProps {
   currentWordCount: number;
@@ -35,7 +34,11 @@ export const WordCountIndicator = ({
   const statusColor = textService.getWordCountStatusColor(currentWordCount, targetWordCount);
 
   // Get status message using the TextService
-  const statusMessage = textService.getWordCountStatusMessage(currentWordCount, targetWordCount, t);
+  const statusMessage = textService.getWordCountStatusMessage(
+    currentWordCount,
+    targetWordCount,
+    t as TranslationFunction
+  );
 
   return (
     <Box
