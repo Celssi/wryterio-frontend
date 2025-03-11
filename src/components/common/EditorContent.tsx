@@ -7,16 +7,16 @@ import {
   Text,
   Textarea,
   useBreakpointValue,
+  IconButton,
 } from '@chakra-ui/react';
 import { useColorMode, useThemeValues } from '@/components/ui/color-mode';
-import { BookOpen, FileText, Plus } from 'lucide-react';
+import { BookOpen, FileText, Plus, X } from 'lucide-react';
 import { ReactNode } from 'react';
 import { observer } from 'mobx-react-lite';
 import { useBookStore } from '@/stores';
 import { useLocalization } from '@/hooks/useLocalization';
 import { useAlert } from '@/components/ui/alert';
 
-// Reusable styled components
 const EmptyStateContainer = (props: BoxProps) => {
   const { colors, elementStyles } = useThemeValues();
 
@@ -78,9 +78,8 @@ const GradientTitle = ({ children }: { children: ReactNode }) => {
 };
 
 export const EditorContent = observer(({ ...props }: BoxProps) => {
-  // Use the bookStore directly
   const bookStore = useBookStore();
-  const { currentBook, currentChapter } = bookStore;
+  const { currentBook, currentChapter, openChapters } = bookStore;
 
   const { showAlert } = useAlert();
   const { colors, elementStyles } = useThemeValues();
@@ -101,7 +100,6 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
     }
   };
 
-  // Handle chapter content update
   const handleChapterContentUpdate = (content: string) => {
     if (currentChapter) {
       bookStore.updateChapterContent(currentChapter.id, content);
@@ -116,7 +114,6 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
     showAlert(message, type, title);
   };
 
-  // Create new chapter
   const createNewChapter = () => {
     bookStore.addChapter(
       `${t('editor.newChapter')} ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`
@@ -126,8 +123,18 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
     showToast(toastData.title, toastData.message, 'success');
   };
 
+  // Handle changing tabs
+  const handleTabChange = (chapterId: string) => {
+    bookStore.selectChapter(chapterId);
+  };
+
+  // Handle closing a tab
+  const handleCloseTab = (e: React.MouseEvent, chapterId: string) => {
+    e.stopPropagation(); // Prevent tab selection when clicking the close button
+    bookStore.closeChapter(chapterId);
+  };
+
   if (!currentBook) {
-    // Render empty state when no book is selected
     return (
       <EmptyStateContainer {...props}>
         <Box textAlign="center">
@@ -230,131 +237,224 @@ export const EditorContent = observer(({ ...props }: BoxProps) => {
       </Flex>
 
       {/* Content editor */}
-      <Box overflow="auto" p={{ base: 0, md: 2 }} flex={1} h="calc(100% - 72px)">
-        {currentChapter ? (
-          <Box
-            flex={1}
-            overflow="hidden"
-            position="relative"
-            display="flex"
-            flexDirection="column"
-            h="100%"
-          >
-            <Box
-              p={{ base: 2, md: 5 }}
+      <Box overflow="auto" flex={1} h="calc(100% - 72px)">
+        {openChapters.length > 0 ? (
+          <Flex direction="column" h="100%">
+            {/* Custom Tabs */}
+            <Flex 
+              overflowX="auto" 
+              overflowY="hidden" 
+              whiteSpace="nowrap"
+              bg={colors.subHeaderBg}
               borderBottom="1px"
               borderColor={colors.borderColor}
-              borderRadius="sm"
-              bg={colors.subHeaderBg}
-              position="relative"
-              zIndex="3"
+              css={{
+                '&::-webkit-scrollbar': {
+                  width: '8px',
+                  height: '8px',
+                  background: 'transparent',
+                },
+                '&::-webkit-scrollbar-thumb': {
+                  background: isDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.2)',
+                  borderRadius: 'full',
+                },
+              }}
             >
-              <Flex align="center" gap={0}>
-                <Box display="inline-flex" alignItems="center" p={{ base: 1, md: 2 }}>
-                  <FileText size={18} color={colors.iconColor} />
-                </Box>
-                <Input
-                  value={currentChapter.title}
-                  onChange={e => handleChapterTitleUpdate(e.target.value)}
-                  placeholder={t('editor.placeholders.chapterTitle')}
-                  fontWeight="semibold"
-                  fontSize="md"
-                  w="full"
-                  p={{ base: 1, md: 2.5 }}
-                  pl={{ base: 1.5, md: 3 }}
-                  border="1px"
-                  borderColor={colors.inputBorderColor}
-                  _hover={{ bg: colors.textareaHoverBg }}
-                  _focus={{
-                    boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)',
-                    bg: colors.textareaHoverBg,
-                    borderColor: colors.inputFocusBorderColor,
+              {openChapters.map(chapter => (
+                <Flex 
+                  key={chapter.id}
+                  direction="row"
+                  align="center"
+                  py={3}
+                  px={4}
+                  cursor="pointer"
+                  onClick={() => handleTabChange(chapter.id)}
+                  fontWeight="medium"
+                  fontSize="sm"
+                  color={currentChapter?.id === chapter.id 
+                    ? (isDark ? 'teal.200' : 'teal.600')
+                    : colors.textColor
+                  }
+                  borderBottomWidth="2px"
+                  borderBottomColor={currentChapter?.id === chapter.id 
+                    ? (isDark ? 'teal.200' : 'teal.500')
+                    : 'transparent'
+                  }
+                  bg={currentChapter?.id === chapter.id 
+                    ? (isDark ? 'rgba(45, 212, 191, 0.1)' : 'rgba(45, 212, 191, 0.08)')
+                    : 'transparent'
+                  }
+                  transition="all 0.2s"
+                  _hover={{
+                    color: isDark ? 'teal.200' : 'teal.600',
                   }}
-                  borderRadius="md"
-                  color={colors.headingColor}
-                  textOverflow="ellipsis"
-                  whiteSpace="nowrap"
-                />
-              </Flex>
-            </Box>
-
-            <Box
-              flex={1}
-              overflowY="auto"
-              p={0}
-              bg={colors.editorBgColor}
-              position="relative"
-              display="flex"
-              flexDirection="column"
-              alignItems="center"
-              backgroundImage={elementStyles.editorGradient}
-              h="calc(100% - 84px)"
-            >
-              <Box
-                maxW="800px"
-                w="100%"
-                h="100%"
-                mx="auto"
-                position="relative"
-                display="flex"
-                flexDirection="column"
-                pt={8}
-                pb={10}
-                px={4}
-              >
-                <Box
-                  bg={isDark ? 'rgba(15, 23, 30, 0.7)' : 'rgba(255, 255, 255, 0.9)'}
-                  borderWidth="1px"
-                  borderColor={colors.inputBorderColor}
-                  borderRadius="md"
-                  h="100%"
-                  position="relative"
-                  boxShadow={elementStyles.editorShadow}
-                  overflow="hidden"
-                  display="flex"
-                  flexDirection="column"
-                  _before={{
-                    content: '""',
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    height: '8px',
-                    bgGradient: isDark
-                      ? 'linear(to-r, rgba(45, 55, 72, 0.3), rgba(45, 55, 72, 0.2), rgba(45, 55, 72, 0.3))'
-                      : 'linear(to-r, rgba(226, 232, 240, 0.5), rgba(203, 213, 224, 0.3), rgba(226, 232, 240, 0.5))',
-                  }}
+                  role="tab"
+                  aria-selected={currentChapter?.id === chapter.id}
                 >
-                  <Textarea
-                    value={currentChapter.content}
-                    onChange={e => handleChapterContentUpdate(e.target.value)}
-                    placeholder={t('editor.placeholders.chapterContent')}
-                    size="lg"
-                    resize="none"
-                    border="none"
-                    h="100%"
-                    fontSize="md"
-                    lineHeight="1.6rem"
-                    p={8}
-                    _focus={{ boxShadow: 'none' }}
-                    bg="transparent"
-                    borderRadius="md"
-                    color={isDark ? colors.textColor : 'gray.800'}
-                    fontFamily="Georgia, serif"
-                    letterSpacing="0.01em"
-                    background={
-                      isDark
-                        ? 'linear-gradient(transparent 98%, rgba(255, 255, 255, 0.08) 100%)'
-                        : 'linear-gradient(transparent 98%, rgba(0, 0, 0, 0.05) 100%)'
-                    }
-                    _placeholder={{
-                      color: isDark ? 'gray.500' : 'gray.400',
+                  <FileText size={14} />
+                  <Text maxW="160px" overflow="hidden" textOverflow="ellipsis" ml={2}>
+                    {chapter.title}
+                  </Text>
+                  <ChakraButton
+                    aria-label="Close tab"
+                    size="xs"
+                    variant="ghost"
+                    ml={1}
+                    onClick={(e) => handleCloseTab(e, chapter.id)}
+                    borderRadius="full"
+                    minW="auto"
+                    p={1}
+                    _hover={{
+                      bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
                     }}
-                  />
+                  >
+                    <X size={14} />
+                  </ChakraButton>
+                </Flex>
+              ))}
+            </Flex>
+
+            {/* Tab content */}
+            <Flex flex={1} direction="column" overflow="hidden">
+              {openChapters.map(chapter => (
+                <Box 
+                  key={chapter.id} 
+                  h="100%" 
+                  p={0} 
+                  display={currentChapter?.id === chapter.id ? "flex" : "none"}
+                  flexDirection="column"
+                  flex={1}
+                >
+                  <Box
+                    p={{ base: 2, md: 5 }}
+                    borderBottom="1px"
+                    borderColor={colors.borderColor}
+                    borderRadius="sm"
+                    bg={colors.subHeaderBg}
+                    position="relative"
+                    zIndex="3"
+                  >
+                    <Flex align="center" gap={0}>
+                      <Box display="inline-flex" alignItems="center" p={{ base: 1, md: 2 }}>
+                        <FileText size={18} color={colors.iconColor} />
+                      </Box>
+                      <Input
+                        value={chapter.title}
+                        onChange={e => {
+                          if (chapter.id === currentChapter?.id) {
+                            handleChapterTitleUpdate(e.target.value);
+                          } else {
+                            bookStore.updateChapterTitle(chapter.id, e.target.value);
+                          }
+                        }}
+                        placeholder={t('editor.placeholders.chapterTitle')}
+                        fontWeight="semibold"
+                        fontSize="md"
+                        w="full"
+                        p={{ base: 1, md: 2.5 }}
+                        pl={{ base: 1.5, md: 3 }}
+                        border="1px"
+                        borderColor={colors.inputBorderColor}
+                        _hover={{ bg: colors.textareaHoverBg }}
+                        _focus={{
+                          boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)',
+                          bg: colors.textareaHoverBg,
+                          borderColor: colors.inputFocusBorderColor,
+                        }}
+                        borderRadius="md"
+                        color={colors.headingColor}
+                        textOverflow="ellipsis"
+                        whiteSpace="nowrap"
+                      />
+                    </Flex>
+                  </Box>
+
+                  <Box
+                    flex={1}
+                    overflowY="auto"
+                    p={0}
+                    bg={colors.editorBgColor}
+                    position="relative"
+                    display="flex"
+                    flexDirection="column"
+                    alignItems="center"
+                    backgroundImage={elementStyles.editorGradient}
+                    h="calc(100% - 84px)"
+                  >
+                    <Box
+                      maxW="800px"
+                      w="100%"
+                      h="100%"
+                      mx="auto"
+                      position="relative"
+                      display="flex"
+                      flexDirection="column"
+                      pt={8}
+                      pb={10}
+                      px={4}
+                    >
+                      <Box
+                        bg={isDark ? 'rgba(15, 23, 30, 0.7)' : 'rgba(255, 255, 255, 0.9)'}
+                        borderWidth="1px"
+                        borderColor={colors.inputBorderColor}
+                        borderRadius="md"
+                        h="100%"
+                        position="relative"
+                        boxShadow={elementStyles.editorShadow}
+                        overflow="hidden"
+                        display="flex"
+                        flexDirection="column"
+                        _before={{
+                          content: '""',
+                          position: 'absolute',
+                          top: 0,
+                          left: 0,
+                          right: 0,
+                          height: '8px',
+                          bgGradient: isDark
+                            ? 'linear(to-r, rgba(45, 55, 72, 0.3), rgba(45, 55, 72, 0.2), rgba(45, 55, 72, 0.3))'
+                            : 'linear(to-r, rgba(226, 232, 240, 0.5), rgba(203, 213, 224, 0.3), rgba(226, 232, 240, 0.5))',
+                        }}
+                      >
+                        <Textarea
+                          value={chapter.content}
+                          onChange={e => {
+                            if (chapter.id === currentChapter?.id) {
+                              handleChapterContentUpdate(e.target.value);
+                            } else {
+                              bookStore.updateChapterContent(chapter.id, e.target.value);
+                            }
+                          }}
+                          placeholder={t('editor.placeholders.chapterContent')}
+                          size="lg"
+                          resize="none"
+                          border="none"
+                          h="100%"
+                          fontSize="md"
+                          lineHeight="1.6rem"
+                          p={8}
+                          _focus={{ boxShadow: 'none' }}
+                          bg="transparent"
+                          borderRadius="md"
+                          color={isDark ? colors.textColor : 'gray.800'}
+                          fontFamily="Georgia, serif"
+                          letterSpacing="0.01em"
+                          background={
+                            isDark
+                              ? 'linear-gradient(transparent 98%, rgba(255, 255, 255, 0.08) 100%)'
+                              : 'linear-gradient(transparent 98%, rgba(0, 0, 0, 0.05) 100%)'
+                          }
+                          _placeholder={{
+                            color: isDark ? 'gray.500' : 'gray.400',
+                          }}
+                        />
+                      </Box>
+                    </Box>
+                  </Box>
                 </Box>
-              </Box>
-            </Box>
-          </Box>
+              ))}
+            </Flex>
+          </Flex>
         ) : (
           <Flex
             justify="center"

@@ -83,7 +83,14 @@ const EditorPage = observer(() => {
   // Load books from localStorage on component mount
   useEffect(() => {
     bookStore.initialize();
-  }, [bookStore]);
+    
+    // Set the current book to be expanded
+    if (bookStore.currentBook) {
+      setExpandedBooks(
+        Object.fromEntries(bookStore.books.map(book => [book.id, book.id === bookStore.currentBook?.id]))
+      );
+    }
+  }, []);  // Empty dependency array since we only want to run this on mount
 
   // Create a new book
   const createNewBook = () => {
