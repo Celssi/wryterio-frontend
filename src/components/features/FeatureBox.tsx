@@ -1,7 +1,6 @@
 import React from 'react';
 import { Box, Flex, Heading, Text } from '@chakra-ui/react';
-import { Icon } from './Icon';
-import { useThemeValues } from '../providers/ColorMode';
+import { useThemeValues, Icon } from '@/components';
 
 interface FeatureBoxProps {
   title: string;

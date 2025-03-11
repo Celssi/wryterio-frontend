@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Box,
   BoxProps,
@@ -11,7 +13,7 @@ import {
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { BookOpen, FileText, Plus } from 'lucide-react';
 import { ReactNode } from 'react';
-import { observer } from 'mobx-react-lite';
+import { observer } from 'mobx-react';
 import { useBookStore } from '@/stores';
 import { useLocalization } from '@/hooks/useLocalization';
 import { useAlert } from '@/components/ui/feedback/Alert';

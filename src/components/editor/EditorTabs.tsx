@@ -1,6 +1,8 @@
+'use client';
+
 import { Button as ChakraButton, Flex, Text } from '@chakra-ui/react';
 import { FileText, X } from 'lucide-react';
-import { observer } from 'mobx-react-lite';
+import { observer } from 'mobx-react';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { Chapter } from '@/models/content';
 

@@ -3,11 +3,8 @@
 import React from 'react';
 import { ChakraProvider, defaultSystem } from '@chakra-ui/react';
 import { ThemeProvider as NextThemeProvider } from 'next-themes';
-import { AlertProvider } from './alert';
-import { WithChildren } from '@/models/common';
-import { StoreProvider } from '../StoreProvider';
-import { LanguageProvider } from './language-provider';
-import { TranslationProvider } from './translation-provider';
+import { WithChildren } from '@/models';
+import { AlertProvider, LanguageProvider, StoreProvider, TranslationProvider } from '@/components';
 
 /**
  * Main application provider component

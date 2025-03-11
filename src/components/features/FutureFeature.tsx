@@ -1,7 +1,7 @@
 import React from 'react';
 import { Box } from '@chakra-ui/react';
 import { BarChart, Cloud, FileText, Settings, Sparkles, Star, Users, Zap } from 'lucide-react';
-import { useThemeValues } from '../providers/ColorMode';
+import { useThemeValues } from '@/components';
 
 interface FutureFeatureProps {
   children: React.ReactNode;

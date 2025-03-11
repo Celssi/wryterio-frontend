@@ -1,3 +1,5 @@
+'use client';
+
 import { createContext, useContext } from 'react';
 import { bookStore, BookStore } from './bookStore';
 import { LanguageStore } from './languageStore';

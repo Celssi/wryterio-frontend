@@ -3,12 +3,11 @@
 import { Flex, Text } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
 import Link from 'next/link';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/color-mode';
 import { BackgroundContainer, ContentContainer, Header } from '@/components/layout';
-import { Button } from '@/components/ui/buttons';
+import { Button, SettingsButtons } from '@/components/ui/buttons';
 import { KeyFeaturesSection } from '@/components/features';
-import { SettingsButtons } from '@/components/ui/buttons/settings-buttons';
 import { useLocalization } from '@/hooks/useLocalization';
+import { useColorMode, useThemeValues } from '@/components';
 
 // Define a single animation to be reused
 const fadeInAnimation = keyframes`
