@@ -6,6 +6,7 @@ import React from 'react';
 
 import { AlertProvider, LanguageProvider, StoreProvider, TranslationProvider } from '@/components';
 import { WithChildren } from '@/models';
+import AnalyticsProvider from '@/components/analytics/AnalyticsProvider';
 
 /**
  * Main application provider component
@@ -16,8 +17,12 @@ import { WithChildren } from '@/models';
  * - MobX store provider for state management
  * - Language provider for internationalization
  * - Translation provider for easy text translation
+ * - Analytics provider for Google Analytics with cookie consent
  */
 export function Provider({ children }: WithChildren) {
+  // Google Analytics measurement ID
+  const gaId = 'G-3ML9R2XN5J';
+
   return (
     <NextThemeProvider
       attribute="class"
@@ -30,7 +35,10 @@ export function Provider({ children }: WithChildren) {
         <StoreProvider>
           <LanguageProvider>
             <TranslationProvider>
-              <AlertProvider>{children}</AlertProvider>
+              <AlertProvider>
+                {children}
+                <AnalyticsProvider gaId={gaId} />
+              </AlertProvider>
             </TranslationProvider>
           </LanguageProvider>
         </StoreProvider>
