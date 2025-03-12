@@ -16,7 +16,8 @@ import {
   signIn, 
   signUp, 
   signOut, 
-  signInWithGoogle 
+  signInWithGoogle,
+  updateUserPassword
 } from '@/services/firebase';
 import { useRouter } from 'next/navigation';
 
@@ -28,6 +29,7 @@ interface AuthContextType {
   register: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   googleLogin: () => Promise<void>;
+  updatePassword: (currentPassword: string, newPassword: string) => Promise<boolean>;
   clearError: () => void;
 }
 
@@ -107,6 +109,23 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
+  const updatePassword = async (currentPassword: string, newPassword: string) => {
+    try {
+      setError(null);
+      setLoading(true);
+      if (!user) {
+        throw new Error('No user logged in');
+      }
+      await updateUserPassword(user, currentPassword, newPassword);
+      return true;
+    } catch (err: Error | unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to update password');
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const clearError = () => {
     setError(null);
   };
@@ -121,6 +140,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         register, 
         logout, 
         googleLogin,
+        updatePassword,
         clearError
       }}
     >

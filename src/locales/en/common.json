@@ -6,7 +6,8 @@
   "nav": {
     "home": "Home",
     "editor": "Editor",
-    "about": "About"
+    "about": "About",
+    "profile": "Profile"
   },
   "languages": {
     "en": "English",
@@ -298,6 +299,36 @@
         "passwordRequiresLowercase": "Password must contain at least one lowercase letter",
         "passwordRequiresNumber": "Password must contain at least one number",
         "passwordRequiresSpecial": "Password must contain at least one special character"
+      }
+    },
+    "profile": {
+      "title": "My Profile",
+      "subtitle": "View and manage your account information",
+      "emailLabel": "Email",
+      "passwordSection": "Change Password",
+      "passwordInfo": "You can change your password here. If you registered with Google, password management is not available.",
+      "currentPasswordLabel": "Current Password",
+      "currentPasswordPlaceholder": "Enter your current password",
+      "newPasswordLabel": "New Password",
+      "newPasswordPlaceholder": "Enter your new password",
+      "confirmPasswordLabel": "Confirm New Password",
+      "confirmPasswordPlaceholder": "Confirm your new password",
+      "updateButton": "Update Password",
+      "updatingButton": "Updating...",
+      "backToEditor": "Back to Editor",
+      "loading": "Loading...",
+      "successMessage": "Password successfully updated",
+      "errors": {
+        "allFieldsRequired": "All fields are required",
+        "passwordsDoNotMatch": "New passwords do not match",
+        "passwordTooShort": "Password must be at least 8 characters long",
+        "passwordRequiresUppercase": "Password must contain at least one uppercase letter",
+        "passwordRequiresLowercase": "Password must contain at least one lowercase letter",
+        "passwordRequiresNumber": "Password must contain at least one number",
+        "passwordRequiresSpecial": "Password must contain at least one special character",
+        "authRequired": "You must be logged in to view this page",
+        "wrongCurrentPassword": "The current password is incorrect",
+        "googleAuth": "You cannot change your password because you signed in with Google"
       }
     }
   }

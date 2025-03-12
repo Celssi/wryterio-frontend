@@ -7,6 +7,7 @@
     "home": "Etusivu",
     "editor": "Editori",
     "about": "Tietoa",
+    "profile": "Profiili",
     "privacyPolicy": "Tietosuojakäytäntö",
     "cookiePolicy": "Evästekäytäntö",
     "cookieSettings": "Evästeasetukset"
@@ -301,6 +302,37 @@
         "passwordRequiresLowercase": "Salasanan on sisällettävä vähintään yksi pieni kirjain",
         "passwordRequiresNumber": "Salasanan on sisällettävä vähintään yksi numero",
         "passwordRequiresSpecial": "Salasanan on sisällettävä vähintään yksi erikoismerkki"
+      }
+    },
+    "profile": {
+      "title": "Oma profiili",
+      "subtitle": "Tarkastele ja hallitse tilitietojasi",
+      "emailLabel": "Sähköposti",
+      "passwordSection": "Vaihda salasana",
+      "passwordInfo": "Voit vaihtaa salasanasi täällä. Jos rekisteröidyit Googlella, salasanan hallinta ei ole käytettävissä.",
+      "currentPasswordLabel": "Nykyinen salasana",
+      "currentPasswordPlaceholder": "Syötä nykyinen salasanasi",
+      "newPasswordLabel": "Uusi salasana",
+      "newPasswordPlaceholder": "Syötä uusi salasanasi",
+      "confirmPasswordLabel": "Vahvista uusi salasana",
+      "confirmPasswordPlaceholder": "Vahvista uusi salasanasi",
+      "updateButton": "Päivitä salasana",
+      "updatingButton": "Päivitetään...",
+      "backToEditor": "Takaisin editoriin",
+      "loading": "Ladataan...",
+      "successMessage": "Salasana päivitetty onnistuneesti",
+      "passwordRequirements": "Salasanan tulee olla vähintään 8 merkkiä pitkä ja sisältää isoja kirjaimia, pieniä kirjaimia, numeroita ja erikoismerkkejä.",
+      "errors": {
+        "allFieldsRequired": "Kaikki kentät ovat pakollisia",
+        "passwordsDoNotMatch": "Uudet salasanat eivät täsmää",
+        "passwordTooShort": "Salasanan on oltava vähintään 8 merkkiä pitkä",
+        "passwordRequiresUppercase": "Salasanan on sisällettävä vähintään yksi iso kirjain",
+        "passwordRequiresLowercase": "Salasanan on sisällettävä vähintään yksi pieni kirjain",
+        "passwordRequiresNumber": "Salasanan on sisällettävä vähintään yksi numero",
+        "passwordRequiresSpecial": "Salasanan on sisällettävä vähintään yksi erikoismerkki",
+        "authRequired": "Sinun täytyy olla kirjautunut sisään nähdäksesi tämän sivun",
+        "wrongCurrentPassword": "Nykyinen salasana on virheellinen",
+        "googleAuth": "Et voi vaihtaa salasanaasi, koska kirjauduit sisään Googlella"
       }
     }
   }

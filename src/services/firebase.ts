@@ -6,6 +6,10 @@ import {
   GoogleAuthProvider,
   signInWithEmailAndPassword,
   signInWithPopup,
+  updatePassword,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
+  User
 } from 'firebase/auth';
 
 const firebaseConfig = {
@@ -62,6 +66,20 @@ export const signInWithGoogle = async () => {
 export const signOut = async () => {
   try {
     await firebaseSignOut(auth);
+  } catch (error) {
+    throw error;
+  }
+};
+
+export const updateUserPassword = async (user: User, currentPassword: string, newPassword: string) => {
+  try {
+    // Re-authenticate user before changing password
+    const credential = EmailAuthProvider.credential(user.email!, currentPassword);
+    await reauthenticateWithCredential(user, credential);
+    
+    // Update the password
+    await updatePassword(user, newPassword);
+    return true;
   } catch (error) {
     throw error;
   }

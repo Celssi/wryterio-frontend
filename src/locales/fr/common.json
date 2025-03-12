@@ -6,7 +6,8 @@
   "nav": {
     "home": "Accueil",
     "editor": "Éditeur",
-    "about": "À propos"
+    "about": "À propos",
+    "profile": "Profil"
   },
   "languages": {
     "en": "Anglais",
@@ -298,6 +299,36 @@
         "passwordRequiresLowercase": "Le mot de passe doit contenir au moins une lettre minuscule",
         "passwordRequiresNumber": "Le mot de passe doit contenir au moins un chiffre",
         "passwordRequiresSpecial": "Le mot de passe doit contenir au moins un caractère spécial"
+      }
+    },
+    "profile": {
+      "title": "Mon Profil",
+      "subtitle": "Consultez et gérez les informations de votre compte",
+      "emailLabel": "Email",
+      "passwordSection": "Changer le mot de passe",
+      "passwordInfo": "Vous pouvez changer votre mot de passe ici. Si vous vous êtes inscrit avec Google, la gestion du mot de passe n'est pas disponible.",
+      "currentPasswordLabel": "Mot de passe actuel",
+      "currentPasswordPlaceholder": "Entrez votre mot de passe actuel",
+      "newPasswordLabel": "Nouveau mot de passe",
+      "newPasswordPlaceholder": "Entrez votre nouveau mot de passe",
+      "confirmPasswordLabel": "Confirmer le nouveau mot de passe",
+      "confirmPasswordPlaceholder": "Confirmez votre nouveau mot de passe",
+      "updateButton": "Mettre à jour le mot de passe",
+      "updatingButton": "Mise à jour...",
+      "backToEditor": "Retour à l'éditeur",
+      "loading": "Chargement...",
+      "successMessage": "Mot de passe mis à jour avec succès",
+      "errors": {
+        "allFieldsRequired": "Tous les champs sont obligatoires",
+        "passwordsDoNotMatch": "Les nouveaux mots de passe ne correspondent pas",
+        "passwordTooShort": "Le mot de passe doit comporter au moins 8 caractères",
+        "passwordRequiresUppercase": "Le mot de passe doit contenir au moins une lettre majuscule",
+        "passwordRequiresLowercase": "Le mot de passe doit contenir au moins une lettre minuscule",
+        "passwordRequiresNumber": "Le mot de passe doit contenir au moins un chiffre",
+        "passwordRequiresSpecial": "Le mot de passe doit contenir au moins un caractère spécial",
+        "authRequired": "Vous devez être connecté pour voir cette page",
+        "wrongCurrentPassword": "Le mot de passe actuel est incorrect",
+        "googleAuth": "Vous ne pouvez pas changer votre mot de passe car vous vous êtes connecté avec Google"
       }
     }
   }

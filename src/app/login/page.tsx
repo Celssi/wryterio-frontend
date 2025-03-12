@@ -15,7 +15,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { user, login, googleLogin, error, clearError, loading } = useAuth();
+  const { user, login, googleLogin, error, clearError } = useAuth();
   const router = useRouter();
   const { colorMode } = useColorMode();
   const { colors, elementStyles } = useThemeValues();
