@@ -245,5 +245,11 @@
         "content": "Si vous avez des questions sur cette Politique de Cookies, veuillez nous contacter."
       }
     }
+  },
+  "footer": {
+    "allRightsReserved": "Tous droits réservés.",
+    "privacyPolicy": "Politique de Confidentialité",
+    "cookiePolicy": "Politique de Cookies",
+    "cookieSettings": "Paramètres des Cookies"
   }
 }

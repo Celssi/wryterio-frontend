@@ -1,10 +1,10 @@
 'use client';
 
 import { useColorMode } from '@/components/ui/providers/ColorMode';
-import { Box, Button, Container, Flex, Heading, Text, VStack } from '@chakra-ui/react';
+import { useLocalization } from '@/hooks/useLocalization';
+import { Box, Button, Container, Flex, Heading, Text } from '@chakra-ui/react';
 import Link from 'next/link';
 import React from 'react';
-import { useLocalization } from '@/hooks/useLocalization';
 
 export default function CookiePolicy() {
   const { colorMode } = useColorMode();

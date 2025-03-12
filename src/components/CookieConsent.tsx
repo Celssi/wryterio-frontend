@@ -5,7 +5,7 @@ import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback, forwardRef, useImperativeHandle } from 'react';
 import { useLocalization } from '@/hooks/useLocalization';
 
 type ConsentStatus = 'pending' | 'accepted' | 'rejected';
@@ -35,18 +35,43 @@ export function setViewingPolicyPage(isViewing: boolean): void {
   }
 }
 
+// Open the cookie settings dialog by resetting status to pending
+export function openCookieSettings(): void {
+  if (typeof window === 'undefined') return;
+  // Don't fully remove consent - just set it to pending to reshow dialog
+  localStorage.setItem('cookie-consent-reopened', 'true');
+  localStorage.setItem('consent-shown', 'true');
+}
+
+export interface CookieConsentRef {
+  openSettings: () => void;
+}
+
 interface CookieConsentProps {
   onAccept: () => void;
   onReject: () => void;
 }
 
-export default function CookieConsent({ onAccept, onReject }: CookieConsentProps) {
+const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, ref) => {
+  const { onAccept, onReject } = props;
   const [visible, setVisible] = useState(false);
   const pathname = usePathname();
   const { colorMode } = useColorMode();
   const { t } = useLocalization();
   const isPolicyPage = pathname === '/privacy-policy' || pathname === '/cookie-policy';
   const [navigatedFromConsent, setNavigatedFromConsent] = useState(false);
+
+  // Callback to reopen the cookie settings dialog
+  const handleOpenSettings = useCallback(() => {
+    openCookieSettings();
+    setVisible(true);
+  }, []);
+
+  // Expose the openSettings method to parent components
+  // This allows external components to trigger the cookie settings dialog
+  useImperativeHandle(ref, () => ({
+    openSettings: handleOpenSettings,
+  }));
 
   // Listen for popstate events (browser back/forward button)
   useEffect(() => {
@@ -84,6 +109,14 @@ export default function CookieConsent({ onAccept, onReject }: CookieConsentProps
   useEffect(() => {
     // Check if consent already given
     const status = getCookieConsentStatus();
+    const reopened = localStorage.getItem('cookie-consent-reopened') === 'true';
+
+    // If the settings were manually reopened, show the dialog
+    if (reopened) {
+      setVisible(true);
+      localStorage.removeItem('cookie-consent-reopened');
+      return;
+    }
 
     if (status === 'pending') {
       // Check if we've seen the consent before
@@ -242,4 +275,8 @@ export default function CookieConsent({ onAccept, onReject }: CookieConsentProps
       </Flex>
     </Box>
   );
-}
+});
+
+CookieConsent.displayName = 'CookieConsent';
+
+export default CookieConsent;

@@ -245,5 +245,11 @@
         "content": "Jos sinulla on kysyttävää tästä evästekäytännöstä, ota meihin yhteyttä."
       }
     }
+  },
+  "footer": {
+    "allRightsReserved": "Kaikki oikeudet pidätetään.",
+    "privacyPolicy": "Tietosuojakäytäntö",
+    "cookiePolicy": "Evästekäytäntö",
+    "cookieSettings": "Evästeasetukset"
   }
 }
