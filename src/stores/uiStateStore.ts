@@ -1,4 +1,4 @@
-import { makeAutoObservable } from 'mobx';
+import { makeAutoObservable, runInAction } from 'mobx';
 
 /**
  * Store for managing general UI state
@@ -15,13 +15,18 @@ export class UIStateStore {
    * Set expanded state for a book
    */
   setBookExpanded(bookId: string, isExpanded: boolean): void {
-    this.expandedBookIds[bookId] = isExpanded;
+    runInAction(() => {
+      this.expandedBookIds = {
+        ...this.expandedBookIds,
+        [bookId]: isExpanded
+      };
+    });
   }
 
   /**
    * Check if a book is expanded
    */
   isBookExpanded(bookId: string): boolean {
-    return this.expandedBookIds[bookId];
+    return Boolean(this.expandedBookIds[bookId]);
   }
 }

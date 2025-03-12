@@ -1,10 +1,10 @@
 'use client';
 
+import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { BookMarked, ChevronRight, Trash2 } from 'lucide-react';
+import { observer } from 'mobx-react-lite';
 import { ReactNode } from 'react';
-
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 
 export interface BookItemProps {
   id: string;
@@ -17,7 +17,7 @@ export interface BookItemProps {
   children?: ReactNode;
 }
 
-export const BookItem = ({
+export const BookItem = observer(({
   id,
   title,
   isActive,
@@ -172,4 +172,4 @@ export const BookItem = ({
       )}
     </Box>
   );
-};
+});

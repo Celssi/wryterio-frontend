@@ -101,26 +101,28 @@ const EditorPage = observer(() => {
     // If the book is already expanded, collapse it
     // If not, collapse all others and expand this one
     const isCurrentlyExpanded = uiStateStore.isBookExpanded(bookId);
+    
+    // Simply toggle the expansion state without additional logic
+    uiStateStore.setBookExpanded(bookId, !isCurrentlyExpanded);
+  };
 
-    if (isCurrentlyExpanded) {
-      // If clicking on an expanded book, collapse it
-      uiStateStore.setBookExpanded(bookId, false);
+  const switchBook = (bookId: string) => {
+    // Check if we're selecting the already selected book
+    const isReselecting = bookId === currentBook?.id;
+    
+    // Use BookOperationsService to select the book
+    bookOperationsService.selectBook(bookId);
+
+    if (isReselecting) {
+      // If re-selecting the same book, toggle its expansion state
+      const isCurrentlyExpanded = uiStateStore.isBookExpanded(bookId);
+      uiStateStore.setBookExpanded(bookId, !isCurrentlyExpanded);
     } else {
-      // Collapse all books and expand only the clicked one
+      // When selecting a different book, expand it and collapse others
       books.forEach(book => {
         uiStateStore.setBookExpanded(book.id, book.id === bookId);
       });
     }
-  };
-
-  const switchBook = (bookId: string) => {
-    // Use BookOperationsService
-    bookOperationsService.selectBook(bookId);
-
-    // Always expand the selected book and collapse others
-    books.forEach(book => {
-      uiStateStore.setBookExpanded(book.id, book.id === bookId);
-    });
   };
 
   const switchChapter = (chapterId: string) => {
