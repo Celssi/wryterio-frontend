@@ -4,7 +4,7 @@ import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { FileText, GripVertical, Trash2 } from 'lucide-react';
-import React from 'react';
+import React, { useState } from 'react';
 
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { countWords, getWordCountStatusColor } from '@/utils/textUtils';
@@ -15,7 +15,7 @@ export interface SortableChapterItemProps {
   isActive: boolean;
   content?: string;
   targetWordCount?: string | number;
-  onSelect: (id: string) => void;
+  onSelect: (id: string) => Promise<void>;
   onDelete?: (id: string) => void;
 }
 
@@ -30,6 +30,7 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
 }) => {
   const { colors } = useThemeValues();
   const { colorMode } = useColorMode();
+  const [isSelecting, setIsSelecting] = useState(false);
 
   // Use the useSortable hook from dnd-kit to make the item draggable
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
@@ -73,6 +74,16 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
     return defaultColor;
   };
 
+  const handleSelect = async () => {
+    if (isSelecting) return;
+    setIsSelecting(true);
+    try {
+      await onSelect(id);
+    } finally {
+      setIsSelecting(false);
+    }
+  };
+
   return (
     <Flex
       ref={setNodeRef}
@@ -114,7 +125,7 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
       <Button
         variant={isActive ? 'solid' : 'ghost'}
         justifyContent="flex-start"
-        onClick={() => onSelect(id)}
+        onClick={handleSelect}
         role="group"
         size="sm"
         py={{ base: 1.5, md: 2 }}
@@ -144,6 +155,7 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
         overflow="hidden"
         transition="all 0.2s"
         textAlign="left"
+        disabled={isSelecting}
       >
         <Flex align="center" width="100%">
           {isActive && (

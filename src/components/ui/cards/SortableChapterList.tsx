@@ -25,9 +25,9 @@ import { Chapter } from '@/models';
 interface SortableChapterListProps {
   chapters: Chapter[];
   currentChapterId: string | null;
-  onChapterSelect: (id: string) => void;
+  onChapterSelect: (id: string) => Promise<void>;
   onChapterDelete?: (id: string) => void;
-  onChaptersReorder: (reorderedChapterIds: string[]) => void;
+  onChaptersReorder: (reorderedChapterIds: string[]) => Promise<void>;
 }
 
 export const SortableChapterList: React.FC<SortableChapterListProps> = ({
@@ -59,7 +59,7 @@ export const SortableChapterList: React.FC<SortableChapterListProps> = ({
   );
 
   // Handle drag end to reorder chapters
-  const handleDragEnd = (event: DragEndEvent) => {
+  const handleDragEnd = async (event: DragEndEvent) => {
     const { active, over } = event;
 
     if (over && active.id !== over.id) {
@@ -70,7 +70,7 @@ export const SortableChapterList: React.FC<SortableChapterListProps> = ({
       const newChapters = arrayMove(chapters, oldIndex, newIndex);
 
       // Call the callback with the reordered chapter IDs
-      onChaptersReorder(newChapters.map(chapter => chapter.id));
+      await onChaptersReorder(newChapters.map(chapter => chapter.id));
     }
   };
 

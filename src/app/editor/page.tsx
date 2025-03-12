@@ -4,6 +4,7 @@ import { BookList, CreateBookButton, EditorContent, SidebarHeader } from '@/comp
 import { Sidebar } from '@/components/layout';
 import { ConfirmationDialog } from '@/components/ui/feedback';
 import { useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useAuth } from '@/contexts/AuthContext';
 import { useLocalization } from '@/hooks/useLocalization';
 import { Book, Chapter } from '@/models';
 import { bookOperationsService, dialogService, TranslationFunction } from '@/services';
@@ -36,6 +37,8 @@ const EditorPage = observer(() => {
 
   const cancelRef = useRef<HTMLButtonElement>(null) as RefObject<HTMLButtonElement>;
 
+  const { loading: authLoading } = useAuth();
+
   const handleFullscreenChange = (fullscreenState: boolean) => {
     editorStateStore.setFullscreen(fullscreenState);
     if (fullscreenState) {
@@ -43,44 +46,51 @@ const EditorPage = observer(() => {
     }
   };
 
-  const handleDeleteChapter = () => {
+  const handleDeleteChapter = async () => {
     const chapter = dialogService.getDialogData<Chapter>('deleteChapter');
     if (!chapter) return;
 
     // Use BookOperationsService
-    bookOperationsService.deleteChapterWithToast(chapter.id, t as TranslationFunction);
+    await bookOperationsService.deleteChapterWithToast(chapter.id, t as TranslationFunction);
     dialogService.closeDialog('deleteChapter');
   };
 
-  const createNewChapter = (bookId: string) => {
+  const createNewChapter = async (bookId: string) => {
     if (currentBook?.id !== bookId) {
-      bookStore.selectBook(bookId);
+      await bookStore.selectBook(bookId);
     }
 
     // Use BookOperationsService
     const chapterTitle = `${t('editor.newChapter')} ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`;
-    bookOperationsService.addChapterWithToast(chapterTitle, t as TranslationFunction);
+    await bookOperationsService.addChapterWithToast(chapterTitle, t as TranslationFunction);
     editorStateStore.closeSidebarOnMobile();
   };
 
-  // Load books from localStorage on component mount
+  // Load books from Firestore or localStorage on component mount
   useEffect(() => {
-    bookStore.initialize();
+    const initializeBooks = async () => {
+      await bookStore.initialize();
 
-    // Set the current book to be expanded
-    if (bookStore.currentBook) {
-      const expandedState = Object.fromEntries(
-        bookStore.books.map(book => [book.id, book.id === bookStore.currentBook?.id])
-      );
-      Object.entries(expandedState).forEach(([bookId, isExpanded]) => {
-        uiStateStore.setBookExpanded(bookId, isExpanded);
-      });
+      // Set the current book to be expanded
+      if (bookStore.currentBook) {
+        const expandedState = Object.fromEntries(
+          bookStore.books.map(book => [book.id, book.id === bookStore.currentBook?.id])
+        );
+        Object.entries(expandedState).forEach(([bookId, isExpanded]) => {
+          uiStateStore.setBookExpanded(bookId, isExpanded);
+        });
+      }
+    };
+
+    // Only initialize after auth state is determined
+    if (!authLoading) {
+      initializeBooks();
     }
-  }, [bookStore, uiStateStore]); // Dependencies updated
+  }, [bookStore, uiStateStore, authLoading]); // Added authLoading as dependency
 
   // Create a new book - use BookOperationsService
-  const createNewBook = () => {
-    bookOperationsService.createBookWithToast(
+  const createNewBook = async () => {
+    await bookOperationsService.createBookWithToast(
       t('editor.placeholders.bookTitle'),
       `${t('editor.newChapter')} 1`,
       t as TranslationFunction
@@ -101,17 +111,17 @@ const EditorPage = observer(() => {
     // If the book is already expanded, collapse it
     // If not, collapse all others and expand this one
     const isCurrentlyExpanded = uiStateStore.isBookExpanded(bookId);
-    
+
     // Simply toggle the expansion state without additional logic
     uiStateStore.setBookExpanded(bookId, !isCurrentlyExpanded);
   };
 
-  const switchBook = (bookId: string) => {
+  const switchBook = async (bookId: string) => {
     // Check if we're selecting the already selected book
     const isReselecting = bookId === currentBook?.id;
-    
+
     // Use BookOperationsService to select the book
-    bookOperationsService.selectBook(bookId);
+    await bookOperationsService.selectBook(bookId);
 
     if (isReselecting) {
       // If re-selecting the same book, toggle its expansion state
@@ -125,18 +135,18 @@ const EditorPage = observer(() => {
     }
   };
 
-  const switchChapter = (chapterId: string) => {
+  const switchChapter = async (chapterId: string) => {
     if (!currentBook) return;
-    bookStore.selectChapter(chapterId);
+    await bookStore.selectChapter(chapterId);
     editorStateStore.closeSidebarOnMobile();
   };
 
-  const handleDeleteBook = () => {
+  const handleDeleteBook = async () => {
     const book = dialogService.getDialogData<Book>('deleteBook');
     if (!book) return;
 
     // Use BookOperationsService
-    bookOperationsService.deleteBookWithToast(book.id, t as TranslationFunction);
+    await bookOperationsService.deleteBookWithToast(book.id, t as TranslationFunction);
     dialogService.closeDialog('deleteBook');
   };
 

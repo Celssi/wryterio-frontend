@@ -34,9 +34,9 @@ export class BookOperationsService {
    * @param t Translation function
    * @returns The newly created book
    */
-  createBookWithToast(bookTitle: string, chapterTitle: string, t: TranslationFunction): Book {
-    const newBook = bookStore.createBook(bookTitle);
-    bookStore.addChapter(chapterTitle);
+  async createBookWithToast(bookTitle: string, chapterTitle: string, t: TranslationFunction): Promise<Book> {
+    const newBook = await bookStore.createBook(bookTitle);
+    await bookStore.addChapter(chapterTitle);
 
     this.showToastNotification('editor.toasts.bookCreated', t);
 
@@ -49,10 +49,10 @@ export class BookOperationsService {
    * @param chapterTitle The title for the new chapter
    * @param t Translation function
    */
-  addChapterWithToast(chapterTitle: string, t: TranslationFunction): void {
+  async addChapterWithToast(chapterTitle: string, t: TranslationFunction): Promise<void> {
     if (!bookStore.currentBook) return;
 
-    bookStore.addChapter(chapterTitle);
+    await bookStore.addChapter(chapterTitle);
 
     this.showToastNotification('editor.toasts.chapterCreated', t);
   }
@@ -63,11 +63,11 @@ export class BookOperationsService {
    * @param bookId The ID of the book to delete
    * @param t Translation function
    */
-  deleteBookWithToast(bookId: string, t: TranslationFunction): void {
+  async deleteBookWithToast(bookId: string, t: TranslationFunction): Promise<void> {
     const bookExists = bookStore.books.some(book => book.id === bookId);
     if (!bookExists) return;
 
-    bookStore.deleteBook(bookId);
+    await bookStore.deleteBook(bookId);
 
     this.showToastNotification('editor.toasts.bookDeleted', t);
   }
@@ -78,13 +78,13 @@ export class BookOperationsService {
    * @param chapterId The ID of the chapter to delete
    * @param t Translation function
    */
-  deleteChapterWithToast(chapterId: string, t: TranslationFunction): void {
+  async deleteChapterWithToast(chapterId: string, t: TranslationFunction): Promise<void> {
     if (!bookStore.currentBook) return;
 
     const chapterExists = bookStore.currentBook.chapters.some(chapter => chapter.id === chapterId);
     if (!chapterExists) return;
 
-    bookStore.deleteChapter(chapterId);
+    await bookStore.deleteChapter(chapterId);
 
     this.showToastNotification('editor.toasts.chapterDeleted', t);
   }
@@ -95,11 +95,11 @@ export class BookOperationsService {
    * @param bookId The ID of the book to select
    * @param chapterId Optional ID of a chapter to select
    */
-  selectBook(bookId: string, chapterId?: string): void {
-    bookStore.selectBook(bookId);
+  async selectBook(bookId: string, chapterId?: string): Promise<void> {
+    await bookStore.selectBook(bookId);
 
     if (chapterId) {
-      bookStore.selectChapter(chapterId);
+      await bookStore.selectChapter(chapterId);
     }
   }
 }

@@ -1,16 +1,17 @@
 import { FirebaseApp, getApps, initializeApp } from 'firebase/app';
 import {
   createUserWithEmailAndPassword,
+  EmailAuthProvider,
   signOut as firebaseSignOut,
   getAuth,
   GoogleAuthProvider,
+  reauthenticateWithCredential,
   signInWithEmailAndPassword,
   signInWithPopup,
   updatePassword,
-  EmailAuthProvider,
-  reauthenticateWithCredential,
-  User
+  User,
 } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyCt6k79mcIbZC_fYOKNZ_kYqtkguSbP6a4',
@@ -33,6 +34,8 @@ if (!getApps().length) {
 
 // Get Auth instance
 const auth = getAuth(app);
+// Get Firestore instance
+const db = getFirestore(app);
 const googleProvider = new GoogleAuthProvider();
 
 // Authentication functions
@@ -71,12 +74,16 @@ export const signOut = async () => {
   }
 };
 
-export const updateUserPassword = async (user: User, currentPassword: string, newPassword: string) => {
+export const updateUserPassword = async (
+  user: User,
+  currentPassword: string,
+  newPassword: string
+) => {
   try {
     // Re-authenticate user before changing password
     const credential = EmailAuthProvider.credential(user.email!, currentPassword);
     await reauthenticateWithCredential(user, credential);
-    
+
     // Update the password
     await updatePassword(user, newPassword);
     return true;
@@ -85,4 +92,4 @@ export const updateUserPassword = async (user: User, currentPassword: string, ne
   }
 };
 
-export { auth };
+export { auth, db };

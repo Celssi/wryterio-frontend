@@ -4,14 +4,14 @@ import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMod
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { BookMarked, ChevronRight, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
-import { ReactNode } from 'react';
+import { ReactNode, useState } from 'react';
 
 export interface BookItemProps {
   id: string;
   title: string;
   isActive: boolean;
   isExpanded: boolean;
-  onSelect: (id: string) => void;
+  onSelect: (id: string) => Promise<void>;
   onToggleExpand: (id: string) => void;
   onDelete?: (id: string) => void;
   children?: ReactNode;
@@ -29,15 +29,24 @@ export const BookItem = observer(({
 }: BookItemProps) => {
   const { colors } = useThemeValues();
   const { colorMode } = useColorMode();
+  const [isSelecting, setIsSelecting] = useState(false);
+
+  const handleSelect = async () => {
+    if (isSelecting) return;
+    setIsSelecting(true);
+    try {
+      await onSelect(id);
+    } finally {
+      setIsSelecting(false);
+    }
+  };
 
   return (
     <Box mb={2}>
       <Button
         variant={isActive ? 'solid' : 'ghost'}
         justifyContent="space-between"
-        onClick={() => {
-          onSelect(id);
-        }}
+        onClick={handleSelect}
         role="group"
         size="md"
         py={{ base: 2.5, md: 3.5 }}
@@ -70,6 +79,7 @@ export const BookItem = observer(({
         boxShadow={isActive ? 'inset 0 0 0 1px rgba(79, 209, 197, 0.3)' : 'none'}
         transition="all 0.2s"
         className="book-item"
+        disabled={isSelecting}
       >
         <Flex align="center" width="calc(100% - 30px)">
           {isActive && (
@@ -134,11 +144,16 @@ export const BookItem = observer(({
           <Box
             transform={isExpanded ? 'rotate(90deg)' : 'rotate(0)'}
             transition="transform 0.2s"
-            onClick={e => {
+            onClick={async (e) => {
               e.stopPropagation();
               onToggleExpand(id);
               if (!isActive) {
-                onSelect(id);
+                setIsSelecting(true);
+                try {
+                  await onSelect(id);
+                } finally {
+                  setIsSelecting(false);
+                }
               }
             }}
             p={1.5}

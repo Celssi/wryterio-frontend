@@ -17,13 +17,13 @@ interface BookListProps {
   currentBookId: string | null;
   currentChapterId: string | null;
   expandedBookIds: Record<string, boolean>;
-  onSwitchBook: (bookId: string) => void;
+  onSwitchBook: (bookId: string) => Promise<void>;
   onToggleExpand: (bookId: string) => void;
   onDeleteBook: (book: Book) => void;
-  onSwitchChapter: (chapterId: string) => void;
+  onSwitchChapter: (chapterId: string) => Promise<void>;
   onDeleteChapter: (chapter: Chapter) => void;
-  onReorderChapters: (bookId: string, reorderedIds: string[]) => void;
-  onCreateChapter: (bookId: string) => void;
+  onReorderChapters: (bookId: string, reorderedIds: string[]) => Promise<void>;
+  onCreateChapter: (bookId: string) => Promise<void>;
 }
 
 export const BookList = observer(

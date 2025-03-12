@@ -10,3 +10,4 @@ export * from './textService';
 export * from './toastService';
 export * from './dialogService';
 export * from './bookOperationsService';
+export * from './firestoreService';
