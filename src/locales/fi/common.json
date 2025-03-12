@@ -254,5 +254,54 @@
     "privacyPolicy": "Tietosuojakäytäntö",
     "cookiePolicy": "Evästekäytäntö",
     "cookieSettings": "Evästeasetukset"
+  },
+  "auth": {
+    "login": {
+      "title": "Kirjaudu Wryterioon",
+      "subtitle": "Pääse käsiksi kirjoitusprojekteihisi",
+      "emailLabel": "Sähköposti",
+      "emailPlaceholder": "sahkopostisi@esimerkki.com",
+      "passwordLabel": "Salasana",
+      "passwordPlaceholder": "********",
+      "loginButton": "Kirjaudu",
+      "loggingInButton": "Kirjaudutaan...",
+      "orDivider": "TAI",
+      "googleButton": "Jatka Googlella",
+      "googleConnectingButton": "Yhdistetään...",
+      "noAccountText": "Eikö sinulla ole tiliä?",
+      "registerLink": "Rekisteröidy",
+      "loading": "Ladataan...",
+      "errors": {
+        "credentialsRequired": "Sähköposti ja salasana vaaditaan"
+      }
+    },
+    "register": {
+      "title": "Luo tili",
+      "subtitle": "Liity Wryterioon aloittaaksesi kirjoittamisen",
+      "emailLabel": "Sähköposti",
+      "emailPlaceholder": "sahkopostisi@esimerkki.com",
+      "passwordLabel": "Salasana",
+      "passwordPlaceholder": "********",
+      "passwordRequirements": "Salasanan tulee olla vähintään 8 merkkiä pitkä ja sisältää isoja kirjaimia, pieniä kirjaimia, numeroita ja erikoismerkkejä.",
+      "confirmPasswordLabel": "Vahvista salasana",
+      "confirmPasswordPlaceholder": "********",
+      "registerButton": "Luo tili",
+      "registeringButton": "Luodaan tiliä...",
+      "orDivider": "TAI",
+      "googleButton": "Jatka Googlella",
+      "googleConnectingButton": "Yhdistetään...",
+      "haveAccountText": "Onko sinulla jo tili?",
+      "loginLink": "Kirjaudu",
+      "loading": "Ladataan...",
+      "errors": {
+        "allFieldsRequired": "Kaikki kentät ovat pakollisia",
+        "passwordsDoNotMatch": "Salasanat eivät täsmää",
+        "passwordTooShort": "Salasanan on oltava vähintään 8 merkkiä pitkä",
+        "passwordRequiresUppercase": "Salasanan on sisällettävä vähintään yksi iso kirjain",
+        "passwordRequiresLowercase": "Salasanan on sisällettävä vähintään yksi pieni kirjain",
+        "passwordRequiresNumber": "Salasanan on sisällettävä vähintään yksi numero",
+        "passwordRequiresSpecial": "Salasanan on sisällettävä vähintään yksi erikoismerkki"
+      }
+    }
   }
 }

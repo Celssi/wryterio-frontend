@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/buttons';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useAuth } from '@/contexts/AuthContext';
 import { Box, Container, Field, Flex, Heading, Input, Text, VStack } from '@chakra-ui/react';
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { FormEvent, useEffect, useState } from 'react';
@@ -19,6 +20,7 @@ export default function LoginPage() {
   const { colorMode } = useColorMode();
   const { colors, elementStyles } = useThemeValues();
   const isDark = colorMode === 'dark';
+  const t = useTranslations('auth.login');
 
   // Redirect if already logged in
   useEffect(() => {
@@ -40,7 +42,7 @@ export default function LoginPage() {
   const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
     if (!email || !password) {
-      setErrorMessage('Email and password are required');
+      setErrorMessage(t('errors.credentialsRequired'));
       return;
     }
 
@@ -71,7 +73,7 @@ export default function LoginPage() {
         alignItems="center"
         justifyContent="center"
       >
-        <Heading>Loading...</Heading>
+        <Heading>{t('loading')}</Heading>
       </Container>
     );
   }
@@ -100,10 +102,10 @@ export default function LoginPage() {
               bgGradient={colors.titleGradient}
               bgClip="text"
             >
-              Login to Wryterio
+              {t('title')}
             </Heading>
             <Text mt={4} color={colors.textColor}>
-              Access your writing projects
+              {t('subtitle')}
             </Text>
           </Box>
 
@@ -132,13 +134,13 @@ export default function LoginPage() {
               <VStack gap={4}>
                 <Field.Root width="100%">
                   <Field.Label color={colors.textColor} fontWeight="medium">
-                    Email
+                    {t('emailLabel')}
                   </Field.Label>
                   <Input
                     type="email"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
-                    placeholder="youremail@example.com"
+                    placeholder={t('emailPlaceholder')}
                     required
                     bg={colors.inputBg}
                     borderColor={colors.inputBorderColor}
@@ -155,13 +157,13 @@ export default function LoginPage() {
 
                 <Field.Root width="100%">
                   <Field.Label color={colors.textColor} fontWeight="medium">
-                    Password
+                    {t('passwordLabel')}
                   </Field.Label>
                   <Input
                     type="password"
                     value={password}
                     onChange={e => setPassword(e.target.value)}
-                    placeholder="********"
+                    placeholder={t('passwordPlaceholder')}
                     required
                     bg={colors.inputBg}
                     borderColor={colors.inputBorderColor}
@@ -177,7 +179,7 @@ export default function LoginPage() {
                 </Field.Root>
 
                 <Button type="submit" variant="primary" width="full" mt={4} disabled={isSubmitting}>
-                  {isSubmitting ? 'Logging in...' : 'Login'}
+                  {isSubmitting ? t('loggingInButton') : t('loginButton')}
                 </Button>
               </VStack>
             </form>
@@ -186,7 +188,7 @@ export default function LoginPage() {
               <Flex align="center" my={4}>
                 <Box flex="1" h="1px" bg={isDark ? 'rgba(255,255,255,0.2)' : 'gray.200'} />
                 <Text mx={2} fontSize="sm" color={isDark ? 'gray.400' : 'gray.500'}>
-                  OR
+                  {t('orDivider')}
                 </Text>
                 <Box flex="1" h="1px" bg={isDark ? 'rgba(255,255,255,0.2)' : 'gray.200'} />
               </Flex>
@@ -199,16 +201,16 @@ export default function LoginPage() {
               >
                 <Flex align="center" gap={2} justify="center">
                   <FcGoogle size={20} />
-                  <Text>{isSubmitting ? 'Connecting...' : 'Continue with Google'}</Text>
+                  <Text>{isSubmitting ? t('googleConnectingButton') : t('googleButton')}</Text>
                 </Flex>
               </Button>
             </Box>
 
             <Text mt={4} textAlign="center" color={colors.textColor}>
-              Don't have an account?{' '}
+              {t('noAccountText')}{' '}
               <Link href="/register" passHref>
                 <Box as="span" color={colors.accentColor} _hover={{ textDecoration: 'underline' }}>
-                  Register
+                  {t('registerLink')}
                 </Box>
               </Link>
             </Text>

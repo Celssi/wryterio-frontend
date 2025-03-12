@@ -1,23 +1,21 @@
-import { initializeApp, getApps, FirebaseApp } from 'firebase/app';
-import { 
-  getAuth, 
-  createUserWithEmailAndPassword, 
-  signInWithEmailAndPassword,
+import { FirebaseApp, getApps, initializeApp } from 'firebase/app';
+import {
+  createUserWithEmailAndPassword,
   signOut as firebaseSignOut,
+  getAuth,
   GoogleAuthProvider,
+  signInWithEmailAndPassword,
   signInWithPopup,
-  onAuthStateChanged,
-  User 
 } from 'firebase/auth';
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCt6k79mcIbZC_fYOKNZ_kYqtkguSbP6a4",
-  authDomain: "wryterio-39438.firebaseapp.com",
-  projectId: "wryterio-39438",
-  storageBucket: "wryterio-39438.firebasestorage.app",
-  messagingSenderId: "547927657528",
-  appId: "1:547927657528:web:0f514676ecce29b222aacd",
-  measurementId: "G-XFFRCJKQWZ"
+  apiKey: 'AIzaSyCt6k79mcIbZC_fYOKNZ_kYqtkguSbP6a4',
+  authDomain: 'wryterio-39438.firebaseapp.com',
+  projectId: 'wryterio-39438',
+  storageBucket: 'wryterio-39438.firebasestorage.app',
+  messagingSenderId: '547927657528',
+  appId: '1:547927657528:web:0f514676ecce29b222aacd',
+  measurementId: 'G-XFFRCJKQWZ',
 };
 
 let app: FirebaseApp;
@@ -69,12 +67,4 @@ export const signOut = async () => {
   }
 };
 
-export const getCurrentUser = (): User | null => {
-  return auth.currentUser;
-};
-
-export const onAuthChange = (callback: (user: User | null) => void) => {
-  return onAuthStateChanged(auth, callback);
-};
-
-export { auth }; 
+export { auth };

@@ -5,9 +5,10 @@ import { Button } from '@/components/ui/buttons';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useAuth } from '@/contexts/AuthContext';
 import { Box, Container, Field, Flex, Heading, Input, Text, VStack } from '@chakra-ui/react';
+import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 
 export default function RegisterPage() {
@@ -20,6 +21,7 @@ export default function RegisterPage() {
   const { colorMode } = useColorMode();
   const { colors, elementStyles } = useThemeValues();
   const isDark = colorMode === 'dark';
+  const t = useTranslations('auth.register');
 
   // Redirect if already logged in
   useEffect(() => {
@@ -38,22 +40,47 @@ export default function RegisterPage() {
     }
   }, [error, clearError]);
 
-  const handleRegister = async (e: React.FormEvent) => {
+  const handleRegister = async (e: FormEvent) => {
     e.preventDefault();
 
     // Validate inputs
     if (!email || !password || !confirmPassword) {
-      setErrorMessage('All fields are required');
+      setErrorMessage(t('errors.allFieldsRequired'));
       return;
     }
 
     if (password !== confirmPassword) {
-      setErrorMessage('Passwords do not match');
+      setErrorMessage(t('errors.passwordsDoNotMatch'));
       return;
     }
 
-    if (password.length < 6) {
-      setErrorMessage('Password must be at least 6 characters');
+    // Check password length (min 8 characters)
+    if (password.length < 8) {
+      setErrorMessage(t('errors.passwordTooShort'));
+      return;
+    }
+
+    // Check for uppercase letter
+    if (!/[A-Z]/.test(password)) {
+      setErrorMessage(t('errors.passwordRequiresUppercase'));
+      return;
+    }
+
+    // Check for lowercase letter
+    if (!/[a-z]/.test(password)) {
+      setErrorMessage(t('errors.passwordRequiresLowercase'));
+      return;
+    }
+
+    // Check for number
+    if (!/\d/.test(password)) {
+      setErrorMessage(t('errors.passwordRequiresNumber'));
+      return;
+    }
+
+    // Check for special character
+    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) {
+      setErrorMessage(t('errors.passwordRequiresSpecial'));
       return;
     }
 
@@ -84,7 +111,7 @@ export default function RegisterPage() {
         alignItems="center"
         justifyContent="center"
       >
-        <Heading>Loading...</Heading>
+        <Heading>{t('loading')}</Heading>
       </Container>
     );
   }
@@ -113,10 +140,10 @@ export default function RegisterPage() {
               bgGradient={colors.titleGradient}
               bgClip="text"
             >
-              Create Account
+              {t('title')}
             </Heading>
             <Text mt={4} color={colors.textColor}>
-              Join Wryterio to start writing
+              {t('subtitle')}
             </Text>
           </Box>
 
@@ -145,13 +172,13 @@ export default function RegisterPage() {
               <VStack gap={4}>
                 <Field.Root width="100%">
                   <Field.Label color={colors.textColor} fontWeight="medium">
-                    Email
+                    {t('emailLabel')}
                   </Field.Label>
                   <Input
                     type="email"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
-                    placeholder="youremail@example.com"
+                    placeholder={t('emailPlaceholder')}
                     required
                     bg={colors.inputBg}
                     borderColor={colors.inputBorderColor}
@@ -168,13 +195,13 @@ export default function RegisterPage() {
 
                 <Field.Root width="100%">
                   <Field.Label color={colors.textColor} fontWeight="medium">
-                    Password
+                    {t('passwordLabel')}
                   </Field.Label>
                   <Input
                     type="password"
                     value={password}
                     onChange={e => setPassword(e.target.value)}
-                    placeholder="********"
+                    placeholder={t('passwordPlaceholder')}
                     required
                     bg={colors.inputBg}
                     borderColor={colors.inputBorderColor}
@@ -187,17 +214,20 @@ export default function RegisterPage() {
                       bg: colors.textareaHoverBg,
                     }}
                   />
+                  <Text fontSize="xs" color={isDark ? 'gray.400' : 'gray.600'} mt={1}>
+                    {t('passwordRequirements')}
+                  </Text>
                 </Field.Root>
 
                 <Field.Root width="100%">
                   <Field.Label color={colors.textColor} fontWeight="medium">
-                    Confirm Password
+                    {t('confirmPasswordLabel')}
                   </Field.Label>
                   <Input
                     type="password"
                     value={confirmPassword}
                     onChange={e => setConfirmPassword(e.target.value)}
-                    placeholder="********"
+                    placeholder={t('confirmPasswordPlaceholder')}
                     required
                     bg={colors.inputBg}
                     borderColor={colors.inputBorderColor}
@@ -213,7 +243,7 @@ export default function RegisterPage() {
                 </Field.Root>
 
                 <Button type="submit" variant="primary" width="full" mt={4} disabled={isSubmitting}>
-                  {isSubmitting ? 'Creating Account...' : 'Create Account'}
+                  {isSubmitting ? t('registeringButton') : t('registerButton')}
                 </Button>
               </VStack>
             </form>
@@ -222,7 +252,7 @@ export default function RegisterPage() {
               <Flex align="center" my={4}>
                 <Box flex="1" h="1px" bg={isDark ? 'rgba(255,255,255,0.2)' : 'gray.200'} />
                 <Text mx={2} fontSize="sm" color={isDark ? 'gray.400' : 'gray.500'}>
-                  OR
+                  {t('orDivider')}
                 </Text>
                 <Box flex="1" h="1px" bg={isDark ? 'rgba(255,255,255,0.2)' : 'gray.200'} />
               </Flex>
@@ -235,16 +265,16 @@ export default function RegisterPage() {
               >
                 <Flex align="center" gap={2} justify="center">
                   <FcGoogle size={20} />
-                  <Text>{isSubmitting ? 'Connecting...' : 'Continue with Google'}</Text>
+                  <Text>{isSubmitting ? t('googleConnectingButton') : t('googleButton')}</Text>
                 </Flex>
               </Button>
             </Box>
 
             <Text mt={4} textAlign="center" color={colors.textColor}>
-              Already have an account?{' '}
+              {t('haveAccountText')}{' '}
               <Link href="/login" passHref>
                 <Box as="span" color={colors.accentColor} _hover={{ textDecoration: 'underline' }}>
-                  Login
+                  {t('loginLink')}
                 </Box>
               </Link>
             </Text>

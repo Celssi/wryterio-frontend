@@ -251,5 +251,54 @@
     "privacyPolicy": "Privacy Policy",
     "cookiePolicy": "Cookie Policy",
     "cookieSettings": "Cookie Settings"
+  },
+  "auth": {
+    "login": {
+      "title": "Login to Wryterio",
+      "subtitle": "Access your writing projects",
+      "emailLabel": "Email",
+      "emailPlaceholder": "youremail@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "********",
+      "loginButton": "Login",
+      "loggingInButton": "Logging in...",
+      "orDivider": "OR",
+      "googleButton": "Continue with Google",
+      "googleConnectingButton": "Connecting...",
+      "noAccountText": "Don't have an account?",
+      "registerLink": "Register",
+      "loading": "Loading...",
+      "errors": {
+        "credentialsRequired": "Email and password are required"
+      }
+    },
+    "register": {
+      "title": "Create Account",
+      "subtitle": "Join Wryterio to start writing",
+      "emailLabel": "Email",
+      "emailPlaceholder": "youremail@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "********",
+      "passwordRequirements": "Password must be at least 8 characters and include uppercase, lowercase, number, and special character.",
+      "confirmPasswordLabel": "Confirm Password",
+      "confirmPasswordPlaceholder": "********",
+      "registerButton": "Create Account",
+      "registeringButton": "Creating Account...",
+      "orDivider": "OR",
+      "googleButton": "Continue with Google",
+      "googleConnectingButton": "Connecting...",
+      "haveAccountText": "Already have an account?",
+      "loginLink": "Login",
+      "loading": "Loading...",
+      "errors": {
+        "allFieldsRequired": "All fields are required",
+        "passwordsDoNotMatch": "Passwords do not match",
+        "passwordTooShort": "Password must be at least 8 characters long",
+        "passwordRequiresUppercase": "Password must contain at least one uppercase letter",
+        "passwordRequiresLowercase": "Password must contain at least one lowercase letter",
+        "passwordRequiresNumber": "Password must contain at least one number",
+        "passwordRequiresSpecial": "Password must contain at least one special character"
+      }
+    }
   }
 }

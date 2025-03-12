@@ -251,5 +251,54 @@
     "privacyPolicy": "Politique de Confidentialité",
     "cookiePolicy": "Politique de Cookies",
     "cookieSettings": "Paramètres des Cookies"
+  },
+  "auth": {
+    "login": {
+      "title": "Connexion à Wryterio",
+      "subtitle": "Accédez à vos projets d'écriture",
+      "emailLabel": "Email",
+      "emailPlaceholder": "votreemail@exemple.com",
+      "passwordLabel": "Mot de passe",
+      "passwordPlaceholder": "********",
+      "loginButton": "Se connecter",
+      "loggingInButton": "Connexion en cours...",
+      "orDivider": "OU",
+      "googleButton": "Continuer avec Google",
+      "googleConnectingButton": "Connexion en cours...",
+      "noAccountText": "Vous n'avez pas de compte ?",
+      "registerLink": "S'inscrire",
+      "loading": "Chargement...",
+      "errors": {
+        "credentialsRequired": "Email et mot de passe sont requis"
+      }
+    },
+    "register": {
+      "title": "Créer un compte",
+      "subtitle": "Rejoignez Wryterio pour commencer à écrire",
+      "emailLabel": "Email",
+      "emailPlaceholder": "votreemail@exemple.com",
+      "passwordLabel": "Mot de passe",
+      "passwordPlaceholder": "********",
+      "passwordRequirements": "Le mot de passe doit comporter au moins 8 caractères et inclure des majuscules, des minuscules, un chiffre et un caractère spécial.",
+      "confirmPasswordLabel": "Confirmer le mot de passe",
+      "confirmPasswordPlaceholder": "********",
+      "registerButton": "Créer un compte",
+      "registeringButton": "Création du compte...",
+      "orDivider": "OU",
+      "googleButton": "Continuer avec Google",
+      "googleConnectingButton": "Connexion en cours...",
+      "haveAccountText": "Vous avez déjà un compte ?",
+      "loginLink": "Se connecter",
+      "loading": "Chargement...",
+      "errors": {
+        "allFieldsRequired": "Tous les champs sont obligatoires",
+        "passwordsDoNotMatch": "Les mots de passe ne correspondent pas",
+        "passwordTooShort": "Le mot de passe doit comporter au moins 8 caractères",
+        "passwordRequiresUppercase": "Le mot de passe doit contenir au moins une lettre majuscule",
+        "passwordRequiresLowercase": "Le mot de passe doit contenir au moins une lettre minuscule",
+        "passwordRequiresNumber": "Le mot de passe doit contenir au moins un chiffre",
+        "passwordRequiresSpecial": "Le mot de passe doit contenir au moins un caractère spécial"
+      }
+    }
   }
 }

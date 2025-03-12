@@ -62,8 +62,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setLoading(true);
       await signIn(email, password);
       router.push('/');
-    } catch (err: any) {
-      setError(err.message || 'Failed to login');
+    } catch (err: Error | unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to login');
     } finally {
       setLoading(false);
     }
@@ -75,8 +75,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setLoading(true);
       await signUp(email, password);
       router.push('/');
-    } catch (err: any) {
-      setError(err.message || 'Failed to register');
+    } catch (err: Error | unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to register');
     } finally {
       setLoading(false);
     }
@@ -88,8 +88,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setLoading(true);
       await signInWithGoogle();
       router.push('/');
-    } catch (err: any) {
-      setError(err.message || 'Failed to login with Google');
+    } catch (err: Error | unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to login with Google');
     } finally {
       setLoading(false);
     }
@@ -100,8 +100,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setLoading(true);
       await signOut();
       router.push('/login');
-    } catch (err: any) {
-      setError(err.message || 'Failed to logout');
+    } catch (err: Error | unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to logout');
     } finally {
       setLoading(false);
     }
