@@ -1,8 +1,5 @@
 'use client';
 
-import { Box, Flex, SimpleGrid, Text, useBreakpointValue } from '@chakra-ui/react';
-import Link from 'next/link';
-
 import { KeyFeaturesSection } from '@/components/features';
 import { FutureFeature } from '@/components/features/FutureFeature';
 import { BackgroundContainer, ContentContainer, Header } from '@/components/layout';
@@ -11,6 +8,8 @@ import { SettingsButtons } from '@/components/ui/buttons/SettingsButtons';
 import { useThemeValues } from '@/components/ui/providers/ColorMode';
 import { SectionHeading } from '@/components/ui/typography/SectionHeading';
 import { useLocalization } from '@/hooks/useLocalization';
+import { Box, Flex, SimpleGrid, Text, useBreakpointValue } from '@chakra-ui/react';
+import Link from 'next/link';
 
 export default function AboutPage() {
   const futureFeatureColumns = useBreakpointValue({ base: 1, sm: 2, md: 3 });
@@ -28,7 +27,7 @@ export default function AboutPage() {
               layout="centered"
               title={t('about.title')}
               subtitle={t('about.subtitle')}
-              titleLink="/about"
+              titleLink="/"
               mb={16}
             />
           </Box>
