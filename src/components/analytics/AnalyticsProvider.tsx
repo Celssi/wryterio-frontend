@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useCallback, useEffect } from 'react';
-import CookieConsent, { getCookieConsentStatus } from '@/components/CookieConsent';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
+import { getCookieConsentStatus } from '@/components/CookieConsent';
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 interface AnalyticsProviderProps {
   gaId: string;
@@ -19,19 +19,19 @@ export function AnalyticsProvider({ gaId }: AnalyticsProviderProps) {
       const status = getCookieConsentStatus();
       setAnalyticsEnabled(status === 'accepted');
     };
-    
+
     // Initialize
     checkConsentStatus();
-    
+
     // Set up a storage event listener to detect changes to localStorage
     const handleStorageChange = (event: StorageEvent) => {
       if (event.key === 'cookie-consent') {
         checkConsentStatus();
       }
     };
-    
+
     window.addEventListener('storage', handleStorageChange);
-    
+
     return () => {
       window.removeEventListener('storage', handleStorageChange);
     };
@@ -43,20 +43,7 @@ export function AnalyticsProvider({ gaId }: AnalyticsProviderProps) {
     setAnalyticsEnabled(status === 'accepted');
   }, [pathname]);
 
-  const handleAcceptCookies = useCallback(() => {
-    setAnalyticsEnabled(true);
-  }, []);
-
-  const handleRejectCookies = useCallback(() => {
-    setAnalyticsEnabled(false);
-  }, []);
-
-  return (
-    <>
-      {analyticsEnabled && <GoogleAnalytics gaId={gaId} />}
-      <CookieConsent onAccept={handleAcceptCookies} onReject={handleRejectCookies} />
-    </>
-  );
+  return <>{analyticsEnabled && <GoogleAnalytics gaId={gaId} />}</>;
 }
 
-export default AnalyticsProvider; 
+export default AnalyticsProvider;

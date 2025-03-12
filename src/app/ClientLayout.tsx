@@ -2,7 +2,7 @@
 
 import { WithChildren } from '@/models/common';
 import dynamic from 'next/dynamic';
-import { useRef } from 'react';
+import { useRef, useCallback } from 'react';
 import { CookieConsentRef } from '@/components/CookieConsent';
 import { Footer } from '@/components/layout';
 
@@ -16,6 +16,32 @@ export default function ClientLayout({ children }: WithChildren) {
     cookieConsentRef.current?.openSettings();
   };
 
+  const handleAcceptCookies = useCallback(() => {
+    console.log('Cookies accepted');
+    // Dispatch a custom event to notify other components about consent change
+    if (typeof window !== 'undefined') {
+      const event = new StorageEvent('storage', {
+        key: 'cookie-consent',
+        newValue: 'accepted',
+        storageArea: localStorage
+      });
+      window.dispatchEvent(event);
+    }
+  }, []);
+
+  const handleRejectCookies = useCallback(() => {
+    console.log('Cookies rejected');
+    // Dispatch a custom event to notify other components about consent change
+    if (typeof window !== 'undefined') {
+      const event = new StorageEvent('storage', {
+        key: 'cookie-consent',
+        newValue: 'rejected',
+        storageArea: localStorage
+      });
+      window.dispatchEvent(event);
+    }
+  }, []);
+
   return (
     <div className="flex flex-col min-h-screen">
       <main className="flex-grow flex flex-col">
@@ -24,14 +50,8 @@ export default function ClientLayout({ children }: WithChildren) {
       <Footer onOpenCookieSettings={handleOpenCookieSettings} />
       <CookieConsent 
         ref={cookieConsentRef}
-        onAccept={() => {
-          // Handle cookie acceptance
-          console.log('Cookies accepted');
-        }}
-        onReject={() => {
-          // Handle cookie rejection
-          console.log('Cookies rejected');
-        }}
+        onAccept={handleAcceptCookies}
+        onReject={handleRejectCookies}
       />
     </div>
   );

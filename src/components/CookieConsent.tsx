@@ -1,12 +1,12 @@
 'use client';
 
 import { useColorMode } from '@/components/ui/providers/ColorMode';
+import { useLocalization } from '@/hooks/useLocalization';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import React, { useEffect, useState, useCallback, forwardRef, useImperativeHandle } from 'react';
-import { useLocalization } from '@/hooks/useLocalization';
+import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from 'react';
 
 type ConsentStatus = 'pending' | 'accepted' | 'rejected';
 
@@ -156,17 +156,31 @@ const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, r
   }, [pathname, isPolicyPage]);
 
   const handleAccept = () => {
+    // First set the status in localStorage
     setCookieConsentStatus('accepted');
-    setVisible(false);
+    // Debug log
+    console.log('Cookie consent accepted, setting visible to false');
+    // Then remove any navigation flags
     localStorage.removeItem('navigated-from-consent');
+    localStorage.removeItem('consent-shown');
+    // Call the callback
     onAccept();
+    // Finally set visibility to false to close the banner
+    setVisible(false);
   };
 
   const handleReject = () => {
+    // First set the status in localStorage
     setCookieConsentStatus('rejected');
-    setVisible(false);
+    // Debug log
+    console.log('Cookie consent rejected, setting visible to false');
+    // Then remove any navigation flags
     localStorage.removeItem('navigated-from-consent');
+    localStorage.removeItem('consent-shown');
+    // Call the callback
     onReject();
+    // Finally set visibility to false to close the banner
+    setVisible(false);
   };
 
   const handlePolicyLinkClick = () => {
