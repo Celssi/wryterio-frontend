@@ -10,8 +10,9 @@ import {
   signInWithPopup,
   updatePassword,
   User,
+  deleteUser as firebaseDeleteUser,
 } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+import { getFirestore, collection, getDocs, deleteDoc, doc, writeBatch } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyCt6k79mcIbZC_fYOKNZ_kYqtkguSbP6a4',
@@ -88,6 +89,68 @@ export const updateUserPassword = async (
     await updatePassword(user, newPassword);
     return true;
   } catch (error) {
+    throw error;
+  }
+};
+
+export const deleteUserAccount = async (
+  user: User,
+  password: string
+) => {
+  try {
+    // For Google-authenticated users, no password is needed
+    if (user.providerData[0]?.providerId === 'google.com') {
+      // Delete user data from Firestore
+      await deleteUserDataFromFirestore(user.uid);
+      // Delete the user account
+      await firebaseDeleteUser(user);
+      return true;
+    }
+    
+    // Re-authenticate user before deletion
+    const credential = EmailAuthProvider.credential(user.email!, password);
+    await reauthenticateWithCredential(user, credential);
+
+    // Delete user data from Firestore
+    await deleteUserDataFromFirestore(user.uid);
+    
+    // Delete the user account
+    await firebaseDeleteUser(user);
+    return true;
+  } catch (error) {
+    throw error;
+  }
+};
+
+/**
+ * Delete all user data from Firestore
+ */
+const deleteUserDataFromFirestore = async (userId: string) => {
+  try {
+    // Get reference to user's books collection
+    const booksRef = collection(db, 'users', userId, 'books');
+    const booksSnapshot = await getDocs(booksRef);
+    
+    // Use batch to efficiently delete all books
+    const batch = writeBatch(db);
+    
+    // Add each book document to the batch delete
+    booksSnapshot.forEach((bookDoc) => {
+      batch.delete(doc(db, 'users', userId, 'books', bookDoc.id));
+    });
+    
+    // Commit the batch delete
+    await batch.commit();
+    
+    // Finally, delete the user document itself if it exists
+    try {
+      await deleteDoc(doc(db, 'users', userId));
+    } catch (error) {
+      // User document might not exist, so we can ignore this error
+      console.log('User document deletion error (may be normal):', error);
+    }
+  } catch (error) {
+    console.error('Error deleting user data from Firestore:', error);
     throw error;
   }
 };

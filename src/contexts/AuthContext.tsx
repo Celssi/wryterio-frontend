@@ -17,7 +17,8 @@ import {
   signUp, 
   signOut, 
   signInWithGoogle,
-  updateUserPassword
+  updateUserPassword,
+  deleteUserAccount
 } from '@/services/firebase';
 import { useRouter } from 'next/navigation';
 
@@ -30,6 +31,7 @@ interface AuthContextType {
   logout: () => Promise<void>;
   googleLogin: () => Promise<void>;
   updatePassword: (currentPassword: string, newPassword: string) => Promise<boolean>;
+  deleteAccount: (password?: string) => Promise<boolean>;
   clearError: () => void;
 }
 
@@ -126,6 +128,33 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
+  const deleteAccount = async (password?: string) => {
+    try {
+      setError(null);
+      setLoading(true);
+      if (!user) {
+        throw new Error('No user logged in');
+      }
+      
+      // For Google users, password is not required
+      if (user.providerData[0]?.providerId === 'google.com') {
+        await deleteUserAccount(user, '');
+      } else if (!password) {
+        throw new Error('Password is required to delete account');
+      } else {
+        await deleteUserAccount(user, password);
+      }
+      
+      router.push('/login');
+      return true;
+    } catch (err: Error | unknown) {
+      setError(err instanceof Error ? err.message : 'Failed to delete account');
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const clearError = () => {
     setError(null);
   };
@@ -141,6 +170,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         logout, 
         googleLogin,
         updatePassword,
+        deleteAccount,
         clearError
       }}
     >

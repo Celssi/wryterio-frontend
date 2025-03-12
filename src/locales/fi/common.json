@@ -322,6 +322,15 @@
       "loading": "Ladataan...",
       "successMessage": "Salasana päivitetty onnistuneesti",
       "passwordRequirements": "Salasanan tulee olla vähintään 8 merkkiä pitkä ja sisältää isoja kirjaimia, pieniä kirjaimia, numeroita ja erikoismerkkejä.",
+      "accountActions": "Tilin toiminnot",
+      "logout": "Kirjaudu ulos",
+      "deleteAccount": "Poista tili",
+      "deleteAccountConfirmation": "Poista tili",
+      "deleteAccountWarning": "Haluatko varmasti poistaa tilisi? Tätä toimintoa ei voi peruuttaa, ja kaikki tietosi poistetaan pysyvästi.",
+      "enterPasswordToConfirm": "Syötä nykyinen salasanasi vahvistaaksesi tilin poistamisen.",
+      "cancel": "Peruuta",
+      "confirmDelete": "Poista tili",
+      "accountDeleted": "Tilisi on poistettu onnistuneesti",
       "errors": {
         "allFieldsRequired": "Kaikki kentät ovat pakollisia",
         "passwordsDoNotMatch": "Uudet salasanat eivät täsmää",
@@ -332,7 +341,9 @@
         "passwordRequiresSpecial": "Salasanan on sisällettävä vähintään yksi erikoismerkki",
         "authRequired": "Sinun täytyy olla kirjautunut sisään nähdäksesi tämän sivun",
         "wrongCurrentPassword": "Nykyinen salasana on virheellinen",
-        "googleAuth": "Et voi vaihtaa salasanaasi, koska kirjauduit sisään Googlella"
+        "googleAuth": "Et voi vaihtaa salasanaasi, koska kirjauduit sisään Googlella",
+        "logoutFailed": "Uloskirjautuminen epäonnistui",
+        "deleteFailed": "Tilin poistaminen epäonnistui"
       }
     }
   }

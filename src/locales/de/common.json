@@ -318,6 +318,15 @@
       "backToEditor": "Zurück zum Editor",
       "loading": "Wird geladen...",
       "successMessage": "Passwort erfolgreich aktualisiert",
+      "accountActions": "Kontoaktionen",
+      "logout": "Abmelden",
+      "deleteAccount": "Konto löschen",
+      "deleteAccountConfirmation": "Konto löschen",
+      "deleteAccountWarning": "Sind Sie sicher, dass Sie Ihr Konto löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden und alle Ihre Daten werden dauerhaft entfernt.",
+      "enterPasswordToConfirm": "Bitte geben Sie Ihr aktuelles Passwort ein, um die Kontolöschung zu bestätigen.",
+      "cancel": "Abbrechen",
+      "confirmDelete": "Konto löschen",
+      "accountDeleted": "Ihr Konto wurde erfolgreich gelöscht",
       "errors": {
         "allFieldsRequired": "Alle Felder sind erforderlich",
         "passwordsDoNotMatch": "Neue Passwörter stimmen nicht überein",
@@ -328,7 +337,9 @@
         "passwordRequiresSpecial": "Das Passwort muss mindestens ein Sonderzeichen enthalten",
         "authRequired": "Sie müssen angemeldet sein, um diese Seite anzuzeigen",
         "wrongCurrentPassword": "Das aktuelle Passwort ist falsch",
-        "googleAuth": "Sie können Ihr Passwort nicht ändern, da Sie sich mit Google angemeldet haben"
+        "googleAuth": "Sie können Ihr Passwort nicht ändern, da Sie sich mit Google angemeldet haben",
+        "logoutFailed": "Abmeldung fehlgeschlagen",
+        "deleteFailed": "Löschen des Kontos fehlgeschlagen"
       }
     }
   }

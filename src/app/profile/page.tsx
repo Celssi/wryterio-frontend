@@ -5,11 +5,23 @@ import { Button } from '@/components/ui/buttons';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/useToast';
-import { Box, Container, Field, Heading, Input, Text, VStack } from '@chakra-ui/react';
+import {
+  Box,
+  Container,
+  Dialog,
+  Field,
+  Flex,
+  Heading,
+  Input,
+  Portal,
+  Text,
+  VStack,
+} from '@chakra-ui/react';
+import { AlertTriangle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { FormEvent, useEffect, useState } from 'react';
+import React, { FormEvent, useEffect, useState } from 'react';
 
 export default function ProfilePage() {
   const [currentPassword, setCurrentPassword] = useState('');
@@ -17,7 +29,10 @@ export default function ProfilePage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
-  const { user, updatePassword, error, clearError, loading } = useAuth();
+  const [deletePassword, setDeletePassword] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const { user, updatePassword, logout, deleteAccount, error, clearError, loading } = useAuth();
   const router = useRouter();
   const { colorMode } = useColorMode();
   const { colors, elementStyles } = useThemeValues();
@@ -25,6 +40,7 @@ export default function ProfilePage() {
   const t = useTranslations('auth.profile');
   const tRegister = useTranslations('auth.register');
   const toast = useToast();
+  const isGoogleUser = user?.providerData[0]?.providerId === 'google.com';
 
   // Redirect if not logged in
   useEffect(() => {
@@ -129,6 +145,58 @@ export default function ProfilePage() {
     }
   };
 
+  const handleLogout = async () => {
+    try {
+      // Save cookie consent before clearing localStorage
+      const cookieConsent = localStorage.getItem('cookie-consent');
+
+      // Clear all localStorage items
+      localStorage.clear();
+
+      // Restore cookie consent
+      if (cookieConsent) {
+        localStorage.setItem('cookie-consent', cookieConsent);
+      }
+
+      // Call the logout function to sign out from Firebase
+      await logout();
+
+      // No need to navigate as logout already does that
+    } catch (error) {
+      console.error(error);
+      toast.error(t('errors.logoutFailed'), '');
+    }
+  };
+
+  const handleDeleteAccount = async () => {
+    setIsDeleting(true);
+    try {
+      // Save cookie consent before clearing localStorage
+      const cookieConsent = localStorage.getItem('cookie-consent');
+
+      // Clear all localStorage items
+      localStorage.clear();
+
+      // Restore cookie consent
+      if (cookieConsent) {
+        localStorage.setItem('cookie-consent', cookieConsent);
+      }
+
+      const deleted = await deleteAccount(isGoogleUser ? undefined : deletePassword);
+
+      if (deleted) {
+        toast.success(t('accountDeleted'), '');
+        setIsDeleteDialogOpen(false);
+        // No need to navigate as deleteAccount already does that
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error(t('errors.deleteFailed'), '');
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
   if (loading) {
     // Initial loading state
     return (
@@ -148,8 +216,6 @@ export default function ProfilePage() {
   if (!user) {
     return null; // Will redirect in useEffect
   }
-
-  const isGoogleUser = user.providerData[0]?.providerId === 'google.com';
 
   return (
     <BackgroundContainer
@@ -330,15 +396,171 @@ export default function ProfilePage() {
             </form>
 
             <Box textAlign="center" mt={6}>
-              <Link href="/editor" passHref>
-                <Button variant="ghost" color={colors.accentColor}>
-                  {t('backToEditor')}
-                </Button>
-              </Link>
+              <VStack gap={4} width="100%">
+                <Link href="/editor" passHref legacyBehavior>
+                  <Button variant="ghost" color={colors.accentColor} w="full">
+                    {t('backToEditor')}
+                  </Button>
+                </Link>
+
+                {/* Account Actions */}
+                <Box
+                  borderTopWidth="1px"
+                  borderColor={isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}
+                  pt={6}
+                  width="100%"
+                >
+                  <Heading as="h3" size="md" mb={4} color={colors.headingColor}>
+                    {t('accountActions')}
+                  </Heading>
+
+                  <VStack gap={3} width="100%">
+                    <Button
+                      variant="outline"
+                      colorScheme="blue"
+                      width="full"
+                      onClick={handleLogout}
+                    >
+                      {t('logout')}
+                    </Button>
+
+                    <Button
+                      colorPalette="red"
+                      width="full"
+                      onClick={() => setIsDeleteDialogOpen(true)}
+                    >
+                      {t('deleteAccount')}
+                    </Button>
+                  </VStack>
+                </Box>
+              </VStack>
             </Box>
           </Box>
         </VStack>
       </Container>
+
+      {/* Delete Account Confirmation Dialog */}
+      <Dialog.Root
+        open={isDeleteDialogOpen}
+        onOpenChange={e => e?.open === false && setIsDeleteDialogOpen(false)}
+      >
+        <Portal>
+          <Dialog.Backdrop
+            bg="blackAlpha.600"
+            backdropFilter="blur(4px)"
+            transition="all 0.2s ease-in-out"
+          />
+          <Dialog.Positioner>
+            <Box pt="10vh">
+              <Dialog.Content
+                bg={colors.contentBgColor}
+                borderColor={colors.borderColor}
+                borderWidth="1px"
+                borderRadius="lg"
+                boxShadow={elementStyles.boxShadowXl}
+                p={0}
+                maxW="420px"
+                overflow="hidden"
+              >
+                <Box
+                  bg={isDark ? 'red.900' : 'red.50'}
+                  p={4}
+                  borderBottomWidth="1px"
+                  borderBottomColor={isDark ? 'red.800' : 'red.100'}
+                >
+                  <Flex align="center" gap={3}>
+                    <Box
+                      bg={colorMode === 'dark' ? 'red.500' : 'red.500'}
+                      p={2}
+                      borderRadius="full"
+                      display="flex"
+                      alignItems="center"
+                      justifyContent="center"
+                    >
+                      <AlertTriangle size={18} color={colorMode === 'dark' ? 'white' : 'white'} />
+                    </Box>
+                    <Dialog.Title
+                      fontWeight="bold"
+                      fontSize="xl"
+                      color={isDark ? 'white' : 'red.700'}
+                    >
+                      {t('deleteAccountConfirmation')}
+                    </Dialog.Title>
+                  </Flex>
+                </Box>
+
+                <Box px={6} py={5}>
+                  <Dialog.Body p={0}>
+                    <Flex flexDirection="column" gap={4}>
+                      <Text fontWeight="medium" fontSize="md">
+                        {t('deleteAccountWarning')}
+                      </Text>
+
+                      {!isGoogleUser && (
+                        <Box mt={4}>
+                          <Text fontSize="sm" color={colors.mutedTextColor} mb={3}>
+                            {t('enterPasswordToConfirm')}
+                          </Text>
+                          <Field.Root width="100%">
+                            <Field.Label color={colors.textColor} fontWeight="medium">
+                              {t('currentPasswordLabel')}
+                            </Field.Label>
+                            <Input
+                              type="password"
+                              value={deletePassword}
+                              onChange={e => setDeletePassword(e.target.value)}
+                              placeholder={t('currentPasswordPlaceholder')}
+                              bg={colors.inputBg}
+                              borderColor={colors.inputBorderColor}
+                              p={2}
+                              _focus={{
+                                borderColor: colors.inputFocusBorderColor,
+                                boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
+                              }}
+                              _hover={{
+                                bg: colors.textareaHoverBg,
+                              }}
+                            />
+                          </Field.Root>
+                        </Box>
+                      )}
+                    </Flex>
+                  </Dialog.Body>
+
+                  <Dialog.Footer gap={3} p={0} display="flex" justifyContent="flex-end" mt={8}>
+                    <Dialog.CloseTrigger asChild>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        color={colorMode === 'dark' ? 'gray.300' : 'gray.600'}
+                        minW="auto"
+                        h="auto"
+                        p={1}
+                        _hover={{
+                          bg: 'transparent',
+                          color: colorMode === 'dark' ? 'white' : 'black',
+                          opacity: 0.8,
+                        }}
+                        position="absolute"
+                        top="18px"
+                        right="16px"
+                      >
+                        <Box as="span" fontSize="3xl" fontWeight="normal">
+                          ×
+                        </Box>
+                      </Button>
+                    </Dialog.CloseTrigger>
+
+                    <Button colorScheme="red" onClick={handleDeleteAccount} loading={isDeleting}>
+                      {t('confirmDelete')}
+                    </Button>
+                  </Dialog.Footer>
+                </Box>
+              </Dialog.Content>
+            </Box>
+          </Dialog.Positioner>
+        </Portal>
+      </Dialog.Root>
     </BackgroundContainer>
   );
 }

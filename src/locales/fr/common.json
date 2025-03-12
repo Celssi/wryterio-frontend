@@ -318,6 +318,15 @@
       "backToEditor": "Retour à l'éditeur",
       "loading": "Chargement...",
       "successMessage": "Mot de passe mis à jour avec succès",
+      "accountActions": "Actions du compte",
+      "logout": "Déconnexion",
+      "deleteAccount": "Supprimer le compte",
+      "deleteAccountConfirmation": "Supprimer le compte",
+      "deleteAccountWarning": "Êtes-vous sûr de vouloir supprimer votre compte ? Cette action ne peut pas être annulée et toutes vos données seront définitivement supprimées.",
+      "enterPasswordToConfirm": "Veuillez entrer votre mot de passe actuel pour confirmer la suppression du compte.",
+      "cancel": "Annuler",
+      "confirmDelete": "Supprimer le compte",
+      "accountDeleted": "Votre compte a été supprimé avec succès",
       "errors": {
         "allFieldsRequired": "Tous les champs sont obligatoires",
         "passwordsDoNotMatch": "Les nouveaux mots de passe ne correspondent pas",
@@ -328,7 +337,9 @@
         "passwordRequiresSpecial": "Le mot de passe doit contenir au moins un caractère spécial",
         "authRequired": "Vous devez être connecté pour voir cette page",
         "wrongCurrentPassword": "Le mot de passe actuel est incorrect",
-        "googleAuth": "Vous ne pouvez pas changer votre mot de passe car vous vous êtes connecté avec Google"
+        "googleAuth": "Vous ne pouvez pas changer votre mot de passe car vous vous êtes connecté avec Google",
+        "logoutFailed": "Échec de la déconnexion",
+        "deleteFailed": "Échec de la suppression du compte"
       }
     }
   }

@@ -318,6 +318,15 @@
       "backToEditor": "Back to Editor",
       "loading": "Loading...",
       "successMessage": "Password successfully updated",
+      "accountActions": "Account Actions",
+      "logout": "Logout",
+      "deleteAccount": "Delete Account",
+      "deleteAccountConfirmation": "Delete Account",
+      "deleteAccountWarning": "Are you sure you want to delete your account? This action cannot be undone and all your data will be permanently removed.",
+      "enterPasswordToConfirm": "Please enter your current password to confirm account deletion.",
+      "cancel": "Cancel",
+      "confirmDelete": "Delete Account",
+      "accountDeleted": "Your account has been successfully deleted",
       "errors": {
         "allFieldsRequired": "All fields are required",
         "passwordsDoNotMatch": "New passwords do not match",
@@ -328,7 +337,9 @@
         "passwordRequiresSpecial": "Password must contain at least one special character",
         "authRequired": "You must be logged in to view this page",
         "wrongCurrentPassword": "The current password is incorrect",
-        "googleAuth": "You cannot change your password because you signed in with Google"
+        "googleAuth": "You cannot change your password because you signed in with Google",
+        "logoutFailed": "Failed to logout",
+        "deleteFailed": "Failed to delete account"
       }
     }
   }
