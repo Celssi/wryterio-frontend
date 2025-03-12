@@ -7,6 +7,7 @@ import React from 'react';
 import { AlertProvider, LanguageProvider, StoreProvider, TranslationProvider } from '@/components';
 import { WithChildren } from '@/models';
 import AnalyticsProvider from '@/components/analytics/AnalyticsProvider';
+import { AuthProvider } from '@/contexts/AuthContext';
 
 /**
  * Main application provider component
@@ -18,6 +19,7 @@ import AnalyticsProvider from '@/components/analytics/AnalyticsProvider';
  * - Language provider for internationalization
  * - Translation provider for easy text translation
  * - Analytics provider for Google Analytics with cookie consent
+ * - Auth provider for Firebase authentication
  */
 export function Provider({ children }: WithChildren) {
   // Google Analytics measurement ID
@@ -36,8 +38,10 @@ export function Provider({ children }: WithChildren) {
           <LanguageProvider>
             <TranslationProvider>
               <AlertProvider>
-                {children}
-                <AnalyticsProvider gaId={gaId} />
+                <AuthProvider>
+                  {children}
+                  <AnalyticsProvider gaId={gaId} />
+                </AuthProvider>
               </AlertProvider>
             </TranslationProvider>
           </LanguageProvider>

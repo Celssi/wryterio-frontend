@@ -6,7 +6,10 @@
   "nav": {
     "home": "Etusivu",
     "editor": "Editori",
-    "about": "Tietoa"
+    "about": "Tietoa",
+    "privacyPolicy": "Tietosuojakäytäntö",
+    "cookiePolicy": "Evästekäytäntö",
+    "cookieSettings": "Evästeasetukset"
   },
   "languages": {
     "en": "Englanti",

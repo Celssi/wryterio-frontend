@@ -9,3 +9,6 @@ export * from './ui';
 
 // Feature components
 export * from './features';
+
+// Auth components
+export * from './auth';

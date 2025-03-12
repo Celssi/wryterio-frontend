@@ -1,7 +1,7 @@
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
-import { Box, Link as ChakraLink, Container, Flex, Text } from '@chakra-ui/react';
-import Link from 'next/link';
+import { Box, Container, Flex, Text } from '@chakra-ui/react';
+import NextLink from 'next/link';
 import { ReactNode } from 'react';
 
 interface FooterProps {
@@ -18,12 +18,14 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
   return (
     <Box
       as="footer"
-      py={8}
+      py={6}
       px={4}
       borderTop="1px"
       borderColor={colorMode === 'light' ? 'gray.200' : 'gray.700'}
       bg={colorMode === 'light' ? 'gray.50' : 'gray.900'}
       width="100%"
+      position="relative"
+      mt="auto"
     >
       <Container maxWidth="100vw" width="100%">
         <Flex direction="column" justify="center" align="center" gap={6} width="100%">
@@ -52,7 +54,7 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
               colorMode={colorMode}
               accentColor={colors.accentColor}
             >
-              {t('footer.privacyPolicy')}
+              {t('nav.privacyPolicy')}
             </FooterLink>
 
             <FooterLink
@@ -60,36 +62,30 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
               colorMode={colorMode}
               accentColor={colors.accentColor}
             >
-              {t('footer.cookiePolicy')}
+              {t('nav.cookiePolicy')}
             </FooterLink>
 
-            {onOpenCookieSettings && (
-              <ChakraLink
-                fontSize="sm"
-                fontWeight="medium"
-                px={2}
-                py={1}
-                borderRadius="md"
-                color={colorMode === 'light' ? 'gray.600' : 'gray.400'}
-                _hover={{
-                  color: colors.accentColor,
-                  bg: colorMode === 'light' ? 'gray.100' : 'gray.800',
-                }}
-                onClick={onOpenCookieSettings}
-                cursor="pointer"
-                transition="all 0.2s"
-              >
-                {t('footer.cookieSettings')}
-              </ChakraLink>
-            )}
+            <Text
+              as="span"
+              onClick={onOpenCookieSettings}
+              color={colorMode === 'light' ? 'gray.600' : 'gray.400'}
+              _hover={{
+                color: colors.accentColor,
+                textDecoration: 'none',
+              }}
+              fontSize="sm"
+              cursor="pointer"
+              textAlign="center"
+            >
+              {t('nav.cookieSettings')}
+            </Text>
           </Flex>
 
-          {/* Copyright text - second line */}
+          {/* Copyright line */}
           <Text
-            fontSize="sm"
+            fontSize="xs"
             color={colorMode === 'light' ? 'gray.600' : 'gray.400'}
             textAlign="center"
-            width="100%"
           >
             © {year} Wryterio. {t('footer.allRightsReserved')}
           </Text>
@@ -106,23 +102,22 @@ type FooterLinkProps = {
   accentColor: string;
 };
 
-const FooterLink = ({ href, children, colorMode, accentColor }: FooterLinkProps) => (
-  <Link href={href} legacyBehavior={false} passHref={false}>
-    <ChakraLink
-      as="span"
-      fontSize="sm"
-      fontWeight="medium"
-      px={2}
-      py={1}
-      borderRadius="md"
-      color={colorMode === 'light' ? 'gray.600' : 'gray.400'}
-      _hover={{
-        color: accentColor,
-        bg: colorMode === 'light' ? 'gray.100' : 'gray.800',
-      }}
-      transition="all 0.2s"
-    >
-      {children}
-    </ChakraLink>
-  </Link>
-);
+const FooterLink = ({ href, children, colorMode, accentColor }: FooterLinkProps) => {
+  return (
+    <NextLink href={href} legacyBehavior={false}>
+      <Text
+        as="span"
+        color={colorMode === 'light' ? 'gray.600' : 'gray.400'}
+        _hover={{
+          color: accentColor,
+          textDecoration: 'none',
+        }}
+        fontSize="sm"
+        textAlign="center"
+        cursor="pointer"
+      >
+        {children}
+      </Text>
+    </NextLink>
+  );
+};
