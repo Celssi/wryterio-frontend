@@ -62,7 +62,7 @@
     "addChapter": "Lisää Luku",
     "welcome": {
       "title": "Tervetuloa Wryterioon",
-      "description": "Luo uusi kirja aloittaaksesi kirjoittamisen. Työsi tallennetaan automaattisesti selaimeesi."
+      "description": "Luo uusi kirja aloittaaksesi kirjoittamisen."
     },
     "noChapter": {
       "title": "Ei lukua valittuna.",

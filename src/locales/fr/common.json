@@ -62,7 +62,7 @@
     "addChapter": "Ajouter un chapitre",
     "welcome": {
       "title": "Bienvenue sur Wryterio",
-      "description": "Créez un nouveau livre pour commencer votre voyage d'écriture. Votre travail sera automatiquement sauvegardé dans votre navigateur."
+      "description": "Créez un nouveau livre pour commencer votre voyage d'écriture."
     },
     "noChapter": {
       "title": "Aucun chapitre sélectionné.",

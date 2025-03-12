@@ -1,5 +1,13 @@
 'use client';
 
+import { EditorControls, EmptyStateContainer } from '@/components';
+import { GlowEffect } from '@/components/ui/effects';
+import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { GradientTitle } from '@/components/ui/typography';
+import { useLocalization } from '@/hooks/useLocalization';
+import { useToast } from '@/hooks/useToast';
+import { useBookStore, useEditorStateStore } from '@/stores';
+import { countWords } from '@/utils/textUtils';
 import {
   Box,
   BoxProps,
@@ -15,15 +23,6 @@ import { BookOpen, FileText, Minimize2, Plus } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-
-import { EditorControls, EmptyStateContainer } from '@/components';
-import { GlowEffect } from '@/components/ui/effects';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { GradientTitle } from '@/components/ui/typography';
-import { useLocalization } from '@/hooks/useLocalization';
-import { useToast } from '@/hooks/useToast';
-import { useBookStore, useEditorStateStore } from '@/stores';
-import { countWords } from '@/utils/textUtils';
 
 import { EditorTabs } from './EditorTabs';
 import WordCountIndicator from './WordCountIndicator';
@@ -490,21 +489,6 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
               backgroundImage={elementStyles.editorGradient}
             >
               <Box textAlign="center" maxW="500px" p={10}>
-                <Box
-                  borderWidth="1px"
-                  borderColor={colors.inputBorderColor}
-                  borderRadius="full"
-                  width="80px"
-                  height="80px"
-                  display="flex"
-                  alignItems="center"
-                  justifyContent="center"
-                  mx="auto"
-                  mb={6}
-                  bgGradient="radial(rgba(45, 55, 72, 0.3), transparent 70%)"
-                >
-                  <Plus size={28} color={colors.iconColor} />
-                </Box>
                 <Text fontSize="lg" mb={2}>
                   {t('editor.noChapter.title')}
                 </Text>
@@ -528,7 +512,7 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                   title={t('editor.tooltips.addChapter')}
                 >
                   <Plus size={14} />
-                  <FileText size={14} color={isDark ? 'teal.200' : 'teal.600'} />
+                  <FileText size={14} />
                 </ChakraButton>
               </Box>
             </Flex>

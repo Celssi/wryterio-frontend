@@ -62,7 +62,7 @@
     "addChapter": "Add Chapter",
     "welcome": {
       "title": "Welcome to Wryterio",
-      "description": "Create a new book to get started with your writing journey. Your work will be saved automatically in your browser."
+      "description": "Create a new book to get started with your writing journey."
     },
     "noChapter": {
       "title": "No chapter selected.",
