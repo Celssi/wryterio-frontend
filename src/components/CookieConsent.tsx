@@ -6,6 +6,7 @@ import { keyframes } from '@emotion/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
+import { useLocalization } from '@/hooks/useLocalization';
 
 type ConsentStatus = 'pending' | 'accepted' | 'rejected';
 
@@ -43,6 +44,7 @@ export default function CookieConsent({ onAccept, onReject }: CookieConsentProps
   const [visible, setVisible] = useState(false);
   const pathname = usePathname();
   const { colorMode } = useColorMode();
+  const { t } = useLocalization();
   const isPolicyPage = pathname === '/privacy-policy' || pathname === '/cookie-policy';
   const [navigatedFromConsent, setNavigatedFromConsent] = useState(false);
 
@@ -178,9 +180,7 @@ export default function CookieConsent({ onAccept, onReject }: CookieConsentProps
         py={{ base: 1, md: 2 }}
       >
         <Text fontSize={{ base: 'sm', md: 'md' }} lineHeight="tall">
-          We use cookies to enhance your experience on our website. By clicking &#34;Accept
-          All&#34;, you consent to the use of cookies for analytics and personalized content. Visit
-          our{' '}
+          {t('cookieConsent.message')}{' '}
           <Link href="/privacy-policy" onClick={handlePolicyLinkClick}>
             <Text
               as="span"
@@ -188,10 +188,10 @@ export default function CookieConsent({ onAccept, onReject }: CookieConsentProps
               fontWeight="medium"
               textDecoration="underline"
             >
-              Privacy Policy
+              {t('cookieConsent.privacyPolicy')}
             </Text>
           </Link>{' '}
-          and{' '}
+          {t('cookieConsent.and')}{' '}
           <Link href="/cookie-policy" onClick={handlePolicyLinkClick}>
             <Text
               as="span"
@@ -199,10 +199,10 @@ export default function CookieConsent({ onAccept, onReject }: CookieConsentProps
               fontWeight="medium"
               textDecoration="underline"
             >
-              Cookie Policy
+              {t('cookieConsent.cookiePolicy')}
             </Text>
           </Link>{' '}
-          to learn more.
+          {t('cookieConsent.learnMore')}
         </Text>
         <Flex gap={3} mt={{ base: 2, md: 0 }} flexShrink={0}>
           <Button
@@ -220,7 +220,7 @@ export default function CookieConsent({ onAccept, onReject }: CookieConsentProps
             transition="all 0.2s"
             px={5}
           >
-            Reject All
+            {t('cookieConsent.rejectAll')}
           </Button>
           <Button
             size="md"
@@ -236,7 +236,7 @@ export default function CookieConsent({ onAccept, onReject }: CookieConsentProps
             transition="all 0.2s"
             px={5}
           >
-            Accept All
+            {t('cookieConsent.acceptAll')}
           </Button>
         </Flex>
       </Flex>

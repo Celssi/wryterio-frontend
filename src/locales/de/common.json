@@ -138,15 +138,112 @@
     "sectionTitle": "Hauptfunktionen",
     "chapterManagement": {
       "title": "Kapitel-Management",
-      "description": "Organisieren Sie Ihr Buch in Kapitel und navigieren Sie einfach zwischen ihnen. Wryterio hilft Ihnen, Ihre Texte strukturiert und organisiert zu halten, was das Verwalten großer Schreibprojekte erleichtert."
+      "description": "Organisieren Sie Ihr Buch in Kapitel und navigieren Sie einfach zwischen ihnen. Wryterio hilft Ihnen, Ihre Schreibarbeit strukturiert und organisiert zu halten, was die Verwaltung großer Schreibprojekte erleichtert."
     },
     "distractionFree": {
       "title": "Ablenkungsfreies Schreiben",
-      "description": "Unsere klare, minimalistische Benutzeroberfläche hilft Ihnen, sich auf Ihr Schreiben zu konzentrieren, ohne unnötige Ablenkungen. Das einfache Design stellt Ihren Inhalt in den Mittelpunkt."
+      "description": "Unsere klare, minimalistische Oberfläche hilft Ihnen, sich auf Ihr Schreiben zu konzentrieren, ohne unnötige Ablenkungen. Das einfache Design stellt Ihren Inhalt in den Vordergrund."
     },
     "darkMode": {
       "title": "Dunkel- & Hellmodus",
-      "description": "Schreiben Sie bequem bei Tag oder Nacht mit Themenunterstützung. Wählen Sie das visuelle Thema, das am besten zu Ihrer Umgebung und Ihren Vorlieben passt."
+      "description": "Schreiben Sie bequem Tag und Nacht mit Themenunterstützung. Wählen Sie das visuelle Thema, das am besten zu Ihrer Umgebung und Ihren Vorlieben passt."
+    }
+  },
+  "cookieConsent": {
+    "message": "Wir verwenden Cookies, um Ihre Erfahrung auf unserer Website zu verbessern. Durch Klicken auf \"Alle akzeptieren\" stimmen Sie der Verwendung von Cookies für Analysen und personalisierte Inhalte zu. Besuchen Sie unsere",
+    "privacyPolicy": "Datenschutzrichtlinie",
+    "and": "und",
+    "cookiePolicy": "Cookie-Richtlinie",
+    "learnMore": "um mehr zu erfahren.",
+    "acceptAll": "Alle akzeptieren",
+    "rejectAll": "Alle ablehnen"
+  },
+  "policyPages": {
+    "common": {
+      "returnToHome": "Zurück zur Startseite",
+      "lastUpdated": "Zuletzt aktualisiert"
+    },
+    "privacy": {
+      "title": "Datenschutzrichtlinie",
+      "introduction": {
+        "heading": "1. Einführung",
+        "content": "Diese Datenschutzrichtlinie erklärt, wie wir Ihre persönlichen Daten sammeln, verwenden, speichern und schützen, wenn Sie unsere Website nutzen. Wir respektieren Ihre Privatsphäre und verpflichten uns, Ihre persönlichen Daten zu schützen."
+      },
+      "informationWeCollect": {
+        "heading": "2. Informationen, die wir sammeln",
+        "content": "Wir sammeln Informationen, die Sie uns direkt zur Verfügung stellen, zum Beispiel, wenn Sie ein Konto erstellen, unsere Dienste nutzen oder uns für Unterstützung kontaktieren."
+      },
+      "howWeUseInformation": {
+        "heading": "3. Wie wir Ihre Informationen verwenden",
+        "content": "Wir verwenden Ihre Informationen, um unsere Dienste bereitzustellen, zu erhalten und zu verbessern, um neue Funktionen zu entwickeln und um unsere Nutzer zu schützen."
+      },
+      "cookies": {
+        "heading": "4. Cookies und Tracking-Technologien",
+        "content": "Wir verwenden Cookies und ähnliche Tracking-Technologien, um Aktivitäten auf unserer Website zu verfolgen und bestimmte Informationen zu speichern."
+      },
+      "dataSharing": {
+        "heading": "5. Datenaustausch und Offenlegung",
+        "content": "Wir teilen Ihre persönlichen Daten nicht mit Dritten, außer wie in dieser Datenschutzrichtlinie beschrieben."
+      },
+      "dataSecurity": {
+        "heading": "6. Datensicherheit",
+        "content": "Wir ergreifen angemessene Maßnahmen, um Ihre persönlichen Daten vor Verlust, Diebstahl, Missbrauch, unbefugtem Zugriff, Offenlegung, Änderung und Zerstörung zu schützen."
+      },
+      "yourRights": {
+        "heading": "7. Ihre Rechte",
+        "content": "Je nach Ihrem Standort haben Sie möglicherweise bestimmte Rechte bezüglich Ihrer persönlichen Daten, wie das Recht auf Zugriff, Korrektur oder Löschung Ihrer Daten."
+      },
+      "changes": {
+        "heading": "8. Änderungen dieser Datenschutzrichtlinie",
+        "content": "Wir können diese Datenschutzrichtlinie von Zeit zu Zeit aktualisieren. Wir werden Sie über Änderungen informieren, indem wir die neue Datenschutzrichtlinie auf dieser Seite veröffentlichen."
+      },
+      "contact": {
+        "heading": "9. Kontaktieren Sie uns",
+        "content": "Wenn Sie Fragen zu dieser Datenschutzrichtlinie haben, kontaktieren Sie uns bitte."
+      }
+    },
+    "cookie": {
+      "title": "Cookie-Richtlinie",
+      "introduction": {
+        "heading": "1. Einführung",
+        "content": "Diese Cookie-Richtlinie erklärt, wie wir Cookies und ähnliche Technologien auf unserer Website verwenden und welche Wahlmöglichkeiten Sie bezüglich dieser Technologien haben."
+      },
+      "whatAreCookies": {
+        "heading": "2. Was sind Cookies",
+        "content": "Cookies sind kleine Textdateien, die auf Ihrem Gerät platziert werden, wenn Sie eine Website besuchen. Sie werden weithin verwendet, um Websites effizienter arbeiten zu lassen und den Website-Betreibern Informationen zu liefern."
+      },
+      "typeOfCookies": {
+        "heading": "3. Arten von Cookies, die wir verwenden",
+        "content": "Wir verwenden verschiedene Arten von Cookies für verschiedene Zwecke, darunter essenzielle Cookies, Leistungs-Cookies, Funktionalitäts-Cookies und Targeting/Werbe-Cookies."
+      },
+      "essentialCookies": {
+        "heading": "4. Essenzielle Cookies",
+        "content": "Diese Cookies sind für das ordnungsgemäße Funktionieren der Website notwendig und können in unseren Systemen nicht deaktiviert werden."
+      },
+      "performanceCookies": {
+        "heading": "5. Leistungs-Cookies",
+        "content": "Diese Cookies ermöglichen es uns, Besuche und Verkehrsquellen zu zählen, damit wir die Leistung unserer Website messen und verbessern können."
+      },
+      "functionalityCookies": {
+        "heading": "6. Funktionalitäts-Cookies",
+        "content": "Diese Cookies ermöglichen es der Website, verbesserte Funktionalität und Personalisierung bereitzustellen."
+      },
+      "targetingCookies": {
+        "heading": "7. Targeting/Werbe-Cookies",
+        "content": "Diese Cookies können über unsere Website von unseren Werbepartnern gesetzt werden, um ein Profil Ihrer Interessen zu erstellen und Ihnen relevante Anzeigen auf anderen Websites zu zeigen."
+      },
+      "managingCookies": {
+        "heading": "8. Wie man Cookies verwaltet",
+        "content": "Sie können Ihren Browser so einstellen, dass er alle oder einige Browser-Cookies ablehnt, oder Sie alarmiert, wenn Websites Cookies setzen oder darauf zugreifen."
+      },
+      "changes": {
+        "heading": "9. Änderungen dieser Cookie-Richtlinie",
+        "content": "Wir können diese Cookie-Richtlinie von Zeit zu Zeit aktualisieren. Wir werden Sie über Änderungen informieren, indem wir die neue Cookie-Richtlinie auf dieser Seite veröffentlichen."
+      },
+      "contact": {
+        "heading": "10. Kontaktieren Sie uns",
+        "content": "Wenn Sie Fragen zu dieser Cookie-Richtlinie haben, kontaktieren Sie uns bitte."
+      }
     }
   }
 }

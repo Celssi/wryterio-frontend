@@ -135,18 +135,115 @@
     }
   },
   "features": {
-    "sectionTitle": "Avainominaisuudet",
+    "sectionTitle": "Tärkeimmät ominaisuudet",
     "chapterManagement": {
-      "title": "Lukujen Hallinta",
-      "description": "Järjestä kirjasi lukuihin ja navigoi niiden välillä helposti. Wryterio auttaa pitämään kirjoituksesi järjestyksessä, mikä helpottaa suurten kirjoitusprojektien hallintaa."
+      "title": "Lukujen hallinta",
+      "description": "Järjestä kirjasi lukuihin ja navigoi helposti niiden välillä. Wryterio auttaa pitämään kirjoittamisesi jäsenneltynä ja järjestettynä, mikä helpottaa laajojen kirjoitusprojektien hallintaa."
     },
     "distractionFree": {
-      "title": "Häiriötön Kirjoittaminen",
-      "description": "Puhdas, minimalistinen käyttöliittymämme auttaa sinua keskittymään kirjoittamiseen ilman tarpeettomia häiriötekijöitä. Yksinkertainen muotoilu asettaa sisältösi etusijalle."
+      "title": "Häiriötön kirjoittaminen",
+      "description": "Puhdas, minimalistinen käyttöliittymämme auttaa sinua keskittymään kirjoittamiseen ilman tarpeettomia häiriötekijöitä. Yksinkertainen design asettaa sisältösi etusijalle."
     },
     "darkMode": {
-      "title": "Tumma & Vaalea Tila",
-      "description": "Kirjoita mukavasti päivällä tai yöllä teematuen avulla. Valitse visuaalinen teema, joka toimii parhaiten ympäristössäsi ja mieltymyksissäsi."
+      "title": "Tumma ja vaalea tila",
+      "description": "Kirjoita mukavasti päivällä ja yöllä teematuella. Valitse visuaalinen teema, joka sopii parhaiten ympäristöösi ja mieltymyksiisi."
+    }
+  },
+  "cookieConsent": {
+    "message": "Käytämme evästeitä parantaaksemme käyttökokemustasi verkkosivustollamme. Klikkaamalla \"Hyväksy kaikki\", suostut evästeiden käyttöön analytiikkaa ja personoitua sisältöä varten. Tutustu",
+    "privacyPolicy": "Tietosuojakäytäntöömme",
+    "and": "ja",
+    "cookiePolicy": "Evästekäytäntöömme",
+    "learnMore": "saadaksesi lisätietoja.",
+    "acceptAll": "Hyväksy kaikki",
+    "rejectAll": "Hylkää kaikki"
+  },
+  "policyPages": {
+    "common": {
+      "returnToHome": "Palaa etusivulle",
+      "lastUpdated": "Viimeksi päivitetty"
+    },
+    "privacy": {
+      "title": "Tietosuojakäytäntö",
+      "introduction": {
+        "heading": "1. Johdanto",
+        "content": "Tämä tietosuojakäytäntö selittää, kuinka keräämme, käytämme, säilytämme ja suojaamme henkilötietojasi, kun käytät verkkosivustoamme. Kunnioitamme yksityisyyttäsi ja olemme sitoutuneet suojaamaan henkilötietojasi."
+      },
+      "informationWeCollect": {
+        "heading": "2. Keräämämme tiedot",
+        "content": "Keräämme tietoja, joita annat meille suoraan, kuten luodessasi tilin, käyttäessäsi palveluitamme tai ottaessasi meihin yhteyttä tuen saamiseksi."
+      },
+      "howWeUseInformation": {
+        "heading": "3. Kuinka käytämme tietojasi",
+        "content": "Käytämme tietojasi palveluidemme tarjoamiseen, ylläpitämiseen ja parantamiseen, uusien ominaisuuksien kehittämiseen ja käyttäjiemme suojaamiseen."
+      },
+      "cookies": {
+        "heading": "4. Evästeet ja seurantateknologiat",
+        "content": "Käytämme evästeitä ja vastaavia seurantateknologioita seurataksemme toimintaa verkkosivustollamme ja säilyttääksemme tiettyjä tietoja."
+      },
+      "dataSharing": {
+        "heading": "5. Tietojen jakaminen ja luovuttaminen",
+        "content": "Emme jaa henkilötietojasi kolmansien osapuolten kanssa paitsi tässä tietosuojakäytännössä kuvatuilla tavoilla."
+      },
+      "dataSecurity": {
+        "heading": "6. Tietoturva",
+        "content": "Teemme kohtuullisia toimenpiteitä auttaaksemme suojaamaan henkilötietojasi menetykseltä, varkaudelta, väärinkäytöltä, luvattomalta pääsyltä, luovuttamiselta, muuttamiselta ja tuhoamiselta."
+      },
+      "yourRights": {
+        "heading": "7. Oikeutesi",
+        "content": "Sijaintisi mukaan sinulla voi olla tiettyjä oikeuksia henkilötietojesi suhteen, kuten oikeus päästä käsiksi, korjata tai poistaa tietojasi."
+      },
+      "changes": {
+        "heading": "8. Muutokset tähän tietosuojakäytäntöön",
+        "content": "Voimme päivittää tätä tietosuojakäytäntöä ajoittain. Ilmoitamme sinulle muutoksista julkaisemalla uuden tietosuojakäytännön tällä sivulla."
+      },
+      "contact": {
+        "heading": "9. Ota yhteyttä",
+        "content": "Jos sinulla on kysyttävää tästä tietosuojakäytännöstä, ota meihin yhteyttä."
+      }
+    },
+    "cookie": {
+      "title": "Evästekäytäntö",
+      "introduction": {
+        "heading": "1. Johdanto",
+        "content": "Tämä evästekäytäntö selittää, kuinka käytämme evästeitä ja vastaavia teknologioita verkkosivustollamme, sekä valintasi näiden teknologioiden suhteen."
+      },
+      "whatAreCookies": {
+        "heading": "2. Mitä evästeet ovat",
+        "content": "Evästeet ovat pieniä tekstitiedostoja, jotka sijoitetaan laitteellesi, kun vierailet verkkosivustolla. Niitä käytetään laajalti verkkosivustojen tehokkaamman toiminnan mahdollistamiseksi ja tietojen tarjoamiseksi verkkosivuston omistajille."
+      },
+      "typeOfCookies": {
+        "heading": "3. Käyttämämme evästeet",
+        "content": "Käytämme erilaisia evästeitä eri tarkoituksiin, mukaan lukien välttämättömät evästeet, suorituskykyevästeet, toiminnallisuusevästeet ja kohdentamisevästeet/mainosevästeet."
+      },
+      "essentialCookies": {
+        "heading": "4. Välttämättömät evästeet",
+        "content": "Nämä evästeet ovat välttämättömiä verkkosivuston asianmukaiselle toiminnalle, eikä niitä voi poistaa käytöstä järjestelmissämme."
+      },
+      "performanceCookies": {
+        "heading": "5. Suorituskykyevästeet",
+        "content": "Nämä evästeet mahdollistavat käyntien ja liikennelähteiden laskemisen, jotta voimme mitata ja parantaa sivustomme suorituskykyä."
+      },
+      "functionalityCookies": {
+        "heading": "6. Toiminnallisuusevästeet",
+        "content": "Nämä evästeet mahdollistavat verkkosivuston parannetun toiminnallisuuden ja personoinnin."
+      },
+      "targetingCookies": {
+        "heading": "7. Kohdentamisevästeet/mainosevästeet",
+        "content": "Nämä evästeet voidaan asettaa sivustomme kautta mainoskumppaneidemme toimesta luomaan profiilin kiinnostuksistasi ja näyttämään sinulle merkityksellisiä mainoksia muilla sivustoilla."
+      },
+      "managingCookies": {
+        "heading": "8. Evästeiden hallinta",
+        "content": "Voit asettaa selaimesi kieltäytymään kaikista tai joistakin selainevästeitä tai ilmoittamaan, kun verkkosivustot asettavat evästeitä tai käyttävät niitä."
+      },
+      "changes": {
+        "heading": "9. Muutokset tähän evästekäytäntöön",
+        "content": "Voimme päivittää tätä evästekäytäntöä ajoittain. Ilmoitamme sinulle muutoksista julkaisemalla uuden evästekäytännön tällä sivulla."
+      },
+      "contact": {
+        "heading": "10. Ota yhteyttä",
+        "content": "Jos sinulla on kysyttävää tästä evästekäytännöstä, ota meihin yhteyttä."
+      }
     }
   }
 }

@@ -138,15 +138,112 @@
     "sectionTitle": "Fonctionnalités Clés",
     "chapterManagement": {
       "title": "Gestion des Chapitres",
-      "description": "Organisez votre livre en chapitres et naviguez facilement entre eux. Wryterio vous aide à garder votre écriture structurée et organisée, ce qui facilite la gestion de grands projets d'écriture."
+      "description": "Organisez votre livre en chapitres et naviguez facilement entre eux. Wryterio vous aide à structurer et organiser votre écriture, facilitant la gestion de grands projets d'écriture."
     },
     "distractionFree": {
       "title": "Écriture Sans Distraction",
-      "description": "Notre interface épurée et minimaliste vous aide à vous concentrer sur votre écriture sans distractions inutiles. La conception simple met votre contenu au premier plan."
+      "description": "Notre interface propre et minimaliste vous aide à vous concentrer sur votre écriture sans distractions inutiles. Le design simple met votre contenu au premier plan."
     },
     "darkMode": {
-      "title": "Mode Sombre & Clair",
-      "description": "Écrivez confortablement jour et nuit avec le support de thème. Choisissez le thème visuel qui convient le mieux à votre environnement et à vos préférences."
+      "title": "Mode Sombre et Clair",
+      "description": "Écrivez confortablement jour et nuit avec le support de thème. Choisissez le thème visuel qui convient le mieux à votre environnement et vos préférences."
+    }
+  },
+  "cookieConsent": {
+    "message": "Nous utilisons des cookies pour améliorer votre expérience sur notre site. En cliquant sur \"Tout Accepter\", vous consentez à l'utilisation de cookies pour l'analyse et le contenu personnalisé. Visitez notre",
+    "privacyPolicy": "Politique de Confidentialité",
+    "and": "et",
+    "cookiePolicy": "Politique de Cookies",
+    "learnMore": "pour en savoir plus.",
+    "acceptAll": "Tout Accepter",
+    "rejectAll": "Tout Rejeter"
+  },
+  "policyPages": {
+    "common": {
+      "returnToHome": "Retour à l'Accueil",
+      "lastUpdated": "Dernière mise à jour"
+    },
+    "privacy": {
+      "title": "Politique de Confidentialité",
+      "introduction": {
+        "heading": "1. Introduction",
+        "content": "Cette Politique de Confidentialité explique comment nous collectons, utilisons, stockons et protégeons vos informations personnelles lorsque vous utilisez notre site web. Nous respectons votre vie privée et nous nous engageons à protéger vos données personnelles."
+      },
+      "informationWeCollect": {
+        "heading": "2. Informations que nous collectons",
+        "content": "Nous collectons des informations que vous nous fournissez directement, comme lorsque vous créez un compte, utilisez nos services ou nous contactez pour obtenir de l'aide."
+      },
+      "howWeUseInformation": {
+        "heading": "3. Comment nous utilisons vos informations",
+        "content": "Nous utilisons vos informations pour fournir, maintenir et améliorer nos services, développer de nouvelles fonctionnalités et protéger nos utilisateurs."
+      },
+      "cookies": {
+        "heading": "4. Cookies et technologies de suivi",
+        "content": "Nous utilisons des cookies et des technologies de suivi similaires pour suivre l'activité sur notre site web et conserver certaines informations."
+      },
+      "dataSharing": {
+        "heading": "5. Partage et divulgation de données",
+        "content": "Nous ne partageons pas vos informations personnelles avec des tiers, sauf dans les cas décrits dans cette Politique de Confidentialité."
+      },
+      "dataSecurity": {
+        "heading": "6. Sécurité des données",
+        "content": "Nous prenons des mesures raisonnables pour aider à protéger vos informations personnelles contre la perte, le vol, l'utilisation abusive, l'accès non autorisé, la divulgation, l'altération et la destruction."
+      },
+      "yourRights": {
+        "heading": "7. Vos droits",
+        "content": "Selon votre emplacement, vous pouvez avoir certains droits concernant vos informations personnelles, comme le droit d'accéder, de corriger ou de supprimer vos données."
+      },
+      "changes": {
+        "heading": "8. Modifications de cette Politique de Confidentialité",
+        "content": "Nous pouvons mettre à jour cette Politique de Confidentialité de temps en temps. Nous vous informerons de tout changement en publiant la nouvelle Politique de Confidentialité sur cette page."
+      },
+      "contact": {
+        "heading": "9. Nous contacter",
+        "content": "Si vous avez des questions sur cette Politique de Confidentialité, veuillez nous contacter."
+      }
+    },
+    "cookie": {
+      "title": "Politique de Cookies",
+      "introduction": {
+        "heading": "1. Introduction",
+        "content": "Cette Politique de Cookies explique comment nous utilisons les cookies et technologies similaires sur notre site web, et vos choix concernant ces technologies."
+      },
+      "whatAreCookies": {
+        "heading": "2. Que sont les cookies",
+        "content": "Les cookies sont de petits fichiers texte placés sur votre appareil lorsque vous visitez un site web. Ils sont largement utilisés pour faire fonctionner les sites web plus efficacement et fournir des informations aux propriétaires du site."
+      },
+      "typeOfCookies": {
+        "heading": "3. Types de cookies que nous utilisons",
+        "content": "Nous utilisons différents types de cookies à diverses fins, notamment des cookies essentiels, des cookies de performance, des cookies de fonctionnalité et des cookies de ciblage/publicité."
+      },
+      "essentialCookies": {
+        "heading": "4. Cookies essentiels",
+        "content": "Ces cookies sont nécessaires au bon fonctionnement du site web et ne peuvent pas être désactivés dans nos systèmes."
+      },
+      "performanceCookies": {
+        "heading": "5. Cookies de performance",
+        "content": "Ces cookies nous permettent de compter les visites et les sources de trafic afin de mesurer et d'améliorer les performances de notre site."
+      },
+      "functionalityCookies": {
+        "heading": "6. Cookies de fonctionnalité",
+        "content": "Ces cookies permettent au site web de fournir une fonctionnalité et une personnalisation améliorées."
+      },
+      "targetingCookies": {
+        "heading": "7. Cookies de ciblage/publicité",
+        "content": "Ces cookies peuvent être placés sur notre site par nos partenaires publicitaires pour créer un profil de vos intérêts et vous montrer des publicités pertinentes sur d'autres sites."
+      },
+      "managingCookies": {
+        "heading": "8. Comment gérer les cookies",
+        "content": "Vous pouvez configurer votre navigateur pour refuser tous les cookies ou certains cookies du navigateur, ou pour vous alerter lorsque des sites web définissent ou accèdent à des cookies."
+      },
+      "changes": {
+        "heading": "9. Modifications de cette Politique de Cookies",
+        "content": "Nous pouvons mettre à jour cette Politique de Cookies de temps en temps. Nous vous informerons de tout changement en publiant la nouvelle Politique de Cookies sur cette page."
+      },
+      "contact": {
+        "heading": "10. Nous contacter",
+        "content": "Si vous avez des questions sur cette Politique de Cookies, veuillez nous contacter."
+      }
     }
   }
 }

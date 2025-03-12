@@ -4,9 +4,11 @@ import { useColorMode } from '@/components/ui/providers/ColorMode';
 import { Box, Button, Container, Flex, Heading, Text, VStack } from '@chakra-ui/react';
 import Link from 'next/link';
 import React from 'react';
+import { useLocalization } from '@/hooks/useLocalization';
 
 export default function CookiePolicy() {
   const { colorMode } = useColorMode();
+  const { t } = useLocalization();
 
   return (
     <Box
@@ -39,7 +41,7 @@ export default function CookiePolicy() {
               transition="all 0.2s"
               px={5}
             >
-              Return to Home{' '}
+              {t('policyPages.common.returnToHome')}{' '}
               <Box as="span" ml={1} display="inline-block">
                 →
               </Box>
@@ -54,11 +56,11 @@ export default function CookiePolicy() {
           color={colorMode === 'light' ? 'gray.800' : 'white'}
           fontWeight="bold"
         >
-          Cookie Policy
+          {t('policyPages.cookie.title')}
         </Heading>
 
         <Text mb={6} color={colorMode === 'light' ? 'gray.500' : 'gray.400'} fontSize="sm">
-          Last updated: {new Date().toLocaleDateString()}
+          {t('policyPages.common.lastUpdated')}: {new Date().toLocaleDateString()}
         </Text>
 
         <Box
@@ -76,12 +78,10 @@ export default function CookiePolicy() {
             color={colorMode === 'light' ? 'gray.700' : 'gray.100'}
             fontWeight="semibold"
           >
-            1. Introduction
+            {t('policyPages.cookie.introduction.heading')}
           </Heading>
           <Text color={colorMode === 'light' ? 'gray.700' : 'gray.300'}>
-            This Cookie Policy explains how we use cookies and similar technologies on our website.
-            When you first visit our site, we ask for your consent to use cookies according to this
-            policy.
+            {t('policyPages.cookie.introduction.content')}
           </Text>
         </Box>
 
@@ -93,12 +93,10 @@ export default function CookiePolicy() {
             color={colorMode === 'light' ? 'gray.700' : 'gray.100'}
             fontWeight="semibold"
           >
-            2. What Are Cookies
+            {t('policyPages.cookie.whatAreCookies.heading')}
           </Heading>
           <Text color={colorMode === 'light' ? 'gray.700' : 'gray.300'}>
-            Cookies are small text files that are stored on your device when you visit a website.
-            They are widely used to make websites work more efficiently and provide information to
-            the website owners.
+            {t('policyPages.cookie.whatAreCookies.content')}
           </Text>
         </Box>
 
@@ -110,78 +108,10 @@ export default function CookiePolicy() {
             color={colorMode === 'light' ? 'gray.700' : 'gray.100'}
             fontWeight="semibold"
           >
-            3. Types of Cookies We Use
+            {t('policyPages.cookie.typeOfCookies.heading')}
           </Heading>
-          <VStack align="start" gap={4} pl={0}>
-            <Box
-              p={4}
-              bg={colorMode === 'light' ? 'blue.50' : 'blue.900'}
-              borderRadius="md"
-              width="100%"
-              borderLeft="4px"
-              borderColor={colorMode === 'light' ? 'blue.400' : 'blue.500'}
-            >
-              <Heading
-                as="h3"
-                size="sm"
-                mb={2}
-                color={colorMode === 'light' ? 'blue.700' : 'blue.200'}
-                fontWeight="semibold"
-              >
-                3.1 Essential Cookies
-              </Heading>
-              <Text color={colorMode === 'light' ? 'gray.700' : 'gray.300'}>
-                These cookies are necessary for the website to function properly. They enable basic
-                functions like page navigation and access to secure areas of the website.
-              </Text>
-            </Box>
-
-            <Box
-              p={4}
-              bg={colorMode === 'light' ? 'blue.50' : 'blue.900'}
-              borderRadius="md"
-              width="100%"
-              borderLeft="4px"
-              borderColor={colorMode === 'light' ? 'blue.400' : 'blue.500'}
-            >
-              <Heading
-                as="h3"
-                size="sm"
-                mb={2}
-                color={colorMode === 'light' ? 'blue.700' : 'blue.200'}
-                fontWeight="semibold"
-              >
-                3.2 Analytics Cookies
-              </Heading>
-              <Text color={colorMode === 'light' ? 'gray.700' : 'gray.300'}>
-                We use Google Analytics to collect anonymous information about how visitors use our
-                website. These cookies help us understand visitor patterns, which pages are popular,
-                and how visitors move around the site.
-              </Text>
-            </Box>
-          </VStack>
-        </Box>
-
-        <Box mb={8}>
-          <Heading
-            as="h2"
-            size="md"
-            mb={3}
-            color={colorMode === 'light' ? 'gray.700' : 'gray.100'}
-            fontWeight="semibold"
-          >
-            4. Google Analytics
-          </Heading>
-          <Text mb={3} color={colorMode === 'light' ? 'gray.700' : 'gray.300'}>
-            Our website uses Google Analytics, a web analytics service provided by Google, Inc.
-            Google Analytics uses cookies to help us analyze how users use our site.
-          </Text>
           <Text color={colorMode === 'light' ? 'gray.700' : 'gray.300'}>
-            The information generated by the cookie about your use of our website (including your IP
-            address) will be transmitted to and stored by Google on servers in the United States.
-            Google will use this information for the purpose of evaluating your use of the website,
-            compiling reports on website activity, and providing other services relating to website
-            activity and internet usage.
+            {t('policyPages.cookie.typeOfCookies.content')}
           </Text>
         </Box>
 
@@ -193,18 +123,10 @@ export default function CookiePolicy() {
             color={colorMode === 'light' ? 'gray.700' : 'gray.100'}
             fontWeight="semibold"
           >
-            5. Managing Cookies
+            {t('policyPages.cookie.essentialCookies.heading')}
           </Heading>
-          <Text mb={3} color={colorMode === 'light' ? 'gray.700' : 'gray.300'}>
-            You can control and/or delete cookies as you wish. You can delete all cookies that are
-            already on your device and you can set most browsers to prevent them from being placed.
-            However, if you do this, you may have to manually adjust some preferences every time you
-            visit our site, and some services and functionalities may not work.
-          </Text>
           <Text color={colorMode === 'light' ? 'gray.700' : 'gray.300'}>
-            You can manage your cookie preferences through the consent popup that appears when you
-            first visit our site. You can also change your cookie preferences at any time by
-            clearing your browser cookies and revisiting our site.
+            {t('policyPages.cookie.essentialCookies.content')}
           </Text>
         </Box>
 
@@ -216,11 +138,10 @@ export default function CookiePolicy() {
             color={colorMode === 'light' ? 'gray.700' : 'gray.100'}
             fontWeight="semibold"
           >
-            6. Changes to This Policy
+            {t('policyPages.cookie.performanceCookies.heading')}
           </Heading>
           <Text color={colorMode === 'light' ? 'gray.700' : 'gray.300'}>
-            We may update our Cookie Policy from time to time. We will notify you of any changes by
-            posting the new Cookie Policy on this page.
+            {t('policyPages.cookie.performanceCookies.content')}
           </Text>
         </Box>
 
@@ -232,33 +153,72 @@ export default function CookiePolicy() {
             color={colorMode === 'light' ? 'gray.700' : 'gray.100'}
             fontWeight="semibold"
           >
-            7. Contact Us
+            {t('policyPages.cookie.functionalityCookies.heading')}
           </Heading>
-          <Text mb={3} color={colorMode === 'light' ? 'gray.700' : 'gray.300'}>
-            If you have any questions about our Cookie Policy, please contact us.
-          </Text>
           <Text color={colorMode === 'light' ? 'gray.700' : 'gray.300'}>
-            For more information about how we protect your data, please see our{' '}
-            <Link
-              href="/privacy-policy"
-              style={{
-                color: colorMode === 'dark' ? '#90cdf4' : '#3182ce',
-                textDecoration: 'underline',
-              }}
-            >
-              Privacy Policy
-            </Link>
-            .
+            {t('policyPages.cookie.functionalityCookies.content')}
           </Text>
         </Box>
 
-        <Box
-          height="1px"
-          width="100%"
-          mt={10}
-          mb={8}
-          bg={colorMode === 'light' ? 'gray.200' : 'gray.700'}
-        />
+        <Box mb={8}>
+          <Heading
+            as="h2"
+            size="md"
+            mb={3}
+            color={colorMode === 'light' ? 'gray.700' : 'gray.100'}
+            fontWeight="semibold"
+          >
+            {t('policyPages.cookie.targetingCookies.heading')}
+          </Heading>
+          <Text color={colorMode === 'light' ? 'gray.700' : 'gray.300'}>
+            {t('policyPages.cookie.targetingCookies.content')}
+          </Text>
+        </Box>
+
+        <Box mb={8}>
+          <Heading
+            as="h2"
+            size="md"
+            mb={3}
+            color={colorMode === 'light' ? 'gray.700' : 'gray.100'}
+            fontWeight="semibold"
+          >
+            {t('policyPages.cookie.managingCookies.heading')}
+          </Heading>
+          <Text color={colorMode === 'light' ? 'gray.700' : 'gray.300'}>
+            {t('policyPages.cookie.managingCookies.content')}
+          </Text>
+        </Box>
+
+        <Box mb={8}>
+          <Heading
+            as="h2"
+            size="md"
+            mb={3}
+            color={colorMode === 'light' ? 'gray.700' : 'gray.100'}
+            fontWeight="semibold"
+          >
+            {t('policyPages.cookie.changes.heading')}
+          </Heading>
+          <Text color={colorMode === 'light' ? 'gray.700' : 'gray.300'}>
+            {t('policyPages.cookie.changes.content')}
+          </Text>
+        </Box>
+
+        <Box mb={8}>
+          <Heading
+            as="h2"
+            size="md"
+            mb={3}
+            color={colorMode === 'light' ? 'gray.700' : 'gray.100'}
+            fontWeight="semibold"
+          >
+            {t('policyPages.cookie.contact.heading')}
+          </Heading>
+          <Text color={colorMode === 'light' ? 'gray.700' : 'gray.300'}>
+            {t('policyPages.cookie.contact.content')}
+          </Text>
+        </Box>
       </Container>
     </Box>
   );
