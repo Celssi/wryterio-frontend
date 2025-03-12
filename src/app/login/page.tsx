@@ -25,7 +25,7 @@ export default function LoginPage() {
   // Redirect if already logged in
   useEffect(() => {
     if (user) {
-      router.push('/');
+      router.push('/editor');
     }
   }, [user, router]);
 
@@ -62,21 +62,6 @@ export default function LoginPage() {
       setIsSubmitting(false);
     }
   };
-
-  if (loading) {
-    // Initial loading state
-    return (
-      <Container
-        centerContent
-        height="100vh"
-        display="flex"
-        alignItems="center"
-        justifyContent="center"
-      >
-        <Heading>{t('loading')}</Heading>
-      </Container>
-    );
-  }
 
   return (
     <BackgroundContainer

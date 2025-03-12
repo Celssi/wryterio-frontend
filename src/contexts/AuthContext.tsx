@@ -61,7 +61,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setError(null);
       setLoading(true);
       await signIn(email, password);
-      router.push('/');
+      router.push('/editor');
     } catch (err: Error | unknown) {
       setError(err instanceof Error ? err.message : 'Failed to login');
     } finally {
@@ -74,7 +74,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setError(null);
       setLoading(true);
       await signUp(email, password);
-      router.push('/');
+      router.push('/editor');
     } catch (err: Error | unknown) {
       setError(err instanceof Error ? err.message : 'Failed to register');
     } finally {
@@ -87,7 +87,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setError(null);
       setLoading(true);
       await signInWithGoogle();
-      router.push('/');
+      router.push('/editor');
     } catch (err: Error | unknown) {
       setError(err instanceof Error ? err.message : 'Failed to login with Google');
     } finally {

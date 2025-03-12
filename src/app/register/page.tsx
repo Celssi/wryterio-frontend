@@ -26,7 +26,7 @@ export default function RegisterPage() {
   // Redirect if already logged in
   useEffect(() => {
     if (user) {
-      router.push('/');
+      router.push('/editor');
     }
   }, [user, router]);
 
