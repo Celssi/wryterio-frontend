@@ -37,7 +37,7 @@ const EditorPage = observer(() => {
 
   const cancelRef = useRef<HTMLButtonElement>(null) as RefObject<HTMLButtonElement>;
 
-  const { loading: authLoading } = useAuth();
+  const { user, loading: authLoading } = useAuth();
 
   const handleFullscreenChange = (fullscreenState: boolean) => {
     editorStateStore.setFullscreen(fullscreenState);
@@ -86,7 +86,7 @@ const EditorPage = observer(() => {
     if (!authLoading) {
       initializeBooks();
     }
-  }, [bookStore, uiStateStore, authLoading]); // Added authLoading as dependency
+  }, [bookStore, uiStateStore, authLoading, user]); // Added user as dependency to reinitialize when user changes
 
   // Create a new book - use BookOperationsService
   const createNewBook = async () => {

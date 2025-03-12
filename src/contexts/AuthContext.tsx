@@ -21,6 +21,7 @@ import {
   deleteUserAccount
 } from '@/services/firebase';
 import { useRouter } from 'next/navigation';
+import { bookStore } from '@/stores/bookStore';
 
 interface AuthContextType {
   user: User | null;
@@ -103,6 +104,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     try {
       setLoading(true);
       await signOut();
+      bookStore.resetState();
       router.push('/login');
     } catch (err: Error | unknown) {
       setError(err instanceof Error ? err.message : 'Failed to logout');

@@ -26,12 +26,24 @@ export class BookStore {
   }
 
   /**
+   * Reset the store state completely
+   * This should be called when a user logs out
+   */
+  resetState() {
+    runInAction(() => {
+      this.books = [];
+      this.currentBook = null;
+      this.currentChapter = null;
+      this.openChapters = [];
+      this.initialized = false;
+      this.isLoading = false;
+    });
+  }
+
+  /**
    * Initialize the store with data from Firestore or localStorage as fallback
    */
   async initialize() {
-    // Only initialize once
-    if (this.initialized) return;
-
     this.isLoading = true;
 
     try {
