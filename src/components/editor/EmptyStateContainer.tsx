@@ -1,6 +1,5 @@
-import { Box, BoxProps } from '@chakra-ui/react';
-
 import { useThemeValues } from '@/components/ui/providers/ColorMode';
+import { Box, BoxProps } from '@chakra-ui/react';
 
 /**
  * Container for empty states in the editor

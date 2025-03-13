@@ -1,7 +1,6 @@
+import { useThemeValues } from '@/components/ui/providers/ColorMode';
 import { Text, TextProps } from '@chakra-ui/react';
 import { ReactNode } from 'react';
-
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
 
 /**
  * A title with a gradient background applied to the text

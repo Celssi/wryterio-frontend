@@ -1,7 +1,6 @@
+import { useColorMode } from '@/components/ui/providers/ColorMode';
 import { Box, Button } from '@chakra-ui/react';
 import { Minimize2 } from 'lucide-react';
-
-import { useColorMode } from '@/components/ui/providers/ColorMode';
 
 /**
  * Controls for the editor in fullscreen mode

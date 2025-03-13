@@ -1,7 +1,6 @@
+import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { Button as ChakraButton, ButtonProps as ChakraButtonProps } from '@chakra-ui/react';
 import { ReactNode } from 'react';
-
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 
 type ChakraVariant = NonNullable<ChakraButtonProps['variant']>;
 

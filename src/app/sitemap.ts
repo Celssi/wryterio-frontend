@@ -16,4 +16,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     // Don't include editor in sitemap since it's a user interaction page
   ];
-} 
+}

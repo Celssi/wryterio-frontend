@@ -21,7 +21,7 @@ type WordCountAnalysis = {
 export class TextService {
   /**
    * Analyze the word count difference between current and target
-   * 
+   *
    * @param currentWordCount The current word count
    * @param targetWordCount The target word count (string or number)
    * @returns Analysis of the word count comparison
@@ -65,7 +65,7 @@ export class TextService {
     defaultColor: string = 'inherit'
   ): string {
     const analysis = this.analyzeWordCount(currentWordCount, targetWordCount);
-    
+
     if (!analysis.isValid) return defaultColor;
 
     // Determine color based on percentage difference
@@ -95,7 +95,7 @@ export class TextService {
     t: TranslationFunction
   ): string {
     const analysis = this.analyzeWordCount(currentWordCount, targetWordCount);
-    
+
     if (!analysis.isValid) return '';
 
     // Determine status message

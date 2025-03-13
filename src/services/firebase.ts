@@ -2,6 +2,7 @@ import { FirebaseApp, getApps, initializeApp } from 'firebase/app';
 import {
   createUserWithEmailAndPassword,
   EmailAuthProvider,
+  deleteUser as firebaseDeleteUser,
   signOut as firebaseSignOut,
   getAuth,
   GoogleAuthProvider,
@@ -10,9 +11,8 @@ import {
   signInWithPopup,
   updatePassword,
   User,
-  deleteUser as firebaseDeleteUser,
 } from 'firebase/auth';
-import { getFirestore, collection, getDocs, deleteDoc, doc, writeBatch } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDocs, getFirestore, writeBatch } from 'firebase/firestore';
 
 const firebaseConfig = {
   apiKey: 'AIzaSyCt6k79mcIbZC_fYOKNZ_kYqtkguSbP6a4',
@@ -93,10 +93,7 @@ export const updateUserPassword = async (
   }
 };
 
-export const deleteUserAccount = async (
-  user: User,
-  password: string
-) => {
+export const deleteUserAccount = async (user: User, password: string) => {
   try {
     // For Google-authenticated users, no password is needed
     if (user.providerData[0]?.providerId === 'google.com') {
@@ -106,14 +103,14 @@ export const deleteUserAccount = async (
       await firebaseDeleteUser(user);
       return true;
     }
-    
+
     // Re-authenticate user before deletion
     const credential = EmailAuthProvider.credential(user.email!, password);
     await reauthenticateWithCredential(user, credential);
 
     // Delete user data from Firestore
     await deleteUserDataFromFirestore(user.uid);
-    
+
     // Delete the user account
     await firebaseDeleteUser(user);
     return true;
@@ -130,18 +127,18 @@ const deleteUserDataFromFirestore = async (userId: string) => {
     // Get reference to user's books collection
     const booksRef = collection(db, 'users', userId, 'books');
     const booksSnapshot = await getDocs(booksRef);
-    
+
     // Use batch to efficiently delete all books
     const batch = writeBatch(db);
-    
+
     // Add each book document to the batch delete
-    booksSnapshot.forEach((bookDoc) => {
+    booksSnapshot.forEach(bookDoc => {
       batch.delete(doc(db, 'users', userId, 'books', bookDoc.id));
     });
-    
+
     // Commit the batch delete
     await batch.commit();
-    
+
     // Finally, delete the user document itself if it exists
     try {
       await deleteDoc(doc(db, 'users', userId));

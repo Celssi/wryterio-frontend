@@ -1,10 +1,10 @@
 'use client';
 
-import { WithChildren } from '@/models/common';
-import dynamic from 'next/dynamic';
-import { useRef, useCallback } from 'react';
 import { CookieConsentRef } from '@/components/CookieConsent';
 import { Footer } from '@/components/layout';
+import { WithChildren } from '@/models/common';
+import dynamic from 'next/dynamic';
+import { useCallback, useRef } from 'react';
 
 // Dynamically import CookieConsent to avoid SSR issues with localStorage
 const CookieConsent = dynamic(() => import('@/components/CookieConsent'), { ssr: false });
@@ -23,7 +23,7 @@ export default function ClientLayout({ children }: WithChildren) {
       const event = new StorageEvent('storage', {
         key: 'cookie-consent',
         newValue: 'accepted',
-        storageArea: localStorage
+        storageArea: localStorage,
       });
       window.dispatchEvent(event);
     }
@@ -36,7 +36,7 @@ export default function ClientLayout({ children }: WithChildren) {
       const event = new StorageEvent('storage', {
         key: 'cookie-consent',
         newValue: 'rejected',
-        storageArea: localStorage
+        storageArea: localStorage,
       });
       window.dispatchEvent(event);
     }
@@ -44,15 +44,13 @@ export default function ClientLayout({ children }: WithChildren) {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <main className="flex-grow flex flex-col">
-        {children}
-      </main>
+      <main className="flex-grow flex flex-col">{children}</main>
       <Footer onOpenCookieSettings={handleOpenCookieSettings} />
-      <CookieConsent 
+      <CookieConsent
         ref={cookieConsentRef}
         onAccept={handleAcceptCookies}
         onReject={handleRejectCookies}
       />
     </div>
   );
-} 
+}

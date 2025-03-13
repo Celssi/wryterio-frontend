@@ -1,27 +1,18 @@
 'use client';
 
-import { 
-  createContext, 
-  useContext, 
-  useState, 
-  useEffect, 
-  ReactNode 
-} from 'react';
-import { 
-  User,
-  onAuthStateChanged
-} from 'firebase/auth';
-import { 
-  auth, 
-  signIn, 
-  signUp, 
-  signOut, 
+import {
+  auth,
+  deleteUserAccount,
+  signIn,
   signInWithGoogle,
+  signOut,
+  signUp,
   updateUserPassword,
-  deleteUserAccount
 } from '@/services/firebase';
-import { useRouter } from 'next/navigation';
 import { bookStore } from '@/stores/bookStore';
+import { onAuthStateChanged, User } from 'firebase/auth';
+import { useRouter } from 'next/navigation';
+import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 
 interface AuthContextType {
   user: User | null;
@@ -53,7 +44,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
+    const unsubscribe = onAuthStateChanged(auth, user => {
       setUser(user);
       setLoading(false);
     });
@@ -137,7 +128,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (!user) {
         throw new Error('No user logged in');
       }
-      
+
       // For Google users, password is not required
       if (user.providerData[0]?.providerId === 'google.com') {
         await deleteUserAccount(user, '');
@@ -146,7 +137,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       } else {
         await deleteUserAccount(user, password);
       }
-      
+
       router.push('/login');
       return true;
     } catch (err: Error | unknown) {
@@ -162,21 +153,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <AuthContext.Provider 
-      value={{ 
-        user, 
-        loading, 
+    <AuthContext.Provider
+      value={{
+        user,
+        loading,
         error,
-        login, 
-        register, 
-        logout, 
+        login,
+        register,
+        logout,
         googleLogin,
         updatePassword,
         deleteAccount,
-        clearError
+        clearError,
       }}
     >
       {children}
     </AuthContext.Provider>
   );
-}; 
+};

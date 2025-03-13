@@ -20,7 +20,7 @@ export class EditorStateStore {
     makeAutoObservable(this, {
       editBarMount: false, // Don't make this observable as it's a DOM element
     });
-    
+
     // Bind methods to ensure proper 'this' context when used as callbacks
     this.toggleSidebar = this.toggleSidebar.bind(this);
     this.toggleSettingsBar = this.toggleSettingsBar.bind(this);

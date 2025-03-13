@@ -1,7 +1,6 @@
-import { useTranslations } from 'next-intl';
-
 import { useStores } from '@/stores';
 import { SupportedLocale } from '@/stores/languageStore';
+import { useTranslations } from 'next-intl';
 
 /**
  * Custom hook for localization functionality

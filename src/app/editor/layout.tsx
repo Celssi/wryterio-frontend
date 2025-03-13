@@ -5,4 +5,4 @@ import { WithChildren } from '@/models';
 
 export default function EditorLayout({ children }: WithChildren) {
   return <ProtectedRoute>{children}</ProtectedRoute>;
-} 
+}

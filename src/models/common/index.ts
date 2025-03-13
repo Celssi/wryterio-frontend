@@ -3,7 +3,6 @@
  *
  * This file contains utility type definitions that are used across the application.
  */
-
 import { ReactNode } from 'react';
 
 /**

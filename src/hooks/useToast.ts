@@ -1,7 +1,6 @@
-import { useEffect } from 'react';
-
 import { useAlert } from '@/components/ui/feedback/Alert';
 import { toastService, ToastType } from '@/services';
+import { useEffect } from 'react';
 
 /**
  * Hook for using the toast service in components

@@ -9,7 +9,14 @@
   "arrowParens": "avoid",
   "endOfLine": "auto",
   "plugins": ["@trivago/prettier-plugin-sort-imports"],
-  "importOrder": ["^(node:.*)$", "^([a-zA-Z@].*)$", "^(@/.*|src/.*)$", "^[.]{2}/(.*)$", "^[.]/(.*)$", "^[.]$"],
+  "importOrder": [
+    "^(node:.*)$",
+    "^([a-zA-Z@].*)$",
+    "^(@/.*|src/.*)$",
+    "^[.]{2}/(.*)$",
+    "^[.]/(.*)$",
+    "^[.]$"
+  ],
   "importOrderSeparation": true,
   "importOrderSortSpecifiers": true,
   "importOrderGroupNamespaceSpecifiers": true,

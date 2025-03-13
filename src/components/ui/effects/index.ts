@@ -1,1 +1,1 @@
-export { GlowEffect } from './GlowEffect'; 
+export { GlowEffect } from './GlowEffect';

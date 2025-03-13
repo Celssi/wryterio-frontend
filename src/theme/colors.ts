@@ -4,7 +4,6 @@
  * This file contains all the color definitions used throughout the application.
  * Any color changes should be made here to ensure consistency across all pages.
  */
-
 import { ThemeAnimations, ThemeColors, ThemeConfig, ThemeElementStyles } from '@/models/theme';
 
 // Animation definitions (shared between themes)

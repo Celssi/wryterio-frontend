@@ -1,7 +1,8 @@
-import { WithChildren } from '@/models/common';
 import { Provider } from '@/components';
-import './globals.css';
+import { WithChildren } from '@/models/common';
+
 import ClientLayout from './ClientLayout';
+import './globals.css';
 
 // Script for early theme detection to prevent flickering
 const themeDetectionScript = `
@@ -48,9 +49,7 @@ export default function RootLayout({ children }: WithChildren) {
       </head>
       <body>
         <Provider>
-          <ClientLayout>
-            {children}
-          </ClientLayout>
+          <ClientLayout>{children}</ClientLayout>
         </Provider>
       </body>
     </html>

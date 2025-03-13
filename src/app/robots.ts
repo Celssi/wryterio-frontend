@@ -5,11 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: [
-        '/editor/',
-        '/api/',
-      ],
+      disallow: ['/editor/', '/api/'],
     },
     sitemap: 'https://www.wryterio.com/sitemap.xml',
   };
-} 
+}

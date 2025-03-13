@@ -1,8 +1,7 @@
+import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { Box, BoxProps } from '@chakra-ui/react';
 import { X } from 'lucide-react';
 import { ReactNode } from 'react';
-
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 
 export interface SidebarProps extends BoxProps {
   children: ReactNode;

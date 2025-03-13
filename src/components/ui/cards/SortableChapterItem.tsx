@@ -1,13 +1,12 @@
 'use client';
 
+import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { countWords, getWordCountStatusColor } from '@/utils/textUtils';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { FileText, GripVertical, Trash2 } from 'lucide-react';
 import React, { useState } from 'react';
-
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { countWords, getWordCountStatusColor } from '@/utils/textUtils';
 
 export interface SortableChapterItemProps {
   id: string;

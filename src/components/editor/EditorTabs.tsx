@@ -1,14 +1,13 @@
 'use client';
 
-import { Box, Button as ChakraButton, Flex, Text } from '@chakra-ui/react';
-import { FileText, Maximize2, Minimize2, Settings, X } from 'lucide-react';
-import { observer } from 'mobx-react';
-import { useState } from 'react';
-
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
 import { Chapter } from '@/models';
 import { countWords, getWordCountStatusColor } from '@/utils/textUtils';
+import { Box, Button as ChakraButton, Flex, Text } from '@chakra-ui/react';
+import { FileText, Maximize2, Minimize2, Settings, X } from 'lucide-react';
+import { observer } from 'mobx-react';
+import { useState } from 'react';
 
 interface EditorTabsProps {
   openChapters: Chapter[];

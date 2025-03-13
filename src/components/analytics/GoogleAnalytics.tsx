@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { GoogleAnalytics as ThirdPartyGA } from '@next/third-parties/google';
 import { getCookieConsentStatus } from '@/components/CookieConsent';
+import { GoogleAnalytics as ThirdPartyGA } from '@next/third-parties/google';
+import { useEffect, useState } from 'react';
 
 interface GoogleAnalyticsProps {
   gaId: string;
@@ -25,4 +25,4 @@ export function GoogleAnalytics({ gaId }: GoogleAnalyticsProps) {
   return <ThirdPartyGA gaId={gaId} />;
 }
 
-export default GoogleAnalytics; 
+export default GoogleAnalytics;

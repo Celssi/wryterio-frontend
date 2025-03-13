@@ -1,12 +1,11 @@
 'use client';
 
+import { useLocalization } from '@/hooks/useLocalization';
+import theme from '@/theme/colors';
 import { Box, Button, ButtonProps, Text } from '@chakra-ui/react';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import React, { useEffect, useState } from 'react';
-
-import { useLocalization } from '@/hooks/useLocalization';
-import theme from '@/theme/colors';
 
 export function useColorMode() {
   const [mounted, setMounted] = useState(false);

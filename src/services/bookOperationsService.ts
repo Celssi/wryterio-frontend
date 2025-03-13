@@ -34,7 +34,11 @@ export class BookOperationsService {
    * @param t Translation function
    * @returns The newly created book
    */
-  async createBookWithToast(bookTitle: string, chapterTitle: string, t: TranslationFunction): Promise<Book> {
+  async createBookWithToast(
+    bookTitle: string,
+    chapterTitle: string,
+    t: TranslationFunction
+  ): Promise<Book> {
     const newBook = await bookStore.createBook(bookTitle);
     await bookStore.addChapter(chapterTitle);
 

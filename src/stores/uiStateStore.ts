@@ -18,7 +18,7 @@ export class UIStateStore {
     runInAction(() => {
       this.expandedBookIds = {
         ...this.expandedBookIds,
-        [bookId]: isExpanded
+        [bookId]: isExpanded,
       };
     });
   }

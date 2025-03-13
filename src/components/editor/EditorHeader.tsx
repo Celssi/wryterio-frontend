@@ -1,8 +1,7 @@
-import { Box, Flex, Input } from '@chakra-ui/react';
-
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
 import { Book } from '@/models';
+import { Box, Flex, Input } from '@chakra-ui/react';
 
 /**
  * Header for the editor with book title and controls

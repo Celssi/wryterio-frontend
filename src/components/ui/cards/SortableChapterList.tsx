@@ -1,5 +1,7 @@
 'use client';
 
+import { SortableChapterItem } from '@/components';
+import { Chapter } from '@/models';
 import { Box } from '@chakra-ui/react';
 import {
   closestCenter,
@@ -18,9 +20,6 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import React from 'react';
-
-import { SortableChapterItem } from '@/components';
-import { Chapter } from '@/models';
 
 interface SortableChapterListProps {
   chapters: Chapter[];

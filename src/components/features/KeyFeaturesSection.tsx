@@ -1,13 +1,12 @@
 'use client';
 
-import { Box, Flex, Grid, useBreakpointValue } from '@chakra-ui/react';
-import { keyframes } from '@emotion/react';
-import React from 'react';
-
 import { FeatureBox } from '@/components/features/FeatureBox';
 import { useThemeValues } from '@/components/ui/providers/ColorMode';
 import { SectionHeading } from '@/components/ui/typography/SectionHeading';
 import { useLocalization } from '@/hooks/useLocalization';
+import { Box, Flex, Grid, useBreakpointValue } from '@chakra-ui/react';
+import { keyframes } from '@emotion/react';
+import React from 'react';
 
 export function KeyFeaturesSection() {
   const columnCount = useBreakpointValue({ base: 1, md: 1, lg: 3 });

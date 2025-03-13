@@ -1,8 +1,8 @@
 /** @type {import("next").NextConfig} */
-import withPWA from 'next-pwa';
+import withBundleAnalyzer from '@next/bundle-analyzer';
 import { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
-import withBundleAnalyzer from '@next/bundle-analyzer';
+import withPWA from 'next-pwa';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/config.ts');
 
