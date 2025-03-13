@@ -5,7 +5,6 @@ import { useLocalization } from '@/hooks/useLocalization';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from 'react';
 
 type ConsentStatus = 'pending' | 'accepted' | 'rejected';
@@ -22,17 +21,6 @@ export function getCookieConsentStatus(): ConsentStatus {
 export function setCookieConsentStatus(status: 'accepted' | 'rejected'): void {
   if (typeof window === 'undefined') return;
   localStorage.setItem('cookie-consent', status);
-}
-
-// Set a temporary pending state for when user is viewing policy pages
-export function setViewingPolicyPage(isViewing: boolean): void {
-  if (typeof window === 'undefined') return;
-
-  if (isViewing) {
-    localStorage.setItem('viewing-policy', 'true');
-  } else {
-    localStorage.removeItem('viewing-policy');
-  }
 }
 
 // Open the cookie settings dialog by resetting status to pending
@@ -55,11 +43,8 @@ interface CookieConsentProps {
 const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, ref) => {
   const { onAccept, onReject } = props;
   const [visible, setVisible] = useState(false);
-  const pathname = usePathname();
   const { colorMode } = useColorMode();
   const { t } = useLocalization();
-  const isPolicyPage = pathname === '/privacy-policy' || pathname === '/cookie-policy';
-  const [navigatedFromConsent, setNavigatedFromConsent] = useState(false);
 
   // Callback to reopen the cookie settings dialog
   const handleOpenSettings = useCallback(() => {
@@ -84,9 +69,7 @@ const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, r
           window.location.pathname === '/cookie-policy';
 
         if (!isOnPolicyPage) {
-          // If we're not on a policy page and consent is pending, show the popup
           setVisible(true);
-          localStorage.removeItem('navigated-from-consent');
         }
       }
     };
@@ -96,14 +79,6 @@ const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, r
     return () => {
       window.removeEventListener('popstate', handlePopState);
     };
-  }, []);
-
-  useEffect(() => {
-    // Check if user has viewed the popup before going to policy
-    if (typeof window !== 'undefined') {
-      const hasNavigatedFromConsent = localStorage.getItem('navigated-from-consent') === 'true';
-      setNavigatedFromConsent(hasNavigatedFromConsent);
-    }
   }, []);
 
   useEffect(() => {
@@ -122,10 +97,7 @@ const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, r
       // Check if we've seen the consent before
       const consentShown = localStorage.getItem('consent-shown') === 'true';
 
-      // Only hide on policy pages if not navigated from consent
-      if (isPolicyPage && !navigatedFromConsent) {
-        setVisible(false);
-      } else if (consentShown) {
+      if (consentShown) {
         // If we've seen the consent before, show it
         setVisible(true);
       } else {
@@ -137,23 +109,7 @@ const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, r
     } else if (status === 'rejected') {
       onReject();
     }
-
-    // If navigating back from a policy page, show the consent popup again
-    const prevPathname = localStorage.getItem('prev-pathname');
-    if (prevPathname === '/privacy-policy' || prevPathname === '/cookie-policy') {
-      if (status === 'pending') {
-        setVisible(true);
-      }
-      localStorage.removeItem('prev-pathname');
-    }
-  }, [onAccept, onReject, isPolicyPage, navigatedFromConsent]);
-
-  // Save previous pathname when navigating
-  useEffect(() => {
-    if (isPolicyPage) {
-      localStorage.setItem('prev-pathname', pathname);
-    }
-  }, [pathname, isPolicyPage]);
+  }, []);
 
   const handleAccept = () => {
     // First set the status in localStorage
@@ -161,7 +117,6 @@ const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, r
     // Debug log
     console.log('Cookie consent accepted, setting visible to false');
     // Then remove any navigation flags
-    localStorage.removeItem('navigated-from-consent');
     localStorage.removeItem('consent-shown');
     // Call the callback
     onAccept();
@@ -175,7 +130,6 @@ const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, r
     // Debug log
     console.log('Cookie consent rejected, setting visible to false');
     // Then remove any navigation flags
-    localStorage.removeItem('navigated-from-consent');
     localStorage.removeItem('consent-shown');
     // Call the callback
     onReject();
@@ -184,11 +138,7 @@ const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, r
   };
 
   const handlePolicyLinkClick = () => {
-    // Mark that we're viewing a policy page but consent is still pending
     if (getCookieConsentStatus() === 'pending') {
-      setViewingPolicyPage(true);
-      // Set flag to indicate we navigated from consent to policy
-      localStorage.setItem('navigated-from-consent', 'true');
       // Save that we've seen the consent popup before going to policy
       localStorage.setItem('consent-shown', 'true');
     }
