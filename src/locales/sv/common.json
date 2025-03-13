@@ -156,7 +156,13 @@
       "extremeMode": "EXTREMT LÄGE",
       "warning": "VARNING",
       "extremeModeWarning": "I extremt läge, om du slutar skriva i 20 sekunder, kommer hela kapitlet att RADERAS. Denna åtgärd kan inte ångras.",
-      "startButton": "Starta farligt läge"
+      "startButton": "Starta farligt läge",
+      "goalReachedTitle": "Mål uppnått!",
+      "goalReachedMessage": "Du har framgångsrikt slutfört ditt skrivmål i farligt läge på {goal} {type}!",
+      "deletedTitle": "Kapitel raderat!",
+      "deletedMessage": "Du var inaktiv för länge i extremt farligt läge. Ditt kapitel har raderats.",
+      "minutes": "minuter",
+      "words": "ord"
     }
   },
   "features": {

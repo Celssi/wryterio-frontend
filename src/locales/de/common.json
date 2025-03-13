@@ -7,7 +7,10 @@
     "home": "Startseite",
     "editor": "Editor",
     "about": "Über uns",
-    "profile": "Profil"
+    "profile": "Profil",
+    "privacyPolicy": "Datenschutzerklärung",
+    "cookiePolicy": "Cookie-Richtlinie",
+    "cookieSettings": "Cookie-Einstellungen"
   },
   "languages": {
     "en": "Englisch",
@@ -153,7 +156,13 @@
       "extremeMode": "EXTREMMODUS",
       "warning": "WARNUNG",
       "extremeModeWarning": "Im Extremmodus wird das gesamte Kapitel GELÖSCHT, wenn Sie 20 Sekunden lang aufhören zu tippen. Diese Aktion kann nicht rückgängig gemacht werden.",
-      "startButton": "Gefahrenmodus starten"
+      "startButton": "Gefahrenmodus starten",
+      "goalReachedTitle": "Ziel erreicht!",
+      "goalReachedMessage": "Sie haben Ihr Schreibziel im Gefahrenmodus von {goal} {type} erfolgreich erreicht!",
+      "deletedTitle": "Kapitel gelöscht!",
+      "deletedMessage": "Sie waren im Extremmodus zu lange inaktiv. Ihr Kapitel wurde gelöscht.",
+      "minutes": "Minuten",
+      "words": "Wörter"
     }
   },
   "features": {

@@ -7,7 +7,10 @@
     "home": "Accueil",
     "editor": "Éditeur",
     "about": "À propos",
-    "profile": "Profil"
+    "profile": "Profil",
+    "privacyPolicy": "Politique de confidentialité",
+    "cookiePolicy": "Politique des cookies",
+    "cookieSettings": "Paramètres des cookies"
   },
   "languages": {
     "en": "Anglais",
@@ -153,7 +156,13 @@
       "extremeMode": "MODE EXTRÊME",
       "warning": "AVERTISSEMENT",
       "extremeModeWarning": "En mode extrême, si vous arrêtez de taper pendant 20 secondes, le chapitre entier sera SUPPRIMÉ. Cette action ne peut pas être annulée.",
-      "startButton": "Démarrer le mode danger"
+      "startButton": "Démarrer le mode danger",
+      "goalReachedTitle": "Objectif atteint !",
+      "goalReachedMessage": "Vous avez réussi à compléter votre objectif d'écriture en mode danger de {goal} {type} !",
+      "deletedTitle": "Chapitre supprimé !",
+      "deletedMessage": "Vous avez été inactif trop longtemps en mode danger extrême. Votre chapitre a été supprimé.",
+      "minutes": "minutes",
+      "words": "mots"
     }
   },
   "features": {

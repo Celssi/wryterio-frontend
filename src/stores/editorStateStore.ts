@@ -195,7 +195,7 @@ export class EditorStateStore {
       const elapsedMinutes = (Date.now() - this.dangerModeStartTime) / (1000 * 60);
       return elapsedMinutes >= this.dangerGoalValue;
     } else { // 'words'
-      // Check if we've written enough words
+      // Check if we've written enough words since starting danger mode
       const wordsWritten = currentWordCount - this.dangerWordsAtStart;
       return wordsWritten >= this.dangerGoalValue;
     }

@@ -156,7 +156,13 @@
       "extremeMode": "ÄÄRMUSLIK REŽIIM",
       "warning": "HOIATUS",
       "extremeModeWarning": "Äärmuslikus režiimis, kui lõpetad trükkimise 20 sekundiks, KUSTUTATAKSE kogu peatükk. Seda toimingut ei saa tagasi võtta.",
-      "startButton": "Alusta ohurežiimi"
+      "startButton": "Alusta ohurežiimi",
+      "goalReachedTitle": "Eesmärk saavutatud!",
+      "goalReachedMessage": "Oled edukalt täitnud oma ohurežiimi kirjutamise eesmärgi {goal} {type}!",
+      "deletedTitle": "Peatükk kustutatud!",
+      "deletedMessage": "Olid äärmuslikus ohurežiimis liiga kaua tegevusetu. Sinu peatükk on kustutatud.",
+      "minutes": "minutit",
+      "words": "sõna"
     }
   },
   "features": {

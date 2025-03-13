@@ -1,20 +1,24 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useLocalization } from '@/hooks/useLocalization';
 import { useToast } from '@/hooks/useToast';
-import { useEditorStateStore, useBookStore } from '@/stores';
-import { keyframes } from '@emotion/react';
+import { useBookStore, useEditorStateStore } from '@/stores';
 import { countWords } from '@/utils/textUtils';
+import { keyframes } from '@emotion/react';
+import { useEffect, useRef } from 'react';
 
 export const useDangerMode = (currentChapterId?: string) => {
   const toast = useToast();
   const bookStore = useBookStore();
   const editorStateStore = useEditorStateStore();
-  const { isDangerMode, dangerIsIdle, dangerExtremeMode } = editorStateStore;
+  const { isDangerMode, dangerIsIdle, dangerExtremeMode, dangerGoalType, dangerGoalValue } =
+    editorStateStore;
+  const { t } = useLocalization();
 
   // For tracking idle time in danger mode
   const idleTimerRef = useRef<NodeJS.Timeout | null>(null);
   const deleteTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const goalCheckerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Define animations for danger mode
   const pulseAnimation = keyframes`
@@ -65,8 +69,8 @@ export const useDangerMode = (currentChapterId?: string) => {
 
                 // Show notification
                 toast.error(
-                  'Chapter deleted!',
-                  'You were idle for too long in extreme danger mode. Your chapter has been deleted.'
+                  t('editor.dangerMode.deletedTitle'),
+                  t('editor.dangerMode.deletedMessage')
                 );
               }
             }, 10000); // Additional 10 seconds after idle (total 20s)
@@ -79,37 +83,65 @@ export const useDangerMode = (currentChapterId?: string) => {
   // Check if goal has been reached in danger mode
   useEffect(() => {
     if (isDangerMode && currentChapterId) {
-      // Find the current chapter from the current book's chapters
-      const currentChapter = bookStore.currentBook?.chapters.find(
-        chapter => chapter.id === currentChapterId
-      );
-      
-      if (!currentChapter) return;
+      // Clean up any existing goal checker interval
+      if (goalCheckerRef.current) {
+        clearInterval(goalCheckerRef.current);
+      }
 
-      const checkDangerModeGoal = () => {
+      // Set up a regular goal checking interval
+      goalCheckerRef.current = setInterval(() => {
+        // Find the current chapter from the current book's chapters
+        const currentChapter = bookStore.currentBook?.chapters.find(
+          chapter => chapter.id === currentChapterId
+        );
+
+        if (!currentChapter) return;
+
         const currentWordCount = countWords(currentChapter.content);
         const goalReached = editorStateStore.checkDangerModeGoalReached(currentWordCount);
 
         if (goalReached) {
+          // Clear the interval to prevent multiple notifications
+          if (goalCheckerRef.current) {
+            clearInterval(goalCheckerRef.current);
+          }
+
+          // Get the appropriate message based on goal type
+          const goalTypeText =
+            dangerGoalType === 'time'
+              ? t('editor.dangerMode.minutes')
+              : t('editor.dangerMode.words');
+
           // Goal has been reached, turn off danger mode
           editorStateStore.toggleDangerMode();
 
-          // Show notification
+          // Show congratulatory notification
           toast.success(
-            'Goal achieved!',
-            'You have successfully completed your danger mode writing goal!'
+            t('editor.dangerMode.goalReachedTitle'),
+            t('editor.dangerMode.goalReachedMessage', {
+              goal: dangerGoalValue,
+              type: goalTypeText,
+            })
           );
         }
-      };
-
-      // Check every second
-      const intervalId = setInterval(checkDangerModeGoal, 1000);
+      }, 1000); // Check every second
 
       return () => {
-        clearInterval(intervalId);
+        if (goalCheckerRef.current) {
+          clearInterval(goalCheckerRef.current);
+        }
       };
     }
-  }, [isDangerMode, currentChapterId, bookStore, editorStateStore, toast]);
+  }, [
+    isDangerMode,
+    currentChapterId,
+    bookStore,
+    editorStateStore,
+    toast,
+    t,
+    dangerGoalType,
+    dangerGoalValue,
+  ]);
 
   // Clean up timers on unmount
   useEffect(() => {
@@ -119,6 +151,9 @@ export const useDangerMode = (currentChapterId?: string) => {
       }
       if (deleteTimerRef.current) {
         clearTimeout(deleteTimerRef.current);
+      }
+      if (goalCheckerRef.current) {
+        clearInterval(goalCheckerRef.current);
       }
     };
   }, []);
@@ -134,4 +169,4 @@ export const useDangerMode = (currentChapterId?: string) => {
       extremeBgPulseAnimation,
     },
   };
-}; 
+};

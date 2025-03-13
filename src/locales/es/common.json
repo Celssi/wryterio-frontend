@@ -156,7 +156,13 @@
       "extremeMode": "MODO EXTREMO",
       "warning": "ADVERTENCIA",
       "extremeModeWarning": "En el modo extremo, si dejas de escribir durante 20 segundos, se ELIMINARÁ todo el capítulo. Esta acción no se puede deshacer.",
-      "startButton": "Iniciar modo peligro"
+      "startButton": "Iniciar modo peligro",
+      "goalReachedTitle": "¡Objetivo alcanzado!",
+      "goalReachedMessage": "¡Has completado con éxito tu objetivo de escritura en modo peligro de {goal} {type}!",
+      "deletedTitle": "¡Capítulo eliminado!",
+      "deletedMessage": "Estuviste inactivo demasiado tiempo en el modo peligro extremo. Tu capítulo ha sido eliminado.",
+      "minutes": "minutos",
+      "words": "palabras"
     }
   },
   "features": {

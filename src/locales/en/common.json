@@ -7,7 +7,10 @@
     "home": "Home",
     "editor": "Editor",
     "about": "About",
-    "profile": "Profile"
+    "profile": "Profile",
+    "privacyPolicy": "Privacy Policy",
+    "cookiePolicy": "Cookie Policy",
+    "cookieSettings": "Cookie Settings"
   },
   "languages": {
     "en": "English",
@@ -153,7 +156,13 @@
       "extremeMode": "EXTREME MODE",
       "warning": "WARNING",
       "extremeModeWarning": "In extreme mode, if you stop typing for 20 seconds, the entire chapter will be DELETED. This action cannot be undone.",
-      "startButton": "Start Danger Mode"
+      "startButton": "Start Danger Mode",
+      "goalReachedTitle": "Goal Achieved!",
+      "goalReachedMessage": "You have successfully completed your danger mode writing goal of {goal} {type}!",
+      "deletedTitle": "Chapter Deleted!",
+      "deletedMessage": "You were idle for too long in extreme danger mode. Your chapter has been deleted.",
+      "minutes": "minutes",
+      "words": "words"
     }
   },
   "features": {

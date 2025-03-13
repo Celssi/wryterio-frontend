@@ -156,7 +156,13 @@
       "extremeMode": "ÄÄRIMMÄINEN TILA",
       "warning": "VAROITUS",
       "extremeModeWarning": "Äärimmäisessä tilassa, jos lopetat kirjoittamisen 20 sekunniksi, koko luku POISTETAAN. Tätä toimintoa ei voi perua.",
-      "startButton": "Aloita Vaaratila"
+      "startButton": "Aloita Vaaratila",
+      "goalReachedTitle": "Tavoite saavutettu!",
+      "goalReachedMessage": "Olet onnistuneesti suorittanut vaaratilan kirjoitustavoitteesi {goal} {type}!",
+      "deletedTitle": "Luku poistettu!",
+      "deletedMessage": "Olit toimettomana liian kauan äärimmäisessä vaaratilassa. Lukusi on poistettu.",
+      "minutes": "minuuttia",
+      "words": "sanaa"
     }
   },
   "features": {

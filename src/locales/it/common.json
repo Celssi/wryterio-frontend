@@ -156,7 +156,13 @@
       "extremeMode": "MODALITÀ ESTREMA",
       "warning": "ATTENZIONE",
       "extremeModeWarning": "In modalità estrema, se smetti di digitare per 20 secondi, l'intero capitolo sarà ELIMINATO. Questa azione non può essere annullata.",
-      "startButton": "Avvia modalità pericolo"
+      "startButton": "Avvia modalità pericolo",
+      "goalReachedTitle": "Obiettivo raggiunto!",
+      "goalReachedMessage": "Hai completato con successo il tuo obiettivo di scrittura in modalità pericolo di {goal} {type}!",
+      "deletedTitle": "Capitolo eliminato!",
+      "deletedMessage": "Sei rimasto inattivo troppo a lungo in modalità pericolo estrema. Il tuo capitolo è stato eliminato.",
+      "minutes": "minuti",
+      "words": "parole"
     }
   },
   "features": {

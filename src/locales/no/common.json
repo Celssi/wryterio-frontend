@@ -156,7 +156,13 @@
       "extremeMode": "EKSTREM MODUS",
       "warning": "ADVARSEL",
       "extremeModeWarning": "I ekstrem modus, hvis du stopper å skrive i 20 sekunder, vil hele kapittelet bli SLETTET. Denne handlingen kan ikke angres.",
-      "startButton": "Start faremodus"
+      "startButton": "Start faremodus",
+      "goalReachedTitle": "Mål oppnådd!",
+      "goalReachedMessage": "Du har fullført skrivemålet ditt i faremodus på {goal} {type}!",
+      "deletedTitle": "Kapittel slettet!",
+      "deletedMessage": "Du var inaktiv for lenge i ekstrem faremodus. Kapittelet ditt har blitt slettet.",
+      "minutes": "minutter",
+      "words": "ord"
     }
   },
   "features": {

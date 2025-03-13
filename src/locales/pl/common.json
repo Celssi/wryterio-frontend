@@ -156,7 +156,13 @@
       "extremeMode": "TRYB EKSTREMALNY",
       "warning": "OSTRZEŻENIE",
       "extremeModeWarning": "W trybie ekstremalnym, jeśli przestaniesz pisać na 20 sekund, cały rozdział zostanie USUNIĘTY. Tej czynności nie można cofnąć.",
-      "startButton": "Uruchom tryb niebezpieczny"
+      "startButton": "Uruchom tryb niebezpieczny",
+      "goalReachedTitle": "Cel osiągnięty!",
+      "goalReachedMessage": "Pomyślnie ukończyłeś swój cel pisania w trybie niebezpiecznym: {goal} {type}!",
+      "deletedTitle": "Rozdział usunięty!",
+      "deletedMessage": "Byłeś nieaktywny zbyt długo w ekstremalnym trybie niebezpiecznym. Twój rozdział został usunięty.",
+      "minutes": "minut",
+      "words": "słów"
     }
   },
   "features": {
