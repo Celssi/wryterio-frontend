@@ -144,6 +144,19 @@
         "title": "Onnistui!",
         "message": "Kirja poistettu onnistuneesti"
       }
+    },
+    "dangerMode": {
+      "title": "VAARATILA",
+      "description": "Vaaratilassa sinun on kirjoitettava jatkuvasti, kunnes saavutat tavoitteesi. Jos lopetat kirjoittamisen 10 sekunniksi, editori sykkii punaisena muistuttaakseen sinua.",
+      "setGoal": "Aseta tavoitteesi:",
+      "timeBased": "Aikaperusteinen",
+      "wordCountBased": "Sanamääräperusteinen",
+      "minutesToWrite": "Kirjoitettavat minuutit:",
+      "wordsToWrite": "Kirjoitettavat sanat:",
+      "extremeMode": "ÄÄRIMMÄINEN TILA",
+      "warning": "VAROITUS",
+      "extremeModeWarning": "Äärimmäisessä tilassa, jos lopetat kirjoittamisen 20 sekunniksi, koko luku POISTETAAN. Tätä toimintoa ei voi perua.",
+      "startButton": "Aloita Vaaratila"
     }
   },
   "features": {
@@ -353,6 +366,24 @@
         "logoutFailed": "Uloskirjautuminen epäonnistui",
         "deleteFailed": "Tilin poistaminen epäonnistui"
       }
+    }
+  },
+  "toasts": {
+    "bookCreated": {
+      "title": "Onnistui!",
+      "message": "Kirja luotu onnistuneesti"
+    },
+    "chapterCreated": {
+      "title": "Onnistui!",
+      "message": "Luku luotu onnistuneesti"
+    },
+    "chapterDeleted": {
+      "title": "Onnistui!",
+      "message": "Luku poistettu onnistuneesti"
+    },
+    "bookDeleted": {
+      "title": "Onnistui!",
+      "message": "Kirja poistettu onnistuneesti"
     }
   }
 }

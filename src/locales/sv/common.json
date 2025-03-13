@@ -142,8 +142,21 @@
       },
       "bookDeleted": {
         "title": "Framgång!",
-        "message": "Boken har raderats"
+        "message": "Boken har tagits bort"
       }
+    },
+    "dangerMode": {
+      "title": "FARLIGT LÄGE",
+      "description": "I farligt läge måste du skriva kontinuerligt tills du når ditt mål. Om du slutar skriva i 10 sekunder kommer editorn att pulsera rött för att påminna dig.",
+      "setGoal": "Ställ in ditt mål:",
+      "timeBased": "Tidsbaserat",
+      "wordCountBased": "Ordräkningsbaserat",
+      "minutesToWrite": "Minuter att skriva:",
+      "wordsToWrite": "Ord att skriva:",
+      "extremeMode": "EXTREMT LÄGE",
+      "warning": "VARNING",
+      "extremeModeWarning": "I extremt läge, om du slutar skriva i 20 sekunder, kommer hela kapitlet att RADERAS. Denna åtgärd kan inte ångras.",
+      "startButton": "Starta farligt läge"
     }
   },
   "features": {

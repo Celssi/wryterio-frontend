@@ -141,6 +141,19 @@
         "title": "Erfolg!",
         "message": "Buch erfolgreich gelöscht"
       }
+    },
+    "dangerMode": {
+      "title": "GEFAHRENMODUS",
+      "description": "Im Gefahrenmodus müssen Sie kontinuierlich schreiben, bis Sie Ihr Ziel erreicht haben. Wenn Sie 10 Sekunden lang aufhören zu tippen, pulsiert der Editor rot, um Sie zu erinnern.",
+      "setGoal": "Legen Sie Ihr Ziel fest:",
+      "timeBased": "Zeitbasiert",
+      "wordCountBased": "Wortzählbasiert",
+      "minutesToWrite": "Zu schreibende Minuten:",
+      "wordsToWrite": "Zu schreibende Wörter:",
+      "extremeMode": "EXTREMMODUS",
+      "warning": "WARNUNG",
+      "extremeModeWarning": "Im Extremmodus wird das gesamte Kapitel GELÖSCHT, wenn Sie 20 Sekunden lang aufhören zu tippen. Diese Aktion kann nicht rückgängig gemacht werden.",
+      "startButton": "Gefahrenmodus starten"
     }
   },
   "features": {

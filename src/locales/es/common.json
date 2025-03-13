@@ -144,6 +144,19 @@
         "title": "¡Éxito!",
         "message": "Libro eliminado con éxito"
       }
+    },
+    "dangerMode": {
+      "title": "MODO PELIGRO",
+      "description": "En el modo peligro, debes escribir continuamente hasta alcanzar tu objetivo. Si dejas de escribir durante 10 segundos, el editor parpadeará en rojo para recordártelo.",
+      "setGoal": "Establece tu objetivo:",
+      "timeBased": "Basado en tiempo",
+      "wordCountBased": "Basado en recuento de palabras",
+      "minutesToWrite": "Minutos para escribir:",
+      "wordsToWrite": "Palabras para escribir:",
+      "extremeMode": "MODO EXTREMO",
+      "warning": "ADVERTENCIA",
+      "extremeModeWarning": "En el modo extremo, si dejas de escribir durante 20 segundos, se ELIMINARÁ todo el capítulo. Esta acción no se puede deshacer.",
+      "startButton": "Iniciar modo peligro"
     }
   },
   "features": {

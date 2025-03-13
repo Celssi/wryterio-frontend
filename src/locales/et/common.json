@@ -142,8 +142,21 @@
       },
       "bookDeleted": {
         "title": "Õnnestus!",
-        "message": "Raamat edukalt kustutatud"
+        "message": "Raamat kustutatud"
       }
+    },
+    "dangerMode": {
+      "title": "OHUREŽIIM",
+      "description": "Ohurežiimis pead kirjutama pidevalt, kuni saavutad oma eesmärgi. Kui lõpetad trükkimise 10 sekundiks, hakkab redaktor punaselt pulseerima, et sind meeldetuletada.",
+      "setGoal": "Seadista oma eesmärk:",
+      "timeBased": "Ajapõhine",
+      "wordCountBased": "Sõnade arvul põhinev",
+      "minutesToWrite": "Minuteid kirjutamiseks:",
+      "wordsToWrite": "Sõnu kirjutamiseks:",
+      "extremeMode": "ÄÄRMUSLIK REŽIIM",
+      "warning": "HOIATUS",
+      "extremeModeWarning": "Äärmuslikus režiimis, kui lõpetad trükkimise 20 sekundiks, KUSTUTATAKSE kogu peatükk. Seda toimingut ei saa tagasi võtta.",
+      "startButton": "Alusta ohurežiimi"
     }
   },
   "features": {

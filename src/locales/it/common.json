@@ -144,6 +144,19 @@
         "title": "Successo!",
         "message": "Libro eliminato con successo"
       }
+    },
+    "dangerMode": {
+      "title": "MODALITÀ PERICOLO",
+      "description": "In modalità pericolo, devi scrivere continuamente fino a raggiungere il tuo obiettivo. Se smetti di digitare per 10 secondi, l'editor pulserà in rosso per ricordartelo.",
+      "setGoal": "Imposta il tuo obiettivo:",
+      "timeBased": "Basato sul tempo",
+      "wordCountBased": "Basato sul conteggio parole",
+      "minutesToWrite": "Minuti da scrivere:",
+      "wordsToWrite": "Parole da scrivere:",
+      "extremeMode": "MODALITÀ ESTREMA",
+      "warning": "ATTENZIONE",
+      "extremeModeWarning": "In modalità estrema, se smetti di digitare per 20 secondi, l'intero capitolo sarà ELIMINATO. Questa azione non può essere annullata.",
+      "startButton": "Avvia modalità pericolo"
     }
   },
   "features": {

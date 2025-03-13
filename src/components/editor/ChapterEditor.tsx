@@ -6,6 +6,7 @@ import { Box, BoxProps, Flex, Textarea } from '@chakra-ui/react';
 import { ChangeEvent } from 'react';
 import WordCountIndicator from './WordCountIndicator';
 import { useDangerMode } from './hooks/useDangerMode';
+import { useLocalization } from '@/hooks/useLocalization';
 
 interface ChapterEditorProps extends BoxProps {
   chapterId: string;
@@ -26,6 +27,7 @@ export const ChapterEditor = ({
   const { colors, elementStyles } = useThemeValues();
   const { colorMode } = useColorMode();
   const isDark = colorMode === 'dark';
+  const { t } = useLocalization();
   
   // Use our new danger mode hook
   const { isDangerMode, dangerIsIdle, dangerExtremeMode, handleDangerModeTyping, animations } = 
@@ -116,7 +118,7 @@ export const ChapterEditor = ({
           <Textarea
             value={content}
             onChange={handleEditorChange}
-            placeholder="Start writing your chapter content here..."
+            placeholder={t('editor.placeholders.chapterContent')}
             size="lg"
             resize="none"
             border="none"

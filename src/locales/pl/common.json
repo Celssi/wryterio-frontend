@@ -142,8 +142,21 @@
       },
       "bookDeleted": {
         "title": "Sukces!",
-        "message": "Książka została usunięta"
+        "message": "Książka usunięta pomyślnie"
       }
+    },
+    "dangerMode": {
+      "title": "TRYB NIEBEZPIECZNY",
+      "description": "W trybie niebezpiecznym musisz pisać nieprzerwanie, aż osiągniesz swój cel. Jeśli przestaniesz pisać na 10 sekund, edytor będzie pulsować na czerwono, aby ci przypomnieć.",
+      "setGoal": "Ustaw swój cel:",
+      "timeBased": "Oparty na czasie",
+      "wordCountBased": "Oparty na liczbie słów",
+      "minutesToWrite": "Minut do pisania:",
+      "wordsToWrite": "Słów do napisania:",
+      "extremeMode": "TRYB EKSTREMALNY",
+      "warning": "OSTRZEŻENIE",
+      "extremeModeWarning": "W trybie ekstremalnym, jeśli przestaniesz pisać na 20 sekund, cały rozdział zostanie USUNIĘTY. Tej czynności nie można cofnąć.",
+      "startButton": "Uruchom tryb niebezpieczny"
     }
   },
   "features": {

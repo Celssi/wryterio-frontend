@@ -141,6 +141,19 @@
         "title": "Succès !",
         "message": "Livre supprimé avec succès"
       }
+    },
+    "dangerMode": {
+      "title": "MODE DANGER",
+      "description": "En mode danger, vous devez écrire continuellement jusqu'à atteindre votre objectif. Si vous arrêtez de taper pendant 10 secondes, l'éditeur pulsera en rouge pour vous rappeler.",
+      "setGoal": "Définissez votre objectif :",
+      "timeBased": "Basé sur le temps",
+      "wordCountBased": "Basé sur le nombre de mots",
+      "minutesToWrite": "Minutes à écrire :",
+      "wordsToWrite": "Mots à écrire :",
+      "extremeMode": "MODE EXTRÊME",
+      "warning": "AVERTISSEMENT",
+      "extremeModeWarning": "En mode extrême, si vous arrêtez de taper pendant 20 secondes, le chapitre entier sera SUPPRIMÉ. Cette action ne peut pas être annulée.",
+      "startButton": "Démarrer le mode danger"
     }
   },
   "features": {
