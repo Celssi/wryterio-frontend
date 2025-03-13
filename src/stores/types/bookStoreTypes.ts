@@ -1,7 +1,7 @@
 import { Book, Chapter } from '@/models';
 
 /**
- * State that is saved to localStorage when using offline mode
+ * State that is saved to Firestore for user persistence
  */
 export type BookStoreState = {
   currentBookId: string | null;

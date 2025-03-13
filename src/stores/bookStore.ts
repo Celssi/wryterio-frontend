@@ -1,5 +1,5 @@
 import { Book, Chapter } from '@/models';
-import { bookService, firestoreService, storageService } from '@/services';
+import { bookService, firestoreService } from '@/services';
 import { auth } from '@/services/firebase';
 import { makeAutoObservable, runInAction } from 'mobx';
 
@@ -42,112 +42,89 @@ export class BookStore implements IBookStore {
   }
 
   /**
-   * Initialize the store with data from Firestore or localStorage as fallback
+   * Initialize the store with data from Firestore
    */
   async initialize() {
     this.isLoading = true;
 
     try {
       const currentUser = auth.currentUser;
-      let savedBooks: Book[] = [];
-
-      // If user is logged in, attempt to load from Firestore
+      
+      // Only proceed if user is logged in
       if (currentUser) {
-        savedBooks = await firestoreService.loadBooks(currentUser.uid);
-      }
-
-      // If no books in Firestore or not logged in, load from localStorage as fallback
-      if (savedBooks.length === 0) {
-        savedBooks = storageService.loadBooks();
-
-        // If user is logged in and we loaded from localStorage, save to Firestore
-        if (currentUser && savedBooks.length > 0) {
-          await firestoreService.saveBooks(currentUser.uid, savedBooks);
+        // Load books from Firestore
+        const savedBooks = await firestoreService.loadBooks(currentUser.uid);
+        
+        if (savedBooks.length > 0) {
+          runInAction(() => {
+            this.books = savedBooks;
+          });
         }
+        
+        // Load state (current book, chapter, and open chapters)
+        await this.loadState();
       }
-
-      // Load state (current book, chapter, and open chapters)
-      await this.loadState();
 
       runInAction(() => {
-        this.books = savedBooks;
-
-        if (savedBooks.length > 0) {
-          // If we have a saved state, restore it
-          if (this.currentBook && this.currentChapter && this.openChapters.length > 0) {
-            // Restore open chapters
-            this.openChapters = this.openChapters
-              .map(openChapter => this.currentBook!.chapters.find(bookChapter => bookChapter.id === openChapter.id) || openChapter)
-              .filter(Boolean) as Chapter[];
-
-            // If no open chapters were restored, open the current chapter
-            if (this.openChapters.length === 0 && this.currentChapter) {
-              this.openChapters = [this.currentChapter];
-            }
-          } else {
-            // No saved state, initialize with the first book and chapter
-            this.currentBook = savedBooks[0];
-            if (this.currentBook && this.currentBook.chapters.length > 0) {
-              this.currentChapter = this.currentBook.chapters[0];
-              this.openChapters = [this.currentChapter];
-            }
-          }
-        }
-
         this.initialized = true;
         this.isLoading = false;
       });
     } catch (error) {
-      console.error('Error initializing books:', error);
-      this.isLoading = false;
+      console.error('Error initializing store:', error);
+      runInAction(() => {
+        this.initialized = true;
+        this.isLoading = false;
+      });
     }
   }
 
   /**
-   * Save books to storage (Firestore if logged in, localStorage as fallback)
+   * Save books to Firestore
    */
   async saveToStorage() {
     try {
-      // Always save to localStorage as a backup
-      storageService.saveBooks(this.books);
-
-      // If user is logged in, save to Firestore
       const currentUser = auth.currentUser;
       if (currentUser) {
         await firestoreService.saveBooks(currentUser.uid, this.books);
+        
+        // Save current state (current book, chapter, open chapters)
+        await this.saveState();
       }
-
-      // Save current state (current book, chapter, open chapters)
-      await this.saveState();
     } catch (error) {
       console.error('Error saving books:', error);
     }
   }
 
   /**
-   * Save the current state to localStorage
+   * Save the current state to Firestore
    */
   async saveState(): Promise<void> {
-    const state = prepareStateForStorage(this.currentBook, this.currentChapter, this.openChapters);
-    await storageService.saveBookState(state);
+    const currentUser = auth.currentUser;
+    if (currentUser) {
+      const state = prepareStateForStorage(this.currentBook, this.currentChapter, this.openChapters);
+      await firestoreService.saveBookState(currentUser.uid, state);
+    }
   }
 
   /**
-   * Load state from localStorage
+   * Load state from Firestore
    */
   async loadState(): Promise<void> {
-    const state = await storageService.loadBookState();
-    if (state) {
-      const { currentBook, currentChapter, openChapters } = restoreStateFromStorage(
-        this.books,
-        state
-      );
+    const currentUser = auth.currentUser;
+    if (currentUser) {
+      const state = await firestoreService.loadBookState(currentUser.uid);
+      if (state) {
+        const { currentBook, currentChapter, openChapters } = restoreStateFromStorage(
+          this.books,
+          state
+        );
 
-      runInAction(() => {
-        this.currentBook = currentBook;
-        this.currentChapter = currentChapter;
-        this.openChapters = openChapters;
-      });
+        runInAction(() => {
+          this.currentBook = currentBook;
+          this.currentChapter = currentChapter;
+          this.openChapters = openChapters;
+        });
+      }
     }
   }
 

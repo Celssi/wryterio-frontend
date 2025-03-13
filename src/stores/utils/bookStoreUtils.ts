@@ -25,7 +25,7 @@ export function findChapterById(
 }
 
 /**
- * Prepare state for saving to localStorage
+ * Prepare state for saving to Firestore
  */
 export function prepareStateForStorage(
   currentBook: Book | null,
@@ -40,7 +40,7 @@ export function prepareStateForStorage(
 }
 
 /**
- * Restore state from localStorage data
+ * Restore state from Firestore data
  */
 export function restoreStateFromStorage(
   books: Book[],

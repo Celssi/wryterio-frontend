@@ -109,7 +109,7 @@ const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, r
     } else if (status === 'rejected') {
       onReject();
     }
-  }, []);
+  }, [onAccept, onReject]);
 
   const handleAccept = () => {
     // First set the status in localStorage

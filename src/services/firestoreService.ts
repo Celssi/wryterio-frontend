@@ -1,8 +1,17 @@
 import { Book } from '@/models';
-import { collection, deleteDoc, doc, getDocs, setDoc } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDocs, getDoc, setDoc } from 'firebase/firestore';
 
 import { errorService } from './errorService';
 import { db } from './firebase';
+
+/**
+ * Type definition for book state
+ */
+export type BookStoreState = {
+  currentBookId: string | null;
+  currentChapterId: string | null;
+  openChapterIds: string[];
+};
 
 /**
  * Service for handling Firestore database operations for books
@@ -70,6 +79,40 @@ export class FirestoreService {
       const errorDetails = errorService.formatDatabaseError(error, 'delete book');
       errorService.handleError(errorDetails);
       throw error;
+    }
+  }
+
+  /**
+   * Save book state to Firestore
+   */
+  async saveBookState(userId: string, state: BookStoreState): Promise<void> {
+    try {
+      const stateRef = doc(db, 'users', userId, 'state', 'bookState');
+      await setDoc(stateRef, state);
+    } catch (error) {
+      const errorDetails = errorService.formatDatabaseError(error, 'save state');
+      errorService.handleError(errorDetails);
+      throw error;
+    }
+  }
+
+  /**
+   * Load book state from Firestore
+   */
+  async loadBookState(userId: string): Promise<BookStoreState | null> {
+    try {
+      const stateRef = doc(db, 'users', userId, 'state', 'bookState');
+      const stateSnap = await getDoc(stateRef);
+      
+      if (stateSnap.exists()) {
+        return stateSnap.data() as BookStoreState;
+      } else {
+        return null;
+      }
+    } catch (error) {
+      const errorDetails = errorService.formatDatabaseError(error, 'load state');
+      errorService.handleError(errorDetails);
+      return null;
     }
   }
 }

@@ -7,7 +7,6 @@
 
 // Service instances (these are used throughout the app)
 export { bookService } from './bookService';
-export { storageService } from './storageService';
 export { textService } from './textService';
 export { toastService } from './toastService';
 export { dialogService } from './dialogService';
@@ -18,3 +17,4 @@ export { errorService } from './errorService';
 // Types that are needed by consumers
 export type { ToastType } from './toastService';
 export type { TranslationFunction } from './bookOperationsService';
+export type { BookStoreState } from './firestoreService';
