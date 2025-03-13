@@ -2,12 +2,19 @@
  * Services Index
  *
  * This file re-exports all services to provide a single import point.
+ * Only exporting service instances, not the classes themselves.
  */
 
-export * from './bookService';
-export * from './storageService';
-export * from './textService';
-export * from './toastService';
-export * from './dialogService';
-export * from './bookOperationsService';
-export * from './firestoreService';
+// Service instances (these are used throughout the app)
+export { bookService } from './bookService';
+export { storageService } from './storageService';
+export { textService } from './textService';
+export { toastService } from './toastService';
+export { dialogService } from './dialogService';
+export { bookOperationsService } from './bookOperationsService';
+export { firestoreService } from './firestoreService';
+export { errorService } from './errorService';
+
+// Types that are needed by consumers
+export type { ToastType } from './toastService';
+export type { TranslationFunction } from './bookOperationsService';

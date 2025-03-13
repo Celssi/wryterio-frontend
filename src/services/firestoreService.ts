@@ -1,6 +1,7 @@
 import { Book } from '@/models';
 import { collection, deleteDoc, doc, getDocs, setDoc } from 'firebase/firestore';
 
+import { errorService } from './errorService';
 import { db } from './firebase';
 
 /**
@@ -15,7 +16,8 @@ export class FirestoreService {
       const bookRef = doc(db, 'users', userId, 'books', book.id);
       await setDoc(bookRef, book);
     } catch (error) {
-      console.error('Error saving book to Firestore:', error);
+      const errorDetails = errorService.formatDatabaseError(error, 'save book');
+      errorService.handleError(errorDetails);
       throw error;
     }
   }
@@ -29,7 +31,8 @@ export class FirestoreService {
       const savePromises = books.map(book => this.saveBook(userId, book));
       await Promise.all(savePromises);
     } catch (error) {
-      console.error('Error saving books to Firestore:', error);
+      const errorDetails = errorService.formatDatabaseError(error, 'save all books');
+      errorService.handleError(errorDetails);
       throw error;
     }
   }
@@ -49,7 +52,9 @@ export class FirestoreService {
 
       return books;
     } catch (error) {
-      console.error('Error loading books from Firestore:', error);
+      const errorDetails = errorService.formatDatabaseError(error, 'load books');
+      errorService.handleError(errorDetails);
+      // Return empty array instead of throwing to prevent UI crashes
       return [];
     }
   }
@@ -62,7 +67,8 @@ export class FirestoreService {
       const bookRef = doc(db, 'users', userId, 'books', bookId);
       await deleteDoc(bookRef);
     } catch (error) {
-      console.error('Error deleting book from Firestore:', error);
+      const errorDetails = errorService.formatDatabaseError(error, 'delete book');
+      errorService.handleError(errorDetails);
       throw error;
     }
   }

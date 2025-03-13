@@ -3,17 +3,18 @@ import { bookService, firestoreService, storageService } from '@/services';
 import { auth } from '@/services/firebase';
 import { makeAutoObservable, runInAction } from 'mobx';
 
-// Define a type for the state we're saving
-type BookStoreState = {
-  currentBookId: string | null;
-  currentChapterId: string | null;
-  openChapterIds: string[];
-};
+import { IBookStore } from './types/bookStoreTypes';
+import {
+  findBookById,
+  findChapterById,
+  prepareStateForStorage,
+  restoreStateFromStorage,
+} from './utils/bookStoreUtils';
 
 /**
  * MobX store for managing books
  */
-export class BookStore {
+export class BookStore implements IBookStore {
   books: Book[] = [];
   currentBook: Book | null = null;
   currentChapter: Chapter | null = null;
@@ -66,45 +67,22 @@ export class BookStore {
       }
 
       // Load state (current book, chapter, and open chapters)
-      const savedState = this.loadState();
+      await this.loadState();
 
       runInAction(() => {
         this.books = savedBooks;
 
         if (savedBooks.length > 0) {
           // If we have a saved state, restore it
-          if (savedState) {
-            // Restore current book
-            const bookToRestore = savedState.currentBookId
-              ? savedBooks.find(b => b.id === savedState.currentBookId)
-              : null;
+          if (this.currentBook && this.currentChapter && this.openChapters.length > 0) {
+            // Restore open chapters
+            this.openChapters = this.openChapters
+              .map(openChapter => this.currentBook!.chapters.find(bookChapter => bookChapter.id === openChapter.id) || openChapter)
+              .filter(Boolean) as Chapter[];
 
-            this.currentBook = bookToRestore || savedBooks[0];
-
-            if (this.currentBook) {
-              // Restore current chapter
-              if (savedState.currentChapterId) {
-                this.currentChapter =
-                  this.currentBook.chapters.find(c => c.id === savedState.currentChapterId) ||
-                  this.currentBook.chapters[0] ||
-                  null;
-              } else {
-                this.currentChapter = this.currentBook.chapters[0] || null;
-              }
-
-              // Restore open chapters
-              if (savedState.openChapterIds.length > 0) {
-                this.openChapters = savedState.openChapterIds
-                  .map(id => this.currentBook!.chapters.find(c => c.id === id))
-                  .filter(Boolean) as Chapter[];
-
-                // If no open chapters were restored, open the current chapter
-                if (this.openChapters.length === 0 && this.currentChapter) {
-                  this.openChapters = [this.currentChapter];
-                }
-              } else if (this.currentChapter) {
-                this.openChapters = [this.currentChapter];
-              }
+            // If no open chapters were restored, open the current chapter
+            if (this.openChapters.length === 0 && this.currentChapter) {
+              this.openChapters = [this.currentChapter];
             }
           } else {
             // No saved state, initialize with the first book and chapter
@@ -140,42 +118,37 @@ export class BookStore {
       }
 
       // Save current state (current book, chapter, open chapters)
-      this.saveState();
+      await this.saveState();
     } catch (error) {
       console.error('Error saving books:', error);
     }
   }
 
   /**
-   * Save current state to localStorage
+   * Save the current state to localStorage
    */
-  private saveState() {
-    const state: BookStoreState = {
-      currentBookId: this.currentBook?.id || null,
-      currentChapterId: this.currentChapter?.id || null,
-      openChapterIds: this.openChapters.map(c => c.id),
-    };
-
-    try {
-      localStorage.setItem('wryterio_state', JSON.stringify(state));
-    } catch (error) {
-      console.error('Error saving state to localStorage:', error);
-    }
+  async saveState(): Promise<void> {
+    const state = prepareStateForStorage(this.currentBook, this.currentChapter, this.openChapters);
+    await storageService.saveBookState(state);
   }
 
   /**
    * Load state from localStorage
    */
-  private loadState(): BookStoreState | null {
-    try {
-      const savedState = localStorage.getItem('wryterio_state');
-      if (savedState) {
-        return JSON.parse(savedState);
-      }
-    } catch (error) {
-      console.error('Error loading state from localStorage:', error);
+  async loadState(): Promise<void> {
+    const state = await storageService.loadBookState();
+    if (state) {
+      const { currentBook, currentChapter, openChapters } = restoreStateFromStorage(
+        this.books,
+        state
+      );
+
+      runInAction(() => {
+        this.currentBook = currentBook;
+        this.currentChapter = currentChapter;
+        this.openChapters = openChapters;
+      });
     }
-    return null;
   }
 
   /**
@@ -216,6 +189,18 @@ export class BookStore {
     });
 
     await this.saveToStorage();
+  }
+
+  /**
+   * Create a new chapter
+   */
+  async createChapter(title: string): Promise<Chapter> {
+    // This method is an alias for addChapter to match the IBookStore interface
+    const newChapter = await this.addChapter(title);
+    if (!newChapter) {
+      throw new Error('Could not create chapter - no book selected');
+    }
+    return newChapter;
   }
 
   /**
@@ -506,6 +491,20 @@ export class BookStore {
       updatedBooks[bookIndex] = updatedBook;
       this.books = updatedBooks;
     }
+  }
+
+  /**
+   * Find a book by its ID
+   */
+  findBookById(bookId: string): Book | undefined {
+    return findBookById(this.books, bookId);
+  }
+
+  /**
+   * Find a chapter and its parent book by chapter ID
+   */
+  findChapterById(chapterId: string): { book: Book; chapter: Chapter } | undefined {
+    return findChapterById(this.books, chapterId);
   }
 }
 

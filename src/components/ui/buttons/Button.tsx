@@ -1,33 +1,28 @@
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { ThemeAnimations, ThemeColors, ThemeElementStyles } from '@/models/theme';
 import { Button as ChakraButton, ButtonProps as ChakraButtonProps } from '@chakra-ui/react';
 import { ReactNode } from 'react';
 
-type ChakraVariant = NonNullable<ChakraButtonProps['variant']>;
+// Define our custom variant types
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost';
+
+// Separate interface for theme-dependent style props
+interface ThemeStyleProps {
+  colorMode: string;
+  colors: ThemeColors;
+  elementStyles: ThemeElementStyles;
+  animations: ThemeAnimations;
+}
 
 export interface ButtonProps extends Omit<ChakraButtonProps, 'variant'> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+  variant?: ButtonVariant;
   children: ReactNode;
 }
 
-export const Button = ({ variant = 'primary', children, ...props }: ButtonProps) => {
-  const { colorMode } = useColorMode();
-  const { colors, elementStyles, animations } = useThemeValues();
+// Move variant styles to a separate function for better organization
+const getVariantStyles = (variant: ButtonVariant, themeProps: ThemeStyleProps) => {
+  const { colorMode, colors, elementStyles, animations } = themeProps;
   const isDark = colorMode === 'dark';
-
-  // Base button properties
-  const baseProps = {
-    size: props.size || 'md',
-    py: props.py || (props.size === 'lg' ? 7 : 4),
-    px: props.px || (props.size === 'lg' ? 10 : 6),
-    fontSize: props.fontSize || (props.size === 'lg' ? 'lg' : 'md'),
-    fontWeight: 'medium',
-    borderRadius: 'md',
-    transition: 'all 0.2s',
-    _active: {
-      ...animations.buttonActive,
-    },
-    ...props,
-  };
 
   // Helper to get theme-dependent values
   const getThemeValue = <T,>(darkValue: T, lightValue: T): T => {
@@ -76,17 +71,51 @@ export const Button = ({ variant = 'primary', children, ...props }: ButtonProps)
     },
   };
 
-  // Map our custom variants to Chakra variants
-  const chakraVariantMap: Record<ButtonProps['variant'] & string, ChakraVariant> = {
-    primary: 'solid',
-    secondary: 'outline',
-    outline: 'outline',
-    ghost: 'ghost',
+  return variantStyles[variant];
+};
+
+// Map our custom variants to Chakra variants
+const chakraVariantMap: Record<ButtonVariant, ChakraButtonProps['variant']> = {
+  primary: 'solid',
+  secondary: 'outline',
+  outline: 'outline',
+  ghost: 'ghost',
+};
+
+export const Button = ({ variant = 'primary', children, ...props }: ButtonProps) => {
+  const { colorMode } = useColorMode();
+  const { colors, elementStyles, animations } = useThemeValues();
+
+  // Base button properties
+  const baseProps = {
+    size: props.size || 'md',
+    py: props.py || (props.size === 'lg' ? 7 : 4),
+    px: props.px || (props.size === 'lg' ? 10 : 6),
+    fontSize: props.fontSize || (props.size === 'lg' ? 'lg' : 'md'),
+    fontWeight: 'medium',
+    borderRadius: 'md',
+    transition: 'all 0.2s',
+    _active: {
+      ...animations.buttonActive,
+    },
+    ...props,
   };
+
+  // Get the theme-dependent variant styles
+  const variantStyles = getVariantStyles(variant, {
+    colorMode,
+    colors,
+    elementStyles,
+    animations,
+  });
 
   // Apply the selected variant style
   return (
-    <ChakraButton {...baseProps} {...variantStyles[variant]} variant={chakraVariantMap[variant]}>
+    <ChakraButton
+      {...baseProps}
+      {...variantStyles}
+      variant={chakraVariantMap[variant]}
+    >
       {children}
     </ChakraButton>
   );
