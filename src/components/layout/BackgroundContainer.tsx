@@ -103,10 +103,6 @@ export const BackgroundContainer = ({
         />
       )}
 
-      {/* Decorative elements */}
-      <Box {...elementStyles.accentGlow} zIndex="2" />
-      <Box {...elementStyles.secondaryGlow} zIndex="2" />
-
       {/* Content container */}
       {children}
     </Box>
