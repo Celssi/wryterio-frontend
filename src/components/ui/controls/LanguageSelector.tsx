@@ -2,12 +2,17 @@
 
 import { useLocalization } from '@/hooks/useLocalization';
 import { SupportedLocale } from '@/stores/languageStore';
-import { Button, Flex, MenuContent, MenuItem, MenuRoot, MenuTrigger, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Portal, Text } from '@chakra-ui/react';
 import { ChevronDown } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export const LanguageSelector = observer(() => {
+  const [isOpen, setIsOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const [position, setPosition] = useState({ top: 0, left: 0 });
+
   const {
     currentLocale,
     supportedLocales,
@@ -20,63 +25,110 @@ export const LanguageSelector = observer(() => {
     flags: Record<SupportedLocale, string>;
   } = useLocalization();
 
-  return (
-    <MenuRoot positioning={{ placement: 'bottom-end', flip: true, gutter: 2 }}>
-      <MenuTrigger asChild>
-        <Button
-          variant="outline"
-          size="sm"
-          title="Select language"
-          minWidth={{ base: 'unset', md: '100px' }}
-          px={{ base: 3, md: 4 }}
-          py={2}
-          borderRadius="md"
-          transition="all 0.2s ease"
-          display="flex"
-          alignItems="center"
-          justifyContent="center"
-        >
-          <Flex alignItems="center">
-            <Text fontSize="md" mr={1}>
-              {flags[currentLocale]}
-            </Text>
-            <Text display={{ base: 'none', md: 'block' }}>{currentLocale.toUpperCase()}</Text>
-            <ChevronDown size={16} style={{ marginLeft: '8px' }} />
-          </Flex>
-        </Button>
-      </MenuTrigger>
+  // Update position when button is clicked
+  useEffect(() => {
+    if (isOpen && buttonRef.current) {
+      const rect = buttonRef.current.getBoundingClientRect();
+      setPosition({
+        top: rect.bottom + window.scrollY + 5, // 5px gap
+        left: rect.right - 125 + window.scrollX, // Align to right edge - menu width
+      });
+    }
+  }, [isOpen]);
 
-      <MenuContent
-        zIndex={1500}
-        bg="white"
-        _dark={{ bg: 'gray.800' }}
-        boxShadow="md"
+  // Close menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        isOpen &&
+        menuRef.current &&
+        !menuRef.current.contains(event.target as Node) &&
+        buttonRef.current &&
+        !buttonRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isOpen]);
+
+  const handleSelect = (locale: SupportedLocale) => {
+    changeLocale(locale);
+    setIsOpen(false);
+  };
+
+  return (
+    <>
+      <Button
+        variant="outline"
+        size="sm"
+        title="Select language"
+        minWidth={{ base: 'unset', md: '100px' }}
+        px={{ base: 3, md: 4 }}
+        py={2}
         borderRadius="md"
-        p={2}
-        minWidth="150px"
-        position="absolute"
+        transition="all 0.2s ease"
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+        onClick={() => setIsOpen(!isOpen)}
+        ref={buttonRef}
       >
-        {supportedLocales.map(locale => (
-          <MenuItem
-            key={locale}
-            value={locale}
-            onClick={() => changeLocale(locale)}
-            fontWeight={currentLocale === locale ? 'bold' : 'normal'}
-            bg={currentLocale === locale ? 'brand.50' : 'transparent'}
-            _dark={{ bg: currentLocale === locale ? 'gray.700' : 'transparent' }}
-            mb={1}
-            _last={{ mb: 0 }}
+        <Flex alignItems="center">
+          <Text fontSize="md" mr={1}>
+            {flags[currentLocale]}
+          </Text>
+          <Text display={{ base: 'none', md: 'block' }}>{currentLocale.toUpperCase()}</Text>
+          <ChevronDown size={16} style={{ marginLeft: '8px' }} />
+        </Flex>
+      </Button>
+
+      {isOpen && (
+        <Portal>
+          <Box
+            ref={menuRef}
+            position="absolute"
+            top={`${position.top}px`}
+            left={`${position.left}px`}
+            zIndex={1500}
+            bg="white"
+            _dark={{ bg: 'gray.800' }}
+            boxShadow="md"
             borderRadius="md"
+            p={2}
+            minWidth="150px"
+            maxHeight="300px"
+            overflow="auto"
           >
-            <Flex alignItems="center">
-              <Text fontSize="md" mr={2}>
-                {flags[locale]}
-              </Text>
-              <Text>{locale.toUpperCase()}</Text>
-            </Flex>
-          </MenuItem>
-        ))}
-      </MenuContent>
-    </MenuRoot>
+            {supportedLocales.map(locale => (
+              <Box
+                key={locale}
+                onClick={() => handleSelect(locale)}
+                fontWeight={currentLocale === locale ? 'bold' : 'normal'}
+                bg={currentLocale === locale ? 'brand.50' : 'transparent'}
+                _dark={{ bg: currentLocale === locale ? 'gray.700' : 'transparent' }}
+                mb={1}
+                _last={{ mb: 0 }}
+                borderRadius="md"
+                p={2}
+                cursor="pointer"
+                _hover={{ bg: 'gray.100', _dark: { bg: 'gray.700' } }}
+              >
+                <Flex alignItems="center">
+                  <Text fontSize="md" mr={2}>
+                    {flags[locale]}
+                  </Text>
+                  <Text>{locale.toUpperCase()}</Text>
+                </Flex>
+              </Box>
+            ))}
+          </Box>
+        </Portal>
+      )}
+    </>
   );
 });

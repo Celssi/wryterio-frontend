@@ -1,0 +1,279 @@
+{
+  "app": {
+    "name": "Wryterio",
+    "description": "Un'app di scrittura per autori"
+  },
+  "nav": {
+    "home": "Home",
+    "editor": "Editor",
+    "about": "Chi siamo",
+    "profile": "Profilo",
+    "privacyPolicy": "Informativa sulla privacy",
+    "cookiePolicy": "Informativa sui cookie",
+    "cookieSettings": "Impostazioni cookie"
+  },
+  "languages": {
+    "en": "Inglese",
+    "fi": "Finlandese",
+    "de": "Tedesco",
+    "fr": "Francese",
+    "es": "Spagnolo",
+    "sv": "Svedese",
+    "no": "Norvegese",
+    "et": "Estone",
+    "it": "Italiano",
+    "pl": "Polacco",
+    "ru": "Russo",
+    "uk": "Ucraino"
+  },
+  "languageSelector": {
+    "label": "Seleziona lingua"
+  },
+  "theme": {
+    "light": "Chiaro",
+    "dark": "Scuro",
+    "lightMode": "Modalità chiara",
+    "darkMode": "Modalità scura"
+  },
+  "home": {
+    "tagline": "Un'app di scrittura moderna per autori che ti aiuta a organizzare e scrivere i tuoi libri con facilità.",
+    "startWriting": "Inizia a scrivere",
+    "learnMore": "Scopri di più"
+  },
+  "about": {
+    "title": "Chi siamo",
+    "subtitle": "Un'applicazione di scrittura moderna progettata per gli autori che vogliono concentrarsi su ciò che conta di più - le loro parole.",
+    "mission": {
+      "title": "La nostra missione",
+      "description": "Wryterio è stato creato con un obiettivo semplice: fornire agli scrittori un ambiente privo di distrazioni dove possono concentrarsi su ciò che conta di più - scrivere la loro storia. Crediamo che il processo di scrittura debba essere semplice, intuitivo e piacevole."
+    },
+    "futurePlans": {
+      "title": "Piani futuri",
+      "description": "Wryterio è in costante evoluzione. Prevediamo di aggiungere più funzionalità in futuro, tra cui:",
+      "features": {
+        "cloud": "Salvataggio cloud e sincronizzazione",
+        "export": "Esportazione in più formati (PDF, EPUB)",
+        "formatting": "Opzioni di formattazione avanzate",
+        "statistics": "Obiettivi di conteggio parole e statistiche",
+        "collaboration": "Funzioni di collaborazione"
+      }
+    },
+    "startWriting": "Inizia a scrivere",
+    "backToHome": "Torna alla home"
+  },
+  "editor": {
+    "newBook": "Nuovo libro",
+    "newChapter": "Nuovo capitolo",
+    "books": "Libri",
+    "myBooks": "I miei libri",
+    "yourBooks": "I tuoi libri",
+    "chapters": "Capitoli",
+    "noBooks": "Ancora nessun libro. Crea il tuo primo libro per iniziare a scrivere.",
+    "noChapters": "Ancora nessun capitolo. Crea il tuo primo capitolo per iniziare a scrivere.",
+    "noBookSelected": "Nessun libro selezionato",
+    "addChapter": "Aggiungi capitolo",
+    "welcome": {
+      "title": "Benvenuto in Wryterio",
+      "description": "Crea un nuovo libro per iniziare il tuo viaggio di scrittura."
+    },
+    "noChapter": {
+      "title": "Nessun capitolo selezionato.",
+      "description": "Crea un nuovo capitolo per iniziare a scrivere."
+    },
+    "placeholders": {
+      "bookTitle": "Titolo del libro",
+      "chapterTitle": "Titolo del capitolo",
+      "chapterContent": "Inizia a scrivere la tua storia...",
+      "targetWordCount": "Obiettivo conteggio parole"
+    },
+    "tooltips": {
+      "newChapter": "Nuovo capitolo",
+      "addChapter": "Aggiungi capitolo",
+      "fullscreen": "Entra in modalità a schermo intero",
+      "exitFullscreen": "Esci dalla modalità a schermo intero",
+      "settings": "Impostazioni del capitolo"
+    },
+    "wordCount": {
+      "goodProgress": "Buon progresso! Il tuo conteggio parole è entro il 10% dell'obiettivo.",
+      "underTarget": "Ci stiamo avvicinando! Sei tra il 10-20% sotto il tuo obiettivo di conteggio parole.",
+      "overTarget": "Hai superato il tuo obiettivo del 10-20%. Ottimo lavoro!",
+      "farUnderTarget": "Sei più del 20% sotto il tuo obiettivo di conteggio parole.",
+      "farOverTarget": "Hai superato il tuo obiettivo di più del 20%. Eccellente!"
+    },
+    "actions": {
+      "createBook": "Crea libro",
+      "createChapter": "Crea capitolo",
+      "addChapter": "Aggiungi capitolo",
+      "delete": "Elimina",
+      "save": "Salva",
+      "edit": "Modifica"
+    },
+    "confirmDelete": {
+      "book": "Sei sicuro di voler eliminare questo libro? Questa azione non può essere annullata.",
+      "chapter": "Sei sicuro di voler eliminare questo capitolo? Questa azione non può essere annullata."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Elimina libro",
+        "message": "Sei sicuro di voler eliminare \"{title}\"? Questa azione non può essere annullata.",
+        "additionalMessage": "Tutti i capitoli di questo libro saranno eliminati permanentemente.",
+        "confirmButton": "Elimina"
+      },
+      "deleteChapter": {
+        "title": "Elimina capitolo",
+        "message": "Sei sicuro di voler eliminare {title}? Questa azione non può essere annullata.",
+        "confirmButton": "Elimina capitolo"
+      },
+      "confirm": "Conferma",
+      "cancel": "Annulla"
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "Successo!",
+        "message": "Libro creato con successo"
+      },
+      "chapterCreated": {
+        "title": "Successo!",
+        "message": "Capitolo creato con successo"
+      },
+      "chapterDeleted": {
+        "title": "Successo!",
+        "message": "Capitolo eliminato con successo"
+      },
+      "bookDeleted": {
+        "title": "Successo!",
+        "message": "Libro eliminato con successo"
+      }
+    }
+  },
+  "features": {
+    "sectionTitle": "Funzionalità chiave",
+    "chapterManagement": {
+      "title": "Gestione dei capitoli",
+      "description": "Organizza il tuo libro in capitoli e naviga facilmente tra di essi. Wryterio ti aiuta a mantenere la tua scrittura strutturata e organizzata, rendendo più facile gestire progetti di scrittura di grandi dimensioni."
+    },
+    "distractionFree": {
+      "title": "Scrittura senza distrazioni",
+      "description": "La nostra interfaccia pulita e minimalista ti aiuta a concentrarti sulla tua scrittura senza distrazioni inutili. Il design semplice mette in primo piano il tuo contenuto."
+    },
+    "darkMode": {
+      "title": "Modalità chiara e scura",
+      "description": "Scrivi comodamente di giorno e di notte con il supporto per i temi. Scegli il tema visivo che funziona meglio per il tuo ambiente e le tue preferenze."
+    }
+  },
+  "cookieConsent": {
+    "message": "Utilizziamo i cookie per migliorare la tua esperienza sul nostro sito web. Facendo clic su \"Accetta tutti\", acconsenti all'uso dei cookie per l'analisi e i contenuti personalizzati. Visita la nostra",
+    "privacyPolicy": "Informativa sulla privacy",
+    "and": "e",
+    "cookiePolicy": "Informativa sui cookie",
+    "learnMore": "per saperne di più.",
+    "acceptAll": "Accetta tutti",
+    "rejectAll": "Rifiuta tutti"
+  },
+  "policyPages": {
+    "common": {
+      "returnToHome": "Torna alla home",
+      "lastUpdated": "Ultimo aggiornamento"
+    },
+    "privacy": {
+      "title": "Informativa sulla privacy",
+      "introduction": {
+        "heading": "1. Introduzione",
+        "content": "Questa Informativa sulla privacy spiega come raccogliamo, utilizziamo, conserviamo e proteggiamo i tuoi dati personali quando utilizzi il nostro sito web. Rispettiamo la tua privacy e ci impegniamo a proteggere i tuoi dati personali."
+      },
+      "informationWeCollect": {
+        "heading": "2. Informazioni che raccogliamo",
+        "content": "Raccogliamo informazioni che ci fornisci direttamente, ad esempio quando crei un account, utilizzi i nostri servizi o ci contatti per assistenza."
+      },
+      "howWeUseInformation": {
+        "heading": "3. Come utilizziamo le tue informazioni",
+        "content": "Utilizziamo le tue informazioni per fornire, mantenere e migliorare i nostri servizi, per sviluppare nuove funzionalità e per proteggere i nostri utenti."
+      },
+      "cookies": {
+        "heading": "4. Cookie e tecnologie di tracciamento",
+        "content": "Utilizziamo cookie e tecnologie di tracciamento simili per monitorare l'attività sul nostro sito web e memorizzare determinate informazioni."
+      },
+      "dataSharing": {
+        "heading": "5. Condivisione dei dati e divulgazione",
+        "content": "Non condividiamo i tuoi dati personali con terze parti, tranne come descritto in questa Informativa sulla privacy."
+      },
+      "dataSecurity": {
+        "heading": "6. Sicurezza dei dati",
+        "content": "Adottiamo misure ragionevoli per aiutare a proteggere i tuoi dati personali contro perdita, furto, uso improprio, accesso non autorizzato, divulgazione, alterazione e distruzione."
+      },
+      "yourRights": {
+        "heading": "7. I tuoi diritti",
+        "content": "A seconda della tua posizione, potresti avere determinati diritti in relazione ai tuoi dati personali, come il diritto di accedere, correggere o eliminare i tuoi dati."
+      },
+      "changes": {
+        "heading": "8. Modifiche a questa Informativa sulla privacy",
+        "content": "Potremmo aggiornare periodicamente questa Informativa sulla privacy. Ti informeremo di eventuali modifiche pubblicando la nuova Informativa sulla privacy su questa pagina."
+      },
+      "contact": {
+        "heading": "9. Contattaci",
+        "content": "Se hai domande su questa Informativa sulla privacy, contattaci."
+      }
+    },
+    "cookie": {
+      "title": "Informativa sui cookie",
+      "introduction": {
+        "heading": "1. Introduzione",
+        "content": "Questa Informativa sui cookie spiega come utilizziamo i cookie e tecnologie simili sul nostro sito web e quali scelte hai in relazione a queste tecnologie."
+      },
+      "whatAreCookies": {
+        "heading": "2. Cosa sono i cookie",
+        "content": "I cookie sono piccoli file di testo che vengono inseriti sul tuo dispositivo quando visiti un sito web. Sono ampiamente utilizzati per far funzionare i siti web in modo più efficiente e per fornire informazioni ai proprietari del sito."
+      },
+      "typeOfCookies": {
+        "heading": "3. Tipi di cookie che utilizziamo",
+        "content": "Utilizziamo diversi tipi di cookie per scopi diversi, inclusi cookie essenziali, cookie di prestazione, cookie funzionali e cookie mirati/pubblicitari."
+      },
+      "essentialCookies": {
+        "heading": "4. Cookie essenziali",
+        "content": "Questi cookie sono necessari per il corretto funzionamento del sito web e non possono essere disattivati nei nostri sistemi."
+      },
+      "performanceCookies": {
+        "heading": "5. Cookie di prestazione",
+        "content": "Questi cookie ci permettono di contare visite e fonti di traffico in modo da poter misurare e migliorare le prestazioni del nostro sito."
+      },
+      "functionalityCookies": {
+        "heading": "6. Cookie funzionali",
+        "content": "Questi cookie consentono al sito web di fornire funzionalità e personalizzazione migliorate."
+      },
+      "targetingCookies": {
+        "heading": "7. Cookie mirati/pubblicitari",
+        "content": "Questi cookie possono essere impostati tramite il nostro sito dai nostri partner pubblicitari per costruire un profilo dei tuoi interessi e mostrarti annunci pertinenti su altri siti."
+      },
+      "managingCookies": {
+        "heading": "8. Come gestire i cookie",
+        "content": "Puoi impostare il tuo browser per rifiutare tutti o alcuni cookie del browser, o per avvisarti quando i siti web impostano o accedono ai cookie."
+      },
+      "changes": {
+        "heading": "9. Modifiche a questa Informativa sui cookie",
+        "content": "Potremmo aggiornare periodicamente questa Informativa sui cookie. Ti informeremo di eventuali modifiche pubblicando la nuova Informativa sui cookie su questa pagina."
+      },
+      "contact": {
+        "heading": "10. Contattaci",
+        "content": "Se hai domande su questa Informativa sui cookie, contattaci."
+      }
+    }
+  },
+  "footer": {
+    "allRightsReserved": "Tutti i diritti riservati",
+    "links": {
+      "home": "Home",
+      "about": "Chi siamo",
+      "privacyPolicy": "Informativa sulla privacy",
+      "cookiePolicy": "Informativa sui cookie"
+    }
+  },
+  "auth": {
+    "buttons": {
+      "signIn": "Accedi",
+      "signOut": "Esci"
+    },
+    "messages": {
+      "signedInAs": "Accesso effettuato come"
+    }
+  }
+} 

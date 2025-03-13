@@ -1,0 +1,279 @@
+{
+  "app": {
+    "name": "Wryterio",
+    "description": "En skriveapp for forfattere"
+  },
+  "nav": {
+    "home": "Hjem",
+    "editor": "Editor",
+    "about": "Om",
+    "profile": "Profil",
+    "privacyPolicy": "Personvernpolicy",
+    "cookiePolicy": "Cookie-policy",
+    "cookieSettings": "Cookie-innstillinger"
+  },
+  "languages": {
+    "en": "Engelsk",
+    "fi": "Finsk",
+    "de": "Tysk",
+    "fr": "Fransk",
+    "es": "Spansk",
+    "sv": "Svensk",
+    "no": "Norsk",
+    "et": "Estisk",
+    "it": "Italiensk",
+    "pl": "Polsk",
+    "ru": "Russisk",
+    "uk": "Ukrainsk"
+  },
+  "languageSelector": {
+    "label": "Velg språk"
+  },
+  "theme": {
+    "light": "Lys",
+    "dark": "Mørk",
+    "lightMode": "Lys modus",
+    "darkMode": "Mørk modus"
+  },
+  "home": {
+    "tagline": "En moderne skriveapp for forfattere som hjelper deg med å organisere og skrive bøkene dine med letthet.",
+    "startWriting": "Begynn å skrive",
+    "learnMore": "Lær mer"
+  },
+  "about": {
+    "title": "Om Wryterio",
+    "subtitle": "En moderne skriveapplikasjon designet for forfattere som ønsker å fokusere på det som betyr mest - ordene deres.",
+    "mission": {
+      "title": "Vårt oppdrag",
+      "description": "Wryterio ble skapt med et enkelt mål: å gi forfattere et distraksjons-fritt miljø hvor de kan fokusere på det som betyr mest - å skrive historien sin. Vi tror at skriveprosessen skal være enkel, intuitiv og hyggelig."
+    },
+    "futurePlans": {
+      "title": "Fremtidsplaner",
+      "description": "Wryterio er i konstant utvikling. Vi planlegger å legge til flere funksjoner i fremtiden, inkludert:",
+      "features": {
+        "cloud": "Skylagring og synkronisering",
+        "export": "Eksport til flere formater (PDF, EPUB)",
+        "formatting": "Avanserte formateringsalternativer",
+        "statistics": "Ordtellingsmål og statistikk",
+        "collaboration": "Samarbeidsfunksjoner"
+      }
+    },
+    "startWriting": "Begynn å skrive",
+    "backToHome": "Tilbake til hjem"
+  },
+  "editor": {
+    "newBook": "Ny bok",
+    "newChapter": "Nytt kapittel",
+    "books": "Bøker",
+    "myBooks": "Mine bøker",
+    "yourBooks": "Dine bøker",
+    "chapters": "Kapitler",
+    "noBooks": "Ingen bøker ennå. Opprett din første bok for å begynne å skrive.",
+    "noChapters": "Ingen kapitler ennå. Opprett ditt første kapittel for å begynne å skrive.",
+    "noBookSelected": "Ingen bok valgt",
+    "addChapter": "Legg til kapittel",
+    "welcome": {
+      "title": "Velkommen til Wryterio",
+      "description": "Opprett en ny bok for å starte din skriverreise."
+    },
+    "noChapter": {
+      "title": "Ingen kapittel valgt.",
+      "description": "Opprett et nytt kapittel for å begynne å skrive."
+    },
+    "placeholders": {
+      "bookTitle": "Boktittel",
+      "chapterTitle": "Kapiteltittel",
+      "chapterContent": "Begynn å skrive historien din...",
+      "targetWordCount": "Mål antall ord"
+    },
+    "tooltips": {
+      "newChapter": "Nytt kapittel",
+      "addChapter": "Legg til kapittel",
+      "fullscreen": "Gå inn i fullskjerm",
+      "exitFullscreen": "Avslutt fullskjerm",
+      "settings": "Kapittelinnstillinger"
+    },
+    "wordCount": {
+      "goodProgress": "Bra fremgang! Antall ord er innen 10% av målet.",
+      "underTarget": "Nærmer deg! Du er 10-20% under målantall ord.",
+      "overTarget": "Du har oversteget målet ditt med 10-20%. Bra jobbet!",
+      "farUnderTarget": "Du er mer enn 20% under målantall ord.",
+      "farOverTarget": "Du har oversteget målet ditt med mer enn 20%. Utmerket!"
+    },
+    "actions": {
+      "createBook": "Opprett bok",
+      "createChapter": "Opprett kapittel",
+      "addChapter": "Legg til kapittel",
+      "delete": "Slett",
+      "save": "Lagre",
+      "edit": "Rediger"
+    },
+    "confirmDelete": {
+      "book": "Er du sikker på at du vil slette denne boken? Denne handlingen kan ikke angres.",
+      "chapter": "Er du sikker på at du vil slette dette kapittelet? Denne handlingen kan ikke angres."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Slett bok",
+        "message": "Er du sikker på at du vil slette \"{title}\"? Denne handlingen kan ikke angres.",
+        "additionalMessage": "Alle kapitler i denne boken vil bli permanent slettet.",
+        "confirmButton": "Slett"
+      },
+      "deleteChapter": {
+        "title": "Slett kapittel",
+        "message": "Er du sikker på at du vil slette {title}? Denne handlingen kan ikke angres.",
+        "confirmButton": "Slett kapittel"
+      },
+      "confirm": "Bekreft",
+      "cancel": "Avbryt"
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "Suksess!",
+        "message": "Bok opprettet"
+      },
+      "chapterCreated": {
+        "title": "Suksess!",
+        "message": "Kapittel opprettet"
+      },
+      "chapterDeleted": {
+        "title": "Suksess!",
+        "message": "Kapittel slettet"
+      },
+      "bookDeleted": {
+        "title": "Suksess!",
+        "message": "Bok slettet"
+      }
+    }
+  },
+  "features": {
+    "sectionTitle": "Nøkkelfunksjoner",
+    "chapterManagement": {
+      "title": "Kapitteladministrasjon",
+      "description": "Organiser boken din i kapitler og naviger enkelt mellom dem. Wryterio hjelper deg med å holde skrivingen din strukturert og organisert, noe som gjør det enklere å håndtere store skriveprosjekter."
+    },
+    "distractionFree": {
+      "title": "Distraksjons-fri skriving",
+      "description": "Vårt rent, minimalistisk grensesnitt hjelper deg med å fokusere på skrivingen din uten unødvendige distraksjoner. Den enkle designen setter innholdet ditt i fokus."
+    },
+    "darkMode": {
+      "title": "Lys og mørk modus",
+      "description": "Skriv komfortabelt dag og natt med temastøtte. Velg det visuelle temaet som fungerer best for ditt miljø og preferanser."
+    }
+  },
+  "cookieConsent": {
+    "message": "Vi bruker cookies for å forbedre opplevelsen din på nettstedet vårt. Ved å klikke på \"Godta alle\" samtykker du til bruk av cookies for analyse og personlig innhold. Besøk vår",
+    "privacyPolicy": "Personvernpolicy",
+    "and": "og",
+    "cookiePolicy": "Cookie-policy",
+    "learnMore": "for å lære mer.",
+    "acceptAll": "Godta alle",
+    "rejectAll": "Avvis alle"
+  },
+  "policyPages": {
+    "common": {
+      "returnToHome": "Tilbake til hjemmesiden",
+      "lastUpdated": "Sist oppdatert"
+    },
+    "privacy": {
+      "title": "Personvernpolicy",
+      "introduction": {
+        "heading": "1. Introduksjon",
+        "content": "Denne personvernpolicyen forklarer hvordan vi samler inn, bruker, lagrer og beskytter din personlige informasjon når du bruker nettstedet vårt. Vi respekterer ditt personvern og er forpliktet til å beskytte dine personopplysninger."
+      },
+      "informationWeCollect": {
+        "heading": "2. Informasjon vi samler inn",
+        "content": "Vi samler inn informasjon som du gir oss direkte, for eksempel når du oppretter en konto, bruker tjenestene våre eller kontakter oss for støtte."
+      },
+      "howWeUseInformation": {
+        "heading": "3. Hvordan vi bruker din informasjon",
+        "content": "Vi bruker informasjonen din til å levere, vedlikeholde og forbedre tjenestene våre, til å utvikle nye funksjoner og til å beskytte brukerne våre."
+      },
+      "cookies": {
+        "heading": "4. Cookies og sporingsteknologier",
+        "content": "Vi bruker cookies og lignende sporingsteknologier for å spore aktivitet på nettstedet vårt og lagre bestemt informasjon."
+      },
+      "dataSharing": {
+        "heading": "5. Datadeling og informasjon",
+        "content": "Vi deler ikke din personlige informasjon med tredjeparter bortsett fra som beskrevet i denne personvernpolicyen."
+      },
+      "dataSecurity": {
+        "heading": "6. Datasikkerhet",
+        "content": "Vi tar rimelige forholdsregler for å beskytte din personlige informasjon mot tap, tyveri, misbruk, uautorisert tilgang, avsløring, endring og ødeleggelse."
+      },
+      "yourRights": {
+        "heading": "7. Dine rettigheter",
+        "content": "Avhengig av din plassering, kan du ha visse rettigheter angående din personlige informasjon, som rett til å få tilgang til, korrigere eller slette dine data."
+      },
+      "changes": {
+        "heading": "8. Endringer i denne personvernpolicyen",
+        "content": "Vi kan oppdatere denne personvernpolicyen fra tid til annen. Vi vil varsle deg om eventuelle endringer ved å publisere den nye personvernpolicyen på denne siden."
+      },
+      "contact": {
+        "heading": "9. Kontakt oss",
+        "content": "Hvis du har spørsmål om denne personvernpolicyen, vennligst kontakt oss."
+      }
+    },
+    "cookie": {
+      "title": "Cookie-policy",
+      "introduction": {
+        "heading": "1. Introduksjon",
+        "content": "Denne cookie-policyen forklarer hvordan vi bruker cookies og lignende teknologier på nettstedet vårt, og hvilke valg du har i forhold til disse teknologiene."
+      },
+      "whatAreCookies": {
+        "heading": "2. Hva er cookies",
+        "content": "Cookies er små tekstfiler som plasseres på din enhet når du besøker et nettsted. De brukes i stor grad for å få nettsteder til å fungere mer effektivt og for å gi informasjon til nettstedets eiere."
+      },
+      "typeOfCookies": {
+        "heading": "3. Typer cookies vi bruker",
+        "content": "Vi bruker forskjellige typer cookies for forskjellige formål, inkludert nødvendige cookies, ytelsescookies, funksjonalitetscookies og målrettede/reklamecookies."
+      },
+      "essentialCookies": {
+        "heading": "4. Nødvendige cookies",
+        "content": "Disse cookies er nødvendige for at nettstedet skal fungere riktig og kan ikke deaktiveres i våre systemer."
+      },
+      "performanceCookies": {
+        "heading": "5. Ytelsescookies",
+        "content": "Disse cookies lar oss telle besøk og trafikkkilder slik at vi kan måle og forbedre ytelsen til nettstedet vårt."
+      },
+      "functionalityCookies": {
+        "heading": "6. Funksjonalitetscookies",
+        "content": "Disse cookies gjør det mulig for nettstedet å tilby forbedret funksjonalitet og personalisering."
+      },
+      "targetingCookies": {
+        "heading": "7. Målrettede/reklamecookies",
+        "content": "Disse cookies kan settes gjennom nettstedet vårt av våre annonsepartnere for å bygge en profil av dine interesser og vise deg relevante annonser på andre nettsteder."
+      },
+      "managingCookies": {
+        "heading": "8. Hvordan administrere cookies",
+        "content": "Du kan stille inn nettleseren din til å avvise alle eller noen nettlesercookies, eller til å varsle deg når nettsteder setter eller får tilgang til cookies."
+      },
+      "changes": {
+        "heading": "9. Endringer i denne cookie-policyen",
+        "content": "Vi kan oppdatere denne cookie-policyen fra tid til annen. Vi vil varsle deg om eventuelle endringer ved å publisere den nye cookie-policyen på denne siden."
+      },
+      "contact": {
+        "heading": "10. Kontakt oss",
+        "content": "Hvis du har spørsmål om denne cookie-policyen, vennligst kontakt oss."
+      }
+    }
+  },
+  "footer": {
+    "allRightsReserved": "Alle rettigheter reservert",
+    "links": {
+      "home": "Hjem",
+      "about": "Om",
+      "privacyPolicy": "Personvernpolicy",
+      "cookiePolicy": "Cookie-policy"
+    }
+  },
+  "auth": {
+    "buttons": {
+      "signIn": "Logg inn",
+      "signOut": "Logg ut"
+    },
+    "messages": {
+      "signedInAs": "Logget inn som"
+    }
+  }
+} 

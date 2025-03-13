@@ -65,31 +65,31 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   };
 
   // Handle book title update
-  const handleBookTitleUpdate = (title: string) => {
-    bookStore.updateBookTitle(title);
+  const handleBookTitleUpdate = async (title: string) => {
+    await bookStore.updateBookTitle(title);
   };
 
   // Handle chapter title update
-  const handleChapterTitleUpdate = (title: string) => {
+  const handleChapterTitleUpdate = async (title: string) => {
     if (currentChapter) {
-      bookStore.updateChapterTitle(currentChapter.id, title);
+      await bookStore.updateChapterTitle(currentChapter.id, title);
     }
   };
 
-  const handleChapterContentUpdate = (content: string) => {
+  const handleChapterContentUpdate = async (content: string) => {
     if (currentChapter) {
-      bookStore.updateChapterContent(currentChapter.id, content);
+      await bookStore.updateChapterContent(currentChapter.id, content);
     }
   };
 
-  const handleChapterTargetWordCountUpdate = (targetWordCount: string) => {
+  const handleChapterTargetWordCountUpdate = async (targetWordCount: string) => {
     if (currentChapter) {
-      bookStore.updateChapterTargetWordCount(currentChapter.id, targetWordCount);
+      await bookStore.updateChapterTargetWordCount(currentChapter.id, targetWordCount);
     }
   };
 
-  const createNewChapter = () => {
-    bookStore.addChapter(
+  const createNewChapter = async () => {
+    await bookStore.addChapter(
       `${t('editor.newChapter')} ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`
     );
 
@@ -97,9 +97,9 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
     toast.success(toastData.title, toastData.message);
   };
 
-  const handleCloseTab = (e: MouseEvent, chapterId: string) => {
+  const handleCloseTab = async (e: MouseEvent, chapterId: string) => {
     e.stopPropagation(); // Prevent tab selection when clicking the close button
-    bookStore.closeChapter(chapterId);
+    await bookStore.closeChapter(chapterId);
   };
 
   if (!currentBook) {
@@ -254,11 +254,11 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                             <Field.Label>{t('editor.placeholders.chapterTitle')}</Field.Label>
                             <Input
                               value={chapter.title}
-                              onChange={e => {
+                              onChange={async e => {
                                 if (chapter.id === currentChapter?.id) {
-                                  handleChapterTitleUpdate(e.target.value);
+                                  await handleChapterTitleUpdate(e.target.value);
                                 } else {
-                                  bookStore.updateChapterTitle(chapter.id, e.target.value);
+                                  await bookStore.updateChapterTitle(chapter.id, e.target.value);
                                 }
                               }}
                               placeholder={t('editor.placeholders.chapterTitle')}
@@ -285,11 +285,11 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                             <Field.Label>{t('editor.placeholders.targetWordCount')}</Field.Label>
                             <Input
                               value={chapter.targetWordCount || ''}
-                              onChange={e => {
+                              onChange={async e => {
                                 if (chapter.id === currentChapter?.id) {
-                                  handleChapterTargetWordCountUpdate(e.target.value);
+                                  await handleChapterTargetWordCountUpdate(e.target.value);
                                 } else {
-                                  bookStore.updateChapterTargetWordCount(
+                                  await bookStore.updateChapterTargetWordCount(
                                     chapter.id,
                                     e.target.value
                                   );
@@ -441,11 +441,11 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                           )}
                           <Textarea
                             value={chapter.content}
-                            onChange={e => {
+                            onChange={async e => {
                               if (chapter.id === currentChapter?.id) {
-                                handleChapterContentUpdate(e.target.value);
+                                await handleChapterContentUpdate(e.target.value);
                               } else {
-                                bookStore.updateChapterContent(chapter.id, e.target.value);
+                                await bookStore.updateChapterContent(chapter.id, e.target.value);
                               }
                             }}
                             placeholder={t('editor.placeholders.chapterContent')}

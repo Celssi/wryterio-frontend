@@ -1,0 +1,279 @@
+{
+  "app": {
+    "name": "Wryterio",
+    "description": "Aplikacja do pisania dla autorów"
+  },
+  "nav": {
+    "home": "Strona główna",
+    "editor": "Edytor",
+    "about": "O nas",
+    "profile": "Profil",
+    "privacyPolicy": "Polityka prywatności",
+    "cookiePolicy": "Polityka plików cookie",
+    "cookieSettings": "Ustawienia plików cookie"
+  },
+  "languages": {
+    "en": "Angielski",
+    "fi": "Fiński",
+    "de": "Niemiecki",
+    "fr": "Francuski",
+    "es": "Hiszpański",
+    "sv": "Szwedzki",
+    "no": "Norweski",
+    "et": "Estoński",
+    "it": "Włoski",
+    "pl": "Polski",
+    "ru": "Rosyjski",
+    "uk": "Ukraiński"
+  },
+  "languageSelector": {
+    "label": "Wybierz język"
+  },
+  "theme": {
+    "light": "Jasny",
+    "dark": "Ciemny",
+    "lightMode": "Tryb jasny",
+    "darkMode": "Tryb ciemny"
+  },
+  "home": {
+    "tagline": "Nowoczesna aplikacja do pisania dla autorów, która pomaga z łatwością organizować i pisać książki.",
+    "startWriting": "Zacznij pisać",
+    "learnMore": "Dowiedz się więcej"
+  },
+  "about": {
+    "title": "O Wryterio",
+    "subtitle": "Nowoczesna aplikacja do pisania stworzona dla autorów, którzy chcą skupić się na tym, co najważniejsze - swoich słowach.",
+    "mission": {
+      "title": "Nasza misja",
+      "description": "Wryterio zostało stworzone z prostym celem: zapewnić pisarzom środowisko wolne od rozpraszaczy, w którym mogą skupić się na tym, co najważniejsze - pisaniu swojej historii. Wierzymy, że proces pisania powinien być prosty, intuicyjny i przyjemny."
+    },
+    "futurePlans": {
+      "title": "Plany na przyszłość",
+      "description": "Wryterio stale się rozwija. Planujemy dodać więcej funkcji w przyszłości, w tym:",
+      "features": {
+        "cloud": "Zapisywanie w chmurze i synchronizacja",
+        "export": "Eksport do wielu formatów (PDF, EPUB)",
+        "formatting": "Zaawansowane opcje formatowania",
+        "statistics": "Cele liczby słów i statystyki",
+        "collaboration": "Funkcje współpracy"
+      }
+    },
+    "startWriting": "Zacznij pisać",
+    "backToHome": "Powrót do strony głównej"
+  },
+  "editor": {
+    "newBook": "Nowa książka",
+    "newChapter": "Nowy rozdział",
+    "books": "Książki",
+    "myBooks": "Moje książki",
+    "yourBooks": "Twoje książki",
+    "chapters": "Rozdziały",
+    "noBooks": "Brak książek. Utwórz swoją pierwszą książkę, aby zacząć pisać.",
+    "noChapters": "Brak rozdziałów. Utwórz swój pierwszy rozdział, aby zacząć pisać.",
+    "noBookSelected": "Nie wybrano książki",
+    "addChapter": "Dodaj rozdział",
+    "welcome": {
+      "title": "Witaj w Wryterio",
+      "description": "Utwórz nową książkę, aby rozpocząć swoją podróż pisarską."
+    },
+    "noChapter": {
+      "title": "Nie wybrano rozdziału.",
+      "description": "Utwórz nowy rozdział, aby zacząć pisać."
+    },
+    "placeholders": {
+      "bookTitle": "Tytuł książki",
+      "chapterTitle": "Tytuł rozdziału",
+      "chapterContent": "Zacznij pisać swoją historię...",
+      "targetWordCount": "Docelowa liczba słów"
+    },
+    "tooltips": {
+      "newChapter": "Nowy rozdział",
+      "addChapter": "Dodaj rozdział",
+      "fullscreen": "Włącz tryb pełnoekranowy",
+      "exitFullscreen": "Wyjdź z trybu pełnoekranowego",
+      "settings": "Ustawienia rozdziału"
+    },
+    "wordCount": {
+      "goodProgress": "Dobry postęp! Twoja liczba słów jest w granicach 10% od celu.",
+      "underTarget": "Zbliżasz się! Jesteś 10-20% poniżej docelowej liczby słów.",
+      "overTarget": "Przekroczyłeś swój cel o 10-20%. Świetna praca!",
+      "farUnderTarget": "Jesteś ponad 20% poniżej docelowej liczby słów.",
+      "farOverTarget": "Przekroczyłeś swój cel o ponad 20%. Doskonale!"
+    },
+    "actions": {
+      "createBook": "Utwórz książkę",
+      "createChapter": "Utwórz rozdział",
+      "addChapter": "Dodaj rozdział",
+      "delete": "Usuń",
+      "save": "Zapisz",
+      "edit": "Edytuj"
+    },
+    "confirmDelete": {
+      "book": "Czy na pewno chcesz usunąć tę książkę? Tej akcji nie można cofnąć.",
+      "chapter": "Czy na pewno chcesz usunąć ten rozdział? Tej akcji nie można cofnąć."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Usuń książkę",
+        "message": "Czy na pewno chcesz usunąć \"{title}\"? Tej akcji nie można cofnąć.",
+        "additionalMessage": "Wszystkie rozdziały w tej książce zostaną trwale usunięte.",
+        "confirmButton": "Usuń"
+      },
+      "deleteChapter": {
+        "title": "Usuń rozdział",
+        "message": "Czy na pewno chcesz usunąć {title}? Tej akcji nie można cofnąć.",
+        "confirmButton": "Usuń rozdział"
+      },
+      "confirm": "Potwierdź",
+      "cancel": "Anuluj"
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "Sukces!",
+        "message": "Książka została utworzona"
+      },
+      "chapterCreated": {
+        "title": "Sukces!",
+        "message": "Rozdział został utworzony"
+      },
+      "chapterDeleted": {
+        "title": "Sukces!",
+        "message": "Rozdział został usunięty"
+      },
+      "bookDeleted": {
+        "title": "Sukces!",
+        "message": "Książka została usunięta"
+      }
+    }
+  },
+  "features": {
+    "sectionTitle": "Kluczowe funkcje",
+    "chapterManagement": {
+      "title": "Zarządzanie rozdziałami",
+      "description": "Organizuj swoją książkę według rozdziałów i łatwo nawiguj między nimi. Wryterio pomaga utrzymać twoją pracę w strukturze i porządku, co ułatwia zarządzanie dużymi projektami pisarskimi."
+    },
+    "distractionFree": {
+      "title": "Pisanie bez rozpraszaczy",
+      "description": "Nasz czysty, minimalistyczny interfejs pomaga skupić się na pisaniu bez zbędnych rozpraszaczy. Prosta konstrukcja stawia Twoją treść na pierwszym miejscu."
+    },
+    "darkMode": {
+      "title": "Tryb jasny i ciemny",
+      "description": "Pisz wygodnie w dzień i w nocy dzięki wsparciu dla motywów. Wybierz motyw wizualny, który najlepiej pasuje do Twojego otoczenia i preferencji."
+    }
+  },
+  "cookieConsent": {
+    "message": "Używamy plików cookie, aby poprawić Twoje doświadczenie na naszej stronie. Klikając \"Akceptuj wszystkie\", zgadzasz się na używanie plików cookie do analizy i spersonalizowanych treści. Odwiedź naszą",
+    "privacyPolicy": "Politykę prywatności",
+    "and": "i",
+    "cookiePolicy": "Politykę plików cookie",
+    "learnMore": "aby dowiedzieć się więcej.",
+    "acceptAll": "Akceptuj wszystkie",
+    "rejectAll": "Odrzuć wszystkie"
+  },
+  "policyPages": {
+    "common": {
+      "returnToHome": "Powrót do strony głównej",
+      "lastUpdated": "Ostatnia aktualizacja"
+    },
+    "privacy": {
+      "title": "Polityka prywatności",
+      "introduction": {
+        "heading": "1. Wprowadzenie",
+        "content": "Niniejsza Polityka prywatności wyjaśnia, w jaki sposób gromadzimy, wykorzystujemy, przechowujemy i chronimy Twoje dane osobowe podczas korzystania z naszej witryny. Szanujemy Twoją prywatność i zobowiązujemy się do ochrony Twoich danych osobowych."
+      },
+      "informationWeCollect": {
+        "heading": "2. Informacje, które zbieramy",
+        "content": "Zbieramy informacje, które przekazujesz nam bezpośrednio, na przykład podczas tworzenia konta, korzystania z naszych usług lub kontaktu z nami w celu uzyskania wsparcia."
+      },
+      "howWeUseInformation": {
+        "heading": "3. Jak wykorzystujemy Twoje informacje",
+        "content": "Używamy Twoich informacji do dostarczania, utrzymywania i ulepszania naszych usług, do opracowywania nowych funkcji i do ochrony naszych użytkowników."
+      },
+      "cookies": {
+        "heading": "4. Pliki cookie i technologie śledzenia",
+        "content": "Korzystamy z plików cookie i podobnych technologii śledzenia do monitorowania aktywności w naszej witrynie i przechowywania określonych informacji."
+      },
+      "dataSharing": {
+        "heading": "5. Udostępnianie danych i ujawnianie informacji",
+        "content": "Nie udostępniamy Twoich danych osobowych stronom trzecim, z wyjątkiem przypadków opisanych w niniejszej Polityce prywatności."
+      },
+      "dataSecurity": {
+        "heading": "6. Bezpieczeństwo danych",
+        "content": "Podejmujemy rozsądne środki, aby pomóc chronić Twoje dane osobowe przed utratą, kradzieżą, niewłaściwym wykorzystaniem, nieautoryzowanym dostępem, ujawnieniem, zmianą i zniszczeniem."
+      },
+      "yourRights": {
+        "heading": "7. Twoje prawa",
+        "content": "W zależności od Twojej lokalizacji, możesz mieć określone prawa dotyczące Twoich danych osobowych, takie jak prawo dostępu, poprawiania lub usuwania swoich danych."
+      },
+      "changes": {
+        "heading": "8. Zmiany w niniejszej Polityce prywatności",
+        "content": "Możemy okresowo aktualizować niniejszą Politykę prywatności. Powiadomimy Cię o wszelkich zmianach, publikując nową Politykę prywatności na tej stronie."
+      },
+      "contact": {
+        "heading": "9. Kontakt z nami",
+        "content": "Jeśli masz jakiekolwiek pytania dotyczące niniejszej Polityki prywatności, prosimy o kontakt z nami."
+      }
+    },
+    "cookie": {
+      "title": "Polityka plików cookie",
+      "introduction": {
+        "heading": "1. Wprowadzenie",
+        "content": "Niniejsza Polityka plików cookie wyjaśnia, w jaki sposób używamy plików cookie i podobnych technologii w naszej witrynie oraz jakie masz możliwości w odniesieniu do tych technologii."
+      },
+      "whatAreCookies": {
+        "heading": "2. Czym są pliki cookie",
+        "content": "Pliki cookie to małe pliki tekstowe, które są umieszczane na Twoim urządzeniu podczas odwiedzania witryny. Są one szeroko stosowane w celu zapewnienia bardziej efektywnego działania witryn i dostarczania informacji właścicielom witryn."
+      },
+      "typeOfCookies": {
+        "heading": "3. Rodzaje plików cookie, których używamy",
+        "content": "Używamy różnych rodzajów plików cookie do różnych celów, w tym niezbędnych plików cookie, plików cookie wydajności, funkcjonalnych plików cookie i targetowanych/reklamowych plików cookie."
+      },
+      "essentialCookies": {
+        "heading": "4. Niezbędne pliki cookie",
+        "content": "Te pliki cookie są niezbędne do prawidłowego funkcjonowania witryny i nie mogą być wyłączone w naszych systemach."
+      },
+      "performanceCookies": {
+        "heading": "5. Pliki cookie wydajności",
+        "content": "Te pliki cookie pozwalają nam liczyć wizyty i źródła ruchu, abyśmy mogli mierzyć i poprawiać wydajność naszej witryny."
+      },
+      "functionalityCookies": {
+        "heading": "6. Funkcjonalne pliki cookie",
+        "content": "Te pliki cookie umożliwiają witrynie zapewnienie zwiększonej funkcjonalności i personalizacji."
+      },
+      "targetingCookies": {
+        "heading": "7. Targetowane/reklamowe pliki cookie",
+        "content": "Te pliki cookie mogą być ustawiane za pośrednictwem naszej witryny przez naszych partnerów reklamowych w celu zbudowania profilu Twoich zainteresowań i pokazywania Ci odpowiednich reklam na innych witrynach."
+      },
+      "managingCookies": {
+        "heading": "8. Jak zarządzać plikami cookie",
+        "content": "Możesz ustawić swoją przeglądarkę tak, aby odrzucała wszystkie lub niektóre pliki cookie przeglądarki, lub aby alertowała Cię, gdy witryny ustawiają lub uzyskują dostęp do plików cookie."
+      },
+      "changes": {
+        "heading": "9. Zmiany w niniejszej Polityce plików cookie",
+        "content": "Możemy okresowo aktualizować niniejszą Politykę plików cookie. Powiadomimy Cię o wszelkich zmianach, publikując nową Politykę plików cookie na tej stronie."
+      },
+      "contact": {
+        "heading": "10. Kontakt z nami",
+        "content": "Jeśli masz jakiekolwiek pytania dotyczące niniejszej Polityki plików cookie, prosimy o kontakt z nami."
+      }
+    }
+  },
+  "footer": {
+    "allRightsReserved": "Wszelkie prawa zastrzeżone",
+    "links": {
+      "home": "Strona główna",
+      "about": "O nas",
+      "privacyPolicy": "Polityka prywatności",
+      "cookiePolicy": "Polityka plików cookie"
+    }
+  },
+  "auth": {
+    "buttons": {
+      "signIn": "Zaloguj się",
+      "signOut": "Wyloguj się"
+    },
+    "messages": {
+      "signedInAs": "Zalogowany jako"
+    }
+  }
+} 

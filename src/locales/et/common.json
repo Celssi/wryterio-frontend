@@ -1,0 +1,279 @@
+{
+  "app": {
+    "name": "Wryterio",
+    "description": "Kirjutamisäpp autoritele"
+  },
+  "nav": {
+    "home": "Avaleht",
+    "editor": "Redaktor",
+    "about": "Meist",
+    "profile": "Profiil",
+    "privacyPolicy": "Privaatsuspoliitika",
+    "cookiePolicy": "Küpsiste poliitika",
+    "cookieSettings": "Küpsiste seaded"
+  },
+  "languages": {
+    "en": "Inglise",
+    "fi": "Soome",
+    "de": "Saksa",
+    "fr": "Prantsuse",
+    "es": "Hispaania",
+    "sv": "Rootsi",
+    "no": "Norra",
+    "et": "Eesti",
+    "it": "Itaalia",
+    "pl": "Poola",
+    "ru": "Vene",
+    "uk": "Ukraina"
+  },
+  "languageSelector": {
+    "label": "Vali keel"
+  },
+  "theme": {
+    "light": "Hele",
+    "dark": "Tume",
+    "lightMode": "Hele režiim",
+    "darkMode": "Tume režiim"
+  },
+  "home": {
+    "tagline": "Moodne kirjutamisäpp autoritele, mis aitab sul lihtsalt oma raamatuid organiseerida ja kirjutada.",
+    "startWriting": "Alusta kirjutamist",
+    "learnMore": "Loe lähemalt"
+  },
+  "about": {
+    "title": "Wryteriost",
+    "subtitle": "Moodne kirjutamisrakendus, mis on loodud autoritele, kes soovivad keskenduda kõige olulisemale - oma sõnadele.",
+    "mission": {
+      "title": "Meie missioon",
+      "description": "Wryterio loodi lihtsa eesmärgiga: pakkuda kirjanikele häirimatut keskkonda, kus nad saavad keskenduda kõige olulisemale - oma loo kirjutamisele. Usume, et kirjutamisprotsess peaks olema lihtne, intuitiivne ja nauditav."
+    },
+    "futurePlans": {
+      "title": "Tulevikuplaanid",
+      "description": "Wryterio areneb pidevalt. Plaanime tulevikus lisada rohkem funktsioone, sealhulgas:",
+      "features": {
+        "cloud": "Pilvesalvestus ja sünkroniseerimine",
+        "export": "Eksport mitmesse formaati (PDF, EPUB)",
+        "formatting": "Täiustatud vormindusvalikud",
+        "statistics": "Sõnade arvu eesmärgid ja statistika",
+        "collaboration": "Koostööfunktsioonid"
+      }
+    },
+    "startWriting": "Alusta kirjutamist",
+    "backToHome": "Tagasi avalehele"
+  },
+  "editor": {
+    "newBook": "Uus raamat",
+    "newChapter": "Uus peatükk",
+    "books": "Raamatud",
+    "myBooks": "Minu raamatud",
+    "yourBooks": "Sinu raamatud",
+    "chapters": "Peatükid",
+    "noBooks": "Raamatuid pole veel. Loo oma esimene raamat, et alustada kirjutamist.",
+    "noChapters": "Peatükke pole veel. Loo oma esimene peatükk, et alustada kirjutamist.",
+    "noBookSelected": "Raamatut pole valitud",
+    "addChapter": "Lisa peatükk",
+    "welcome": {
+      "title": "Tere tulemast Wryteriole",
+      "description": "Loo uus raamat, et alustada oma kirjutamisteekonda."
+    },
+    "noChapter": {
+      "title": "Peatükki pole valitud.",
+      "description": "Loo uus peatükk, et alustada kirjutamist."
+    },
+    "placeholders": {
+      "bookTitle": "Raamatu pealkiri",
+      "chapterTitle": "Peatüki pealkiri",
+      "chapterContent": "Alusta oma loo kirjutamist...",
+      "targetWordCount": "Eesmärk sõnade arv"
+    },
+    "tooltips": {
+      "newChapter": "Uus peatükk",
+      "addChapter": "Lisa peatükk",
+      "fullscreen": "Sisene täisekraanrežiimi",
+      "exitFullscreen": "Välju täisekraanrežiimist",
+      "settings": "Peatüki seaded"
+    },
+    "wordCount": {
+      "goodProgress": "Hea progress! Sinu sõnade arv on 10% eesmärgist.",
+      "underTarget": "Lähenemas! Oled 10-20% alla oma eesmärgilise sõnade arvu.",
+      "overTarget": "Oled ületanud oma eesmärgi 10-20%. Tubli töö!",
+      "farUnderTarget": "Oled rohkem kui 20% alla oma eesmärgilise sõnade arvu.",
+      "farOverTarget": "Oled ületanud oma eesmärgi rohkem kui 20%. Suurepärane!"
+    },
+    "actions": {
+      "createBook": "Loo raamat",
+      "createChapter": "Loo peatükk",
+      "addChapter": "Lisa peatükk",
+      "delete": "Kustuta",
+      "save": "Salvesta",
+      "edit": "Muuda"
+    },
+    "confirmDelete": {
+      "book": "Kas oled kindel, et soovid selle raamatu kustutada? Seda tegevust ei saa tagasi võtta.",
+      "chapter": "Kas oled kindel, et soovid selle peatüki kustutada? Seda tegevust ei saa tagasi võtta."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Kustuta raamat",
+        "message": "Kas oled kindel, et soovid kustutada \"{title}\"? Seda tegevust ei saa tagasi võtta.",
+        "additionalMessage": "Kõik selle raamatu peatükid kustutatakse jäädavalt.",
+        "confirmButton": "Kustuta"
+      },
+      "deleteChapter": {
+        "title": "Kustuta peatükk",
+        "message": "Kas oled kindel, et soovid kustutada {title}? Seda tegevust ei saa tagasi võtta.",
+        "confirmButton": "Kustuta peatükk"
+      },
+      "confirm": "Kinnita",
+      "cancel": "Tühista"
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "Õnnestus!",
+        "message": "Raamat edukalt loodud"
+      },
+      "chapterCreated": {
+        "title": "Õnnestus!",
+        "message": "Peatükk edukalt loodud"
+      },
+      "chapterDeleted": {
+        "title": "Õnnestus!",
+        "message": "Peatükk edukalt kustutatud"
+      },
+      "bookDeleted": {
+        "title": "Õnnestus!",
+        "message": "Raamat edukalt kustutatud"
+      }
+    }
+  },
+  "features": {
+    "sectionTitle": "Põhifunktsioonid",
+    "chapterManagement": {
+      "title": "Peatükkide haldamine",
+      "description": "Korralda oma raamat peatükkideks ja navigeeri nende vahel hõlpsasti. Wryterio aitab hoida sinu kirjutamist struktureerituna ja organiseerituna, muutes suuremate kirjutusprojektide haldamise lihtsamaks."
+    },
+    "distractionFree": {
+      "title": "Häirimatu kirjutamine",
+      "description": "Meie puhas, minimalistlik kasutajaliides aitab sul keskenduda oma kirjutamisele ilma tarbetute häireteta. Lihtne disain seab sinu sisu esikohale."
+    },
+    "darkMode": {
+      "title": "Hele ja tume režiim",
+      "description": "Kirjuta mugavalt päeval ja öösel tänu teemade toele. Vali selline visuaalne teema, mis sobib kõige paremini sinu keskkonna ja eelistustega."
+    }
+  },
+  "cookieConsent": {
+    "message": "Me kasutame küpsiseid, et parandada sinu kogemust meie veebisaidil. Klõpsates \"Nõustu kõigiga\", nõustud küpsiste kasutamisega analüüsi ja isikupärastatud sisu jaoks. Külasta meie",
+    "privacyPolicy": "Privaatsuspoliitikat",
+    "and": "ja",
+    "cookiePolicy": "Küpsiste poliitikat",
+    "learnMore": "et saada rohkem teada.",
+    "acceptAll": "Nõustu kõigiga",
+    "rejectAll": "Keeldu kõigist"
+  },
+  "policyPages": {
+    "common": {
+      "returnToHome": "Tagasi avalehele",
+      "lastUpdated": "Viimati uuendatud"
+    },
+    "privacy": {
+      "title": "Privaatsuspoliitika",
+      "introduction": {
+        "heading": "1. Sissejuhatus",
+        "content": "See privaatsuspoliitika selgitab, kuidas me kogume, kasutame, säilitame ja kaitseme sinu isikuandmeid meie veebisaidi kasutamisel. Austame sinu privaatsust ja oleme pühendunud sinu isikuandmete kaitsmisele."
+      },
+      "informationWeCollect": {
+        "heading": "2. Teave, mida kogume",
+        "content": "Kogume teavet, mida sa meile otse edastad, näiteks konto loomisel, meie teenuste kasutamisel või meiega toe saamiseks ühendust võttes."
+      },
+      "howWeUseInformation": {
+        "heading": "3. Kuidas me sinu teavet kasutame",
+        "content": "Kasutame sinu teavet meie teenuste pakkumiseks, hooldamiseks ja täiustamiseks, uute funktsioonide arendamiseks ja meie kasutajate kaitsmiseks."
+      },
+      "cookies": {
+        "heading": "4. Küpsised ja jälgimistehnoloogiad",
+        "content": "Kasutame küpsiseid ja sarnaseid jälgimistehnoloogiaid, et jälgida tegevust meie veebisaidil ja salvestada teatud teavet."
+      },
+      "dataSharing": {
+        "heading": "5. Andmete jagamine ja avaldamine",
+        "content": "Me ei jaga sinu isikuandmeid kolmandate osapooltega, välja arvatud selles privaatsuspoliitikas kirjeldatud juhtudel."
+      },
+      "dataSecurity": {
+        "heading": "6. Andmete turvalisus",
+        "content": "Rakendame mõistlikke meetmeid, et aidata kaitsta sinu isikuandmeid kadumise, varguse, väärkasutuse, volitamata juurdepääsu, avaldamise, muutmise ja hävitamise eest."
+      },
+      "yourRights": {
+        "heading": "7. Sinu õigused",
+        "content": "Sõltuvalt sinu asukohast võib sul olla teatud õigusi seoses oma isikuandmetega, näiteks õigus pääseda juurde, parandada või kustutada oma andmeid."
+      },
+      "changes": {
+        "heading": "8. Muudatused selles privaatsuspoliitikas",
+        "content": "Võime seda privaatsuspoliitikat aeg-ajalt uuendada. Teavitame sind kõigist muudatustest, avaldades uue privaatsuspoliitika sellel lehel."
+      },
+      "contact": {
+        "heading": "9. Võta meiega ühendust",
+        "content": "Kui sul on küsimusi selle privaatsuspoliitika kohta, võta meiega ühendust."
+      }
+    },
+    "cookie": {
+      "title": "Küpsiste poliitika",
+      "introduction": {
+        "heading": "1. Sissejuhatus",
+        "content": "See küpsiste poliitika selgitab, kuidas me kasutame küpsiseid ja sarnaseid tehnoloogiaid meie veebisaidil ning millised valikud sul nende tehnoloogiate suhtes on."
+      },
+      "whatAreCookies": {
+        "heading": "2. Mis on küpsised",
+        "content": "Küpsised on väikesed tekstifailid, mis paigutatakse sinu seadmesse veebisaidi külastamisel. Neid kasutatakse laialdaselt veebisaitide tõhusamaks toimimiseks ja veebisaidi omanikele teabe edastamiseks."
+      },
+      "typeOfCookies": {
+        "heading": "3. Küpsiste tüübid, mida kasutame",
+        "content": "Kasutame erinevat tüüpi küpsiseid erinevatel eesmärkidel, sealhulgas hädavajalikke küpsiseid, jõudluse küpsiseid, funktsionaalseid küpsiseid ja suunatud/reklaamiküpsiseid."
+      },
+      "essentialCookies": {
+        "heading": "4. Hädavajalikud küpsised",
+        "content": "Need küpsised on vajalikud veebisaidi õigeks toimimiseks ja neid ei saa meie süsteemides deaktiveerida."
+      },
+      "performanceCookies": {
+        "heading": "5. Jõudluse küpsised",
+        "content": "Need küpsised võimaldavad meil loendada külastusi ja liiklusallikaid, et saaksime mõõta ja parandada oma veebisaidi jõudlust."
+      },
+      "functionalityCookies": {
+        "heading": "6. Funktsionaalsed küpsised",
+        "content": "Need küpsised võimaldavad veebisaidil pakkuda täiustatud funktsionaalsust ja isikupärastamist."
+      },
+      "targetingCookies": {
+        "heading": "7. Suunatud/reklaamiküpsised",
+        "content": "Neid küpsiseid võivad seada meie veebisaidi kaudu meie reklaamipartnerid, et luua profiil sinu huvidest ja näidata sulle asjakohaseid reklaame teistel veebisaitidel."
+      },
+      "managingCookies": {
+        "heading": "8. Kuidas küpsiseid hallata",
+        "content": "Saad seadistada oma brauserit keelduma kõigist või osadest brauseri küpsistest või hoiatama sind, kui veebisaidid küpsiseid seavad või neile juurde pääsevad."
+      },
+      "changes": {
+        "heading": "9. Muudatused selles küpsiste poliitikas",
+        "content": "Võime seda küpsiste poliitikat aeg-ajalt uuendada. Teavitame sind kõigist muudatustest, avaldades uue küpsiste poliitika sellel lehel."
+      },
+      "contact": {
+        "heading": "10. Võta meiega ühendust",
+        "content": "Kui sul on küsimusi selle küpsiste poliitika kohta, võta meiega ühendust."
+      }
+    }
+  },
+  "footer": {
+    "allRightsReserved": "Kõik õigused kaitstud",
+    "links": {
+      "home": "Avaleht",
+      "about": "Meist",
+      "privacyPolicy": "Privaatsuspoliitika",
+      "cookiePolicy": "Küpsiste poliitika"
+    }
+  },
+  "auth": {
+    "buttons": {
+      "signIn": "Logi sisse",
+      "signOut": "Logi välja"
+    },
+    "messages": {
+      "signedInAs": "Sisse logitud kui"
+    }
+  }
+} 

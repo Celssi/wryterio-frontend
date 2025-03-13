@@ -14,7 +14,14 @@
     "fi": "Finnish",
     "de": "German",
     "fr": "French",
-    "es": "Spanish"
+    "es": "Spanish",
+    "sv": "Swedish",
+    "no": "Norwegian",
+    "et": "Estonian",
+    "it": "Italian",
+    "pl": "Polish",
+    "ru": "Russian",
+    "uk": "Ukrainian"
   },
   "languageSelector": {
     "label": "Select language"
