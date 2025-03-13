@@ -1,6 +1,6 @@
 import { makeAutoObservable } from 'mobx';
 
-export type SupportedLocale = 'en' | 'fi' | 'de' | 'fr';
+export type SupportedLocale = 'en' | 'fi' | 'de' | 'fr' | 'es';
 
 export class LanguageStore {
   currentLocale: SupportedLocale = 'en';
@@ -40,10 +40,10 @@ export class LanguageStore {
   }
 
   isSupportedLocale(locale: string): locale is SupportedLocale {
-    return ['en', 'fi', 'de', 'fr'].includes(locale);
+    return ['en', 'fi', 'de', 'fr', 'es'].includes(locale);
   }
 
   get allLocales(): SupportedLocale[] {
-    return ['en', 'fi', 'de', 'fr'];
+    return ['en', 'fi', 'de', 'fr', 'es'];
   }
 }

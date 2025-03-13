@@ -1,0 +1,350 @@
+{
+  "app": {
+    "name": "Wryterio",
+    "description": "Una aplicación de escritura para autores"
+  },
+  "nav": {
+    "home": "Inicio",
+    "editor": "Editor",
+    "about": "Acerca de",
+    "profile": "Perfil",
+    "privacyPolicy": "Política de privacidad",
+    "cookiePolicy": "Política de cookies",
+    "cookieSettings": "Configuración de cookies"
+  },
+  "languages": {
+    "en": "Inglés",
+    "fi": "Finlandés",
+    "de": "Alemán",
+    "fr": "Francés",
+    "es": "Español"
+  },
+  "languageSelector": {
+    "label": "Seleccionar idioma"
+  },
+  "theme": {
+    "light": "Claro",
+    "dark": "Oscuro",
+    "lightMode": "Modo claro",
+    "darkMode": "Modo oscuro"
+  },
+  "home": {
+    "tagline": "Una moderna aplicación de escritura para autores que te ayuda a organizar y escribir tus libros con facilidad.",
+    "startWriting": "Empezar a escribir",
+    "learnMore": "Aprender más"
+  },
+  "about": {
+    "title": "Acerca de Wryterio",
+    "subtitle": "Una aplicación de escritura moderna diseñada para autores que quieren centrarse en lo más importante: sus palabras.",
+    "mission": {
+      "title": "Nuestra misión",
+      "description": "Wryterio se creó con un objetivo simple: proporcionar a los escritores un entorno libre de distracciones donde puedan concentrarse en lo más importante: escribir su historia. Creemos que el proceso de escritura debe ser simple, intuitivo y agradable."
+    },
+    "futurePlans": {
+      "title": "Planes futuros",
+      "description": "Wryterio está evolucionando constantemente. Planeamos agregar más funciones en el futuro, incluyendo:",
+      "features": {
+        "cloud": "Guardado en la nube y sincronización",
+        "export": "Exportación a múltiples formatos (PDF, EPUB)",
+        "formatting": "Opciones avanzadas de formato",
+        "statistics": "Objetivos de recuento de palabras y estadísticas",
+        "collaboration": "Funciones de colaboración"
+      }
+    },
+    "startWriting": "Empezar a escribir",
+    "backToHome": "Volver al inicio"
+  },
+  "editor": {
+    "newBook": "Nuevo libro",
+    "newChapter": "Nuevo capítulo",
+    "books": "Libros",
+    "myBooks": "Mis libros",
+    "yourBooks": "Tus libros",
+    "chapters": "Capítulos",
+    "noBooks": "Aún no hay libros. Crea tu primer libro para empezar a escribir.",
+    "noChapters": "Aún no hay capítulos. Crea tu primer capítulo para empezar a escribir.",
+    "noBookSelected": "Ningún libro seleccionado",
+    "addChapter": "Añadir capítulo",
+    "welcome": {
+      "title": "Bienvenido a Wryterio",
+      "description": "Crea un nuevo libro para comenzar tu viaje de escritura."
+    },
+    "noChapter": {
+      "title": "Ningún capítulo seleccionado.",
+      "description": "Crea un nuevo capítulo para empezar a escribir."
+    },
+    "placeholders": {
+      "bookTitle": "Título del libro",
+      "chapterTitle": "Título del capítulo",
+      "chapterContent": "Empieza a escribir tu historia...",
+      "targetWordCount": "Objetivo de palabras"
+    },
+    "tooltips": {
+      "newChapter": "Nuevo capítulo",
+      "addChapter": "Añadir capítulo",
+      "fullscreen": "Entrar en modo pantalla completa",
+      "exitFullscreen": "Salir del modo pantalla completa",
+      "settings": "Configuración del capítulo"
+    },
+    "wordCount": {
+      "goodProgress": "¡Buen progreso! Tu recuento de palabras está dentro del 10% del objetivo.",
+      "underTarget": "¡Te estás acercando! Estás entre 10-20% por debajo de tu objetivo de palabras.",
+      "overTarget": "Has superado tu objetivo en un 10-20%. ¡Buen trabajo!",
+      "farUnderTarget": "Estás más del 20% por debajo de tu objetivo de palabras.",
+      "farOverTarget": "Has superado tu objetivo en más del 20%. ¡Excelente!"
+    },
+    "actions": {
+      "createBook": "Crear libro",
+      "createChapter": "Crear capítulo",
+      "addChapter": "Añadir capítulo",
+      "delete": "Eliminar",
+      "save": "Guardar",
+      "edit": "Editar"
+    },
+    "confirmDelete": {
+      "book": "¿Estás seguro de que quieres eliminar este libro? Esta acción no se puede deshacer.",
+      "chapter": "¿Estás seguro de que quieres eliminar este capítulo? Esta acción no se puede deshacer."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Eliminar libro",
+        "message": "¿Estás seguro de que quieres eliminar \"{title}\"? Esta acción no se puede deshacer.",
+        "additionalMessage": "Todos los capítulos de este libro se eliminarán permanentemente.",
+        "confirmButton": "Eliminar"
+      },
+      "deleteChapter": {
+        "title": "Eliminar capítulo",
+        "message": "¿Estás seguro de que quieres eliminar {title}? Esta acción no se puede deshacer.",
+        "confirmButton": "Eliminar capítulo"
+      },
+      "confirm": "Confirmar",
+      "cancel": "Cancelar"
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "¡Éxito!",
+        "message": "Libro creado con éxito"
+      },
+      "chapterCreated": {
+        "title": "¡Éxito!",
+        "message": "Capítulo creado con éxito"
+      },
+      "chapterDeleted": {
+        "title": "¡Éxito!",
+        "message": "Capítulo eliminado con éxito"
+      },
+      "bookDeleted": {
+        "title": "¡Éxito!",
+        "message": "Libro eliminado con éxito"
+      }
+    }
+  },
+  "features": {
+    "sectionTitle": "Características principales",
+    "chapterManagement": {
+      "title": "Gestión de capítulos",
+      "description": "Organiza tu libro en capítulos y navega fácilmente entre ellos. Wryterio te ayuda a mantener tu escritura estructurada y organizada, facilitando la gestión de grandes proyectos de escritura."
+    },
+    "distractionFree": {
+      "title": "Escritura sin distracciones",
+      "description": "Nuestra interfaz limpia y minimalista te ayuda a concentrarte en tu escritura sin distracciones innecesarias. El diseño simple pone tu contenido en primer plano."
+    },
+    "darkMode": {
+      "title": "Modo oscuro y claro",
+      "description": "Escribe cómodamente de día o de noche con soporte de temas. Elige el tema visual que mejor funcione para tu entorno y preferencias."
+    }
+  },
+  "cookieConsent": {
+    "message": "Utilizamos cookies para mejorar tu experiencia en nuestro sitio web. Al hacer clic en \"Aceptar todo\", consientes el uso de cookies para análisis y contenido personalizado. Visita nuestra",
+    "privacyPolicy": "Política de privacidad",
+    "and": "y",
+    "cookiePolicy": "Política de cookies",
+    "learnMore": "para obtener más información.",
+    "acceptAll": "Aceptar todo",
+    "rejectAll": "Rechazar todo"
+  },
+  "policyPages": {
+    "common": {
+      "returnToHome": "Volver al inicio",
+      "lastUpdated": "Última actualización"
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "introduction": {
+        "heading": "1. Introducción",
+        "content": "Esta Política de Privacidad explica cómo recopilamos, utilizamos, almacenamos y protegemos tu información personal cuando utilizas nuestro sitio web. Respetamos tu privacidad y estamos comprometidos a proteger tus datos personales."
+      },
+      "informationWeCollect": {
+        "heading": "2. Información que recopilamos",
+        "content": "Recopilamos información que nos proporcionas directamente, como cuando creas una cuenta, utilizas nuestros servicios o nos contactas para obtener soporte."
+      },
+      "howWeUseInformation": {
+        "heading": "3. Cómo utilizamos tu información",
+        "content": "Utilizamos tu información para proporcionar, mantener y mejorar nuestros servicios, desarrollar nuevas funciones y proteger a nuestros usuarios."
+      },
+      "cookies": {
+        "heading": "4. Cookies y tecnologías de seguimiento",
+        "content": "Utilizamos cookies y tecnologías de seguimiento similares para rastrear la actividad en nuestro sitio web y almacenar cierta información."
+      },
+      "dataSharing": {
+        "heading": "5. Compartición y divulgación de datos",
+        "content": "No compartimos tu información personal con terceros excepto como se describe en esta Política de Privacidad."
+      },
+      "dataSecurity": {
+        "heading": "6. Seguridad de datos",
+        "content": "Tomamos medidas razonables para ayudar a proteger tu información personal contra pérdida, robo, uso indebido, acceso no autorizado, divulgación, alteración y destrucción."
+      },
+      "yourRights": {
+        "heading": "7. Tus derechos",
+        "content": "Dependiendo de tu ubicación, puedes tener ciertos derechos con respecto a tu información personal, como el derecho a acceder, corregir o eliminar tus datos."
+      },
+      "changes": {
+        "heading": "8. Cambios a esta Política de Privacidad",
+        "content": "Podemos actualizar esta Política de Privacidad de vez en cuando. Te notificaremos cualquier cambio publicando la nueva Política de Privacidad en esta página."
+      },
+      "contact": {
+        "heading": "9. Contáctanos",
+        "content": "Si tienes alguna pregunta sobre esta Política de Privacidad, por favor contáctanos."
+      }
+    },
+    "cookie": {
+      "title": "Política de cookies",
+      "introduction": {
+        "heading": "1. Introducción",
+        "content": "Esta Política de Cookies explica cómo utilizamos cookies y tecnologías similares en nuestro sitio web, y tus opciones con respecto a estas tecnologías."
+      },
+      "whatAreCookies": {
+        "heading": "2. Qué son las cookies",
+        "content": "Las cookies son pequeños archivos de texto que se colocan en tu dispositivo cuando visitas un sitio web. Se utilizan ampliamente para hacer que los sitios web funcionen de manera más eficiente y proporcionar información a los propietarios del sitio web."
+      },
+      "typeOfCookies": {
+        "heading": "3. Tipos de cookies que utilizamos",
+        "content": "Utilizamos diferentes tipos de cookies para diversos fines, incluyendo cookies esenciales, cookies de rendimiento, cookies de funcionalidad y cookies de orientación/publicidad."
+      },
+      "essentialCookies": {
+        "heading": "4. Cookies esenciales",
+        "content": "Estas cookies son necesarias para que el sitio web funcione correctamente y no se pueden desactivar en nuestros sistemas."
+      },
+      "performanceCookies": {
+        "heading": "5. Cookies de rendimiento",
+        "content": "Estas cookies nos permiten contar visitas y fuentes de tráfico para que podamos medir y mejorar el rendimiento de nuestro sitio."
+      },
+      "functionalityCookies": {
+        "heading": "6. Cookies de funcionalidad",
+        "content": "Estas cookies permiten que el sitio web proporcione una funcionalidad y personalización mejoradas."
+      },
+      "targetingCookies": {
+        "heading": "7. Cookies de orientación/publicidad",
+        "content": "Estas cookies pueden ser establecidas a través de nuestro sitio por nuestros socios publicitarios para crear un perfil de tus intereses y mostrarte anuncios relevantes en otros sitios."
+      },
+      "managingCookies": {
+        "heading": "8. Cómo gestionar las cookies",
+        "content": "Puedes configurar tu navegador para rechazar todas o algunas cookies del navegador, o para que te alerte cuando los sitios web establezcan o accedan a las cookies."
+      },
+      "changes": {
+        "heading": "9. Cambios a esta Política de Cookies",
+        "content": "Podemos actualizar esta Política de Cookies de vez en cuando. Te notificaremos cualquier cambio publicando la nueva Política de Cookies en esta página."
+      },
+      "contact": {
+        "heading": "10. Contáctanos",
+        "content": "Si tienes alguna pregunta sobre esta Política de Cookies, por favor contáctanos."
+      }
+    }
+  },
+  "footer": {
+    "allRightsReserved": "Todos los derechos reservados.",
+    "privacyPolicy": "Política de privacidad",
+    "cookiePolicy": "Política de cookies",
+    "cookieSettings": "Configuración de cookies"
+  },
+  "auth": {
+    "login": {
+      "title": "Iniciar sesión en Wryterio",
+      "subtitle": "Accede a tus proyectos de escritura",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "tucorreo@ejemplo.com",
+      "passwordLabel": "Contraseña",
+      "passwordPlaceholder": "********",
+      "loginButton": "Iniciar sesión",
+      "loggingInButton": "Iniciando sesión...",
+      "orDivider": "O",
+      "googleButton": "Continuar con Google",
+      "googleConnectingButton": "Conectando...",
+      "noAccountText": "¿No tienes una cuenta?",
+      "registerLink": "Regístrate",
+      "loading": "Cargando...",
+      "errors": {
+        "credentialsRequired": "Se requiere correo electrónico y contraseña"
+      }
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "subtitle": "Únete a Wryterio para empezar a escribir",
+      "emailLabel": "Correo electrónico",
+      "emailPlaceholder": "tucorreo@ejemplo.com",
+      "passwordLabel": "Contraseña",
+      "passwordPlaceholder": "********",
+      "passwordRequirements": "La contraseña debe tener al menos 8 caracteres e incluir mayúsculas, minúsculas, números y caracteres especiales.",
+      "confirmPasswordLabel": "Confirmar contraseña",
+      "confirmPasswordPlaceholder": "********",
+      "registerButton": "Crear cuenta",
+      "registeringButton": "Creando cuenta...",
+      "orDivider": "O",
+      "googleButton": "Continuar con Google",
+      "googleConnectingButton": "Conectando...",
+      "haveAccountText": "¿Ya tienes una cuenta?",
+      "loginLink": "Iniciar sesión",
+      "loading": "Cargando...",
+      "errors": {
+        "allFieldsRequired": "Todos los campos son obligatorios",
+        "passwordsDoNotMatch": "Las contraseñas no coinciden",
+        "passwordTooShort": "La contraseña debe tener al menos 8 caracteres",
+        "passwordRequiresUppercase": "La contraseña debe contener al menos una letra mayúscula",
+        "passwordRequiresLowercase": "La contraseña debe contener al menos una letra minúscula",
+        "passwordRequiresNumber": "La contraseña debe contener al menos un número",
+        "passwordRequiresSpecial": "La contraseña debe contener al menos un carácter especial"
+      }
+    },
+    "profile": {
+      "title": "Mi perfil",
+      "subtitle": "Ver y gestionar la información de tu cuenta",
+      "emailLabel": "Correo electrónico",
+      "passwordSection": "Cambiar contraseña",
+      "passwordInfo": "Puedes cambiar tu contraseña aquí. Si te registraste con Google, la gestión de contraseñas no está disponible.",
+      "currentPasswordLabel": "Contraseña actual",
+      "currentPasswordPlaceholder": "Introduce tu contraseña actual",
+      "newPasswordLabel": "Nueva contraseña",
+      "newPasswordPlaceholder": "Introduce tu nueva contraseña",
+      "confirmPasswordLabel": "Confirmar nueva contraseña",
+      "confirmPasswordPlaceholder": "Confirma tu nueva contraseña",
+      "updateButton": "Actualizar contraseña",
+      "updatingButton": "Actualizando...",
+      "backToEditor": "Volver al editor",
+      "loading": "Cargando...",
+      "successMessage": "Contraseña actualizada con éxito",
+      "accountActions": "Acciones de cuenta",
+      "logout": "Cerrar sesión",
+      "deleteAccount": "Eliminar cuenta",
+      "deleteAccountConfirmation": "Eliminar cuenta",
+      "deleteAccountWarning": "¿Estás seguro de que quieres eliminar tu cuenta? Esta acción no se puede deshacer y todos tus datos se eliminarán permanentemente.",
+      "enterPasswordToConfirm": "Por favor, introduce tu contraseña actual para confirmar la eliminación de la cuenta.",
+      "cancel": "Cancelar",
+      "confirmDelete": "Eliminar cuenta",
+      "accountDeleted": "Tu cuenta ha sido eliminada con éxito",
+      "errors": {
+        "allFieldsRequired": "Todos los campos son obligatorios",
+        "passwordsDoNotMatch": "Las nuevas contraseñas no coinciden",
+        "passwordTooShort": "La contraseña debe tener al menos 8 caracteres",
+        "passwordRequiresUppercase": "La contraseña debe contener al menos una letra mayúscula",
+        "passwordRequiresLowercase": "La contraseña debe contener al menos una letra minúscula",
+        "passwordRequiresNumber": "La contraseña debe contener al menos un número",
+        "passwordRequiresSpecial": "La contraseña debe contener al menos un carácter especial",
+        "authRequired": "Debes iniciar sesión para ver esta página",
+        "wrongCurrentPassword": "La contraseña actual es incorrecta",
+        "googleAuth": "No puedes cambiar tu contraseña porque iniciaste sesión con Google",
+        "logoutFailed": "No se pudo cerrar sesión",
+        "deleteFailed": "No se pudo eliminar la cuenta"
+      }
+    }
+  }
+} 

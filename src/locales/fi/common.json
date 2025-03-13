@@ -16,7 +16,8 @@
     "en": "Englanti",
     "fi": "Suomi",
     "de": "Saksa",
-    "fr": "Ranska"
+    "fr": "Ranska",
+    "es": "Espanja"
   },
   "languageSelector": {
     "label": "Valitse kieli"

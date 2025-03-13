@@ -31,6 +31,7 @@ export function useLocalization() {
       fi: '🇫🇮',
       de: '🇩🇪',
       fr: '🇫🇷',
+      es: '🇪🇸',
     } as Record<SupportedLocale, string>,
   };
 }

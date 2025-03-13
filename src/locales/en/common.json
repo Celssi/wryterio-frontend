@@ -13,7 +13,8 @@
     "en": "English",
     "fi": "Finnish",
     "de": "German",
-    "fr": "French"
+    "fr": "French",
+    "es": "Spanish"
   },
   "languageSelector": {
     "label": "Select language"
