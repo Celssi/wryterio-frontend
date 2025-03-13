@@ -1,10 +1,18 @@
 // Export components that are used directly from this index
 // Based on usage in src/app/editor/page.tsx and other direct imports
-export { EditorContent } from './EditorContent';
-export { SidebarHeader } from './SidebarHeader';
-export { CreateBookButton } from './CreateBookButton';
-export { BookList } from './BookList';
-export { DangerModeModal } from './DangerModeModal';
+export * from './BookList';
+export * from './BookHeader';
+export * from './ChapterEditor';
+export * from './ChapterMetadata';
+export * from './CreateBookButton';
+export * from './DangerModeModal';
+export * from './EditorContent';
+export * from './EditorControls';
+export * from './EditorTabs';
+export * from './EmptyChapterState';
+export * from './EmptyStateContainer';
+export * from './SidebarHeader';
+export * from './WordCountIndicator';
 
 // Components also required for imports from @/components
 export { EditorControls } from './EditorControls';

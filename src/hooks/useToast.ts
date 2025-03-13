@@ -1,3 +1,5 @@
+'use client';
+
 import { useAlert } from '@/components/ui/feedback/Alert';
 import { toastService, ToastType } from '@/services';
 import { useEffect } from 'react';

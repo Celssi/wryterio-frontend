@@ -7,13 +7,13 @@ import { countWords, getWordCountStatusColor } from '@/utils/textUtils';
 import { Box, Button as ChakraButton, Flex, Text } from '@chakra-ui/react';
 import { FileText, Maximize2, Minimize2, Settings, X } from 'lucide-react';
 import { observer } from 'mobx-react';
-import { useState } from 'react';
+import { MouseEvent as ReactMouseEvent, useState } from 'react';
 
 interface EditorTabsProps {
   openChapters: Chapter[];
   currentChapter: Chapter | null;
   onTabChange: (chapterId: string) => void;
-  onCloseTab: (e: MouseEvent, chapterId: string) => void;
+  onCloseTab: (e: ReactMouseEvent, chapterId: string) => void;
   onChapterTitleUpdate?: (title: string) => void;
   showSettingsBar?: boolean;
   setShowSettingsBar?: (show: boolean) => void;
@@ -41,7 +41,7 @@ export const EditorTabs = observer(
     // Use external state if provided, otherwise use local state
     const isEditBarVisible = showSettingsBar !== undefined ? showSettingsBar : localShowEditBar;
 
-    const toggleEditBar = (e: MouseEvent) => {
+    const toggleEditBar = (e: ReactMouseEvent) => {
       e.stopPropagation();
       if (setShowSettingsBar) {
         setShowSettingsBar(!isEditBarVisible);
@@ -162,7 +162,7 @@ export const EditorTabs = observer(
                   size="xs"
                   variant="ghost"
                   ml={1}
-                  onClick={e => onCloseTab(e as unknown as MouseEvent, chapter.id)}
+                  onClick={e => onCloseTab(e as unknown as ReactMouseEvent, chapter.id)}
                   borderRadius="full"
                   minW="auto"
                   p={1}
@@ -204,7 +204,7 @@ export const EditorTabs = observer(
                 variant="ghost"
                 mr={2}
                 alignSelf="center"
-                onClick={e => toggleEditBar(e as unknown as MouseEvent)}
+                onClick={e => toggleEditBar(e as unknown as ReactMouseEvent)}
                 borderRadius="full"
                 p={2}
                 _hover={{
