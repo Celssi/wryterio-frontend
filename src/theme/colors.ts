@@ -151,31 +151,6 @@ export const darkElementStyles: ThemeElementStyles = {
   boxShadow2xl:
     '0px 24px 40px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
   editorShadow: '0 4px 20px rgba(0, 0, 0, 0.2)',
-
-  // Effects
-  accentGlow: {
-    position: 'absolute',
-    top: '10%',
-    right: '15%',
-    width: '300px',
-    height: '300px',
-    bgGradient: 'radial(teal.900, transparent 70%)',
-    opacity: '0.15',
-    filter: 'blur(40px)',
-    zIndex: '1',
-  },
-
-  secondaryGlow: {
-    position: 'absolute',
-    bottom: '15%',
-    left: '10%',
-    width: '250px',
-    height: '250px',
-    bgGradient: 'radial(cyan.900, transparent 70%)',
-    opacity: '0.1',
-    filter: 'blur(30px)',
-    zIndex: '1',
-  },
 };
 
 // Light theme element-specific styling
@@ -198,31 +173,6 @@ export const lightElementStyles: ThemeElementStyles = {
   boxShadowXl: '0px 8px 12px rgba(0, 0, 0, 0.03), 0px 1px 2px rgba(0, 0, 0, 0.02)',
   boxShadow2xl: '0px 12px 24px rgba(0, 0, 0, 0.03), 0px 1px 2px rgba(0, 0, 0, 0.02)',
   editorShadow: '0 2px 10px rgba(0, 0, 0, 0.04)',
-
-  // Effects - softer glows for light mode
-  accentGlow: {
-    position: 'absolute',
-    top: '10%',
-    right: '15%',
-    width: '300px',
-    height: '300px',
-    bgGradient: 'radial(teal.50, transparent 70%)',
-    opacity: '0.4',
-    filter: 'blur(60px)',
-    zIndex: '1',
-  },
-
-  secondaryGlow: {
-    position: 'absolute',
-    bottom: '15%',
-    left: '10%',
-    width: '250px',
-    height: '250px',
-    bgGradient: 'radial(cyan.50, transparent 70%)',
-    opacity: '0.4',
-    filter: 'blur(50px)',
-    zIndex: '1',
-  },
 };
 
 // Export theme object with both variants

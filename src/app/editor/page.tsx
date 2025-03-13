@@ -158,10 +158,6 @@ const EditorPage = observer(() => {
       position="relative"
       backgroundImage={elementStyles.backgroundGradient}
     >
-      {/* Decorative elements */}
-      <Box {...elementStyles.accentGlow} />
-      <Box {...elementStyles.secondaryGlow} />
-
       {/* Mobile burger menu */}
       <Box
         display={{ base: 'flex', md: 'none' }}

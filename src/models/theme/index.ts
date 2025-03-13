@@ -77,30 +77,6 @@ export interface ThemeElementStyles {
   boxShadowXl: string;
   boxShadow2xl: string;
   editorShadow: string;
-
-  // Effects
-  accentGlow: {
-    position: string;
-    top: string;
-    right: string;
-    width: string;
-    height: string;
-    bgGradient: string;
-    opacity: string;
-    filter: string;
-    zIndex: string;
-  };
-  secondaryGlow: {
-    position: string;
-    bottom: string;
-    left: string;
-    width: string;
-    height: string;
-    bgGradient: string;
-    opacity: string;
-    filter: string;
-    zIndex: string;
-  };
 }
 
 /**

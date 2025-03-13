@@ -16,6 +16,16 @@ export class EditorStateStore {
   // Edit bar mount point element
   editBarMount: HTMLElement | null = null;
 
+  // Danger mode states
+  isDangerMode: boolean = false;
+  dangerGoalType: 'time' | 'words' = 'time';
+  dangerGoalValue: number = 15; // Default 15 minutes or words
+  dangerExtremeMode: boolean = false;
+  dangerLastTypingTime: number = 0;
+  dangerModeStartTime: number = 0;
+  dangerWordsAtStart: number = 0;
+  dangerIsIdle: boolean = false;
+
   constructor() {
     makeAutoObservable(this, {
       editBarMount: false, // Don't make this observable as it's a DOM element
@@ -28,6 +38,14 @@ export class EditorStateStore {
     this.setFullscreen = this.setFullscreen.bind(this);
     this.setSidebarOpen = this.setSidebarOpen.bind(this);
     this.setEditBarMount = this.setEditBarMount.bind(this);
+    this.toggleDangerMode = this.toggleDangerMode.bind(this);
+    this.setDangerGoalType = this.setDangerGoalType.bind(this);
+    this.setDangerGoalValue = this.setDangerGoalValue.bind(this);
+    this.setDangerExtremeMode = this.setDangerExtremeMode.bind(this);
+    this.setDangerIdleState = this.setDangerIdleState.bind(this);
+    this.updateDangerLastTypingTime = this.updateDangerLastTypingTime.bind(this);
+    this.checkDangerModeGoalReached = this.checkDangerModeGoalReached.bind(this);
+    this.resetDangerMode = this.resetDangerMode.bind(this);
   }
 
   /**
@@ -98,5 +116,88 @@ export class EditorStateStore {
    */
   getEditBarMount(): HTMLElement | null {
     return this.editBarMount;
+  }
+
+  /**
+   * Toggle danger mode
+   */
+  toggleDangerMode(currentWordCount?: number) {
+    this.isDangerMode = !this.isDangerMode;
+    
+    if (this.isDangerMode) {
+      // Starting danger mode - initialize values
+      this.dangerModeStartTime = Date.now();
+      this.dangerLastTypingTime = Date.now();
+      this.dangerWordsAtStart = currentWordCount || 0;
+      this.dangerIsIdle = false;
+    } else {
+      // Ending danger mode - reset values
+      this.resetDangerMode();
+    }
+  }
+
+  /**
+   * Reset danger mode values
+   */
+  resetDangerMode() {
+    this.dangerIsIdle = false;
+    this.dangerLastTypingTime = 0;
+    this.dangerModeStartTime = 0;
+    this.dangerWordsAtStart = 0;
+  }
+
+  /**
+   * Set danger goal type
+   */
+  setDangerGoalType(type: 'time' | 'words') {
+    this.dangerGoalType = type;
+  }
+
+  /**
+   * Set danger goal value
+   */
+  setDangerGoalValue(value: number) {
+    this.dangerGoalValue = value;
+  }
+
+  /**
+   * Set danger extreme mode
+   */
+  setDangerExtremeMode(enabled: boolean) {
+    this.dangerExtremeMode = enabled;
+  }
+
+  /**
+   * Set danger idle state
+   */
+  setDangerIdleState(isIdle: boolean) {
+    this.dangerIsIdle = isIdle;
+  }
+
+  /**
+   * Update the last typing time
+   */
+  updateDangerLastTypingTime() {
+    this.dangerLastTypingTime = Date.now();
+    this.dangerIsIdle = false;
+  }
+
+  /**
+   * Check if the danger mode goal has been reached
+   * @param currentWordCount The current word count
+   * @returns boolean indicating if goal is reached
+   */
+  checkDangerModeGoalReached(currentWordCount: number): boolean {
+    if (!this.isDangerMode) return false;
+    
+    if (this.dangerGoalType === 'time') {
+      // Check if we've reached the time goal (minutes)
+      const elapsedMinutes = (Date.now() - this.dangerModeStartTime) / (1000 * 60);
+      return elapsedMinutes >= this.dangerGoalValue;
+    } else { // 'words'
+      // Check if we've written enough words
+      const wordsWritten = currentWordCount - this.dangerWordsAtStart;
+      return wordsWritten >= this.dangerGoalValue;
+    }
   }
 }

@@ -4,6 +4,7 @@ export { EditorContent } from './EditorContent';
 export { SidebarHeader } from './SidebarHeader';
 export { CreateBookButton } from './CreateBookButton';
 export { BookList } from './BookList';
+export { DangerModeModal } from './DangerModeModal';
 
 // Components also required for imports from @/components
 export { EditorControls } from './EditorControls';

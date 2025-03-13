@@ -17,13 +17,14 @@ import {
   Input,
   Text,
   Textarea,
-  useBreakpointValue,
 } from '@chakra-ui/react';
-import { BookOpen, FileText, Minimize2, Plus } from 'lucide-react';
+import { keyframes } from '@emotion/react';
+import { BookOpen, FileText, Minimize2, Plus, Skull } from 'lucide-react';
 import { observer } from 'mobx-react';
-import { useEffect } from 'react';
+import { ChangeEvent, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
+import { DangerModeModal } from './DangerModeModal';
 import { EditorTabs } from './EditorTabs';
 import WordCountIndicator from './WordCountIndicator';
 
@@ -40,11 +41,39 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   const { colors, elementStyles } = useThemeValues();
   const { colorMode } = useColorMode();
   const isDark = colorMode === 'dark';
-  const iconSize = useBreakpointValue({ base: 12, md: 14 }) as number;
   const { t } = useLocalization();
 
   // Use EditorStateStore for settings bar and fullscreen
-  const { isFullscreen, showSettingsBar } = editorStateStore;
+  const { isFullscreen, showSettingsBar, isDangerMode, dangerIsIdle, dangerExtremeMode } =
+    editorStateStore;
+
+  // For danger mode modal
+  const [isDangerModeModalOpen, setIsDangerModeModalOpen] = useState(false);
+
+  // For tracking idle time in danger mode
+  const idleTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const deleteTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Define pulse animation for danger mode
+  const pulseAnimation = keyframes`
+    0% { box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(229, 62, 62, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(229, 62, 62, 0); }
+  `;
+
+  // Define background pulse animation for the textarea in danger mode
+  const bgPulseAnimation = keyframes`
+    0% { background-color: rgba(229, 62, 62, 0); }
+    50% { background-color: rgba(229, 62, 62, 0.1); }
+    100% { background-color: rgba(229, 62, 62, 0); }
+  `;
+
+  // Define more intense background pulse animation for extreme mode
+  const extremeBgPulseAnimation = keyframes`
+    0% { background-color: rgba(229, 62, 62, 0); }
+    50% { background-color: rgba(229, 62, 62, 0.2); }
+    100% { background-color: rgba(229, 62, 62, 0); }
+  `;
 
   // Get the edit bar mount from the store
   useEffect(() => {
@@ -102,6 +131,116 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
     await bookStore.closeChapter(chapterId);
   };
 
+  // Toggle danger mode modal
+  const toggleDangerModeModal = () => {
+    console.log('Toggle danger mode clicked', {
+      isDangerMode,
+      currentWordCount: currentChapter ? countWords(currentChapter.content) : 0,
+    });
+    if (isDangerMode) {
+      // If already in danger mode, turn it off
+      console.log('Turning off danger mode');
+      editorStateStore.toggleDangerMode();
+    } else {
+      // Open modal to configure danger mode
+      console.log('Opening danger mode modal');
+      setIsDangerModeModalOpen(true);
+    }
+  };
+
+  // Handle typing in the editor
+  const handleEditorChange = async (e: ChangeEvent<HTMLTextAreaElement>, chapterId: string) => {
+    const content = e.target.value;
+
+    // Update content in the store
+    if (chapterId === currentChapter?.id) {
+      await handleChapterContentUpdate(content);
+    } else {
+      await bookStore.updateChapterContent(chapterId, content);
+    }
+
+    // Reset idle timer for danger mode
+    if (isDangerMode) {
+      editorStateStore.updateDangerLastTypingTime();
+      // The updateDangerLastTypingTime action already sets dangerIsIdle to false
+
+      // Reset timers
+      if (idleTimerRef.current) {
+        clearTimeout(idleTimerRef.current);
+      }
+      if (deleteTimerRef.current) {
+        clearTimeout(deleteTimerRef.current);
+      }
+
+      // Set new idle timer
+      idleTimerRef.current = setTimeout(() => {
+        if (isDangerMode) {
+          editorStateStore.setDangerIdleState(true);
+
+          // If extreme mode is enabled, set a timer to delete the chapter
+          if (dangerExtremeMode) {
+            deleteTimerRef.current = setTimeout(async () => {
+              if (currentChapter && isDangerMode && dangerExtremeMode) {
+                // Delete the chapter
+                const currentChapterId = currentChapter.id;
+                await bookStore.deleteChapter(currentChapterId);
+
+                // Turn off danger mode
+                editorStateStore.toggleDangerMode();
+
+                // Show notification
+                toast.error(
+                  'Chapter deleted!',
+                  'You were idle for too long in extreme danger mode. Your chapter has been deleted.'
+                );
+              }
+            }, 10000); // Additional 10 seconds after idle (total 20s)
+          }
+        }
+      }, 10000); // 10 seconds of inactivity
+    }
+  };
+
+  // Check if goal has been reached in danger mode
+  useEffect(() => {
+    if (isDangerMode && currentChapter) {
+      const checkDangerModeGoal = () => {
+        const currentWordCount = countWords(currentChapter.content);
+        const goalReached = editorStateStore.checkDangerModeGoalReached(currentWordCount);
+
+        if (goalReached) {
+          // Goal has been reached, turn off danger mode
+          editorStateStore.toggleDangerMode();
+
+          // Show notification
+          toast.success(
+            'Goal achieved!',
+            'You have successfully completed your danger mode writing goal!'
+          );
+        }
+      };
+
+      // Check every second
+      const intervalId = setInterval(checkDangerModeGoal, 1000);
+
+      return () => {
+        clearInterval(intervalId);
+      };
+    }
+  }, [isDangerMode, currentChapter, editorStateStore, toast]);
+
+  // Clean up timers on unmount
+  useEffect(() => {
+    return () => {
+      if (idleTimerRef.current) {
+        clearTimeout(idleTimerRef.current);
+      }
+      if (deleteTimerRef.current) {
+        clearTimeout(deleteTimerRef.current);
+      }
+    };
+  }, []);
+
   if (!currentBook) {
     return (
       <EmptyStateContainer {...props}>
@@ -119,61 +258,88 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   }
 
   return (
-    <Box
-      flex={1}
-      overflow="hidden"
-      bg={colors.contentBgColor}
-      position="relative"
-      zIndex={isFullscreen ? '1100' : '5'}
-      pt={{ base: '4.5rem', md: 0 }}
-      display="flex"
-      flexDirection="column"
-      h="100%"
-      w={isFullscreen ? '100vw' : 'auto'}
-      ml={isFullscreen ? 0 : undefined}
-      borderLeft={isFullscreen ? 'none' : undefined}
-      {...props}
-    >
-      <Flex direction="column" h="100%" w="100%" position="relative" overflow="hidden">
-        <Flex
-          px={{ base: 2, md: 6 }}
-          py={{ base: 2, md: 4 }}
-          justify="space-between"
-          align="center"
-          borderBottom="1px"
-          borderColor={colors.borderColor}
-          bg={colors.headerBg}
-          position="relative"
-          mt={{ base: 2, md: 0 }}
-        >
+    <Box position="relative" width="100%" height="100%" {...props}>
+      {!currentBook ? (
+        <EmptyStateContainer {...props}>
+          <Box textAlign="center">
+            <Box position="relative" mb={8} width="100%">
+              <GlowEffect />
+              <GradientTitle>{t('editor.noBookSelected')}</GradientTitle>
+            </Box>
+            <Text
+              fontSize="lg"
+              mb={6}
+              maxW="600px"
+              textAlign="center"
+              color={colors.mutedTextColor}
+            >
+              {t('editor.welcome.description')}
+            </Text>
+          </Box>
+        </EmptyStateContainer>
+      ) : (
+        <Flex direction="column" overflow="hidden" h="100%">
           <Box position="relative" width="100%">
-            <Flex align="center" gap={0}>
-              <Box display="inline-flex" alignItems="center" p={2}>
-                <BookOpen size={18} color={colors.iconColor} />
-              </Box>
-              <Input
-                value={currentBook.title}
-                onChange={e => handleBookTitleUpdate(e.target.value)}
-                fontWeight="bold"
-                fontSize="lg"
-                placeholder={t('editor.placeholders.bookTitle')}
-                bg={colors.inputBg}
-                p={{ base: 1.5, md: 2.5 }}
-                pl={{ base: 1, md: 3 }}
-                border="1px"
-                borderColor={colors.inputBorderColor}
-                _hover={{ bg: colors.textareaHoverBg }}
-                _focus={{
-                  boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)',
-                  bg: colors.textareaHoverBg,
-                  borderColor: colors.inputFocusBorderColor,
-                }}
-                borderRadius="md"
-                color={colors.headingColor}
-                textOverflow="ellipsis"
-                whiteSpace="nowrap"
+            <Flex
+              align="center"
+              gap={0}
+              justifyContent="space-between"
+              borderColor={colors.borderColor}
+              bg={colors.headerBg}
+            >
+              <Flex align="center" flex="1" p={4}>
+                <Box display="inline-flex" alignItems="center" p={2}>
+                  <BookOpen size={18} color={colors.iconColor} />
+                </Box>
+                <Input
+                  value={currentBook.title}
+                  onChange={e => handleBookTitleUpdate(e.target.value)}
+                  fontWeight="bold"
+                  fontSize="lg"
+                  placeholder={t('editor.placeholders.bookTitle')}
+                  bg={colors.inputBg}
+                  p={{ base: 1.5, md: 2.5 }}
+                  pl={{ base: 1, md: 3 }}
+                  border="1px"
+                  borderColor={colors.inputBorderColor}
+                  _hover={{ bg: colors.textareaHoverBg }}
+                  _focus={{
+                    boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)',
+                    bg: colors.textareaHoverBg,
+                    borderColor: colors.inputFocusBorderColor,
+                  }}
+                  borderRadius="md"
+                  color={colors.headingColor}
+                  textOverflow="ellipsis"
+                  whiteSpace="nowrap"
+                  mr={2}
+                />
+              </Flex>
+
+              {/* Danger mode button */}
+              <ChakraButton
+                display="flex"
+                alignItems="center"
+                p={2}
                 mr={2}
-              />
+                fontSize="sm"
+                borderRadius="full"
+                bg={isDangerMode ? 'red.500' : 'transparent'}
+                border="1px"
+                borderColor={isDangerMode ? 'red.500' : 'gray.300'}
+                variant="ghost"
+                _hover={{
+                  bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
+                }}
+                onClick={() => {
+                  console.log('Button clicked!');
+                  toggleDangerModeModal();
+                }}
+                data-testid="danger-mode-button"
+              >
+                <Skull size={16} style={{ marginRight: isDangerMode ? 8 : 0 }} />
+                {isDangerMode && 'Danger Mode Active'}
+              </ChakraButton>
             </Flex>
             <Box
               position="absolute"
@@ -186,30 +352,6 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
             />
           </Box>
 
-          <ChakraButton
-            size={{ base: 'xs', md: 'sm' }}
-            colorScheme="teal"
-            borderRadius="md"
-            bg={colors.primaryButtonBg}
-            color="white"
-            _hover={{
-              bg: colors.primaryButtonHoverBg,
-            }}
-            onClick={createNewChapter}
-            py={{ base: 1, md: 1.5 }}
-            px={{ base: 2, md: 3 }}
-            fontWeight="medium"
-            boxShadow={elementStyles.boxShadowSm}
-            height="auto"
-            title={t('editor.tooltips.newChapter')}
-          >
-            <Plus size={iconSize} />
-            <FileText size={iconSize} color={colors.iconColor} />
-          </ChakraButton>
-        </Flex>
-
-        {/* Content editor */}
-        <Box overflow="auto" flex={1} h="calc(100% - 72px)" w="100%">
           {openChapters.length > 0 ? (
             <Flex direction="column" h="100%" w="100%">
               {/* Custom Tabs */}
@@ -400,6 +542,11 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                           overflow="hidden"
                           display="flex"
                           flexDirection="column"
+                          animation={
+                            isDangerMode && dangerIsIdle
+                              ? `${pulseAnimation} 1.5s infinite`
+                              : undefined
+                          }
                           _before={{
                             content: '""',
                             position: 'absolute',
@@ -441,13 +588,7 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                           )}
                           <Textarea
                             value={chapter.content}
-                            onChange={async e => {
-                              if (chapter.id === currentChapter?.id) {
-                                await handleChapterContentUpdate(e.target.value);
-                              } else {
-                                await bookStore.updateChapterContent(chapter.id, e.target.value);
-                              }
-                            }}
+                            onChange={e => handleEditorChange(e, chapter.id)}
                             placeholder={t('editor.placeholders.chapterContent')}
                             size="lg"
                             resize="none"
@@ -462,11 +603,17 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                             color={isDark ? colors.textColor : 'gray.800'}
                             fontFamily="Georgia, serif"
                             letterSpacing="0.01em"
-                            background={
+                            backgroundImage={
                               isDark
                                 ? 'linear-gradient(transparent 98%, rgba(255, 255, 255, 0.08) 100%)'
                                 : 'linear-gradient(transparent 98%, rgba(0, 0, 0, 0.05) 100%)'
                             }
+                            css={{
+                              animation:
+                                isDangerMode && dangerIsIdle
+                                  ? `${dangerExtremeMode ? extremeBgPulseAnimation : bgPulseAnimation} ${dangerExtremeMode ? '1s' : '1.5s'} infinite`
+                                  : 'none',
+                            }}
                             _placeholder={{
                               color: isDark ? 'gray.500' : 'gray.400',
                             }}
@@ -517,11 +664,18 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
               </Box>
             </Flex>
           )}
-        </Box>
-      </Flex>
+        </Flex>
+      )}
 
       {/* Use EditorControls for fullscreen controls */}
       <EditorControls isFullscreen={isFullscreen} onToggleFullscreen={toggleFullscreen} />
+
+      {/* Danger Mode Modal */}
+      <DangerModeModal
+        isOpen={isDangerModeModalOpen}
+        onClose={() => setIsDangerModeModalOpen(false)}
+        currentWordCount={currentChapter ? countWords(currentChapter.content) : 0}
+      />
     </Box>
   );
 });
