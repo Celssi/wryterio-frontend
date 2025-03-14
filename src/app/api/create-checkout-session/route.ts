@@ -1,5 +1,5 @@
-import { SubscriptionStatus } from '@/models';
 import { adminDb } from '@/lib/firebase-admin';
+import { SubscriptionStatus } from '@/models';
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 
@@ -57,6 +57,9 @@ export async function POST(req: NextRequest) {
       ],
       mode: 'subscription',
       allow_promotion_codes: true,
+      automatic_tax: {
+        enabled: true,
+      },
       success_url: `${req.headers.get('origin')}/profile?checkout=success`,
       cancel_url: `${req.headers.get('origin')}/profile?checkout=canceled`,
       metadata: {
@@ -67,25 +70,25 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ url: session.url });
   } catch (error) {
     console.error('Error creating checkout session:', error);
-    
+
     // More detailed error logging
     if (error instanceof Stripe.errors.StripeError) {
       console.error('Stripe-specific error:', {
         type: error.type,
         code: error.code,
-        message: error.message
+        message: error.message,
       });
     }
-    
+
     // Check if environment variables are set
     if (!process.env.NEXT_PUBLIC_STRIPE_SECRET_KEY) {
       console.error('Missing Stripe secret key environment variable');
     }
-    
+
     if (!process.env.NEXT_PUBLIC_STRIPE_PRICE_ID) {
       console.error('Missing Stripe price ID environment variable');
     }
-    
+
     return NextResponse.json({ error: 'Failed to create checkout session' }, { status: 500 });
   }
 }

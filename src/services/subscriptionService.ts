@@ -54,30 +54,30 @@ export class SubscriptionService {
   async saveUserSubscription(subscription: UserSubscription): Promise<void> {
     try {
       const userRef = doc(db, 'users', subscription.userId);
-      
+
       // Create an object with only defined values to avoid Firestore errors
       const updateData: Record<string, string | number | boolean | null> = {
         subscriptionStatus: subscription.status,
         subscriptionUpdatedAt: Date.now(),
       };
-      
+
       // Only add fields if they are defined
       if (subscription.subscriptionId !== undefined) {
         updateData.subscriptionId = subscription.subscriptionId;
       }
-      
+
       if (subscription.customerId !== undefined) {
         updateData.customerId = subscription.customerId;
       }
-      
+
       if (subscription.currentPeriodEnd !== undefined) {
         updateData.subscriptionCurrentPeriodEnd = subscription.currentPeriodEnd;
       }
-      
+
       if (subscription.cancelAtPeriodEnd !== undefined) {
         updateData.subscriptionCancelAtPeriodEnd = subscription.cancelAtPeriodEnd;
       }
-      
+
       await setDoc(userRef, updateData, { merge: true });
     } catch (error) {
       const errorDetails = errorService.formatDatabaseError(error, 'save user subscription');
@@ -201,14 +201,14 @@ export class SubscriptionService {
     try {
       // Create a portal session to manage/cancel subscription
       const portalUrl = await this.createPortalSession(userId);
-      
+
       // Update local subscription status to FREE
       const subscription = await this.getUserSubscription(userId);
       subscription.status = SubscriptionStatus.FREE;
-      
+
       // Save the updated subscription
       await this.saveUserSubscription(subscription);
-      
+
       // Redirect to the Stripe portal for actual cancellation
       window.location.href = portalUrl;
     } catch (error) {

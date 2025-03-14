@@ -1,5 +1,5 @@
-import { SubscriptionStatus } from '@/models';
 import { adminDb } from '@/lib/firebase-admin';
+import { SubscriptionStatus } from '@/models';
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 
@@ -105,19 +105,19 @@ async function getUserId(subscription: Stripe.Subscription): Promise<string | un
   try {
     // Find the user by customer ID
     const customerId = subscription.customer as string;
-    
+
     // Query for users where customerId equals the subscription customer ID
     const querySnapshot = await adminDb
       .collection('users')
       .where('customerId', '==', customerId)
       .limit(1)
       .get();
-    
+
     if (querySnapshot.empty) {
       console.error('No user found with customer ID:', customerId);
       return undefined;
     }
-    
+
     // Return the first matching user's ID
     return querySnapshot.docs[0].id;
   } catch (error) {

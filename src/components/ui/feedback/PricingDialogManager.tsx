@@ -22,7 +22,9 @@ export const PricingDialogManager = observer(() => {
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
 
   const isOpen = dialogService.isDialogOpen('pricing');
-  const dialogData = dialogService.getDialogData<PricingDialogData>('pricing') || { source: 'limit' };
+  const dialogData = dialogService.getDialogData<PricingDialogData>('pricing') || {
+    source: 'limit',
+  };
 
   // Handle closing the dialog
   const handleClose = () => {

@@ -1,12 +1,5 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { useTranslations } from 'next-intl';
-import { Box, Flex, Heading, SimpleGrid, Text } from '@chakra-ui/react';
-import { CheckIcon } from 'lucide-react';
-
 import { BackgroundContainer, ContentContainer, Header } from '@/components/layout';
 import { Button } from '@/components/ui/buttons';
 import { SettingsButtons } from '@/components/ui/buttons/SettingsButtons';
@@ -15,6 +8,12 @@ import { SectionHeading } from '@/components/ui/typography/SectionHeading';
 import { useAuth } from '@/contexts/AuthContext';
 import { SubscriptionStatus } from '@/models';
 import { subscriptionService, toastService } from '@/services';
+import { Box, Flex, Heading, SimpleGrid, Text } from '@chakra-ui/react';
+import { CheckIcon } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 export default function PricingPage() {
   const { user } = useAuth();
