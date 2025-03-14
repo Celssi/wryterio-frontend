@@ -8,6 +8,7 @@
     "editor": "Edytor",
     "about": "O nas",
     "profile": "Profil",
+    "pricing": "Cennik",
     "privacyPolicy": "Polityka prywatności",
     "cookiePolicy": "Polityka plików cookie",
     "cookieSettings": "Ustawienia plików cookie"
@@ -294,5 +295,73 @@
     "messages": {
       "signedInAs": "Zalogowany jako"
     }
+  },
+  "pricing": {
+    "dialog": {
+      "titleBooks": "Przejdź na Premium, aby tworzyć więcej książek",
+      "titleChapters": "Przejdź na Premium, aby dodać więcej rozdziałów",
+      "messageBooks": "Osiągnąłeś maksymalną liczbę książek dozwoloną w darmowym planie.",
+      "messageChapters": "Osiągnąłeś maksymalną liczbę rozdziałów dozwoloną w darmowym planie.",
+      "maybeLater": "Może później",
+      "upgradeNow": "Ulepsz teraz",
+      "loading": "Ładowanie..."
+    },
+    "plans": {
+      "free": {
+        "title": "Plan darmowy",
+        "oneBook": "1 książka",
+        "threeChapters": "3 rozdziały na książkę"
+      },
+      "premium": {
+        "title": "Plan Premium",
+        "unlimitedBooks": "Nieograniczona liczba książek",
+        "unlimitedChapters": "Nieograniczona liczba rozdziałów",
+        "advancedTools": "Zaawansowane narzędzia do pisania",
+        "earlyAccess": "Wczesny dostęp do funkcji"
+      },
+      "perMonth": "/miesiąc",
+      "recommended": "POLECANY"
+    },
+    "errors": {
+      "checkoutFailed": "Nie udało się utworzyć sesji płatności",
+      "portalFailed": "Nie udało się otworzyć zarządzania subskrypcją"
+    },
+    "loginRequired": "Zaloguj się, aby dokonać subskrypcji",
+    "page": {
+      "title": "Wybierz swój plan",
+      "subtitle": "Odblokuj pełny potencjał Wryterio dzięki naszej subskrypcji Premium",
+      "currentPlan": "Aktualny plan",
+      "signUpFree": "Zarejestruj się za darmo",
+      "subscribeNow": "Subskrybuj teraz",
+      "manageSubscription": "Zarządzaj subskrypcją",
+      "viewDetails": "Zobacz szczegóły",
+      "plans": {
+        "free": {
+          "basicTools": "Podstawowe narzędzia do pisania"
+        },
+        "premium": {
+          "prioritySupport": "Priorytetowe wsparcie"
+        }
+      },
+      "faq": {
+        "title": "Często zadawane pytania",
+        "cancel": {
+          "question": "Czy mogę anulować swoją subskrypcję w dowolnym momencie?",
+          "answer": "Tak, możesz anulować swoją subskrypcję w dowolnym momencie. Nadal będziesz mieć dostęp do funkcji Premium do końca okresu rozliczeniowego."
+        },
+        "content": {
+          "question": "Co dzieje się z moją treścią, gdy anuluję subskrypcję?",
+          "answer": "Twoja treść pozostaje niezmieniona nawet po anulowaniu. Jednak nie będziesz mógł dodawać nowych książek ani rozdziałów poza limitami planu darmowego, dopóki nie odnowisz subskrypcji."
+        },
+        "trial": {
+          "question": "Czy jest dostępny bezpłatny okres próbny?",
+          "answer": "Obecnie nie oferujemy bezpłatnego okresu próbnego, ale nasz darmowy plan pozwala ci doświadczyć podstawowych funkcji przed podjęciem decyzji o aktualizacji."
+        },
+        "security": {
+          "question": "Jak bezpieczne są moje dane płatnicze?",
+          "answer": "Wszystkie płatności są przetwarzane bezpiecznie przez Stripe, procesor płatności zgodny z PCI. Nigdy nie przechowujemy informacji o twojej karcie kredytowej na naszych serwerach."
+        }
+      }
+    }
   }
-} 
+}

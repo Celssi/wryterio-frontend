@@ -1,6 +1,6 @@
 import { makeAutoObservable } from 'mobx';
 
-type DialogType = 'deleteBook' | 'deleteChapter' | 'createBook' | 'about' | 'settings';
+type DialogType = 'deleteBook' | 'deleteChapter' | 'createBook' | 'about' | 'settings' | 'pricing';
 
 /**
  * Type for data that can be associated with dialogs
@@ -18,6 +18,7 @@ export class DialogService {
     createBook: false,
     about: false,
     settings: false,
+    pricing: false,
   };
 
   // Store data associated with dialogs

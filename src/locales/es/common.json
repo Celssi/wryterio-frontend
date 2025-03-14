@@ -8,6 +8,7 @@
     "editor": "Editor",
     "about": "Acerca de",
     "profile": "Perfil",
+    "pricing": "Precios",
     "privacyPolicy": "Política de privacidad",
     "cookiePolicy": "Política de cookies",
     "cookieSettings": "Configuración de cookies"
@@ -370,6 +371,74 @@
         "googleAuth": "No puedes cambiar tu contraseña porque iniciaste sesión con Google",
         "logoutFailed": "No se pudo cerrar sesión",
         "deleteFailed": "No se pudo eliminar la cuenta"
+      }
+    }
+  },
+  "pricing": {
+    "dialog": {
+      "titleBooks": "Actualiza a Premium para crear más libros",
+      "titleChapters": "Actualiza a Premium para añadir más capítulos",
+      "messageBooks": "Has alcanzado el número máximo de libros permitidos en el plan gratuito.",
+      "messageChapters": "Has alcanzado el número máximo de capítulos permitidos en el plan gratuito.",
+      "maybeLater": "Quizás más tarde",
+      "upgradeNow": "Actualizar ahora",
+      "loading": "Cargando..."
+    },
+    "plans": {
+      "free": {
+        "title": "Plan gratuito",
+        "oneBook": "1 libro",
+        "threeChapters": "3 capítulos por libro"
+      },
+      "premium": {
+        "title": "Plan Premium",
+        "unlimitedBooks": "Libros ilimitados",
+        "unlimitedChapters": "Capítulos ilimitados",
+        "advancedTools": "Herramientas de escritura avanzadas",
+        "earlyAccess": "Acceso anticipado a funcionalidades"
+      },
+      "perMonth": "/mes",
+      "recommended": "RECOMENDADO"
+    },
+    "errors": {
+      "checkoutFailed": "Error al crear la sesión de pago",
+      "portalFailed": "Error al abrir la gestión de suscripción"
+    },
+    "loginRequired": "Inicia sesión para suscribirte",
+    "page": {
+      "title": "Elige tu plan",
+      "subtitle": "Desbloquea todo el potencial de Wryterio con nuestra suscripción Premium",
+      "currentPlan": "Plan actual",
+      "signUpFree": "Regístrate gratis",
+      "subscribeNow": "Suscríbete ahora",
+      "manageSubscription": "Gestionar suscripción",
+      "viewDetails": "Ver detalles",
+      "plans": {
+        "free": {
+          "basicTools": "Herramientas básicas de escritura"
+        },
+        "premium": {
+          "prioritySupport": "Soporte prioritario"
+        }
+      },
+      "faq": {
+        "title": "Preguntas frecuentes",
+        "cancel": {
+          "question": "¿Puedo cancelar mi suscripción en cualquier momento?",
+          "answer": "Sí, puedes cancelar tu suscripción en cualquier momento. Seguirás teniendo acceso a las funciones Premium hasta el final de tu período de facturación."
+        },
+        "content": {
+          "question": "¿Qué sucede con mi contenido si cancelo mi suscripción?",
+          "answer": "Tu contenido permanece intacto incluso después de cancelar. Sin embargo, no podrás añadir nuevos libros o capítulos más allá de los límites del plan gratuito hasta que renueves tu suscripción."
+        },
+        "trial": {
+          "question": "¿Hay un período de prueba gratuito?",
+          "answer": "Actualmente no ofrecemos un período de prueba gratuito, pero nuestro plan gratuito te permite experimentar las funcionalidades básicas antes de decidir actualizar."
+        },
+        "security": {
+          "question": "¿Qué tan segura está mi información de pago?",
+          "answer": "Todos los pagos se procesan de forma segura a través de Stripe, un procesador de pagos compatible con PCI. Nunca almacenamos la información de tu tarjeta de crédito en nuestros servidores."
+        }
       }
     }
   }

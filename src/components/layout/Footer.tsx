@@ -49,6 +49,10 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
               {t('nav.about')}
             </FooterLink>
 
+            <FooterLink href="/pricing" colorMode={colorMode} accentColor={colors.accentColor}>
+              {t('nav.pricing')}
+            </FooterLink>
+
             <FooterLink href="/profile" colorMode={colorMode} accentColor={colors.accentColor}>
               {t('nav.profile')}
             </FooterLink>

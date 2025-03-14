@@ -1,6 +1,8 @@
 import { Book } from '@/models';
+import { auth } from '@/services/firebase';
 import { bookStore } from '@/stores/bookStore';
 
+import { dialogService, subscriptionService } from './index';
 import { toastService } from './toastService';
 
 /**
@@ -27,18 +29,48 @@ export class BookOperationsService {
   }
 
   /**
+   * Show subscription upgrade dialog
+   *
+   * @param type The type of limit reached ('book' or 'chapter')
+   * @returns Promise that resolves to true if user wants to upgrade
+   */
+  private showUpgradeDialog(type: 'book' | 'chapter'): void {
+    // Open the pricing dialog with the type of limit reached
+    dialogService.openDialog('pricing', { limitType: type });
+  }
+
+  /**
    * Create a new book and display a toast notification
    *
    * @param bookTitle The title for the new book
    * @param chapterTitle The title for the initial chapter
    * @param t Translation function
-   * @returns The newly created book
+   * @returns The newly created book or null if creation was blocked
    */
   async createBookWithToast(
     bookTitle: string,
     chapterTitle: string,
     t: TranslationFunction
-  ): Promise<Book> {
+  ): Promise<Book | null> {
+    // Check if user can create more books
+    const currentUser = auth.currentUser;
+    if (!currentUser) {
+      return null;
+    }
+
+    const currentBookCount = bookStore.books.length;
+    const canCreateMore = await subscriptionService.canCreateMoreBooks(
+      currentUser.uid,
+      currentBookCount
+    );
+
+    if (!canCreateMore) {
+      // Show pricing dialog with book limit type
+      this.showUpgradeDialog('book');
+      return null;
+    }
+
+    // Create the book
     const newBook = await bookStore.createBook(bookTitle);
     await bookStore.addChapter(chapterTitle);
 
@@ -54,10 +86,26 @@ export class BookOperationsService {
    * @param t Translation function
    */
   async addChapterWithToast(chapterTitle: string, t: TranslationFunction): Promise<void> {
-    if (!bookStore.currentBook) return;
+    // Check if user can create more chapters
+    const currentUser = auth.currentUser;
+    if (!currentUser || !bookStore.currentBook) {
+      return;
+    }
 
+    const currentChapterCount = bookStore.currentBook.chapters.length;
+    const canCreateMore = await subscriptionService.canCreateMoreChapters(
+      currentUser.uid,
+      currentChapterCount
+    );
+
+    if (!canCreateMore) {
+      // Show pricing dialog with chapter limit type
+      this.showUpgradeDialog('chapter');
+      return;
+    }
+
+    // Add the chapter
     await bookStore.addChapter(chapterTitle);
-
     this.showToastNotification('editor.toasts.chapterCreated', t);
   }
 
@@ -68,11 +116,7 @@ export class BookOperationsService {
    * @param t Translation function
    */
   async deleteBookWithToast(bookId: string, t: TranslationFunction): Promise<void> {
-    const bookExists = bookStore.books.some(book => book.id === bookId);
-    if (!bookExists) return;
-
     await bookStore.deleteBook(bookId);
-
     this.showToastNotification('editor.toasts.bookDeleted', t);
   }
 
@@ -83,21 +127,15 @@ export class BookOperationsService {
    * @param t Translation function
    */
   async deleteChapterWithToast(chapterId: string, t: TranslationFunction): Promise<void> {
-    if (!bookStore.currentBook) return;
-
-    const chapterExists = bookStore.currentBook.chapters.some(chapter => chapter.id === chapterId);
-    if (!chapterExists) return;
-
     await bookStore.deleteChapter(chapterId);
-
     this.showToastNotification('editor.toasts.chapterDeleted', t);
   }
 
   /**
-   * Select a book and optionally open a chapter
+   * Select a book and optionally a chapter
    *
    * @param bookId The ID of the book to select
-   * @param chapterId Optional ID of a chapter to select
+   * @param chapterId Optional ID of the chapter to select
    */
   async selectBook(bookId: string, chapterId?: string): Promise<void> {
     await bookStore.selectBook(bookId);

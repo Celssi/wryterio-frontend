@@ -1,5 +1,5 @@
 import { Book } from '@/models';
-import { collection, deleteDoc, doc, getDocs, getDoc, setDoc } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDoc, getDocs, setDoc } from 'firebase/firestore';
 
 import { errorService } from './errorService';
 import { db } from './firebase';
@@ -103,7 +103,7 @@ export class FirestoreService {
     try {
       const stateRef = doc(db, 'users', userId, 'state', 'bookState');
       const stateSnap = await getDoc(stateRef);
-      
+
       if (stateSnap.exists()) {
         return stateSnap.data() as BookStoreState;
       } else {

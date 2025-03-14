@@ -56,4 +56,4 @@ export const EmptyChapterState = ({ onCreateNewChapter, ...props }: EmptyChapter
       </Box>
     </Box>
   );
-}; 
+};

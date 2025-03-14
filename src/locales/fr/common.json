@@ -8,6 +8,7 @@
     "editor": "Éditeur",
     "about": "À propos",
     "profile": "Profil",
+    "pricing": "Tarifs",
     "privacyPolicy": "Politique de confidentialité",
     "cookiePolicy": "Politique des cookies",
     "cookieSettings": "Paramètres des cookies"
@@ -370,6 +371,74 @@
         "googleAuth": "Vous ne pouvez pas changer votre mot de passe car vous vous êtes connecté avec Google",
         "logoutFailed": "Échec de la déconnexion",
         "deleteFailed": "Échec de la suppression du compte"
+      }
+    }
+  },
+  "pricing": {
+    "dialog": {
+      "titleBooks": "Passez à Premium pour créer plus de livres",
+      "titleChapters": "Passez à Premium pour ajouter plus de chapitres",
+      "messageBooks": "Vous avez atteint le nombre maximum de livres autorisés sur le plan gratuit.",
+      "messageChapters": "Vous avez atteint le nombre maximum de chapitres autorisés sur le plan gratuit.",
+      "maybeLater": "Peut-être plus tard",
+      "upgradeNow": "Mettre à niveau maintenant",
+      "loading": "Chargement..."
+    },
+    "plans": {
+      "free": {
+        "title": "Plan gratuit",
+        "oneBook": "1 livre",
+        "threeChapters": "3 chapitres par livre"
+      },
+      "premium": {
+        "title": "Plan Premium",
+        "unlimitedBooks": "Livres illimités",
+        "unlimitedChapters": "Chapitres illimités",
+        "advancedTools": "Outils d'écriture avancés",
+        "earlyAccess": "Accès anticipé aux fonctionnalités"
+      },
+      "perMonth": "/mois",
+      "recommended": "RECOMMANDÉ"
+    },
+    "errors": {
+      "checkoutFailed": "Échec de la création de la session de paiement",
+      "portalFailed": "Échec de l'ouverture de la gestion d'abonnement"
+    },
+    "loginRequired": "Connectez-vous pour vous abonner",
+    "page": {
+      "title": "Choisissez votre plan",
+      "subtitle": "Débloquez tout le potentiel de Wryterio avec notre abonnement Premium",
+      "currentPlan": "Plan actuel",
+      "signUpFree": "S'inscrire gratuitement",
+      "subscribeNow": "S'abonner maintenant",
+      "manageSubscription": "Gérer l'abonnement",
+      "viewDetails": "Voir les détails",
+      "plans": {
+        "free": {
+          "basicTools": "Outils d'écriture de base"
+        },
+        "premium": {
+          "prioritySupport": "Support prioritaire"
+        }
+      },
+      "faq": {
+        "title": "Questions fréquemment posées",
+        "cancel": {
+          "question": "Puis-je annuler mon abonnement à tout moment ?",
+          "answer": "Oui, vous pouvez annuler votre abonnement à tout moment. Vous conserverez l'accès aux fonctionnalités Premium jusqu'à la fin de votre période de facturation."
+        },
+        "content": {
+          "question": "Qu'advient-il de mon contenu si j'annule mon abonnement ?",
+          "answer": "Votre contenu reste intact même après l'annulation. Cependant, vous ne pourrez pas ajouter de nouveaux livres ou chapitres au-delà des limites du plan gratuit tant que vous ne renouvelez pas votre abonnement."
+        },
+        "trial": {
+          "question": "Y a-t-il une période d'essai gratuite ?",
+          "answer": "Nous n'offrons pas actuellement de période d'essai gratuite, mais notre plan gratuit vous permet d'expérimenter les fonctionnalités de base avant de décider de passer à la version premium."
+        },
+        "security": {
+          "question": "Mes informations de paiement sont-elles sécurisées ?",
+          "answer": "Tous les paiements sont traités en toute sécurité via Stripe, un processeur de paiement conforme aux normes PCI. Nous ne stockons jamais vos informations de carte de crédit sur nos serveurs."
+        }
       }
     }
   }

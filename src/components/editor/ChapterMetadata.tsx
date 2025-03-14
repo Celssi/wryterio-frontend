@@ -2,7 +2,7 @@
 
 import { useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
-import { Box, BoxProps, Flex, Field, Input } from '@chakra-ui/react';
+import { Box, BoxProps, Field, Flex, Input } from '@chakra-ui/react';
 
 interface ChapterMetadataProps extends BoxProps {
   title: string;
@@ -86,4 +86,4 @@ export const ChapterMetadata = ({
       </Flex>
     </Box>
   );
-}; 
+};

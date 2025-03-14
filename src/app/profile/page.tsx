@@ -5,7 +5,10 @@ import { Button } from '@/components/ui/buttons';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/useToast';
+import { SubscriptionStatus } from '@/models';
+import { dialogService, subscriptionService } from '@/services';
 import {
+  Badge,
   Box,
   Container,
   Dialog,
@@ -32,6 +35,11 @@ export default function ProfilePage() {
   const [deletePassword, setDeletePassword] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [subscription, setSubscription] = useState<{
+    status: SubscriptionStatus;
+    currentPeriodEnd?: number;
+  } | null>(null);
+  const [isLoadingSubscription, setIsLoadingSubscription] = useState(false);
   const { user, updatePassword, logout, deleteAccount, error, clearError, loading } = useAuth();
   const router = useRouter();
   const { colorMode } = useColorMode();
@@ -82,6 +90,94 @@ export default function ProfilePage() {
       toast.success(t('successMessage'), '');
     }
   }, [success, toast, t]);
+
+  // Fetch subscription status
+  useEffect(() => {
+    const fetchSubscription = async () => {
+      if (user) {
+        try {
+          setIsLoadingSubscription(true);
+          const userSubscription = await subscriptionService.getUserSubscription(user.uid);
+          setSubscription(userSubscription);
+        } catch (error) {
+          console.error('Error fetching subscription:', error);
+          toast.error('Error', 'Failed to load subscription information');
+        } finally {
+          setIsLoadingSubscription(false);
+        }
+      }
+    };
+
+    fetchSubscription();
+  }, [user, toast]);
+
+  // Handle subscription management
+  const handleManageSubscription = async () => {
+    if (!user) return;
+
+    try {
+      setIsLoadingSubscription(true);
+      window.location.href = await subscriptionService.createPortalSession(user.uid);
+    } catch (error) {
+      console.error('Error creating portal session:', error);
+      toast.error('Error', 'Failed to open subscription management');
+    } finally {
+      setIsLoadingSubscription(false);
+    }
+  };
+
+  // Handle subscription upgrade
+  const handleUpgradeSubscription = async () => {
+    if (!user) return;
+
+    try {
+      setIsLoadingSubscription(true);
+      window.location.href = await subscriptionService.createCheckoutSession(user.uid);
+    } catch (error) {
+      console.error('Error creating checkout session:', error);
+      toast.error('Error', 'Failed to create checkout session');
+    } finally {
+      setIsLoadingSubscription(false);
+    }
+  };
+
+  // Format subscription end date
+  const formatDate = (timestamp?: number) => {
+    if (!timestamp) return 'N/A';
+    return new Date(timestamp * 1000).toLocaleDateString();
+  };
+
+  // Get subscription badge color
+  const getSubscriptionBadgeColor = (status?: SubscriptionStatus) => {
+    switch (status) {
+      case SubscriptionStatus.ACTIVE:
+        return 'green';
+      case SubscriptionStatus.CANCELED:
+        return 'orange';
+      case SubscriptionStatus.PAST_DUE:
+      case SubscriptionStatus.UNPAID:
+        return 'red';
+      default:
+        return 'gray';
+    }
+  };
+
+  // Get subscription status text
+  const getSubscriptionStatusText = (status?: SubscriptionStatus) => {
+    switch (status) {
+      case SubscriptionStatus.ACTIVE:
+        return 'Active';
+      case SubscriptionStatus.CANCELED:
+        return 'Canceled';
+      case SubscriptionStatus.PAST_DUE:
+        return 'Past Due';
+      case SubscriptionStatus.UNPAID:
+        return 'Unpaid';
+      case SubscriptionStatus.FREE:
+      default:
+        return 'Free Plan';
+    }
+  };
 
   const handleUpdatePassword = async (e: FormEvent) => {
     e.preventDefault();
@@ -247,6 +343,78 @@ export default function ProfilePage() {
               {t('subtitle')}
             </Text>
           </Box>
+
+          {/* Subscription Section */}
+          <Box p={6} borderWidth="1px" borderRadius="lg" bg={isDark ? 'gray.700' : 'white'}>
+            <Heading as="h2" size="md" mb={4}>
+              Subscription
+            </Heading>
+
+            {isLoadingSubscription ? (
+              <Text>Loading subscription information...</Text>
+            ) : (
+              <>
+                <Flex justify="space-between" align="center" mb={4}>
+                  <Text fontWeight="bold">Status:</Text>
+                  <Badge colorScheme={getSubscriptionBadgeColor(subscription?.status)}>
+                    {getSubscriptionStatusText(subscription?.status)}
+                  </Badge>
+                </Flex>
+
+                {subscription?.status === SubscriptionStatus.ACTIVE && (
+                  <Flex justify="space-between" align="center" mb={4}>
+                    <Text fontWeight="bold">Current Period Ends:</Text>
+                    <Text>{formatDate(subscription.currentPeriodEnd)}</Text>
+                  </Flex>
+                )}
+
+                {subscription?.status === SubscriptionStatus.CANCELED && (
+                  <Flex justify="space-between" align="center" mb={4}>
+                    <Text fontWeight="bold">Access Until:</Text>
+                    <Text>{formatDate(subscription.currentPeriodEnd)}</Text>
+                  </Flex>
+                )}
+
+                <Flex justify="center" mt={4}>
+                  {subscription?.status === SubscriptionStatus.FREE ? (
+                    <Flex gap={3}>
+                      <Button
+                        onClick={handleUpgradeSubscription}
+                        disabled={isLoadingSubscription}
+                        colorScheme="blue"
+                      >
+                        {isLoadingSubscription ? 'Loading...' : 'Upgrade to Premium'}
+                      </Button>
+                      <Button onClick={() => dialogService.openDialog('pricing')} variant="outline">
+                        View Pricing Details
+                      </Button>
+                    </Flex>
+                  ) : (
+                    <Flex gap={3}>
+                      <Button
+                        onClick={handleManageSubscription}
+                        disabled={isLoadingSubscription}
+                        colorScheme={
+                          subscription?.status === SubscriptionStatus.ACTIVE ? 'blue' : 'green'
+                        }
+                      >
+                        {isLoadingSubscription
+                          ? 'Loading...'
+                          : subscription?.status === SubscriptionStatus.ACTIVE
+                            ? 'Manage Subscription'
+                            : 'Reactivate Subscription'}
+                      </Button>
+                      <Button onClick={() => dialogService.openDialog('pricing')} variant="outline">
+                        View Pricing Details
+                      </Button>
+                    </Flex>
+                  )}
+                </Flex>
+              </>
+            )}
+          </Box>
+
+          <Box height="1px" bg="gray.200" my={4} />
 
           <Box
             bg={isDark ? colors.contentBgColor : 'white'}

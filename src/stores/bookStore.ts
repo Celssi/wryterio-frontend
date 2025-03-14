@@ -49,18 +49,18 @@ export class BookStore implements IBookStore {
 
     try {
       const currentUser = auth.currentUser;
-      
+
       // Only proceed if user is logged in
       if (currentUser) {
         // Load books from Firestore
         const savedBooks = await firestoreService.loadBooks(currentUser.uid);
-        
+
         if (savedBooks.length > 0) {
           runInAction(() => {
             this.books = savedBooks;
           });
         }
-        
+
         // Load state (current book, chapter, and open chapters)
         await this.loadState();
       }
@@ -86,7 +86,7 @@ export class BookStore implements IBookStore {
       const currentUser = auth.currentUser;
       if (currentUser) {
         await firestoreService.saveBooks(currentUser.uid, this.books);
-        
+
         // Save current state (current book, chapter, open chapters)
         await this.saveState();
       }
@@ -101,7 +101,11 @@ export class BookStore implements IBookStore {
   async saveState(): Promise<void> {
     const currentUser = auth.currentUser;
     if (currentUser) {
-      const state = prepareStateForStorage(this.currentBook, this.currentChapter, this.openChapters);
+      const state = prepareStateForStorage(
+        this.currentBook,
+        this.currentChapter,
+        this.openChapters
+      );
       await firestoreService.saveBookState(currentUser.uid, state);
     }
   }

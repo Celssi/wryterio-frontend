@@ -1,4 +1,5 @@
 import { Book, Chapter } from '@/models';
+
 import { BookStoreState } from '../types/bookStoreTypes';
 
 /**
@@ -77,4 +78,4 @@ export function restoreStateFromStorage(
   }
 
   return { currentBook, currentChapter, openChapters };
-} 
+}

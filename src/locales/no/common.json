@@ -8,6 +8,7 @@
     "editor": "Editor",
     "about": "Om",
     "profile": "Profil",
+    "pricing": "Priser",
     "privacyPolicy": "Personvernpolicy",
     "cookiePolicy": "Cookie-policy",
     "cookieSettings": "Cookie-innstillinger"
@@ -293,6 +294,74 @@
     },
     "messages": {
       "signedInAs": "Logget inn som"
+    }
+  },
+  "pricing": {
+    "dialog": {
+      "titleBooks": "Oppgrader til Premium for å lage flere bøker",
+      "titleChapters": "Oppgrader til Premium for å legge til flere kapitler",
+      "messageBooks": "Du har nådd maksimalt antall bøker som er tillatt i gratisplanen.",
+      "messageChapters": "Du har nådd maksimalt antall kapitler som er tillatt i gratisplanen.",
+      "maybeLater": "Kanskje senere",
+      "upgradeNow": "Oppgrader nå",
+      "loading": "Laster..."
+    },
+    "plans": {
+      "free": {
+        "title": "Gratisplan",
+        "oneBook": "1 bok",
+        "threeChapters": "3 kapitler per bok"
+      },
+      "premium": {
+        "title": "Premiumplan",
+        "unlimitedBooks": "Ubegrensede bøker",
+        "unlimitedChapters": "Ubegrensede kapitler",
+        "advancedTools": "Avanserte skriveverktøy",
+        "earlyAccess": "Tidlig tilgang til funksjoner"
+      },
+      "perMonth": "/måned",
+      "recommended": "ANBEFALT"
+    },
+    "errors": {
+      "checkoutFailed": "Kunne ikke opprette betalingsøkt",
+      "portalFailed": "Kunne ikke åpne abonnementsadministrasjon"
+    },
+    "loginRequired": "Vennligst logg inn for å abonnere",
+    "page": {
+      "title": "Velg din plan",
+      "subtitle": "Lås opp hele potensialet til Wryterio med vårt Premium-abonnement",
+      "currentPlan": "Nåværende plan",
+      "signUpFree": "Registrer deg gratis",
+      "subscribeNow": "Abonner nå",
+      "manageSubscription": "Administrer abonnement",
+      "viewDetails": "Se detaljer",
+      "plans": {
+        "free": {
+          "basicTools": "Grunnleggende skriveverktøy"
+        },
+        "premium": {
+          "prioritySupport": "Prioritert støtte"
+        }
+      },
+      "faq": {
+        "title": "Ofte stilte spørsmål",
+        "cancel": {
+          "question": "Kan jeg kansellere abonnementet mitt når som helst?",
+          "answer": "Ja, du kan kansellere abonnementet ditt når som helst. Du vil fortsatt ha tilgang til Premium-funksjoner til slutten av faktureringsperioden."
+        },
+        "content": {
+          "question": "Hva skjer med innholdet mitt hvis jeg kansellerer?",
+          "answer": "Innholdet ditt forblir intakt selv etter kansellering. Du vil imidlertid ikke kunne legge til nye bøker eller kapitler utover gratisplanens grenser før du abonnerer på nytt."
+        },
+        "trial": {
+          "question": "Er det en gratis prøveperiode?",
+          "answer": "Vi tilbyr for øyeblikket ikke en gratis prøveperiode, men gratisplanen vår lar deg oppleve kjernefunksjonene før du bestemmer deg for å oppgradere."
+        },
+        "security": {
+          "question": "Hvor sikker er betalingsinformasjonen min?",
+          "answer": "Alle betalinger behandles sikkert gjennom Stripe, en PCI-kompatibel betalingsbehandler. Vi lagrer aldri kredittkortinformasjonen din på våre servere."
+        }
+      }
     }
   }
 } 

@@ -25,13 +25,13 @@ export interface IBookStore {
   // Core methods
   initialize(): Promise<void>;
   resetState(): void;
-  
+
   // Book operations
   createBook(title: string): Promise<Book>;
   deleteBook(bookId: string): Promise<void>;
   selectBook(bookId: string): Promise<void>;
   updateBookTitle(bookId: string, title: string): Promise<void>;
-  
+
   // Chapter operations
   createChapter(title: string): Promise<Chapter>;
   deleteChapter(chapterId: string): Promise<void>;
@@ -40,10 +40,10 @@ export interface IBookStore {
   updateChapterContent(chapterId: string, content: string): Promise<void>;
   updateChapterTitle(chapterId: string, title: string): Promise<void>;
   reorderChapters(reorderedChapterIds: string[]): Promise<void>;
-  
+
   // Utility methods
   saveState(): Promise<void>;
   loadState(): Promise<void>;
   findBookById(bookId: string): Book | undefined;
   findChapterById(chapterId: string): { book: Book; chapter: Chapter } | undefined;
-} 
+}

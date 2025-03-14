@@ -8,6 +8,7 @@
     "editor": "Redaktor",
     "about": "Meist",
     "profile": "Profiil",
+    "pricing": "Hinnad",
     "privacyPolicy": "Privaatsuspoliitika",
     "cookiePolicy": "Küpsiste poliitika",
     "cookieSettings": "Küpsiste seaded"
@@ -293,6 +294,74 @@
     },
     "messages": {
       "signedInAs": "Sisse logitud kui"
+    }
+  },
+  "pricing": {
+    "dialog": {
+      "titleBooks": "Täienda Premium-kasutajaks, et luua rohkem raamatuid",
+      "titleChapters": "Täienda Premium-kasutajaks, et lisada rohkem peatükke",
+      "messageBooks": "Oled jõudnud tasuta plaani maksimaalse raamatute arvuni.",
+      "messageChapters": "Oled jõudnud tasuta plaani maksimaalse peatükkide arvuni.",
+      "maybeLater": "Võib-olla hiljem",
+      "upgradeNow": "Täienda kohe",
+      "loading": "Laadimine..."
+    },
+    "plans": {
+      "free": {
+        "title": "Tasuta plaan",
+        "oneBook": "1 raamat",
+        "threeChapters": "3 peatükki raamatu kohta"
+      },
+      "premium": {
+        "title": "Premium plaan",
+        "unlimitedBooks": "Piiramatu arv raamatuid",
+        "unlimitedChapters": "Piiramatu arv peatükke",
+        "advancedTools": "Täiustatud kirjutamistööriistad",
+        "earlyAccess": "Varajane juurdepääs funktsioonidele"
+      },
+      "perMonth": "/kuu",
+      "recommended": "SOOVITATAV"
+    },
+    "errors": {
+      "checkoutFailed": "Maksmisseansi loomine ebaõnnestus",
+      "portalFailed": "Tellimuste haldamise avamine ebaõnnestus"
+    },
+    "loginRequired": "Tellimiseks peate sisse logima",
+    "page": {
+      "title": "Vali oma plaan",
+      "subtitle": "Ava Wryterio täielik potentsiaal meie Premium-tellimusega",
+      "currentPlan": "Praegune plaan",
+      "signUpFree": "Registreeru tasuta",
+      "subscribeNow": "Telli kohe",
+      "manageSubscription": "Halda tellimust",
+      "viewDetails": "Vaata üksikasju",
+      "plans": {
+        "free": {
+          "basicTools": "Põhilised kirjutamistööriistad"
+        },
+        "premium": {
+          "prioritySupport": "Prioriteetne tugi"
+        }
+      },
+      "faq": {
+        "title": "Korduma kippuvad küsimused",
+        "cancel": {
+          "question": "Kas saan oma tellimuse igal ajal tühistada?",
+          "answer": "Jah, saad oma tellimuse igal ajal tühistada. Sul on jätkuvalt juurdepääs Premium-funktsioonidele kuni arveldusperioodi lõpuni."
+        },
+        "content": {
+          "question": "Mis juhtub minu sisuga, kui tühistan tellimuse?",
+          "answer": "Sinu sisu jääb puutumatuks ka pärast tühistamist. Küll aga ei saa sa lisada uusi raamatuid ega peatükke üle tasuta plaani piirangute, kuni tellimust ei uuenda."
+        },
+        "trial": {
+          "question": "Kas on saadaval tasuta prooviperiood?",
+          "answer": "Praegu me tasuta prooviperioodi ei paku, kuid meie tasuta plaan võimaldab sul põhifunktsioone kogeda enne, kui otsustad täiendada."
+        },
+        "security": {
+          "question": "Kui turvalised on minu makseandmed?",
+          "answer": "Kõik maksed töödeldakse turvaliselt Stripe'i kaudu, mis on PCI-ga kooskõlas olev maksete töötleja. Me ei säilita kunagi sinu krediitkaardi andmeid oma serverites."
+        }
+      }
     }
   }
 } 

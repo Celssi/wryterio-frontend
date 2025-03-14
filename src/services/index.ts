@@ -1,3 +1,6 @@
+// Create and export subscription service instance
+import { SubscriptionService } from './subscriptionService';
+
 /**
  * Services Index
  *
@@ -13,6 +16,8 @@ export { dialogService } from './dialogService';
 export { bookOperationsService } from './bookOperationsService';
 export { firestoreService } from './firestoreService';
 export { errorService } from './errorService';
+
+export const subscriptionService = new SubscriptionService();
 
 // Types that are needed by consumers
 export type { ToastType } from './toastService';

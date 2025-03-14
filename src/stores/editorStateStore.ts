@@ -123,7 +123,7 @@ export class EditorStateStore {
    */
   toggleDangerMode(currentWordCount?: number) {
     this.isDangerMode = !this.isDangerMode;
-    
+
     if (this.isDangerMode) {
       // Starting danger mode - initialize values
       this.dangerModeStartTime = Date.now();
@@ -189,12 +189,13 @@ export class EditorStateStore {
    */
   checkDangerModeGoalReached(currentWordCount: number): boolean {
     if (!this.isDangerMode) return false;
-    
+
     if (this.dangerGoalType === 'time') {
       // Check if we've reached the time goal (minutes)
       const elapsedMinutes = (Date.now() - this.dangerModeStartTime) / (1000 * 60);
       return elapsedMinutes >= this.dangerGoalValue;
-    } else { // 'words'
+    } else {
+      // 'words'
       // Check if we've written enough words since starting danger mode
       const wordsWritten = currentWordCount - this.dangerWordsAtStart;
       return wordsWritten >= this.dangerGoalValue;

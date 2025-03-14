@@ -111,11 +111,7 @@ export const Button = ({ variant = 'primary', children, ...props }: ButtonProps)
 
   // Apply the selected variant style
   return (
-    <ChakraButton
-      {...baseProps}
-      {...variantStyles}
-      variant={chakraVariantMap[variant]}
-    >
+    <ChakraButton {...baseProps} {...variantStyles} variant={chakraVariantMap[variant]}>
       {children}
     </ChakraButton>
   );

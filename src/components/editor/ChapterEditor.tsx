@@ -1,12 +1,13 @@
 'use client';
 
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useLocalization } from '@/hooks/useLocalization';
 import { countWords } from '@/utils/textUtils';
 import { Box, BoxProps, Flex, Textarea } from '@chakra-ui/react';
 import { ChangeEvent } from 'react';
-import WordCountIndicator from './WordCountIndicator';
+
 import { useDangerMode } from './hooks/useDangerMode';
-import { useLocalization } from '@/hooks/useLocalization';
+import WordCountIndicator from './WordCountIndicator';
 
 interface ChapterEditorProps extends BoxProps {
   chapterId: string;
@@ -28,16 +29,16 @@ export const ChapterEditor = ({
   const { colorMode } = useColorMode();
   const isDark = colorMode === 'dark';
   const { t } = useLocalization();
-  
+
   // Use our new danger mode hook
-  const { isDangerMode, dangerIsIdle, dangerExtremeMode, handleDangerModeTyping, animations } = 
+  const { isDangerMode, dangerIsIdle, dangerExtremeMode, handleDangerModeTyping, animations } =
     useDangerMode(chapterId);
 
   // Handle typing in the editor
   const handleEditorChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
     const newContent = e.target.value;
     onContentChange(newContent, chapterId);
-    
+
     // Handle danger mode typing
     handleDangerModeTyping();
   };
@@ -99,9 +100,7 @@ export const ChapterEditor = ({
           display="flex"
           flexDirection="column"
           animation={
-            isDangerMode && dangerIsIdle
-              ? `${animations.pulseAnimation} 1.5s infinite`
-              : undefined
+            isDangerMode && dangerIsIdle ? `${animations.pulseAnimation} 1.5s infinite` : undefined
           }
           _before={{
             content: '""',
@@ -151,4 +150,4 @@ export const ChapterEditor = ({
       </Box>
     </Box>
   );
-}; 
+};
