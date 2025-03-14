@@ -1,7 +1,8 @@
 'use client';
 
-import { BackgroundContainer } from '@/components/layout';
+import { BackgroundContainer, ContentContainer, Header } from '@/components/layout';
 import { Button } from '@/components/ui/buttons';
+import { SettingsButtons } from '@/components/ui/buttons/SettingsButtons';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/useToast';
@@ -298,80 +299,49 @@ export default function ProfilePage() {
   }
 
   return (
-    <BackgroundContainer
-      minH="calc(100vh - 150px)"
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
-    >
-      <Container
-        maxW="md"
-        py={12}
-        display="flex"
-        flexDirection="column"
-        justifyContent="center"
-        minH="80vh"
-        zIndex="999"
-      >
-        <VStack gap={8} align="stretch">
-          <Box textAlign="center">
-            <Heading
-              size="xl"
-              color={colors.headingColor}
-              bgGradient={colors.titleGradient}
-              bgClip="text"
+    <BackgroundContainer>
+      <ContentContainer>
+        <SettingsButtons />
+
+        <Box maxW="container.md" mx="auto" px={4} pb={20}>
+          <Box textAlign="center" mb={12} mt={10}>
+            <Header
+              layout="centered"
+              title={t('title')}
+              subtitle={t('subtitle')}
+              titleLink="/"
+              mb={16}
+            />
+          </Box>
+
+          <VStack gap={8} align="stretch">
+            {/* Subscription Section */}
+            <Box
+              bg={colors.contentBgColor}
+              p={8}
+              borderRadius="xl"
+              boxShadow={elementStyles.boxShadowXl}
+              width="100%"
+              position="relative"
+              borderTop="4px solid"
+              borderColor={colors.accentColor}
             >
-              {t('title')}
-            </Heading>
-            <Text mt={4} color={colors.textColor}>
-              {t('subtitle')}
-            </Text>
-          </Box>
+              <Heading as="h3" size="md" mb={6} color={colors.headingColor}>
+                {t('subscription.title')}
+              </Heading>
 
-          {/* Subscription Section */}
-          <Box
-            bg={isDark ? colors.contentBgColor : 'white'}
-            p={8}
-            borderRadius="lg"
-            boxShadow={elementStyles.boxShadowLg}
-            borderWidth="1px"
-            borderColor={isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}
-            backdropFilter="blur(10px)"
-          >
-            <Heading as="h3" size="md" mb={6} color={colors.headingColor}>
-              {t('subscription.title')}
-            </Heading>
-
-            {isLoadingSubscription ? (
-              <Flex justify="center" py={4}>
-                <Text>{t('subscription.loadingSubscription')}</Text>
-              </Flex>
-            ) : (
-              <>
-                <Field.Root width="100%" mb={6}>
-                  <Field.Label color={colors.textColor} fontWeight="medium">
-                    {t('subscription.status')}
-                  </Field.Label>
-                  <Input
-                    value={getSubscriptionStatusText(subscription?.status)}
-                    readOnly
-                    bg={colors.inputBg}
-                    borderColor={colors.inputBorderColor}
-                    p={2}
-                    _focus={{
-                      borderColor: colors.inputFocusBorderColor,
-                      boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                    }}
-                  />
-                </Field.Root>
-
-                {subscription?.status === SubscriptionStatus.ACTIVE && (
+              {isLoadingSubscription ? (
+                <Flex justify="center" py={4}>
+                  <Text>{t('subscription.loadingSubscription')}</Text>
+                </Flex>
+              ) : (
+                <>
                   <Field.Root width="100%" mb={6}>
                     <Field.Label color={colors.textColor} fontWeight="medium">
-                      {t('subscription.currentPeriodEnds')}
+                      {t('subscription.status')}
                     </Field.Label>
                     <Input
-                      value={formatDate(subscription.currentPeriodEnd)}
+                      value={getSubscriptionStatusText(subscription?.status)}
                       readOnly
                       bg={colors.inputBg}
                       borderColor={colors.inputBorderColor}
@@ -382,268 +352,298 @@ export default function ProfilePage() {
                       }}
                     />
                   </Field.Root>
-                )}
 
-                {subscription?.status === SubscriptionStatus.CANCELED && (
-                  <Field.Root width="100%" mb={6}>
-                    <Field.Label color={colors.textColor} fontWeight="medium">
-                      {t('subscription.accessUntil')}
-                    </Field.Label>
-                    <Input
-                      value={formatDate(subscription.currentPeriodEnd)}
-                      readOnly
-                      bg={colors.inputBg}
-                      borderColor={colors.inputBorderColor}
-                      p={2}
-                      _focus={{
-                        borderColor: colors.inputFocusBorderColor,
-                        boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                      }}
-                    />
-                  </Field.Root>
-                )}
+                  {subscription?.status === SubscriptionStatus.ACTIVE && (
+                    <Field.Root width="100%" mb={6}>
+                      <Field.Label color={colors.textColor} fontWeight="medium">
+                        {t('subscription.currentPeriodEnds')}
+                      </Field.Label>
+                      <Input
+                        value={formatDate(subscription.currentPeriodEnd)}
+                        readOnly
+                        bg={colors.inputBg}
+                        borderColor={colors.inputBorderColor}
+                        p={2}
+                        _focus={{
+                          borderColor: colors.inputFocusBorderColor,
+                          boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
+                        }}
+                      />
+                    </Field.Root>
+                  )}
 
-                <Box width="100%" mt={8}>
-                  <Flex justify="center" flexDir="column" gap={3}>
-                    {subscription?.status === SubscriptionStatus.FREE ? (
-                      <>
-                        <Button
-                          onClick={handleUpgradeSubscription}
-                          disabled={isLoadingSubscription}
-                          variant="primary"
-                          width="full"
-                        >
-                          {isLoadingSubscription ? t('loading') : t('subscription.upgradeButton')}
-                        </Button>
-                        <Button
-                          onClick={() => dialogService.openDialog('pricing', { source: 'profile' })}
-                          variant="outline"
-                          width="full"
-                        >
-                          {t('subscription.viewPricingButton')}
-                        </Button>
-                      </>
-                    ) : (
-                      <>
-                        <Button
-                          onClick={handleManageSubscription}
-                          disabled={isLoadingSubscription}
-                          variant={
-                            subscription?.status === SubscriptionStatus.ACTIVE
-                              ? 'primary'
-                              : 'outline'
-                          }
-                          colorScheme={
-                            subscription?.status === SubscriptionStatus.ACTIVE ? undefined : 'green'
-                          }
-                          width={['full', 'auto']}
-                        >
-                          {isLoadingSubscription
-                            ? t('loading')
-                            : subscription?.status === SubscriptionStatus.ACTIVE
-                              ? t('subscription.manageButton')
-                              : t('subscription.reactivateButton')}
-                        </Button>
-                      </>
-                    )}
-                  </Flex>
-                </Box>
-              </>
-            )}
-          </Box>
+                  {subscription?.status === SubscriptionStatus.CANCELED && (
+                    <Field.Root width="100%" mb={6}>
+                      <Field.Label color={colors.textColor} fontWeight="medium">
+                        {t('subscription.accessUntil')}
+                      </Field.Label>
+                      <Input
+                        value={formatDate(subscription.currentPeriodEnd)}
+                        readOnly
+                        bg={colors.inputBg}
+                        borderColor={colors.inputBorderColor}
+                        p={2}
+                        _focus={{
+                          borderColor: colors.inputFocusBorderColor,
+                          boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
+                        }}
+                      />
+                    </Field.Root>
+                  )}
 
-          <Box height="1px" bg="gray.200" my={4} />
+                  <Box width="100%" mt={8}>
+                    <Flex justify="center" flexDir="column" gap={3}>
+                      {subscription?.status === SubscriptionStatus.FREE ? (
+                        <>
+                          <Button
+                            onClick={handleUpgradeSubscription}
+                            disabled={isLoadingSubscription}
+                            variant="primary"
+                            width="full"
+                          >
+                            {isLoadingSubscription ? t('loading') : t('subscription.upgradeButton')}
+                          </Button>
+                          <Button
+                            onClick={() =>
+                              dialogService.openDialog('pricing', { source: 'profile' })
+                            }
+                            variant="outline"
+                            width="full"
+                          >
+                            {t('subscription.viewPricingButton')}
+                          </Button>
+                        </>
+                      ) : (
+                        <>
+                          <Button
+                            onClick={handleManageSubscription}
+                            disabled={isLoadingSubscription}
+                            variant={
+                              subscription?.status === SubscriptionStatus.ACTIVE
+                                ? 'primary'
+                                : 'outline'
+                            }
+                            colorScheme={
+                              subscription?.status === SubscriptionStatus.ACTIVE
+                                ? undefined
+                                : 'green'
+                            }
+                            width={['full', 'auto']}
+                          >
+                            {isLoadingSubscription
+                              ? t('loading')
+                              : subscription?.status === SubscriptionStatus.ACTIVE
+                                ? t('subscription.manageButton')
+                                : t('subscription.reactivateButton')}
+                          </Button>
+                        </>
+                      )}
+                    </Flex>
+                  </Box>
+                </>
+              )}
+            </Box>
 
-          <Box
-            bg={isDark ? colors.contentBgColor : 'white'}
-            p={8}
-            borderRadius="lg"
-            boxShadow={elementStyles.boxShadowLg}
-            borderWidth="1px"
-            borderColor={isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}
-            backdropFilter="blur(10px)"
-          >
-            {/* Email display */}
-            <Field.Root width="100%" mb={6}>
-              <Field.Label color={colors.textColor} fontWeight="medium">
-                {t('emailLabel')}
-              </Field.Label>
-              <Input
-                value={user.email || ''}
-                readOnly
-                bg={colors.inputBg}
-                borderColor={colors.inputBorderColor}
-                p={2}
-                _focus={{
-                  borderColor: colors.inputFocusBorderColor,
-                  boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                }}
-              />
-            </Field.Root>
+            <Box height="1px" bg="gray.200" my={4} />
 
             <Box
-              borderBottomWidth="1px"
-              borderColor={isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}
-              my={6}
-            />
+              bg={colors.contentBgColor}
+              p={8}
+              borderRadius="xl"
+              boxShadow={elementStyles.boxShadowXl}
+              width="100%"
+              position="relative"
+              borderTop="4px solid"
+              borderColor={colors.accentColor}
+            >
+              {/* Email display */}
+              <Field.Root width="100%" mb={6}>
+                <Field.Label color={colors.textColor} fontWeight="medium">
+                  {t('emailLabel')}
+                </Field.Label>
+                <Input
+                  value={user.email || ''}
+                  readOnly
+                  bg={colors.inputBg}
+                  borderColor={colors.inputBorderColor}
+                  p={2}
+                  _focus={{
+                    borderColor: colors.inputFocusBorderColor,
+                    boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
+                  }}
+                />
+              </Field.Root>
 
-            {/* Password change section */}
-            <Heading as="h3" size="md" mb={4} color={colors.headingColor}>
-              {t('passwordSection')}
-            </Heading>
-
-            <Text mb={4} fontSize="sm" color={isDark ? 'gray.400' : 'gray.600'}>
-              {t('passwordInfo')}
-            </Text>
-
-            {errorMessage && (
               <Box
-                p={3}
-                bg={isDark ? 'rgba(254, 178, 178, 0.2)' : 'red.100'}
-                color={isDark ? 'red.200' : 'red.800'}
-                mb={4}
-                borderRadius="md"
-              >
-                {errorMessage}
-              </Box>
-            )}
+                borderBottomWidth="1px"
+                borderColor={isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}
+                my={6}
+              />
 
-            {success && (
-              <Box
-                p={3}
-                bg={isDark ? 'rgba(47, 133, 90, 0.2)' : 'green.100'}
-                color={isDark ? 'green.200' : 'green.800'}
-                mb={4}
-                borderRadius="md"
-              >
-                {t('successMessage')}
-              </Box>
-            )}
+              {/* Password change section */}
+              <Heading as="h3" size="md" mb={4} color={colors.headingColor}>
+                {t('passwordSection')}
+              </Heading>
 
-            <form onSubmit={handleUpdatePassword}>
-              <VStack
-                gap={4}
-                opacity={isGoogleUser ? 0.6 : 1}
-                pointerEvents={isGoogleUser ? 'none' : 'auto'}
-              >
-                <Field.Root width="100%">
-                  <Field.Label color={colors.textColor} fontWeight="medium">
-                    {t('currentPasswordLabel')}
-                  </Field.Label>
-                  <Input
-                    type="password"
-                    value={currentPassword}
-                    onChange={e => setCurrentPassword(e.target.value)}
-                    placeholder={t('currentPasswordPlaceholder')}
-                    bg={colors.inputBg}
-                    borderColor={colors.inputBorderColor}
-                    p={2}
-                    _focus={{
-                      borderColor: colors.inputFocusBorderColor,
-                      boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                    }}
-                    _hover={{
-                      bg: colors.textareaHoverBg,
-                    }}
-                  />
-                </Field.Root>
+              <Text mb={4} fontSize="sm" color={isDark ? 'gray.400' : 'gray.600'}>
+                {t('passwordInfo')}
+              </Text>
 
-                <Field.Root width="100%">
-                  <Field.Label color={colors.textColor} fontWeight="medium">
-                    {t('newPasswordLabel')}
-                  </Field.Label>
-                  <Input
-                    type="password"
-                    value={newPassword}
-                    onChange={e => setNewPassword(e.target.value)}
-                    placeholder={t('newPasswordPlaceholder')}
-                    bg={colors.inputBg}
-                    borderColor={colors.inputBorderColor}
-                    p={2}
-                    _focus={{
-                      borderColor: colors.inputFocusBorderColor,
-                      boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                    }}
-                    _hover={{
-                      bg: colors.textareaHoverBg,
-                    }}
-                  />
-                  <Text fontSize="xs" color={isDark ? 'gray.400' : 'gray.600'} mt={1}>
-                    {tRegister('passwordRequirements')}
-                  </Text>
-                </Field.Root>
-
-                <Field.Root width="100%">
-                  <Field.Label color={colors.textColor} fontWeight="medium">
-                    {t('confirmPasswordLabel')}
-                  </Field.Label>
-                  <Input
-                    type="password"
-                    value={confirmPassword}
-                    onChange={e => setConfirmPassword(e.target.value)}
-                    placeholder={t('confirmPasswordPlaceholder')}
-                    bg={colors.inputBg}
-                    borderColor={colors.inputBorderColor}
-                    p={2}
-                    _focus={{
-                      borderColor: colors.inputFocusBorderColor,
-                      boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                    }}
-                    _hover={{
-                      bg: colors.textareaHoverBg,
-                    }}
-                  />
-                </Field.Root>
-
-                <Button type="submit" variant="primary" width="full" mt={4} disabled={isSubmitting}>
-                  {isSubmitting ? t('updatingButton') : t('updateButton')}
-                </Button>
-              </VStack>
-            </form>
-
-            <Box textAlign="center" mt={6}>
-              <VStack gap={4} width="100%">
-                <Link href="/editor" passHref legacyBehavior>
-                  <Button variant="ghost" color={colors.accentColor} w="full">
-                    {t('backToEditor')}
-                  </Button>
-                </Link>
-
-                {/* Account Actions */}
+              {errorMessage && (
                 <Box
-                  borderTopWidth="1px"
-                  borderColor={isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}
-                  pt={6}
-                  width="100%"
+                  p={3}
+                  bg={isDark ? 'rgba(254, 178, 178, 0.2)' : 'red.100'}
+                  color={isDark ? 'red.200' : 'red.800'}
+                  mb={4}
+                  borderRadius="md"
                 >
-                  <Heading as="h3" size="md" mb={4} color={colors.headingColor}>
-                    {t('accountActions')}
-                  </Heading>
-
-                  <VStack gap={3} width="100%">
-                    <Button
-                      variant="outline"
-                      colorScheme="blue"
-                      width="full"
-                      onClick={handleLogout}
-                    >
-                      {t('logout')}
-                    </Button>
-
-                    <Button
-                      colorPalette="red"
-                      width="full"
-                      onClick={() => setIsDeleteDialogOpen(true)}
-                    >
-                      {t('deleteAccount')}
-                    </Button>
-                  </VStack>
+                  {errorMessage}
                 </Box>
-              </VStack>
+              )}
+
+              {success && (
+                <Box
+                  p={3}
+                  bg={isDark ? 'rgba(47, 133, 90, 0.2)' : 'green.100'}
+                  color={isDark ? 'green.200' : 'green.800'}
+                  mb={4}
+                  borderRadius="md"
+                >
+                  {t('successMessage')}
+                </Box>
+              )}
+
+              <form onSubmit={handleUpdatePassword}>
+                <VStack
+                  gap={4}
+                  opacity={isGoogleUser ? 0.6 : 1}
+                  pointerEvents={isGoogleUser ? 'none' : 'auto'}
+                >
+                  <Field.Root width="100%">
+                    <Field.Label color={colors.textColor} fontWeight="medium">
+                      {t('currentPasswordLabel')}
+                    </Field.Label>
+                    <Input
+                      type="password"
+                      value={currentPassword}
+                      onChange={e => setCurrentPassword(e.target.value)}
+                      placeholder={t('currentPasswordPlaceholder')}
+                      bg={colors.inputBg}
+                      borderColor={colors.inputBorderColor}
+                      p={2}
+                      _focus={{
+                        borderColor: colors.inputFocusBorderColor,
+                        boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
+                      }}
+                      _hover={{
+                        bg: colors.textareaHoverBg,
+                      }}
+                    />
+                  </Field.Root>
+
+                  <Field.Root width="100%">
+                    <Field.Label color={colors.textColor} fontWeight="medium">
+                      {t('newPasswordLabel')}
+                    </Field.Label>
+                    <Input
+                      type="password"
+                      value={newPassword}
+                      onChange={e => setNewPassword(e.target.value)}
+                      placeholder={t('newPasswordPlaceholder')}
+                      bg={colors.inputBg}
+                      borderColor={colors.inputBorderColor}
+                      p={2}
+                      _focus={{
+                        borderColor: colors.inputFocusBorderColor,
+                        boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
+                      }}
+                      _hover={{
+                        bg: colors.textareaHoverBg,
+                      }}
+                    />
+                    <Text fontSize="xs" color={isDark ? 'gray.400' : 'gray.600'} mt={1}>
+                      {tRegister('passwordRequirements')}
+                    </Text>
+                  </Field.Root>
+
+                  <Field.Root width="100%">
+                    <Field.Label color={colors.textColor} fontWeight="medium">
+                      {t('confirmPasswordLabel')}
+                    </Field.Label>
+                    <Input
+                      type="password"
+                      value={confirmPassword}
+                      onChange={e => setConfirmPassword(e.target.value)}
+                      placeholder={t('confirmPasswordPlaceholder')}
+                      bg={colors.inputBg}
+                      borderColor={colors.inputBorderColor}
+                      p={2}
+                      _focus={{
+                        borderColor: colors.inputFocusBorderColor,
+                        boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
+                      }}
+                      _hover={{
+                        bg: colors.textareaHoverBg,
+                      }}
+                    />
+                  </Field.Root>
+
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    width="full"
+                    mt={4}
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? t('updatingButton') : t('updateButton')}
+                  </Button>
+                </VStack>
+              </form>
+
+              <Box textAlign="center" mt={6}>
+                <VStack gap={4} width="100%">
+                  <Link href="/editor" passHref legacyBehavior>
+                    <Button variant="ghost" color={colors.accentColor} w="full">
+                      {t('backToEditor')}
+                    </Button>
+                  </Link>
+
+                  {/* Account Actions */}
+                  <Box
+                    borderTopWidth="1px"
+                    borderColor={isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}
+                    pt={6}
+                    width="100%"
+                  >
+                    <Heading as="h3" size="md" mb={4} color={colors.headingColor}>
+                      {t('accountActions')}
+                    </Heading>
+
+                    <VStack gap={3} width="100%">
+                      <Button
+                        variant="outline"
+                        colorScheme="blue"
+                        width="full"
+                        onClick={handleLogout}
+                      >
+                        {t('logout')}
+                      </Button>
+
+                      <Button
+                        colorPalette="red"
+                        width="full"
+                        onClick={() => setIsDeleteDialogOpen(true)}
+                      >
+                        {t('deleteAccount')}
+                      </Button>
+                    </VStack>
+                  </Box>
+                </VStack>
+              </Box>
             </Box>
-          </Box>
-        </VStack>
-      </Container>
+          </VStack>
+        </Box>
+      </ContentContainer>
 
       {/* Delete Account Confirmation Dialog */}
       <Dialog.Root
