@@ -369,6 +369,8 @@
         "canceled": "Peruutettu",
         "pastDue": "Erääntynyt",
         "unpaid": "Maksamaton",
+        "cancelingAtPeriodEnd": "Peruutetaan jakson lopussa",
+        "canceledMessage": "Tilauksesi pysyy aktiivisena nykyisen laskutusjakson loppuun asti.",
         "currentPeriodEnds": "Nykyinen jakso päättyy:",
         "accessUntil": "Käyttöoikeus päättyy:",
         "upgradeButton": "Päivitä Premiumiin",

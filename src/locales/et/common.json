@@ -331,6 +331,8 @@
         "canceled": "Tühistatud",
         "pastDue": "Maksetähtaeg ületatud",
         "unpaid": "Tasumata",
+        "cancelingAtPeriodEnd": "Tühistub perioodi lõpus",
+        "canceledMessage": "Sinu tellimus jääb aktiivseks kuni praeguse arveldusperioodi lõpuni.",
         "currentPeriodEnds": "Praegune periood lõpeb:",
         "accessUntil": "Juurdepääs kuni:",
         "upgradeButton": "Täienda Premium-kasutajaks",

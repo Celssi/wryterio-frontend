@@ -1,5 +1,4 @@
-import { db } from '@/services/firebase';
-import { doc, getDoc } from 'firebase/firestore';
+import { adminDb } from '@/lib/firebase-admin';
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 
@@ -17,14 +16,14 @@ export async function POST(req: NextRequest) {
     }
 
     // Get the customer ID from Firestore
-    const userRef = doc(db, 'users', userId, 'subscription', 'current');
-    const userDoc = await getDoc(userRef);
+    const userRef = adminDb.collection('users').doc(userId);
+    const userDoc = await userRef.get();
 
-    if (!userDoc.exists()) {
-      return NextResponse.json({ error: 'User subscription not found' }, { status: 404 });
+    if (!userDoc.exists) {
+      return NextResponse.json({ error: 'User not found' }, { status: 404 });
     }
 
-    const customerId = userDoc.data().customerId;
+    const customerId = userDoc.data()?.customerId;
 
     if (!customerId) {
       return NextResponse.json({ error: 'Customer ID not found' }, { status: 404 });

@@ -331,6 +331,8 @@
         "canceled": "Anulowana",
         "pastDue": "Zaległa płatność",
         "unpaid": "Nieopłacona",
+        "cancelingAtPeriodEnd": "Anulowanie na koniec okresu",
+        "canceledMessage": "Twoja subskrypcja pozostanie aktywna do końca bieżącego okresu rozliczeniowego.",
         "currentPeriodEnds": "Aktualny okres kończy się:",
         "accessUntil": "Dostęp do:",
         "upgradeButton": "Przejdź na Premium",

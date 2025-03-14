@@ -1,6 +1,5 @@
 import { SubscriptionStatus } from '@/models';
-import { db } from '@/services/firebase';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { adminDb } from '@/lib/firebase-admin';
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 
@@ -71,49 +70,60 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
     // Get subscription details from Stripe
     const subscription = await stripe.subscriptions.retrieve(subscriptionId);
 
+    // Create update data with only defined values
+    const updateData: Record<string, any> = {
+      subscriptionStatus: SubscriptionStatus.ACTIVE,
+      subscriptionUpdatedAt: Date.now(),
+    };
+
+    // Only add fields that are defined
+    if (customerId) {
+      updateData.customerId = customerId;
+    }
+
+    if (subscriptionId) {
+      updateData.subscriptionId = subscriptionId;
+    }
+
+    if (subscription.current_period_end) {
+      updateData.subscriptionCurrentPeriodEnd = subscription.current_period_end;
+    }
+
+    if (subscription.cancel_at_period_end !== undefined) {
+      updateData.subscriptionCancelAtPeriodEnd = subscription.cancel_at_period_end;
+    }
+
     // Update user subscription in Firestore
-    const userRef = doc(db, 'users', userId, 'subscription', 'current');
-    await setDoc(
-      userRef,
-      {
-        userId,
-        customerId,
-        subscriptionId,
-        status: SubscriptionStatus.ACTIVE,
-        currentPeriodEnd: subscription.current_period_end,
-        cancelAtPeriodEnd: subscription.cancel_at_period_end,
-        updatedAt: Date.now(),
-      },
-      { merge: true }
-    );
+    const userRef = adminDb.collection('users').doc(userId);
+    await userRef.set(updateData, { merge: true });
   } catch (error) {
     console.error('Error updating subscription after checkout:', error);
   }
 }
 
 async function getUserId(subscription: Stripe.Subscription): Promise<string | undefined> {
-  // Find the user by customer ID
-  const customerId = subscription.customer as string;
-
-  // Query Firestore to find the user with this customer ID
-  const usersRef = doc(db, 'users');
-  const snapshot = await getDoc(usersRef);
-
-  if (!snapshot.exists()) {
-    console.error('No users found');
-    return;
+  try {
+    // Find the user by customer ID
+    const customerId = subscription.customer as string;
+    
+    // Query for users where customerId equals the subscription customer ID
+    const querySnapshot = await adminDb
+      .collection('users')
+      .where('customerId', '==', customerId)
+      .limit(1)
+      .get();
+    
+    if (querySnapshot.empty) {
+      console.error('No user found with customer ID:', customerId);
+      return undefined;
+    }
+    
+    // Return the first matching user's ID
+    return querySnapshot.docs[0].id;
+  } catch (error) {
+    console.error('Error finding user by customer ID:', error);
+    return undefined;
   }
-
-  // Find the user with the matching customer ID
-  const users = snapshot.data();
-  const userId = Object.keys(users).find(key => users[key].subscription?.customerId === customerId);
-
-  if (!userId) {
-    console.error('No user found with customer ID:', customerId);
-    return;
-  }
-
-  return userId;
 }
 
 /**
@@ -140,19 +150,28 @@ async function handleSubscriptionUpdated(subscription: Stripe.Subscription) {
       status = SubscriptionStatus.UNPAID;
     }
 
+    // Create update data with only defined values
+    const updateData: Record<string, any> = {
+      subscriptionStatus: status,
+      subscriptionUpdatedAt: Date.now(),
+    };
+
+    // Only add fields that are defined
+    if (subscription.id) {
+      updateData.subscriptionId = subscription.id;
+    }
+
+    if (subscription.current_period_end) {
+      updateData.subscriptionCurrentPeriodEnd = subscription.current_period_end;
+    }
+
+    if (subscription.cancel_at_period_end !== undefined) {
+      updateData.subscriptionCancelAtPeriodEnd = subscription.cancel_at_period_end;
+    }
+
     // Update user subscription in Firestore
-    const userRef = doc(db, 'users', userId, 'subscription', 'current');
-    await setDoc(
-      userRef,
-      {
-        subscriptionId: subscription.id,
-        status,
-        currentPeriodEnd: subscription.current_period_end,
-        cancelAtPeriodEnd: subscription.cancel_at_period_end,
-        updatedAt: Date.now(),
-      },
-      { merge: true }
-    );
+    const userRef = adminDb.collection('users').doc(userId);
+    await userRef.set(updateData, { merge: true });
   } catch (error) {
     console.error('Error updating subscription:', error);
   }
@@ -170,18 +189,19 @@ async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
       return;
     }
 
+    // Create update data with only defined values
+    const updateData: Record<string, any> = {
+      subscriptionStatus: SubscriptionStatus.FREE,
+      subscriptionUpdatedAt: Date.now(),
+    };
+
+    // Include these fields with explicit null/false values
+    updateData.subscriptionCancelAtPeriodEnd = false;
+    updateData.subscriptionCurrentPeriodEnd = null;
+
     // Update user subscription in Firestore
-    const userRef = doc(db, 'users', userId, 'subscription', 'current');
-    await setDoc(
-      userRef,
-      {
-        status: SubscriptionStatus.FREE,
-        cancelAtPeriodEnd: false,
-        currentPeriodEnd: null,
-        updatedAt: Date.now(),
-      },
-      { merge: true }
-    );
+    const userRef = adminDb.collection('users').doc(userId);
+    await userRef.set(updateData, { merge: true });
   } catch (error) {
     console.error('Error handling subscription deletion:', error);
   }

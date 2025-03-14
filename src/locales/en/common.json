@@ -368,6 +368,8 @@
         "canceled": "Canceled",
         "pastDue": "Past Due",
         "unpaid": "Unpaid",
+        "cancelingAtPeriodEnd": "Canceling at period end",
+        "canceledMessage": "Your subscription will remain active until the end of the current billing period.",
         "currentPeriodEnds": "Current Period Ends:",
         "accessUntil": "Access Until:",
         "upgradeButton": "Upgrade to Premium",

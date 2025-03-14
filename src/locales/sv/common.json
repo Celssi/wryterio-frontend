@@ -368,6 +368,8 @@
         "canceled": "Avbruten",
         "pastDue": "Förfallen",
         "unpaid": "Obetald",
+        "cancelingAtPeriodEnd": "Avslutas vid periodens slut",
+        "canceledMessage": "Din prenumeration förblir aktiv till slutet av den nuvarande faktureringsperioden.",
         "currentPeriodEnds": "Nuvarande period slutar:",
         "accessUntil": "Tillgång till:",
         "upgradeButton": "Uppgradera till Premium",

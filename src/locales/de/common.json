@@ -368,6 +368,8 @@
         "canceled": "Gekündigt",
         "pastDue": "Überfällig",
         "unpaid": "Unbezahlt",
+        "cancelingAtPeriodEnd": "Wird am Ende der Periode gekündigt",
+        "canceledMessage": "Ihr Abonnement bleibt bis zum Ende der aktuellen Abrechnungsperiode aktiv.",
         "currentPeriodEnds": "Aktuelle Periode endet:",
         "accessUntil": "Zugang bis:",
         "upgradeButton": "Auf Premium upgraden",

@@ -13,11 +13,22 @@ export class SubscriptionService {
    */
   async getUserSubscription(userId: string): Promise<UserSubscription> {
     try {
-      const subscriptionRef = doc(db, 'users', userId, 'subscription', 'current');
-      const subscriptionDoc = await getDoc(subscriptionRef);
+      const userRef = doc(db, 'users', userId);
+      const userDoc = await getDoc(userRef);
 
-      if (subscriptionDoc.exists()) {
-        return subscriptionDoc.data() as UserSubscription;
+      if (userDoc.exists() && userDoc.data().subscriptionStatus) {
+        // Map the user document fields to UserSubscription interface
+        const userData = userDoc.data();
+        return {
+          userId,
+          subscriptionId: userData.subscriptionId,
+          customerId: userData.customerId,
+          status: userData.subscriptionStatus,
+          currentPeriodEnd: userData.subscriptionCurrentPeriodEnd,
+          cancelAtPeriodEnd: userData.subscriptionCancelAtPeriodEnd,
+          createdAt: userData.createdAt || Date.now(),
+          updatedAt: userData.subscriptionUpdatedAt || Date.now(),
+        } as UserSubscription;
       } else {
         // Create and return default free subscription if none exists
         const defaultSubscription: UserSubscription = {
@@ -42,11 +53,32 @@ export class SubscriptionService {
    */
   async saveUserSubscription(subscription: UserSubscription): Promise<void> {
     try {
-      const subscriptionRef = doc(db, 'users', subscription.userId, 'subscription', 'current');
-      await setDoc(subscriptionRef, {
-        ...subscription,
-        updatedAt: Date.now(),
-      });
+      const userRef = doc(db, 'users', subscription.userId);
+      
+      // Create an object with only defined values to avoid Firestore errors
+      const updateData: Record<string, any> = {
+        subscriptionStatus: subscription.status,
+        subscriptionUpdatedAt: Date.now(),
+      };
+      
+      // Only add fields if they are defined
+      if (subscription.subscriptionId !== undefined) {
+        updateData.subscriptionId = subscription.subscriptionId;
+      }
+      
+      if (subscription.customerId !== undefined) {
+        updateData.customerId = subscription.customerId;
+      }
+      
+      if (subscription.currentPeriodEnd !== undefined) {
+        updateData.subscriptionCurrentPeriodEnd = subscription.currentPeriodEnd;
+      }
+      
+      if (subscription.cancelAtPeriodEnd !== undefined) {
+        updateData.subscriptionCancelAtPeriodEnd = subscription.cancelAtPeriodEnd;
+      }
+      
+      await setDoc(userRef, updateData, { merge: true });
     } catch (error) {
       const errorDetails = errorService.formatDatabaseError(error, 'save user subscription');
       errorService.handleError(errorDetails);

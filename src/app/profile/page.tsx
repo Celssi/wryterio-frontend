@@ -6,7 +6,7 @@ import { SettingsButtons } from '@/components/ui/buttons/SettingsButtons';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/useToast';
-import { SubscriptionStatus } from '@/models';
+import { SubscriptionStatus, UserSubscription } from '@/models';
 import { dialogService, subscriptionService } from '@/services';
 import {
   Box,
@@ -35,10 +35,7 @@ export default function ProfilePage() {
   const [deletePassword, setDeletePassword] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [subscription, setSubscription] = useState<{
-    status: SubscriptionStatus;
-    currentPeriodEnd?: number;
-  } | null>(null);
+  const [subscription, setSubscription] = useState<UserSubscription | null>(null);
   const [isLoadingSubscription, setIsLoadingSubscription] = useState(false);
   const { user, updatePassword, logout, deleteAccount, error, clearError, loading } = useAuth();
   const router = useRouter();
@@ -148,8 +145,20 @@ export default function ProfilePage() {
   };
 
   // Get subscription status text
-  const getSubscriptionStatusText = (status?: SubscriptionStatus) => {
-    switch (status) {
+  const getSubscriptionStatusText = (subscription?: UserSubscription | null) => {
+    if (!subscription) return t('subscription.freePlan');
+
+    // Check if subscription is cancelled but still active until period end
+    if (subscription.status === SubscriptionStatus.ACTIVE && subscription.cancelAtPeriodEnd) {
+      try {
+        return t('subscription.cancelingAtPeriodEnd');
+      } catch (error) {
+        // Fallback if translation is missing
+        return `${t('subscription.active')} (${t('subscription.canceled')})`;
+      }
+    }
+
+    switch (subscription.status) {
       case SubscriptionStatus.ACTIVE:
         return t('subscription.active');
       case SubscriptionStatus.CANCELED:
@@ -341,7 +350,7 @@ export default function ProfilePage() {
                       {t('subscription.status')}
                     </Field.Label>
                     <Input
-                      value={getSubscriptionStatusText(subscription?.status)}
+                      value={getSubscriptionStatusText(subscription || undefined)}
                       readOnly
                       bg={colors.inputBg}
                       borderColor={colors.inputBorderColor}
@@ -372,7 +381,7 @@ export default function ProfilePage() {
                     </Field.Root>
                   )}
 
-                  {subscription?.status === SubscriptionStatus.CANCELED && (
+                  {subscription?.status === SubscriptionStatus.ACTIVE && subscription?.cancelAtPeriodEnd && (
                     <Field.Root width="100%" mb={6}>
                       <Field.Label color={colors.textColor} fontWeight="medium">
                         {t('subscription.accessUntil')}
@@ -388,6 +397,16 @@ export default function ProfilePage() {
                           boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
                         }}
                       />
+                      <Field.HelperText color="yellow.500">
+                        {(() => {
+                          try {
+                            return t('subscription.canceledMessage');
+                          } catch (error) {
+                            // Fallback if translation is missing
+                            return "Your subscription will remain active until the end of the current billing period.";
+                          }
+                        })()}
+                      </Field.HelperText>
                     </Field.Root>
                   )}
 
@@ -419,12 +438,12 @@ export default function ProfilePage() {
                             onClick={handleManageSubscription}
                             disabled={isLoadingSubscription}
                             variant={
-                              subscription?.status === SubscriptionStatus.ACTIVE
+                              subscription?.status === SubscriptionStatus.ACTIVE && !subscription?.cancelAtPeriodEnd
                                 ? 'primary'
                                 : 'outline'
                             }
                             colorScheme={
-                              subscription?.status === SubscriptionStatus.ACTIVE
+                              subscription?.status === SubscriptionStatus.ACTIVE && !subscription?.cancelAtPeriodEnd
                                 ? undefined
                                 : 'green'
                             }
@@ -432,7 +451,7 @@ export default function ProfilePage() {
                           >
                             {isLoadingSubscription
                               ? t('loading')
-                              : subscription?.status === SubscriptionStatus.ACTIVE
+                              : subscription?.status === SubscriptionStatus.ACTIVE && !subscription?.cancelAtPeriodEnd
                                 ? t('subscription.manageButton')
                                 : t('subscription.reactivateButton')}
                           </Button>

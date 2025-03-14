@@ -1,6 +1,5 @@
 import { SubscriptionStatus } from '@/models';
-import { db } from '@/services/firebase';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { adminDb } from '@/lib/firebase-admin';
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 
@@ -18,9 +17,9 @@ export async function POST(req: NextRequest) {
     }
 
     // Check if user already has a customer ID
-    const userRef = doc(db, 'users', userId, 'subscription', 'current');
-    const userDoc = await getDoc(userRef);
-    let customerId = userDoc.exists() ? userDoc.data().customerId : null;
+    const userRef = adminDb.collection('users').doc(userId);
+    const userDoc = await userRef.get();
+    let customerId = userDoc.exists ? userDoc.data()?.customerId : null;
 
     // If no customer ID exists, create a new customer
     if (!customerId) {
@@ -31,18 +30,19 @@ export async function POST(req: NextRequest) {
       });
       customerId = customer.id;
 
-      // Save the customer ID to Firestore
-      await setDoc(
-        userRef,
-        {
-          userId,
-          customerId,
-          status: SubscriptionStatus.FREE,
-          createdAt: Date.now(),
-          updatedAt: Date.now(),
-        },
-        { merge: true }
-      );
+      // Create update data with only defined values
+      const updateData: Record<string, any> = {
+        subscriptionStatus: SubscriptionStatus.FREE,
+        subscriptionUpdatedAt: Date.now(),
+      };
+
+      // Only add the customer ID if it's defined
+      if (customerId) {
+        updateData.customerId = customerId;
+      }
+
+      // Save the customer ID directly to the user document
+      await userRef.set(updateData, { merge: true });
     }
 
     // Create a checkout session
@@ -66,6 +66,25 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ url: session.url });
   } catch (error) {
     console.error('Error creating checkout session:', error);
+    
+    // More detailed error logging
+    if (error instanceof Stripe.errors.StripeError) {
+      console.error('Stripe-specific error:', {
+        type: error.type,
+        code: error.code,
+        message: error.message
+      });
+    }
+    
+    // Check if environment variables are set
+    if (!process.env.NEXT_PUBLIC_STRIPE_SECRET_KEY) {
+      console.error('Missing Stripe secret key environment variable');
+    }
+    
+    if (!process.env.NEXT_PUBLIC_STRIPE_PRICE_ID) {
+      console.error('Missing Stripe price ID environment variable');
+    }
+    
     return NextResponse.json({ error: 'Failed to create checkout session' }, { status: 500 });
   }
 }

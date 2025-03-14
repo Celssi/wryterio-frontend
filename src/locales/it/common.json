@@ -331,6 +331,8 @@
         "canceled": "Annullato",
         "pastDue": "Scaduto",
         "unpaid": "Non pagato",
+        "cancelingAtPeriodEnd": "In annullamento al termine del periodo",
+        "canceledMessage": "Il tuo abbonamento rimarrà attivo fino alla fine del periodo di fatturazione corrente.",
         "currentPeriodEnds": "Il periodo attuale termina:",
         "accessUntil": "Accesso fino a:",
         "upgradeButton": "Passa a Premium",
