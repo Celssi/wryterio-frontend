@@ -71,7 +71,7 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
     const subscription = await stripe.subscriptions.retrieve(subscriptionId);
 
     // Create update data with only defined values
-    const updateData: Record<string, any> = {
+    const updateData: Record<string, string | number | boolean | null> = {
       subscriptionStatus: SubscriptionStatus.ACTIVE,
       subscriptionUpdatedAt: Date.now(),
     };
@@ -151,7 +151,7 @@ async function handleSubscriptionUpdated(subscription: Stripe.Subscription) {
     }
 
     // Create update data with only defined values
-    const updateData: Record<string, any> = {
+    const updateData: Record<string, string | number | boolean | null> = {
       subscriptionStatus: status,
       subscriptionUpdatedAt: Date.now(),
     };
@@ -190,7 +190,7 @@ async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
     }
 
     // Create update data with only defined values
-    const updateData: Record<string, any> = {
+    const updateData: Record<string, string | number | boolean | null> = {
       subscriptionStatus: SubscriptionStatus.FREE,
       subscriptionUpdatedAt: Date.now(),
     };

@@ -56,7 +56,7 @@ export class SubscriptionService {
       const userRef = doc(db, 'users', subscription.userId);
       
       // Create an object with only defined values to avoid Firestore errors
-      const updateData: Record<string, any> = {
+      const updateData: Record<string, string | number | boolean | null> = {
         subscriptionStatus: subscription.status,
         subscriptionUpdatedAt: Date.now(),
       };

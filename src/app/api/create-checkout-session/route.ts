@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
       customerId = customer.id;
 
       // Create update data with only defined values
-      const updateData: Record<string, any> = {
+      const updateData: Record<string, string | number | boolean | null> = {
         subscriptionStatus: SubscriptionStatus.FREE,
         subscriptionUpdatedAt: Date.now(),
       };

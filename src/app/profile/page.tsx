@@ -152,7 +152,7 @@ export default function ProfilePage() {
     if (subscription.status === SubscriptionStatus.ACTIVE && subscription.cancelAtPeriodEnd) {
       try {
         return t('subscription.cancelingAtPeriodEnd');
-      } catch (error) {
+      } catch {
         // Fallback if translation is missing
         return `${t('subscription.active')} (${t('subscription.canceled')})`;
       }
@@ -401,7 +401,7 @@ export default function ProfilePage() {
                         {(() => {
                           try {
                             return t('subscription.canceledMessage');
-                          } catch (error) {
+                          } catch {
                             // Fallback if translation is missing
                             return "Your subscription will remain active until the end of the current billing period.";
                           }
