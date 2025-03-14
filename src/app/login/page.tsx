@@ -7,7 +7,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Box, Container, Field, Flex, Heading, Input, Text, VStack } from '@chakra-ui/react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { FormEvent, useEffect, useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 
@@ -17,17 +17,24 @@ export default function LoginPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { user, login, googleLogin, error, clearError } = useAuth();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const isAccountDeletion = searchParams.get('action') === 'delete';
   const { colorMode } = useColorMode();
   const { colors, elementStyles } = useThemeValues();
   const isDark = colorMode === 'dark';
   const t = useTranslations('auth.login');
 
-  // Redirect if already logged in
+  // Redirect if already logged in (but not if re-authenticating for account deletion)
   useEffect(() => {
     if (user) {
-      router.push('/editor');
+      if (isAccountDeletion) {
+        // If user successfully logged in for account deletion, redirect to profile
+        router.push('/profile?continue_delete=true');
+      } else {
+        router.push('/editor');
+      }
     }
-  }, [user, router]);
+  }, [user, router, isAccountDeletion]);
 
   // Show error message if there's an authentication error
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -87,10 +94,12 @@ export default function LoginPage() {
               bgGradient={colors.titleGradient}
               bgClip="text"
             >
-              {t('title')}
+              {isAccountDeletion ? 'Re-authenticate to Delete Account' : t('title')}
             </Heading>
             <Text mt={4} color={colors.textColor}>
-              {t('subtitle')}
+              {isAccountDeletion
+                ? 'For security reasons, you need to sign in again before deleting your account'
+                : t('subtitle')}
             </Text>
           </Box>
 
@@ -103,6 +112,20 @@ export default function LoginPage() {
             borderColor={isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}
             backdropFilter="blur(10px)"
           >
+            {isAccountDeletion && (
+              <Box
+                p={3}
+                bg={isDark ? 'rgba(254, 215, 215, 0.2)' : 'red.50'}
+                color={isDark ? 'red.200' : 'red.800'}
+                mb={4}
+                borderRadius="md"
+                borderLeftWidth="4px"
+                borderLeftColor={isDark ? 'red.500' : 'red.500'}
+              >
+                Your session has expired. Sign in again to complete the account deletion process.
+              </Box>
+            )}
+
             {errorMessage && (
               <Box
                 p={3}
@@ -163,8 +186,19 @@ export default function LoginPage() {
                   />
                 </Field.Root>
 
-                <Button type="submit" variant="primary" width="full" mt={4} disabled={isSubmitting}>
-                  {isSubmitting ? t('loggingInButton') : t('loginButton')}
+                <Button
+                  type="submit"
+                  variant="primary"
+                  width="full"
+                  mt={4}
+                  disabled={isSubmitting}
+                  colorScheme={isAccountDeletion ? 'red' : undefined}
+                >
+                  {isSubmitting
+                    ? t('loggingInButton')
+                    : isAccountDeletion
+                      ? 'Sign in to Continue'
+                      : t('loginButton')}
                 </Button>
               </VStack>
             </form>
@@ -183,22 +217,35 @@ export default function LoginPage() {
                 width="full"
                 variant="secondary"
                 disabled={isSubmitting}
+                colorScheme={isAccountDeletion ? 'red' : undefined}
               >
                 <Flex align="center" gap={2} justify="center">
                   <FcGoogle size={20} />
-                  <Text>{isSubmitting ? t('googleConnectingButton') : t('googleButton')}</Text>
+                  <Text>
+                    {isSubmitting
+                      ? t('googleConnectingButton')
+                      : isAccountDeletion
+                        ? 'Continue with Google'
+                        : t('googleButton')}
+                  </Text>
                 </Flex>
               </Button>
             </Box>
 
-            <Text mt={4} textAlign="center" color={colors.textColor}>
-              {t('noAccountText')}{' '}
-              <Link href="/register" passHref>
-                <Box as="span" color={colors.accentColor} _hover={{ textDecoration: 'underline' }}>
-                  {t('registerLink')}
-                </Box>
-              </Link>
-            </Text>
+            {!isAccountDeletion && (
+              <Text mt={4} textAlign="center" color={colors.textColor}>
+                {t('noAccountText')}{' '}
+                <Link href="/register" passHref>
+                  <Box
+                    as="span"
+                    color={colors.accentColor}
+                    _hover={{ textDecoration: 'underline' }}
+                  >
+                    {t('registerLink')}
+                  </Box>
+                </Link>
+              </Text>
+            )}
           </Box>
         </VStack>
       </Container>

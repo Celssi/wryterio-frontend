@@ -110,16 +110,53 @@ export const deleteUserAccount = async (user: User, password: string) => {
   try {
     // For Google-authenticated users, no password is needed
     if (user.providerData[0]?.providerId === 'google.com') {
-      // Delete user data from Firestore
-      await deleteUserDataFromFirestore(user.uid);
-      // Delete the user account
-      await firebaseDeleteUser(user);
-      return true;
+      try {
+        // Cancel user's Stripe subscription
+        await cancelUserSubscription(user.uid);
+
+        // Delete user data from Firestore
+        await deleteUserDataFromFirestore(user.uid);
+
+        // Delete the user account
+        await firebaseDeleteUser(user);
+        return true;
+      } catch (error: any) {
+        // Check if error is due to expired credentials
+        if (
+          error.code === 'auth/requires-recent-login' ||
+          (error.message && error.message.includes('CREDENTIAL_TOO_OLD_LOGIN_AGAIN'))
+        ) {
+          // Re-authenticate with Google
+          const result = await signInWithPopup(auth, googleProvider);
+
+          // Try deletion again with fresh credentials
+          await cancelUserSubscription(user.uid);
+          await deleteUserDataFromFirestore(user.uid);
+          await firebaseDeleteUser(result.user);
+          return true;
+        }
+        throw error;
+      }
     }
 
-    // Re-authenticate user before deletion
-    const credential = EmailAuthProvider.credential(user.email!, password);
-    await reauthenticateWithCredential(user, credential);
+    // For email/password users
+    try {
+      // Re-authenticate user before deletion
+      const credential = EmailAuthProvider.credential(user.email!, password);
+      await reauthenticateWithCredential(user, credential);
+    } catch (error: any) {
+      // Handle credential errors separately
+      if (error.code === 'auth/wrong-password') {
+        throw new Error('Incorrect password. Please try again.');
+      } else if (error.code === 'auth/too-many-requests') {
+        throw new Error('Too many unsuccessful attempts. Please try again later.');
+      } else {
+        throw error;
+      }
+    }
+
+    // Cancel user's Stripe subscription
+    await cancelUserSubscription(user.uid);
 
     // Delete user data from Firestore
     await deleteUserDataFromFirestore(user.uid);
@@ -129,6 +166,28 @@ export const deleteUserAccount = async (user: User, password: string) => {
     return true;
   } catch (error) {
     throw error;
+  }
+};
+
+/**
+ * Cancel a user's subscription when they delete their account
+ */
+const cancelUserSubscription = async (userId: string) => {
+  try {
+    const response = await fetch('/api/cancel-subscription', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ userId }),
+    });
+
+    if (!response.ok) {
+      console.error('Failed to cancel subscription:', await response.text());
+    }
+  } catch (error) {
+    // Log error but don't block account deletion
+    console.error('Error cancelling subscription:', error);
   }
 };
 

@@ -23,7 +23,7 @@ import {
 import { AlertTriangle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import React, { FormEvent, useEffect, useState } from 'react';
 
 export default function ProfilePage() {
@@ -39,6 +39,8 @@ export default function ProfilePage() {
   const [isLoadingSubscription, setIsLoadingSubscription] = useState(false);
   const { user, updatePassword, logout, deleteAccount, error, clearError, loading } = useAuth();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const shouldContinueDelete = searchParams.get('continue_delete') === 'true';
   const { colorMode } = useColorMode();
   const { colors, elementStyles } = useThemeValues();
   const isDark = colorMode === 'dark';
@@ -46,6 +48,19 @@ export default function ProfilePage() {
   const tRegister = useTranslations('auth.register');
   const toast = useToast();
   const isGoogleUser = user?.providerData[0]?.providerId === 'google.com';
+
+  // Open delete dialog when redirected from login with continue_delete parameter
+  useEffect(() => {
+    if (shouldContinueDelete && user) {
+      setIsDeleteDialogOpen(true);
+
+      // Show toast to inform user they can now delete their account
+      toast.success('Re-authentication successful', 'You can now delete your account');
+
+      // Use replace to remove the continue_delete parameter from URL
+      router.replace('/profile');
+    }
+  }, [shouldContinueDelete, user, toast, router]);
 
   // Redirect if not logged in
   useEffect(() => {
@@ -272,16 +287,60 @@ export default function ProfilePage() {
         localStorage.setItem('cookie-consent', cookieConsent);
       }
 
-      const deleted = await deleteAccount(isGoogleUser ? undefined : deletePassword);
+      // Even if account deletion fails, we try to cancel subscription via the API directly
+      try {
+        if (user) {
+          // Make a direct call to the cancel-subscription API as a fallback
+          const response = await fetch('/api/cancel-subscription', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ userId: user.uid }),
+          });
 
-      if (deleted) {
-        toast.success(t('accountDeleted'), '');
-        setIsDeleteDialogOpen(false);
-        // No need to navigate as deleteAccount already does that
+          if (!response.ok) {
+            console.error('Failed to cancel subscription:', await response.text());
+          }
+        }
+      } catch (error) {
+        console.error('Error directly cancelling subscription:', error);
       }
-    } catch (error) {
-      console.error(error);
-      toast.error(t('errors.deleteFailed'), '');
+
+      try {
+        const deleted = await deleteAccount(isGoogleUser ? undefined : deletePassword);
+
+        if (deleted) {
+          toast.success(t('accountDeleted'), '');
+          setIsDeleteDialogOpen(false);
+          // No need to navigate as deleteAccount already does that
+        }
+      } catch (error: any) {
+        console.error(error);
+
+        // Check for credential too old error
+        const errorMessage = error?.message || '';
+        if (
+          isGoogleUser &&
+          (errorMessage.includes('CREDENTIAL_TOO_OLD_LOGIN_AGAIN') ||
+            errorMessage.includes('requires-recent-login'))
+        ) {
+          toast.error('Session expired', 'Please sign in with Google again to delete your account');
+
+          // Close the delete dialog
+          setIsDeleteDialogOpen(false);
+
+          // Sign the user out so they can sign in fresh
+          try {
+            await logout();
+            router.push('/login?action=delete');
+          } catch (logoutError) {
+            console.error('Error during logout:', logoutError);
+          }
+        } else {
+          toast.error(t('errors.deleteFailed'), errorMessage || '');
+        }
+      }
     } finally {
       setIsDeleting(false);
     }
@@ -381,34 +440,35 @@ export default function ProfilePage() {
                     </Field.Root>
                   )}
 
-                  {subscription?.status === SubscriptionStatus.ACTIVE && subscription?.cancelAtPeriodEnd && (
-                    <Field.Root width="100%" mb={6}>
-                      <Field.Label color={colors.textColor} fontWeight="medium">
-                        {t('subscription.accessUntil')}
-                      </Field.Label>
-                      <Input
-                        value={formatDate(subscription.currentPeriodEnd)}
-                        readOnly
-                        bg={colors.inputBg}
-                        borderColor={colors.inputBorderColor}
-                        p={2}
-                        _focus={{
-                          borderColor: colors.inputFocusBorderColor,
-                          boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                        }}
-                      />
-                      <Field.HelperText color="yellow.500">
-                        {(() => {
-                          try {
-                            return t('subscription.canceledMessage');
-                          } catch {
-                            // Fallback if translation is missing
-                            return "Your subscription will remain active until the end of the current billing period.";
-                          }
-                        })()}
-                      </Field.HelperText>
-                    </Field.Root>
-                  )}
+                  {subscription?.status === SubscriptionStatus.ACTIVE &&
+                    subscription?.cancelAtPeriodEnd && (
+                      <Field.Root width="100%" mb={6}>
+                        <Field.Label color={colors.textColor} fontWeight="medium">
+                          {t('subscription.accessUntil')}
+                        </Field.Label>
+                        <Input
+                          value={formatDate(subscription.currentPeriodEnd)}
+                          readOnly
+                          bg={colors.inputBg}
+                          borderColor={colors.inputBorderColor}
+                          p={2}
+                          _focus={{
+                            borderColor: colors.inputFocusBorderColor,
+                            boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
+                          }}
+                        />
+                        <Field.HelperText color="yellow.500">
+                          {(() => {
+                            try {
+                              return t('subscription.canceledMessage');
+                            } catch {
+                              // Fallback if translation is missing
+                              return 'Your subscription will remain active until the end of the current billing period.';
+                            }
+                          })()}
+                        </Field.HelperText>
+                      </Field.Root>
+                    )}
 
                   <Box width="100%" mt={8}>
                     <Flex justify="center" flexDir="column" gap={3}>
@@ -438,12 +498,14 @@ export default function ProfilePage() {
                             onClick={handleManageSubscription}
                             disabled={isLoadingSubscription}
                             variant={
-                              subscription?.status === SubscriptionStatus.ACTIVE && !subscription?.cancelAtPeriodEnd
+                              subscription?.status === SubscriptionStatus.ACTIVE &&
+                              !subscription?.cancelAtPeriodEnd
                                 ? 'primary'
                                 : 'outline'
                             }
                             colorScheme={
-                              subscription?.status === SubscriptionStatus.ACTIVE && !subscription?.cancelAtPeriodEnd
+                              subscription?.status === SubscriptionStatus.ACTIVE &&
+                              !subscription?.cancelAtPeriodEnd
                                 ? undefined
                                 : 'green'
                             }
@@ -451,7 +513,8 @@ export default function ProfilePage() {
                           >
                             {isLoadingSubscription
                               ? t('loading')
-                              : subscription?.status === SubscriptionStatus.ACTIVE && !subscription?.cancelAtPeriodEnd
+                              : subscription?.status === SubscriptionStatus.ACTIVE &&
+                                  !subscription?.cancelAtPeriodEnd
                                 ? t('subscription.manageButton')
                                 : t('subscription.reactivateButton')}
                           </Button>
