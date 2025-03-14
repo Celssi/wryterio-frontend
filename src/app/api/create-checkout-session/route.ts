@@ -56,6 +56,7 @@ export async function POST(req: NextRequest) {
         },
       ],
       mode: 'subscription',
+      allow_promotion_codes: true,
       success_url: `${req.headers.get('origin')}/profile?checkout=success`,
       cancel_url: `${req.headers.get('origin')}/profile?checkout=canceled`,
       metadata: {
