@@ -14,7 +14,7 @@ import { useThemeValues } from '@/components/ui/providers/ColorMode';
 import { SectionHeading } from '@/components/ui/typography/SectionHeading';
 import { useAuth } from '@/contexts/AuthContext';
 import { SubscriptionStatus } from '@/models';
-import { subscriptionService } from '@/services';
+import { subscriptionService, toastService } from '@/services';
 
 export default function PricingPage() {
   const { user } = useAuth();
@@ -42,7 +42,7 @@ export default function PricingPage() {
 
   const handleSubscribe = async () => {
     if (!user) {
-      alert(t('loginRequired'));
+      toastService.showToast(t('auth.login'), t('loginRequired'), 'info');
       router.push('/login');
       return;
     }
@@ -56,7 +56,7 @@ export default function PricingPage() {
       }
     } catch (error) {
       console.error('Error creating checkout session:', error);
-      alert(t('errors.checkoutFailed'));
+      toastService.error(t('errors.title'), t('errors.checkoutFailed'));
     } finally {
       setIsLoading(false);
     }
@@ -74,7 +74,7 @@ export default function PricingPage() {
       }
     } catch (error) {
       console.error('Error creating portal session:', error);
-      alert(t('errors.portalFailed'));
+      toastService.error(t('errors.title'), t('errors.portalFailed'));
     } finally {
       setIsLoading(false);
     }

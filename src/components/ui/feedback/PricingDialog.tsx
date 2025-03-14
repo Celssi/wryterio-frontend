@@ -3,7 +3,7 @@
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useAuth } from '@/contexts/AuthContext';
 import { SubscriptionStatus } from '@/models';
-import { subscriptionService } from '@/services';
+import { subscriptionService, toastService } from '@/services';
 import { Box, Button, Dialog, Flex, Heading, Portal, Text } from '@chakra-ui/react';
 import { CheckIcon, CrownIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -61,7 +61,7 @@ export const PricingDialog = ({
       window.location.href = await subscriptionService.createCheckoutSession(user.uid);
     } catch (error) {
       console.error('Error creating checkout session:', error);
-      alert(t('errors.checkoutFailed'));
+      toastService.error(t('errors.title'), t('errors.checkoutFailed'));
     } finally {
       setIsLoading(false);
     }
@@ -78,7 +78,7 @@ export const PricingDialog = ({
       await subscriptionService.cancelSubscription(user.uid);
     } catch (error) {
       console.error('Error cancelling subscription:', error);
-      alert(t('errors.cancellationFailed'));
+      toastService.error(t('errors.title'), t('errors.cancellationFailed'));
       setIsLoading(false);
     }
   };
