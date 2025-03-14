@@ -27,6 +27,9 @@ const eslintConfig = [
       //     },
       //   },
       // ],
+
+      // Allow the use of the 'any' type in TypeScript
+      '@typescript-eslint/no-explicit-any': 'off',
     },
     plugins: {
       import: importPlugin,
