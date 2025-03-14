@@ -10,6 +10,7 @@ import { useRef } from 'react';
  */
 export interface PricingDialogData {
   limitType?: 'book' | 'chapter';
+  source?: 'profile' | 'limit';
 }
 
 /**
@@ -17,10 +18,11 @@ export interface PricingDialogData {
  * This connects the dialog service with the actual dialog component
  */
 export const PricingDialogManager = observer(() => {
+  // Create a ref for the cancel button
   const cancelButtonRef = useRef<HTMLButtonElement>(null);
 
   const isOpen = dialogService.isDialogOpen('pricing');
-  const dialogData = dialogService.getDialogData<PricingDialogData>('pricing');
+  const dialogData = dialogService.getDialogData<PricingDialogData>('pricing') || { source: 'limit' };
 
   // Handle closing the dialog
   const handleClose = () => {
@@ -33,6 +35,7 @@ export const PricingDialogManager = observer(() => {
       onClose={handleClose}
       cancelRef={cancelButtonRef}
       limitType={dialogData?.limitType}
+      source={dialogData?.source}
     />
   );
 });

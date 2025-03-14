@@ -298,10 +298,12 @@
   },
   "pricing": {
     "dialog": {
-      "titleBooks": "Przejdź na Premium, aby tworzyć więcej książek",
-      "titleChapters": "Przejdź na Premium, aby dodać więcej rozdziałów",
+      "titleBooks": "Przejdź na Premium",
+      "titleChapters": "Przejdź na Premium",
+      "titleProfile": "Przejdź na Premium",
       "messageBooks": "Osiągnąłeś maksymalną liczbę książek dozwoloną w darmowym planie.",
       "messageChapters": "Osiągnąłeś maksymalną liczbę rozdziałów dozwoloną w darmowym planie.",
+      "messageProfile": "Przejdź na nasz plan Premium, aby cieszyć się nieograniczoną liczbą książek i rozdziałów.",
       "maybeLater": "Może później",
       "upgradeNow": "Ulepsz teraz",
       "loading": "Ładowanie..."
@@ -315,9 +317,7 @@
       "premium": {
         "title": "Plan Premium",
         "unlimitedBooks": "Nieograniczona liczba książek",
-        "unlimitedChapters": "Nieograniczona liczba rozdziałów",
-        "advancedTools": "Zaawansowane narzędzia do pisania",
-        "earlyAccess": "Wczesny dostęp do funkcji"
+        "unlimitedChapters": "Nieograniczona liczba rozdziałów"
       },
       "perMonth": "/miesiąc",
       "recommended": "POLECANY"

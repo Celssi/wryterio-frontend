@@ -358,6 +358,24 @@
       "cancel": "Annuler",
       "confirmDelete": "Supprimer le compte",
       "accountDeleted": "Votre compte a été supprimé avec succès",
+      "subscription": {
+        "title": "Abonnement",
+        "status": "Statut :",
+        "planType": "Type de forfait",
+        "freePlan": "Forfait gratuit",
+        "premiumPlan": "Forfait Premium",
+        "active": "Actif",
+        "canceled": "Annulé",
+        "pastDue": "En retard",
+        "unpaid": "Impayé",
+        "currentPeriodEnds": "Période actuelle se termine le :",
+        "accessUntil": "Accès jusqu'au :",
+        "upgradeButton": "Passer à Premium",
+        "viewPricingButton": "Voir les détails de tarification",
+        "manageButton": "Gérer l'abonnement",
+        "reactivateButton": "Réactiver l'abonnement",
+        "loadingSubscription": "Chargement des informations d'abonnement..."
+      },
       "errors": {
         "allFieldsRequired": "Tous les champs sont obligatoires",
         "passwordsDoNotMatch": "Les nouveaux mots de passe ne correspondent pas",
@@ -376,10 +394,12 @@
   },
   "pricing": {
     "dialog": {
-      "titleBooks": "Passez à Premium pour créer plus de livres",
-      "titleChapters": "Passez à Premium pour ajouter plus de chapitres",
+      "titleBooks": "Passez à Premium",
+      "titleChapters": "Passez à Premium",
+      "titleProfile": "Passez à Premium",
       "messageBooks": "Vous avez atteint le nombre maximum de livres autorisés sur le plan gratuit.",
       "messageChapters": "Vous avez atteint le nombre maximum de chapitres autorisés sur le plan gratuit.",
+      "messageProfile": "Passez à notre plan Premium pour profiter de livres et chapitres illimités.",
       "maybeLater": "Peut-être plus tard",
       "upgradeNow": "Mettre à niveau maintenant",
       "loading": "Chargement..."
@@ -393,9 +413,7 @@
       "premium": {
         "title": "Plan Premium",
         "unlimitedBooks": "Livres illimités",
-        "unlimitedChapters": "Chapitres illimités",
-        "advancedTools": "Outils d'écriture avancés",
-        "earlyAccess": "Accès anticipé aux fonctionnalités"
+        "unlimitedChapters": "Chapitres illimités"
       },
       "perMonth": "/mois",
       "recommended": "RECOMMANDÉ"

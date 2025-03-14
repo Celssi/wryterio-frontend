@@ -357,7 +357,25 @@
       "enterPasswordToConfirm": "Por favor, introduce tu contraseña actual para confirmar la eliminación de la cuenta.",
       "cancel": "Cancelar",
       "confirmDelete": "Eliminar cuenta",
-      "accountDeleted": "Tu cuenta ha sido eliminada con éxito",
+      "accountDeleted": "Tu cuenta ha sido eliminada exitosamente",
+      "subscription": {
+        "title": "Suscripción",
+        "status": "Estado:",
+        "planType": "Tipo de plan",
+        "freePlan": "Plan gratuito",
+        "premiumPlan": "Plan Premium",
+        "active": "Activo",
+        "canceled": "Cancelado",
+        "pastDue": "Vencido",
+        "unpaid": "No pagado",
+        "currentPeriodEnds": "El período actual termina:",
+        "accessUntil": "Acceso hasta:",
+        "upgradeButton": "Actualizar a Premium",
+        "viewPricingButton": "Ver detalles de precios",
+        "manageButton": "Gestionar suscripción",
+        "reactivateButton": "Reactivar suscripción",
+        "loadingSubscription": "Cargando información de suscripción..."
+      },
       "errors": {
         "allFieldsRequired": "Todos los campos son obligatorios",
         "passwordsDoNotMatch": "Las nuevas contraseñas no coinciden",
@@ -376,10 +394,12 @@
   },
   "pricing": {
     "dialog": {
-      "titleBooks": "Actualiza a Premium para crear más libros",
-      "titleChapters": "Actualiza a Premium para añadir más capítulos",
+      "titleBooks": "Actualiza a Premium",
+      "titleChapters": "Actualiza a Premium",
+      "titleProfile": "Actualiza a Premium",
       "messageBooks": "Has alcanzado el número máximo de libros permitidos en el plan gratuito.",
       "messageChapters": "Has alcanzado el número máximo de capítulos permitidos en el plan gratuito.",
+      "messageProfile": "Actualiza a nuestro plan Premium para disfrutar de libros y capítulos ilimitados.",
       "maybeLater": "Quizás más tarde",
       "upgradeNow": "Actualizar ahora",
       "loading": "Cargando..."
@@ -393,9 +413,7 @@
       "premium": {
         "title": "Plan Premium",
         "unlimitedBooks": "Libros ilimitados",
-        "unlimitedChapters": "Capítulos ilimitados",
-        "advancedTools": "Herramientas de escritura avanzadas",
-        "earlyAccess": "Acceso anticipado a funcionalidades"
+        "unlimitedChapters": "Capítulos ilimitados"
       },
       "perMonth": "/mes",
       "recommended": "RECOMENDADO"

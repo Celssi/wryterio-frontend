@@ -359,6 +359,24 @@
       "cancel": "Peruuta",
       "confirmDelete": "Poista tili",
       "accountDeleted": "Tilisi on poistettu onnistuneesti",
+      "subscription": {
+        "title": "Tilaus",
+        "status": "Tila:",
+        "planType": "Suunnitelman tyyppi",
+        "freePlan": "Ilmainen versio",
+        "premiumPlan": "Premium-versio",
+        "active": "Aktiivinen",
+        "canceled": "Peruutettu",
+        "pastDue": "Erääntynyt",
+        "unpaid": "Maksamaton",
+        "currentPeriodEnds": "Nykyinen jakso päättyy:",
+        "accessUntil": "Käyttöoikeus päättyy:",
+        "upgradeButton": "Päivitä Premiumiin",
+        "viewPricingButton": "Katso hintatiedot",
+        "manageButton": "Hallitse tilausta",
+        "reactivateButton": "Aktivoi tilaus uudelleen",
+        "loadingSubscription": "Ladataan tilaustietoja..."
+      },
       "errors": {
         "allFieldsRequired": "Kaikki kentät ovat pakollisia",
         "passwordsDoNotMatch": "Uudet salasanat eivät täsmää",
@@ -395,10 +413,12 @@
   },
   "pricing": {
     "dialog": {
-      "titleBooks": "Päivitä Premiumiin luodaksesi lisää kirjoja",
-      "titleChapters": "Päivitä Premiumiin lisätäksesi lukuja",
+      "titleBooks": "Päivitä Premiumiin",
+      "titleChapters": "Päivitä Premiumiin",
+      "titleProfile": "Päivitä Premiumiin",
       "messageBooks": "Olet saavuttanut ilmaisen suunnitelman kirjojen enimmäismäärän.",
       "messageChapters": "Olet saavuttanut ilmaisen suunnitelman lukujen enimmäismäärän.",
+      "messageProfile": "Päivitä Premium-suunnitelmaan saadaksesi rajoittamattoman määrän kirjoja ja lukuja.",
       "maybeLater": "Ehkä myöhemmin",
       "upgradeNow": "Päivitä nyt",
       "loading": "Ladataan..."
@@ -412,9 +432,7 @@
       "premium": {
         "title": "Premium-suunnitelma",
         "unlimitedBooks": "Rajoittamaton määrä kirjoja",
-        "unlimitedChapters": "Rajoittamaton määrä lukuja",
-        "advancedTools": "Edistyneet kirjoitustyökalut",
-        "earlyAccess": "Ennakkopääsy ominaisuuksiin"
+        "unlimitedChapters": "Rajoittamaton määrä lukuja"
       },
       "perMonth": "/kuukausi",
       "recommended": "SUOSITELTU"

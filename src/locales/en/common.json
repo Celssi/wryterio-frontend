@@ -358,6 +358,24 @@
       "cancel": "Cancel",
       "confirmDelete": "Delete Account",
       "accountDeleted": "Your account has been successfully deleted",
+      "subscription": {
+        "title": "Subscription",
+        "status": "Status:",
+        "planType": "Plan Type",
+        "freePlan": "Free Plan",
+        "premiumPlan": "Premium Plan",
+        "active": "Active",
+        "canceled": "Canceled",
+        "pastDue": "Past Due",
+        "unpaid": "Unpaid",
+        "currentPeriodEnds": "Current Period Ends:",
+        "accessUntil": "Access Until:",
+        "upgradeButton": "Upgrade to Premium",
+        "viewPricingButton": "View Pricing Details",
+        "manageButton": "Manage Subscription",
+        "reactivateButton": "Reactivate Subscription",
+        "loadingSubscription": "Loading subscription information..."
+      },
       "errors": {
         "allFieldsRequired": "All fields are required",
         "passwordsDoNotMatch": "New passwords do not match",
@@ -376,10 +394,12 @@
   },
   "pricing": {
     "dialog": {
-      "titleBooks": "Upgrade to Premium to create more books",
-      "titleChapters": "Upgrade to Premium to add more chapters",
+      "titleBooks": "Upgrade to Premium",
+      "titleChapters": "Upgrade to Premium",
+      "titleProfile": "Upgrade to Premium",
       "messageBooks": "You have reached the maximum number of books allowed on the free plan.",
       "messageChapters": "You have reached the maximum number of chapters allowed on the free plan.",
+      "messageProfile": "Upgrade to our Premium plan to enjoy unlimited books and chapters.",
       "maybeLater": "Maybe Later",
       "upgradeNow": "Upgrade Now",
       "loading": "Loading..."
@@ -393,9 +413,7 @@
       "premium": {
         "title": "Premium Plan",
         "unlimitedBooks": "Unlimited books",
-        "unlimitedChapters": "Unlimited chapters",
-        "advancedTools": "Advanced writing tools",
-        "earlyAccess": "Early access to features"
+        "unlimitedChapters": "Unlimited chapters"
       },
       "perMonth": "/month",
       "recommended": "RECOMMENDED"

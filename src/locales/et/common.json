@@ -298,8 +298,8 @@
   },
   "pricing": {
     "dialog": {
-      "titleBooks": "Täienda Premium-kasutajaks, et luua rohkem raamatuid",
-      "titleChapters": "Täienda Premium-kasutajaks, et lisada rohkem peatükke",
+      "titleBooks": "Täienda Premium-kasutajaks",
+      "titleChapters": "Täienda Premium-kasutajaks",
       "messageBooks": "Oled jõudnud tasuta plaani maksimaalse raamatute arvuni.",
       "messageChapters": "Oled jõudnud tasuta plaani maksimaalse peatükkide arvuni.",
       "maybeLater": "Võib-olla hiljem",
@@ -313,14 +313,12 @@
         "threeChapters": "3 peatükki raamatu kohta"
       },
       "premium": {
-        "title": "Premium plaan",
+        "title": "Premium-plaan",
         "unlimitedBooks": "Piiramatu arv raamatuid",
-        "unlimitedChapters": "Piiramatu arv peatükke",
-        "advancedTools": "Täiustatud kirjutamistööriistad",
-        "earlyAccess": "Varajane juurdepääs funktsioonidele"
+        "unlimitedChapters": "Piiramatu arv peatükke"
       },
       "perMonth": "/kuu",
-      "recommended": "SOOVITATAV"
+      "recommended": "SOOVITATUD"
     },
     "errors": {
       "checkoutFailed": "Maksmisseansi loomine ebaõnnestus",

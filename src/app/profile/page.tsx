@@ -8,7 +8,6 @@ import { useToast } from '@/hooks/useToast';
 import { SubscriptionStatus } from '@/models';
 import { dialogService, subscriptionService } from '@/services';
 import {
-  Badge,
   Box,
   Container,
   Dialog,
@@ -147,35 +146,20 @@ export default function ProfilePage() {
     return new Date(timestamp * 1000).toLocaleDateString();
   };
 
-  // Get subscription badge color
-  const getSubscriptionBadgeColor = (status?: SubscriptionStatus) => {
-    switch (status) {
-      case SubscriptionStatus.ACTIVE:
-        return 'green';
-      case SubscriptionStatus.CANCELED:
-        return 'orange';
-      case SubscriptionStatus.PAST_DUE:
-      case SubscriptionStatus.UNPAID:
-        return 'red';
-      default:
-        return 'gray';
-    }
-  };
-
   // Get subscription status text
   const getSubscriptionStatusText = (status?: SubscriptionStatus) => {
     switch (status) {
       case SubscriptionStatus.ACTIVE:
-        return 'Active';
+        return t('subscription.active');
       case SubscriptionStatus.CANCELED:
-        return 'Canceled';
+        return t('subscription.canceled');
       case SubscriptionStatus.PAST_DUE:
-        return 'Past Due';
+        return t('subscription.pastDue');
       case SubscriptionStatus.UNPAID:
-        return 'Unpaid';
+        return t('subscription.unpaid');
       case SubscriptionStatus.FREE:
       default:
-        return 'Free Plan';
+        return t('subscription.freePlan');
     }
   };
 
@@ -345,71 +329,125 @@ export default function ProfilePage() {
           </Box>
 
           {/* Subscription Section */}
-          <Box p={6} borderWidth="1px" borderRadius="lg" bg={isDark ? 'gray.700' : 'white'}>
-            <Heading as="h2" size="md" mb={4}>
-              Subscription
+          <Box
+            bg={isDark ? colors.contentBgColor : 'white'}
+            p={8}
+            borderRadius="lg"
+            boxShadow={elementStyles.boxShadowLg}
+            borderWidth="1px"
+            borderColor={isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}
+            backdropFilter="blur(10px)"
+          >
+            <Heading as="h3" size="md" mb={6} color={colors.headingColor}>
+              {t('subscription.title')}
             </Heading>
 
             {isLoadingSubscription ? (
-              <Text>Loading subscription information...</Text>
+              <Flex justify="center" py={4}>
+                <Text>{t('subscription.loadingSubscription')}</Text>
+              </Flex>
             ) : (
               <>
-                <Flex justify="space-between" align="center" mb={4}>
-                  <Text fontWeight="bold">Status:</Text>
-                  <Badge colorScheme={getSubscriptionBadgeColor(subscription?.status)}>
-                    {getSubscriptionStatusText(subscription?.status)}
-                  </Badge>
-                </Flex>
+                <Field.Root width="100%" mb={6}>
+                  <Field.Label color={colors.textColor} fontWeight="medium">
+                    {t('subscription.status')}
+                  </Field.Label>
+                  <Input
+                    value={getSubscriptionStatusText(subscription?.status)}
+                    readOnly
+                    bg={colors.inputBg}
+                    borderColor={colors.inputBorderColor}
+                    p={2}
+                    _focus={{
+                      borderColor: colors.inputFocusBorderColor,
+                      boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
+                    }}
+                  />
+                </Field.Root>
 
                 {subscription?.status === SubscriptionStatus.ACTIVE && (
-                  <Flex justify="space-between" align="center" mb={4}>
-                    <Text fontWeight="bold">Current Period Ends:</Text>
-                    <Text>{formatDate(subscription.currentPeriodEnd)}</Text>
-                  </Flex>
+                  <Field.Root width="100%" mb={6}>
+                    <Field.Label color={colors.textColor} fontWeight="medium">
+                      {t('subscription.currentPeriodEnds')}
+                    </Field.Label>
+                    <Input
+                      value={formatDate(subscription.currentPeriodEnd)}
+                      readOnly
+                      bg={colors.inputBg}
+                      borderColor={colors.inputBorderColor}
+                      p={2}
+                      _focus={{
+                        borderColor: colors.inputFocusBorderColor,
+                        boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
+                      }}
+                    />
+                  </Field.Root>
                 )}
 
                 {subscription?.status === SubscriptionStatus.CANCELED && (
-                  <Flex justify="space-between" align="center" mb={4}>
-                    <Text fontWeight="bold">Access Until:</Text>
-                    <Text>{formatDate(subscription.currentPeriodEnd)}</Text>
-                  </Flex>
+                  <Field.Root width="100%" mb={6}>
+                    <Field.Label color={colors.textColor} fontWeight="medium">
+                      {t('subscription.accessUntil')}
+                    </Field.Label>
+                    <Input
+                      value={formatDate(subscription.currentPeriodEnd)}
+                      readOnly
+                      bg={colors.inputBg}
+                      borderColor={colors.inputBorderColor}
+                      p={2}
+                      _focus={{
+                        borderColor: colors.inputFocusBorderColor,
+                        boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
+                      }}
+                    />
+                  </Field.Root>
                 )}
 
-                <Flex justify="center" mt={4}>
-                  {subscription?.status === SubscriptionStatus.FREE ? (
-                    <Flex gap={3}>
-                      <Button
-                        onClick={handleUpgradeSubscription}
-                        disabled={isLoadingSubscription}
-                        colorScheme="blue"
-                      >
-                        {isLoadingSubscription ? 'Loading...' : 'Upgrade to Premium'}
-                      </Button>
-                      <Button onClick={() => dialogService.openDialog('pricing')} variant="outline">
-                        View Pricing Details
-                      </Button>
-                    </Flex>
-                  ) : (
-                    <Flex gap={3}>
-                      <Button
-                        onClick={handleManageSubscription}
-                        disabled={isLoadingSubscription}
-                        colorScheme={
-                          subscription?.status === SubscriptionStatus.ACTIVE ? 'blue' : 'green'
-                        }
-                      >
-                        {isLoadingSubscription
-                          ? 'Loading...'
-                          : subscription?.status === SubscriptionStatus.ACTIVE
-                            ? 'Manage Subscription'
-                            : 'Reactivate Subscription'}
-                      </Button>
-                      <Button onClick={() => dialogService.openDialog('pricing')} variant="outline">
-                        View Pricing Details
-                      </Button>
-                    </Flex>
-                  )}
-                </Flex>
+                <Box width="100%" mt={8}>
+                  <Flex justify="center" flexDir="column" gap={3}>
+                    {subscription?.status === SubscriptionStatus.FREE ? (
+                      <>
+                        <Button
+                          onClick={handleUpgradeSubscription}
+                          disabled={isLoadingSubscription}
+                          variant="primary"
+                          width="full"
+                        >
+                          {isLoadingSubscription ? t('loading') : t('subscription.upgradeButton')}
+                        </Button>
+                        <Button
+                          onClick={() => dialogService.openDialog('pricing', { source: 'profile' })}
+                          variant="outline"
+                          width="full"
+                        >
+                          {t('subscription.viewPricingButton')}
+                        </Button>
+                      </>
+                    ) : (
+                      <>
+                        <Button
+                          onClick={handleManageSubscription}
+                          disabled={isLoadingSubscription}
+                          variant={
+                            subscription?.status === SubscriptionStatus.ACTIVE
+                              ? 'primary'
+                              : 'outline'
+                          }
+                          colorScheme={
+                            subscription?.status === SubscriptionStatus.ACTIVE ? undefined : 'green'
+                          }
+                          width={['full', 'auto']}
+                        >
+                          {isLoadingSubscription
+                            ? t('loading')
+                            : subscription?.status === SubscriptionStatus.ACTIVE
+                              ? t('subscription.manageButton')
+                              : t('subscription.reactivateButton')}
+                        </Button>
+                      </>
+                    )}
+                  </Flex>
+                </Box>
               </>
             )}
           </Box>

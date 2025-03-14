@@ -5,19 +5,26 @@ import { useAuth } from '@/contexts/AuthContext';
 import { SubscriptionStatus } from '@/models';
 import { subscriptionService } from '@/services';
 import { Box, Button, Dialog, Flex, Heading, Portal, Text } from '@chakra-ui/react';
-import { CheckIcon, CrownIcon, XIcon } from 'lucide-react';
+import { CheckIcon, CrownIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState, RefObject } from 'react';
+import { RefObject, useEffect, useState } from 'react';
 
 export interface PricingDialogProps {
   isOpen: boolean;
   onClose: () => void;
-  cancelRef: RefObject<HTMLButtonElement>;
+  cancelRef: RefObject<HTMLButtonElement | null>;
   limitType?: 'book' | 'chapter';
+  source?: 'profile' | 'limit';
 }
 
-export const PricingDialog = ({ isOpen, onClose, cancelRef, limitType }: PricingDialogProps) => {
+export const PricingDialog = ({
+  isOpen,
+  onClose,
+  cancelRef,
+  limitType,
+  source = 'limit',
+}: PricingDialogProps) => {
   const { elementStyles } = useThemeValues();
   const { colorMode } = useColorMode();
   const router = useRouter();
@@ -65,7 +72,7 @@ export const PricingDialog = ({ isOpen, onClose, cancelRef, limitType }: Pricing
       router.push('/login');
       return;
     }
-    
+
     setIsLoading(true);
     try {
       await subscriptionService.cancelSubscription(user.uid);
@@ -76,11 +83,18 @@ export const PricingDialog = ({ isOpen, onClose, cancelRef, limitType }: Pricing
     }
   };
 
-  // Generate title based on limit type
-  const title = limitType === 'book' ? t('dialog.titleBooks') : t('dialog.titleChapters');
+  // Generate title and message based on source and limit type
+  let title: string;
+  let message: string;
 
-  const message = limitType === 'book' ? t('dialog.messageBooks') : t('dialog.messageChapters');
-  
+  if (source === 'profile') {
+    title = t('dialog.titleProfile');
+    message = t('dialog.messageProfile');
+  } else {
+    title = limitType === 'book' ? t('dialog.titleBooks') : t('dialog.titleChapters');
+    message = limitType === 'book' ? t('dialog.messageBooks') : t('dialog.messageChapters');
+  }
+
   const isSubscribed = subscription?.status === SubscriptionStatus.ACTIVE;
 
   return (
@@ -192,28 +206,6 @@ export const PricingDialog = ({ isOpen, onClose, cancelRef, limitType }: Pricing
                             </Box>
                             <Text fontSize="sm">{t('plans.free.threeChapters')}</Text>
                           </Flex>
-                          <Flex align="center" mb={3}>
-                            <Box color="red.400">
-                              <XIcon size={16} style={{ marginRight: '10px' }} />
-                            </Box>
-                            <Text
-                              fontSize="sm"
-                              color={colorMode === 'dark' ? 'gray.400' : 'gray.500'}
-                            >
-                              {t('plans.premium.unlimitedBooks')}
-                            </Text>
-                          </Flex>
-                          <Flex align="center">
-                            <Box color="red.400">
-                              <XIcon size={16} style={{ marginRight: '10px' }} />
-                            </Box>
-                            <Text
-                              fontSize="sm"
-                              color={colorMode === 'dark' ? 'gray.400' : 'gray.500'}
-                            >
-                              {t('plans.premium.unlimitedChapters')}
-                            </Text>
-                          </Flex>
                         </Box>
                         {/* Show Change to Free button for subscribed users in the Free plan box */}
                         {isSubscribed && (
@@ -293,18 +285,6 @@ export const PricingDialog = ({ isOpen, onClose, cancelRef, limitType }: Pricing
                               <CheckIcon size={16} style={{ marginRight: '10px' }} />
                             </Box>
                             <Text fontSize="sm">{t('plans.premium.unlimitedChapters')}</Text>
-                          </Flex>
-                          <Flex align="center" mb={3}>
-                            <Box color="green.400">
-                              <CheckIcon size={16} style={{ marginRight: '10px' }} />
-                            </Box>
-                            <Text fontSize="sm">{t('plans.premium.advancedTools')}</Text>
-                          </Flex>
-                          <Flex align="center">
-                            <Box color="green.400">
-                              <CheckIcon size={16} style={{ marginRight: '10px' }} />
-                            </Box>
-                            <Text fontSize="sm">{t('plans.premium.earlyAccess')}</Text>
                           </Flex>
                         </Box>
                       </Box>

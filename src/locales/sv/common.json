@@ -358,6 +358,24 @@
       "cancel": "Avbryt",
       "confirmDelete": "Radera konto",
       "accountDeleted": "Ditt konto har raderats",
+      "subscription": {
+        "title": "Prenumeration",
+        "status": "Status:",
+        "planType": "Plantyp",
+        "freePlan": "Gratisplan",
+        "premiumPlan": "Premiumplan",
+        "active": "Aktiv",
+        "canceled": "Avbruten",
+        "pastDue": "Förfallen",
+        "unpaid": "Obetald",
+        "currentPeriodEnds": "Nuvarande period slutar:",
+        "accessUntil": "Tillgång till:",
+        "upgradeButton": "Uppgradera till Premium",
+        "viewPricingButton": "Visa prisinformation",
+        "manageButton": "Hantera prenumeration",
+        "reactivateButton": "Återaktivera prenumeration",
+        "loadingSubscription": "Laddar prenumerationsinformation..."
+      },
       "errors": {
         "allFieldsRequired": "Alla fält är obligatoriska",
         "passwordsDoNotMatch": "Nya lösenord matchar inte",
@@ -376,8 +394,8 @@
   },
   "pricing": {
     "dialog": {
-      "titleBooks": "Uppgradera till Premium för att skapa fler böcker",
-      "titleChapters": "Uppgradera till Premium för att lägga till fler kapitel",
+      "titleBooks": "Uppgradera till Premium",
+      "titleChapters": "Uppgradera till Premium",
       "messageBooks": "Du har nått det maximala antalet böcker som tillåts på gratisplanen.",
       "messageChapters": "Du har nått det maximala antalet kapitel som tillåts på gratisplanen.",
       "maybeLater": "Kanske senare",
@@ -393,9 +411,7 @@
       "premium": {
         "title": "Premiumplan",
         "unlimitedBooks": "Obegränsade böcker",
-        "unlimitedChapters": "Obegränsade kapitel",
-        "advancedTools": "Avancerade skrivverktyg",
-        "earlyAccess": "Tidig tillgång till funktioner"
+        "unlimitedChapters": "Obegränsade kapitel"
       },
       "perMonth": "/månad",
       "recommended": "REKOMMENDERAD"

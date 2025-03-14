@@ -298,8 +298,8 @@
   },
   "pricing": {
     "dialog": {
-      "titleBooks": "Passa a Premium per creare più libri",
-      "titleChapters": "Passa a Premium per aggiungere più capitoli",
+      "titleBooks": "Passa a Premium",
+      "titleChapters": "Passa a Premium",
       "messageBooks": "Hai raggiunto il numero massimo di libri consentiti nel piano gratuito.",
       "messageChapters": "Hai raggiunto il numero massimo di capitoli consentiti nel piano gratuito.",
       "maybeLater": "Forse più tardi",
@@ -315,9 +315,7 @@
       "premium": {
         "title": "Piano Premium",
         "unlimitedBooks": "Libri illimitati",
-        "unlimitedChapters": "Capitoli illimitati",
-        "advancedTools": "Strumenti di scrittura avanzati",
-        "earlyAccess": "Accesso anticipato alle funzionalità"
+        "unlimitedChapters": "Capitoli illimitati"
       },
       "perMonth": "/mese",
       "recommended": "CONSIGLIATO"

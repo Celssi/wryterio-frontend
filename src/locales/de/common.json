@@ -358,6 +358,24 @@
       "cancel": "Abbrechen",
       "confirmDelete": "Konto löschen",
       "accountDeleted": "Ihr Konto wurde erfolgreich gelöscht",
+      "subscription": {
+        "title": "Abonnement",
+        "status": "Status:",
+        "planType": "Plantyp",
+        "freePlan": "Kostenloser Plan",
+        "premiumPlan": "Premium-Plan",
+        "active": "Aktiv",
+        "canceled": "Gekündigt",
+        "pastDue": "Überfällig",
+        "unpaid": "Unbezahlt",
+        "currentPeriodEnds": "Aktuelle Periode endet:",
+        "accessUntil": "Zugang bis:",
+        "upgradeButton": "Auf Premium upgraden",
+        "viewPricingButton": "Preisdetails anzeigen",
+        "manageButton": "Abonnement verwalten",
+        "reactivateButton": "Abonnement reaktivieren",
+        "loadingSubscription": "Abonnementinformationen werden geladen..."
+      },
       "errors": {
         "allFieldsRequired": "Alle Felder sind erforderlich",
         "passwordsDoNotMatch": "Neue Passwörter stimmen nicht überein",
@@ -376,10 +394,12 @@
   },
   "pricing": {
     "dialog": {
-      "titleBooks": "Upgrade auf Premium, um mehr Bücher zu erstellen",
-      "titleChapters": "Upgrade auf Premium, um mehr Kapitel hinzuzufügen",
+      "titleBooks": "Upgrade auf Premium",
+      "titleChapters": "Upgrade auf Premium",
+      "titleProfile": "Upgrade auf Premium",
       "messageBooks": "Sie haben die maximale Anzahl von Büchern im kostenlosen Plan erreicht.",
       "messageChapters": "Sie haben die maximale Anzahl von Kapiteln im kostenlosen Plan erreicht.",
+      "messageProfile": "Upgraden Sie auf unseren Premium-Plan, um unbegrenzte Bücher und Kapitel zu genießen.",
       "maybeLater": "Vielleicht später",
       "upgradeNow": "Jetzt upgraden",
       "loading": "Lädt..."
@@ -393,9 +413,7 @@
       "premium": {
         "title": "Premium-Plan",
         "unlimitedBooks": "Unbegrenzte Bücher",
-        "unlimitedChapters": "Unbegrenzte Kapitel",
-        "advancedTools": "Erweiterte Schreibwerkzeuge",
-        "earlyAccess": "Frühzeitiger Zugang zu Funktionen"
+        "unlimitedChapters": "Unbegrenzte Kapitel"
       },
       "perMonth": "/Monat",
       "recommended": "EMPFOHLEN"

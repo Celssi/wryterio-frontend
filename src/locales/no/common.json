@@ -294,33 +294,26 @@
     },
     "messages": {
       "signedInAs": "Logget inn som"
-    }
-  },
-  "pricing": {
-    "dialog": {
-      "titleBooks": "Oppgrader til Premium for å lage flere bøker",
-      "titleChapters": "Oppgrader til Premium for å legge til flere kapitler",
-      "messageBooks": "Du har nådd maksimalt antall bøker som er tillatt i gratisplanen.",
-      "messageChapters": "Du har nådd maksimalt antall kapitler som er tillatt i gratisplanen.",
-      "maybeLater": "Kanskje senere",
-      "upgradeNow": "Oppgrader nå",
-      "loading": "Laster..."
     },
-    "plans": {
-      "free": {
-        "title": "Gratisplan",
-        "oneBook": "1 bok",
-        "threeChapters": "3 kapitler per bok"
-      },
-      "premium": {
-        "title": "Premiumplan",
-        "unlimitedBooks": "Ubegrensede bøker",
-        "unlimitedChapters": "Ubegrensede kapitler",
-        "advancedTools": "Avanserte skriveverktøy",
-        "earlyAccess": "Tidlig tilgang til funksjoner"
-      },
-      "perMonth": "/måned",
-      "recommended": "ANBEFALT"
+    "confirmDelete": "Slett konto",
+    "accountDeleted": "Kontoen din er slettet",
+    "subscription": {
+      "title": "Abonnement",
+      "status": "Status:",
+      "planType": "Plantype",
+      "freePlan": "Gratis plan",
+      "premiumPlan": "Premium-plan",
+      "active": "Aktiv",
+      "canceled": "Kansellert",
+      "pastDue": "Forfalt",
+      "unpaid": "Ubetalt",
+      "currentPeriodEnds": "Nåværende periode slutter:",
+      "accessUntil": "Tilgang til:",
+      "upgradeButton": "Oppgrader til Premium",
+      "viewPricingButton": "Se prisinformasjon",
+      "manageButton": "Administrer abonnement",
+      "reactivateButton": "Reaktiver abonnement",
+      "loadingSubscription": "Laster abonnementsinformasjon..."
     },
     "errors": {
       "checkoutFailed": "Kunne ikke opprette betalingsøkt",
@@ -362,6 +355,125 @@
           "answer": "Alle betalinger behandles sikkert gjennom Stripe, en PCI-kompatibel betalingsbehandler. Vi lagrer aldri kredittkortinformasjonen din på våre servere."
         }
       }
+    },
+    "login": {
+      "title": "Logg inn på Wryterio",
+      "subtitle": "Få tilgang til skriveprosjektene dine",
+      "emailLabel": "E-post",
+      "emailPlaceholder": "dinepost@example.com",
+      "passwordLabel": "Passord",
+      "passwordPlaceholder": "********",
+      "loginButton": "Logg inn",
+      "loggingInButton": "Logger inn...",
+      "orDivider": "ELLER",
+      "googleButton": "Fortsett med Google",
+      "googleConnectingButton": "Kobler til...",
+      "noAccountText": "Har du ikke en konto?",
+      "registerLink": "Registrer",
+      "loading": "Laster..."
+    },
+    "register": {
+      "title": "Opprett konto",
+      "subtitle": "Bli med i Wryterio for å begynne å skrive",
+      "emailLabel": "E-post",
+      "emailPlaceholder": "dinepost@example.com",
+      "passwordLabel": "Passord",
+      "passwordPlaceholder": "********",
+      "passwordRequirements": "Passordet må være minst 8 tegn og inkludere store bokstaver, små bokstaver, tall og spesialtegn.",
+      "confirmPasswordLabel": "Bekreft passord",
+      "confirmPasswordPlaceholder": "********",
+      "registerButton": "Opprett konto",
+      "registeringButton": "Oppretter konto...",
+      "orDivider": "ELLER",
+      "googleButton": "Fortsett med Google",
+      "googleConnectingButton": "Kobler til...",
+      "haveAccountText": "Har du allerede en konto?",
+      "loginLink": "Logg inn",
+      "loading": "Laster..."
+    },
+    "profile": {
+      "title": "Min profil",
+      "subtitle": "Se og administrer kontoinformasjonen din",
+      "emailLabel": "E-post",
+      "passwordSection": "Endre passord",
+      "passwordInfo": "Du kan endre passordet ditt her. Hvis du registrerte deg med Google, er passordadministrasjon ikke tilgjengelig.",
+      "currentPasswordLabel": "Nåværende passord",
+      "currentPasswordPlaceholder": "Skriv inn nåværende passord",
+      "newPasswordLabel": "Nytt passord",
+      "newPasswordPlaceholder": "Skriv inn nytt passord",
+      "confirmPasswordLabel": "Bekreft nytt passord",
+      "confirmPasswordPlaceholder": "Bekreft nytt passord",
+      "updateButton": "Oppdater passord",
+      "updatingButton": "Oppdaterer...",
+      "backToEditor": "Tilbake til editor",
+      "loading": "Laster...",
+      "successMessage": "Passord oppdatert",
+      "accountActions": "Kontohandlinger",
+      "logout": "Logg ut",
+      "deleteAccount": "Slett konto",
+      "deleteAccountConfirmation": "Slett konto",
+      "deleteAccountWarning": "Er du sikker på at du vil slette kontoen din? Denne handlingen kan ikke angres og alle dataene dine vil bli permanent fjernet.",
+      "enterPasswordToConfirm": "Vennligst skriv inn ditt nåværende passord for å bekrefte sletting av konto.",
+      "cancel": "Avbryt",
+      "confirmDelete": "Slett konto",
+      "accountDeleted": "Kontoen din er slettet",
+      "subscription": {
+        "title": "Abonnement",
+        "status": "Status:",
+        "planType": "Plantype",
+        "freePlan": "Gratis plan",
+        "premiumPlan": "Premium-plan",
+        "active": "Aktiv",
+        "canceled": "Kansellert",
+        "pastDue": "Forfalt",
+        "unpaid": "Ubetalt",
+        "currentPeriodEnds": "Nåværende periode slutter:",
+        "accessUntil": "Tilgang til:",
+        "upgradeButton": "Oppgrader til Premium",
+        "viewPricingButton": "Se prisinformasjon",
+        "manageButton": "Administrer abonnement",
+        "reactivateButton": "Reaktiver abonnement",
+        "loadingSubscription": "Laster abonnementsinformasjon..."
+      },
+      "errors": {
+        "allFieldsRequired": "Alle felt er obligatoriske",
+        "passwordsDoNotMatch": "Nye passord stemmer ikke overens",
+        "passwordTooShort": "Passordet må være minst 8 tegn langt",
+        "passwordRequiresUppercase": "Passordet må inneholde minst én stor bokstav",
+        "passwordRequiresLowercase": "Passordet må inneholde minst én liten bokstav",
+        "passwordRequiresNumber": "Passordet må inneholde minst ett tall",
+        "passwordRequiresSpecial": "Passordet må inneholde minst ett spesialtegn",
+        "authRequired": "Du må være innlogget for å se denne siden",
+        "wrongCurrentPassword": "Gjeldende passord er feil",
+        "googleAuth": "Du kan ikke endre passordet ditt fordi du er logget inn med Google",
+        "logoutFailed": "Kunne ikke logge ut",
+        "deleteFailed": "Kunne ikke slette konto"
+      }
+    }
+  },
+  "pricing": {
+    "dialog": {
+      "titleBooks": "Oppgrader til Premium",
+      "titleChapters": "Oppgrader til Premium",
+      "messageBooks": "Du har nådd maksimalt antall bøker som er tillatt i gratisplanen.",
+      "messageChapters": "Du har nådd maksimalt antall kapitler som er tillatt i gratisplanen.",
+      "maybeLater": "Kanskje senere",
+      "upgradeNow": "Oppgrader nå",
+      "loading": "Laster..."
+    },
+    "plans": {
+      "free": {
+        "title": "Gratisplan",
+        "oneBook": "1 bok",
+        "threeChapters": "3 kapitler per bok"
+      },
+      "premium": {
+        "title": "Premiumplan",
+        "unlimitedBooks": "Ubegrensede bøker",
+        "unlimitedChapters": "Ubegrensede kapitler"
+      },
+      "perMonth": "/måned",
+      "recommended": "ANBEFALT"
     }
   }
 } 
