@@ -23,6 +23,7 @@ export const LanguageSelector = observer(() => {
     supportedLocales: SupportedLocale[];
     changeLocale: (locale: SupportedLocale) => void;
     flags: Record<SupportedLocale, string>;
+    t: any;
   } = useLocalization();
 
   // Update position when button is clicked
@@ -67,9 +68,13 @@ export const LanguageSelector = observer(() => {
         variant="outline"
         size="sm"
         title="Select language"
-        minWidth={{ base: 'unset', md: '100px' }}
+        aria-label="Select language"
+        aria-expanded={isOpen}
+        aria-haspopup="listbox"
+        minWidth={{ base: '40px', md: '100px' }}
+        height="48px"
         px={{ base: 3, md: 4 }}
-        py={2}
+        py={3}
         borderRadius="md"
         transition="all 0.2s ease"
         display="flex"
@@ -103,6 +108,8 @@ export const LanguageSelector = observer(() => {
             minWidth="150px"
             maxHeight="300px"
             overflow="auto"
+            role="listbox"
+            aria-label="Select language"
           >
             {supportedLocales.map(locale => (
               <Box
@@ -114,11 +121,15 @@ export const LanguageSelector = observer(() => {
                 mb={1}
                 _last={{ mb: 0 }}
                 borderRadius="md"
-                p={2}
+                p={3}
+                py={3}
+                minHeight="48px"
                 cursor="pointer"
                 _hover={{ bg: 'gray.100', _dark: { bg: 'gray.700' } }}
+                role="option"
+                aria-selected={currentLocale === locale}
               >
-                <Flex alignItems="center">
+                <Flex alignItems="center" height="100%">
                   <Text fontSize="md" mr={2}>
                     {flags[locale]}
                   </Text>

@@ -50,8 +50,10 @@ export const BookItem = observer(
           onClick={handleSelect}
           role="group"
           size="md"
-          py={{ base: 2.5, md: 3.5 }}
-          px="2"
+          py={{ base: 3, md: 4 }}
+          px="3"
+          height="56px"
+          minHeight="56px"
           width="100%"
           borderRadius="md"
           fontWeight={isActive ? 'semibold' : 'normal'}
@@ -81,32 +83,22 @@ export const BookItem = observer(
           transition="all 0.2s"
           className="book-item"
           disabled={isSelecting}
+          aria-label={title}
         >
-          <Flex align="center" width="calc(100% - 30px)">
-            <Box mr={2.5} display="inline-flex" alignItems="center" flexShrink={0}>
-              <BookMarked
-                size={16}
-                color={
-                  isActive
-                    ? colorMode === 'dark'
-                      ? '#76E4F7'
-                      : '#0987A0'
-                    : colorMode === 'dark'
-                      ? '#63b3ed'
-                      : '#3182ce'
-                }
-              />
-            </Box>
-            <Text
-              maxWidth={{ base: 'calc(100% - 40px)', md: '140px', lg: '240px' }}
-              overflow="hidden"
-              textOverflow="ellipsis"
-              whiteSpace="nowrap"
-              fontSize={{ base: 'sm', md: 'md' }}
+          <Flex flex="1" align="center" overflow="hidden">
+            <Box
+              display="inline-flex"
+              alignItems="center"
+              mr={2}
+              color={isActive ? (colorMode === 'dark' ? 'cyan.200' : 'cyan.700') : 'gray.500'}
             >
+              <BookMarked size={16} />
+            </Box>
+            <Text overflow="hidden" textOverflow="ellipsis">
               {title}
             </Text>
           </Flex>
+
           <Flex>
             {onDelete && (
               <Box
@@ -114,7 +106,9 @@ export const BookItem = observer(
                   e.stopPropagation();
                   onDelete(id);
                 }}
-                p={1.5}
+                p={2.5}
+                minWidth="40px"
+                minHeight="40px"
                 borderRadius="md"
                 _hover={{
                   bg: colorMode === 'dark' ? 'rgba(255, 0, 0, 0.15)' : 'rgba(255, 0, 0, 0.1)',
@@ -125,10 +119,13 @@ export const BookItem = observer(
                 transition="all 0.2s"
                 display="inline-flex"
                 alignItems="center"
+                justifyContent="center"
                 cursor="pointer"
                 color={colorMode === 'dark' ? 'red.300' : 'red.500'}
+                aria-label={`Delete ${title}`}
+                role="button"
               >
-                <Trash2 size={14} />
+                <Trash2 size={16} />
               </Box>
             )}
             <Box
@@ -146,16 +143,21 @@ export const BookItem = observer(
                   }
                 }
               }}
-              p={1.5}
+              p={2.5}
               ml={0.5}
+              minWidth="40px"
+              minHeight="40px"
               flexShrink={0}
               display="inline-flex"
               alignItems="center"
+              justifyContent="center"
               cursor="pointer"
               borderRadius="full"
               _hover={{
                 bg: colorMode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.04)',
               }}
+              aria-label={isExpanded ? `Collapse ${title}` : `Expand ${title}`}
+              role="button"
             >
               <ChevronRight size={16} />
             </Box>

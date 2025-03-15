@@ -20,6 +20,9 @@ export const CreateBookButton = ({ onClick }: CreateBookButtonProps) => {
       onClick={onClick}
       w="full"
       py={4}
+      height="48px"
+      minHeight="48px"
+      aria-label={t('editor.newBook')}
       fontWeight="medium"
       borderRadius="md"
       borderWidth="2px"

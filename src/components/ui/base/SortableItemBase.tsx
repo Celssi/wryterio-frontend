@@ -120,8 +120,10 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
         onClick={handleSelect}
         role="group"
         size="sm"
-        py={{ base: 1.5, md: 2 }}
-        px="2"
+        py={{ base: 2, md: 3 }}
+        px="3"
+        height="48px"
+        minHeight="48px"
         w={width}
         borderRadius="md"
         fontWeight={isActive ? 'medium' : 'normal'}
@@ -148,6 +150,7 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
         transition="all 0.2s"
         textAlign="left"
         disabled={isSelecting}
+        aria-label={title}
       >
         <Flex align="center" width="100%">
           <Box display="inline-flex" mr={{ base: 1.5, md: 2 }} alignItems="center" flexShrink={0}>
@@ -188,11 +191,16 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
               transition="all 0.2s"
               display="inline-flex"
               alignItems="center"
+              justifyContent="center"
               cursor="pointer"
-              p={1}
+              p={2}
+              minWidth="32px"
+              minHeight="32px"
               color={colorMode === 'dark' ? 'red.300' : 'red.500'}
+              aria-label={`Delete ${title}`}
+              role="button"
             >
-              <Trash2 size={12} />
+              <Trash2 size={14} />
             </Box>
           )}
         </Flex>
