@@ -1,10 +1,10 @@
 'use client';
 
+import { TiptapEditor } from '@/components';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
 import { countWords } from '@/utils/textUtils';
-import { Box, BoxProps, Flex, Textarea } from '@chakra-ui/react';
-import { ChangeEvent } from 'react';
+import { Box, BoxProps, Flex } from '@chakra-ui/react';
 
 import { useDangerMode } from './hooks/useDangerMode';
 import WordCountIndicator from './WordCountIndicator';
@@ -31,12 +31,11 @@ export const ChapterEditor = ({
   const { t } = useLocalization();
 
   // Use our new danger mode hook
-  const { isDangerMode, dangerIsIdle, dangerExtremeMode, handleDangerModeTyping, animations } =
+  const { isDangerMode, dangerIsIdle, handleDangerModeTyping, animations } =
     useDangerMode(chapterId);
 
   // Handle typing in the editor
-  const handleEditorChange = (e: ChangeEvent<HTMLTextAreaElement>) => {
-    const newContent = e.target.value;
+  const handleEditorChange = (newContent: string) => {
     onContentChange(newContent, chapterId);
 
     // Handle danger mode typing
@@ -114,37 +113,10 @@ export const ChapterEditor = ({
               : 'linear(to-r, rgba(226, 232, 240, 0.5), rgba(203, 213, 224, 0.3), rgba(226, 232, 240, 0.5))',
           }}
         >
-          <Textarea
-            value={content}
+          <TiptapEditor
+            content={content}
             onChange={handleEditorChange}
             placeholder={t('editor.placeholders.chapterContent')}
-            size="lg"
-            resize="none"
-            border="none"
-            h="100%"
-            fontSize="md"
-            lineHeight="1.6rem"
-            p={8}
-            _focus={{ boxShadow: 'none' }}
-            bg="transparent"
-            borderRadius="md"
-            color={isDark ? colors.textColor : 'gray.800'}
-            fontFamily="Georgia, serif"
-            letterSpacing="0.01em"
-            backgroundImage={
-              isDark
-                ? 'linear-gradient(transparent 98%, rgba(255, 255, 255, 0.08) 100%)'
-                : 'linear-gradient(transparent 98%, rgba(0, 0, 0, 0.05) 100%)'
-            }
-            css={{
-              animation:
-                isDangerMode && dangerIsIdle
-                  ? `${dangerExtremeMode ? animations.extremeBgPulseAnimation : animations.bgPulseAnimation} ${dangerExtremeMode ? '1s' : '1.5s'} infinite`
-                  : 'none',
-            }}
-            _placeholder={{
-              color: isDark ? 'gray.500' : 'gray.400',
-            }}
           />
         </Box>
       </Box>

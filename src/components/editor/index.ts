@@ -13,6 +13,7 @@ export * from './EmptyChapterState';
 export * from './EmptyStateContainer';
 export * from './SidebarHeader';
 export * from './WordCountIndicator';
+export * from './TiptapEditor';
 
 // Components also required for imports from @/components
 export { EditorControls } from './EditorControls';
