@@ -1,7 +1,7 @@
 'use client';
 
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { countTotalWords, countWords, getWordCountStatusColor } from '@/utils/textUtils';
+import { countWords, getStatusColor } from '@/utils/textUtils';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -41,7 +41,6 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
   isSubchapter = false,
   ...props
 }) => {
-  // Common setup and state
   const { colorMode } = useColorMode();
   const { colors } = useThemeValues();
   const [isSelecting, setIsSelecting] = useState(false);
@@ -50,7 +49,6 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
     id,
   });
 
-  // Common style
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
@@ -60,39 +58,11 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
     ...props.style,
   } as React.CSSProperties;
 
-  // Common color logic
   const getIconColor = () => {
-    // Default colors based on active state
-    const defaultColor = isActive
-      ? colorMode === 'dark'
-        ? '#4FD1C5' // teal.200 in hex
-        : '#2C7A7B' // teal.600 in hex
-      : colorMode === 'dark'
-        ? '#A0AEC0' // gray.400 in hex
-        : '#718096'; // gray.500 in hex
-
-    // If we have a target word count, calculate status color
-    if (targetWordCount) {
-      // Use appropriate word count method based on whether it has subchapters
-      const wordCount =
-        isSubchapter || !subchapters.length
-          ? countWords(content)
-          : countTotalWords(content, subchapters);
-
-      const statusColor = getWordCountStatusColor(wordCount, targetWordCount, defaultColor);
-
-      // Convert theme colors (like 'green.500') to hex values
-      if (statusColor === 'green.500') return colorMode === 'dark' ? '#48BB78' : '#38A169';
-      if (statusColor === 'yellow.500') return colorMode === 'dark' ? '#ECC94B' : '#D69E2E';
-      if (statusColor === 'red.500') return colorMode === 'dark' ? '#F56565' : '#E53E3E';
-
-      return statusColor; // Return the calculated color if it's already in hex
-    }
-
-    return defaultColor;
+    const wordCount = isSubchapter || !subchapters.length ? countWords(content) : 0;
+    return getStatusColor(wordCount, targetWordCount, isActive, colorMode === 'dark', !!content);
   };
 
-  // Common selection handler
   const handleSelect = async () => {
     if (isSelecting) return;
     setIsSelecting(true);
@@ -105,7 +75,6 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
     }
   };
 
-  // Render common UI structure
   return (
     <Flex
       ref={setNodeRef}

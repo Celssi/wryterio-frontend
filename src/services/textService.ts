@@ -1,3 +1,5 @@
+import { getWordCountStatusColor as getStatusColor } from '@/utils/textUtils';
+
 /**
  * Type definition for translation function
  */
@@ -64,21 +66,7 @@ export class TextService {
     targetWordCount: number | string | undefined | null,
     defaultColor: string = 'inherit'
   ): string {
-    const analysis = this.analyzeWordCount(currentWordCount, targetWordCount);
-
-    if (!analysis.isValid) return defaultColor;
-
-    // Determine color based on percentage difference
-    if (analysis.percentDifference <= 10) {
-      // Within 10% of target - green
-      return 'green.500';
-    } else if (analysis.percentDifference <= 20) {
-      // Between 10-20% of target - yellow
-      return 'yellow.500';
-    } else {
-      // More than 20% off target - red
-      return 'red.500';
-    }
+    return getStatusColor(currentWordCount, targetWordCount, defaultColor);
   }
 
   /**
@@ -98,7 +86,6 @@ export class TextService {
 
     if (!analysis.isValid) return '';
 
-    // Determine status message
     if (analysis.percentDifference <= 10) {
       return t('editor.wordCount.goodProgress');
     } else if (analysis.percentDifference <= 20) {
@@ -113,5 +100,4 @@ export class TextService {
   }
 }
 
-// Export a singleton instance
 export const textService = new TextService();

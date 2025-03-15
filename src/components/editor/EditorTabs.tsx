@@ -3,7 +3,7 @@
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
 import { Chapter } from '@/models';
-import { countWords, getWordCountStatusColor } from '@/utils/textUtils';
+import { countWords, getStatusColor } from '@/utils/textUtils';
 import { Box, Button as ChakraButton, Flex, Text } from '@chakra-ui/react';
 import { FileText, Maximize2, Minimize2, Settings, X } from 'lucide-react';
 import { observer } from 'mobx-react';
@@ -51,33 +51,16 @@ export const EditorTabs = observer(
 
     const getChapterIconColor = (chapter: Chapter): string => {
       const isActive = currentChapter?.id === chapter.id;
-      const defaultColor = isActive ? (isDark ? 'teal.200' : 'teal.600') : colors.textColor;
-
-      if (!chapter.content || !chapter.targetWordCount) {
-        return isActive
-          ? isDark
-            ? '#4FD1C5'
-            : '#2C7A7B'
-          : isDark
-            ? '#A0AEC0'
-            : '#718096';
-      }
-
-      const wordCount = countWords(chapter.content);
-      const statusColor = getWordCountStatusColor(wordCount, chapter.targetWordCount, defaultColor);
-
-      // Convert theme colors (like 'green.500') to hex values
-      if (statusColor === 'green.500') return isDark ? '#48BB78' : '#38A169';
-      if (statusColor === 'yellow.500') return isDark ? '#ECC94B' : '#D69E2E';
-      if (statusColor === 'red.500') return isDark ? '#F56565' : '#E53E3E';
-      if (statusColor === 'teal.200') return '#4FD1C5';
-      if (statusColor === 'teal.600') return '#2C7A7B';
-
-      if (statusColor === colors.textColor) {
-        return isDark ? '#A0AEC0' : '#718096';
-      }
-
-      return statusColor;
+      const wordCount = countWords(chapter.content || '');
+      
+      // Use the new centralized utility function
+      return getStatusColor(
+        wordCount,
+        chapter.targetWordCount,
+        isActive,
+        isDark,
+        !!chapter.content
+      );
     };
 
     return (

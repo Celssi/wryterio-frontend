@@ -1,5 +1,6 @@
+import { useColorMode } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
-import { textService, TranslationFunction } from '@/services';
+import { textService } from '@/services';
 import { Box, Flex, Text } from '@chakra-ui/react';
 
 interface WordCountIndicatorProps {
@@ -20,6 +21,8 @@ export const WordCountIndicator = ({
   targetWordCount,
 }: WordCountIndicatorProps) => {
   const { t } = useLocalization();
+  const { colorMode } = useColorMode();
+  const isDark = colorMode === 'dark';
 
   // Skip rendering if no target is set
   if (!targetWordCount) return null;
@@ -38,7 +41,7 @@ export const WordCountIndicator = ({
   const statusMessage = textService.getWordCountStatusMessage(
     currentWordCount,
     targetWordCount,
-    t as TranslationFunction
+    t as any // Using the type that textService expects
   );
 
   return (
