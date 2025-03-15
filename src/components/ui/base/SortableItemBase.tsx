@@ -37,7 +37,7 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
   onDelete,
   rightActions,
   leftMargin = 1,
-  width = { base: 'calc(100% - 65px)', md: '180px', lg: '270px' },
+  width = { base: 'calc(100% - 72px)', md: '180px', lg: '270px' },
   isSubchapter = false,
   ...props
 }) => {
