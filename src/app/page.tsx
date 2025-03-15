@@ -146,8 +146,23 @@ export default function Home() {
                   </Text>
                 </Flex>
 
-                <Link href="/register" passHref style={{ width: '100%', marginTop: '20px' }}>
-                  <Button variant="outline" size="md" width="full" mt={4}>
+                <Link 
+                  href="/register" 
+                  passHref 
+                  style={{ 
+                    display: 'block',
+                    width: '100%', 
+                    marginTop: '20px',
+                    minHeight: '48px'
+                  }}
+                  aria-label={t('pricing.page.signUpFree')}
+                >
+                  <Button 
+                    variant="outline" 
+                    size="md" 
+                    width="full" 
+                    mt={4}
+                  >
                     {t('pricing.page.signUpFree')}
                   </Button>
                 </Link>
@@ -209,8 +224,23 @@ export default function Home() {
                   </Text>
                 </Flex>
 
-                <Link href="/pricing" passHref style={{ width: '100%', marginTop: '20px' }}>
-                  <Button variant="primary" size="md" width="full" mt={4}>
+                <Link 
+                  href="/pricing" 
+                  passHref 
+                  style={{ 
+                    display: 'block',
+                    width: '100%', 
+                    marginTop: '20px',
+                    minHeight: '48px'
+                  }}
+                  aria-label={t('pricing.page.subscribeNow')}
+                >
+                  <Button 
+                    variant="primary" 
+                    size="md" 
+                    width="full" 
+                    mt={4}
+                  >
                     {t('pricing.page.subscribeNow')}
                   </Button>
                 </Link>

@@ -174,6 +174,12 @@ export default function PricingPage() {
                   width="full"
                   onClick={() => router.push('/register')}
                   disabled={user !== null}
+                  size="md"
+                  height="48px"
+                  minWidth="100px"
+                  fontSize="md"
+                  padding="12px 24px"
+                  aria-label={user ? t('page.currentPlan') : t('page.signUpFree')}
                 >
                   {user ? t('page.currentPlan') : t('page.signUpFree')}
                 </Button>
@@ -254,6 +260,12 @@ export default function PricingPage() {
                     width="full"
                     onClick={handleManageSubscription}
                     disabled={isLoading}
+                    size="md"
+                    height="48px"
+                    minWidth="100px"
+                    fontSize="md"
+                    padding="12px 24px"
+                    aria-label={isLoading ? t('dialog.loading') : t('page.manageSubscription')}
                   >
                     {isLoading ? t('dialog.loading') : t('page.manageSubscription')}
                   </Button>
@@ -263,6 +275,12 @@ export default function PricingPage() {
                     width="full"
                     onClick={handleSubscribe}
                     disabled={isLoading}
+                    size="md"
+                    height="48px"
+                    minWidth="100px"
+                    fontSize="md"
+                    padding="12px 24px"
+                    aria-label={isLoading ? t('dialog.loading') : t('page.subscribeNow')}
                   >
                     {isLoading ? t('dialog.loading') : t('page.subscribeNow')}
                   </Button>
@@ -319,8 +337,15 @@ export default function PricingPage() {
           </Box>
 
           <Flex justify="center" mt={8} mb={4}>
-            <Link href="/" passHref>
-              <Button variant="secondary" size="lg">
+            <Link href="/" passHref style={{ display: 'block', minHeight: '48px' }}>
+              <Button 
+                variant="secondary" 
+                size="lg"
+                height="56px"
+                minWidth="120px"
+                padding="16px 32px"
+                aria-label={aboutT('backToHome')}
+              >
                 {aboutT('backToHome')}
               </Button>
             </Link>
