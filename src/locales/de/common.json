@@ -125,6 +125,11 @@
         "message": "Sind Sie sicher, dass Sie {title} löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
         "confirmButton": "Kapitel Löschen"
       },
+      "deleteSubchapter": {
+        "title": "Unterkapitel Löschen",
+        "message": "Sind Sie sicher, dass Sie {title} löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
+        "confirmButton": "Unterkapitel Löschen"
+      },
       "confirm": "Bestätigen",
       "cancel": "Abbrechen"
     },
@@ -144,6 +149,14 @@
       "bookDeleted": {
         "title": "Erfolg!",
         "message": "Buch erfolgreich gelöscht"
+      },
+      "subchapterCreated": {
+        "title": "Erfolg!",
+        "message": "Unterkapitel erfolgreich erstellt"
+      },
+      "subchapterDeleted": {
+        "title": "Erfolg!",
+        "message": "Unterkapitel erfolgreich gelöscht"
       }
     },
     "dangerMode": {
@@ -164,7 +177,9 @@
       "deletedMessage": "Sie waren im Extremmodus zu lange inaktiv. Ihr Kapitel wurde gelöscht.",
       "minutes": "Minuten",
       "words": "Wörter"
-    }
+    },
+    "subchapter": "Unterkapitel",
+    "addSubchapter": "Unterkapitel hinzufügen"
   },
   "features": {
     "sectionTitle": "Hauptfunktionen",

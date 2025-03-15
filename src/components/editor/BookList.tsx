@@ -24,6 +24,9 @@ interface BookListProps {
   onDeleteChapter: (chapter: Chapter) => void;
   onReorderChapters: (bookId: string, reorderedIds: string[]) => Promise<void>;
   onCreateChapter: (bookId: string) => Promise<void>;
+  onCreateSubchapter?: (parentChapterId: string) => Promise<void>;
+  onDeleteSubchapter?: (subchapterId: string) => Promise<void>;
+  onReorderSubchapters?: (parentChapterId: string, reorderedIds: string[]) => Promise<void>;
 }
 
 export const BookList = observer(
@@ -39,6 +42,9 @@ export const BookList = observer(
     onDeleteChapter,
     onReorderChapters,
     onCreateChapter,
+    onCreateSubchapter,
+    onDeleteSubchapter,
+    onReorderSubchapters,
   }: BookListProps) => {
     const { colors } = useThemeValues();
     const { colorMode } = useColorMode();
@@ -106,6 +112,10 @@ export const BookList = observer(
                     }
                   }}
                   onChaptersReorder={reorderedIds => onReorderChapters(book.id, reorderedIds)}
+                  onCreateSubchapter={onCreateSubchapter}
+                  onSubchapterSelect={onSwitchChapter}
+                  onSubchapterDelete={onDeleteSubchapter}
+                  onSubchaptersReorder={onReorderSubchapters}
                 />
 
                 <Box textAlign="center" mt={2} px={2}>

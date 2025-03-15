@@ -51,7 +51,7 @@ export const BookItem = observer(
           role="group"
           size="md"
           py={{ base: 2.5, md: 3.5 }}
-          px={{ base: 3, md: 4 }}
+          px="2"
           width="100%"
           borderRadius="md"
           fontWeight={isActive ? 'semibold' : 'normal'}
@@ -83,17 +83,6 @@ export const BookItem = observer(
           disabled={isSelecting}
         >
           <Flex align="center" width="calc(100% - 30px)">
-            {isActive && (
-              <Box
-                position="absolute"
-                left="0"
-                top="25%"
-                height="50%"
-                width="3px"
-                bgGradient={colors.activeIndicatorGradient || 'linear(to-b, teal.200, teal.500)'}
-                borderRightRadius="full"
-              />
-            )}
             <Box mr={2.5} display="inline-flex" alignItems="center" flexShrink={0}>
               <BookMarked
                 size={16}
@@ -109,7 +98,7 @@ export const BookItem = observer(
               />
             </Box>
             <Text
-              maxWidth={{ base: 'calc(100% - 40px)', md: '160px' }}
+              maxWidth={{ base: 'calc(100% - 40px)', md: '140px', lg: '240px' }}
               overflow="hidden"
               textOverflow="ellipsis"
               whiteSpace="nowrap"

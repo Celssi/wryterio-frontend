@@ -79,7 +79,14 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
 
   const handleChapterTargetWordCountUpdate = async (targetWordCount: string) => {
     if (currentChapter) {
-      await bookStore.updateChapterTargetWordCount(currentChapter.id, targetWordCount);
+      // Check if this is a subchapter (has parentId) or a main chapter
+      if (currentChapter.parentId) {
+        // It's a subchapter, use the subchapter-specific method
+        await bookStore.updateSubchapterTargetWordCount(currentChapter.id, targetWordCount);
+      } else {
+        // It's a main chapter
+        await bookStore.updateChapterTargetWordCount(currentChapter.id, targetWordCount);
+      }
     }
   };
 

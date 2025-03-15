@@ -125,6 +125,11 @@
         "message": "Kas oled kindel, et soovid kustutada {title}? Seda tegevust ei saa tagasi võtta.",
         "confirmButton": "Kustuta peatükk"
       },
+      "deleteSubchapter": {
+        "title": "Kustuta alampeatükk",
+        "message": "Kas oled kindel, et soovid kustutada {title}? Seda tegevust ei saa tagasi võtta.",
+        "confirmButton": "Kustuta alampeatükk"
+      },
       "confirm": "Kinnita",
       "cancel": "Tühista"
     },
@@ -143,7 +148,15 @@
       },
       "bookDeleted": {
         "title": "Õnnestus!",
-        "message": "Raamat kustutatud"
+        "message": "Raamat edukalt kustutatud"
+      },
+      "subchapterCreated": {
+        "title": "Õnnestus!",
+        "message": "Alampeatükk edukalt loodud"
+      },
+      "subchapterDeleted": {
+        "title": "Õnnestus!",
+        "message": "Alampeatükk edukalt kustutatud"
       }
     },
     "dangerMode": {
@@ -164,7 +177,9 @@
       "deletedMessage": "Olid äärmuslikus ohurežiimis liiga kaua tegevusetu. Sinu peatükk on kustutatud.",
       "minutes": "minutit",
       "words": "sõna"
-    }
+    },
+    "subchapter": "Alampeatükk",
+    "addSubchapter": "Lisa alampeatükk"
   },
   "features": {
     "sectionTitle": "Põhifunktsioonid",

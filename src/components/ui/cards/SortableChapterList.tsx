@@ -27,6 +27,10 @@ interface SortableChapterListProps {
   onChapterSelect: (id: string) => Promise<void>;
   onChapterDelete?: (id: string) => void;
   onChaptersReorder: (reorderedChapterIds: string[]) => Promise<void>;
+  onCreateSubchapter?: (parentId: string) => Promise<void>;
+  onSubchapterSelect?: (id: string) => Promise<void>;
+  onSubchapterDelete?: (id: string) => Promise<void>;
+  onSubchaptersReorder?: (parentId: string, reorderedIds: string[]) => Promise<void>;
 }
 
 export const SortableChapterList: React.FC<SortableChapterListProps> = ({
@@ -35,41 +39,36 @@ export const SortableChapterList: React.FC<SortableChapterListProps> = ({
   onChapterSelect,
   onChapterDelete,
   onChaptersReorder,
+  onCreateSubchapter,
+  onSubchapterSelect,
+  onSubchapterDelete,
+  onSubchaptersReorder,
 }) => {
-  // Define sensors for different input types
+  // Configure the drag sensors
   const sensors = useSensors(
-    // Lower activation distance for touch helps with scrolling vs dragging on mobile
-    useSensor(TouchSensor, {
-      activationConstraint: {
-        delay: 250, // Short delay to differentiate between tap and drag
-        tolerance: 5, // Small movement tolerance
-      },
-    }),
-    useSensor(PointerSensor, {
-      // Shorter activation distance for better responsiveness
-      activationConstraint: {
-        distance: 4, // 4px movement before drag starts
-      },
-    }),
-    // Support keyboard navigation for accessibility
+    useSensor(PointerSensor),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
-    })
+    }),
+    useSensor(TouchSensor)
   );
 
-  // Handle drag end to reorder chapters
-  const handleDragEnd = async (event: DragEndEvent) => {
+  // Handle the end of a drag event
+  const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
 
     if (over && active.id !== over.id) {
       const oldIndex = chapters.findIndex(chapter => chapter.id === active.id);
       const newIndex = chapters.findIndex(chapter => chapter.id === over.id);
 
-      // Use arrayMove utility from dnd-kit to reorder the array
-      const newChapters = arrayMove(chapters, oldIndex, newIndex);
-
-      // Call the callback with the reordered chapter IDs
-      await onChaptersReorder(newChapters.map(chapter => chapter.id));
+      if (oldIndex !== -1 && newIndex !== -1) {
+        const newOrder = arrayMove(
+          chapters.map(chapter => chapter.id),
+          oldIndex,
+          newIndex
+        );
+        onChaptersReorder(newOrder);
+      }
     }
   };
 
@@ -95,13 +94,19 @@ export const SortableChapterList: React.FC<SortableChapterListProps> = ({
               title={chapter.title}
               content={chapter.content}
               targetWordCount={chapter.targetWordCount}
+              subchapters={chapter.subchapters}
               isActive={currentChapterId === chapter.id}
+              currentChapterId={currentChapterId}
               onSelect={onChapterSelect}
               onDelete={
                 chapters.length > 1 && onChapterDelete
                   ? () => onChapterDelete(chapter.id)
                   : undefined
               }
+              onCreateSubchapter={onCreateSubchapter}
+              onSubchapterSelect={onSubchapterSelect}
+              onSubchapterDelete={onSubchapterDelete}
+              onSubchaptersReorder={onSubchaptersReorder}
             />
           ))}
         </SortableContext>

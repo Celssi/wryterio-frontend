@@ -125,6 +125,11 @@
         "message": "Êtes-vous sûr de vouloir supprimer {title} ? Cette action ne peut pas être annulée.",
         "confirmButton": "Supprimer le Chapitre"
       },
+      "deleteSubchapter": {
+        "title": "Supprimer le Sous-chapitre",
+        "message": "Êtes-vous sûr de vouloir supprimer {title} ? Cette action ne peut pas être annulée.",
+        "confirmButton": "Supprimer le Sous-chapitre"
+      },
       "confirm": "Confirmer",
       "cancel": "Annuler"
     },
@@ -144,6 +149,14 @@
       "bookDeleted": {
         "title": "Succès !",
         "message": "Livre supprimé avec succès"
+      },
+      "subchapterCreated": {
+        "title": "Succès !",
+        "message": "Sous-chapitre créé avec succès"
+      },
+      "subchapterDeleted": {
+        "title": "Succès !",
+        "message": "Sous-chapitre supprimé avec succès"
       }
     },
     "dangerMode": {
@@ -164,7 +177,9 @@
       "deletedMessage": "Vous avez été inactif trop longtemps en mode danger extrême. Votre chapitre a été supprimé.",
       "minutes": "minutes",
       "words": "mots"
-    }
+    },
+    "subchapter": "Sous-chapitre",
+    "addSubchapter": "Ajouter un sous-chapitre"
   },
   "features": {
     "sectionTitle": "Fonctionnalités Clés",

@@ -24,6 +24,7 @@ export class BookService {
       id: uuidv4(),
       title,
       content: '',
+      subchapters: [],
     };
 
     return {
@@ -33,36 +34,141 @@ export class BookService {
   }
 
   /**
-   * Update chapter content
+   * Create a new subchapter within a chapter
+   */
+  createSubchapter(book: Book, parentChapterId: string, title: string): Book {
+    const newSubchapter: Chapter = {
+      id: uuidv4(),
+      title,
+      content: '',
+      parentId: parentChapterId,
+      subchapters: [],
+    };
+
+    // Function to recursively find and update a chapter with a new subchapter
+    const updateChapterWithSubchapter = (chapter: Chapter): Chapter => {
+      if (chapter.id === parentChapterId) {
+        return {
+          ...chapter,
+          subchapters: [...(chapter.subchapters || []), newSubchapter],
+        };
+      }
+
+      if (chapter.subchapters && chapter.subchapters.length > 0) {
+        return {
+          ...chapter,
+          subchapters: chapter.subchapters.map(updateChapterWithSubchapter),
+        };
+      }
+
+      return chapter;
+    };
+
+    return {
+      ...book,
+      chapters: book.chapters.map(updateChapterWithSubchapter),
+    };
+  }
+
+  /**
+   * Update chapter or subchapter content
    */
   updateChapterContent(book: Book, chapterId: string, content: string): Book {
+    // Function to recursively find and update the chapter/subchapter with matching ID
+    const updateContentRecursive = (chapter: Chapter): Chapter => {
+      if (chapter.id === chapterId) {
+        return { ...chapter, content };
+      }
+
+      if (chapter.subchapters && chapter.subchapters.length > 0) {
+        return {
+          ...chapter,
+          subchapters: chapter.subchapters.map(updateContentRecursive),
+        };
+      }
+
+      return chapter;
+    };
+
     return {
       ...book,
-      chapters: book.chapters.map(chapter =>
-        chapter.id === chapterId ? { ...chapter, content } : chapter
-      ),
+      chapters: book.chapters.map(updateContentRecursive),
     };
   }
 
   /**
-   * Update chapter title
+   * Update chapter or subchapter title
    */
   updateChapterTitle(book: Book, chapterId: string, title: string): Book {
+    // Function to recursively find and update the chapter/subchapter with matching ID
+    const updateTitleRecursive = (chapter: Chapter): Chapter => {
+      if (chapter.id === chapterId) {
+        return { ...chapter, title };
+      }
+
+      if (chapter.subchapters && chapter.subchapters.length > 0) {
+        return {
+          ...chapter,
+          subchapters: chapter.subchapters.map(updateTitleRecursive),
+        };
+      }
+
+      return chapter;
+    };
+
     return {
       ...book,
-      chapters: book.chapters.map(chapter =>
-        chapter.id === chapterId ? { ...chapter, title } : chapter
-      ),
+      chapters: book.chapters.map(updateTitleRecursive),
     };
   }
 
   /**
-   * Delete a chapter
+   * Update chapter or subchapter target word count
    */
-  deleteChapter(book: Book, chapterId: string): Book {
+  updateChapterTargetWordCount(book: Book, chapterId: string, targetWordCount: string): Book {
+    // Function to recursively find and update the chapter/subchapter with matching ID
+    const updateTargetWordCountRecursive = (chapter: Chapter): Chapter => {
+      if (chapter.id === chapterId) {
+        return { ...chapter, targetWordCount };
+      }
+
+      if (chapter.subchapters && chapter.subchapters.length > 0) {
+        return {
+          ...chapter,
+          subchapters: chapter.subchapters.map(updateTargetWordCountRecursive),
+        };
+      }
+
+      return chapter;
+    };
+
     return {
       ...book,
-      chapters: book.chapters.filter(chapter => chapter.id !== chapterId),
+      chapters: book.chapters.map(updateTargetWordCountRecursive),
+    };
+  }
+
+  /**
+   * Delete a chapter or subchapter
+   */
+  deleteChapter(book: Book, chapterId: string): Book {
+    // Function to recursively filter out the chapter/subchapter with matching ID
+    const filterChaptersRecursive = (chapters: Chapter[]): Chapter[] => {
+      const filtered = chapters.filter(chapter => chapter.id !== chapterId);
+      return filtered.map(chapter => {
+        if (chapter.subchapters && chapter.subchapters.length > 0) {
+          return {
+            ...chapter,
+            subchapters: filterChaptersRecursive(chapter.subchapters),
+          };
+        }
+        return chapter;
+      });
+    };
+
+    return {
+      ...book,
+      chapters: filterChaptersRecursive(book.chapters),
     };
   }
 
@@ -93,6 +199,71 @@ export class BookService {
       ...book,
       chapters: reorderedChapters,
     };
+  }
+
+  /**
+   * Reorder subchapters within a chapter
+   */
+  reorderSubchapters(book: Book, parentChapterId: string, reorderedSubchapterIds: string[]): Book {
+    // Function to recursively find and update the chapter with reordered subchapters
+    const updateChapterWithReorderedSubchapters = (chapter: Chapter): Chapter => {
+      if (chapter.id === parentChapterId && chapter.subchapters) {
+        // Create a map of subchapters by ID for quick lookup
+        const subchaptersMap = chapter.subchapters.reduce<Record<string, Chapter>>((map, subchapter) => {
+          map[subchapter.id] = subchapter;
+          return map;
+        }, {});
+
+        // Create a new array of subchapters in the specified order
+        const reorderedSubchapters = reorderedSubchapterIds
+          .map(id => subchaptersMap[id])
+          .filter(Boolean);
+
+        return {
+          ...chapter,
+          subchapters: reorderedSubchapters,
+        };
+      }
+
+      if (chapter.subchapters && chapter.subchapters.length > 0) {
+        return {
+          ...chapter,
+          subchapters: chapter.subchapters.map(updateChapterWithReorderedSubchapters),
+        };
+      }
+
+      return chapter;
+    };
+
+    return {
+      ...book,
+      chapters: book.chapters.map(updateChapterWithReorderedSubchapters),
+    };
+  }
+
+  /**
+   * Find a chapter or subchapter by ID
+   */
+  findChapterById(book: Book, chapterId: string): Chapter | null {
+    // Function to recursively find a chapter or subchapter by ID
+    const findRecursive = (chapters: Chapter[]): Chapter | null => {
+      for (const chapter of chapters) {
+        if (chapter.id === chapterId) {
+          return chapter;
+        }
+
+        if (chapter.subchapters && chapter.subchapters.length > 0) {
+          const found = findRecursive(chapter.subchapters);
+          if (found) {
+            return found;
+          }
+        }
+      }
+
+      return null;
+    };
+
+    return findRecursive(book.chapters);
   }
 }
 

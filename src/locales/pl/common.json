@@ -125,25 +125,38 @@
         "message": "Czy na pewno chcesz usunąć {title}? Tej akcji nie można cofnąć.",
         "confirmButton": "Usuń rozdział"
       },
+      "deleteSubchapter": {
+        "title": "Usuń podrozdział",
+        "message": "Czy na pewno chcesz usunąć {title}? Tej akcji nie można cofnąć.",
+        "confirmButton": "Usuń podrozdział"
+      },
       "confirm": "Potwierdź",
       "cancel": "Anuluj"
     },
     "toasts": {
       "bookCreated": {
         "title": "Sukces!",
-        "message": "Książka została utworzona"
+        "message": "Książka utworzona pomyślnie"
       },
       "chapterCreated": {
         "title": "Sukces!",
-        "message": "Rozdział został utworzony"
+        "message": "Rozdział utworzony pomyślnie"
       },
       "chapterDeleted": {
         "title": "Sukces!",
-        "message": "Rozdział został usunięty"
+        "message": "Rozdział usunięty pomyślnie"
       },
       "bookDeleted": {
         "title": "Sukces!",
         "message": "Książka usunięta pomyślnie"
+      },
+      "subchapterCreated": {
+        "title": "Sukces!",
+        "message": "Podrozdział utworzony pomyślnie"
+      },
+      "subchapterDeleted": {
+        "title": "Sukces!",
+        "message": "Podrozdział usunięty pomyślnie"
       }
     },
     "dangerMode": {
@@ -164,7 +177,9 @@
       "deletedMessage": "Byłeś nieaktywny zbyt długo w ekstremalnym trybie niebezpiecznym. Twój rozdział został usunięty.",
       "minutes": "minut",
       "words": "słów"
-    }
+    },
+    "subchapter": "Podrozdział",
+    "addSubchapter": "Dodaj podrozdział"
   },
   "features": {
     "sectionTitle": "Kluczowe funkcje",

@@ -17,6 +17,27 @@ export function countWords(text: string): number {
 }
 
 /**
+ * Count words in a chapter including all its subchapters
+ * 
+ * @param content The chapter content
+ * @param subchapters Optional array of subchapters
+ * @returns The total word count including all subchapters
+ */
+export function countTotalWords(content: string = '', subchapters: any[] = []): number {
+  // Count words in the current chapter
+  const chapterWordCount = countWords(content);
+  
+  // Count words in all subchapters
+  const subchapterWordCount = subchapters.reduce((total, subchapter) => {
+    // Recursively count words in nested subchapters
+    return total + countWords(subchapter.content || '') + 
+      countTotalWords('', subchapter.subchapters || []);
+  }, 0);
+  
+  return chapterWordCount + subchapterWordCount;
+}
+
+/**
  * Calculate the status color based on current word count compared to target word count
  *
  * @param currentWordCount The current word count

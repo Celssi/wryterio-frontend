@@ -125,6 +125,11 @@
         "message": "¿Estás seguro de que quieres eliminar {title}? Esta acción no se puede deshacer.",
         "confirmButton": "Eliminar capítulo"
       },
+      "deleteSubchapter": {
+        "title": "Eliminar subcapítulo",
+        "message": "¿Estás seguro de que quieres eliminar {title}? Esta acción no se puede deshacer.",
+        "confirmButton": "Eliminar subcapítulo"
+      },
       "confirm": "Confirmar",
       "cancel": "Cancelar"
     },
@@ -144,6 +149,14 @@
       "bookDeleted": {
         "title": "¡Éxito!",
         "message": "Libro eliminado con éxito"
+      },
+      "subchapterCreated": {
+        "title": "¡Éxito!",
+        "message": "Subcapítulo creado con éxito"
+      },
+      "subchapterDeleted": {
+        "title": "¡Éxito!",
+        "message": "Subcapítulo eliminado con éxito"
       }
     },
     "dangerMode": {
@@ -164,7 +177,9 @@
       "deletedMessage": "Estuviste inactivo demasiado tiempo en el modo peligro extremo. Tu capítulo ha sido eliminado.",
       "minutes": "minutos",
       "words": "palabras"
-    }
+    },
+    "subchapter": "Subcapítulo",
+    "addSubchapter": "Añadir subcapítulo"
   },
   "features": {
     "sectionTitle": "Características principales",

@@ -6,6 +6,7 @@ import { ConfirmationDialog } from '@/components/ui/feedback';
 import { useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLocalization } from '@/hooks/useLocalization';
+import { useToast } from '@/hooks/useToast';
 import { Book, Chapter } from '@/models';
 import { bookOperationsService, dialogService, TranslationFunction } from '@/services';
 import { useBookStore, useEditorStateStore, useUIStateStore } from '@/stores';
@@ -22,6 +23,7 @@ const EditorPage = observer(() => {
 
   const { colors, elementStyles } = useThemeValues();
   const { t } = useLocalization();
+  const toast = useToast();
 
   // Use UI store for expanded books instead of local state
   const { expandedBookIds } = uiStateStore;
@@ -32,8 +34,10 @@ const EditorPage = observer(() => {
   // Use dialog service instead of local state
   const isDeleteBookDialogOpen = dialogService.isDialogOpen('deleteBook');
   const isDeleteChapterDialogOpen = dialogService.isDialogOpen('deleteChapter');
+  const isDeleteSubchapterDialogOpen = dialogService.isDialogOpen('deleteSubchapter');
   const bookToDelete = dialogService.getDialogData<Book>('deleteBook');
   const chapterToDelete = dialogService.getDialogData<Chapter>('deleteChapter');
+  const subchapterToDelete = dialogService.getDialogData<Chapter>('deleteSubchapter');
 
   const cancelRef = useRef<HTMLButtonElement>(null) as RefObject<HTMLButtonElement>;
 
@@ -136,9 +140,63 @@ const EditorPage = observer(() => {
   };
 
   const switchChapter = async (chapterId: string) => {
-    if (!currentBook) return;
     await bookStore.selectChapter(chapterId);
     editorStateStore.closeSidebarOnMobile();
+  };
+
+  // Create a new subchapter for a parent chapter
+  const createSubchapter = async (parentChapterId: string) => {
+    const parent = bookStore.findChapterOrSubchapterById(parentChapterId);
+    const parentTitle = parent ? parent.title : '';
+    const subchapterCount = parent?.subchapters?.length || 0;
+    
+    // Generate a title based on the parent chapter
+    const subchapterTitle = `${parentTitle} - ${t('editor.subchapter')} ${subchapterCount + 1}`;
+    
+    try {
+      // Create the subchapter
+      await bookStore.createSubchapter(parentChapterId, subchapterTitle);
+      
+      // Show success toast
+      const toastData = t.raw('editor.toasts.subchapterCreated') as { title: string; message: string };
+      toast.success(toastData.title || 'Subchapter Created', toastData.message || 'New subchapter has been added');
+      
+      // Auto-close the mobile sidebar
+      editorStateStore.closeSidebarOnMobile();
+    } catch (error) {
+      console.error('Failed to create subchapter:', error);
+      toast.error('Error', 'Failed to create subchapter');
+    }
+  };
+
+  // Delete a subchapter with confirmation dialog
+  const handleDeleteSubchapter = async () => {
+    const subchapter = dialogService.getDialogData<Chapter>('deleteSubchapter');
+    if (!subchapter) return;
+
+    try {
+      await bookStore.deleteSubchapter(subchapter.id);
+      
+      // Show success toast
+      const toastData = t.raw('editor.toasts.subchapterDeleted') as { title: string; message: string };
+      toast.success(toastData.title || 'Subchapter Deleted', toastData.message || 'The subchapter has been removed');
+      
+      // Close the dialog
+      dialogService.closeDialog('deleteSubchapter');
+    } catch (error) {
+      console.error('Failed to delete subchapter:', error);
+      toast.error('Error', 'Failed to delete subchapter');
+    }
+  };
+
+  // Reorder subchapters within a parent chapter
+  const reorderSubchapters = async (parentChapterId: string, reorderedIds: string[]) => {
+    try {
+      await bookStore.reorderSubchapters(parentChapterId, reorderedIds);
+    } catch (error) {
+      console.error('Failed to reorder subchapters:', error);
+      toast.error('Error', 'Failed to reorder subchapters');
+    }
   };
 
   const handleDeleteBook = async () => {
@@ -194,6 +252,15 @@ const EditorPage = observer(() => {
               onDeleteChapter={chapter => dialogService.openDialog('deleteChapter', chapter)}
               onReorderChapters={(bookId, reorderedIds) => bookStore.reorderChapters(reorderedIds)}
               onCreateChapter={createNewChapter}
+              onCreateSubchapter={createSubchapter}
+              onDeleteSubchapter={subchapterId => {
+                const subchapter = bookStore.findChapterOrSubchapterById(subchapterId);
+                if (subchapter) {
+                  dialogService.openDialog('deleteSubchapter', subchapter);
+                }
+                return Promise.resolve();
+              }}
+              onReorderSubchapters={reorderSubchapters}
             />
           )}
         </VStack>
@@ -230,6 +297,22 @@ const EditorPage = observer(() => {
             : ''
         }
         confirmButtonText={t('editor.dialogs.deleteChapter.confirmButton')}
+        cancelRef={cancelRef}
+        isDestructive={true}
+      />
+
+      {/* Subchapter delete confirmation dialog */}
+      <ConfirmationDialog
+        isOpen={isDeleteSubchapterDialogOpen}
+        onClose={() => dialogService.closeDialog('deleteSubchapter')}
+        onConfirm={handleDeleteSubchapter}
+        title={t('editor.dialogs.deleteSubchapter.title')}
+        message={
+          subchapterToDelete
+            ? t('editor.dialogs.deleteSubchapter.message', { title: subchapterToDelete.title })
+            : ''
+        }
+        confirmButtonText={t('editor.dialogs.deleteSubchapter.confirmButton')}
         cancelRef={cancelRef}
         isDestructive={true}
       />

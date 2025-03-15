@@ -99,7 +99,8 @@
       "underTarget": "Getting closer! You're between 10-20% under your target word count.",
       "overTarget": "You've exceeded your target by 10-20%. Great work!",
       "farUnderTarget": "You're more than 20% below your target word count.",
-      "farOverTarget": "You've exceeded your target by more than 20%. Excellent!"
+      "farOverTarget": "You've exceeded your target by more than 20%. Excellent!",
+      "includesSubchapters": "Includes subchapters"
     },
     "actions": {
       "createBook": "Create Book",
@@ -125,6 +126,11 @@
         "message": "Are you sure you want to delete {title}? This action cannot be undone.",
         "confirmButton": "Delete Chapter"
       },
+      "deleteSubchapter": {
+        "title": "Delete Subchapter",
+        "message": "Are you sure you want to delete {title}? This action cannot be undone.",
+        "confirmButton": "Delete Subchapter"
+      },
       "confirm": "Confirm",
       "cancel": "Cancel"
     },
@@ -144,6 +150,14 @@
       "bookDeleted": {
         "title": "Success!",
         "message": "Book deleted successfully"
+      },
+      "subchapterCreated": {
+        "title": "Success!",
+        "message": "Subchapter created successfully"
+      },
+      "subchapterDeleted": {
+        "title": "Success!",
+        "message": "Subchapter deleted successfully"
       }
     },
     "dangerMode": {
@@ -164,7 +178,10 @@
       "deletedMessage": "You were idle for too long in extreme danger mode. Your chapter has been deleted.",
       "minutes": "minutes",
       "words": "words"
-    }
+    },
+    "addBook": "Add Book",
+    "subchapter": "Subchapter",
+    "addSubchapter": "Add Subchapter"
   },
   "features": {
     "sectionTitle": "Key Features",

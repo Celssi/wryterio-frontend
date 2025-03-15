@@ -125,6 +125,11 @@
         "message": "Är du säker på att du vill radera {title}? Denna åtgärd kan inte ångras.",
         "confirmButton": "Radera kapitel"
       },
+      "deleteSubchapter": {
+        "title": "Radera underkapitel",
+        "message": "Är du säker på att du vill radera {title}? Denna åtgärd kan inte ångras.",
+        "confirmButton": "Radera underkapitel"
+      },
       "confirm": "Bekräfta",
       "cancel": "Avbryt"
     },
@@ -144,6 +149,14 @@
       "bookDeleted": {
         "title": "Framgång!",
         "message": "Boken har tagits bort"
+      },
+      "subchapterCreated": {
+        "title": "Framgång!",
+        "message": "Underkapitlet har skapats"
+      },
+      "subchapterDeleted": {
+        "title": "Framgång!",
+        "message": "Underkapitlet har raderats"
       }
     },
     "dangerMode": {
@@ -164,7 +177,9 @@
       "deletedMessage": "Du var inaktiv för länge i extremt farligt läge. Ditt kapitel har raderats.",
       "minutes": "minuter",
       "words": "ord"
-    }
+    },
+    "subchapter": "Underkapitel",
+    "addSubchapter": "Lägg till underkapitel"
   },
   "features": {
     "sectionTitle": "Nyckelfunktioner",

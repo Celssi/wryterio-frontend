@@ -214,7 +214,7 @@ export class BookStore implements IBookStore {
       this.currentBook = updatedBook;
 
       if (this.currentChapter?.id === chapterId) {
-        const updatedChapter = updatedBook.chapters.find(c => c.id === chapterId) || null;
+        const updatedChapter = this.findChapterOrSubchapterById(chapterId);
         this.currentChapter = updatedChapter;
         this.updateOpenChapter(updatedChapter);
       }
@@ -397,7 +397,8 @@ export class BookStore implements IBookStore {
   async selectChapter(chapterId: string) {
     if (!this.currentBook) return;
 
-    const chapter = this.currentBook.chapters.find(c => c.id === chapterId);
+    // Use findChapterOrSubchapterById instead of directly checking currentBook.chapters
+    const chapter = this.findChapterOrSubchapterById(chapterId);
     if (!chapter) return;
 
     runInAction(() => {
@@ -486,6 +487,160 @@ export class BookStore implements IBookStore {
    */
   findChapterById(chapterId: string): { book: Book; chapter: Chapter } | undefined {
     return findChapterById(this.books, chapterId);
+  }
+
+  /**
+   * Add a new subchapter to the specified parent chapter
+   */
+  async createSubchapter(parentChapterId: string, title: string): Promise<Chapter | null> {
+    if (!this.currentBook) return null;
+
+    // Find parent chapter
+    const parentChapter = this.findChapterOrSubchapterById(parentChapterId);
+    if (!parentChapter) return null;
+
+    // Use the bookService to create a subchapter
+    const updatedBook = bookService.createSubchapter(this.currentBook, parentChapterId, title);
+    
+    // Find the newly created subchapter (last subchapter of the parent)
+    const newSubchapter = this.getLastSubchapter(updatedBook, parentChapterId);
+    if (!newSubchapter) return null;
+
+    runInAction(() => {
+      this.updateBookInState(updatedBook);
+      this.currentBook = updatedBook;
+      this.currentChapter = newSubchapter;
+      this.openChapters = [...this.openChapters, newSubchapter];
+    });
+
+    await this.saveToStorage();
+    return newSubchapter;
+  }
+
+  /**
+   * Helper method to get the last subchapter of a parent chapter
+   */
+  private getLastSubchapter(book: Book, parentChapterId: string): Chapter | null {
+    const findParentWithSubchapters = (chapters: Chapter[]): Chapter | null => {
+      for (const chapter of chapters) {
+        if (chapter.id === parentChapterId && chapter.subchapters && chapter.subchapters.length > 0) {
+          return chapter;
+        }
+
+        if (chapter.subchapters && chapter.subchapters.length > 0) {
+          const found = findParentWithSubchapters(chapter.subchapters);
+          if (found) return found;
+        }
+      }
+      return null;
+    };
+
+    const parent = findParentWithSubchapters(book.chapters);
+    if (!parent || !parent.subchapters || parent.subchapters.length === 0) return null;
+    
+    return parent.subchapters[parent.subchapters.length - 1];
+  }
+
+  /**
+   * Delete a subchapter
+   */
+  async deleteSubchapter(subchapterId: string): Promise<void> {
+    if (!this.currentBook) return;
+
+    // Check if the subchapter to delete is currently open or selected
+    const isOpen = this.isChapterOpen(subchapterId);
+    const isSelected = this.currentChapter?.id === subchapterId;
+
+    // Use the bookService to delete the subchapter
+    const updatedBook = bookService.deleteChapter(this.currentBook, subchapterId);
+
+    runInAction(() => {
+      this.updateBookInState(updatedBook);
+      this.currentBook = updatedBook;
+
+      // Update the openChapters list if necessary
+      if (isOpen) {
+        this.openChapters = this.openChapters.filter(chapter => chapter.id !== subchapterId);
+      }
+
+      // Update the currentChapter if necessary
+      if (isSelected && this.openChapters.length > 0) {
+        this.currentChapter = this.openChapters[0];
+      } else if (isSelected) {
+        this.currentChapter = null;
+      }
+    });
+
+    await this.saveToStorage();
+  }
+
+  /**
+   * Select a subchapter
+   */
+  async selectSubchapter(subchapterId: string): Promise<void> {
+    // This is the same as selecting a chapter
+    await this.selectChapter(subchapterId);
+  }
+
+  /**
+   * Update subchapter content
+   */
+  async updateSubchapterContent(subchapterId: string, content: string): Promise<void> {
+    // This can use the same method as updating a chapter
+    await this.updateChapterContent(subchapterId, content);
+  }
+
+  /**
+   * Update subchapter title
+   */
+  async updateSubchapterTitle(subchapterId: string, title: string): Promise<void> {
+    // This can use the same method as updating a chapter title
+    await this.updateChapterTitle(subchapterId, title);
+  }
+
+  /**
+   * Update subchapter target word count
+   */
+  async updateSubchapterTargetWordCount(subchapterId: string, targetWordCount: string): Promise<void> {
+    if (!this.currentBook) return;
+
+    // Sanity check - validate that targetWordCount is a number
+    const targetWordCountNum = Number(targetWordCount);
+    if (isNaN(targetWordCountNum) && targetWordCount !== '') {
+      return;
+    }
+
+    // Use bookService to recursively find and update the subchapter
+    const updatedBook = bookService.updateChapterTargetWordCount(this.currentBook, subchapterId, targetWordCount);
+    await this.handleChapterUpdate(subchapterId, updatedBook);
+  }
+
+  /**
+   * Reorder subchapters
+   */
+  async reorderSubchapters(parentChapterId: string, reorderedSubchapterIds: string[]): Promise<void> {
+    if (!this.currentBook) return;
+
+    const updatedBook = bookService.reorderSubchapters(
+      this.currentBook,
+      parentChapterId,
+      reorderedSubchapterIds
+    );
+
+    runInAction(() => {
+      this.updateBookInState(updatedBook);
+      this.currentBook = updatedBook;
+    });
+
+    await this.saveToStorage();
+  }
+
+  /**
+   * Find a chapter or subchapter by ID
+   */
+  findChapterOrSubchapterById(chapterId: string): Chapter | null {
+    if (!this.currentBook) return null;
+    return bookService.findChapterById(this.currentBook, chapterId);
   }
 }
 

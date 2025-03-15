@@ -15,7 +15,7 @@ export const Sidebar = ({ children, isOpen = true, onClose, ...props }: SidebarP
 
   return (
     <Box
-      w={{ base: '100%', md: '250px', lg: '280px' }}
+      w={{ base: '100%', md: '300px', lg: '400px' }}
       h={props.h || '100%'}
       p={5}
       borderRight="1px"

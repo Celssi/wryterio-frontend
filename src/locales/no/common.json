@@ -125,13 +125,18 @@
         "message": "Er du sikker på at du vil slette {title}? Denne handlingen kan ikke angres.",
         "confirmButton": "Slett kapittel"
       },
+      "deleteSubchapter": {
+        "title": "Slett underkapittel",
+        "message": "Er du sikker på at du vil slette {title}? Denne handlingen kan ikke angres.",
+        "confirmButton": "Slett underkapittel"
+      },
       "confirm": "Bekreft",
       "cancel": "Avbryt"
     },
     "toasts": {
       "bookCreated": {
         "title": "Suksess!",
-        "message": "Bok opprettet"
+        "message": "Boken er opprettet"
       },
       "chapterCreated": {
         "title": "Suksess!",
@@ -143,7 +148,15 @@
       },
       "bookDeleted": {
         "title": "Suksess!",
-        "message": "Bok slettet"
+        "message": "Boken er slettet"
+      },
+      "subchapterCreated": {
+        "title": "Suksess!",
+        "message": "Underkapittel opprettet"
+      },
+      "subchapterDeleted": {
+        "title": "Suksess!",
+        "message": "Underkapittel slettet"
       }
     },
     "dangerMode": {
@@ -164,7 +177,9 @@
       "deletedMessage": "Du var inaktiv for lenge i ekstrem faremodus. Kapittelet ditt har blitt slettet.",
       "minutes": "minutter",
       "words": "ord"
-    }
+    },
+    "subchapter": "Underkapittel",
+    "addSubchapter": "Legg til underkapittel"
   },
   "features": {
     "sectionTitle": "Nøkkelfunksjoner",

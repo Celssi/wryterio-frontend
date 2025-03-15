@@ -41,9 +41,19 @@ export interface IBookStore {
   updateChapterTitle(chapterId: string, title: string): Promise<void>;
   reorderChapters(reorderedChapterIds: string[]): Promise<void>;
 
+  // Subchapter operations
+  createSubchapter(parentChapterId: string, title: string): Promise<Chapter | null>;
+  deleteSubchapter(subchapterId: string): Promise<void>;
+  selectSubchapter(subchapterId: string): Promise<void>;
+  updateSubchapterContent(subchapterId: string, content: string): Promise<void>;
+  updateSubchapterTitle(subchapterId: string, title: string): Promise<void>;
+  updateSubchapterTargetWordCount(subchapterId: string, targetWordCount: string): Promise<void>;
+  reorderSubchapters(parentChapterId: string, reorderedSubchapterIds: string[]): Promise<void>;
+
   // Utility methods
   saveState(): Promise<void>;
   loadState(): Promise<void>;
   findBookById(bookId: string): Book | undefined;
   findChapterById(chapterId: string): { book: Book; chapter: Chapter } | undefined;
+  findChapterOrSubchapterById(chapterId: string): Chapter | null;
 }

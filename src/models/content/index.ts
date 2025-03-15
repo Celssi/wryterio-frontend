@@ -12,6 +12,8 @@ export interface Chapter {
   title: string;
   content: string;
   targetWordCount?: string;
+  subchapters?: Chapter[];
+  parentId?: string;
 }
 
 /**

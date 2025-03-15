@@ -125,6 +125,11 @@
         "message": "Oletko varma, että haluat poistaa luvun {title}? Tätä toimintoa ei voi kumota.",
         "confirmButton": "Poista Luku"
       },
+      "deleteSubchapter": {
+        "title": "Poista Alaluku",
+        "message": "Oletko varma, että haluat poistaa alaluvun {title}? Tätä toimintoa ei voi kumota.",
+        "confirmButton": "Poista Alaluku"
+      },
       "confirm": "Vahvista",
       "cancel": "Peruuta"
     },
@@ -144,6 +149,14 @@
       "bookDeleted": {
         "title": "Onnistui!",
         "message": "Kirja poistettu onnistuneesti"
+      },
+      "subchapterCreated": {
+        "title": "Onnistui!",
+        "message": "Alaluku luotu onnistuneesti"
+      },
+      "subchapterDeleted": {
+        "title": "Onnistui!",
+        "message": "Alaluku poistettu onnistuneesti"
       }
     },
     "dangerMode": {
@@ -164,7 +177,9 @@
       "deletedMessage": "Olit toimettomana liian kauan äärimmäisessä vaaratilassa. Lukusi on poistettu.",
       "minutes": "minuuttia",
       "words": "sanaa"
-    }
+    },
+    "subchapter": "Alaluku",
+    "addSubchapter": "Lisää Alaluku"
   },
   "features": {
     "sectionTitle": "Tärkeimmät ominaisuudet",
@@ -393,24 +408,6 @@
         "logoutFailed": "Uloskirjautuminen epäonnistui",
         "deleteFailed": "Tilin poistaminen epäonnistui"
       }
-    }
-  },
-  "toasts": {
-    "bookCreated": {
-      "title": "Onnistui!",
-      "message": "Kirja luotu onnistuneesti"
-    },
-    "chapterCreated": {
-      "title": "Onnistui!",
-      "message": "Luku luotu onnistuneesti"
-    },
-    "chapterDeleted": {
-      "title": "Onnistui!",
-      "message": "Luku poistettu onnistuneesti"
-    },
-    "bookDeleted": {
-      "title": "Onnistui!",
-      "message": "Kirja poistettu onnistuneesti"
     }
   },
   "pricing": {

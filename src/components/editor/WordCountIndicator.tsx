@@ -1,10 +1,11 @@
 import { useLocalization } from '@/hooks/useLocalization';
 import { textService, TranslationFunction } from '@/services';
-import { Box, Text } from '@chakra-ui/react';
+import { Box, Flex, Text } from '@chakra-ui/react';
 
 interface WordCountIndicatorProps {
   currentWordCount: number;
   targetWordCount: number | string;
+  includesSubchapters?: boolean;
 }
 
 /**
@@ -55,9 +56,11 @@ export const WordCountIndicator = ({
       transition="opacity 0.2s"
       cursor="help"
     >
-      <Text fontSize="sm" fontWeight="medium" color={statusColor}>
-        {currentWordCount}/{targetCount}
-      </Text>
+      <Flex direction="column" alignItems="center">
+        <Text fontSize="sm" fontWeight="medium" color={statusColor}>
+          {currentWordCount}/{targetCount}
+        </Text>
+      </Flex>
     </Box>
   );
 };
