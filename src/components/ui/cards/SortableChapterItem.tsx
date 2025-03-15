@@ -45,11 +45,9 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const hasSubchapters = subchapters && subchapters.length > 0;
 
-  // Check if any of this chapter's subchapters is currently selected
   const isSubchapterSelected =
     currentChapterId !== null && subchapters.some(subchapter => subchapter.id === currentChapterId);
 
-  // Auto-expand when a subchapter is selected
   useEffect(() => {
     if (isSubchapterSelected && !isExpanded) {
       setIsExpanded(true);
@@ -65,12 +63,10 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
     e.stopPropagation();
     if (onCreateSubchapter) {
       await onCreateSubchapter(id);
-      // Auto-expand when adding a subchapter
       setIsExpanded(true);
     }
   };
 
-  // Construct the right actions (expand button)
   const rightActions = (
     <Box ml={1}>
       <Button
@@ -99,7 +95,6 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
 
   return (
     <Box width="100%">
-      {/* Use the base sortable item component */}
       <SortableItemBase
         id={id}
         title={title}
@@ -113,7 +108,6 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
         isSubchapter={false}
       />
 
-      {/* Subchapters list */}
       {isExpanded && hasSubchapters && onSubchapterSelect && onSubchaptersReorder && (
         <SortableSubchapterList
           subchapters={subchapters}
@@ -124,7 +118,6 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
         />
       )}
 
-      {/* Add subchapter button - Now visible when expanded, not just when active */}
       {isExpanded && onCreateSubchapter && (
         <Box pl={{ base: 4, md: 6 }} width="100%" mt={2}>
           <Button

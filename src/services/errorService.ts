@@ -18,7 +18,6 @@ export interface ErrorDetails {
   category: ErrorCategory;
   originalError?: unknown;
   code?: string;
-  shouldReport?: boolean;
   context?: Record<string, unknown>;
 }
 
@@ -44,11 +43,6 @@ export class ErrorService {
     // Show user feedback if appropriate
     if (this.shouldShowToast(details)) {
       this.showErrorToast(details);
-    }
-
-    // Report error to monitoring service if needed
-    if (details.shouldReport) {
-      this.reportError(details);
     }
   }
 
@@ -95,7 +89,6 @@ export class ErrorService {
       category,
       originalError: error,
       code,
-      shouldReport: category !== ErrorCategory.VALIDATION,
     };
   }
 
@@ -109,7 +102,6 @@ export class ErrorService {
       category: ErrorCategory.DATABASE,
       originalError: error,
       code: errorWithCode?.code,
-      shouldReport: true,
       context: { operation },
     };
   }
@@ -138,20 +130,6 @@ export class ErrorService {
       details.originalError || '',
       details.context || ''
     );
-  }
-
-  /**
-   * Report an error to error monitoring service
-   * This is a placeholder for integration with services like Sentry
-   */
-  private reportError(details: ErrorDetails): void {
-    // In the future, integrate with error reporting service like Sentry
-    // Example: Sentry.captureException(details.originalError, {
-    //   extra: { category: details.category, ...details.context }
-    // });
-
-    // For now, just log that we would report this
-    console.log('Would report error to monitoring service:', details);
   }
 }
 

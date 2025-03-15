@@ -35,7 +35,6 @@ export class BookOperationsService {
    * @returns Promise that resolves to true if user wants to upgrade
    */
   private showUpgradeDialog(type: 'book' | 'chapter'): void {
-    // Open the pricing dialog with the type of limit reached
     dialogService.openDialog('pricing', { limitType: type });
   }
 
@@ -52,7 +51,6 @@ export class BookOperationsService {
     chapterTitle: string,
     t: TranslationFunction
   ): Promise<Book | null> {
-    // Check if user can create more books
     const currentUser = auth.currentUser;
     if (!currentUser) {
       return null;
@@ -65,12 +63,10 @@ export class BookOperationsService {
     );
 
     if (!canCreateMore) {
-      // Show pricing dialog with book limit type
       this.showUpgradeDialog('book');
       return null;
     }
 
-    // Create the book
     const newBook = await bookStore.createBook(bookTitle);
     await bookStore.addChapter(chapterTitle);
 
@@ -86,7 +82,6 @@ export class BookOperationsService {
    * @param t Translation function
    */
   async addChapterWithToast(chapterTitle: string, t: TranslationFunction): Promise<void> {
-    // Check if user can create more chapters
     const currentUser = auth.currentUser;
     if (!currentUser || !bookStore.currentBook) {
       return;
@@ -99,12 +94,10 @@ export class BookOperationsService {
     );
 
     if (!canCreateMore) {
-      // Show pricing dialog with chapter limit type
       this.showUpgradeDialog('chapter');
       return;
     }
 
-    // Add the chapter
     await bookStore.addChapter(chapterTitle);
     this.showToastNotification('editor.toasts.chapterCreated', t);
   }
@@ -146,5 +139,4 @@ export class BookOperationsService {
   }
 }
 
-// Export a singleton instance
 export const bookOperationsService = new BookOperationsService();

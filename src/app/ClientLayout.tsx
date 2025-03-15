@@ -18,7 +18,6 @@ export default function ClientLayout({ children }: WithChildren) {
   };
 
   const handleAcceptCookies = useCallback(() => {
-    console.log('Cookies accepted');
     // Dispatch a custom event to notify other components about consent change
     if (typeof window !== 'undefined') {
       const event = new StorageEvent('storage', {
@@ -31,7 +30,6 @@ export default function ClientLayout({ children }: WithChildren) {
   }, []);
 
   const handleRejectCookies = useCallback(() => {
-    console.log('Cookies rejected');
     // Dispatch a custom event to notify other components about consent change
     if (typeof window !== 'undefined') {
       const event = new StorageEvent('storage', {

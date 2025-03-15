@@ -215,7 +215,6 @@ const deleteUserDataFromFirestore = async (userId: string) => {
     try {
       await deleteDoc(doc(db, 'users', userId));
     } catch (error) {
-      // User document might not exist, so we can ignore this error
       console.log('User document deletion error (may be normal):', error);
     }
   } catch (error) {

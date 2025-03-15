@@ -38,7 +38,6 @@ export const EditorTabs = observer(
     const [localShowEditBar, setLocalShowEditBar] = useState(false);
     const { t } = useLocalization();
 
-    // Use external state if provided, otherwise use local state
     const isEditBarVisible = showSettingsBar !== undefined ? showSettingsBar : localShowEditBar;
 
     const toggleEditBar = (e: ReactMouseEvent) => {
@@ -50,20 +49,18 @@ export const EditorTabs = observer(
       }
     };
 
-    // Function to get icon color based on word count status
     const getChapterIconColor = (chapter: Chapter): string => {
       const isActive = currentChapter?.id === chapter.id;
       const defaultColor = isActive ? (isDark ? 'teal.200' : 'teal.600') : colors.textColor;
 
-      // If no content or no target, use default color
       if (!chapter.content || !chapter.targetWordCount) {
         return isActive
           ? isDark
             ? '#4FD1C5'
-            : '#2C7A7B' // teal.200 or teal.600
+            : '#2C7A7B'
           : isDark
             ? '#A0AEC0'
-            : '#718096'; // Default text colors
+            : '#718096';
       }
 
       const wordCount = countWords(chapter.content);
@@ -76,12 +73,11 @@ export const EditorTabs = observer(
       if (statusColor === 'teal.200') return '#4FD1C5';
       if (statusColor === 'teal.600') return '#2C7A7B';
 
-      // For text color from colors object
       if (statusColor === colors.textColor) {
         return isDark ? '#A0AEC0' : '#718096';
       }
 
-      return statusColor; // Return as is if it's already a valid color
+      return statusColor;
     };
 
     return (

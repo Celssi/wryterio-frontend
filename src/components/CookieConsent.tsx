@@ -114,8 +114,6 @@ const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, r
   const handleAccept = () => {
     // First set the status in localStorage
     setCookieConsentStatus('accepted');
-    // Debug log
-    console.log('Cookie consent accepted, setting visible to false');
     // Then remove any navigation flags
     localStorage.removeItem('consent-shown');
     // Call the callback
@@ -127,8 +125,6 @@ const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, r
   const handleReject = () => {
     // First set the status in localStorage
     setCookieConsentStatus('rejected');
-    // Debug log
-    console.log('Cookie consent rejected, setting visible to false');
     // Then remove any navigation flags
     localStorage.removeItem('consent-shown');
     // Call the callback
