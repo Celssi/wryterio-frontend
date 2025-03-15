@@ -13,21 +13,12 @@ export function useLocalization() {
   const { languageStore } = useStores();
 
   return {
-    // Translation function
     t,
-
-    // Current locale
     currentLocale: languageStore.currentLocale,
-
-    // All supported locales
     supportedLocales: languageStore.allLocales,
-
-    // Change locale function
     changeLocale: (locale: SupportedLocale) => {
       languageStore.setLocale(locale);
     },
-
-    // Flag emojis for each language
     flags: {
       en: '🇬🇧',
       fi: '🇫🇮',

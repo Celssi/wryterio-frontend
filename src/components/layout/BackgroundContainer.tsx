@@ -62,8 +62,8 @@ export const BackgroundContainer = ({
               colorMode === 'dark'
                 ? 'blur(10px) brightness(0.9)'
                 : 'blur(7px) brightness(1.05) contrast(1.05) saturate(1.1)',
-            transform: 'scale(1.1)', // To avoid blur edges
-            opacity: opacity, // Dynamic opacity based on theme
+            transform: 'scale(1.1)',
+            opacity: opacity,
           }}
         >
           <source src={videoSrc} type="video/mp4" />

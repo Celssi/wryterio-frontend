@@ -86,7 +86,6 @@ export const Button = ({ variant = 'primary', children, ...props }: ButtonProps)
   const { colorMode } = useColorMode();
   const { colors, elementStyles, animations } = useThemeValues();
 
-  // Base button properties
   const baseProps = {
     size: props.size || 'md',
     py: props.py || (props.size === 'lg' ? 7 : 4),
@@ -101,7 +100,6 @@ export const Button = ({ variant = 'primary', children, ...props }: ButtonProps)
     ...props,
   };
 
-  // Get the theme-dependent variant styles
   const variantStyles = getVariantStyles(variant, {
     colorMode,
     colors,
@@ -109,7 +107,6 @@ export const Button = ({ variant = 'primary', children, ...props }: ButtonProps)
     animations,
   });
 
-  // Apply the selected variant style
   return (
     <ChakraButton {...baseProps} {...variantStyles} variant={chakraVariantMap[variant]}>
       {children}

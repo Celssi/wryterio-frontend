@@ -13,15 +13,12 @@ import { useEffect } from 'react';
 export function useToast() {
   const { showAlert } = useAlert();
 
-  // Register the showAlert function with the toast service
   useEffect(() => {
     const showToast = (title: string, message: string, type: ToastType) => {
       showAlert(message, type, title);
     };
 
     toastService.registerToastHandler(showToast);
-
-    // No cleanup needed as we're using a singleton service
   }, [showAlert]);
 
   return toastService;

@@ -9,7 +9,6 @@ import { Flex, Text } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
 import Link from 'next/link';
 
-// Define a single animation to be reused
 const fadeInAnimation = keyframes`
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
@@ -21,7 +20,6 @@ export default function Home() {
   const { t } = useLocalization();
   const isDark = colorMode === 'dark';
 
-  // Text color based on theme
   const textColor = isDark ? colors.textColor : 'rgba(40, 70, 100, 0.9)';
   const textShadow = isDark ? '0 2px 4px rgba(0,0,0,0.3)' : '0 1px 3px rgba(0,0,0,0.1)';
 
