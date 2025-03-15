@@ -343,6 +343,7 @@
       "portalFailed": "Kunne ikke åpne abonnementsadministrasjon"
     },
     "loginRequired": "Vennligst logg inn for å abonnere",
+    "taxDisclaimer": "Prisen som vises inkluderer ikke gjeldende skatter, som kan bli lagt til ved betaling.",
     "page": {
       "title": "Velg din plan",
       "subtitle": "Lås opp hele potensialet til Wryterio med vårt Premium-abonnement",
@@ -499,6 +500,21 @@
       },
       "perMonth": "/måned",
       "recommended": "ANBEFALT"
+    },
+    "errors": {
+      "checkoutFailed": "Kunne ikke opprette betalingsøkt",
+      "portalFailed": "Kunne ikke åpne abonnementsstyring"
+    },
+    "loginRequired": "Vennligst logg inn for å abonnere",
+    "taxDisclaimer": "Prisen som vises inkluderer ikke gjeldende skatter, som kan bli lagt til ved betaling.",
+    "page": {
+      "title": "Velg din plan",
+      "subtitle": "Lås opp hele potensialet til Wryterio med vårt Premium-abonnement",
+      "currentPlan": "Nåværende plan",
+      "signUpFree": "Registrer deg gratis",
+      "subscribeNow": "Abonner nå",
+      "manageSubscription": "Administrer abonnement",
+      "viewDetails": "Se detaljer"
     }
   },
   "changelog": {

@@ -456,6 +456,7 @@
       "portalFailed": "Nie udało się otworzyć zarządzania subskrypcją"
     },
     "loginRequired": "Zaloguj się, aby dokonać subskrypcji",
+    "taxDisclaimer": "Wyświetlana cena nie zawiera odpowiednich podatków, które mogą zostać doliczane podczas finalizacji zakupu.",
     "page": {
       "title": "Wybierz swój plan",
       "subtitle": "Odblokuj pełny potencjał Wryterio dzięki naszej subskrypcji Premium",

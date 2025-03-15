@@ -445,7 +445,8 @@
       "checkoutFailed": "Error al crear la sesión de pago",
       "portalFailed": "Error al abrir la gestión de suscripción"
     },
-    "loginRequired": "Inicia sesión para suscribirte",
+    "loginRequired": "Por favor, inicia sesión para suscribirte",
+    "taxDisclaimer": "El precio mostrado no incluye impuestos aplicables, que pueden añadirse durante el pago.",
     "page": {
       "title": "Elige tu plan",
       "subtitle": "Desbloquea todo el potencial de Wryterio con nuestra suscripción Premium",

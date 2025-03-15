@@ -443,9 +443,10 @@
     },
     "errors": {
       "checkoutFailed": "Échec de la création de la session de paiement",
-      "portalFailed": "Échec de l'ouverture de la gestion d'abonnement"
+      "portalFailed": "Échec de l'ouverture de la gestion de l'abonnement"
     },
-    "loginRequired": "Connectez-vous pour vous abonner",
+    "loginRequired": "Veuillez vous connecter pour vous abonner",
+    "taxDisclaimer": "Le prix affiché exclut les taxes applicables, qui peuvent être ajoutées lors du paiement.",
     "page": {
       "title": "Choisissez votre plan",
       "subtitle": "Débloquez tout le potentiel de Wryterio avec notre abonnement Premium",

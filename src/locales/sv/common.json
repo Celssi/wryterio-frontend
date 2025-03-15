@@ -444,6 +444,7 @@
       "portalFailed": "Misslyckades med att öppna prenumerationshantering"
     },
     "loginRequired": "Vänligen logga in för att prenumerera",
+    "taxDisclaimer": "Priset som visas exkluderar tillämpliga skatter, som kan läggas till vid kassan.",
     "page": {
       "title": "Välj din plan",
       "subtitle": "Lås upp Wryterios fulla potential med vår Premium-prenumeration",

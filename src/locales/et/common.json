@@ -454,6 +454,7 @@
       "portalFailed": "Tellimuste haldamise avamine ebaõnnestus"
     },
     "loginRequired": "Tellimiseks peate sisse logima",
+    "taxDisclaimer": "Näidatud hind ei sisalda kohaldatavaid makse, mida võidakse lisada kassas.",
     "page": {
       "title": "Vali oma plaan",
       "subtitle": "Ava Wryterio täielik potentsiaal meie Premium-tellimusega",

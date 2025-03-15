@@ -446,6 +446,7 @@
       "portalFailed": "Abonnementverwaltung konnte nicht geöffnet werden"
     },
     "loginRequired": "Bitte melden Sie sich an, um zu abonnieren",
+    "taxDisclaimer": "Der angezeigte Preis enthält keine anwendbaren Steuern, die an der Kasse hinzugefügt werden können.",
     "page": {
       "title": "Wählen Sie Ihren Plan",
       "subtitle": "Nutzen Sie das volle Potenzial von Wryterio mit unserem Premium-Abonnement",

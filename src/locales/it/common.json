@@ -454,6 +454,7 @@
       "portalFailed": "Impossibile aprire la gestione dell'abbonamento"
     },
     "loginRequired": "Accedi per sottoscrivere un abbonamento",
+    "taxDisclaimer": "Il prezzo indicato non include le tasse applicabili, che potrebbero essere aggiunte al momento del pagamento.",
     "page": {
       "title": "Scegli il Tuo Piano",
       "subtitle": "Sblocca il pieno potenziale di Wryterio con il nostro abbonamento Premium",
