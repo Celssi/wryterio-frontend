@@ -3,6 +3,7 @@ import { WithChildren } from '@/models/common';
 
 import ClientLayout from './ClientLayout';
 import './globals.css';
+import { metadata } from './metadata';
 
 // Script for early theme detection to prevent flickering
 const themeDetectionScript = `
@@ -29,23 +30,19 @@ const themeDetectionScript = `
   })();
 `;
 
+// Export the metadata to be used by Next.js
+export { metadata };
+
 export default function RootLayout({ children }: WithChildren) {
   return (
     <html suppressHydrationWarning>
       <head>
-        <title>Wryterio - A Writing App for Authors</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0"></meta>
-
         {/* Script to prevent theme flickering - suppressHydrationWarning to avoid hydration mismatch */}
         <script
           dangerouslySetInnerHTML={{ __html: themeDetectionScript }}
           suppressHydrationWarning
         />
-        <meta name="application-name" content="Wryterio" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="format-detection" content="telephone=no" />
-        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </head>
       <body>
         <Provider>
