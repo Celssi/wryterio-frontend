@@ -46,12 +46,12 @@ export default function Changelog() {
             borderColor={colors.accentColor}
             transform="translateY(0)"
             transition="transform 0.3s ease"
-            _hover={{ transform: "translateY(-5px)" }}
+            _hover={{ transform: 'translateY(-5px)' }}
           >
             <SectionHeading color={colors.accentColor} textAlign="center">
               {t('changelog.version')} 0.2.0 - 15.3.2025
             </SectionHeading>
-            
+
             <Box mt={8}>
               <Heading
                 as="h3"
@@ -66,47 +66,26 @@ export default function Changelog() {
               >
                 {t('changelog.added')}
               </Heading>
-              <Box 
-                as="ul" 
-                mb={6} 
+              <Box
+                as="ul"
+                mb={6}
                 pl={6}
                 listStyleType="disc"
                 listStylePosition="outside"
                 ml={4}
                 p={2}
               >
-                <Box 
-                  as="li" 
-                  color={colors.textColor}
-                  mb={2}
-                  fontSize="md"
-                  lineHeight="tall"
-                  pl={2}
-                >
+                <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
                   {t('changelog.v020.added.subchapters')}
                 </Box>
-                <Box 
-                  as="li" 
-                  color={colors.textColor}
-                  mb={2}
-                  fontSize="md"
-                  lineHeight="tall"
-                  pl={2}
-                >
+                <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
                   {t('changelog.v020.added.richText')}
                 </Box>
-                <Box 
-                  as="li" 
-                  color={colors.textColor}
-                  mb={2}
-                  fontSize="md"
-                  lineHeight="tall"
-                  pl={2}
-                >
+                <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
                   {t('changelog.v020.added.dragDrop')}
                 </Box>
               </Box>
-              
+
               <Heading
                 as="h3"
                 size="md"
@@ -120,33 +99,19 @@ export default function Changelog() {
               >
                 {t('changelog.changed')}
               </Heading>
-              <Box 
-                as="ul" 
-                mb={4} 
+              <Box
+                as="ul"
+                mb={4}
                 pl={6}
                 listStyleType="disc"
                 listStylePosition="outside"
                 ml={4}
                 p={2}
               >
-                <Box 
-                  as="li" 
-                  color={colors.textColor}
-                  mb={2}
-                  fontSize="md"
-                  lineHeight="tall"
-                  pl={2}
-                >
+                <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
                   {t('changelog.v020.changed.ui')}
                 </Box>
-                <Box 
-                  as="li" 
-                  color={colors.textColor}
-                  mb={2}
-                  fontSize="md"
-                  lineHeight="tall"
-                  pl={2}
-                >
+                <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
                   {t('changelog.v020.changed.performance')}
                 </Box>
               </Box>
@@ -166,12 +131,12 @@ export default function Changelog() {
             borderColor={colors.secondaryAccent}
             transform="translateY(0)"
             transition="transform 0.3s ease"
-            _hover={{ transform: "translateY(-5px)" }}
+            _hover={{ transform: 'translateY(-5px)' }}
           >
             <SectionHeading color={colors.secondaryAccent} textAlign="center">
               {t('changelog.version')} 0.1.0 - 01.02.2025
             </SectionHeading>
-            
+
             <Box mt={8}>
               <Heading
                 as="h3"
@@ -186,73 +151,31 @@ export default function Changelog() {
               >
                 {t('changelog.added')}
               </Heading>
-              <Box 
-                as="ul" 
-                mb={4} 
+              <Box
+                as="ul"
+                mb={4}
                 pl={6}
                 listStyleType="disc"
                 listStylePosition="outside"
                 ml={4}
                 p={2}
               >
-                <Box 
-                  as="li" 
-                  color={colors.textColor}
-                  mb={2}
-                  fontSize="md"
-                  lineHeight="tall"
-                  pl={2}
-                >
+                <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
                   {t('changelog.v010.added.initialRelease')}
                 </Box>
-                <Box 
-                  as="li" 
-                  color={colors.textColor}
-                  mb={2}
-                  fontSize="md"
-                  lineHeight="tall"
-                  pl={2}
-                >
+                <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
                   {t('changelog.v010.added.bookChapter')}
                 </Box>
-                <Box 
-                  as="li" 
-                  color={colors.textColor}
-                  mb={2}
-                  fontSize="md"
-                  lineHeight="tall"
-                  pl={2}
-                >
+                <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
                   {t('changelog.v010.added.darkMode')}
                 </Box>
-                <Box 
-                  as="li" 
-                  color={colors.textColor}
-                  mb={2}
-                  fontSize="md"
-                  lineHeight="tall"
-                  pl={2}
-                >
+                <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
                   {t('changelog.v010.added.textEditor')}
                 </Box>
-                <Box 
-                  as="li" 
-                  color={colors.textColor}
-                  mb={2}
-                  fontSize="md"
-                  lineHeight="tall"
-                  pl={2}
-                >
+                <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
                   {t('changelog.v010.added.authentication')}
                 </Box>
-                <Box 
-                  as="li" 
-                  color={colors.textColor}
-                  mb={0}
-                  fontSize="md"
-                  lineHeight="tall"
-                  pl={2}
-                >
+                <Box as="li" color={colors.textColor} mb={0} fontSize="md" lineHeight="tall" pl={2}>
                   {t('changelog.v010.added.languages')}
                 </Box>
               </Box>
@@ -293,4 +216,4 @@ export default function Changelog() {
       </ContentContainer>
     </BackgroundContainer>
   );
-} 
+}

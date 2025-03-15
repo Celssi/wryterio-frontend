@@ -83,7 +83,7 @@ export const themeColorToHex: Record<string, { dark: string; light: string }> = 
 
 /**
  * Convert a theme color to its hex equivalent
- * 
+ *
  * @param color Chakra UI color string
  * @param isDarkMode Whether dark mode is active
  * @returns Hex color value
@@ -134,7 +134,7 @@ export function getStatusColor(
 
 /**
  * Get a hex color value for icons based on status
- * 
+ *
  * @param currentWordCount The current word count
  * @param targetWordCount The target word count
  * @param isActive Whether the item is active
@@ -151,13 +151,13 @@ export function getStatusHexColor(
 ): string {
   // Get the Chakra color first
   const chakraColor = getStatusColor(
-    currentWordCount, 
-    targetWordCount, 
-    isActive, 
-    isDarkMode, 
+    currentWordCount,
+    targetWordCount,
+    isActive,
+    isDarkMode,
     hasContent
   );
-  
+
   // Convert to hex
   return chakraColorToHex(chakraColor, isDarkMode);
 }

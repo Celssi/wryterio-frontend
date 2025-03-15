@@ -273,7 +273,12 @@ export const PricingDialog = ({
                             {t('plans.perMonth')}
                           </Text>
                         </Text>
-                        <Text fontSize="xs" color={colorMode === 'dark' ? 'blue.200' : 'blue.600'} mt={-1} mb={2}>
+                        <Text
+                          fontSize="xs"
+                          color={colorMode === 'dark' ? 'blue.200' : 'blue.600'}
+                          mt={-1}
+                          mb={2}
+                        >
                           {t('taxDisclaimer')}
                         </Text>
                         <Box>

@@ -149,18 +149,24 @@ const EditorPage = observer(() => {
     const parent = bookStore.findChapterOrSubchapterById(parentChapterId);
     const parentTitle = parent ? parent.title : '';
     const subchapterCount = parent?.subchapters?.length || 0;
-    
+
     // Generate a title based on the parent chapter
     const subchapterTitle = `${parentTitle} - ${t('editor.subchapter')} ${subchapterCount + 1}`;
-    
+
     try {
       // Create the subchapter
       await bookStore.createSubchapter(parentChapterId, subchapterTitle);
-      
+
       // Show success toast
-      const toastData = t.raw('editor.toasts.subchapterCreated') as { title: string; message: string };
-      toast.success(toastData.title || 'Subchapter Created', toastData.message || 'New subchapter has been added');
-      
+      const toastData = t.raw('editor.toasts.subchapterCreated') as {
+        title: string;
+        message: string;
+      };
+      toast.success(
+        toastData.title || 'Subchapter Created',
+        toastData.message || 'New subchapter has been added'
+      );
+
       // Auto-close the mobile sidebar
       editorStateStore.closeSidebarOnMobile();
     } catch (error) {
@@ -176,11 +182,17 @@ const EditorPage = observer(() => {
 
     try {
       await bookStore.deleteSubchapter(subchapter.id);
-      
+
       // Show success toast
-      const toastData = t.raw('editor.toasts.subchapterDeleted') as { title: string; message: string };
-      toast.success(toastData.title || 'Subchapter Deleted', toastData.message || 'The subchapter has been removed');
-      
+      const toastData = t.raw('editor.toasts.subchapterDeleted') as {
+        title: string;
+        message: string;
+      };
+      toast.success(
+        toastData.title || 'Subchapter Deleted',
+        toastData.message || 'The subchapter has been removed'
+      );
+
       // Close the dialog
       dialogService.closeDialog('deleteSubchapter');
     } catch (error) {

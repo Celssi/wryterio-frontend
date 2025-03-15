@@ -1,6 +1,13 @@
 import { makeAutoObservable } from 'mobx';
 
-type DialogType = 'deleteBook' | 'deleteChapter' | 'deleteSubchapter' | 'createBook' | 'about' | 'settings' | 'pricing';
+type DialogType =
+  | 'deleteBook'
+  | 'deleteChapter'
+  | 'deleteSubchapter'
+  | 'createBook'
+  | 'about'
+  | 'settings'
+  | 'pricing';
 
 /**
  * Type for data that can be associated with dialogs

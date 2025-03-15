@@ -1,5 +1,6 @@
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
+import { APP_VERSION } from '@/utils/version';
 import { Box, Container, Flex, Heading, Text, VStack } from '@chakra-ui/react';
 import NextLink from 'next/link';
 import { ReactNode } from 'react';
@@ -219,6 +220,16 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
               &copy; {year} Wryterio. {t('footer.allRightsReserved')}
             </Text>
           </Flex>
+
+          {/* Version number */}
+          <Text
+            color={colorMode === 'light' ? 'gray.400' : 'gray.500'}
+            fontSize="xs"
+            textAlign="center"
+            mt={1}
+          >
+            v{APP_VERSION}
+          </Text>
         </Flex>
       </Container>
     </Box>

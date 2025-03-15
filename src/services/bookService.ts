@@ -209,10 +209,13 @@ export class BookService {
     const updateChapterWithReorderedSubchapters = (chapter: Chapter): Chapter => {
       if (chapter.id === parentChapterId && chapter.subchapters) {
         // Create a map of subchapters by ID for quick lookup
-        const subchaptersMap = chapter.subchapters.reduce<Record<string, Chapter>>((map, subchapter) => {
-          map[subchapter.id] = subchapter;
-          return map;
-        }, {});
+        const subchaptersMap = chapter.subchapters.reduce<Record<string, Chapter>>(
+          (map, subchapter) => {
+            map[subchapter.id] = subchapter;
+            return map;
+          },
+          {}
+        );
 
         // Create a new array of subchapters in the specified order
         const reorderedSubchapters = reorderedSubchapterIds

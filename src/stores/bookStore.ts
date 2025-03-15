@@ -501,7 +501,7 @@ export class BookStore implements IBookStore {
 
     // Use the bookService to create a subchapter
     const updatedBook = bookService.createSubchapter(this.currentBook, parentChapterId, title);
-    
+
     // Find the newly created subchapter (last subchapter of the parent)
     const newSubchapter = this.getLastSubchapter(updatedBook, parentChapterId);
     if (!newSubchapter) return null;
@@ -523,7 +523,11 @@ export class BookStore implements IBookStore {
   private getLastSubchapter(book: Book, parentChapterId: string): Chapter | null {
     const findParentWithSubchapters = (chapters: Chapter[]): Chapter | null => {
       for (const chapter of chapters) {
-        if (chapter.id === parentChapterId && chapter.subchapters && chapter.subchapters.length > 0) {
+        if (
+          chapter.id === parentChapterId &&
+          chapter.subchapters &&
+          chapter.subchapters.length > 0
+        ) {
           return chapter;
         }
 
@@ -537,7 +541,7 @@ export class BookStore implements IBookStore {
 
     const parent = findParentWithSubchapters(book.chapters);
     if (!parent || !parent.subchapters || parent.subchapters.length === 0) return null;
-    
+
     return parent.subchapters[parent.subchapters.length - 1];
   }
 
@@ -601,7 +605,10 @@ export class BookStore implements IBookStore {
   /**
    * Update subchapter target word count
    */
-  async updateSubchapterTargetWordCount(subchapterId: string, targetWordCount: string): Promise<void> {
+  async updateSubchapterTargetWordCount(
+    subchapterId: string,
+    targetWordCount: string
+  ): Promise<void> {
     if (!this.currentBook) return;
 
     // Sanity check - validate that targetWordCount is a number
@@ -611,14 +618,21 @@ export class BookStore implements IBookStore {
     }
 
     // Use bookService to recursively find and update the subchapter
-    const updatedBook = bookService.updateChapterTargetWordCount(this.currentBook, subchapterId, targetWordCount);
+    const updatedBook = bookService.updateChapterTargetWordCount(
+      this.currentBook,
+      subchapterId,
+      targetWordCount
+    );
     await this.handleChapterUpdate(subchapterId, updatedBook);
   }
 
   /**
    * Reorder subchapters
    */
-  async reorderSubchapters(parentChapterId: string, reorderedSubchapterIds: string[]): Promise<void> {
+  async reorderSubchapters(
+    parentChapterId: string,
+    reorderedSubchapterIds: string[]
+  ): Promise<void> {
     if (!this.currentBook) return;
 
     const updatedBook = bookService.reorderSubchapters(
