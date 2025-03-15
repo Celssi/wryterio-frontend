@@ -1,4 +1,3 @@
-import { useColorMode } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
 import { textService } from '@/services';
 import { Box, Flex, Text } from '@chakra-ui/react';
@@ -21,8 +20,6 @@ export const WordCountIndicator = ({
   targetWordCount,
 }: WordCountIndicatorProps) => {
   const { t } = useLocalization();
-  const { colorMode } = useColorMode();
-  const isDark = colorMode === 'dark';
 
   // Skip rendering if no target is set
   if (!targetWordCount) return null;
@@ -34,7 +31,7 @@ export const WordCountIndicator = ({
   // Skip if target is not a valid number
   if (isNaN(targetCount) || targetCount <= 0) return null;
 
-  // Get status color using the TextService
+  // Get status color using the TextService - this returns a Chakra color string
   const statusColor = textService.getWordCountStatusColor(currentWordCount, targetWordCount);
 
   // Get status message using the TextService

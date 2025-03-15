@@ -69,6 +69,35 @@ export function getWordCountStatusColor(
 }
 
 /**
+ * Map of theme color names to their hex values in dark and light modes
+ */
+export const themeColorToHex: Record<string, { dark: string; light: string }> = {
+  'green.500': { dark: '#48BB78', light: '#38A169' },
+  'yellow.500': { dark: '#ECC94B', light: '#D69E2E' },
+  'red.500': { dark: '#F56565', light: '#E53E3E' },
+  'teal.200': { dark: '#4FD1C5', light: '#4FD1C5' },
+  'teal.600': { dark: '#2C7A7B', light: '#2C7A7B' },
+  'gray.400': { dark: '#A0AEC0', light: '#A0AEC0' },
+  'gray.500': { dark: '#718096', light: '#718096' },
+};
+
+/**
+ * Convert a theme color to its hex equivalent
+ * 
+ * @param color Chakra UI color string
+ * @param isDarkMode Whether dark mode is active
+ * @returns Hex color value
+ */
+export function chakraColorToHex(color: string, isDarkMode: boolean): string {
+  if (color.startsWith('#')) return color;
+  return themeColorToHex[color]
+    ? isDarkMode
+      ? themeColorToHex[color].dark
+      : themeColorToHex[color].light
+    : '#000000';
+}
+
+/**
  * Get Chakra UI color for an item based on active state and word count status
  *
  * @param currentWordCount The current word count
@@ -101,4 +130,34 @@ export function getStatusColor(
 
   // Get word count status color
   return getWordCountStatusColor(currentWordCount, targetWordCount, defaultColor);
+}
+
+/**
+ * Get a hex color value for icons based on status
+ * 
+ * @param currentWordCount The current word count
+ * @param targetWordCount The target word count
+ * @param isActive Whether the item is active
+ * @param isDarkMode Whether dark mode is active
+ * @param hasContent Whether the item has content
+ * @returns A hex color value for use with icons
+ */
+export function getStatusHexColor(
+  currentWordCount: number,
+  targetWordCount: number | string | undefined | null,
+  isActive: boolean,
+  isDarkMode: boolean,
+  hasContent: boolean = true
+): string {
+  // Get the Chakra color first
+  const chakraColor = getStatusColor(
+    currentWordCount, 
+    targetWordCount, 
+    isActive, 
+    isDarkMode, 
+    hasContent
+  );
+  
+  // Convert to hex
+  return chakraColorToHex(chakraColor, isDarkMode);
 }

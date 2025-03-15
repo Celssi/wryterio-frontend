@@ -3,7 +3,7 @@
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
 import { Chapter } from '@/models';
-import { countWords, getStatusColor } from '@/utils/textUtils';
+import { countWords, getStatusHexColor } from '@/utils/textUtils';
 import { Box, Button as ChakraButton, Flex, Text } from '@chakra-ui/react';
 import { FileText, Maximize2, Minimize2, Settings, X } from 'lucide-react';
 import { observer } from 'mobx-react';
@@ -52,9 +52,9 @@ export const EditorTabs = observer(
     const getChapterIconColor = (chapter: Chapter): string => {
       const isActive = currentChapter?.id === chapter.id;
       const wordCount = countWords(chapter.content || '');
-      
-      // Use the new centralized utility function
-      return getStatusColor(
+
+      // Use the hex color version for the icon
+      return getStatusHexColor(
         wordCount,
         chapter.targetWordCount,
         isActive,

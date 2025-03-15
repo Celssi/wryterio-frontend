@@ -1,4 +1,4 @@
-import { getWordCountStatusColor as getStatusColor } from '@/utils/textUtils';
+import { getWordCountStatusColor } from '@/utils/textUtils';
 
 /**
  * Type definition for translation function
@@ -66,7 +66,7 @@ export class TextService {
     targetWordCount: number | string | undefined | null,
     defaultColor: string = 'inherit'
   ): string {
-    return getStatusColor(currentWordCount, targetWordCount, defaultColor);
+    return getWordCountStatusColor(currentWordCount, targetWordCount, defaultColor);
   }
 
   /**

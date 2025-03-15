@@ -1,7 +1,7 @@
 'use client';
 
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { countWords, getStatusColor } from '@/utils/textUtils';
+import { countWords, getStatusHexColor } from '@/utils/textUtils';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
@@ -60,7 +60,9 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
 
   const getIconColor = () => {
     const wordCount = isSubchapter || !subchapters.length ? countWords(content) : 0;
-    return getStatusColor(wordCount, targetWordCount, isActive, colorMode === 'dark', !!content);
+
+    // Use the hex color version for the icon
+    return getStatusHexColor(wordCount, targetWordCount, isActive, colorMode === 'dark', !!content);
   };
 
   const handleSelect = async () => {
