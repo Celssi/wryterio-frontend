@@ -11,7 +11,13 @@
     "pricing": "Hinnoittelu",
     "privacyPolicy": "Tietosuojakäytäntö",
     "cookiePolicy": "Evästekäytäntö",
-    "cookieSettings": "Evästeasetukset"
+    "cookieSettings": "Evästeasetukset",
+    "login": "Kirjaudu",
+    "register": "Rekisteröidy",
+    "changelog": "Muutosloki",
+    "main": "Päävalikko",
+    "account": "Käyttäjätili",
+    "legal": "Lakitiedot"
   },
   "languages": {
     "en": "Englanti",
@@ -477,5 +483,37 @@
         }
       }
     }
+  },
+  "changelog": {
+    "title": "Muutosloki",
+    "lastUpdated": "Viimeksi päivitetty",
+    "version": "Versio",
+    "date": "Päivämäärä",
+    "added": "Lisätty",
+    "changed": "Muutettu",
+    "fixed": "Korjattu",
+    "removed": "Poistettu",
+    "v020": {
+      "added": {
+        "subchapters": "Alalukuominaisuus sisällön parempaa organisointia varten",
+        "richText": "Muotoiluvaihtoehdoilla varustettu tekstieditori",
+        "dragDrop": "Vedä ja pudota -toiminto lukujen ja alalukujen järjestämiseen"
+      },
+      "changed": {
+        "ui": "Parannettu käyttöliittymä editorikokemusta varten",
+        "performance": "Parannettu suorituskyky suuremmille dokumenteille"
+      }
+    },
+    "v010": {
+      "added": {
+        "initialRelease": "Wryterion ensimmäinen julkaisu",
+        "bookChapter": "Kirjojen ja lukujen hallinta",
+        "darkMode": "Tumma ja vaalea tila",
+        "textEditor": "Perustekstieditori",
+        "authentication": "Käyttäjätilit ja tunnistautuminen",
+        "languages": "Monikielinen tuki"
+      }
+    },
+    "stayTuned": "Pysy kuulolla tulevien päivitysten ja uusien ominaisuuksien varalta!"
   }
 }

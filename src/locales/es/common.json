@@ -11,7 +11,13 @@
     "pricing": "Precios",
     "privacyPolicy": "Política de privacidad",
     "cookiePolicy": "Política de cookies",
-    "cookieSettings": "Configuración de cookies"
+    "cookieSettings": "Configuración de cookies",
+    "login": "Log In",
+    "register": "Register",
+    "changelog": "Changelog",
+    "main": "Main",
+    "account": "Account",
+    "legal": "Legal"
   },
   "languages": {
     "en": "Inglés",
@@ -476,5 +482,37 @@
         }
       }
     }
+  },
+  "changelog": {
+    "title": "Changelog",
+    "lastUpdated": "Last updated",
+    "version": "Version",
+    "date": "Date",
+    "added": "Added",
+    "changed": "Changed",
+    "fixed": "Fixed",
+    "removed": "Removed",
+    "v020": {
+      "added": {
+        "subchapters": "Subchapters feature for better content organization",
+        "richText": "Rich text editor with formatting options",
+        "dragDrop": "Drag and drop organization for chapters and subchapters"
+      },
+      "changed": {
+        "ui": "Improved user interface for the editor experience",
+        "performance": "Enhanced performance for larger documents"
+      }
+    },
+    "v010": {
+      "added": {
+        "initialRelease": "Initial release of Wryterio",
+        "bookChapter": "Book and chapter management",
+        "darkMode": "Dark and light mode",
+        "textEditor": "Basic text editor",
+        "authentication": "User accounts and authentication",
+        "languages": "Multi-language support"
+      }
+    },
+    "stayTuned": "¡Estén atentos para más actualizaciones y nuevas funciones próximamente!"
   }
 }

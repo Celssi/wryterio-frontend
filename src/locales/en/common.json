@@ -11,7 +11,13 @@
     "pricing": "Pricing",
     "privacyPolicy": "Privacy Policy",
     "cookiePolicy": "Cookie Policy",
-    "cookieSettings": "Cookie Settings"
+    "cookieSettings": "Cookie Settings",
+    "login": "Log In",
+    "register": "Register",
+    "changelog": "Changelog",
+    "main": "Main",
+    "account": "Account",
+    "legal": "Legal"
   },
   "languages": {
     "en": "English",
@@ -476,6 +482,38 @@
           "question": "How secure is my payment information?",
           "answer": "All payments are processed securely through Stripe, a PCI-compliant payment processor. We never store your credit card information on our servers."
         }
+      }
+    }
+  },
+  "changelog": {
+    "title": "Changelog",
+    "lastUpdated": "Last updated",
+    "version": "Version",
+    "date": "Date",
+    "added": "Added",
+    "changed": "Changed",
+    "fixed": "Fixed",
+    "removed": "Removed",
+    "stayTuned": "Stay tuned for more updates and new features coming soon!",
+    "v020": {
+      "added": {
+        "subchapters": "Subchapters feature for better content organization",
+        "richText": "Rich text editor with formatting options",
+        "dragDrop": "Drag and drop organization for chapters and subchapters"
+      },
+      "changed": {
+        "ui": "Improved user interface for the editor experience",
+        "performance": "Enhanced performance for larger documents"
+      }
+    },
+    "v010": {
+      "added": {
+        "initialRelease": "Initial release of Wryterio",
+        "bookChapter": "Book and chapter management",
+        "darkMode": "Dark and light mode",
+        "textEditor": "Basic text editor",
+        "authentication": "User accounts and authentication",
+        "languages": "Multi-language support"
       }
     }
   }
