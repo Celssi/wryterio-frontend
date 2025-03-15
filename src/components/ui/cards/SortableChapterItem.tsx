@@ -90,7 +90,6 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
     </Box>
   );
 
-  // Safe versions of callback functions that include type checking
   const safeOnDelete = onDelete
     ? async (id: string) => {
         if (onDelete) onDelete(id);
