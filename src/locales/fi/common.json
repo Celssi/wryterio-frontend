@@ -443,10 +443,11 @@
       "recommended": "SUOSITELTU"
     },
     "errors": {
-      "checkoutFailed": "Kassaistunnon luominen epäonnistui",
-      "portalFailed": "Tilaushallintaportaalin avaaminen epäonnistui"
+      "checkoutFailed": "Maksutapahtuman luominen epäonnistui",
+      "portalFailed": "Tilauksen hallintaportaalin avaaminen epäonnistui"
     },
-    "loginRequired": "Kirjaudu sisään tilataksesi",
+    "loginRequired": "Ole hyvä ja kirjaudu sisään tilataksesi",
+    "taxDisclaimer": "Hinta ei sisällä mahdollisia veroja, jotka saatetaan lisätä kassalla.",
     "page": {
       "title": "Valitse suunnitelmasi",
       "subtitle": "Avaa Wryterion kaikki mahdollisuudet Premium-tilauksella",

@@ -214,6 +214,9 @@ export default function PricingPage() {
                       {t('plans.perMonth')}
                     </Text>
                   </Text>
+                  <Text fontSize="xs" color={colors.textColor} opacity={0.7} mt={-1} mb={2}>
+                    {t('taxDisclaimer')}
+                  </Text>
                 </Box>
               </Box>
               <Box

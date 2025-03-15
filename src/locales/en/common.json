@@ -448,6 +448,7 @@
       "portalFailed": "Failed to open subscription management"
     },
     "loginRequired": "Please log in to subscribe",
+    "taxDisclaimer": "Price shown excludes applicable taxes, which may be added at checkout.",
     "page": {
       "title": "Choose Your Plan",
       "subtitle": "Unlock the full potential of Wryterio with our Premium subscription",

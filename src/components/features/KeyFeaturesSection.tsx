@@ -44,19 +44,7 @@ export function KeyFeaturesSection() {
   ];
 
   return (
-    <Box mb={12} width="100%" position="relative" py={12}>
-      {/* Decorative background elements */}
-      <Box
-        position="absolute"
-        top="0"
-        left="0"
-        right="0"
-        height="50%"
-        bgGradient={`radial-gradient(circle at 80% 20%, ${colors.secondaryAccent}05, transparent 60%)`}
-        zIndex={0}
-        pointerEvents="none"
-      />
-
+    <Box width="100%" position="relative" py={12}>
       {/* Top and bottom accent lines */}
       <Box
         position="absolute"
