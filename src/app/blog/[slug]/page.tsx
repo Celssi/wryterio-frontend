@@ -4,8 +4,11 @@ import { notFound } from 'next/navigation';
 
 import { ClientBlogPostPage } from './ClientBlogPostPage';
 
-// Export the page component without type constraint
-export default async function BlogPostPage({ params }: { params: { slug: string } }) {
+// Next.js 15 expects params as a Promise
+export default async function BlogPostPage(props: {
+  params: Promise<{ slug: string }>;
+}) {
+  const params = await props.params;
   const post = await getBlogPost(params.slug);
 
   if (!post) {
@@ -15,8 +18,11 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
   return <ClientBlogPostPage post={post} />;
 }
 
-// Define the metadata generator with the correct type
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+// Define the metadata generator with the correct Promise type
+export async function generateMetadata(props: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const params = await props.params;
   const post = await getBlogPost(params.slug);
 
   if (!post) {
