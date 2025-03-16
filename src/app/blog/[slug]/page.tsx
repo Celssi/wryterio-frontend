@@ -4,11 +4,19 @@ import { notFound } from 'next/navigation';
 
 import { ClientBlogPostPage } from './ClientBlogPostPage';
 
-interface Props {
-  params: { slug: string };
+// Export the page component without type constraint
+export default async function BlogPostPage({ params }: { params: { slug: string } }) {
+  const post = await getBlogPost(params.slug);
+
+  if (!post) {
+    notFound();
+  }
+
+  return <ClientBlogPostPage post={post} />;
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+// Define the metadata generator with the correct type
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const post = await getBlogPost(params.slug);
 
   if (!post) {
@@ -34,13 +42,3 @@ export async function generateStaticParams() {
 // Mark as server component
 export const dynamic = 'force-static';
 export const revalidate = 3600; // Revalidate every hour
-
-export default async function BlogPostPage({ params }: Props) {
-  const post = await getBlogPost(params.slug);
-
-  if (!post) {
-    notFound();
-  }
-
-  return <ClientBlogPostPage post={post} />;
-}
