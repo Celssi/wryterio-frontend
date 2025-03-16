@@ -4,14 +4,11 @@ import { notFound } from 'next/navigation';
 
 import { ClientBlogPostPage } from './ClientBlogPostPage';
 
-type BlogPostPageProps = {
-  params: {
-    slug: string;
-  };
-  searchParams: { [key: string]: string | string[] | undefined };
+interface Props {
+  params: { slug: string };
 }
 
-export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getBlogPost(params.slug);
 
   if (!post) {
@@ -38,7 +35,7 @@ export async function generateStaticParams() {
 export const dynamic = 'force-static';
 export const revalidate = 3600; // Revalidate every hour
 
-export default async function BlogPostPage({ params }: BlogPostPageProps) {
+export default async function BlogPostPage({ params }: Props) {
   const post = await getBlogPost(params.slug);
 
   if (!post) {
