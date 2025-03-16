@@ -4,10 +4,11 @@ import { notFound } from 'next/navigation';
 
 import { ClientBlogPostPage } from './ClientBlogPostPage';
 
-interface BlogPostPageProps {
+type BlogPostPageProps = {
   params: {
     slug: string;
   };
+  searchParams: { [key: string]: string | string[] | undefined };
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
