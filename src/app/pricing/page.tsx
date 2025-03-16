@@ -14,6 +14,20 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Pricing | Wryterio',
+  description: 'Choose the perfect plan for your writing journey. Start with our free plan or upgrade to premium for unlimited books and chapters.',
+  openGraph: {
+    title: 'Pricing | Wryterio',
+    description: 'Choose the perfect plan for your writing journey. Start with our free plan or upgrade to premium for unlimited books and chapters.',
+  },
+  twitter: {
+    title: 'Pricing | Wryterio',
+    description: 'Choose the perfect plan for your writing journey. Start with our free plan or upgrade to premium for unlimited books and chapters.',
+  }
+};
 
 export default function PricingPage() {
   const { user } = useAuth();
