@@ -56,6 +56,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.5,
     },
+    {
+      url: 'https://www.wryterio.com/blog/making-writing-a-habit',
+      lastModified: new Date('2025-03-13'),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: 'https://www.wryterio.com/blog/writing-good-villains',
+      lastModified: new Date('2025-03-14'),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: 'https://www.wryterio.com/blog/save-the-cat-method',
+      lastModified: new Date('2025-03-15'),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: 'https://www.wryterio.com/blog/pomodoro-method-writing',
+      lastModified: new Date('2025-03-19'),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
     // Don't include editor, profile or api in sitemap since they are user interaction pages
   ];
 }

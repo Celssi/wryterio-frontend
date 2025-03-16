@@ -18,7 +18,7 @@ export function ClientBlogPage({ initialPosts }: ClientBlogPageProps) {
 
   return (
     <BackgroundContainer>
-      <ContentContainer position="absolute" top="0">
+      <ContentContainer>
         <SettingsButtons />
 
         <Box maxW="960px" mx="auto" px={4} pb={20} mt={10}>
