@@ -22,19 +22,19 @@ export function ClientBlogPage({ initialPosts }: ClientBlogPageProps) {
         <SettingsButtons />
 
         <Box maxW="960px" mx="auto" px={4} pb={20} mt={10}>
-          <Box textAlign="center" mb={12} mt={10}>
+          <Box textAlign="center" mb={12} mt={{ base: 20, md: 10 }}>
             <Header
               layout="centered"
               title={t('blog.title')}
               subtitle={t('blog.subtitle')}
               titleLink="/"
-              mb={16}
+              mb={{ base: 8, md: 16 }}
             />
           </Box>
 
           <Box
             bg={colors.contentBgColor}
-            p={10}
+            p={{ base: 4, md: 10 }}
             borderRadius="xl"
             boxShadow={elementStyles.boxShadowXl}
             width="100%"

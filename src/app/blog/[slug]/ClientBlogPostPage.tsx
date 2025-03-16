@@ -36,7 +36,7 @@ export function ClientBlogPostPage({ post }: ClientBlogPostPageProps) {
 
           <Box
             bg={colors.contentBgColor}
-            p={10}
+            p={{ base: 4, md: 10 }}
             borderRadius="xl"
             boxShadow={elementStyles.boxShadowXl}
             width="100%"

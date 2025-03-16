@@ -105,7 +105,8 @@ export const BlogPostComponent: React.FC<BlogPostProps> = ({ post }) => {
                   px={4}
                   py={1}
                   borderRadius="full"
-                  colorScheme="blue"
+                  bg={colors.accentColor}
+                  color="white"
                   fontSize="sm"
                   fontWeight="medium"
                 >

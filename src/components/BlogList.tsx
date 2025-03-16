@@ -16,7 +16,7 @@ export const BlogList: React.FC<BlogListProps> = ({ posts }) => {
       {posts.map(post => (
         <Box
           key={post.slug}
-          p={6}
+          p={{ base: 4, md: 6 }}
           borderRadius="lg"
           borderWidth="1px"
           borderColor={colors.borderColor}
@@ -62,7 +62,8 @@ export const BlogList: React.FC<BlogListProps> = ({ posts }) => {
                     px={2}
                     py={1}
                     borderRadius="full"
-                    colorScheme="blue"
+                    bg={colors.accentColor}
+                    color="white"
                     fontSize="xs"
                   >
                     {tag}
