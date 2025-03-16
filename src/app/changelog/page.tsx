@@ -9,20 +9,6 @@ import { useLocalization } from '@/hooks/useLocalization';
 import { Box, Flex, Heading, Text } from '@chakra-ui/react';
 import Link from 'next/link';
 import React from 'react';
-import { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: 'Changelog | Wryterio',
-  description: 'Stay up to date with the latest features and improvements in Wryterio. View our changelog to see what\'s new.',
-  openGraph: {
-    title: 'Changelog | Wryterio',
-    description: 'Stay up to date with the latest features and improvements in Wryterio. View our changelog to see what\'s new.',
-  },
-  twitter: {
-    title: 'Changelog | Wryterio',
-    description: 'Stay up to date with the latest features and improvements in Wryterio. View our changelog to see what\'s new.',
-  }
-};
 
 export default function Changelog() {
   const { colorMode } = useColorMode();

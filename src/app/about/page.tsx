@@ -10,20 +10,6 @@ import { SectionHeading } from '@/components/ui/typography/SectionHeading';
 import { useLocalization } from '@/hooks/useLocalization';
 import { Box, Flex, SimpleGrid, Text, useBreakpointValue } from '@chakra-ui/react';
 import Link from 'next/link';
-import { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: 'About Wryterio - Our Story and Mission',
-  description: 'Learn about Wryterio, a modern writing application designed for authors who want to focus on what matters most - their words. Discover our mission and future plans.',
-  openGraph: {
-    title: 'About Wryterio - Our Story and Mission',
-    description: 'Learn about Wryterio, a modern writing application designed for authors who want to focus on what matters most - their words. Discover our mission and future plans.',
-  },
-  twitter: {
-    title: 'About Wryterio - Our Story and Mission',
-    description: 'Learn about Wryterio, a modern writing application designed for authors who want to focus on what matters most - their words. Discover our mission and future plans.',
-  }
-};
 
 export default function AboutPage() {
   const futureFeatureColumns = useBreakpointValue({ base: 1, sm: 2, md: 3 });
