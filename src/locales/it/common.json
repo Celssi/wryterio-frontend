@@ -14,6 +14,7 @@
     "cookieSettings": "Impostazioni cookie",
     "login": "Log In",
     "register": "Register",
+    "logout": "Esci",
     "changelog": "Changelog",
     "main": "Main",
     "account": "Account",
@@ -638,7 +639,7 @@
           },
           "upgrade": {
             "question": "Come faccio a passare a Premium?",
-            "answer": "Per passare a Wryterio Premium, fai clic sul tuo avatar del profilo nell'angolo in alto a destra e seleziona 'Profilo' dal menu a discesa. Nella sezione Abbonamento, troverai un pulsante 'Passa a Premium'. Facendo clic su questo pulsante verrai indirizzato alla pagina dei prezzi dove potrai vedere le opzioni di abbonamento disponibili. Seleziona il tuo piano preferito (mensile, annuale o a vita), quindi segui il processo di pagamento gestito da Stripe, un processore di pagamenti sicuro. Wryterio accetta carte di credito e talvolta altri metodi di pagamento a seconda della tua posizione. I tuoi vantaggi Premium vengono attivati immediatamente dopo un pagamento riuscito."
+            "answer": "Per passare a Wryterio Premium, fai clic sul tuo avatar del profilo nell'angolo in alto a destra e selezionando 'Profilo' dal menu a discesa. Nella sezione Abbonamento, troverai un pulsante 'Passa a Premium'. Facendo clic su questo pulsante verrai indirizzato alla pagina dei prezzi dove potrai vedere le opzioni di abbonamento disponibili. Seleziona il tuo piano preferito (mensile, annuale o a vita), quindi segui il processo di pagamento gestito da Stripe, un processore di pagamenti sicuro. Wryterio accetta carte di credito e talvolta altri metodi di pagamento a seconda della tua posizione. I tuoi vantaggi Premium vengono attivati immediatamente dopo un pagamento riuscito."
           },
           "cancel": {
             "question": "Come annullo il mio abbonamento Premium?",

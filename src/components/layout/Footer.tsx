@@ -4,6 +4,7 @@ import { APP_VERSION } from '@/utils/version';
 import { Box, Container, Flex, Heading, Text, VStack } from '@chakra-ui/react';
 import NextLink from 'next/link';
 import { ReactNode } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
 
 interface FooterProps {
   onOpenCookieSettings?: () => void;
@@ -13,6 +14,7 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
   const { t } = useLocalization();
   const { colorMode } = useColorMode();
   const { colors, elementStyles } = useThemeValues();
+  const { user, logout } = useAuth();
 
   const year = new Date().getFullYear();
 
@@ -137,12 +139,26 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
                 <FooterLink href="/profile" colorMode={colorMode} accentColor={colors.accentColor}>
                   {t('nav.profile')}
                 </FooterLink>
-                <FooterLink href="/login" colorMode={colorMode} accentColor={colors.accentColor}>
-                  {t('nav.login')}
-                </FooterLink>
-                <FooterLink href="/register" colorMode={colorMode} accentColor={colors.accentColor}>
-                  {t('nav.register')}
-                </FooterLink>
+                
+                {user ? (
+                  <FooterLink 
+                    href="#" 
+                    colorMode={colorMode} 
+                    accentColor={colors.accentColor}
+                    onClick={() => logout()}
+                  >
+                    {t('nav.logout')}
+                  </FooterLink>
+                ) : (
+                  <>
+                    <FooterLink href="/login" colorMode={colorMode} accentColor={colors.accentColor}>
+                      {t('nav.login')}
+                    </FooterLink>
+                    <FooterLink href="/register" colorMode={colorMode} accentColor={colors.accentColor}>
+                      {t('nav.register')}
+                    </FooterLink>
+                  </>
+                )}
               </VStack>
             </Box>
 
