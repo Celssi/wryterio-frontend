@@ -371,7 +371,7 @@ export default function ProfilePage() {
       <ContentContainer>
         <SettingsButtons />
 
-        <Box maxW="container.md" mx="auto" px={4} pb={20}>
+        <Box maxW="768px" mx="auto" px={4} pb={20}>
           <Box textAlign="center" mb={12} mt={10}>
             <Header
               layout="centered"

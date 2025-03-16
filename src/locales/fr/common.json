@@ -19,7 +19,8 @@
     "main": "Main",
     "account": "Account",
     "legal": "Legal",
-    "guide": "Guide d'Utilisation"
+    "guide": "Guide d'Utilisation",
+    "blog": "Blog"
   },
   "languages": {
     "en": "Anglais",
@@ -650,5 +651,10 @@
         "organization": "Profitez des fonctionnalités d'organisation de Wryterio en créant une structure de chapitres claire avant de vous plonger dans l'écriture. Avoir une feuille de route pour votre livre peut prévenir le blocage de l'écrivain et vous aider à maintenir un flux narratif cohérent tout au long de votre projet. Vous pouvez toujours ajuster la structure au fur et à mesure que votre projet évolue."
       }
     }
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Aperçus et conseils sur l'écriture, la productivité et le développement personnel",
+    "backToBlog": "Retour au blog"
   }
 }

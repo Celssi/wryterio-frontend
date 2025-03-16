@@ -21,7 +21,7 @@ export default function AboutPage() {
       <ContentContainer>
         <SettingsButtons />
 
-        <Box maxW="container.lg" mx="auto" px={4} pb={20}>
+        <Box maxW="960px" mx="auto" px={4} pb={20}>
           <Box textAlign="center" mb={12} mt={10}>
             <Header
               layout="centered"
@@ -51,7 +51,7 @@ export default function AboutPage() {
               lineHeight="tall"
               color={colors.textColor}
               textAlign="center"
-              maxW="container.md"
+              maxW="768px"
               mx="auto"
             >
               {t('about.mission.description')}
@@ -79,7 +79,7 @@ export default function AboutPage() {
               mb={10}
               color={colors.textColor}
               textAlign="center"
-              maxW="container.md"
+              maxW="768px"
               mx="auto"
             >
               {t('about.futurePlans.description')}

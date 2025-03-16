@@ -9,6 +9,7 @@
     "about": "About",
     "profile": "Profile",
     "pricing": "Pricing",
+    "blog": "Blog",
     "privacyPolicy": "Privacy Policy",
     "cookiePolicy": "Cookie Policy",
     "cookieSettings": "Cookie Settings",
@@ -652,5 +653,10 @@
         "organization": "Take advantage of Wryterio's organizational features by creating a clear chapter structure before diving into writing. Having a roadmap for your book can prevent writer's block and help you maintain a consistent narrative flow throughout your project. You can always adjust the structure as your project evolves."
       }
     }
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Insights and tips about writing, productivity, and personal growth",
+    "backToBlog": "Back to Blog"
   }
 }

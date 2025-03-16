@@ -9,6 +9,7 @@
     "about": "Om oss",
     "profile": "Profil",
     "pricing": "Priser",
+    "blog": "Blogg",
     "privacyPolicy": "Integritetspolicy",
     "cookiePolicy": "Cookie-policy",
     "cookieSettings": "Cookie-inställningar",
@@ -647,6 +648,12 @@
         "dangerMode": "Var inte rädd för att använda Faroläge när du känner dig blockerad eller omotiverad. Tidspressen kan hjälpa till att tysta din inre kritiker och få orden att flöda. Många författare finner att deras bästa idéer uppstår under dessa fokuserade, pressade skrivsessioner, när de inte har tid att ifrågasätta sig själva.",
         "organization": "Dra nytta av Wryterios organisationsfunktioner genom att skapa en tydlig kapitelstruktur innan du dyker in i skrivandet. Att ha en färdplan för din bok kan förebygga skrivblockering och hjälpa dig upprätthålla ett sammanhängande berättarflöde genom hela ditt projekt. Du kan alltid justera strukturen allt eftersom ditt projekt utvecklas."
       }
-    }
+    },
+    "backToBlog": "Tillbaka till bloggen"
+  },
+  "blog": {
+    "title": "Blogg",
+    "subtitle": "Insikter och tips om skrivande, produktivitet och personlig utveckling",
+    "backToBlog": "Tillbaka till bloggen"
   }
 }

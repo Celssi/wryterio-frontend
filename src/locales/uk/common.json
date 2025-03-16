@@ -3,22 +3,29 @@
     "name": "Wryterio",
     "description": "Додаток для письменників"
   },
+  "blog": {
+    "title": "Блог",
+    "subtitle": "Ідеї та поради щодо письма, продуктивності та особистісного зростання",
+    "backToBlog": "Назад до блогу"
+  },
   "nav": {
     "home": "Головна",
     "editor": "Редактор",
     "about": "Про нас",
     "profile": "Профіль",
     "pricing": "Ціни",
+    "blog": "Блог",
     "privacyPolicy": "Політика конфіденційності",
-    "cookiePolicy": "Політика щодо файлів cookie",
-    "cookieSettings": "Налаштування файлів cookie",
-    "login": "Log In",
-    "register": "Register",
-    "changelog": "Changelog",
-    "main": "Main",
-    "account": "Account",
-    "legal": "Legal",
-    "guide": "Посібник користувача"
+    "cookiePolicy": "Політика використання файлів cookie",
+    "cookieSettings": "Налаштування cookie",
+    "login": "Увійти",
+    "register": "Реєстрація",
+    "logout": "Вийти",
+    "changelog": "Історія змін",
+    "main": "Головне",
+    "account": "Обліковий запис",
+    "legal": "Правова інформація",
+    "guide": "Посібник"
   },
   "languages": {
     "en": "Англійська",

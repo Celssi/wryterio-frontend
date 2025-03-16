@@ -16,14 +16,14 @@ export const ContentContainer = ({
 
   return (
     <Container
-      maxW={props.maxW || 'container.xl'}
-      py={props.py || 20}
-      centerContent
+      maxW={props.maxW || '1200px'}
+      mx="auto"
+      px={{ base: 4, md: 6, lg: 8 }}
+      py={{ base: 4, md: 6 }}
       position="relative"
       zIndex="3"
       backdropFilter={withBlur ? (colorMode === 'dark' ? 'blur(4px)' : 'blur(5px)') : undefined}
       borderRadius="xl"
-      px={props.px || { base: 6, md: 12 }}
       {...props}
     >
       {children}

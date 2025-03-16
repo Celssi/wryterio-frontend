@@ -9,6 +9,7 @@
     "about": "Acerca de",
     "profile": "Perfil",
     "pricing": "Precios",
+    "blog": "Blog",
     "privacyPolicy": "Política de privacidad",
     "cookiePolicy": "Política de cookies",
     "cookieSettings": "Configuración de cookies",
@@ -650,5 +651,10 @@
         "organization": "Aprovecha las funciones de organización de Wryterio creando una estructura clara de capítulos antes de sumergirte en la escritura. Tener una hoja de ruta para tu libro puede prevenir el bloqueo del escritor y ayudarte a mantener un flujo narrativo coherente a lo largo de tu proyecto. Siempre puedes ajustar la estructura a medida que evoluciona tu proyecto."
       }
     }
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Perspectivas y consejos sobre escritura, productividad y crecimiento personal",
+    "backToBlog": "Volver al blog"
   }
 }

@@ -17,7 +17,7 @@ export default function GuidePage() {
       <ContentContainer>
         <SettingsButtons />
 
-        <Box maxW="container.xl" mx="auto" px={4} pb={20}>
+        <Box maxW="1200px" mx="auto" px={4} pb={20}>
           <Box textAlign="center" mb={12} mt={10}>
             <Header
               layout="centered"
@@ -47,7 +47,7 @@ export default function GuidePage() {
               lineHeight="tall"
               color={colors.textColor}
               textAlign="center"
-              maxW="container.lg"
+              maxW="960px"
               mx="auto"
               mb={6}
             >
@@ -70,7 +70,7 @@ export default function GuidePage() {
               {t('guide.features.title')}
             </SectionHeading>
 
-            <VStack width="100%" maxWidth="container.lg" mx="auto" gap={8}>
+            <VStack width="100%" maxWidth="960px" mx="auto" gap={8}>
               {/* Book Management */}
               <Box
                 width="100%"
@@ -417,13 +417,13 @@ export default function GuidePage() {
               fontSize="md"
               lineHeight="tall"
               color={colors.textColor}
-              maxW="container.lg"
+              maxW="960px"
               mx="auto"
               mb={4}
             >
               {t('guide.tips.description')}
             </Text>
-            <Box pl={4} maxW="container.lg" mx="auto">
+            <Box pl={4} maxW="960px" mx="auto">
               <Box as="ul" pl={4} style={{ listStyleType: 'disc' }}>
                 <Box as="li" mb={3}>
                   <Text fontWeight="bold" display="inline" color={colors.accentColor}>

@@ -6,18 +6,20 @@
   "nav": {
     "home": "Hjem",
     "editor": "Editor",
-    "about": "Om",
+    "about": "Om oss",
     "profile": "Profil",
     "pricing": "Priser",
+    "blog": "Blogg",
     "privacyPolicy": "Personvernpolicy",
     "cookiePolicy": "Cookie-policy",
     "cookieSettings": "Cookie-innstillinger",
-    "login": "Log In",
-    "register": "Register",
-    "changelog": "Changelog",
-    "main": "Main",
-    "account": "Account",
-    "legal": "Legal",
+    "login": "Logg inn",
+    "register": "Registrer deg",
+    "logout": "Logg ut",
+    "changelog": "Endringslogg",
+    "main": "Hovedmeny",
+    "account": "Konto",
+    "legal": "Juridisk",
     "guide": "Brukerveiledning"
   },
   "languages": {
@@ -682,5 +684,10 @@
         "organization": "Utnytt Wryterios organisasjonsfunksjoner ved å lage en klar kapittelstruktur før du dykker inn i skrivingen. Å ha en veikart for boken din kan forebygge skrivesperre og hjelpe deg med å opprettholde en sammenhengende fortellingsflyt gjennom hele prosjektet ditt. Du kan alltid justere strukturen etter hvert som prosjektet ditt utvikler seg."
       }
     }
+  },
+  "blog": {
+    "title": "Blogg",
+    "subtitle": "Innsikt og tips om skriving, produktivitet og personlig vekst",
+    "backToBlog": "Tilbake til bloggen"
   }
 }

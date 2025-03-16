@@ -9,16 +9,18 @@
     "about": "O nas",
     "profile": "Profil",
     "pricing": "Cennik",
+    "blog": "Blog",
     "privacyPolicy": "Polityka prywatności",
-    "cookiePolicy": "Polityka plików cookie",
-    "cookieSettings": "Ustawienia plików cookie",
-    "login": "Log In",
-    "register": "Register",
-    "changelog": "Changelog",
-    "main": "Main",
-    "account": "Account",
-    "legal": "Legal",
-    "guide": "Przewodnik Użytkownika"
+    "cookiePolicy": "Polityka cookies",
+    "cookieSettings": "Ustawienia cookies",
+    "login": "Zaloguj się",
+    "register": "Zarejestruj się",
+    "logout": "Wyloguj się",
+    "changelog": "Historia zmian",
+    "main": "Główne",
+    "account": "Konto",
+    "legal": "Prawne",
+    "guide": "Przewodnik"
   },
   "languages": {
     "en": "Angielski",
@@ -659,5 +661,10 @@
         "organization": "Wykorzystaj funkcje organizacyjne Wryterio, tworząc jasną strukturę rozdziałów, zanim zagłębisz się w pisanie. Posiadanie mapy drogowej dla Twojej książki może zapobiec blokadzie twórczej i pomóc utrzymać spójny narracyjny przepływ przez cały projekt. Zawsze możesz dostosować strukturę w miarę ewolucji projektu."
       }
     }
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Spostrzeżenia i wskazówki dotyczące pisania, produktywności i rozwoju osobistego",
+    "backToBlog": "Powrót do bloga"
   }
 }

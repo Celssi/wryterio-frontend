@@ -87,7 +87,7 @@ export default function PricingPage() {
       <ContentContainer>
         <SettingsButtons />
 
-        <Box maxW="container.lg" mx="auto" px={4} pb={20}>
+        <Box maxW="960px" mx="auto" px={4} pb={20}>
           <Box textAlign="center" mb={12} mt={10}>
             <Header
               layout="centered"

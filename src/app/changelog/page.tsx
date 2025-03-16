@@ -22,7 +22,7 @@ export default function Changelog() {
       <ContentContainer>
         <SettingsButtons />
 
-        <Box maxW="container.lg" mx="auto" px={4} pb={20}>
+        <Box maxW="960px" mx="auto" px={4} pb={20}>
           <Box textAlign="center" mb={12} mt={10}>
             <Header
               layout="centered"
@@ -186,8 +186,7 @@ export default function Changelog() {
               fontSize="lg"
               lineHeight="tall"
               color={colors.textColor}
-              maxW="container.md"
-              mx="auto"
+              maxW="768px"
             >
               {t('changelog.stayTuned')}
             </Text>

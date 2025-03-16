@@ -19,7 +19,8 @@
     "main": "Main",
     "account": "Account",
     "legal": "Legal",
-    "guide": "Guida Utente"
+    "guide": "Guida Utente",
+    "blog": "Blog"
   },
   "languages": {
     "en": "Inglese",
@@ -658,5 +659,10 @@
         "organization": "Approfitta delle funzionalità di organizzazione di Wryterio creando una chiara struttura dei capitoli prima di immergerti nella scrittura. Avere una roadmap per il tuo libro può prevenire il blocco dello scrittore e aiutarti a mantenere un flusso narrativo coerente attraverso tutto il tuo progetto. Puoi sempre adattare la struttura man mano che il tuo progetto si evolve."
       }
     }
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Approfondimenti e consigli sulla scrittura, la produttività e la crescita personale",
+    "backToBlog": "Torna al blog"
   }
 }

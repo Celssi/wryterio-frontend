@@ -3,12 +3,18 @@
     "name": "Wryterio",
     "description": "Kirjoitussovellus Kirjailijoille"
   },
+  "blog": {
+    "title": "Blogi",
+    "subtitle": "Oivalluksia ja vinkkejä kirjoittamisesta, tuottavuudesta ja henkilökohtaisesta kasvusta",
+    "backToBlog": "Takaisin blogiin"
+  },
   "nav": {
     "home": "Etusivu",
     "editor": "Editori",
     "about": "Tietoja",
     "profile": "Profiili",
     "pricing": "Hinnoittelu",
+    "blog": "Blogi",
     "privacyPolicy": "Tietosuojakäytäntö",
     "cookiePolicy": "Evästekäytäntö",
     "cookieSettings": "Evästeasetukset",

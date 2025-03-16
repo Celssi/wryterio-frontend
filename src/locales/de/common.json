@@ -9,15 +9,17 @@
     "about": "Über uns",
     "profile": "Profil",
     "pricing": "Preise",
+    "blog": "Blog",
     "privacyPolicy": "Datenschutzerklärung",
     "cookiePolicy": "Cookie-Richtlinie",
     "cookieSettings": "Cookie-Einstellungen",
-    "login": "Log In",
-    "register": "Register",
-    "changelog": "Changelog",
-    "main": "Main",
-    "account": "Account",
-    "legal": "Legal",
+    "login": "Anmelden",
+    "register": "Registrieren",
+    "logout": "Abmelden",
+    "changelog": "Änderungsprotokoll",
+    "main": "Hauptmenü",
+    "account": "Konto",
+    "legal": "Rechtliches",
     "guide": "Benutzerhandbuch"
   },
   "languages": {
@@ -649,5 +651,10 @@
         "organization": "Nutzen Sie die Organisationsfunktionen von Wryterio, indem Sie eine klare Kapitelstruktur erstellen, bevor Sie in das Schreiben eintauchen. Eine Roadmap für Ihr Buch zu haben, kann Schreibblockaden vorbeugen und Ihnen helfen, einen kohärenten Erzählfluss durch Ihr Projekt hindurch aufrechtzuerhalten. Sie können die Struktur immer anpassen, während sich Ihr Projekt entwickelt."
       }
     }
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Einblicke und Tipps zum Schreiben, zur Produktivität und zur persönlichen Entwicklung",
+    "backToBlog": "Zurück zum Blog"
   }
 }

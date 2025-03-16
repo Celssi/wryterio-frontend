@@ -19,7 +19,7 @@ export default function CookiePolicy() {
       bg={colorMode === 'light' ? 'gray.50' : 'gray.900'}
     >
       <Container
-        maxW="container.lg"
+        maxW="960px"
         bg={colorMode === 'light' ? 'white' : 'gray.800'}
         p={8}
         borderRadius="md"

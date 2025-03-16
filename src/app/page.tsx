@@ -42,7 +42,7 @@ export default function Home() {
           {/* Main tagline */}
           <Text
             fontSize="2xl"
-            maxW="container.md"
+            maxW="768px"
             mb={{ base: 4, md: 10 }}
             lineHeight="1.6"
             color={textColor}
@@ -83,7 +83,7 @@ export default function Home() {
           <Flex
             direction="column"
             width="100%"
-            maxW="container.md"
+            maxW="768px"
             mt={0}
             mb={10}
             animation={`${fadeInAnimation} 1.8s ease-out`}
