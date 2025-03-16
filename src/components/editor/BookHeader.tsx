@@ -3,7 +3,7 @@
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
 import { Box, BoxProps, Button, Flex, Input } from '@chakra-ui/react';
-import { BookOpen, Skull, FileQuestion } from 'lucide-react';
+import { BookOpen, Skull, FileQuestion, User } from 'lucide-react';
 import Link from 'next/link';
 
 interface BookHeaderProps extends BoxProps {
@@ -68,6 +68,28 @@ export const BookHeader = ({
             ml={{ base: 2, md: 0 }}
           />
         </Flex>
+
+        {/* Profile button */}
+        <Link href="/profile" passHref>
+          <Button
+            display="flex"
+            alignItems="center"
+            p={2}
+            mr={2}
+            fontSize="sm"
+            borderRadius="full"
+            bg="transparent"
+            border="1px"
+            borderColor="gray.300"
+            variant="ghost"
+            _hover={{
+              bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
+            }}
+            data-testid="profile-button"
+          >
+            <User size={16} />
+          </Button>
+        </Link>
 
         {/* Guide button */}
         <Link href="/guide" passHref>
