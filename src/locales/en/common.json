@@ -17,7 +17,8 @@
     "changelog": "Changelog",
     "main": "Main",
     "account": "Account",
-    "legal": "Legal"
+    "legal": "Legal",
+    "guide": "User Guide"
   },
   "languages": {
     "en": "English",
@@ -515,6 +516,139 @@
         "textEditor": "Basic text editor",
         "authentication": "User accounts and authentication",
         "languages": "Multi-language support"
+      }
+    }
+  },
+  "guide": {
+    "title": "User Guide",
+    "subtitle": "Learn how to use the features of Wryterio and get the most out of your writing experience.",
+    "introduction": {
+      "title": "Welcome to Wryterio",
+      "description": "This guide will help you understand the main features of Wryterio and how to use them effectively. Wryterio is designed to be simple and intuitive, allowing you to focus on your writing without distractions. Whether you're working on a novel, short story, or any other writing project, Wryterio provides the tools you need to organize your work and stay productive."
+    },
+    "features": {
+      "title": "Features Guide",
+      "bookManagement": {
+        "title": "Book Management",
+        "description": "Books are the main containers for your writing projects. Each book can contain multiple chapters and serves as an organizational unit for your work.",
+        "questions": {
+          "create": {
+            "question": "How do I create a new book?",
+            "answer": "To create a new book, click on the 'New Book' button at the top of the sidebar on the editor page. This will immediately create a new book with a default title and a first chapter. Your new book will appear in the sidebar, and you can start writing right away. The default title will be something like 'Book Title' which you can easily change. You can create multiple books to keep different projects separate and organized."
+          },
+          "edit": {
+            "question": "How can I edit my book's title?",
+            "answer": "There are two ways to edit your book's title. You can click directly on the book title in the editor's top navigation bar, which will turn into an editable text field. Alternatively, when you select a book in the sidebar, its title will appear in the top bar where you can edit it. Simply type your new title and it will automatically save as you type. Keeping your book titles clear and descriptive helps you quickly identify your different projects."
+          },
+          "delete": {
+            "question": "How do I delete a book I no longer need?",
+            "answer": "To delete a book, locate it in the sidebar and look for the trash icon that appears when you hover over the book title. Click this icon to initiate the deletion process. You'll be asked to confirm this action since deleting a book will permanently remove all its chapters and content. Make sure to export your book before deletion if you might need the content later, as this action cannot be undone."
+          }
+        }
+      },
+      "chapterManagement": {
+        "title": "Chapter Management",
+        "description": "Chapters help you organize your book into logical sections, making your writing process more structured and easier to navigate.",
+        "questions": {
+          "create": {
+            "question": "How do I add chapters to my book?",
+            "answer": "To add a new chapter to your book, first select the book in the sidebar. Then, click the 'Add Chapter' button that appears below the existing chapters. This will create a new chapter with a default title like 'New Chapter 1' (the number increments based on existing chapters). The chapter will appear in your book's chapter list in the sidebar, ready for you to start writing content."
+          },
+          "subchapters": {
+            "question": "How do I create and organize subchapters?",
+            "answer": "To create a subchapter, first find the parent chapter in the sidebar. Click the expand button (triangle icon) next to the chapter to view its contents, then look for the 'Add Subchapter' button at the bottom of the expanded chapter. Subchapters appear nested under their parent chapter, creating a visual hierarchy. Subchapters are particularly useful for breaking down larger chapters into more manageable sections or for organizing scenes within a chapter."
+          },
+          "reorder": {
+            "question": "How can I change the order of my chapters?",
+            "answer": "Wryterio makes it easy to rearrange your chapters using drag-and-drop functionality. Simply click and hold on any chapter in the sidebar, then drag it to its new position. As you drag, you'll see a visual indicator showing where the chapter will be placed when you release the mouse button. You can move chapters up or down within your book, or even drag a chapter onto another chapter to make it a subchapter. The same drag-and-drop functionality works for reordering subchapters within their parent chapter."
+          },
+          "navigate": {
+            "question": "What's the best way to navigate between chapters?",
+            "answer": "In Wryterio, you navigate between chapters using the sidebar, where all your books and chapters are displayed in a tree structure. Simply click on any chapter in the sidebar to jump to it. The sidebar provides a clear organizational view of your entire book structure, making it easy to find and select the specific chapter you want to work on. You can expand or collapse chapters that contain subchapters to better organize your view of the book's structure."
+          }
+        }
+      },
+      "editor": {
+        "title": "Editor Features",
+        "description": "The editor is the heart of Wryterio, providing a clean, distraction-free environment where you can focus on your writing with helpful tools at your fingertips.",
+        "questions": {
+          "wordCount": {
+            "question": "How does the word count feature work?",
+            "answer": "Wryterio automatically tracks your word count as you write, displaying this information at the bottom of the editor. This feature helps you monitor your progress without having to manually count words. You can see both the total word count for the current chapter and, in some views, the word count for your entire book. This is particularly useful if you're working toward a specific word count goal, such as meeting a submission requirement or maintaining consistency across chapters."
+          },
+          "fullscreen": {
+            "question": "How can I use the fullscreen mode for focused writing?",
+            "answer": "To enter fullscreen mode, look for the fullscreen icon in the editor toolbar (represented by expanding arrows). Clicking this icon will expand the editor to fill your entire screen, hiding all other interface elements including the sidebar, header, and footer. This creates a completely distraction-free environment where you can focus solely on your writing. To exit fullscreen mode, press the Escape key or click the minimize icon that appears when you move your cursor."
+          },
+          "autoSave": {
+            "question": "How does the auto-save feature protect my work?",
+            "answer": "Wryterio's auto-save feature continuously saves your work as you type, eliminating the need to manually save and protecting you from losing content due to unexpected events like browser crashes or power outages. You'll notice a small indicator that shows when your work was last saved. The auto-save occurs after brief pauses in your typing or when you navigate between chapters. This means you can focus on writing without worrying about losing your progress, and you can safely close the application knowing your work has been preserved."
+          }
+        }
+      },
+      "dangerMode": {
+        "title": "Danger Mode",
+        "description": "Danger Mode is Wryterio's unique productivity feature designed to help you overcome writer's block and push through difficult writing sessions by adding time pressure.",
+        "questions": {
+          "activate": {
+            "question": "How do I turn on Danger Mode?",
+            "answer": "To activate Danger Mode, look for the skull icon in the editor header. Clicking this icon will open the Danger Mode settings panel, where you can configure your session parameters. You can set time limits, word count goals, or choose different intensity levels. Once you've configured your preferences, click the 'Start Danger Mode' button to begin your timed writing session. The interface will change to indicate that Danger Mode is active, often with visual cues like a timer countdown or color changes to create a sense of urgency."
+          },
+          "goals": {
+            "question": "How do I set and use goals in Danger Mode?",
+            "answer": "When configuring Danger Mode, you can set either time-based goals (write for a specific duration) or word count goals (write a certain number of words). For time-based goals, enter the number of minutes you want to write continuously. For word count goals, specify how many words you aim to write during the session. These goals create productive pressure that can help overcome writer's block. The system will track your progress toward your goal in real-time, showing you how much time remains or how many words you still need to write to reach your target."
+          },
+          "extremeMode": {
+            "question": "What exactly happens in Extreme Mode?",
+            "answer": "Extreme Mode is the most intense version of Danger Mode and should be used with caution. When you enable Extreme Mode, a timer starts counting down. If you stop typing for more than a brief pause (20 seconds), your current chapter will be deleted permanently. This creates maximum pressure to keep writing continuously. While this sounds harsh, many writers find it eliminates procrastination and forces them to push through mental blocks. Extreme Mode should only be used when you're truly stuck and need a dramatic push to get words flowing. Always make a backup before using Extreme Mode if you're concerned about potentially losing content."
+          }
+        }
+      },
+      "settings": {
+        "title": "App Settings",
+        "description": "Wryterio offers various customization options to tailor the application to your preferences and working style.",
+        "questions": {
+          "language": {
+            "question": "How do I change the application language?",
+            "answer": "Wryterio supports multiple languages to make the application accessible to users worldwide. To change the language, look for the language dropdown in the application interface. Clicking this dropdown will show a list of available languages. Select your preferred language from the list, and the interface will immediately update to display text in your chosen language. All menus, buttons, and system messages will be translated, making it easier to use the application in your native language."
+          },
+          "theme": {
+            "question": "How do I switch between light and dark modes?",
+            "answer": "Wryterio offers both light and dark themes to suit different working environments and personal preferences. To change the theme, look for the theme toggle in the settings menu, represented by sun and moon icons. Clicking this toggle will switch between light mode (ideal for daytime use or brightly lit environments) and dark mode (which reduces eye strain in low-light conditions and can be more comfortable for night writing sessions). The application remembers your preference and will automatically apply your chosen theme when you return."
+          },
+          "password": {
+            "question": "How do I change my password?",
+            "answer": "To change your password in Wryterio, navigate to the Profile page by clicking on your user avatar and selecting 'Profile' from the dropdown menu. In the Account section, you'll find a 'Change Password' form where you'll need to enter your current password and your new password twice for confirmation. For security, your new password must meet certain complexity requirements such as including uppercase and lowercase letters, numbers, and special characters. Note that if you signed up using Google authentication, you won't see this password change option. Instead, you'll need to change your password through your Google account settings, as Google manages your authentication credentials."
+          }
+        }
+      },
+      "premium": {
+        "title": "Premium Subscription",
+        "description": "Wryterio offers a premium subscription that unlocks additional features and benefits to enhance your writing experience.",
+        "questions": {
+          "benefits": {
+            "question": "What benefits do I get with Premium?",
+            "answer": "A Wryterio Premium subscription unlocks several powerful features to enhance your writing experience. Premium members gain access to advanced editing tools, expanded storage capacity for more books and chapters (free plan is limited to one book and three chapters), priority customer support, and early access to new features before they're released to the general public. You'll also be able to use Wryterio without any advertisements, enjoy additional theme options for customizing your writing environment, and access exclusive writing templates designed for different genres and writing styles."
+          },
+          "upgrade": {
+            "question": "How do I upgrade to Premium?",
+            "answer": "To upgrade to Wryterio Premium, click on your profile avatar in the top right corner and select 'Profile' from the dropdown menu. In the Subscription section, you'll find an 'Upgrade to Premium' button. Clicking this button will take you to the pricing page where you can see the available subscription options. Choose your preferred plan (monthly, annual, or lifetime), then follow the checkout process powered by Stripe, a secure payment processor. Wryterio accepts credit cards and sometimes other payment methods depending on your location. Your Premium benefits will be activated immediately after successful payment."
+          },
+          "cancel": {
+            "question": "How do I cancel my Premium subscription?",
+            "answer": "If you need to cancel your Premium subscription, go to your Profile page by clicking on your user avatar and selecting 'Profile'. In the Subscription section, click the 'Manage Subscription' button, which will take you to the Stripe Customer Portal. From there, select 'Cancel Subscription' and follow the prompts to confirm cancellation. Your subscription will remain active until the end of your current billing period, so you won't lose access to Premium features immediately. There are no cancellation fees, and you can always resubscribe in the future. If you wish to reactivate before your current period ends, you'll see a 'Reactivate Subscription' option in your Profile."
+          }
+        }
+      }
+    },
+    "tips": {
+      "title": "Tips for Better Writing",
+      "description": "Here are some tips to help you get the most out of Wryterio and improve your writing process:",
+      "list": {
+        "regular": "Build a writing habit by using Wryterio regularly, even if just for 15-30 minutes each day. Consistent practice is key to improving your writing skills and making progress on longer projects. Many successful authors attribute their productivity not to marathon writing sessions but to regular, consistent writing habits that accumulate over time.",
+        "backup": "While Wryterio automatically saves your work, it's still good practice to periodically export your books as a backup. This provides an extra layer of protection for your writing and allows you to keep copies on different devices or cloud storage services for additional security and peace of mind.",
+        "dangerMode": "Don't be afraid to use Danger Mode when you're feeling stuck or unmotivated. The time pressure can help silence your inner critic and get words flowing. Many writers find that their best ideas emerge during these focused, pressured writing sessions when they don't have time to second-guess themselves.",
+        "organization": "Take advantage of Wryterio's organizational features by creating a clear chapter structure before diving into writing. Having a roadmap for your book can prevent writer's block and help you maintain a consistent narrative flow throughout your project. You can always adjust the structure as your project evolves."
       }
     }
   }

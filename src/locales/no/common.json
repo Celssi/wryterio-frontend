@@ -17,7 +17,8 @@
     "changelog": "Changelog",
     "main": "Main",
     "account": "Account",
-    "legal": "Legal"
+    "legal": "Legal",
+    "guide": "Brukerveiledning"
   },
   "languages": {
     "en": "Engelsk",
@@ -548,5 +549,138 @@
       }
     },
     "stayTuned": "Følg med for flere oppdateringer og nye funksjoner som kommer snart!"
+  },
+  "guide": {
+    "title": "Brukerveiledning",
+    "subtitle": "Lær å bruke Wryterios funksjoner og få mest mulig ut av skriveopplevelsen din.",
+    "introduction": {
+      "title": "Velkommen til Wryterio",
+      "description": "Denne veiledningen hjelper deg med å forstå hovedfunksjonene i Wryterio og hvordan du bruker dem effektivt. Wryterio er designet for å være enkelt og intuitivt, slik at du kan fokusere på skrivingen uten forstyrrelser. Uansett om du jobber med en roman, en novelle eller et annet skriveprosjekt, tilbyr Wryterio verktøyene du trenger for å organisere arbeidet ditt og holde deg produktiv."
+    },
+    "features": {
+      "title": "Funksjonsveiledning",
+      "bookManagement": {
+        "title": "Bokhåndtering",
+        "description": "Bøker er hovedbeholderne for skriveprosjektene dine. Hver bok kan inneholde flere kapitler og fungerer som en organisatorisk enhet for arbeidet ditt.",
+        "questions": {
+          "create": {
+            "question": "Hvordan oppretter jeg en ny bok?",
+            "answer": "For å opprette en ny bok, klikk på 'Ny bok'-knappen øverst i sidepanelet på editorsiden. Dette oppretter umiddelbart en ny bok med en standardtittel og et første kapittel. Den nye boken din dukker opp i sidepanelet, og du kan begynne å skrive med en gang. Standardtittelen vil være noe som 'Boktittel' som du enkelt kan endre. Du kan opprette flere bøker for å holde ulike prosjekter atskilt og organisert."
+          },
+          "edit": {
+            "question": "Hvordan redigerer jeg tittelen på boken min?",
+            "answer": "Det er to måter å redigere tittelen på boken din. Du kan klikke direkte på boktittelen i editorens øvre navigasjonsfelt, som vil bli til et redigerbart tekstfelt. Alternativt, når du velger en bok i sidepanelet, vil tittelen vises i det øvre feltet hvor du kan redigere den. Bare skriv inn den nye tittelen din, og den vil lagres automatisk mens du skriver. Å holde boktitlene dine tydelige og beskrivende hjelper deg med å raskt identifisere de ulike prosjektene dine."
+          },
+          "delete": {
+            "question": "Hvordan sletter jeg en bok jeg ikke lenger trenger?",
+            "answer": "For å slette en bok, finn den i sidepanelet og se etter papirkurvikonet som vises når du holder musen over boktittelen. Klikk på dette ikonet for å starte sletteprosessen. Du vil bli bedt om å bekrefte denne handlingen, siden sletting av en bok permanent fjerner alle kapitlene og innholdet. Pass på å eksportere boken din før du sletter den hvis du kan trenge innholdet senere, da denne handlingen ikke kan angres."
+          }
+        }
+      },
+      "chapterManagement": {
+        "title": "Kapitteladministrasjon",
+        "description": "Kapitler hjelper deg med å organisere boken din i logiske seksjoner, noe som gjør skriveprosessen din mer strukturert og enklere å navigere.",
+        "questions": {
+          "create": {
+            "question": "Hvordan legger jeg til kapitler i boken min?",
+            "answer": "For å legge til et nytt kapittel i boken din, velg først boken i sidepanelet. Klikk deretter på 'Legg til kapittel'-knappen som vises under eksisterende kapitler. Dette oppretter et nytt kapittel med en standardtittel som 'Nytt kapittel 1' (nummeret øker basert på eksisterende kapitler). Kapittelet vises i kapitellisten for boken din i sidepanelet, klart for at du skal begynne å skrive innhold."
+          },
+          "subchapters": {
+            "question": "Hvordan oppretter og organiserer jeg underkapitler?",
+            "answer": "For å opprette et underkapittel, finn først hovedkapittelet i sidepanelet. Klikk på utvidelsesknappen (trekantinkonet) ved siden av kapittelet for å se innholdet, se deretter etter 'Legg til underkapittel'-knappen nederst i det utvidede kapittelet. Underkapitler vises innrykket under hovedkapittelet, noe som skaper et visuelt hierarki. Underkapitler er spesielt nyttige for å dele opp større kapitler i mer håndterbare deler eller for å organisere scener innenfor et kapittel."
+          },
+          "reorder": {
+            "question": "Hvordan kan jeg endre rekkefølgen på kapitlene mine?",
+            "answer": "Wryterio gjør det enkelt å reorganisere kapitlene dine ved hjelp av dra-og-slipp-funksjonalitet. Bare klikk og hold på et kapittel i sidepanelet og dra det deretter til den nye posisjonen. Når du drar, vil du se en visuell indikator som viser hvor kapittelet vil bli plassert når du slipper musknappen. Du kan flytte kapitler opp eller ned i boken din, eller til og med dra et kapittel over et annet kapittel for å gjøre det til et underkapittel. Den samme dra-og-slipp-funksjonaliteten fungerer for å reorganisere underkapitler innenfor hovedkapittelet deres."
+          },
+          "navigate": {
+            "question": "Hva er den beste måten å navigere mellom kapitler?",
+            "answer": "I Wryterio navigerer du mellom kapitler ved hjelp av sidepanelet, der alle bøkene og kapitlene dine vises i en trestruktur. Bare klikk på hvilket som helst kapittel i sidepanelet for å få tilgang til det. Sidepanelet gir en klar organisatorisk visning av hele strukturen i boken din, noe som gjør det enkelt å finne og velge det spesifikke kapittelet du vil jobbe med. Du kan utvide eller kollapse kapitler som inneholder underkapitler for å bedre organisere visningen din av bokstrukturen."
+          }
+        }
+      },
+      "editor": {
+        "title": "Editorfunksjoner",
+        "description": "Editoren er hjertet i Wryterio, og tilbyr et rent, distraksjonfritt miljø hvor du kan fokusere på skrivingen din med nyttige verktøy lett tilgjengelig.",
+        "questions": {
+          "wordCount": {
+            "question": "Hvordan fungerer ordtellingsfunksjonen?",
+            "answer": "Wryterio holder automatisk oversikt over antall ord mens du skriver, og viser denne informasjonen nederst i editoren. Denne funksjonen hjelper deg med å følge fremgangen din uten å måtte telle ord manuelt. Du kan se både totalt antall ord for det gjeldende kapittelet og, i noen visninger, antall ord for hele boken din. Dette er spesielt nyttig hvis du jobber mot et spesifikt ordmål, som å oppfylle et leveringskrav eller opprettholde konsistens mellom kapitler."
+          },
+          "fullscreen": {
+            "question": "Hvordan bruker jeg fullskjermmodus for fokusert skriving?",
+            "answer": "For å gå inn i fullskjermmodus, se etter fullskjermikonet i editorens verktøylinje (representert av utvidelsespiler). Å klikke på dette ikonet utvider editoren til å fylle hele skjermen din, og skjuler alle andre grensesnittelementer, inkludert sidepanelet, toppteksten og bunnteksten. Dette skaper et helt distraksjonfritt miljø hvor du kan fokusere utelukkende på skrivingen din. For å avslutte fullskjermmodus, trykk på Esc-tasten eller klikk på minimeringsikonet som vises når du beveger markøren."
+          },
+          "autoSave": {
+            "question": "Hvordan beskytter autolagringsfunksjonen arbeidet mitt?",
+            "answer": "Wryterios autolagringsfunksjon lagrer kontinuerlig arbeidet ditt mens du skriver, noe som eliminerer behovet for manuell lagring og beskytter deg mot innholdstap på grunn av uventede hendelser som nettleserkrasj eller strømbrudd. Du vil legge merke til en liten indikator som viser når arbeidet ditt sist ble lagret. Autolagring skjer etter korte pauser i skrivingen din eller når du navigerer mellom kapitler. Dette betyr at du kan fokusere på å skrive uten å bekymre deg for å miste fremgangen din, og du kan trygt lukke applikasjonen med vitende om at arbeidet ditt er bevart."
+          }
+        }
+      },
+      "dangerMode": {
+        "title": "Faremodus",
+        "description": "Faremodus er Wryterios unike produktivitetsfunksjon designet for å hjelpe deg med å overvinne skrivesperre og navigere gjennom vanskelige skriveøkter ved å legge til tidspress.",
+        "questions": {
+          "activate": {
+            "question": "Hvordan aktiverer jeg Faremodus?",
+            "answer": "For å aktivere Faremodus, se etter skalleikonet i editorens topptekst. Å klikke på dette ikonet åpner innstillingspanelet for Faremodus, hvor du kan konfigurere øktinnstillingene dine. Du kan sette tidsgrenser, ordtellingsmål eller velge ulike intensitetsnivåer. Når du har konfigurert preferansene dine, klikk på 'Start Faremodus'-knappen for å begynne den tidsbegrensede skriveøkten din. Grensesnittet vil endres for å indikere at Faremodus er aktiv, ofte med visuelle hint som en nedtelling eller fargeendringer for å skape en følelse av hast."
+          },
+          "goals": {
+            "question": "Hvordan setter jeg opp og bruker mål i Faremodus?",
+            "answer": "Når du konfigurerer Faremodus, kan du sette enten tidsbaserte mål (skrive for en spesifikk varighet) eller ordtellingsbaserte mål (skrive et bestemt antall ord). For tidsbaserte mål, spesifiser antall minutter du ønsker å skrive kontinuerlig. For ordtellingsmål, spesifiser hvor mange ord du har som mål å skrive i løpet av økten. Disse målene skaper et produktivt press som kan hjelpe med å overvinne skrivesperre. Systemet vil spore fremgangen din mot målet ditt i sanntid, og vise deg hvor mye tid som gjenstår eller hvor mange flere ord du trenger å skrive for å nå målet ditt."
+          },
+          "extremeMode": {
+            "question": "Hva skjer nøyaktig i Ekstrem modus?",
+            "answer": "Ekstrem modus er den mest intense versjonen av Faremodus og bør brukes med forsiktighet. Når du aktiverer Ekstrem modus, begynner en tidtaker å telle ned. Hvis du slutter å skrive i mer enn en kort pause (20 sekunder), vil det nåværende kapittelet ditt bli permanent slettet. Dette skaper maksimalt press for å fortsette å skrive uten avbrudd. Selv om det virker brutalt, finner mange forfattere at det eliminerer prokrastinering og tvinger dem til å overvinne mentale blokkeringer. Ekstrem modus bør kun brukes når du virkelig står fast og trenger et drastisk push for å få ordene til å flyte. Gjør alltid en backup før du bruker Ekstrem modus hvis du er bekymret for potensielt innholdstap."
+          }
+        }
+      },
+      "settings": {
+        "title": "Appinnstillinger",
+        "description": "Wryterio tilbyr ulike tilpasningsalternativer for å skreddersy applikasjonen til preferansene og arbeidsstilen din.",
+        "questions": {
+          "language": {
+            "question": "Hvordan endrer jeg språk i applikasjonen?",
+            "answer": "Wryterio støtter flere språk for å gjøre applikasjonen tilgjengelig for brukere over hele verden. For å endre språk, se etter språkrullegardinmenyen i applikasjonens grensesnitt. Å klikke på denne rullegardinmenyen viser en liste over tilgjengelige språk. Velg ditt foretrukne språk fra listen, og grensesnittet vil umiddelbart oppdateres for å vise tekst på ditt valgte språk. Alle menyer, knapper og systemmeldinger vil bli oversatt, noe som gjør det enklere å bruke applikasjonen på morsmålet ditt."
+          },
+          "theme": {
+            "question": "Hvordan bytter jeg mellom lys og mørk modus?",
+            "answer": "Wryterio tilbyr både lyse og mørke temaer for å passe forskjellige arbeidsmiljøer og personlige preferanser. For å endre tema, se etter temabryter-knappen i innstillingsmenyen, representert ved sol- og månesymboler. Å klikke på denne knappen veksler mellom lysmodus (ideell for dagbruk eller godt opplyste miljøer) og mørkmodus (som reduserer øyebelastning under dårlige lysforhold og kan være mer komfortabelt for nattlige skriveøkter). Applikasjonen husker preferansen din og bruker automatisk ditt valgte tema når du kommer tilbake."
+          },
+          "password": {
+            "question": "Hvordan endrer jeg passordet mitt?",
+            "answer": "For å endre passordet ditt i Wryterio, naviger til profilsiden ved å klikke på brukeravataren din og velge 'Profil' fra rullegardinmenyen. I kontoavsnittet finner du et 'Endre passord'-skjema hvor du må oppgi ditt nåværende passord og ditt nye passord to ganger for bekreftelse. Av sikkerhetshensyn må det nye passordet ditt oppfylle visse kompleksitetskrav som å inkludere store og små bokstaver, tall og spesialtegn. Merk at hvis du registrerte deg med Google-autentisering, vil du ikke se dette passordendringsalternativet. I stedet må du endre passordet ditt via Google-kontoinnstillingene dine, da Google håndterer påloggingsinformasjonen din."
+          }
+        }
+      },
+      "premium": {
+        "title": "Premiumabonnement",
+        "description": "Wryterio tilbyr et premiumabonnement som låser opp ytterligere funksjoner og fordeler for å forbedre skriveopplevelsen din.",
+        "questions": {
+          "benefits": {
+            "question": "Hvilke fordeler får jeg med Premium?",
+            "answer": "Et Wryterio Premium-abonnement låser opp flere kraftige funksjoner for å forbedre skriveopplevelsen din. Premiummedlemmer har tilgang til avanserte redigeringsverktøy, utvidet lagringskapasitet for flere bøker og kapitler (gratisplanen er begrenset til én bok og tre kapitler), prioritert kundesupport, og tidlig tilgang til nye funksjoner før de slippes til offentligheten. Du vil også kunne bruke Wryterio uten annonser, nyte flere temaalternativer for å tilpasse skrivemiljøet ditt, og få tilgang til eksklusive skrivemallar designet for ulike sjangre og skrivestiler."
+          },
+          "upgrade": {
+            "question": "Hvordan oppgraderer jeg til Premium?",
+            "answer": "For å oppgradere til Wryterio Premium, klikk på profilavataren din i øvre høyre hjørne og velg 'Profil' fra rullegardinmenyen. I Abonnement-delen finner du en 'Oppgrader til Premium'-knapp. Å klikke på denne knappen tar deg til prissiden hvor du kan se tilgjengelige abonnementsalternativer. Velg din foretrukne plan (månedlig, årlig eller livstid), og følg deretter betalingsprosessen som håndteres av Stripe, en sikker betalingsbehandler. Wryterio aksepterer kredittkort og noen ganger andre betalingsmetoder avhengig av din plassering. Premiumfordelene dine aktiveres umiddelbart etter vellykket betaling."
+          },
+          "cancel": {
+            "question": "Hvordan kansellerer jeg Premiumabonnementet mitt?",
+            "answer": "Hvis du trenger å kansellere Premiumabonnementet ditt, gå til profilsiden din ved å klikke på brukeravataren din og velge 'Profil'. I Abonnement-delen, klikk på 'Administrer abonnement'-knappen, som tar deg til Stripe Kundeportal. Derfra, velg 'Kanseller abonnement' og følg promptene for å bekrefte kanselleringen. Abonnementet ditt forblir aktivt til slutten av gjeldende faktureringsperiode, så du mister ikke umiddelbart tilgang til Premiumfunksjoner. Det er ingen kanselleringsgebyrer, og du kan alltid abonnere igjen i fremtiden. Hvis du ønsker å reaktivere før slutten av gjeldende periode, vil du se et 'Reaktiver abonnement'-alternativ i profilen din."
+          }
+        }
+      }
+    },
+    "tips": {
+      "title": "Tips for bedre skriving",
+      "description": "Her er noen tips for å hjelpe deg med å få mest mulig ut av Wryterio og forbedre skriveprosessen din:",
+      "list": {
+        "regular": "Bygg en skrivevane ved å bruke Wryterio regelmessig, selv om det bare er for 15-30 minutter hver dag. Kontinuerlig praksis er avgjørende for å forbedre skriveevnene dine og gjøre fremgang på lengre prosjekter. Mange suksessfulle forfattere tilskriver ikke produktiviteten sin til maratonskriveøkter, men til regelmessige, konsekvente skrivevaner som bygges over tid.",
+        "backup": "Selv om Wryterio automatisk lagrer arbeidet ditt, er det alltid god praksis å regelmessig eksportere bøkene dine som backup. Dette gir et ekstra beskyttelseslag for skrivingen din og lar deg beholde kopier på ulike enheter eller skylagringstjenester for ekstra sikkerhet og sinnsro.",
+        "dangerMode": "Ikke vær redd for å bruke Faremodus når du føler deg blokkert eller umotivert. Tidspresset kan hjelpe med å stilne den indre kritikeren din og få ordene til å flyte. Mange forfattere finner at deres beste ideer oppstår under disse fokuserte, pressede skriveøktene, når de ikke har tid til å betvile seg selv.",
+        "organization": "Utnytt Wryterios organisasjonsfunksjoner ved å lage en klar kapittelstruktur før du dykker inn i skrivingen. Å ha en veikart for boken din kan forebygge skrivesperre og hjelpe deg med å opprettholde en sammenhengende fortellingsflyt gjennom hele prosjektet ditt. Du kan alltid justere strukturen etter hvert som prosjektet ditt utvikler seg."
+      }
+    }
   }
 }

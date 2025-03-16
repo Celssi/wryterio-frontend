@@ -15,7 +15,6 @@ export default function Changelog() {
   const { colors, elementStyles } = useThemeValues();
   const { t } = useLocalization();
 
-  // Format the last updated date without the "Date" label
   const formattedDate = new Date().toLocaleDateString();
 
   return (

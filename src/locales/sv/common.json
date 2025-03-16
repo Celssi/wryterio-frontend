@@ -17,7 +17,8 @@
     "changelog": "Changelog",
     "main": "Main",
     "account": "Account",
-    "legal": "Legal"
+    "legal": "Legal",
+    "guide": "Användarhandbok"
   },
   "languages": {
     "en": "Engelska",
@@ -513,5 +514,138 @@
       }
     },
     "stayTuned": "Håll utkik efter fler uppdateringar och nya funktioner som kommer snart!"
+  },
+  "guide": {
+    "title": "Användarhandbok",
+    "subtitle": "Lär dig att använda Wryterios funktioner och få ut det mesta av din skriverfarenhet.",
+    "introduction": {
+      "title": "Välkommen till Wryterio",
+      "description": "Denna guide hjälper dig att förstå Wryterios huvudfunktioner och hur du använder dem effektivt. Wryterio är utformat för att vara enkelt och intuitivt, så att du kan fokusera på ditt skrivande utan distraktioner. Oavsett om du arbetar med en roman, en novell eller något annat skrivprojekt, erbjuder Wryterio verktygen du behöver för att organisera ditt arbete och förbli produktiv."
+    },
+    "features": {
+      "title": "Funktionsguide",
+      "bookManagement": {
+        "title": "Bokhantering",
+        "description": "Böcker är de huvudsakliga behållarna för dina skrivprojekt. Varje bok kan innehålla flera kapitel och fungerar som en organisatorisk enhet för ditt arbete.",
+        "questions": {
+          "create": {
+            "question": "Hur skapar jag en ny bok?",
+            "answer": "För att skapa en ny bok, klicka på knappen 'Ny bok' högst upp i sidofältet på editorsidan. Detta skapar omedelbart en ny bok med en standardtitel och ett första kapitel. Din nya bok dyker upp i sidofältet, och du kan börja skriva direkt. Standardtiteln kommer att vara något som 'Boktitel' som du enkelt kan ändra. Du kan skapa flera böcker för att hålla olika projekt separerade och organiserade."
+          },
+          "edit": {
+            "question": "Hur redigerar jag titeln på min bok?",
+            "answer": "Det finns två sätt att redigera titeln på din bok. Du kan klicka direkt på boktiteln i editorns övre navigationsfält, som kommer att förvandlas till ett redigerbart textfält. Alternativt, när du väljer en bok i sidofältet, kommer dess titel att visas i det övre fältet där du kan redigera den. Skriv bara in din nya titel, och den kommer att sparas automatiskt medan du skriver. Att hålla dina boktitlar tydliga och beskrivande hjälper dig att snabbt identifiera dina olika projekt."
+          },
+          "delete": {
+            "question": "Hur tar jag bort en bok jag inte längre behöver?",
+            "answer": "För att ta bort en bok, hitta den i sidofältet och leta efter papperskorgsikonenen som visas när du hovrar över boktiteln. Klicka på denna ikon för att starta borttagningsprocessen. Du kommer att ombes bekräfta denna åtgärd eftersom att ta bort en bok permanent tar bort alla dess kapitel och innehåll. Se till att exportera din bok innan du tar bort den om du kan behöva innehållet senare, eftersom denna åtgärd inte kan ångras."
+          }
+        }
+      },
+      "chapterManagement": {
+        "title": "Kapitelhantering",
+        "description": "Kapitel hjälper dig att organisera din bok i logiska sektioner, vilket gör din skrivprocess mer strukturerad och lättare att navigera.",
+        "questions": {
+          "create": {
+            "question": "Hur lägger jag till kapitel i min bok?",
+            "answer": "För att lägga till ett nytt kapitel i din bok, välj först boken i sidofältet. Klicka sedan på knappen 'Lägg till kapitel' som visas under befintliga kapitel. Detta skapar ett nytt kapitel med en standardtitel som 'Nytt kapitel 1' (numret ökar baserat på befintliga kapitel). Kapitlet visas i kapitellistan för din bok i sidofältet, redo för dig att börja skriva innehåll."
+          },
+          "subchapters": {
+            "question": "Hur skapar och organiserar jag underkapitel?",
+            "answer": "För att skapa ett underkapitel, hitta först huvudkapitlet i sidofältet. Klicka på expanderingsknappen (triangelikonen) bredvid kapitlet för att se dess innehåll, leta sedan efter knappen 'Lägg till underkapitel' längst ner i det expanderade kapitlet. Underkapitel visas indragna under sitt huvudkapitel, vilket skapar en visuell hierarki. Underkapitel är särskilt användbara för att bryta ner större kapitel i mer hanterbara delar eller för att organisera scener inom ett kapitel."
+          },
+          "reorder": {
+            "question": "Hur kan jag ändra ordningen på mina kapitel?",
+            "answer": "Wryterio gör det enkelt att ändra ordning på dina kapitel med hjälp av dra och släpp-funktionen. Klicka och håll helt enkelt på ett kapitel i sidofältet och dra det sedan till dess nya position. När du drar ser du en visuell indikator som visar var kapitlet kommer att placeras när du släpper musknappen. Du kan flytta kapitel uppåt eller nedåt i din bok, eller till och med dra ett kapitel över ett annat kapitel för att göra det till ett underkapitel. Samma dra och släpp-funktion fungerar för att ändra ordning på underkapitel inom deras huvudkapitel."
+          },
+          "navigate": {
+            "question": "Vad är det bästa sättet att navigera mellan kapitel?",
+            "answer": "I Wryterio navigerar du mellan kapitel med hjälp av sidofältet, där alla dina böcker och kapitel visas i en trädstruktur. Klicka helt enkelt på valfritt kapitel i sidofältet för att komma åt det. Sidofältet ger en tydlig organisatorisk vy över hela strukturen i din bok, vilket gör det enkelt att hitta och välja det specifika kapitel du vill arbeta med. Du kan expandera eller komprimera kapitel som innehåller underkapitel för att bättre organisera din vy av bokstrukturen."
+          }
+        }
+      },
+      "editor": {
+        "title": "Editorfunktioner",
+        "description": "Editorn är hjärtat i Wryterio, som erbjuder en ren, störningsfri miljö där du kan fokusera på ditt skrivande med användbara verktyg nära till hands.",
+        "questions": {
+          "wordCount": {
+            "question": "Hur fungerar ordräkningsfunktionen?",
+            "answer": "Wryterio håller automatiskt koll på ditt antal ord medan du skriver, och visar denna information längst ner i editorn. Denna funktion hjälper dig att följa din framgång utan att behöva räkna ord manuellt. Du kan se både det totala antalet ord för det aktuella kapitlet och, i vissa vyer, antal ord för hela din bok. Detta är särskilt användbart om du arbetar mot ett specifikt ordmål, som att uppfylla ett inlämningskrav eller upprätthålla konsistens mellan kapitel."
+          },
+          "fullscreen": {
+            "question": "Hur använder jag helskärmsläget för fokuserat skrivande?",
+            "answer": "För att gå in i helskärmsläge, leta efter helskärmsikonen i editorns verktygsfält (representerad av expanderingspilar). Att klicka på denna ikon expanderar editorn för att fylla hela din skärm, och döljer alla andra gränssnittselement, inklusive sidofältet, sidhuvudet och sidfoten. Detta skapar en helt störningsfri miljö där du kan fokusera enbart på ditt skrivande. För att avsluta helskärmsläget, tryck på Esc-tangenten eller klicka på förminskningsikonen som visas när du rör din markör."
+          },
+          "autoSave": {
+            "question": "Hur skyddar autosparfunktionen mitt arbete?",
+            "answer": "Wryterios autosparfunktion sparar kontinuerligt ditt arbete medan du skriver, vilket eliminerar behovet av manuell sparning och skyddar dig från innehållsförlust på grund av oväntade händelser som webbläsarkraschar eller strömavbrott. Du kommer att märka en liten indikator som visar när ditt arbete senast sparades. Autospar sker efter korta pauser i din skrivning eller när du navigerar mellan kapitel. Detta betyder att du kan fokusera på att skriva utan att oroa dig för att förlora dina framsteg, och du kan stänga applikationen säkert med vetskapen att ditt arbete har bevarats."
+          }
+        }
+      },
+      "dangerMode": {
+        "title": "Faroläge",
+        "description": "Faroläge är Wryterios unika produktivitetsfunktion som är utformad för att hjälpa dig övervinna skrivblockering och navigera genom svåra skrivsessioner genom att lägga till tidstryck.",
+        "questions": {
+          "activate": {
+            "question": "Hur aktiverar jag Faroläge?",
+            "answer": "För att aktivera Faroläge, leta efter skallsymbolen i editorns sidhuvud. Att klicka på denna ikon öppnar inställningspanelen för Faroläge, där du kan konfigurera dina sessionsinställningar. Du kan ställa in tidsgränser, ordräkningsmål eller välja olika intensitetsnivåer. När du har konfigurerat dina preferenser, klicka på knappen 'Starta Faroläge' för att påbörja din tidsbegränsade skrivsession. Gränssnittet kommer att förändras för att indikera att Faroläge är aktivt, ofta med visuella ledtrådar som en nedräkning eller färgförändringar för att skapa en känsla av brådska."
+          },
+          "goals": {
+            "question": "Hur ställer jag in och använder mål i Faroläge?",
+            "answer": "När du konfigurerar Faroläge kan du ställa in antingen tidsbaserade mål (skriva under en specifik varaktighet) eller ordräkningsmål (skriva ett visst antal ord). För tidsbaserade mål, ange antalet minuter du vill skriva kontinuerligt. För ordräkningsmål, specificera hur många ord du siktar på att skriva under sessionen. Dessa mål skapar ett produktivt tryck som kan hjälpa till att övervinna skrivblockering. Systemet kommer att spåra dina framsteg mot ditt mål i realtid, och visa dig hur mycket tid som återstår eller hur många fler ord du behöver skriva för att nå ditt mål."
+          },
+          "extremeMode": {
+            "question": "Vad händer exakt i Extremläge?",
+            "answer": "Extremläge är den mest intensiva versionen av Faroläge och bör användas med försiktighet. När du aktiverar Extremläge börjar en timer räkna ner. Om du slutar skriva för mer än en kort paus (20 sekunder), kommer ditt aktuella kapitel att raderas permanent. Detta skapar maximalt tryck att fortsätta skriva utan avbrott. Även om det låter hårt, finner många författare att det eliminerar prokrastinering och tvingar dem att övervinna mentala blockeringar. Extremläge bör endast användas när du verkligen sitter fast och behöver en dramatisk push för att få orden att flöda. Gör alltid en backup innan du använder Extremläge om du är orolig för potentiell innehållsförlust."
+          }
+        }
+      },
+      "settings": {
+        "title": "Appinställningar",
+        "description": "Wryterio erbjuder olika anpassningsalternativ för att skräddarsy applikationen till dina preferenser och arbetsstil.",
+        "questions": {
+          "language": {
+            "question": "Hur ändrar jag språk i applikationen?",
+            "answer": "Wryterio stöder flera språk för att göra applikationen tillgänglig för användare över hela världen. För att ändra språk, leta efter språkrullgardinsmenyn i applikationens gränssnitt. Att klicka på denna rullgardinsmeny visar en lista över tillgängliga språk. Välj ditt föredragna språk från listan, och gränssnittet kommer omedelbart att uppdateras för att visa text på ditt valda språk. Alla menyer, knappar och systemmeddelanden kommer att översättas, vilket gör det enklare att använda applikationen på ditt modersmål."
+          },
+          "theme": {
+            "question": "Hur växlar jag mellan ljust och mörkt läge?",
+            "answer": "Wryterio erbjuder både ljusa och mörka teman för att passa olika arbetsmiljöer och personliga preferenser. För att ändra tema, leta efter temaväxlingsknappen i inställningsmenyn, representerad av sol- och månsymboler. Att klicka på denna knapp växlar mellan ljusläge (idealiskt för dagsanvändning eller välbelysta miljöer) och mörkläge (som reducerar ögontrötthet under dåliga ljusförhållanden och kan vara mer bekvämt för nattliga skrivsessioner). Applikationen kommer ihåg din preferens och tillämpar automatiskt ditt valda tema när du återvänder."
+          },
+          "password": {
+            "question": "Hur ändrar jag mitt lösenord?",
+            "answer": "För att ändra ditt lösenord i Wryterio, navigera till profilsidan genom att klicka på din användaravatar och välja 'Profil' från rullgardinsmenyn. I kontoavsnittet hittar du ett formulär för 'Ändra lösenord' där du behöver ange ditt nuvarande lösenord och ditt nya lösenord två gånger för bekräftelse. Av säkerhetsskäl måste ditt nya lösenord uppfylla vissa komplexitetskrav som att inkludera stora och små bokstäver, siffror och specialtecken. Observera att om du registrerade dig med Google-autentisering kommer du inte att se detta alternativ för lösenordsändring. Istället behöver du ändra ditt lösenord via dina Google-kontoinställningar, eftersom Google hanterar dina autentiseringsuppgifter."
+          }
+        }
+      },
+      "premium": {
+        "title": "Premiumabonnemang",
+        "description": "Wryterio erbjuder ett premiumabonnemang som låser upp ytterligare funktioner och fördelar för att förbättra din skrivupplevelse.",
+        "questions": {
+          "benefits": {
+            "question": "Vilka fördelar får jag med Premium?",
+            "answer": "Ett Wryterio Premium-abonnemang låser upp flera kraftfulla funktioner för att förbättra din skrivupplevelse. Premiummedlemmar har tillgång till avancerade redigeringsverktyg, utökad lagringskapacitet för fler böcker och kapitel (gratisplanen är begränsad till en bok och tre kapitel), prioriterad kundsupport och tidig tillgång till nya funktioner innan de släpps för allmänheten. Du kommer också att kunna använda Wryterio utan någon reklam, njuta av ytterligare temaalternativ för att anpassa din skrivmiljö och få tillgång till exklusiva skrivmallar designade för olika genrer och skrivstilar."
+          },
+          "upgrade": {
+            "question": "Hur uppgraderar jag till Premium?",
+            "answer": "För att uppgradera till Wryterio Premium, klicka på din profilavatar i det övre högra hörnet och välj 'Profil' från rullgardinsmenyn. I avsnittet Abonnemang hittar du en knapp 'Uppgradera till Premium'. Att klicka på denna knapp tar dig till prissidan där du kan se tillgängliga abonnemangsalternativ. Välj din föredragna plan (månadsvis, årlig eller livstid), följ sedan betalningsprocessen som hanteras av Stripe, en säker betalningsprocessor. Wryterio accepterar kreditkort och ibland andra betalningsmetoder beroende på din plats. Dina Premiumfördelar aktiveras omedelbart efter en framgångsrik betalning."
+          },
+          "cancel": {
+            "question": "Hur avbryter jag mitt Premiumabonnemang?",
+            "answer": "Om du behöver avbryta ditt Premiumabonnemang, gå till din profilsida genom att klicka på din användaravatar och välja 'Profil'. I avsnittet Abonnemang, klicka på knappen 'Hantera abonnemang', som tar dig till Stripe Kundportal. Därifrån, välj 'Avbryt abonnemang' och följ uppmaningarna för att bekräfta avbrottet. Ditt abonnemang förblir aktivt till slutet av din nuvarande faktureringsperiod, så du förlorar inte omedelbart tillgång till Premiumfunktioner. Det finns inga avbrottsavgifter, och du kan alltid prenumerera igen i framtiden. Om du vill återaktivera före slutet av din nuvarande period, kommer du att se ett alternativ 'Återaktivera abonnemang' i din profil."
+          }
+        }
+      }
+    },
+    "tips": {
+      "title": "Tips för bättre skrivande",
+      "description": "Här är några tips för att hjälpa dig få ut det mesta av Wryterio och förbättra din skrivprocess:",
+      "list": {
+        "regular": "Bygg en skrivvana genom att använda Wryterio regelbundet, även om det bara är för 15-30 minuter varje dag. Kontinuerlig övning är avgörande för att förbättra dina skrivfärdigheter och göra framsteg på längre projekt. Många framgångsrika författare tillskriver inte sin produktivitet till maraton-skrivsessioner utan till regelbundna, konsekventa skrivvanor som byggs upp över tid.",
+        "backup": "Även om Wryterio automatiskt sparar ditt arbete, är det alltid god praxis att regelbundet exportera dina böcker som backup. Detta ger ett extra skyddslager för ditt skrivande och låter dig behålla kopior på olika enheter eller molnlagringstjänster för extra säkerhet och sinnesro.",
+        "dangerMode": "Var inte rädd för att använda Faroläge när du känner dig blockerad eller omotiverad. Tidspressen kan hjälpa till att tysta din inre kritiker och få orden att flöda. Många författare finner att deras bästa idéer uppstår under dessa fokuserade, pressade skrivsessioner, när de inte har tid att ifrågasätta sig själva.",
+        "organization": "Dra nytta av Wryterios organisationsfunktioner genom att skapa en tydlig kapitelstruktur innan du dyker in i skrivandet. Att ha en färdplan för din bok kan förebygga skrivblockering och hjälpa dig upprätthålla ett sammanhängande berättarflöde genom hela ditt projekt. Du kan alltid justera strukturen allt eftersom ditt projekt utvecklas."
+      }
+    }
   }
 }

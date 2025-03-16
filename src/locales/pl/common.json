@@ -17,7 +17,8 @@
     "changelog": "Changelog",
     "main": "Main",
     "account": "Account",
-    "legal": "Legal"
+    "legal": "Legal",
+    "guide": "Przewodnik Użytkownika"
   },
   "languages": {
     "en": "Angielski",
@@ -525,5 +526,138 @@
       }
     },
     "stayTuned": "Bądźcie na bieżąco, aby poznać więcej aktualizacji i nowych funkcji, które pojawią się wkrótce!"
+  },
+  "guide": {
+    "title": "Przewodnik Użytkownika",
+    "subtitle": "Naucz się korzystać z funkcji Wryterio i uzyskaj maksimum ze swojego doświadczenia pisania.",
+    "introduction": {
+      "title": "Witaj w Wryterio",
+      "description": "Ten przewodnik pomoże Ci zrozumieć główne funkcje Wryterio i jak efektywnie z nich korzystać. Wryterio zostało zaprojektowane, aby było proste i intuicyjne, pozwalając Ci skupić się na pisaniu bez rozpraszania uwagi. Niezależnie od tego, czy pracujesz nad powieścią, opowiadaniem czy jakimkolwiek innym projektem pisarskim, Wryterio oferuje narzędzia potrzebne do organizacji pracy i utrzymania produktywności."
+    },
+    "features": {
+      "title": "Przewodnik po Funkcjach",
+      "bookManagement": {
+        "title": "Zarządzanie Książkami",
+        "description": "Książki są głównymi kontenerami dla Twoich projektów pisarskich. Każda książka może zawierać wiele rozdziałów i służy jako jednostka organizacyjna dla Twojej pracy.",
+        "questions": {
+          "create": {
+            "question": "Jak utworzyć nową książkę?",
+            "answer": "Aby utworzyć nową książkę, kliknij przycisk 'Nowa książka' w górnej części paska bocznego na stronie edytora. Spowoduje to natychmiastowe utworzenie nowej książki z domyślnym tytułem i pierwszym rozdziałem. Twoja nowa książka pojawi się na pasku bocznym i możesz od razu zacząć pisać. Domyślny tytuł będzie czymś w rodzaju 'Tytuł Książki', który możesz łatwo zmienić. Możesz tworzyć wiele książek, aby utrzymać różne projekty oddzielnie i zorganizowane."
+          },
+          "edit": {
+            "question": "Jak edytować tytuł mojej książki?",
+            "answer": "Istnieją dwa sposoby edycji tytułu książki. Możesz kliknąć bezpośrednio na tytuł książki w górnym pasku nawigacyjnym edytora, który zmieni się w edytowalny pole tekstowe. Alternatywnie, gdy wybierzesz książkę z paska bocznego, jej tytuł zostanie wyświetlony w górnym pasku, gdzie możesz go edytować. Po prostu wpisz nowy tytuł, a zostanie on automatycznie zapisany podczas pisania. Utrzymywanie tytułów książek jako jasnych i opisowych pomaga szybko identyfikować różne projekty."
+          },
+          "delete": {
+            "question": "Jak usunąć książkę, której już nie potrzebuję?",
+            "answer": "Aby usunąć książkę, znajdź ją na pasku bocznym i poszukaj ikony kosza, która pojawia się, gdy najedziesz kursorem na tytuł książki. Kliknij tę ikonę, aby rozpocząć proces usuwania. Zostaniesz poproszony o potwierdzenie tej akcji, ponieważ usunięcie książki trwale usuwa wszystkie jej rozdziały i zawartość. Upewnij się, że wyeksportowałeś swoją książkę przed jej usunięciem, jeśli możesz potrzebować zawartości później, ponieważ tej akcji nie można cofnąć."
+          }
+        }
+      },
+      "chapterManagement": {
+        "title": "Zarządzanie Rozdziałami",
+        "description": "Rozdziały pomagają zorganizować Twoją książkę w logiczne sekcje, sprawiając, że proces pisania jest bardziej ustrukturyzowany i łatwiejszy w nawigacji.",
+        "questions": {
+          "create": {
+            "question": "Jak dodać rozdziały do mojej książki?",
+            "answer": "Aby dodać nowy rozdział do książki, najpierw wybierz książkę z paska bocznego. Następnie kliknij przycisk 'Dodaj rozdział', który pojawia się pod istniejącymi rozdziałami. Spowoduje to utworzenie nowego rozdziału z domyślnym tytułem, takim jak 'Nowy rozdział 1' (liczba zwiększa się w zależności od istniejących rozdziałów). Rozdział pojawia się na liście rozdziałów Twojej książki na pasku bocznym, gotowy do rozpoczęcia pisania treści."
+          },
+          "subchapters": {
+            "question": "Jak tworzyć i organizować podrozdziały?",
+            "answer": "Aby utworzyć podrozdział, najpierw znajdź główny rozdział na pasku bocznym. Kliknij przycisk rozwijania (ikonę trójkąta) obok rozdziału, aby zobaczyć jego zawartość, a następnie poszukaj przycisku 'Dodaj podrozdział' na dole rozwiniętego rozdziału. Podrozdziały są wyświetlane z wcięciem pod ich głównym rozdziałem, tworząc wizualną hierarchię. Podrozdziały są szczególnie przydatne do dzielenia większych rozdziałów na bardziej zarządzalne części lub do organizowania scen w ramach rozdziału."
+          },
+          "reorder": {
+            "question": "Jak zmienić kolejność moich rozdziałów?",
+            "answer": "Wryterio ułatwia reorganizację rozdziałów za pomocą funkcji przeciągnij i upuść. Po prostu kliknij i przytrzymaj rozdział na pasku bocznym, a następnie przeciągnij go do nowej pozycji. Podczas przeciągania zobaczysz wizualny wskaźnik pokazujący, gdzie rozdział zostanie umieszczony po zwolnieniu przycisku myszy. Możesz przenosić rozdziały w górę lub w dół w książce, a nawet przeciągnąć rozdział nad inny rozdział, aby uczynić go podrozdziałem. Ta sama funkcja przeciągania działa do reorganizacji podrozdziałów w ramach ich głównego rozdziału."
+          },
+          "navigate": {
+            "question": "Jaki jest najlepszy sposób na nawigację między rozdziałami?",
+            "answer": "W Wryterio, nawigujesz między rozdziałami za pomocą paska bocznego, gdzie wszystkie Twoje książki i rozdziały są wyświetlane w strukturze drzewa. Po prostu kliknij dowolny rozdział na pasku bocznym, aby do niego przejść. Pasek boczny zapewnia jasny organizacyjny widok całej struktury Twojej książki, ułatwiając znalezienie i wybranie konkretnego rozdziału, nad którym chcesz pracować. Możesz rozwijać lub zwijać rozdziały zawierające podrozdziały, aby lepiej zorganizować widok struktury książki."
+          }
+        }
+      },
+      "editor": {
+        "title": "Funkcje Edytora",
+        "description": "Edytor jest sercem Wryterio, oferując czyste, wolne od rozpraszaczy środowisko, gdzie możesz skupić się na pisaniu z przydatnymi narzędziami pod ręką.",
+        "questions": {
+          "wordCount": {
+            "question": "Jak działa funkcja liczenia słów?",
+            "answer": "Wryterio automatycznie śledzi liczbę słów podczas pisania, wyświetlając te informacje na dole edytora. Ta funkcja pomaga monitorować postępy bez konieczności ręcznego liczenia słów. Możesz zobaczyć zarówno całkowitą liczbę słów dla bieżącego rozdziału, jak i, w niektórych widokach, liczbę słów dla całej książki. Jest to szczególnie przydatne, jeśli pracujesz nad konkretnym celem liczby słów, takim jak spełnienie wymagań dotyczących zgłoszenia lub utrzymanie spójności między rozdziałami."
+          },
+          "fullscreen": {
+            "question": "Jak korzystać z trybu pełnoekranowego dla skoncentrowanego pisania?",
+            "answer": "Aby wejść w tryb pełnoekranowy, poszukaj ikony pełnego ekranu na pasku narzędzi edytora (reprezentowanej przez strzałki rozszerzania). Kliknięcie tej ikony powoduje rozszerzenie edytora na cały ekran, ukrywając wszystkie inne elementy interfejsu, w tym pasek boczny, nagłówek i stopkę. Tworzy to całkowicie wolne od rozpraszaczy środowisko, gdzie możesz skupić się wyłącznie na pisaniu. Aby wyjść z trybu pełnoekranowego, naciśnij klawisz Esc lub kliknij ikonę minimalizacji, która pojawia się, gdy poruszasz kursorem."
+          },
+          "autoSave": {
+            "question": "Jak funkcja automatycznego zapisywania chroni moją pracę?",
+            "answer": "Funkcja automatycznego zapisywania Wryterio nieustannie zapisuje Twoją pracę podczas pisania, eliminując potrzebę ręcznego zapisywania i chroniąc przed utratą treści z powodu nieprzewidzianych zdarzeń, takich jak awarie przeglądarki czy przerwy w dostawie prądu. Zauważysz mały wskaźnik pokazujący, kiedy Twoja praca została ostatnio zapisana. Automatyczne zapisywanie następuje po krótkich przerwach w pisaniu lub podczas nawigacji między rozdziałami. Oznacza to, że możesz skupić się na pisaniu bez martwienia się o utratę postępów i możesz bezpiecznie zamknąć aplikację, wiedząc, że Twoja praca została zachowana."
+          }
+        }
+      },
+      "dangerMode": {
+        "title": "Tryb Niebezpieczeństwa",
+        "description": "Tryb Niebezpieczeństwa to unikalna funkcja produktywności Wryterio zaprojektowana, aby pomóc przezwyciężyć blokadę twórczą i przejść przez trudne sesje pisania, dodając presję czasową.",
+        "questions": {
+          "activate": {
+            "question": "Jak aktywować Tryb Niebezpieczeństwa?",
+            "answer": "Aby aktywować Tryb Niebezpieczeństwa, poszukaj ikony czaszki w nagłówku edytora. Kliknięcie tej ikony otwiera panel ustawień Trybu Niebezpieczeństwa, gdzie możesz skonfigurować ustawienia sesji. Możesz ustawić limity czasowe, cele liczby słów lub wybrać różne poziomy intensywności. Po skonfigurowaniu preferencji, kliknij przycisk 'Rozpocznij Tryb Niebezpieczeństwa', aby rozpocząć sesję pisania z ograniczonym czasem. Interfejs zmieni się, aby wskazać, że Tryb Niebezpieczeństwa jest aktywny, często z wizualnymi wskazówkami, takimi jak odliczanie czy zmiany koloru, aby stworzyć poczucie pilności."
+          },
+          "goals": {
+            "question": "Jak ustawić i używać celów w Trybie Niebezpieczeństwa?",
+            "answer": "Podczas konfigurowania Trybu Niebezpieczeństwa, możesz ustawić cele oparte na czasie (pisanie przez określony czas) lub cele oparte na liczbie słów (napisanie określonej liczby słów). Dla celów opartych na czasie, określ liczbę minut, przez które chcesz pisać nieprzerwanie. Dla celów liczby słów, określ, ile słów zamierzasz napisać podczas sesji. Te cele tworzą produktywną presję, która może pomóc przezwyciężyć blokadę twórczą. System będzie śledzić Twoje postępy w kierunku celu w czasie rzeczywistym, pokazując, ile czasu pozostało lub ile więcej słów musisz napisać, aby osiągnąć swój cel."
+          },
+          "extremeMode": {
+            "question": "Co dokładnie dzieje się w Trybie Ekstremalnym?",
+            "answer": "Tryb Ekstremalny to najbardziej intensywna wersja Trybu Niebezpieczeństwa i należy używać go z ostrożnością. Gdy aktywujesz Tryb Ekstremalny, timer rozpoczyna odliczanie. Jeśli przestaniesz pisać na dłużej niż krótką przerwę (20 sekund), Twój bieżący rozdział zostanie trwale usunięty. Tworzy to maksymalną presję, aby kontynuować pisanie bez przerwy. Choć może to wydawać się surowe, wielu autorów zauważa, że eliminuje to prokrastynację i zmusza ich do przezwyciężenia blokad mentalnych. Trybu Ekstremalnego należy używać tylko wtedy, gdy jesteś naprawdę zablokowany i potrzebujesz drastycznego bodźca, aby słowa zaczęły płynąć. Zawsze rób kopię zapasową przed użyciem Trybu Ekstremalnego, jeśli obawiasz się potencjalnej utraty treści."
+          }
+        }
+      },
+      "settings": {
+        "title": "Ustawienia Aplikacji",
+        "description": "Wryterio oferuje różne opcje personalizacji, aby dostosować aplikację do Twoich preferencji i stylu pracy.",
+        "questions": {
+          "language": {
+            "question": "Jak zmienić język aplikacji?",
+            "answer": "Wryterio obsługuje wiele języków, aby uczynić aplikację dostępną dla użytkowników na całym świecie. Aby zmienić język, poszukaj rozwijanego menu języka w interfejsie aplikacji. Kliknięcie tego rozwijanego menu wyświetla listę dostępnych języków. Wybierz preferowany język z listy, a interfejs zostanie natychmiast zaktualizowany, aby wyświetlać tekst w wybranym języku. Wszystkie menu, przyciski i komunikaty systemowe zostaną przetłumaczone, ułatwiając korzystanie z aplikacji w Twoim ojczystym języku."
+          },
+          "theme": {
+            "question": "Jak przełączać między trybem jasnym a ciemnym?",
+            "answer": "Wryterio oferuje zarówno jasne, jak i ciemne motywy, aby dostosować się do różnych środowisk pracy i osobistych preferencji. Aby zmienić motyw, poszukaj przycisku przełączania motywu w menu ustawień, reprezentowanego przez symbole słońca i księżyca. Kliknięcie tego przycisku przełącza między trybem jasnym (idealnym do użytku dziennego lub dobrze oświetlonych środowisk) a trybem ciemnym (który zmniejsza zmęczenie oczu w warunkach słabego oświetlenia i może być wygodniejszy dla nocnych sesji pisania). Aplikacja zapamięta Twoją preferencję i automatycznie zastosuje wybrany motyw, gdy wrócisz."
+          },
+          "password": {
+            "question": "Jak zmienić hasło?",
+            "answer": "Aby zmienić hasło w Wryterio, przejdź do strony profilu, klikając swój awatar użytkownika i wybierając 'Profil' z rozwijanego menu. W sekcji konta znajdziesz formularz 'Zmień hasło', gdzie musisz wprowadzić swoje aktualne hasło i nowe hasło dwukrotnie w celu potwierdzenia. Ze względów bezpieczeństwa, Twoje nowe hasło musi spełniać określone wymagania dotyczące złożoności, takie jak zawieranie wielkich i małych liter, cyfr i znaków specjalnych. Pamiętaj, że jeśli zarejestrowałeś się przy użyciu uwierzytelniania Google, nie zobaczysz tej opcji zmiany hasła. Zamiast tego, będziesz musiał zmienić swoje hasło za pośrednictwem ustawień konta Google, ponieważ Google zarządza Twoimi poświadczeniami uwierzytelniania."
+          }
+        }
+      },
+      "premium": {
+        "title": "Subskrypcja Premium",
+        "description": "Wryterio oferuje subskrypcję premium, która odblokowuje dodatkowe funkcje i korzyści, aby ulepszyć Twoje doświadczenie pisania.",
+        "questions": {
+          "benefits": {
+            "question": "Jakie korzyści otrzymuję z Premium?",
+            "answer": "Subskrypcja Wryterio Premium odblokowuje kilka potężnych funkcji, aby ulepszyć Twoje doświadczenie pisania. Członkowie Premium mają dostęp do zaawansowanych narzędzi edycyjnych, rozszerzonej pojemności przechowywania dla większej liczby książek i rozdziałów (plan darmowy jest ograniczony do jednej książki i trzech rozdziałów), priorytetowej obsługi klienta i wczesnego dostępu do nowych funkcji, zanim zostaną udostępnione publicznie. Będziesz również mógł korzystać z Wryterio bez reklam, cieszyć się dodatkowymi opcjami motywów, aby spersonalizować swoje środowisko pisania, i uzyskać dostęp do ekskluzywnych szablonów pisania zaprojektowanych dla różnych gatunków i stylów pisania."
+          },
+          "upgrade": {
+            "question": "Jak przejść na Premium?",
+            "answer": "Aby przejść na Wryterio Premium, kliknij swój awatar profilu w prawym górnym rogu i wybierz 'Profil' z rozwijanego menu. W sekcji Subskrypcja znajdziesz przycisk 'Przejdź na Premium'. Kliknięcie tego przycisku przekieruje Cię do strony cennika, gdzie możesz zobaczyć dostępne opcje subskrypcji. Wybierz preferowany plan (miesięczny, roczny lub dożywotni), a następnie postępuj zgodnie z procesem płatności obsługiwanym przez Stripe, bezpiecznego procesora płatności. Wryterio akceptuje karty kredytowe i czasami inne metody płatności, w zależności od Twojej lokalizacji. Twoje korzyści Premium są aktywowane natychmiast po pomyślnej płatności."
+          },
+          "cancel": {
+            "question": "Jak anulować subskrypcję Premium?",
+            "answer": "Jeśli potrzebujesz anulować subskrypcję Premium, przejdź do strony profilu, klikając swój awatar użytkownika i wybierając 'Profil'. W sekcji Subskrypcja kliknij przycisk 'Zarządzaj subskrypcją', który przeniesie Cię do Portalu Klienta Stripe. Stamtąd wybierz 'Anuluj subskrypcję' i postępuj zgodnie z instrukcjami, aby potwierdzić anulowanie. Twoja subskrypcja pozostanie aktywna do końca bieżącego okresu rozliczeniowego, więc nie stracisz natychmiast dostępu do funkcji Premium. Nie ma opłat za anulowanie i zawsze możesz ponownie zasubskrybować w przyszłości. Jeśli chcesz reaktywować przed końcem bieżącego okresu, zobaczysz opcję 'Reaktywuj subskrypcję' w swoim profilu."
+          }
+        }
+      }
+    },
+    "tips": {
+      "title": "Wskazówki dla Lepszego Pisania",
+      "description": "Oto kilka sugestii, aby pomóc Ci uzyskać maksimum z Wryterio i poprawić proces pisania:",
+      "list": {
+        "regular": "Wypracuj nawyk pisania, korzystając z Wryterio regularnie, nawet jeśli tylko przez 15-30 minut dziennie. Ciągła praktyka jest kluczowa dla poprawy Twoich umiejętności pisania i robienia postępów w dłuższych projektach. Wielu odnoszących sukcesy autorów nie przypisuje swojej produktywności maratońskim sesjom pisania, ale regularnym, spójnym nawykom pisania budowanym z czasem.",
+        "backup": "Chociaż Wryterio automatycznie zapisuje Twoją pracę, zawsze dobrą praktyką jest regularne eksportowanie książek jako kopii zapasowych. Zapewnia to dodatkową warstwę ochrony dla Twojego pisania i pozwala przechowywać kopie na różnych urządzeniach lub w usługach przechowywania w chmurze dla dodatkowego bezpieczeństwa i spokoju ducha.",
+        "dangerMode": "Nie bój się korzystać z Trybu Niebezpieczeństwa, gdy czujesz się zablokowany lub zdemotywowany. Presja czasu może pomóc uciszyć Twojego wewnętrznego krytyka i sprawić, że słowa popłyną. Wielu autorów odkrywa, że ich najlepsze pomysły pojawiają się podczas tych skupionych i naciskowych sesji pisania, gdy nie mają czasu na zwątpienie w siebie.",
+        "organization": "Wykorzystaj funkcje organizacyjne Wryterio, tworząc jasną strukturę rozdziałów, zanim zagłębisz się w pisanie. Posiadanie mapy drogowej dla Twojej książki może zapobiec blokadzie twórczej i pomóc utrzymać spójny narracyjny przepływ przez cały projekt. Zawsze możesz dostosować strukturę w miarę ewolucji projektu."
+      }
+    }
   }
 }

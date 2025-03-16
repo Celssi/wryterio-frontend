@@ -17,7 +17,8 @@
     "changelog": "Changelog",
     "main": "Main",
     "account": "Account",
-    "legal": "Legal"
+    "legal": "Legal",
+    "guide": "Kasutusjuhend"
   },
   "languages": {
     "en": "Inglise",
@@ -523,5 +524,138 @@
       }
     },
     "stayTuned": "Jälgige meid, et saada teavet peatselt saabuvate värskenduste ja uute funktsioonide kohta!"
+  },
+  "guide": {
+    "title": "Kasutusjuhend",
+    "subtitle": "Õppige kasutama Wryterio funktsioone ja saage oma kirjutamiskogemusest maksimum.",
+    "introduction": {
+      "title": "Tere tulemast Wryteriosse",
+      "description": "See juhend aitab teil mõista Wryterio põhifunktsioone ja nende tõhusat kasutamist. Wryterio on disainitud olema lihtne ja intuitiivne, võimaldades teil keskenduda kirjutamisele ilma segajateta. Ükskõik, kas töötate romaani, novelli või mõne muu kirjutamisprojektiga, pakub Wryterio teile töö organiseerimiseks ja produktiivsuse hoidmiseks vajalikke tööriistu."
+    },
+    "features": {
+      "title": "Funktsioonide juhend",
+      "bookManagement": {
+        "title": "Raamatute haldamine",
+        "description": "Raamatud on teie kirjutamisprojektide peamised konteinerid. Iga raamat võib sisaldada mitut peatükki ja toimib teie töö organiseerimise üksusena.",
+        "questions": {
+          "create": {
+            "question": "Kuidas luua uut raamatut?",
+            "answer": "Uue raamatu loomiseks klõpsake redaktorilehe külgribal oleval nupul 'Uus raamat'. See loob kohe uue raamatu vaiketiitli ja esimese peatükiga. Teie uus raamat ilmub külgribale ja saate kohe kirjutamist alustada. Vaiketiitel on tavaliselt midagi sellist nagu 'Raamatu pealkiri', mida saate lihtsalt muuta. Erinevate projektide eraldamiseks ja organiseerimiseks saate luua mitu raamatut."
+          },
+          "edit": {
+            "question": "Kuidas muuta oma raamatu pealkirja?",
+            "answer": "Raamatu pealkirja muutmiseks on kaks võimalust. Võite klõpsata otse raamatu pealkirjal redaktori ülemises navigatsiooniribal, mis muutub redigeeritavaks tekstiväljaks. Teise võimalusena, kui valite külgribalt raamatu, kuvatakse selle pealkiri ülemises ribal, kus saate seda redigeerida. Lihtsalt sisestage oma uus pealkiri ja see salvestatakse automaatselt kirjutamise ajal. Selgete ja kirjeldavate raamatupealkirjade hoidmine aitab teil oma erinevaid projekte kiirelt tuvastada."
+          },
+          "delete": {
+            "question": "Kuidas kustutada raamatut, mida ma enam ei vaja?",
+            "answer": "Raamatu kustutamiseks leidke see külgribalt ja otsige prügikasti ikooni, mis ilmub, kui hiirekursor on raamatu pealkirja kohal. Kustutamisprotsessi alustamiseks klõpsake sellel ikoonil. Teil palutakse kinnitada see toiming, kuna raamatu kustutamine eemaldab püsivalt kõik selle peatükid ja sisu. Kui võite hiljem sisu vajada, eksportige oma raamat enne kustutamist, kuna seda toimingut ei saa tagasi võtta."
+          }
+        }
+      },
+      "chapterManagement": {
+        "title": "Peatükkide haldamine",
+        "description": "Peatükid aitavad teil oma raamatut loogilistes osades organiseerida, muutes kirjutamisprotsessi struktureeritumaks ja lihtsamaks navigeerida.",
+        "questions": {
+          "create": {
+            "question": "Kuidas lisada peatükke oma raamatusse?",
+            "answer": "Uue peatüki lisamiseks oma raamatusse valige kõigepealt külgribalt raamat. Seejärel klõpsake olemasolevate peatükkide all kuvatavat nuppu 'Lisa peatükk'. See loob uue peatüki vaikepealkirjaga, näiteks 'Uus peatükk 1' (number suureneb olenevalt olemasolevate peatükkide arvust). Peatükk kuvatakse teie raamatu peatükkide loendis külgribal, olles valmis sellesse sisu kirjutamiseks."
+          },
+          "subchapters": {
+            "question": "Kuidas luua ja organiseerida alampeatükke?",
+            "answer": "Alampeatüki loomiseks leidke kõigepealt peapeatükk külgribalt. Peatüki sisu nägemiseks klõpsake laiendamise nupul (kolmnurga ikoonil) peatüki kõrval, seejärel otsige laiendatud peatüki allosas olevat nuppu 'Lisa alampeatükk'. Alampeatükid kuvatakse taandatud kujul oma peapeatüki all, luues visuaalse hierarhia. Alampeatükid on eriti kasulikud suuremate peatükkide jaotamiseks paremini hallatavamateks osadeks või peatüki sees stseenide organiseerimiseks."
+          },
+          "reorder": {
+            "question": "Kuidas muuta oma peatükkide järjestust?",
+            "answer": "Wryterio muudab teie peatükkide ümberorganiseerimise lihtsaks lohistamise funktsionaalsuse abil. Klõpsake lihtsalt ja hoidke külgribal peatükki ning lohistage see uude asukohta. Lohistades näete visuaalset indikaatorit, mis näitab, kuhu peatükk hiirenupu vabastamisel paigutatakse. Saate liigutada peatükke oma raamatus üles või alla või isegi lohistada ühe peatüki teise peatüki kohale, et teha sellest alampeatükk. Sama lohistamise funktsionaalsus töötab ka alampeatükkide ümberorganiseerimiseks nende peapeatüki sees."
+          },
+          "navigate": {
+            "question": "Milline on parim viis peatükkide vahel navigeerimiseks?",
+            "answer": "Wryterios navigeerite peatükkide vahel külgriba abil, kus kõik teie raamatud ja peatükid kuvatakse puustruktuuris. Peatükile ligipääsemiseks klõpsake lihtsalt külgribal mis tahes peatükil. Külgriba annab selge korrastatud vaate kogu teie raamatu struktuurile, muutes lihtsaks konkreetse peatüki leidmise ja valimise, millega soovite töötada. Parema ülevaate saamiseks saate laiendada või kokku voltida alampeatükke sisaldavaid peatükke."
+          }
+        }
+      },
+      "editor": {
+        "title": "Redaktori funktsioonid",
+        "description": "Redaktor on Wryterio süda, pakkudes puhast, häirimisvaba keskkonda, kus saate keskenduda kirjutamisele, omades samas käepärast kasulikke tööriistu.",
+        "questions": {
+          "wordCount": {
+            "question": "Kuidas töötab sõnade arvu jälgimise funktsioon?",
+            "answer": "Wryterio jälgib automaatselt sõnade arvu kirjutamise ajal, kuvades selle teabe redaktori alaosas. See funktsioon aitab jälgida edenemist ilma sõnu käsitsi lugemata. Näete nii praeguse peatüki kogu sõnade arvu kui ka mõnes vaates kogu raamatu sõnade arvu. See on eriti kasulik, kui töötate konkreetse sõnade arvu eesmärgi suunas, näiteks täites esitamisnõudeid või säilitades peatükkide vahel järjepidevust."
+          },
+          "fullscreen": {
+            "question": "Kuidas kasutada täisekraani režiimi fokuseeritud kirjutamiseks?",
+            "answer": "Täisekraani režiimi sisenemiseks otsige redaktori tööriistaribal täisekraani ikooni (laiendusnooltega). Sellel ikoonil klõpsamine laiendab redaktori täitma kogu ekraani, peites kõik muud kasutajaliidese elemendid, sealhulgas külgriba, päise ja jaluse. See loob täiesti häirevaba keskkonna, kus saate keskenduda ainult kirjutamisele. Täisekraani režiimist väljumiseks vajutage klahvi Esc või klõpsake minimeerimisnupul, mis ilmub, kui liigutate kursorit."
+          },
+          "autoSave": {
+            "question": "Kuidas automaatne salvestamine kaitseb minu tööd?",
+            "answer": "Wryterio automaatse salvestamise funktsioon salvestab pidevalt teie tööd kirjutamise ajal, kõrvaldades käsitsi salvestamise vajaduse ja kaitstes teid sisu kaotuse eest ootamatute sündmuste, nagu brauseri krahhide või voolukatkestuste tõttu. Märkate väikest indikaatorit, mis näitab, millal teie töö viimati salvestati. Automaatne salvestamine toimub pärast lühikesi pause kirjutamises või peatükkide vahel liikumisel. See tähendab, et saate keskenduda kirjutamisele ilma edenemise kaotamise pärast muretsemata ja võite rakenduse turvaliselt sulgeda, teades, et teie töö on säilitatud."
+          }
+        }
+      },
+      "dangerMode": {
+        "title": "Ohurežiim",
+        "description": "Ohurežiim on Wryterio unikaalne produktiivsuse funktsioon, mis on loodud aitama teil ületada kirjutamisblokeeringuid ja navigeerida läbi keeruliste kirjutamissessioonide, lisades ajasurve.",
+        "questions": {
+          "activate": {
+            "question": "Kuidas aktiveerida Ohurežiimi?",
+            "answer": "Ohurežiimi aktiveerimiseks otsige redaktori päisest kolju ikooni. Sellel ikoonil klõpsamine avab Ohurežiimi seadete paneeli, kus saate konfigureerida oma sessiooni seadeid. Saate määrata ajapiirangud, sõnade arvu eesmärgid või valida erinevaid intensiivsustasemeid. Pärast eelistuste konfigureerimist klõpsake nupul 'Alusta Ohurežiimi', et alustada ajapiiranguga kirjutamissessiooni. Liides muutub, näitamaks, et Ohurežiim on aktiivne, sageli visuaalsete vihjetega nagu loendur või värvimuutused, et luua kiireloomulisuse tunnet."
+          },
+          "goals": {
+            "question": "Kuidas seadistada ja kasutada eesmärke Ohurežiimis?",
+            "answer": "Ohurežiimi konfigureerimisel saate seada kas ajapõhiseid eesmärke (kirjutada teatud aja jooksul) või sõnade arvu eesmärke (kirjutada teatud arv sõnu). Ajapõhiste eesmärkide puhul määrake minutite arv, mil soovite järjepidevalt kirjutada. Sõnade arvu eesmärkide puhul määrake, mitu sõna soovite sessiooni jooksul kirjutada. Need eesmärgid loovad produktiivse surve, mis võib aidata ületada kirjutamisblokeeringuid. Süsteem jälgib teie edenemist eesmärgi suunas reaalajas, näidates teile, kui palju aega on jäänud või mitu sõna on vaja kirjutada eesmärgi saavutamiseks."
+          },
+          "extremeMode": {
+            "question": "Mis juhtub täpselt Ekstreemrežiimis?",
+            "answer": "Ekstreemrežiim on Ohurežiimi kõige intensiivsem versioon ja seda tuleks kasutada ettevaatlikult. Kui aktiveerite Ekstreemrežiimi, hakkab taimer lugema. Kui lõpetate kirjutamise rohkem kui lühikeseks pausiks (20 sekundit), kustutatakse teie praegune peatükk püsivalt. See loob maksimaalse surve jätkata kirjutamist ilma katkestusteta. Kuigi see tundub karm, leiavad paljud autorid, et see kõrvaldab viivitamise ja sunnib neid ületama vaimseid blokeeringuid. Ekstreemrežiimi tuleks kasutada ainult siis, kui olete tõeliselt ummikus ja vajate drastilist tõuget sõnade voolamiseks. Tehke alati varukoopia enne Ekstreemrežiimi kasutamist, kui muretsete võimaliku sisu kaotuse pärast."
+          }
+        }
+      },
+      "settings": {
+        "title": "Rakenduse seaded",
+        "description": "Wryterio pakub erinevaid kohandamisvõimalusi, et kohandada rakendus teie eelistuste ja tööstiili järgi.",
+        "questions": {
+          "language": {
+            "question": "Kuidas muuta rakenduse keelt?",
+            "answer": "Wryterio toetab mitut keelt, et muuta rakendus kättesaadavaks ülemaailmsetele kasutajatele. Keele muutmiseks otsige rakenduse kasutajaliideses keele rippmenüüd. Sellel rippmenüül klõpsamine kuvab saadaolevate keelte loendi. Valige loendist oma eelistatud keel ja kasutajaliides värskendatakse kohe, et kuvada tekst teie valitud keeles. Kõik menüüd, nupud ja süsteemiteated tõlgitakse, muutes rakenduse kasutamise lihtsamaks teie emakeeles."
+          },
+          "theme": {
+            "question": "Kuidas lülituda heleda ja tumeda režiimi vahel?",
+            "answer": "Wryterio pakub nii heledaid kui ka tumedaid teemasid, et sobida erinevate töökeskkondade ja isiklike eelistustega. Teema muutmiseks otsige seadete menüüs teema lülitamise nuppu, mida tähistavad päikese ja kuu sümbolid. Sellel nupul klõpsamine lülitab heleda režiimi (ideaalne päevasel kasutamisel või hästi valgustatud keskkondades) ja tumeda režiimi (mis vähendab silmade väsimust halva valgustuse tingimustes ja võib olla mugavam öistel kirjutamissessioonidel) vahel. Rakendus jätab teie eelistuse meelde ja rakendab automaatselt teie valitud teema naasmisel."
+          },
+          "password": {
+            "question": "Kuidas muuta oma parooli?",
+            "answer": "Parooli muutmiseks Wryterios navigeerige profiililehele, klõpsates oma kasutaja avataril ja valides rippmenüüst 'Profiil'. Konto jaotises leiate 'Muuda parooli' vormi, kus peate sisestama oma praeguse parooli ja uue parooli kaks korda kinnituseks. Turvalisuse huvides peab teie uus parool vastama teatud keerukuse nõuetele, sisaldades suur- ja väiketähti, numbreid ja eritähti. Pange tähele, et kui registreerusite Google'i autentimisega, ei näe te seda parooli muutmise valikut. Selle asemel peate muutma oma parooli Google'i konto seadete kaudu, kuna Google haldab teie autentimisandmeid."
+          }
+        }
+      },
+      "premium": {
+        "title": "Premium-tellimus",
+        "description": "Wryterio pakub Premium-tellimust, mis avab täiendavad funktsioonid ja eelised teie kirjutamiskogemuse parandamiseks.",
+        "questions": {
+          "benefits": {
+            "question": "Milliseid eeliseid saan Premiumiga?",
+            "answer": "Wryterio Premium-tellimus avab mitu võimsat funktsiooni teie kirjutamiskogemuse parandamiseks. Premium-liikmetel on juurdepääs täiustatud redigeerimistööriistadele, suuremale salvestusruumile mitme raamatu ja peatüki jaoks (tasuta versioon on piiratud ühe raamatu ja kolme peatükiga), eelistatud klienditoele ja varajasele juurdepääsule uutele funktsioonidele enne nende avalikku väljalaskmist. Samuti saate kasutada Wryteriot ilma reklaamideta, nautida täiendavaid teemavalikuid kirjutamiskeskkonna kohandamiseks ja pääseda juurde eksklusiivsed kirjutamismallidele, mis on loodud erinevate žanrite ja kirjutamisstiilide jaoks."
+          },
+          "upgrade": {
+            "question": "Kuidas uuendada Premiumile?",
+            "answer": "Wryterio Premiumile uuendamiseks klõpsake oma profiili avataril paremas ülanurgas ja valige rippmenüüst 'Profiil'. Tellimuse jaotises leiate nupu 'Uuenda Premiumile'. Sellele nupule klõpsamine viib teid hinnakirja lehele, kus näete saadaolevaid tellimisvõimalusi. Valige eelistatud pakett (kuine, aastane või eluaegne) ja järgige seejärel makseprotsessi, mida haldab Stripe, turvaline maksete töötleja. Wryterio aktsepteerib krediitkaarte ja mõnikord teisi maksemeetodeid sõltuvalt teie asukohast. Teie Premium-eelised aktiveeritakse kohe pärast edukat makset."
+          },
+          "cancel": {
+            "question": "Kuidas tühistada oma Premium-tellimust?",
+            "answer": "Kui soovite oma Premium-tellimust tühistada, minge profiililehele, klõpsates oma kasutaja avataril ja valides 'Profiil'. Tellimuse jaotises klõpsake nupul 'Halda tellimust', mis viib teid Stripe'i kliendi portaali. Sealt valige 'Tühista tellimus' ja järgige viipasid tühistamise kinnitamiseks. Teie tellimus jääb aktiivseks kuni käesoleva arveldusperioodi lõpuni, nii et te ei kaota kohe juurdepääsu Premium-funktsioonidele. Tühistamistasusid ei ole ja saate alati tulevikus uuesti tellida. Kui soovite taasaktiveerida enne käesoleva perioodi lõppu, näete oma profiilis valikut 'Taasaktiveeri tellimus'."
+          }
+        }
+      }
+    },
+    "tips": {
+      "title": "Nõuanded paremaks kirjutamiseks",
+      "description": "Siin on mõned nõuanded, mis aitavad teil Wryterio'st maksimumi võtta ja parandada oma kirjutamisprotsessi:",
+      "list": {
+        "regular": "Arendage kirjutamisharjumust, kasutades Wryterio't regulaarselt, isegi kui ainult 15-30 minutit päevas. Pidev praktika on ülioluline teie kirjutamisoskuste parandamiseks ja pikemate projektide edendamiseks. Paljud edukad autorid ei omista oma produktiivsust maratonkirjutamissessioonidele, vaid regulaarsetele, järjepidevale kirjutamisharjumustele, mis aja jooksul üles ehitatakse.",
+        "backup": "Kuigi Wryterio salvestab teie töö automaatselt, on alati hea tava eksportida regulaarselt oma raamatuid varundamiseks. See annab teie kirjutamisele täiendava kaitsekihi ja võimaldab teil hoida koopiaid erinevatel seadmetel või pilvesalvestusteenustes täiendavaks turvalisuseks ja meelerahu jaoks.",
+        "dangerMode": "Ärge kartke kasutada Ohurežiimi, kui tunnete end blokeerituna või motivatsioonipuuduses. Ajasurve võib aidata vaigistada teie sisemist kriitikut ja panna sõnad voolama. Paljud autorid leiavad, et nende parimad ideed tekivad nende fokuseeritud, survestatavate kirjutamissessioonide ajal, kui neil pole aega end kahtluse alla seada.",
+        "organization": "Kasutage ära Wryterio organiseerimisfunktsioonid, luues selge peatükkide struktuuri enne kirjutamisse sukeldumist. Raamatu jaoks teejuhi omamine võib ennetada kirjutamisblokeeringuid ja aidata teil säilitada sidus jutustamisvoog läbi kogu projekti. Saate alati struktuuri kohandada, kui teie projekt areneb."
+      }
+    }
   }
 }
