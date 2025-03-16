@@ -8,6 +8,7 @@ const nextConfig = {
     return config;
   },
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
+  output: 'standalone',
 };
 
 module.exports = nextConfig; 
