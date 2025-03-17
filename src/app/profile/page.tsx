@@ -373,13 +373,7 @@ export default function ProfilePage() {
 
         <Box maxW="768px" mx="auto" px={4} pb={20}>
           <Box textAlign="center" mb={12} mt={10}>
-            <Header
-              layout="centered"
-              title={t('title')}
-              subtitle={t('subtitle')}
-              titleLink="/"
-              mb={16}
-            />
+            <Header layout="centered" title={t('title')} subtitle={t('subtitle')} titleLink="/" />
           </Box>
 
           <VStack gap={8} align="stretch">

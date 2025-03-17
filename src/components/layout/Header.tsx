@@ -30,7 +30,13 @@ export const Header = ({
   const translatedSubtitle = subtitle || t('app.description');
 
   return (
-    <Box position="relative" width="100%" {...props}>
+    <Box
+      position="relative"
+      width="100%"
+      mt={{ base: 20, md: 10 }}
+      mb={{ base: 8, md: 16 }}
+      {...props}
+    >
       {/* Conditionally render either split or centered layout */}
       {isCentered ? (
         // Centered layout for landing page

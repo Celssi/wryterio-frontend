@@ -29,7 +29,6 @@ export default function Changelog() {
               title={t('changelog.title')}
               subtitle={`${t('changelog.lastUpdated')}: ${formattedDate}`}
               titleLink="/"
-              mb={16}
             />
           </Box>
 
@@ -182,12 +181,7 @@ export default function Changelog() {
           </Box>
 
           <Box mt={12} mb={6} textAlign="center">
-            <Text
-              fontSize="lg"
-              lineHeight="tall"
-              color={colors.textColor}
-              maxW="768px"
-            >
+            <Text fontSize="lg" lineHeight="tall" color={colors.textColor} maxW="768px">
               {t('changelog.stayTuned')}
             </Text>
           </Box>

@@ -22,13 +22,12 @@ export function ClientBlogPage({ initialPosts }: ClientBlogPageProps) {
         <SettingsButtons />
 
         <Box maxW="960px" mx="auto" px={4} pb={20} mt={10}>
-          <Box textAlign="center" mb={12} mt={{ base: 20, md: 10 }}>
+          <Box textAlign="center" mb={12}>
             <Header
               layout="centered"
               title={t('blog.title')}
               subtitle={t('blog.subtitle')}
               titleLink="/"
-              mb={{ base: 8, md: 16 }}
             />
           </Box>
 

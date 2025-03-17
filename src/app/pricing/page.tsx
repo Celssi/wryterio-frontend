@@ -94,7 +94,6 @@ export default function PricingPage() {
               title={t('page.title')}
               subtitle={t('page.subtitle')}
               titleLink="/"
-              mb={16}
             />
           </Box>
 
@@ -338,8 +337,8 @@ export default function PricingPage() {
 
           <Flex justify="center" mt={8} mb={4}>
             <Link href="/" passHref style={{ display: 'block', minHeight: '48px' }}>
-              <Button 
-                variant="secondary" 
+              <Button
+                variant="secondary"
                 size="lg"
                 height="56px"
                 minWidth="120px"

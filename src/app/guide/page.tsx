@@ -24,14 +24,13 @@ export default function GuidePage() {
               title={t('guide.title')}
               subtitle={t('guide.subtitle')}
               titleLink="/"
-              mb={16}
             />
           </Box>
 
           <Box
             mb={12}
             bg={colors.contentBgColor}
-            p={10}
+            p={{ base: 4, md: 10 }}
             borderRadius="xl"
             boxShadow={elementStyles.boxShadowXl}
             width="100%"
@@ -58,7 +57,7 @@ export default function GuidePage() {
           <Box
             mb={12}
             bg={colors.contentBgColor}
-            p={10}
+            p={{ base: 4, md: 10 }}
             borderRadius="xl"
             boxShadow={elementStyles.boxShadowXl}
             width="100%"
@@ -74,7 +73,7 @@ export default function GuidePage() {
               {/* Book Management */}
               <Box
                 width="100%"
-                p={6}
+                p={{ base: 3, md: 6 }}
                 borderWidth="1px"
                 borderColor={colors.borderColor}
                 borderRadius="md"
@@ -127,7 +126,7 @@ export default function GuidePage() {
               {/* Chapter Management */}
               <Box
                 width="100%"
-                p={6}
+                p={{ base: 3, md: 6 }}
                 borderWidth="1px"
                 borderColor={colors.borderColor}
                 borderRadius="md"
@@ -189,7 +188,7 @@ export default function GuidePage() {
               {/* Editor Features */}
               <Box
                 width="100%"
-                p={6}
+                p={{ base: 3, md: 6 }}
                 borderWidth="1px"
                 borderColor={colors.borderColor}
                 borderRadius="md"
@@ -242,7 +241,7 @@ export default function GuidePage() {
               {/* Danger Mode */}
               <Box
                 width="100%"
-                p={6}
+                p={{ base: 3, md: 6 }}
                 borderWidth="1px"
                 borderColor={colors.borderColor}
                 borderRadius="md"
@@ -295,7 +294,7 @@ export default function GuidePage() {
               {/* App Settings */}
               <Box
                 width="100%"
-                p={6}
+                p={{ base: 3, md: 6 }}
                 borderWidth="1px"
                 borderColor={colors.borderColor}
                 borderRadius="md"
@@ -348,7 +347,7 @@ export default function GuidePage() {
               {/* Premium Subscription */}
               <Box
                 width="100%"
-                p={6}
+                p={{ base: 3, md: 6 }}
                 borderWidth="1px"
                 borderColor={colors.borderColor}
                 borderRadius="md"
@@ -402,7 +401,7 @@ export default function GuidePage() {
 
           <Box
             bg={colors.contentBgColor}
-            p={8}
+            p={{ base: 4, md: 8 }}
             borderRadius="xl"
             boxShadow={elementStyles.boxShadowXl}
             width="100%"

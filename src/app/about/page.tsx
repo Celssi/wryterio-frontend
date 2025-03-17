@@ -28,7 +28,6 @@ export default function AboutPage() {
               title={t('about.title')}
               subtitle={t('about.subtitle')}
               titleLink="/"
-              mb={16}
             />
           </Box>
 
