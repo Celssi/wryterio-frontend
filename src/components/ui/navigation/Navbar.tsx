@@ -58,6 +58,12 @@ export const Navbar = () => {
   const { t } = useLocalization();
   const { colorMode } = useColorMode();
   const isDark = colorMode === 'dark';
+  const pathname = usePathname();
+
+  // Don't show navbar on editor page
+  if (pathname?.startsWith('/editor')) {
+    return null;
+  }
 
   const navItems = [
     { href: '/guide', label: t('nav.guide') },
