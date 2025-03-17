@@ -652,9 +652,13 @@
       "description": "Tässä on joitain vinkkejä auttaakseen sinua hyödyntämään Wryterioa parhaalla mahdollisella tavalla ja parantamaan kirjoitusprosessiasi:",
       "list": {
         "regular": "Rakenna kirjoitustottumuksia käyttämällä Wryterioa säännöllisesti, vaikka vain 15-30 minuuttia joka päivä. Jatkuva harjoittelu on olennaista kirjoitustaitojesi parantamiseksi ja pidempien projektien edistämiseksi. Monet menestyneet kirjailijat eivät omista tuottavuuttaan maraton-kirjoitussessioille, vaan säännöllisille, johdonmukaisille kirjoitustottumuksille, jotka kertyvät ajan myötä.",
+        "regularLabel": "Kirjoita säännöllisesti:",
         "backup": "Vaikka Wryterio tallentaa työsi automaattisesti, on aina hyvä käytäntö viedä kirjasi säännöllisesti varmuuskopioksi. Tämä tarjoaa ylimääräisen suojakerroksen kirjoituksellesi ja mahdollistaa kopioiden pitämisen eri laitteilla tai pilvipalveluissa lisäturvaa ja mielenrauhaa varten.",
+        "backupLabel": "Varmuuskopioi työsi:",
         "dangerMode": "Älä pelkää käyttää Vaaratilaa, kun tunnet olevasi jumissa tai motivaatiosi on laskenut. Aikapaine voi auttaa hiljentämään sisäisen kriitikkosi ja saamaan sanat virtaamaan. Monet kirjoittajat huomaavat, että heidän parhaat ideansa syntyvät näiden keskittyneiden, paineen alaisten kirjoitussessioiden aikana, kun heillä ei ole aikaa kyseenalaistaa itseään.",
-        "organization": "Hyödynnä Wryterion organisointiominaisuuksia luomalla selkeä lukurakenne ennen kirjoittamiseen sukeltamista. Tiekartan omaaminen kirjaasi varten voi ehkäistä kirjoittajan blokkia ja auttaa sinua ylläpitämään johdonmukaista kerrontavirtausta projektisi läpi. Voit aina säätää rakennetta, kun projektisi kehittyy."
+        "dangerModeLabel": "Käytä Vaaratilaa:",
+        "organization": "Hyödynnä Wryterion organisointiominaisuuksia luomalla selkeä lukurakenne ennen kirjoittamiseen sukeltamista. Tiekartan omaaminen kirjaasi varten voi ehkäistä kirjoittajan blokkia ja auttaa sinua ylläpitämään johdonmukaista kerrontavirtausta projektisi läpi. Voit aina säätää rakennetta, kun projektisi kehittyy.",
+        "organizationLabel": "Järjestä lukusi:"
       }
     }
   }

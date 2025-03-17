@@ -656,9 +656,13 @@
       "description": "Oto kilka sugestii, aby pomóc Ci uzyskać maksimum z Wryterio i poprawić proces pisania:",
       "list": {
         "regular": "Wypracuj nawyk pisania, korzystając z Wryterio regularnie, nawet jeśli tylko przez 15-30 minut dziennie. Ciągła praktyka jest kluczowa dla poprawy Twoich umiejętności pisania i robienia postępów w dłuższych projektach. Wielu odnoszących sukcesy autorów nie przypisuje swojej produktywności maratońskim sesjom pisania, ale regularnym, spójnym nawykom pisania budowanym z czasem.",
+        "regularLabel": "Pisz regularnie:",
         "backup": "Chociaż Wryterio automatycznie zapisuje Twoją pracę, zawsze dobrą praktyką jest regularne eksportowanie książek jako kopii zapasowych. Zapewnia to dodatkową warstwę ochrony dla Twojego pisania i pozwala przechowywać kopie na różnych urządzeniach lub w usługach przechowywania w chmurze dla dodatkowego bezpieczeństwa i spokoju ducha.",
+        "backupLabel": "Twórz kopie zapasowe:",
         "dangerMode": "Nie bój się korzystać z Trybu Niebezpieczeństwa, gdy czujesz się zablokowany lub zdemotywowany. Presja czasu może pomóc uciszyć Twojego wewnętrznego krytyka i sprawić, że słowa popłyną. Wielu autorów odkrywa, że ich najlepsze pomysły pojawiają się podczas tych skupionych i naciskowych sesji pisania, gdy nie mają czasu na zwątpienie w siebie.",
-        "organization": "Wykorzystaj funkcje organizacyjne Wryterio, tworząc jasną strukturę rozdziałów, zanim zagłębisz się w pisanie. Posiadanie mapy drogowej dla Twojej książki może zapobiec blokadzie twórczej i pomóc utrzymać spójny narracyjny przepływ przez cały projekt. Zawsze możesz dostosować strukturę w miarę ewolucji projektu."
+        "dangerModeLabel": "Korzystaj z Trybu Niebezpieczeństwa:",
+        "organization": "Wykorzystaj funkcje organizacyjne Wryterio, tworząc jasną strukturę rozdziałów, zanim zagłębisz się w pisanie. Posiadanie mapy drogowej dla Twojej książki może zapobiec blokadzie twórczej i pomóc utrzymać spójny narracyjny przepływ przez cały projekt. Zawsze możesz dostosować strukturę w miarę ewolucji projektu.",
+        "organizationLabel": "Organizuj swoje rozdziały:"
       }
     }
   },

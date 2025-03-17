@@ -646,9 +646,13 @@
       "description": "Aquí hay algunos consejos para ayudarte a aprovechar al máximo Wryterio y mejorar tu proceso de escritura:",
       "list": {
         "regular": "Construye un hábito de escritura usando Wryterio regularmente, incluso si son solo 15-30 minutos cada día. La práctica constante es esencial para mejorar tus habilidades de escritura y avanzar en proyectos más largos. Muchos autores exitosos atribuyen su productividad no a sesiones maratónicas de escritura sino a hábitos de escritura regulares y consistentes que se acumulan con el tiempo.",
+        "regularLabel": "Escribe regularmente:",
         "backup": "Aunque Wryterio guarda automáticamente tu trabajo, siempre es una buena práctica exportar periódicamente tus libros como respaldo. Esto proporciona una capa adicional de protección para tu escritura y te permite mantener copias en diferentes dispositivos o servicios de almacenamiento en la nube para mayor seguridad y tranquilidad.",
+        "backupLabel": "Respalda tu trabajo:",
         "dangerMode": "No temas usar el Modo Peligro cuando te sientas bloqueado o desmotivado. La presión de tiempo puede ayudar a silenciar tu crítico interior y hacer que fluyan las palabras. Muchos escritores encuentran que sus mejores ideas surgen durante estas sesiones de escritura concentradas y bajo presión, cuando no tienen tiempo para cuestionarse a sí mismos.",
-        "organization": "Aprovecha las funciones de organización de Wryterio creando una estructura clara de capítulos antes de sumergirte en la escritura. Tener una hoja de ruta para tu libro puede prevenir el bloqueo del escritor y ayudarte a mantener un flujo narrativo coherente a lo largo de tu proyecto. Siempre puedes ajustar la estructura a medida que evoluciona tu proyecto."
+        "dangerModeLabel": "Usa el Modo Peligro:",
+        "organization": "Aprovecha las funciones de organización de Wryterio creando una estructura clara de capítulos antes de sumergirte en la escritura. Tener una hoja de ruta para tu libro puede prevenir el bloqueo del escritor y ayudarte a mantener un flujo narrativo coherente a lo largo de tu proyecto. Siempre puedes ajustar la estructura a medida que evoluciona tu proyecto.",
+        "organizationLabel": "Organiza tus capítulos:"
       }
     }
   },

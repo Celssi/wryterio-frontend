@@ -644,9 +644,13 @@
       "description": "Här är några tips för att hjälpa dig få ut det mesta av Wryterio och förbättra din skrivprocess:",
       "list": {
         "regular": "Bygg en skrivvana genom att använda Wryterio regelbundet, även om det bara är för 15-30 minuter varje dag. Kontinuerlig övning är avgörande för att förbättra dina skrivfärdigheter och göra framsteg på längre projekt. Många framgångsrika författare tillskriver inte sin produktivitet till maraton-skrivsessioner utan till regelbundna, konsekventa skrivvanor som byggs upp över tid.",
+        "regularLabel": "Skriv regelbundet:",
         "backup": "Även om Wryterio automatiskt sparar ditt arbete, är det alltid god praxis att regelbundet exportera dina böcker som backup. Detta ger ett extra skyddslager för ditt skrivande och låter dig behålla kopior på olika enheter eller molnlagringstjänster för extra säkerhet och sinnesro.",
+        "backupLabel": "Säkerhetskopiera ditt arbete:",
         "dangerMode": "Var inte rädd för att använda Faroläge när du känner dig blockerad eller omotiverad. Tidspressen kan hjälpa till att tysta din inre kritiker och få orden att flöda. Många författare finner att deras bästa idéer uppstår under dessa fokuserade, pressade skrivsessioner, när de inte har tid att ifrågasätta sig själva.",
-        "organization": "Dra nytta av Wryterios organisationsfunktioner genom att skapa en tydlig kapitelstruktur innan du dyker in i skrivandet. Att ha en färdplan för din bok kan förebygga skrivblockering och hjälpa dig upprätthålla ett sammanhängande berättarflöde genom hela ditt projekt. Du kan alltid justera strukturen allt eftersom ditt projekt utvecklas."
+        "dangerModeLabel": "Använd Faroläge:",
+        "organization": "Dra nytta av Wryterios organisationsfunktioner genom att skapa en tydlig kapitelstruktur innan du dyker in i skrivandet. Att ha en färdplan för din bok kan förebygga skrivblockering och hjälpa dig upprätthålla ett sammanhängande berättarflöde genom hela ditt projekt. Du kan alltid justera strukturen allt eftersom ditt projekt utvecklas.",
+        "organizationLabel": "Organisera dina kapitel:"
       }
     },
     "backToBlog": "Tillbaka till bloggen"

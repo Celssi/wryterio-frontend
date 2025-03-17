@@ -654,9 +654,13 @@
       "description": "Ecco alcuni suggerimenti per aiutarti a ottenere il massimo da Wryterio e migliorare il tuo processo di scrittura:",
       "list": {
         "regular": "Sviluppa un'abitudine di scrittura utilizzando Wryterio regolarmente, anche se solo per 15-30 minuti al giorno. La pratica continua è cruciale per migliorare le tue capacità di scrittura e fare progressi su progetti più lunghi. Molti autori di successo non attribuiscono la loro produttività a sessioni di scrittura maratona, ma ad abitudini di scrittura regolari e coerenti costruite nel tempo.",
+        "regularLabel": "Scrivi regolarmente:",
         "backup": "Anche se Wryterio salva automaticamente il tuo lavoro, è sempre una buona pratica esportare regolarmente i tuoi libri come backup. Questo fornisce un ulteriore strato di protezione per la tua scrittura e ti permette di conservare copie su diversi dispositivi o servizi di archiviazione cloud per ulteriore sicurezza e tranquillità.",
+        "backupLabel": "Fai il backup del tuo lavoro:",
         "dangerMode": "Non avere paura di utilizzare la Modalità Pericolo quando ti senti bloccato o demotivato. La pressione del tempo può aiutare a zittire il tuo critico interiore e far fluire le parole. Molti autori trovano che le loro migliori idee emergano durante queste sessioni di scrittura focalizzate e sotto pressione, quando non hanno tempo di dubitare di sé stessi.",
-        "organization": "Approfitta delle funzionalità di organizzazione di Wryterio creando una chiara struttura dei capitoli prima di immergerti nella scrittura. Avere una roadmap per il tuo libro può prevenire il blocco dello scrittore e aiutarti a mantenere un flusso narrativo coerente attraverso tutto il tuo progetto. Puoi sempre adattare la struttura man mano che il tuo progetto si evolve."
+        "dangerModeLabel": "Usa la Modalità Pericolo:",
+        "organization": "Approfitta delle funzionalità di organizzazione di Wryterio creando una chiara struttura dei capitoli prima di immergerti nella scrittura. Avere una roadmap per il tuo libro può prevenire il blocco dello scrittore e aiutarti a mantenere un flusso narrativo coerente attraverso tutto il tuo progetto. Puoi sempre adattare la struttura man mano che il tuo progetto si evolve.",
+        "organizationLabel": "Organizza i tuoi capitoli:"
       }
     }
   },

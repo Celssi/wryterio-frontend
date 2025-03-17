@@ -679,9 +679,13 @@
       "description": "Her er noen tips for å hjelpe deg med å få mest mulig ut av Wryterio og forbedre skriveprosessen din:",
       "list": {
         "regular": "Bygg en skrivevane ved å bruke Wryterio regelmessig, selv om det bare er for 15-30 minutter hver dag. Kontinuerlig praksis er avgjørende for å forbedre skriveevnene dine og gjøre fremgang på lengre prosjekter. Mange suksessfulle forfattere tilskriver ikke produktiviteten sin til maratonskriveøkter, men til regelmessige, konsekvente skrivevaner som bygges over tid.",
+        "regularLabel": "Skriv regelmessig:",
         "backup": "Selv om Wryterio automatisk lagrer arbeidet ditt, er det alltid god praksis å regelmessig eksportere bøkene dine som backup. Dette gir et ekstra beskyttelseslag for skrivingen din og lar deg beholde kopier på ulike enheter eller skylagringstjenester for ekstra sikkerhet og sinnsro.",
+        "backupLabel": "Sikkerhetskopier arbeidet ditt:",
         "dangerMode": "Ikke vær redd for å bruke Faremodus når du føler deg blokkert eller umotivert. Tidspresset kan hjelpe med å stilne den indre kritikeren din og få ordene til å flyte. Mange forfattere finner at deres beste ideer oppstår under disse fokuserte, pressede skriveøktene, når de ikke har tid til å betvile seg selv.",
-        "organization": "Utnytt Wryterios organisasjonsfunksjoner ved å lage en klar kapittelstruktur før du dykker inn i skrivingen. Å ha en veikart for boken din kan forebygge skrivesperre og hjelpe deg med å opprettholde en sammenhengende fortellingsflyt gjennom hele prosjektet ditt. Du kan alltid justere strukturen etter hvert som prosjektet ditt utvikler seg."
+        "dangerModeLabel": "Bruk Faremodus:",
+        "organization": "Utnytt Wryterios organisasjonsfunksjoner ved å lage en klar kapittelstruktur før du dykker inn i skrivingen. Å ha en veikart for boken din kan forebygge skrivesperre og hjelpe deg med å opprettholde en sammenhengende fortellingsflyt gjennom hele prosjektet ditt. Du kan alltid justere strukturen etter hvert som prosjektet ditt utvikler seg.",
+        "organizationLabel": "Organiser kapitlene dine:"
       }
     }
   },

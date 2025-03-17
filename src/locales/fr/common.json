@@ -646,9 +646,13 @@
       "description": "Voici quelques conseils pour vous aider à tirer le meilleur parti de Wryterio et améliorer votre processus d'écriture :",
       "list": {
         "regular": "Construisez une habitude d'écriture en utilisant Wryterio régulièrement, même si ce n'est que pour 15-30 minutes chaque jour. Une pratique constante est essentielle pour améliorer vos compétences d'écriture et progresser sur des projets plus longs. De nombreux auteurs à succès attribuent leur productivité non pas à des séances d'écriture marathon mais à des habitudes d'écriture régulières et constantes qui s'accumulent au fil du temps.",
+        "regularLabel": "Écrivez régulièrement :",
         "backup": "Bien que Wryterio sauvegarde automatiquement votre travail, c'est toujours une bonne pratique d'exporter périodiquement vos livres comme sauvegarde. Cela fournit une couche supplémentaire de protection pour votre écriture et vous permet de conserver des copies sur différents appareils ou services de stockage cloud pour plus de sécurité et de tranquillité d'esprit.",
+        "backupLabel": "Sauvegardez votre travail :",
         "dangerMode": "N'ayez pas peur d'utiliser le Mode Danger lorsque vous vous sentez bloqué ou démotivé. La pression temporelle peut aider à faire taire votre critique intérieure et à faire couler les mots. De nombreux écrivains trouvent que leurs meilleures idées émergent durant ces sessions d'écriture concentrées et sous pression, lorsqu'ils n'ont pas le temps de se remettre en question.",
-        "organization": "Profitez des fonctionnalités d'organisation de Wryterio en créant une structure de chapitres claire avant de vous plonger dans l'écriture. Avoir une feuille de route pour votre livre peut prévenir le blocage de l'écrivain et vous aider à maintenir un flux narratif cohérent tout au long de votre projet. Vous pouvez toujours ajuster la structure au fur et à mesure que votre projet évolue."
+        "dangerModeLabel": "Utilisez le Mode Danger :",
+        "organization": "Profitez des fonctionnalités d'organisation de Wryterio en créant une structure de chapitres claire avant de vous plonger dans l'écriture. Avoir une feuille de route pour votre livre peut prévenir le blocage de l'écrivain et vous aider à maintenir un flux narratif cohérent tout au long de votre projet. Vous pouvez toujours ajuster la structure au fur et à mesure que votre projet évolue.",
+        "organizationLabel": "Organisez vos chapitres :"
       }
     }
   },

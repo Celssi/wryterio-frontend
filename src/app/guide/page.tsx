@@ -426,7 +426,7 @@ export default function GuidePage() {
               <Box as="ul" pl={4} style={{ listStyleType: 'disc' }}>
                 <Box as="li" mb={3}>
                   <Text fontWeight="bold" display="inline" color={colors.accentColor}>
-                    Write regularly:{' '}
+                    {t('guide.tips.list.regularLabel')}{' '}
                   </Text>
                   <Text display="inline" color={colors.textColor} lineHeight="taller">
                     {t('guide.tips.list.regular')}
@@ -434,7 +434,7 @@ export default function GuidePage() {
                 </Box>
                 <Box as="li" mb={3}>
                   <Text fontWeight="bold" display="inline" color={colors.accentColor}>
-                    Back up your work:{' '}
+                    {t('guide.tips.list.backupLabel')}{' '}
                   </Text>
                   <Text display="inline" color={colors.textColor} lineHeight="taller">
                     {t('guide.tips.list.backup')}
@@ -442,7 +442,7 @@ export default function GuidePage() {
                 </Box>
                 <Box as="li" mb={3}>
                   <Text fontWeight="bold" display="inline" color={colors.accentColor}>
-                    Use Danger Mode:{' '}
+                    {t('guide.tips.list.dangerModeLabel')}{' '}
                   </Text>
                   <Text display="inline" color={colors.textColor} lineHeight="taller">
                     {t('guide.tips.list.dangerMode')}
@@ -450,7 +450,7 @@ export default function GuidePage() {
                 </Box>
                 <Box as="li">
                   <Text fontWeight="bold" display="inline" color={colors.accentColor}>
-                    Organize your chapters:{' '}
+                    {t('guide.tips.list.organizationLabel')}{' '}
                   </Text>
                   <Text display="inline" color={colors.textColor} lineHeight="taller">
                     {t('guide.tips.list.organization')}

@@ -5,10 +5,10 @@
   },
   "nav": {
     "home": "Avaleht",
-    "editor": "Editor",
+    "editor": "Redaktor",
     "about": "Meist",
     "profile": "Profiil",
-    "pricing": "Hinnastamine",
+    "pricing": "Hinnad",
     "blog": "Blogi",
     "privacyPolicy": "Privaatsuspoliitika",
     "cookiePolicy": "Küpsiste poliitika",
@@ -16,16 +16,28 @@
     "login": "Logi sisse",
     "register": "Registreeru",
     "logout": "Logi välja",
-    "changelog": "Muudatuste logi",
+    "changelog": "Muudatused",
     "main": "Peamine",
     "account": "Konto",
-    "legal": "Juriidiline",
+    "legal": "Õiguslik",
     "guide": "Kasutusjuhend"
   },
-  "blog": {
-    "title": "Blogi",
-    "subtitle": "Teadmised ja näpunäited kirjutamise, produktiivsuse ja isikliku arengu kohta",
-    "backToBlog": "Tagasi blogi"
+  "languages": {
+    "en": "Inglise",
+    "fi": "Soome",
+    "de": "Saksa",
+    "fr": "Prantsuse",
+    "es": "Hispaania",
+    "sv": "Rootsi",
+    "no": "Norra",
+    "et": "Eesti",
+    "it": "Itaalia",
+    "pl": "Poola",
+    "ru": "Vene",
+    "uk": "Ukraina"
+  },
+  "languageSelector": {
+    "label": "Vali keel"
   },
   "theme": {
     "light": "Hele",
@@ -33,66 +45,262 @@
     "lightMode": "Hele režiim",
     "darkMode": "Tume režiim"
   },
-  "pricing": {
-    "dialog": {
-      "titleBooks": "Täienda Premium-kasutajaks",
-      "titleChapters": "Täienda Premium-kasutajaks",
-      "titleProfile": "Täienda Premium-kasutajaks",
-      "messageBooks": "Oled jõudnud tasuta plaani maksimaalse raamatute arvuni.",
-      "messageChapters": "Oled jõudnud tasuta plaani maksimaalse peatükkide arvuni.",
-      "messageProfile": "Täienda meie Premium-plaanile, et nautida piiramatut arvu raamatuid ja peatükke.",
-      "maybeLater": "Võib-olla hiljem",
-      "upgradeNow": "Täienda kohe",
-      "loading": "Laadimine..."
+  "home": {
+    "tagline": "Modernne kirjutamisrakendus autoritele, mis aitab sul raamatuid organiseerida ja kirjutada.",
+    "startWriting": "Alusta kirjutamist",
+    "learnMore": "Loe rohkem"
+  },
+  "about": {
+    "title": "Meist",
+    "subtitle": "Modernne kirjutamisrakendus, mis on loodud autoritele, kes tahavad keskenduda kõige olulisemale - oma sõnadele.",
+    "mission": {
+      "title": "Meie missioon",
+      "description": "Wryterio loodi lihtsa eesmärgiga: pakkuda kirjanikele häirimatut keskkonda, kus nad saavad keskenduda kõige olulisemale - oma loo kirjutamisele. Me usume, et kirjutamisprotsess peaks olema lihtne, intuitiivne ja nauditav."
     },
-    "plans": {
-      "free": {
-        "title": "Tasuta plaan",
-        "oneBook": "1 raamat",
-        "threeChapters": "3 peatükki raamatu kohta",
-        "basicTools": "Põhilised kirjutamistööriistad"
+    "futurePlans": {
+      "title": "Tulevikukavad",
+      "description": "Wryterio pidevalt areneb. Meil on plaanis lisada tulevikus rohkem funktsioone, sealhulgas:",
+      "features": {
+        "cloud": "Pilvesse salvestamine ja sünkroonimine",
+        "export": "Eksportimine mitmesse formaati (PDF, EPUB)",
+        "formatting": "Täiustatud vormindamise võimalused",
+        "statistics": "Sõnade arvu eesmärgid ja statistika",
+        "collaboration": "Koostöö funktsioonid"
+      }
+    },
+    "startWriting": "Alusta kirjutamist",
+    "backToHome": "Tagasi avalehele"
+  },
+  "editor": {
+    "newBook": "Uus raamat",
+    "newChapter": "Uus peatükk",
+    "books": "Raamatud",
+    "myBooks": "Minu raamatud",
+    "yourBooks": "Sinu raamatud",
+    "chapters": "Peatükid",
+    "noBooks": "Raamatuid pole veel. Loo oma esimene raamat, et alustada kirjutamist.",
+    "noChapters": "Peatükke pole veel. Loo oma esimene peatükk, et alustada kirjutamist.",
+    "noBookSelected": "Raamatut pole valitud",
+    "addChapter": "Lisa peatükk",
+    "welcome": {
+      "title": "Tere tulemast Wryteriosse",
+      "description": "Loo uus raamat, et alustada oma kirjutamisretke."
+    },
+    "noChapter": {
+      "title": "Peatükki pole valitud.",
+      "description": "Loo uus peatükk, et alustada oma kirjutamist."
+    },
+    "placeholders": {
+      "bookTitle": "Raamatu pealkiri",
+      "chapterTitle": "Peatüki pealkiri",
+      "chapterContent": "Alusta oma loo kirjutamist...",
+      "targetWordCount": "Sihtsõnade arv"
+    },
+    "tooltips": {
+      "newChapter": "Uus peatükk",
+      "addChapter": "Lisa peatükk",
+      "fullscreen": "Sisene täisekraani režiimi",
+      "exitFullscreen": "Välju täisekraani režiimist",
+      "settings": "Peatüki seaded"
+    },
+    "wordCount": {
+      "goodProgress": "Hea edenemine! Sinu sõnade arv on sihtmärgist 10% piires.",
+      "underTarget": "Jõuad lähemale! Oled sihtmärgist 10-20% all.",
+      "overTarget": "Oled ületanud sihtmärgi 10-20% võrra. Suurepärane töö!",
+      "farUnderTarget": "Oled sihtmärgist rohkem kui 20% all.",
+      "farOverTarget": "Oled ületanud sihtmärgi rohkem kui 20% võrra. Suurepärane!",
+      "includesSubchapters": "Sisaldab alampeatükke"
+    },
+    "actions": {
+      "createBook": "Loo raamat",
+      "createChapter": "Loo peatükk",
+      "addChapter": "Lisa peatükk",
+      "delete": "Kustuta",
+      "save": "Salvesta",
+      "edit": "Redigeeri"
+    },
+    "confirmDelete": {
+      "book": "Kas oled kindel, et soovid selle raamatu kustutada? Seda tegevust ei saa tagasi võtta.",
+      "chapter": "Kas oled kindel, et soovid selle peatüki kustutada? Seda tegevust ei saa tagasi võtta."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Kustuta raamat",
+        "message": "Kas oled kindel, et soovid kustutada \"{title}\"? Seda tegevust ei saa tagasi võtta.",
+        "additionalMessage": "Kõik selle raamatu peatükid kustutatakse jäädavalt.",
+        "confirmButton": "Kustuta"
       },
-      "premium": {
-        "title": "Premium-plaan",
-        "unlimitedBooks": "Piiramatu arv raamatuid",
-        "unlimitedChapters": "Piiramatu arv peatükke",
-        "prioritySupport": "Prioriteetne tugi"
+      "deleteChapter": {
+        "title": "Kustuta peatükk",
+        "message": "Kas oled kindel, et soovid kustutada {title}? Seda tegevust ei saa tagasi võtta.",
+        "confirmButton": "Kustuta peatükk"
       },
-      "perMonth": "/kuu",
-      "recommended": "SOOVITATUD"
+      "deleteSubchapter": {
+        "title": "Kustuta alapeatükk",
+        "message": "Kas oled kindel, et soovid kustutada {title}? Seda tegevust ei saa tagasi võtta.",
+        "confirmButton": "Kustuta alapeatükk"
+      },
+      "confirm": "Kinnita",
+      "cancel": "Tühista"
     },
-    "errors": {
-      "checkoutFailed": "Maksmisseansi loomine ebaõnnestus",
-      "portalFailed": "Tellimuste haldamise avamine ebaõnnestus"
+    "toasts": {
+      "bookCreated": {
+        "title": "Õnnestus!",
+        "message": "Raamat loodud edukalt"
+      },
+      "chapterCreated": {
+        "title": "Õnnestus!",
+        "message": "Peatükk loodud edukalt"
+      },
+      "chapterDeleted": {
+        "title": "Õnnestus!",
+        "message": "Peatükk kustutatud edukalt"
+      },
+      "bookDeleted": {
+        "title": "Õnnestus!",
+        "message": "Raamat kustutatud edukalt"
+      },
+      "subchapterCreated": {
+        "title": "Õnnestus!",
+        "message": "Alapeatükk loodud edukalt"
+      },
+      "subchapterDeleted": {
+        "title": "Õnnestus!",
+        "message": "Alapeatükk kustutatud edukalt"
+      }
     },
-    "loginRequired": "Tellimiseks peate sisse logima",
-    "taxDisclaimer": "Näidatud hind ei sisalda kohaldatavaid makse, mida võidakse lisada kassas.",
-    "page": {
-      "title": "Vali oma plaan",
-      "subtitle": "Ava Wryterio täielik potentsiaal meie Premium-tellimusega",
-      "currentPlan": "Praegune plaan",
-      "signUpFree": "Registreeru tasuta",
-      "subscribeNow": "Telli kohe",
-      "manageSubscription": "Halda tellimust",
-      "viewDetails": "Vaata üksikasju",
-      "faq": {
-        "title": "Korduma kippuvad küsimused",
-        "cancel": {
-          "question": "Kas saan oma tellimuse igal ajal tühistada?",
-          "answer": "Jah, saad oma tellimuse igal ajal tühistada. Sul on jätkuvalt juurdepääs Premium-funktsioonidele kuni arveldusperioodi lõpuni."
-        },
-        "content": {
-          "question": "Mis juhtub minu sisuga, kui tühistan tellimuse?",
-          "answer": "Sinu sisu jääb puutumatuks ka pärast tühistamist. Küll aga ei saa sa lisada uusi raamatuid ega peatükke üle tasuta plaani piirangute, kuni tellimust ei uuenda."
-        },
-        "trial": {
-          "question": "Kas on saadaval tasuta prooviperiood?",
-          "answer": "Praegu me tasuta prooviperioodi ei paku, kuid meie tasuta plaan võimaldab sul põhifunktsioone kogeda enne, kui otsustad täiendada."
-        },
-        "security": {
-          "question": "Kui turvalised on minu makseandmed?",
-          "answer": "Kõik maksed töödeldakse turvaliselt Stripe'i kaudu, mis on PCI-ga kooskõlas olev maksete töötleja. Me ei säilita kunagi sinu krediitkaardi andmeid oma serverites."
-        }
+    "dangerMode": {
+      "title": "OHUREŽIIM",
+      "description": "Ohurežiimis pead sa kirjutama pidevalt, kuni jõuad oma eesmärgini. Kui sa peatad kirjutamise 10 sekundiks, pulseerib redaktor punaselt, et meenutada sind.",
+      "setGoal": "Seadista oma eesmärk:",
+      "timeBased": "Ajal põhinev",
+      "wordCountBased": "Sõnade arvul põhinev",
+      "minutesToWrite": "Kirjutamiseks minutit:",
+      "wordsToWrite": "Kirjutamiseks sõnu:",
+      "extremeMode": "ÄÄREME REŽIIM",
+      "warning": "HOIATUS",
+      "extremeModeWarning": "Ääreme režiimis, kui sa peatad kirjutamise 20 sekundiks, kustutatakse kogu peatükk. Seda tegevust ei saa tagasi võtta.",
+      "startButton": "Alusta ohurežiimi",
+      "goalReachedTitle": "Eesmärk saavutatud!",
+      "goalReachedMessage": "Oled edukalt täitnud oma ohurežiimi kirjutamise eesmärgi {goal} {type}!",
+      "deletedTitle": "Peatükk kustutatud!",
+      "deletedMessage": "Oled ääreme ohurežiimis liiga kaua tegevusetu olnud. Sinu peatükk on kustutatud.",
+      "minutes": "minutit",
+      "words": "sõna"
+    },
+    "addBook": "Lisa raamat",
+    "subchapter": "Alapeatükk",
+    "addSubchapter": "Lisa alapeatükk"
+  },
+  "features": {
+    "sectionTitle": "Põhifunktsioonid",
+    "chapterManagement": {
+      "title": "Peatükkide haldamine",
+      "description": "Organiseeri oma raamat peatükkidesse ja liigu nende vahel kergesti. Wryterio aitab sul hoida oma kirjutamist struktureerituna ja organiseerituna, muutes suuremate kirjutamisprojektide haldamise lihtsamaks."
+    },
+    "distractionFree": {
+      "title": "Häirimatut kirjutamine",
+      "description": "Meie puhtal ja minimalistlikul liidesel on eesmärk aidata sul keskenduda oma kirjutamisele ilma tarbetute häirimisteta. Lihtne disain paneb sinu sisu esiplaanile."
+    },
+    "darkMode": {
+      "title": "Tume ja hele režiim",
+      "description": "Kirjuta mugavalt nii päeval kui öösel teema toega. Vali visuaalne teema, mis sobib parimalt sinu keskkonda ja eelistustesse."
+    }
+  },
+  "cookieConsent": {
+    "message": "Kasutame küpsiseid, et parandada sinu kogemust meie veebilehel. Klõpsates \"Nõustu kõigega\", nõustud küpsiste kasutamisega analüütika ja personaliseeritud sisu jaoks. Külasta meie",
+    "privacyPolicy": "Privaatsuspoliitikat",
+    "and": "ja",
+    "cookiePolicy": "Küpsiste poliitikat",
+    "learnMore": "et teada saada rohkem.",
+    "acceptAll": "Nõustu kõigega",
+    "rejectAll": "Keeldu kõigest"
+  },
+  "policyPages": {
+    "common": {
+      "returnToHome": "Tagasi avalehele",
+      "lastUpdated": "Viimati uuendatud"
+    },
+    "privacy": {
+      "title": "Privaatsuspoliitika",
+      "introduction": {
+        "heading": "1. Sissejuhatus",
+        "content": "See privaatsuspoliitika selgitab, kuidas me kogume, kasutame, salvestame ja kaitseme sinu isiklikku teavet, kui sa kasutad meie veebilehte. Me austame sinu privaatsust ja oleme pühendunud sinu isiklike andmete kaitsmisele."
+      },
+      "informationWeCollect": {
+        "heading": "2. Kogutav teave",
+        "content": "Me kogume teavet, mida sa meile otse annad, näiteks kui sa lood konto, kasutad meie teenuseid või võtad meiega ühendust toetuse saamiseks."
+      },
+      "howWeUseInformation": {
+        "heading": "3. Kuidas me sinu teavet kasutame",
+        "content": "Me kasutame sinu teavet meie teenuste pakkumiseks, säilitamiseks ja parandamiseks, uute funktsioonide arendamiseks ja meie kasutajate kaitsmiseks."
+      },
+      "cookies": {
+        "heading": "4. Küpsised ja jälgimistehnoloogiad",
+        "content": "Me kasutame küpsiseid ja sarnaseid jälgimistehnoloogiaid meie veebilehe tegevuse jälgimiseks ja teatud teabe säilitamiseks."
+      },
+      "dataSharing": {
+        "heading": "5. Andmete jagamine ja avaldamine",
+        "content": "Me ei jaga sinu isiklikku teavet kolmandate osapooltega, välja arvatud nagu see on kirjeldatud selles privaatsuspoliitikas."
+      },
+      "dataSecurity": {
+        "heading": "6. Andmete turvalisus",
+        "content": "Me võtame mõistlikud meetmed, et aidata kaitsa sinu isiklikku teavet kaotsi minemise, varguse, väärkasutuse, volitamata juurdepääsu, avaldamise, muutmise ja hävitamise eest."
+      },
+      "yourRights": {
+        "heading": "7. Sinu õigused",
+        "content": "Sinu asukohast sõltuvalt võid sa olla teatud õigustega seoses oma isikliku teabega, nagu õigus juurdepääsu, parandamise või kustutamise õigus."
+      },
+      "changes": {
+        "heading": "8. Muudatused selles privaatsuspoliitikas",
+        "content": "Me võime seda privaatsuspoliitikat aeg-ajalt uuendada. Teavitame sind muudatustest, postitades uue privaatsuspoliitika sellele lehele."
+      },
+      "contact": {
+        "heading": "9. Võta meiega ühendust",
+        "content": "Kui sul on küsimusi selle privaatsuspoliitika kohta, palun võta meiega ühendust."
+      }
+    },
+    "cookie": {
+      "title": "Küpsiste poliitika",
+      "introduction": {
+        "heading": "1. Sissejuhatus",
+        "content": "See küpsiste poliitika selgitab, kuidas me kasutame küpsiseid ja sarnaseid tehnoloogiaid meie veebilehel ja sinu valikud nende tehnoloogiate osas."
+      },
+      "whatAreCookies": {
+        "heading": "2. Mis on küpsised",
+        "content": "Küpsised on väikesed tekstifailid, mis paigaldatakse sinu seadmele, kui sa külastad veebilehte. Neid kasutatakse laialdaselt veebilehtede efektiivsemaks muutmiseks ja teabe andmiseks veebilehtede omanikele."
+      },
+      "typeOfCookies": {
+        "heading": "3. Kasutatavad küpsiste tüübid",
+        "content": "Me kasutame erinevaid küpsiste tüüpe erinevatel eesmärkidel, sealhulgas põhiküpsised, jõudlusküpsised, funktsionaalsusküpsised ja sihtimise/reklaami küpsised."
+      },
+      "essentialCookies": {
+        "heading": "4. Põhiküpsised",
+        "content": "Need küpsised on veebilehe korralikuks toimimiseks vajalikud ja neid ei saa meie süsteemides keelata."
+      },
+      "performanceCookies": {
+        "heading": "5. Jõudlusküpsised",
+        "content": "Need küpsised võimaldavad meil lugeda külastusi ja liikluse allikaid, et saaksime mõõta ja parandada meie saidi jõudlust."
+      },
+      "functionalityCookies": {
+        "heading": "6. Funktsionaalsusküpsised",
+        "content": "Need küpsised võimaldavad veebilehel pakkuda täiustatud funktsionaalsust ja personaliseerimist."
+      },
+      "targetingCookies": {
+        "heading": "7. Sihtimise/reklaami küpsised",
+        "content": "Need küpsised võivad olla seatud meie saidil meie reklaamipartnerite poolt, et luua sinu huvide profiil ja näidata sulle asjakohaseid reklaame teistel saitidel."
+      },
+      "managingCookies": {
+        "heading": "8. Kuidas küpsiseid hallata",
+        "content": "Saad seadistada oma brauseri keelduma kõikidest või mõnedest brauseri küpsistest või hoiatama sind, kui veebilehed seavad või pääsevad küpsistele juurde."
+      },
+      "changes": {
+        "heading": "9. Muudatused selles küpsiste poliitikas",
+        "content": "Me võime seda küpsiste poliitikat aeg-ajalt uuendada. Teavitame sind muudatustest, postitades uue küpsiste poliitika sellele lehele."
+      },
+      "contact": {
+        "heading": "10. Võta meiega ühendust",
+        "content": "Kui sul on küsimusi selle küpsiste poliitika kohta, palun võta meiega ühendust."
       }
     }
   },
@@ -101,5 +309,358 @@
     "privacyPolicy": "Privaatsuspoliitika",
     "cookiePolicy": "Küpsiste poliitika",
     "cookieSettings": "Küpsiste seaded"
+  },
+  "auth": {
+    "login": {
+      "title": "Logi sisse Wryteriosse",
+      "subtitle": "Pääse ligi oma kirjutamisprojektidele",
+      "emailLabel": "E-post",
+      "emailPlaceholder": "sinu@email.com",
+      "passwordLabel": "Parool",
+      "passwordPlaceholder": "********",
+      "loginButton": "Logi sisse",
+      "loggingInButton": "Logitakse sisse...",
+      "orDivider": "VÕI",
+      "googleButton": "Jätka Google'iga",
+      "googleConnectingButton": "Ühendatakse...",
+      "noAccountText": "Pole veel kontot?",
+      "registerLink": "Registreeru",
+      "loading": "Laadimine...",
+      "errors": {
+        "credentialsRequired": "E-post ja parool on vajalikud"
+      }
+    },
+    "register": {
+      "title": "Loo konto",
+      "subtitle": "Liitu Wryterioga, et alustada kirjutamist",
+      "emailLabel": "E-post",
+      "emailPlaceholder": "sinu@email.com",
+      "passwordLabel": "Parool",
+      "passwordPlaceholder": "********",
+      "passwordRequirements": "Parool peab olema vähemalt 8 tähemärki ja sisaldama suur- ja väiketähti, numbrit ning erimärki.",
+      "confirmPasswordLabel": "Kinnita parool",
+      "confirmPasswordPlaceholder": "********",
+      "registerButton": "Loo konto",
+      "registeringButton": "Loodakse kontot...",
+      "orDivider": "VÕI",
+      "googleButton": "Jätka Google'iga",
+      "googleConnectingButton": "Ühendatakse...",
+      "haveAccountText": "Kas sul on juba konto?",
+      "loginLink": "Logi sisse",
+      "loading": "Laadimine...",
+      "errors": {
+        "allFieldsRequired": "Kõik väljad on vajalikud",
+        "passwordsDoNotMatch": "Paroolid ei ühti",
+        "passwordTooShort": "Parool peab olema vähemalt 8 tähemärki",
+        "passwordRequiresUppercase": "Parool peab sisaldama vähemalt üht suurtähte",
+        "passwordRequiresLowercase": "Parool peab sisaldama vähemalt üht väiketähte",
+        "passwordRequiresNumber": "Parool peab sisaldama vähemalt üht numbrit",
+        "passwordRequiresSpecial": "Parool peab sisaldama vähemalt üht erimärki"
+      }
+    },
+    "profile": {
+      "title": "Minu profiil",
+      "subtitle": "Vaata ja halda oma konto teavet",
+      "emailLabel": "E-post",
+      "passwordSection": "Muuda parooli",
+      "passwordInfo": "Siin saad muuta oma parooli. Kui registreerusid Google'iga, pole parooli haldamine saadaval.",
+      "currentPasswordLabel": "Praegune parool",
+      "currentPasswordPlaceholder": "Sisesta oma praegune parool",
+      "newPasswordLabel": "Uus parool",
+      "newPasswordPlaceholder": "Sisesta oma uus parool",
+      "confirmPasswordLabel": "Kinnita uus parool",
+      "confirmPasswordPlaceholder": "Kinnita oma uus parool",
+      "updateButton": "Uuenda parooli",
+      "updatingButton": "Uuendatakse...",
+      "backToEditor": "Tagasi redaktorisse",
+      "loading": "Laadimine...",
+      "successMessage": "Parool edukalt uuendatud",
+      "accountActions": "Konto tegevused",
+      "logout": "Logi välja",
+      "deleteAccount": "Kustuta konto",
+      "deleteAccountConfirmation": "Kustuta konto",
+      "deleteAccountWarning": "Kas oled kindel, et soovid oma konto kustutada? Seda tegevust ei saa tagasi võtta ja kõik sinu andmed kustutatakse jäädavalt.",
+      "enterPasswordToConfirm": "Palun sisesta oma praegune parool konto kustutamise kinnitamiseks.",
+      "cancel": "Tühista",
+      "confirmDelete": "Kustuta konto",
+      "accountDeleted": "Sinu konto on edukalt kustutatud",
+      "subscription": {
+        "title": "Tellimus",
+        "status": "Olek:",
+        "planType": "Paketi tüüp",
+        "freePlan": "Tasuta pakett",
+        "premiumPlan": "Premium pakett",
+        "active": "Aktiivne",
+        "canceled": "Tühistatud",
+        "pastDue": "Üle aja",
+        "unpaid": "Maksmata",
+        "cancelingAtPeriodEnd": "Tühistatakse perioodi lõpus",
+        "canceledMessage": "Sinu tellimus jääb aktiivseks kuni praeguse arveldusperioodi lõpuni.",
+        "currentPeriodEnds": "Praegune periood lõpeb:",
+        "accessUntil": "Juurdepääs kuni:",
+        "upgradeButton": "Uuenda Premiumiks",
+        "viewPricingButton": "Vaata hinnakirja üksikasju",
+        "manageButton": "Halda tellimust",
+        "reactivateButton": "Taasta tellimus",
+        "loadingSubscription": "Laaditakse tellimuse teavet..."
+      },
+      "errors": {
+        "allFieldsRequired": "Kõik väljad on vajalikud",
+        "passwordsDoNotMatch": "Uued paroolid ei ühti",
+        "passwordTooShort": "Parool peab olema vähemalt 8 tähemärki",
+        "passwordRequiresUppercase": "Parool peab sisaldama vähemalt üht suurtähte",
+        "passwordRequiresLowercase": "Parool peab sisaldama vähemalt üht väiketähte",
+        "passwordRequiresNumber": "Parool peab sisaldama vähemalt üht numbrit",
+        "passwordRequiresSpecial": "Parool peab sisaldama vähemalt üht erimärki",
+        "authRequired": "Sa pead olema sisse logitud, et vaadata seda lehte",
+        "wrongCurrentPassword": "Praegune parool on vale",
+        "googleAuth": "Sa ei saa oma parooli muuta, kuna logisid sisse Google'iga",
+        "logoutFailed": "Välja logimine ebaõnnestus",
+        "deleteFailed": "Konto kustutamine ebaõnnestus"
+      }
+    }
+  },
+  "pricing": {
+    "dialog": {
+      "titleBooks": "Uuenda Premiumiks",
+      "titleChapters": "Uuenda Premiumiks",
+      "titleProfile": "Uuenda Premiumiks",
+      "messageBooks": "Olete jõudnud tasuta paketi lubatud maksimaalse raamatute arvuni.",
+      "messageChapters": "Olete jõudnud tasuta paketi lubatud maksimaalse peatükkide arvuni.",
+      "messageProfile": "Uuenda meie Premium paketiks, et nautida piiramatult raamatuid ja peatükke.",
+      "maybeLater": "Võib-olla hiljem",
+      "upgradeNow": "Uuenda kohe",
+      "loading": "Laadimine..."
+    },
+    "plans": {
+      "free": {
+        "title": "Tasuta pakett",
+        "oneBook": "1 raamat",
+        "threeChapters": "3 peatükki raamatu kohta"
+      },
+      "premium": {
+        "title": "Premium pakett",
+        "unlimitedBooks": "Piiramatult raamatuid",
+        "unlimitedChapters": "Piiramatult peatükke"
+      },
+      "perMonth": "/kuu",
+      "recommended": "SOOVITATUD"
+    },
+    "errors": {
+      "checkoutFailed": "Makse seansi loomine ebaõnnestus",
+      "portalFailed": "Tellimuse haldamise avamine ebaõnnestus"
+    },
+    "loginRequired": "Palun logige sisse, et tellida",
+    "taxDisclaimer": "Kuvatud hind ei sisalda kehtivaid makse, mis võivad lisanduda kassas.",
+    "page": {
+      "title": "Valige oma pakett",
+      "subtitle": "Avage Wryterio täielik potentsiaal meie Premium tellimusega",
+      "currentPlan": "Praegune pakett",
+      "signUpFree": "Registreeru tasuta",
+      "subscribeNow": "Telli kohe",
+      "manageSubscription": "Halda tellimust",
+      "viewDetails": "Vaata üksikasju",
+      "plans": {
+        "free": {
+          "basicTools": "Põhilised kirjutamistööriistad"
+        },
+        "premium": {
+          "prioritySupport": "Prioriteetne tugi"
+        }
+      },
+      "faq": {
+        "title": "Korduma kippuvad küsimused",
+        "cancel": {
+          "question": "Kas saan oma tellimuse igal ajal tühistada?",
+          "answer": "Jah, saate oma tellimuse igal ajal tühistada. Teil on siiski Premium funktsioonidele juurdepääs kuni teie arveldusperioodi lõpuni."
+        },
+        "content": {
+          "question": "Mis juhtub minu sisuga, kui ma tellimuse tühistan?",
+          "answer": "Teie sisu jääb alles ka pärast tühistamist. Kuid te ei saa lisada uusi raamatuid ega peatükke tasuta paketi limiidist rohkem, kuni uuesti tellite."
+        },
+        "trial": {
+          "question": "Kas on olemas tasuta prooviperiood?",
+          "answer": "Me ei paku praegu tasuta prooviperioodi, kuid meie tasuta pakett võimaldab teil kogeda põhilisi funktsioone enne uuendamise otsustamist."
+        },
+        "security": {
+          "question": "Kui turvaline on minu makseinfo?",
+          "answer": "Kõik maksed töödeldakse turvaliselt Stripe'i kaudu, mis on PCI-nõuetele vastav makseteenuse pakkuja. Me ei salvesta kunagi teie krediitkaardi andmeid oma serverites."
+        }
+      }
+    }
+  },
+  "changelog": {
+    "title": "Muudatused",
+    "lastUpdated": "Viimati uuendatud",
+    "version": "Versioon",
+    "date": "Kuupäev",
+    "added": "Lisatud",
+    "changed": "Muudetud",
+    "fixed": "Parandatud",
+    "removed": "Eemaldatud",
+    "stayTuned": "Jälgi meid, et saada teada rohkem uuendusi ja uusi funktsioone!",
+    "v020": {
+      "added": {
+        "subchapters": "Alapeatükkide funktsioon paremaks sisu korraldamiseks",
+        "richText": "Rikastatud tekstiredaktor vormindamise võimalustega",
+        "dragDrop": "Lohistamise ja kukkutamise korraldus peatükkide ja alapeatükkide jaoks"
+      },
+      "changed": {
+        "ui": "Parandatud kasutajaliides redaktori kogemuse jaoks",
+        "performance": "Parandatud jõudlust suuremate dokumentide jaoks"
+      }
+    },
+    "v010": {
+      "added": {
+        "initialRelease": "Wryterio esialgne väljalase",
+        "bookChapter": "Raamatute ja peatükkide haldamine",
+        "darkMode": "Tume ja hele režiim",
+        "textEditor": "Põhiline tekstiredaktor",
+        "authentication": "Kasutajakontod ja autentimine",
+        "languages": "Mitmekeelne tugi"
+      }
+    }
+  },
+  "guide": {
+    "title": "Kasutusjuhend",
+    "subtitle": "Õpi, kuidas kasutada Wryterio funktsioone ja võta maksimumi oma kirjutamiskogemusest.",
+    "introduction": {
+      "title": "Tere tulemast Wryteriosse",
+      "description": "See juhend aitab sul mõista Wryterio põhifunktsioone ja kuidas neid tõhusalt kasutada. Wryterio on loodud olema lihtne ja intuitiivne, võimaldades sul keskenduda oma kirjutamisele ilma häirimisteta. Olenemata sellest, kas töötad romaani, lühiloo või mõne muu kirjutamisprojekti kallal, pakub Wryterio sul vajalikke tööriistu oma töö organiseerimiseks ja produktiivseks hoidmiseks."
+    },
+    "features": {
+      "title": "Funktsioonide juhend",
+      "bookManagement": {
+        "title": "Raamatute haldamine",
+        "description": "Raamatud on sinu kirjutamisprojektide põhikonteinerid. Iga raamat võib sisaldada mitmeid peatükke ja toimib sinu töö organiseerimise ühikuna.",
+        "questions": {
+          "create": {
+            "question": "Kuidas luua uus raamat?",
+            "answer": "Uue raamatu loomiseks klõpsa redaktori lehe ülaosas asuvale nupule 'Uus raamat'. See loob koheselt uue raamatu vaikepealkirja ja esimese peatükiga. Sinu uus raamat ilmub külgriba ja saad kohe kirjutama hakata. Vaikepealkiri on midagi nagu 'Raamatu pealkiri', mida saad kergesti muuta. Saad luua mitmeid raamatuid, et hoida erinevaid projekte eraldi ja organiseerituna."
+          },
+          "edit": {
+            "question": "Kuidas muuta oma raamatu pealkirja?",
+            "answer": "Raamatu pealkirja muutmiseks on kaks viisi. Saad klõpsata otse raamatu pealkirjal redaktori ülanavigatsiooniribal, mis muutub redigeeritavaks tekstiväljaks. Alternatiivina, kui valid raamatu külgribal, ilmub selle pealkiri ülareale, kus saad seda redigeerida. Lihtsalt kirjuta oma uus pealkiri ja see salvestatakse automaatselt kirjutamise ajal. Raamatu pealkirjade selge ja kirjeldava hoidmine aitab sul kiiresti tuvastada erinevaid projekte."
+          },
+          "delete": {
+            "question": "Kuidas kustutada raamatut, mida enam ei vajata?",
+            "answer": "Raamatu kustutamiseks leia see külgribalt ja otsi prügikasti ikooni, mis ilmub, kui hoiad kursorit raamatu pealkirja kohal. Klõpsa sellel ikoonil, et alustada kustutamisprotsessi. Palutakse sul seda tegevust kinnitada, kuna raamatu kustutamine kustutab jäädavalt kõik selle peatükid ja sisu. Enne kustutamist veendu, et ekspordid oma raamatu, kui võiksid sisu hiljem vajada, kuna seda tegevust ei saa tagasi võtta."
+          }
+        }
+      },
+      "chapterManagement": {
+        "title": "Peatükkide haldamine",
+        "description": "Peatükid aitavad sul organiseerida oma raamatut loogilisteks osadeks, muutes sinu kirjutamisprotsessi struktureerituks ja lihtsamaks navigeerimiseks.",
+        "questions": {
+          "create": {
+            "question": "Kuidas lisada oma raamatusse peatükke?",
+            "answer": "Uue peatüki lisamiseks oma raamatusse vali esmalt raamat külgribal. Seejärel klõpsa nuppu 'Lisa peatükk', mis ilmub olemasolevate peatükkide alla. See loob uue peatüki vaikepealkirjaga nagu 'Uus peatükk 1' (number suureneb olemasolevate peatükkide põhjal). Peatükk ilmub sinu raamatu peatükkide nimekirja külgribal, valmis sisu kirjutamiseks."
+          },
+          "subchapters": {
+            "question": "Kuidas luua ja korraldada alapeatükke?",
+            "answer": "Alapeatüki loomiseks leia külgribalt peamine peatükk. Klõpsa selle kõrval asuvat laiendamisnuppu (kolmnurga ikoon), et näha sisu, ja seejärel vajuta nuppu 'Lisa alapeatükk'. Alapeatükid ilmuvad oma põhpeatüki all, luues visuaalse hierarhia. Need on kasulikud suuremate peatükkide jagamiseks väiksemateks osadeks või stseenide korrastamiseks."
+          },
+          "reorder": {
+            "question": "Kuidas muuta oma peatükkide järjestust?",
+            "answer": "Wryterio võimaldab sul peatükke lihtsalt ümber järjestada lohistamise funktsiooni abil. Klõpsa ja hoia ükskõik millist peatükki külgribal, seejärel lohista see uude positsiooni. Lohistamise ajal näed visuaalset indikaatorit, mis näitab, kuhu peatükk paigutatakse, kui vabastad hiire nupu. Saad peatükke üles- ja allapoole liigutada või isegi ühe peatüki teise peale lohistada, et teha sellest alampeatükk. Sama lohistamise funktsioon töötab ka alampeatükkide ümberjärjestamisel nende põhpeatüki sees."
+          },
+          "navigate": {
+            "question": "Mis on parim viis peatükkide vahel liikumiseks?",
+            "answer": "Wryterios liigud peatükkide vahel külgriba abil, kus kõik sinu raamatud ja peatükid on kuvatud puustruktuurina. Klõpsa lihtsalt külgribal soovitud peatükile, et sinna liikuda. Külgriba pakub selge ülevaate kogu raamatu struktuurist, muutes lihtsaks soovitud peatüki leidmise ja valimise. Saad peatükke, mis sisaldavad alampeatükke, laiendada või kokku tõmmata, et paremini korraldada oma raamatu struktuuri ülevaadet."
+          }
+        }
+      },
+      "editor": {
+        "title": "Redaktori funktsioonid",
+        "description": "Redaktor on Wryterio süda, pakkudes puhta, häirimatut keskkonda, kus saad keskenduda oma kirjutamisele, käsil käes olevate abistavate tööriistadega.",
+        "questions": {
+          "wordCount": {
+            "question": "Kuidas töötab sõnade arvu funktsioon?",
+            "answer": "Wryterio jälgib automaatselt sinu sõnade arvu kirjutamise ajal, kuvades seda infot redaktori allosas. See funktsioon aitab sul jälgida oma edenemist ilma manuaalse sõnade lugemise vajaduseta. Saad näha nii praeguse peatüki kogu sõnade arvu kui ka mõnes vaates kogu raamatu sõnade arvu. See on eriti kasulik, kui töötad konkreetse sõnade arvu eesmärgi poole, nagu esitamise nõuete täitmine või järjepidevuse säilitamine peatükkide vahel."
+          },
+          "fullscreen": {
+            "question": "Kuidas kasutada täisekraani režiimi keskendunud kirjutamiseks?",
+            "answer": "Täisekraani režiimi sisenemiseks otsi täisekraani ikooni redaktori tööriistaribal (esindatud laiendavate nooltega). Selle ikooni klõpsamine laiendab redaktori täitma kogu sinu ekraani, peites kõik teised liidese elemendid, sealhulgas külgriba, päis ja jalus. See loob täiesti häirimatut keskkonda, kus saad keskenduda ainult oma kirjutamisele. Täisekraani režiimist väljumiseks vajuta Escape klahvi või klõpsa minimeerimise ikoonil, mis ilmub, kui liigutad kursorit."
+          },
+          "autoSave": {
+            "question": "Kuidas kaitseb automaatne salvestamine minu tööd?",
+            "answer": "Wryterio automaatne salvestamise funktsioon salvestab pidevalt sinu tööd kirjutamise ajal, elimineerides manuaalse salvestamise vajaduse ja kaitses sind sisu kaotamise eest ootamatuste sündmuste tõttu nagu brauseri kokkuvarisemine või voolukatkestus. Märkad väikest indikaatorit, mis näitab, millal sinu töö viimati salvestati. Automaatne salvestamine toimub pärast lühikesi kirjutamise pausisid või kui liigud peatükkide vahel. See tähendab, et saad keskenduda kirjutamisele ilma oma edenemise kaotamise mureta ja saad turvaliselt sulgeda rakenduse, teades, et sinu töö on säilitatud."
+          }
+        }
+      },
+      "dangerMode": {
+        "title": "Ohurežiim",
+        "description": "Ohurežiim on Wryterio ainulaadne produktiivsuse funktsioon, mis on loodud aitama sul ületada kirjaniku blokaadi ja suruda läbi keerulisi kirjutamisseansse, lisades ajasurvet.",
+        "questions": {
+          "activate": {
+            "question": "Kuidas lülitada sisse ohurežiim?",
+            "answer": "Ohurežiimi aktiveerimiseks otsi kolju ikooni redaktori päises. Selle ikooni klõpsamine avab ohurežiimi seadete paneeli, kus saad konfigureerida oma seansi parameetrid. Saad seadistada ajapiiranguid, sõnade arvu eesmärke või valida erinevaid intensiivsuse tasemeid. Kui oled konfigureerinud oma eelistused, klõpsa nuppu 'Alusta ohurežiimi', et alustada ajastatud kirjutamisseanssi. Liides muutub, et näidata, et ohurežiim on aktiivne, sageli visuaalsete vihjete nagu ajastaja taganemine või värvimuutustega, et luua kiirustamise tunnet."
+          },
+          "goals": {
+            "question": "Kuidas seadistada ja kasutada eesmärke ohurežiimis?",
+            "answer": "Ohurežiimi konfigureerimisel saad seadistada kas ajapõhised eesmärgid (kirjuta teatud kestuse jooksul) või sõnade arvu eesmärgid (kirjuta teatud arv sõnu). Ajapõhiste eesmärkide jaoks sisesta minutite arv, mille jooksul soovid pidevalt kirjutada. Sõnade arvu eesmärkide jaoks määra, mitu sõna soovid kirjutada seansi jooksul. Need eesmärgid loovad produktiivset survet, mis võib aidata ületada kirjaniku blokaadi. Süsteem jälgib sinu edenemist eesmärgi poole reaalajas, näitades, kui palju aega on järel või mitu sõna pead veel kirjutama, et jõuda sihtmärgini."
+          },
+          "extremeMode": {
+            "question": "Mis täpselt juhtub ääreme režiimis?",
+            "answer": "Ääreme režiim on kõige intensiivsem ohurežiimi versioon ja seda tuleks kasutada ettevaatlikult. Kui lülitad sisse ääreme režiimi, hakkab ajastaja taganema. Kui peatad kirjutamise rohkem kui lühikeseks pausiks (20 sekundit), kustutatakse sinu praegune peatükk jäädavalt. See loob maksimaalse survet pidevalt kirjutamiseks. Kuigi see kõlab karmilt, leiavad paljud kirjanikud, et see elimineerib edasilükkamise ja sunnib neid suruma läbi vaimseid blokke. Ääreme režiimi tuleks kasutada ainult siis, kui oled tõesti kinni ja vajad dramaatilist tõuket sõnade voolamiseks. Enne ääreme režiimi kasutamist tee alati varukoopia, kui oled mures potentsiaalse sisu kaotamise pärast."
+          }
+        }
+      },
+      "settings": {
+        "title": "Rakenduse seaded",
+        "description": "Wryterio pakub erinevaid kohandamisvõimalusi, et kohandada rakendust sinu eelistustele ja töötamise stiilile.",
+        "questions": {
+          "language": {
+            "question": "Kuidas muuta rakenduse keelt?",
+            "answer": "Wryterio toetab mitmeid keeli, et muuta rakendus kättesaadavaks kasutajatele üle maailma. Keele muutmiseks otsi keele rippmenüüd rakenduse liideses. Selle rippmenüü klõpsamine näitab saadaval olevate keelte nimekirja. Vali oma eelistatud keel nimekirjast ja liides uuendatakse koheselt, et kuvada teksti sinu valitud keeles. Kõik menüüd, nupud ja süsteemi sõnumid tõlgitakse, muutes rakenduse kasutamise sinu emakeeles lihtsamaks."
+          },
+          "theme": {
+            "question": "Kuidas vahetada heleda ja tume režiimi vahel?",
+            "answer": "Wryterio pakub nii heleda kui tume teemat, et sobitada erinevaid töökeskkondi ja isiklikke eelistusi. Teema muutmiseks otsi teema lülitit seadete menüüs, esindatud päikese ja kuu ikoonidega. Selle lüliti klõpsamine vahetab heleda režiimi (ideaalne päevaseks kasutuseks või heledates keskkondades) ja tume režiimi (mis vähendab silmapinget madala valgustuse tingimustes ja võib olla mugavam öiseks kirjutamiseks) vahel. Rakendus mäletab sinu eelistust ja rakendab automaatselt sinu valitud teemat, kui naased."
+          },
+          "password": {
+            "question": "Kuidas muuta oma parooli?",
+            "answer": "Parooli muutmiseks Wryterios liigu profiili lehele, klõpsates oma kasutaja avatari peal ja valides rippmenüüst 'Profiil'. Konto sektsioonis leiad 'Muuda parooli' vormi, kus pead sisestama oma praeguse parooli ja uue parooli kaks korda kinnituseks. Turvalisuse huvides peab sinu uus parool vastama teatud keerukuse nõuetele, nagu suur- ja väiketähti, numbrite ja erimärkide sisaldamine. Pane tähele, et kui registreerusid Google autentimisega, ei näe sa seda parooli muutmise võimalust. Selle asemel pead muutma oma parooli läbi Google konto seadete, kuna Google haldab sinu autentimise andmeid."
+          }
+        }
+      },
+      "premium": {
+        "title": "Premium tellimus",
+        "description": "Wryterio pakub premium tellimust, mis avab täiendavad funktsioonid ja eelised, et parandada sinu kirjutamiskogemust.",
+        "questions": {
+          "benefits": {
+            "question": "Millised eelised on mul Premiumiga?",
+            "answer": "Wryterio Premium tellimus avab mitu võimast funktsiooni, et parandada sinu kirjutamiskogemust. Premium liikmed saavad juurdepääsu täiustatud redigeerimistööriistadele, laiendatud salvestusruumile rohkemate raamatute ja peatükkide jaoks (tasuta pakett on piiratud ühe raamatu ja kolme peatükiga), prioriteetsele klienditoele ja uute funktsioonide varajasele juurdepääsule enne nende avalikustamist üldsusele. Saad kasutada Wryteriot ilma reklaamideta, nautida täiendavaid teema võimalusi oma kirjutamiskeskkonna kohandamiseks ja juurdepääsu eksklusiivsetele kirjutamisšabloonidele, mis on loodud erinevate žanrite ja kirjutamisstiilide jaoks."
+          },
+          "upgrade": {
+            "question": "Kuidas uuendada Premiumiks?",
+            "answer": "Wryterio Premiumiks uuendamiseks klõpsa oma profiili avatari peal ülanurgas ja vali rippmenüüst 'Profiil'. Tellimuse sektsioonis leiad nupu 'Uuenda Premiumiks'. Selle nupu klõpsamine viib sind hinnakirja lehele, kus näed saadaval olevaid tellimuse võimalusi. Vali oma eelistatud pakett (kuu-, aasta- või eluaegne), seejärel järgi Stripe'i toetatud makseprotsessi, mis on turvaline makseteenuse pakkuja. Wryterio aktsepteerib krediitkaarte ja mõnikord muid makseviise, sõltuvalt sinu asukohast. Sinu Premium eelised aktiveeritakse koheselt pärast edukat makset."
+          },
+          "cancel": {
+            "question": "Kuidas tühistada oma Premium tellimust?",
+            "answer": "Kui pead tühistama oma Premium tellimust, mine oma profiili lehele, klõpsates oma kasutaja avatari peal ja valides 'Profiil'. Tellimuse sektsioonis klõpsa nuppu 'Halda tellimust', mis viib sind Stripe'i kliendi portaali. Sealt vali 'Tühista tellimus' ja järgi juhiseid tühistamise kinnitamiseks. Sinu tellimus jääb aktiivseks kuni praeguse arveldusperioodi lõpuni, nii et kaotad kohe juurdepääsu Premium funktsioonidele. Tühistamise eest tasu ei võeta ja saad alati tulevikus uuesti tellida. Kui soovid taastada enne praeguse perioodi lõppu, näed oma profiilis 'Taasta tellimus' võimalust."
+          }
+        }
+      }
+    },
+    "tips": {
+      "title": "Näpunäited paremaks kirjutamiseks",
+      "description": "Siin on mõned näpunäited, mis aitavad sul Wryterio'st maksimumi võtta ja oma kirjutamisprotsessi parandada:",
+      "list": {
+        "regular": "Ehita üles kirjutamisharjumus, kasutades Wryteriot regulaarselt, isegi kui ainult 15-30 minutit päevas. Järjepidev harjutus on võti sinu kirjutamisoskuste parandamiseks ja pikemate projektide edenemiseks. Paljud edukad autorid omistavad oma produktiivsuse mitte maratoni kirjutamisseanssidele, vaid regulaarsetele, järjepidevatele kirjutamisharjumustele, mis kogunevad aja jooksul.",
+        "regularLabel": "Kirjuta regulaarselt:",
+        "backup": "Kuigi Wryterio salvestab automaatselt sinu tööd, on hea harjumus eksportida perioodiliselt oma raamatuid varukoopiana. See pakub täiendavat kaitset sinu kirjutamisele ja võimaldab sul hoida koopiaid erinevatel seadmetel või pilveteenustes täiendava turvalisuse ja rahulolu jaoks.",
+        "backupLabel": "Tee oma tööst varukoopia:",
+        "dangerMode": "Ära karda kasutada ohurežiimi, kui tunned end kinni või motivatsioonita. Ajasurve võib aidata vaigistada sinu sisemist kriitikut ja saada sõnad voolama. Paljud kirjanikud leiavad, et nende parimad ideed tekkivad nende keskendunud, surve all olevate kirjutamisseansside ajal, kui neil pole aega kahelda.",
+        "dangerModeLabel": "Kasuta ohurežiimi:",
+        "organization": "Võta kasutusele Wryterio organiseerimisfunktsioonid, luues selge peatükkide struktuuri enne kirjutamise alustamist. Raamatu teekonna olemasolu võib aidata vältida kirjaniku blokaadi ja aidata sul säilitada järjepidevat narratiivset voolu kogu projekti jooksul. Saad alati kohandada struktuuri, kui sinu projekt areneb.",
+        "organizationLabel": "Organiseeri oma peatükid:"
+      }
+    }
+  },
+  "blog": {
+    "title": "Blogi",
+    "subtitle": "Kirjutamise, tootlikkuse ja isikliku kasvu alased teadmised ja näpunäited",
+    "backToBlog": "Tagasi blogisse"
   }
 }

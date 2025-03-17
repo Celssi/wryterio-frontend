@@ -648,9 +648,13 @@
       "description": "Here are some tips to help you get the most out of Wryterio and improve your writing process:",
       "list": {
         "regular": "Build a writing habit by using Wryterio regularly, even if just for 15-30 minutes each day. Consistent practice is key to improving your writing skills and making progress on longer projects. Many successful authors attribute their productivity not to marathon writing sessions but to regular, consistent writing habits that accumulate over time.",
+        "regularLabel": "Write regularly:",
         "backup": "While Wryterio automatically saves your work, it's still good practice to periodically export your books as a backup. This provides an extra layer of protection for your writing and allows you to keep copies on different devices or cloud storage services for additional security and peace of mind.",
+        "backupLabel": "Back up your work:",
         "dangerMode": "Don't be afraid to use Danger Mode when you're feeling stuck or unmotivated. The time pressure can help silence your inner critic and get words flowing. Many writers find that their best ideas emerge during these focused, pressured writing sessions when they don't have time to second-guess themselves.",
-        "organization": "Take advantage of Wryterio's organizational features by creating a clear chapter structure before diving into writing. Having a roadmap for your book can prevent writer's block and help you maintain a consistent narrative flow throughout your project. You can always adjust the structure as your project evolves."
+        "dangerModeLabel": "Use Danger Mode:",
+        "organization": "Take advantage of Wryterio's organizational features by creating a clear chapter structure before diving into writing. Having a roadmap for your book can prevent writer's block and help you maintain a consistent narrative flow throughout your project. You can always adjust the structure as your project evolves.",
+        "organizationLabel": "Organize your chapters:"
       }
     }
   },

@@ -646,9 +646,13 @@
       "description": "Hier sind einige Tipps, um Ihnen zu helfen, das Beste aus Wryterio herauszuholen und Ihren Schreibprozess zu verbessern:",
       "list": {
         "regular": "Bauen Sie eine Schreibgewohnheit auf, indem Sie Wryterio regelmäßig nutzen, selbst wenn es nur für 15-30 Minuten jeden Tag ist. Konstante Praxis ist entscheidend für die Verbesserung Ihrer Schreibfähigkeiten und den Fortschritt an längeren Projekten. Viele erfolgreiche Autoren führen ihre Produktivität nicht auf Marathon-Schreibsitzungen zurück, sondern auf regelmäßige, konsistente Schreibgewohnheiten, die sich im Laufe der Zeit aufbauen.",
+        "regularLabel": "Regelmäßig schreiben:",
         "backup": "Obwohl Wryterio Ihre Arbeit automatisch speichert, ist es immer eine gute Praxis, Ihre Bücher regelmäßig als Backup zu exportieren. Dies bietet eine zusätzliche Schutzschicht für Ihr Schreiben und ermöglicht es Ihnen, Kopien auf verschiedenen Geräten oder Cloud-Speicherdiensten für zusätzliche Sicherheit und Seelenfrieden zu halten.",
+        "backupLabel": "Sichern Sie Ihre Arbeit:",
         "dangerMode": "Haben Sie keine Angst, den Gefahrenmodus zu nutzen, wenn Sie sich blockiert oder demotiviert fühlen. Der Zeitdruck kann helfen, Ihren inneren Kritiker zum Schweigen zu bringen und die Wörter fließen zu lassen. Viele Schriftsteller finden, dass ihre besten Ideen während dieser fokussierten, unter Druck stehenden Schreibsitzungen aufkommen, wenn sie keine Zeit haben, sich selbst zu hinterfragen.",
-        "organization": "Nutzen Sie die Organisationsfunktionen von Wryterio, indem Sie eine klare Kapitelstruktur erstellen, bevor Sie in das Schreiben eintauchen. Eine Roadmap für Ihr Buch zu haben, kann Schreibblockaden vorbeugen und Ihnen helfen, einen kohärenten Erzählfluss durch Ihr Projekt hindurch aufrechtzuerhalten. Sie können die Struktur immer anpassen, während sich Ihr Projekt entwickelt."
+        "dangerModeLabel": "Nutzen Sie den Gefahrenmodus:",
+        "organization": "Nutzen Sie die Organisationsfunktionen von Wryterio, indem Sie eine klare Kapitelstruktur erstellen, bevor Sie in das Schreiben eintauchen. Eine Roadmap für Ihr Buch zu haben, kann Schreibblockaden vorbeugen und Ihnen helfen, einen kohärenten Erzählfluss durch Ihr Projekt hindurch aufrechtzuerhalten. Sie können die Struktur immer anpassen, während sich Ihr Projekt entwickelt.",
+        "organizationLabel": "Organisieren Sie Ihre Kapitel:"
       }
     }
   },
