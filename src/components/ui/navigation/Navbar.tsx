@@ -1,12 +1,12 @@
+import { LanguageSelector } from '@/components/ui/controls';
+import { ColorModeButton, useColorMode } from '@/components/ui/providers/ColorMode';
 import { useAuth } from '@/contexts/AuthContext';
-import { Box, Button, Flex, Link as ChakraLink } from '@chakra-ui/react';
+import { useLocalization } from '@/hooks/useLocalization';
+import { Box, Button, Link as ChakraLink, Flex } from '@chakra-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ReactNode, useState } from 'react';
 import { FiMenu, FiX } from 'react-icons/fi';
-import { useLocalization } from '@/hooks/useLocalization';
-import { LanguageSelector } from '@/components/ui/controls';
-import { ColorModeButton, useColorMode } from '@/components/ui/providers/ColorMode';
 
 const NavLink = ({
   href,
@@ -27,13 +27,10 @@ const NavLink = ({
       as={Link}
       href={href}
       onClick={onClick}
-      color={isActive 
-        ? isDark ? 'cyan.400' : 'cyan.600'
-        : isDark ? 'whiteAlpha.900' : 'gray.700'
-      }
+      color={isActive ? (isDark ? 'cyan.400' : 'cyan.600') : isDark ? 'whiteAlpha.900' : 'gray.700'}
       _hover={{
         color: isDark ? 'cyan.400' : 'cyan.600',
-        bg: isDark ? 'whiteAlpha.200' : 'gray.100'
+        bg: isDark ? 'whiteAlpha.200' : 'gray.100',
       }}
       fontWeight={isActive ? 'bold' : 'normal'}
       fontSize="sm"
@@ -66,9 +63,9 @@ export const Navbar = () => {
   }
 
   const navItems = [
+    { href: '/', label: t('nav.home') },
     { href: '/guide', label: t('nav.guide') },
     { href: '/about', label: t('nav.about') },
-    { href: '/', label: t('nav.home') },
     { href: '/blog', label: t('nav.blog') },
     ...(user
       ? [
