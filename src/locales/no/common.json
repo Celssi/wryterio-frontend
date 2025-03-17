@@ -20,7 +20,8 @@
     "main": "Hovedmeny",
     "account": "Konto",
     "legal": "Juridisk",
-    "guide": "Brukerveiledning"
+    "guide": "Brukerveiledning",
+    "toggleMenu": "Bytt meny"
   },
   "languages": {
     "en": "Engelsk",

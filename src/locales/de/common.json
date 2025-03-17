@@ -20,7 +20,8 @@
     "main": "Hauptmenü",
     "account": "Konto",
     "legal": "Rechtliches",
-    "guide": "Benutzerhandbuch"
+    "guide": "Benutzerhandbuch",
+    "toggleMenu": "Menü umschalten"
   },
   "languages": {
     "en": "Englisch",

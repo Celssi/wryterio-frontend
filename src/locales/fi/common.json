@@ -25,7 +25,8 @@
     "main": "Päävalikko",
     "account": "Käyttäjätili",
     "legal": "Lakitiedot",
-    "guide": "Käyttöopas"
+    "guide": "Käyttöopas",
+    "toggleMenu": "Vaihda valikko"
   },
   "languages": {
     "en": "Englanti",

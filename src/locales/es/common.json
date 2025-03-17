@@ -13,14 +13,15 @@
     "privacyPolicy": "Política de privacidad",
     "cookiePolicy": "Política de cookies",
     "cookieSettings": "Configuración de cookies",
-    "login": "Log In",
-    "register": "Register",
+    "login": "Iniciar sesión",
+    "register": "Registrarse",
     "logout": "Cerrar sesión",
-    "changelog": "Changelog",
-    "main": "Main",
-    "account": "Account",
+    "changelog": "Registro de cambios",
+    "main": "Principal",
+    "account": "Cuenta",
     "legal": "Legal",
-    "guide": "Guía de Usuario"
+    "guide": "Guía de usuario",
+    "toggleMenu": "Alternar menú"
   },
   "languages": {
     "en": "Inglés",

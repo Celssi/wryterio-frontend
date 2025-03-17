@@ -16,11 +16,12 @@
     "login": "Logi sisse",
     "register": "Registreeru",
     "logout": "Logi välja",
-    "changelog": "Muudatused",
-    "main": "Peamine",
+    "changelog": "Muudatuste logi",
+    "main": "Peamenüü",
     "account": "Konto",
-    "legal": "Õiguslik",
-    "guide": "Kasutusjuhend"
+    "legal": "Juriidiline",
+    "guide": "Kasutusjuhend",
+    "toggleMenu": "Lülita menüü"
   },
   "languages": {
     "en": "Inglise",

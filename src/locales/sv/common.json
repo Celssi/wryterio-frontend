@@ -5,7 +5,7 @@
   },
   "nav": {
     "home": "Hem",
-    "editor": "Editor",
+    "editor": "Redigerare",
     "about": "Om oss",
     "profile": "Profil",
     "pricing": "Priser",
@@ -13,14 +13,15 @@
     "privacyPolicy": "Integritetspolicy",
     "cookiePolicy": "Cookie-policy",
     "cookieSettings": "Cookie-inställningar",
-    "login": "Log In",
-    "register": "Register",
+    "login": "Logga in",
+    "register": "Registrera",
     "logout": "Logga ut",
-    "changelog": "Changelog",
-    "main": "Main",
-    "account": "Account",
-    "legal": "Legal",
-    "guide": "Användarhandbok"
+    "changelog": "Ändringslogg",
+    "main": "Huvudmeny",
+    "account": "Konto",
+    "legal": "Juridisk",
+    "guide": "Användarguide",
+    "toggleMenu": "Växla meny"
   },
   "languages": {
     "en": "Engelska",

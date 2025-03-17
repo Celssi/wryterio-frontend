@@ -20,7 +20,8 @@
     "main": "Main",
     "account": "Account",
     "legal": "Legal",
-    "guide": "User Guide"
+    "guide": "User Guide",
+    "toggleMenu": "Toggle menu"
   },
   "languages": {
     "en": "English",

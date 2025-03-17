@@ -20,7 +20,8 @@
     "account": "Account",
     "legal": "Legal",
     "guide": "Guida Utente",
-    "blog": "Blog"
+    "blog": "Blog",
+    "toggleMenu": "Attiva/disattiva menu"
   },
   "languages": {
     "en": "Inglese",

@@ -2,6 +2,7 @@
 
 import { CookieConsentRef } from '@/components/CookieConsent';
 import { Footer } from '@/components/layout';
+import { Navbar } from '@/components/ui/navigation/Navbar';
 import { PricingDialogManager } from '@/components/ui/feedback';
 import { WithChildren } from '@/models/common';
 import dynamic from 'next/dynamic';
@@ -43,7 +44,8 @@ export default function ClientLayout({ children }: WithChildren) {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <main className="flex-grow flex flex-col">{children}</main>
+      <Navbar />
+      <main className="flex-grow flex flex-col mt-16">{children}</main>
       <Footer onOpenCookieSettings={handleOpenCookieSettings} />
       <CookieConsent
         ref={cookieConsentRef}
