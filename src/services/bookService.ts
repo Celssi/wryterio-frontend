@@ -173,16 +173,6 @@ export class BookService {
   }
 
   /**
-   * Update book title
-   */
-  updateBookTitle(book: Book, title: string): Book {
-    return {
-      ...book,
-      title,
-    };
-  }
-
-  /**
    * Reorder chapters in a book
    */
   reorderChapters(book: Book, reorderedChapterIds: string[]): Book {

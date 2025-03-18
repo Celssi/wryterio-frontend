@@ -9,6 +9,7 @@ export * from './controls';
 export * from './feedback';
 export * from './navigation';
 export * from './providers';
+export * from './dialog';
 
 // New base components for reuse
 export * from './base';
