@@ -84,6 +84,7 @@
     "noBookSelected": "Aucun livre sélectionné",
     "addChapter": "Ajouter un chapitre",
     "bookDetails": "Détails du livre",
+    "bookMetadata": "Métadonnées du livre",
     "bookWordCount": "Nombre de mots actuel",
     "complete": "complet",
     "words": "mots",
@@ -436,7 +437,8 @@
       "messageProfile": "Passez à notre plan Premium pour profiter de livres et chapitres illimités.",
       "maybeLater": "Peut-être plus tard",
       "upgradeNow": "Mettre à niveau maintenant",
-      "loading": "Chargement..."
+      "loading": "Chargement...",
+      "close": "Fermer"
     },
     "plans": {
       "free": {

@@ -1,4 +1,4 @@
-import { useColorMode } from '@/components/ui/providers/ColorMode';
+import { useColorModeHelpers } from '@/components/editor/hooks/useColorModeHelpers';
 import { Box, Button } from '@chakra-ui/react';
 import { Minimize2 } from 'lucide-react';
 
@@ -11,8 +11,7 @@ interface EditorControlsProps {
 }
 
 export const EditorControls = ({ isFullscreen, onToggleFullscreen }: EditorControlsProps) => {
-  const { colorMode } = useColorMode();
-  const isDark = colorMode === 'dark';
+  const { isDark } = useColorModeHelpers();
 
   // If not in fullscreen mode, return null
   if (!isFullscreen) return null;

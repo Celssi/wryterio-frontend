@@ -38,8 +38,16 @@ export const ConfirmationDialog = ({
   const defaultConfirmText = t('editor.dialogs.confirm');
   const isDark = colorMode === 'dark';
 
-  const headerBg = isDark ? 'red.900' : 'red.50';
-  const headerColor = isDark ? 'white' : 'red.700';
+  // Set colors based on whether this is a destructive action
+  const headerBg = isDestructive 
+    ? (isDark ? 'red.900' : 'red.50') 
+    : (isDark ? 'gray.800' : 'gray.50');
+    
+  const headerColor = isDestructive
+    ? (isDark ? 'white' : 'red.700')
+    : (isDark ? 'white' : 'gray.800');
+
+  const iconBg = isDestructive ? 'red.500' : 'blue.500';
 
   const handleConfirm = () => {
     onConfirm();
@@ -50,9 +58,10 @@ export const ConfirmationDialog = ({
     <DialogWrapper isOpen={isOpen} onClose={onClose}>
       <DialogHeader 
         title={title} 
-        icon={AlertTriangle}
+        icon={isDestructive ? Trash2 : AlertTriangle}
         bg={headerBg}
         color={headerColor}
+        iconBg={iconBg}
         cancelRef={cancelRef}
         closeButtonLabel={t('editor.dialogs.cancel')}
         onClose={onClose}

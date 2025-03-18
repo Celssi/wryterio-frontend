@@ -29,6 +29,38 @@ interface ErrorWithCode {
   message?: string;
 }
 
+// Map Firebase auth error codes to user-friendly messages and categories
+const FIREBASE_AUTH_ERROR_MAP: Record<string, { message: string; category: ErrorCategory }> = {
+  'auth/user-not-found': {
+    message: 'Invalid email or password. Please try again.',
+    category: ErrorCategory.AUTHENTICATION,
+  },
+  'auth/wrong-password': {
+    message: 'Invalid email or password. Please try again.',
+    category: ErrorCategory.AUTHENTICATION,
+  },
+  'auth/email-already-in-use': {
+    message: 'This email is already in use. Please use a different email or sign in.',
+    category: ErrorCategory.AUTHENTICATION,
+  },
+  'auth/weak-password': {
+    message: 'Password is too weak. Please use a stronger password.',
+    category: ErrorCategory.VALIDATION,
+  },
+  'auth/invalid-email': {
+    message: 'The email address is not valid.',
+    category: ErrorCategory.VALIDATION,
+  },
+  'auth/network-request-failed': {
+    message: 'Network error. Please check your connection and try again.',
+    category: ErrorCategory.NETWORK,
+  },
+  'auth/too-many-requests': {
+    message: 'Too many unsuccessful attempts. Please try again later.',
+    category: ErrorCategory.AUTHENTICATION,
+  },
+};
+
 /**
  * Service for centralized error handling
  */
@@ -52,36 +84,16 @@ export class ErrorService {
   formatAuthError(error: ErrorWithCode | unknown): ErrorDetails {
     const errorWithCode = error as ErrorWithCode;
     const code = errorWithCode?.code || 'unknown';
+    
+    // Default values
     let message = 'Authentication failed. Please try again.';
     let category = ErrorCategory.AUTHENTICATION;
 
-    // Map common Firebase auth error codes to user-friendly messages
-    switch (code) {
-      case 'auth/user-not-found':
-      case 'auth/wrong-password':
-        message = 'Invalid email or password. Please try again.';
-        break;
-      case 'auth/email-already-in-use':
-        message = 'This email is already in use. Please use a different email or sign in.';
-        break;
-      case 'auth/weak-password':
-        message = 'Password is too weak. Please use a stronger password.';
-        category = ErrorCategory.VALIDATION;
-        break;
-      case 'auth/invalid-email':
-        message = 'The email address is not valid.';
-        category = ErrorCategory.VALIDATION;
-        break;
-      case 'auth/network-request-failed':
-        message = 'Network error. Please check your connection and try again.';
-        category = ErrorCategory.NETWORK;
-        break;
-      case 'auth/too-many-requests':
-        message = 'Too many unsuccessful attempts. Please try again later.';
-        break;
-      default:
-        // Keep default message for unknown codes
-        break;
+    // Check if we have a mapped error for this code
+    const mappedError = FIREBASE_AUTH_ERROR_MAP[code];
+    if (mappedError) {
+      message = mappedError.message;
+      category = mappedError.category;
     }
 
     return {

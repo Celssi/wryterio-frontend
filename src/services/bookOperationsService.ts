@@ -3,15 +3,7 @@ import { auth } from '@/services/firebase';
 import { bookStore } from '@/stores/bookStore';
 
 import { dialogService, subscriptionService } from './index';
-import { toastService } from './toastService';
-
-/**
- * Type definition for translation function
- */
-export type TranslationFunction = {
-  (key: string, params?: object): string;
-  raw: (key: string) => { title: string; message: string };
-};
+import { toastService, TranslationFunction } from './toastService';
 
 /**
  * Service for handling book operations with UI-level logic
@@ -24,8 +16,7 @@ export class BookOperationsService {
    * @param t Translation function
    */
   private showToastNotification(translationKey: string, t: TranslationFunction): void {
-    const toastData = t.raw(translationKey) as { title: string; message: string };
-    toastService.success(toastData.title, toastData.message);
+    toastService.showTranslatedToast(translationKey, t);
   }
 
   /**

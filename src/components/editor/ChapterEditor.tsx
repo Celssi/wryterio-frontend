@@ -1,7 +1,8 @@
 'use client';
 
 import { TiptapEditor } from '@/components';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useColorModeHelpers } from '@/components/editor/hooks';
+import { WordCountDisplay } from '@/components/editor/ui';
 import { useLocalization } from '@/hooks/useLocalization';
 import { useBookStore } from '@/stores';
 import { countTotalWords, countWords } from '@/utils/textUtils';
@@ -9,7 +10,6 @@ import { Box, BoxProps, Flex } from '@chakra-ui/react';
 import { observer } from 'mobx-react';
 
 import { useDangerMode } from './hooks/useDangerMode';
-import WordCountIndicator from './WordCountIndicator';
 
 interface ChapterEditorProps extends BoxProps {
   chapterId: string;
@@ -28,9 +28,7 @@ export const ChapterEditor = observer(
     onContentChange,
     ...props
   }: ChapterEditorProps) => {
-    const { colors, elementStyles } = useThemeValues();
-    const { colorMode } = useColorMode();
-    const isDark = colorMode === 'dark';
+    const { colors, elementStyles, isDark } = useColorModeHelpers();
     const { t } = useLocalization();
     const bookStore = useBookStore();
 
@@ -89,10 +87,13 @@ export const ChapterEditor = observer(
           pb={10}
           px={4}
         >
-          {/* Word count indicator */}
+          {/* Word count indicator - using our reusable component */}
           {targetWordCount && (
             <Flex justifyContent="center" mb={4}>
-              <WordCountIndicator currentWordCount={wordCount} targetWordCount={targetWordCount} />
+              <WordCountDisplay 
+                currentWordCount={wordCount} 
+                targetWordCount={targetWordCount} 
+              />
             </Flex>
           )}
 

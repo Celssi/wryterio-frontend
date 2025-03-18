@@ -1,12 +1,12 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useColorModeHelpers } from '@/components/editor/hooks';
+import { IconButton, WordCountDisplay } from '@/components/editor/ui';
 import { useLocalization } from '@/hooks/useLocalization';
 import { Book } from '@/models';
 import { countBookWords } from '@/utils/textUtils';
-import { Box, BoxProps, Button, Flex, Input, Text } from '@chakra-ui/react';
+import { Box, BoxProps, Flex, Input } from '@chakra-ui/react';
 import { BookOpen, FileQuestion, Skull, User } from 'lucide-react';
-import Link from 'next/link';
 
 interface BookHeaderProps extends BoxProps {
   bookTitle: string;
@@ -25,9 +25,7 @@ export const BookHeader = ({
   ...props
 }: BookHeaderProps) => {
   const { t } = useLocalization();
-  const { colors } = useThemeValues();
-  const { colorMode } = useColorMode();
-  const isDark = colorMode === 'dark';
+  const { colors } = useColorModeHelpers();
 
   return (
     <Box position="relative" width="100%" {...props}>
@@ -72,155 +70,44 @@ export const BookHeader = ({
             ml={{ base: 2, md: 0 }}
           />
 
-          {/* Word count display */}
+          {/* Word count display - now using our reusable component */}
           {book && (
-            <Flex
-              direction="column"
-              fontSize="sm"
-              color={colors.mutedTextColor}
+            <WordCountDisplay
+              currentWordCount={countBookWords(book.chapters)}
+              targetWordCount={book.targetWordCount}
               ml="auto"
               mr={4}
               display={{ base: 'none', md: 'flex' }}
-              alignItems="flex-end"
               minW="150px"
               pl={4}
-            >
-              <Flex alignItems="center" justifyContent="flex-end" width="100%">
-                <Text fontWeight="medium" whiteSpace="nowrap">
-                  {countBookWords(book.chapters).toLocaleString()}
-                  {book.targetWordCount && (
-                    <Text as="span">
-                      {' '}
-                      / {parseInt(book.targetWordCount, 10).toLocaleString()}{' '}
-                      {t('editor.words') || 'words'}
-                    </Text>
-                  )}
-                </Text>
-              </Flex>
-
-              {/* Completion percentage - repositioned */}
-              {book.targetWordCount && (
-                <Box
-                  fontSize="xs"
-                  mt={1}
-                  bg={(() => {
-                    const completion =
-                      countBookWords(book.chapters) / parseInt(book.targetWordCount, 10);
-                    if (completion >= 0.9 && completion <= 1.1) {
-                      // Good progress - within 10%
-                      return isDark ? 'green.800' : 'green.100';
-                    } else if (completion >= 0.8 && completion < 0.9) {
-                      // Under target - 10-20% below
-                      return isDark ? 'yellow.800' : 'yellow.100';
-                    } else if (completion > 1.1 && completion <= 1.2) {
-                      // Over target - 10-20% above
-                      return isDark ? 'blue.800' : 'blue.100';
-                    } else if (completion < 0.8) {
-                      // Far under target - more than 20% below
-                      return isDark ? 'red.800' : 'red.100';
-                    } else if (completion > 1.2) {
-                      // Far over target - more than 20% above
-                      return isDark ? 'purple.800' : 'purple.100';
-                    }
-                    return isDark ? 'rgba(0, 0, 0, 0.2)' : 'rgba(0, 0, 0, 0.05)';
-                  })()}
-                  color={(() => {
-                    const completion =
-                      countBookWords(book.chapters) / parseInt(book.targetWordCount, 10);
-                    if (completion >= 0.9 && completion <= 1.1) {
-                      return isDark ? 'green.200' : 'green.800';
-                    } else if (completion >= 0.8 && completion < 0.9) {
-                      return isDark ? 'yellow.200' : 'yellow.800';
-                    } else if (completion > 1.1 && completion <= 1.2) {
-                      return isDark ? 'blue.200' : 'blue.800';
-                    } else if (completion < 0.8) {
-                      return isDark ? 'red.200' : 'red.800';
-                    } else if (completion > 1.2) {
-                      return isDark ? 'purple.200' : 'purple.800';
-                    }
-                    return colors.mutedTextColor;
-                  })()}
-                  px={2}
-                  py={0.5}
-                  borderRadius="full"
-                  alignSelf="flex-end"
-                  whiteSpace="nowrap"
-                >
-                  {Math.round(
-                    (countBookWords(book.chapters) / parseInt(book.targetWordCount, 10)) * 100
-                  )}
-                  % {t('editor.complete') || 'complete'}
-                </Box>
-              )}
-            </Flex>
+            />
           )}
         </Flex>
 
-        {/* Profile button */}
-        <Link href="/profile" passHref>
-          <Button
-            display="flex"
-            alignItems="center"
-            p={2}
-            mr={2}
-            fontSize="sm"
-            borderRadius="full"
-            bg="transparent"
-            border="1px"
-            borderColor="gray.300"
-            variant="ghost"
-            _hover={{
-              bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
-            }}
-            data-testid="profile-button"
-          >
-            <User size={16} />
-          </Button>
-        </Link>
+        {/* Profile button - using the IconButton component */}
+        <IconButton 
+          icon={User} 
+          href="/profile" 
+          aria-label="Profile"
+          data-testid="profile-button"
+        />
 
-        {/* Guide button */}
-        <Link href="/guide" passHref>
-          <Button
-            display="flex"
-            alignItems="center"
-            p={2}
-            mr={2}
-            fontSize="sm"
-            borderRadius="full"
-            bg="transparent"
-            border="1px"
-            borderColor="gray.300"
-            variant="ghost"
-            _hover={{
-              bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
-            }}
-            data-testid="guide-button"
-          >
-            <FileQuestion size={16} />
-          </Button>
-        </Link>
+        {/* Guide button - using the IconButton component */}
+        <IconButton 
+          icon={FileQuestion} 
+          href="/guide" 
+          aria-label="Guide"
+          data-testid="guide-button"
+        />
 
-        {/* Danger mode button */}
-        <Button
-          display="flex"
-          alignItems="center"
-          p={2}
-          mr={2}
-          fontSize="sm"
-          borderRadius="full"
-          bg={isDangerMode ? 'red.500' : 'transparent'}
-          border="1px"
-          borderColor={isDangerMode ? 'red.500' : 'gray.300'}
-          variant="ghost"
-          _hover={{
-            bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
-          }}
+        {/* Danger mode button - using the IconButton component */}
+        <IconButton 
+          icon={Skull} 
+          isActive={isDangerMode}
+          label={isDangerMode ? 'Danger Mode Active' : undefined}
           onClick={onToggleDangerMode}
           data-testid="danger-mode-button"
-        >
-          <Skull size={16} style={{ marginRight: isDangerMode ? 8 : 0 }} />
-          {isDangerMode && 'Danger Mode Active'}
-        </Button>
+        />
       </Flex>
       <Box
         position="absolute"

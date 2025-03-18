@@ -1,69 +1,32 @@
-import { useLocalization } from '@/hooks/useLocalization';
-import { textService } from '@/services';
-import { Box, Flex, Text } from '@chakra-ui/react';
+import { WordCountDisplay } from '@/components/editor/ui';
+import { Box, BoxProps } from '@chakra-ui/react';
 
-interface WordCountIndicatorProps {
+interface WordCountIndicatorProps extends BoxProps {
   currentWordCount: number;
-  targetWordCount: number | string;
-  includesSubchapters?: boolean;
+  targetWordCount?: string | number;
 }
 
-/**
- * A component that displays the current word count compared to the target word count
- * with color-coded status:
- * - Green: within 10% of target
- * - Yellow: 10-20% over/under target
- * - Red: more than 20% over/under target
- */
-export const WordCountIndicator = ({
+const WordCountIndicator = ({
   currentWordCount,
   targetWordCount,
+  ...props
 }: WordCountIndicatorProps) => {
-  const { t } = useLocalization();
-
-  // Skip rendering if no target is set
-  if (!targetWordCount) return null;
-
-  // Convert target to number in case it's a string
-  const targetCount =
-    typeof targetWordCount === 'string' ? parseInt(targetWordCount, 10) : targetWordCount;
-
-  // Skip if target is not a valid number
-  if (isNaN(targetCount) || targetCount <= 0) return null;
-
-  // Get status color using the TextService - this returns a Chakra color string
-  const statusColor = textService.getWordCountStatusColor(currentWordCount, targetWordCount);
-
-  // Get status message using the TextService
-  const statusMessage = textService.getWordCountStatusMessage(
-    currentWordCount,
-    targetWordCount,
-    t as any // Using the type that textService expects
-  );
-
   return (
     <Box
-      display="inline-flex"
-      alignItems="center"
-      px={3}
-      py={1}
+      p={2}
       borderRadius="md"
-      bg={`${statusColor}20`} // 20% opacity of the status color
-      border="1px solid"
-      borderColor={`${statusColor}40`} // 40% opacity for border
-      title={statusMessage}
-      _hover={{ opacity: 0.9 }}
-      transition="opacity 0.2s"
-      cursor="help"
+      bg="rgba(0, 0, 0, 0.1)"
+      backdropFilter="blur(5px)"
+      boxShadow="md"
+      {...props}
     >
-      <Flex direction="column" alignItems="center">
-        <Text fontSize="sm" fontWeight="medium" color={statusColor}>
-          {currentWordCount}/{targetCount}
-        </Text>
-      </Flex>
+      <WordCountDisplay 
+        currentWordCount={currentWordCount} 
+        targetWordCount={targetWordCount} 
+        showPercentage={true}
+      />
     </Box>
   );
 };
 
-// Add default export
 export default WordCountIndicator;

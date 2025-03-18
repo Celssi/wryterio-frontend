@@ -1,10 +1,11 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useColorModeHelpers } from '@/components/editor/hooks';
+import { IconButton } from '@/components/editor/ui';
 import { useLocalization } from '@/hooks/useLocalization';
 import { Chapter } from '@/models';
 import { countWords, getStatusHexColor } from '@/utils/textUtils';
-import { Box, Button as ChakraButton, Flex, Text } from '@chakra-ui/react';
+import { Box, Flex, Text } from '@chakra-ui/react';
 import { Book, FileText, Maximize2, Minimize2, Settings, X } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { MouseEvent as ReactMouseEvent, useState } from 'react';
@@ -36,9 +37,7 @@ export const EditorTabs = observer(
     onShowBookMetadata,
     isBookMetadataVisible = false,
   }: EditorTabsProps) => {
-    const { colors } = useThemeValues();
-    const { colorMode } = useColorMode();
-    const isDark = colorMode === 'dark';
+    const { colors, isDark } = useColorModeHelpers();
     const [localShowEditBar, setLocalShowEditBar] = useState(false);
     const { t } = useLocalization();
 
@@ -66,6 +65,12 @@ export const EditorTabs = observer(
         !!chapter.content
       );
     };
+
+    // Tab colors
+    const activeTextColor = isDark ? 'teal.200' : 'teal.600';
+    const inactiveTextColor = colors.textColor;
+    const activeTabBg = isDark ? 'rgba(45, 212, 191, 0.1)' : 'rgba(45, 212, 191, 0.08)';
+    const hoverTabBg = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)';
 
     return (
       <Box>
@@ -99,49 +104,36 @@ export const EditorTabs = observer(
                 px={4}
                 cursor="pointer"
                 onClick={onShowBookMetadata}
-                fontWeight="medium"
-                fontSize="sm"
-                color={
-                  isBookMetadataVisible
-                    ? isDark
-                      ? 'teal.200'
-                      : 'teal.600'
-                    : colors.textColor
-                }
-                borderBottomWidth="2px"
-                borderBottomColor={
-                  isBookMetadataVisible
-                    ? isDark
-                      ? 'teal.200'
-                      : 'teal.500'
-                    : 'transparent'
-                }
-                bg={
-                  isBookMetadataVisible
-                    ? isDark
-                      ? 'rgba(45, 212, 191, 0.1)'
-                      : 'rgba(45, 212, 191, 0.08)'
-                    : 'transparent'
-                }
-                transition="all 0.2s"
-                _hover={{
-                  color: isDark ? 'teal.200' : 'teal.600',
-                }}
-                role="tab"
-                aria-selected={isBookMetadataVisible}
+                fontWeight={isBookMetadataVisible ? 'medium' : 'normal'}
+                color={isBookMetadataVisible ? activeTextColor : inactiveTextColor}
+                bg={isBookMetadataVisible ? activeTabBg : 'transparent'}
+                _hover={{ bg: isBookMetadataVisible ? activeTabBg : hoverTabBg }}
+                borderTopLeftRadius="md"
+                borderBottomLeftRadius={isBookMetadataVisible ? 0 : 'md'}
+                transition="all 0.15s ease"
+                borderRight="1px"
+                borderRightColor={colors.borderColor}
               >
-                <Book size={14} color={isDark ? 'rgb(153, 246, 228)' : 'rgb(13, 148, 136)'} />
+                <Book
+                  size={14}
+                  color={isBookMetadataVisible ? activeTextColor : inactiveTextColor}
+                  style={{ marginRight: 8 }}
+                />
                 <Text
-                  overflow="hidden"
+                  fontSize="sm"
+                  display={{ base: 'none', md: 'block' }}
                   textOverflow="ellipsis"
-                  ml={2}
+                  overflow="hidden"
                   whiteSpace="nowrap"
+                  maxW="180px"
+                  transition="all 0.15s ease"
                 >
-                  {t('editor.bookDetails') || 'Book Details'}
+                  {t('editor.bookMetadata')}
                 </Text>
               </Flex>
             )}
 
+            {/* Chapter Tabs */}
             {openChapters.map(chapter => (
               <Flex
                 key={chapter.id}
@@ -151,106 +143,80 @@ export const EditorTabs = observer(
                 px={4}
                 cursor="pointer"
                 onClick={() => onTabChange(chapter.id)}
-                fontWeight="medium"
-                fontSize="sm"
-                color={
-                  currentChapter?.id === chapter.id && !isBookMetadataVisible
-                    ? isDark
-                      ? 'teal.200'
-                      : 'teal.600'
-                    : colors.textColor
-                }
-                borderBottomWidth="2px"
-                borderBottomColor={
-                  currentChapter?.id === chapter.id && !isBookMetadataVisible
-                    ? isDark
-                      ? 'teal.200'
-                      : 'teal.500'
-                    : 'transparent'
-                }
+                fontWeight={currentChapter?.id === chapter.id ? 'medium' : 'normal'}
+                color={currentChapter?.id === chapter.id ? activeTextColor : inactiveTextColor}
                 bg={
                   currentChapter?.id === chapter.id && !isBookMetadataVisible
-                    ? isDark
-                      ? 'rgba(45, 212, 191, 0.1)'
-                      : 'rgba(45, 212, 191, 0.08)'
+                    ? activeTabBg
                     : 'transparent'
                 }
-                transition="all 0.2s"
                 _hover={{
-                  color: isDark ? 'teal.200' : 'teal.600',
+                  bg:
+                    currentChapter?.id === chapter.id && !isBookMetadataVisible
+                      ? activeTabBg
+                      : hoverTabBg,
                 }}
-                role="tab"
-                aria-selected={currentChapter?.id === chapter.id && !isBookMetadataVisible}
+                borderTopRadius="md"
+                borderBottomRadius={
+                  currentChapter?.id === chapter.id && !isBookMetadataVisible ? 0 : 'md'
+                }
+                transition="all 0.15s ease"
+                ml={1}
+                position="relative"
               >
-                <FileText size={14} color={getChapterIconColor(chapter)} />
+                <FileText
+                  size={14}
+                  color={getChapterIconColor(chapter)}
+                  style={{ marginRight: 8 }}
+                />
                 <Text
-                  maxW={currentChapter?.id === chapter.id ? 'auto' : '160px'}
-                  overflow="hidden"
+                  fontSize="sm"
+                  display={{ base: 'none', md: 'block' }}
                   textOverflow="ellipsis"
-                  ml={2}
+                  overflow="hidden"
                   whiteSpace="nowrap"
+                  maxW="180px"
+                  transition="all 0.15s ease"
                 >
                   {chapter.title}
                 </Text>
-                <ChakraButton
-                  aria-label="Close tab"
-                  size="xs"
-                  variant="ghost"
-                  ml={1}
-                  onClick={e => onCloseTab(e as unknown as ReactMouseEvent, chapter.id)}
-                  borderRadius="full"
-                  minW="auto"
+
+                {/* Close button */}
+                <Box
+                  as="span"
+                  onClick={e => onCloseTab(e, chapter.id)}
+                  ml={{ base: 2, md: 3 }}
                   p={1}
-                  _hover={{
-                    bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
-                  }}
+                  opacity={0.7}
+                  _hover={{ opacity: 1 }}
+                  lineHeight={1}
+                  borderRadius="full"
                 >
                   <X size={14} />
-                </ChakraButton>
+                </Box>
               </Flex>
             ))}
           </Flex>
 
-          {(currentChapter || isBookMetadataVisible) && (
-            <Flex>
-              <ChakraButton
-                aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-                size="sm"
-                variant="ghost"
-                mr={2}
-                alignSelf="center"
+          {/* Tab Controls */}
+          <Flex align="center" mr={2}>
+            {/* Settings button */}
+            <IconButton
+              icon={Settings}
+              aria-label="Settings"
+              isActive={isEditBarVisible}
+              onClick={toggleEditBar}
+            />
+
+            {/* Fullscreen toggle */}
+            {onFullscreenToggle && (
+              <IconButton
+                icon={isFullscreen ? Minimize2 : Maximize2}
+                aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
                 onClick={onFullscreenToggle}
-                borderRadius="full"
-                p={2}
-                _hover={{
-                  bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
-                }}
-                title={
-                  isFullscreen
-                    ? t('editor.tooltips.exitFullscreen')
-                    : t('editor.tooltips.fullscreen')
-                }
-              >
-                {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
-              </ChakraButton>
-              <ChakraButton
-                aria-label="Chapter settings"
-                size="sm"
-                variant="ghost"
-                mr={2}
-                alignSelf="center"
-                onClick={e => toggleEditBar(e as unknown as ReactMouseEvent)}
-                borderRadius="full"
-                p={2}
-                _hover={{
-                  bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
-                }}
-                title={t('editor.tooltips.settings')}
-              >
-                <Settings size={16} />
-              </ChakraButton>
-            </Flex>
-          )}
+              />
+            )}
+          </Flex>
         </Flex>
       </Box>
     );

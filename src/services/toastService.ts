@@ -47,9 +47,29 @@ export class ToastService {
   error(title: string, message: string) {
     this.showToast(title, message, 'error');
   }
+
+  /**
+   * Show a toast notification using a translation key
+   *
+   * @param translationKey The key for the toast message in translations
+   * @param t Translation function
+   * @param type The toast type (success, error, info)
+   */
+  showTranslatedToast(translationKey: string, t: TranslationFunction, type: ToastType = 'success'): void {
+    const toastData = t.raw(translationKey) as { title: string; message: string };
+    this.showToast(toastData.title, toastData.message, type);
+  }
 }
 
 export type ToastType = 'success' | 'error' | 'info';
+
+/**
+ * Type definition for translation function
+ */
+export type TranslationFunction = {
+  (key: string, params?: object): string;
+  raw: (key: string) => { title: string; message: string };
+};
 
 // Export a singleton instance
 export const toastService = new ToastService();

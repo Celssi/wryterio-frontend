@@ -372,6 +372,19 @@ export class BookStore implements IBookStore {
   }
 
   /**
+   * Helper method to update the current book and save it to storage
+   * @param updatedBook The updated book to save
+   */
+  private async updateAndSaveBook(updatedBook: Book): Promise<void> {
+    runInAction(() => {
+      this.updateBookInState(updatedBook);
+      this.currentBook = updatedBook;
+    });
+
+    await this.saveToStorage();
+  }
+
+  /**
    * Reorder chapters
    */
   async reorderChapters(reorderedChapterIds: string[]) {
@@ -384,13 +397,8 @@ export class BookStore implements IBookStore {
     }
 
     const updatedBook = bookService.reorderChapters(this.currentBook, reorderedChapterIds);
-
-    runInAction(() => {
-      this.updateBookInState(updatedBook);
-      this.currentBook = updatedBook;
-    });
-
-    await this.saveToStorage();
+    
+    await this.updateAndSaveBook(updatedBook);
   }
 
   /**
@@ -755,12 +763,7 @@ export class BookStore implements IBookStore {
       reorderedSubchapterIds
     );
 
-    runInAction(() => {
-      this.updateBookInState(updatedBook);
-      this.currentBook = updatedBook;
-    });
-
-    await this.saveToStorage();
+    await this.updateAndSaveBook(updatedBook);
   }
 
   /**

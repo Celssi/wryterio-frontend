@@ -1,6 +1,7 @@
 import { useColorMode } from '@/components';
 import { Box, Button, Dialog, Flex } from '@chakra-ui/react';
 import { LucideIcon } from 'lucide-react';
+import { RefObject } from 'react';
 
 interface DialogHeaderProps {
   title: string;
@@ -8,8 +9,9 @@ interface DialogHeaderProps {
   iconSize?: number;
   color?: string;
   bg?: string;
+  iconBg?: string;
   onClose?: () => void;
-  cancelRef?: React.RefObject<HTMLButtonElement | null>;
+  cancelRef?: RefObject<HTMLButtonElement | null>;
   closeButtonLabel?: string;
 }
 
@@ -22,6 +24,7 @@ export const DialogHeader = ({
   iconSize = 18,
   color,
   bg,
+  iconBg,
   onClose,
   cancelRef,
   closeButtonLabel = 'Close',
@@ -32,6 +35,10 @@ export const DialogHeader = ({
   // Default colors if not provided
   const defaultBg = isDark ? 'gray.800' : 'gray.50';
   const defaultColor = isDark ? 'white' : 'gray.800';
+
+  // Determine icon background color - derive from header bg if not explicitly provided
+  const defaultIconBg = bg?.includes('red') ? 'red.500' : 'blue.500';
+  const finalIconBg = iconBg || defaultIconBg;
 
   return (
     <Box
@@ -44,7 +51,7 @@ export const DialogHeader = ({
       <Flex align="center" gap={3}>
         {Icon && (
           <Box
-            bg={isDark ? 'blue.500' : 'blue.500'}
+            bg={finalIconBg}
             p={2}
             borderRadius="full"
             display="flex"

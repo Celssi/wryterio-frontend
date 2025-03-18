@@ -2,6 +2,8 @@
  * Utility functions for text processing
  */
 
+import { getThemeColor } from './themeUtils';
+
 /**
  * Counts the number of words in a given text
  *
@@ -38,6 +40,25 @@ export function countTotalWords(content: string = '', subchapters: any[] = []): 
 }
 
 /**
+ * Normalizes a target word count to a number
+ * 
+ * @param targetWordCount The target word count as number, string, or undefined
+ * @returns The normalized target word count as a number or null if invalid
+ */
+export function normalizeTargetWordCount(
+  targetWordCount: number | string | undefined | null
+): number | null {
+  if (!targetWordCount) return null;
+
+  const targetCount =
+    typeof targetWordCount === 'string' ? parseInt(targetWordCount, 10) : targetWordCount;
+
+  if (isNaN(targetCount) || targetCount <= 0) return null;
+  
+  return targetCount;
+}
+
+/**
  * Calculate the status color based on current word count compared to target word count
  *
  * @param currentWordCount The current word count
@@ -50,12 +71,8 @@ export function getWordCountStatusColor(
   targetWordCount: number | string | undefined | null,
   defaultColor: string = 'inherit'
 ): string {
-  if (!targetWordCount) return defaultColor;
-
-  const targetCount =
-    typeof targetWordCount === 'string' ? parseInt(targetWordCount, 10) : targetWordCount;
-
-  if (isNaN(targetCount) || targetCount <= 0) return defaultColor;
+  const targetCount = normalizeTargetWordCount(targetWordCount);
+  if (targetCount === null) return defaultColor;
 
   const percentDifference = Math.abs((currentWordCount - targetCount) / targetCount) * 100;
 
@@ -69,43 +86,34 @@ export function getWordCountStatusColor(
 }
 
 /**
- * Map of theme color names to their hex values in dark and light modes
- */
-export const themeColorToHex: Record<string, { dark: string; light: string }> = {
-  'green.500': { dark: '#48BB78', light: '#38A169' },
-  'yellow.500': { dark: '#ECC94B', light: '#D69E2E' },
-  'red.500': { dark: '#F56565', light: '#E53E3E' },
-  'teal.200': { dark: '#4FD1C5', light: '#4FD1C5' },
-  'teal.600': { dark: '#2C7A7B', light: '#2C7A7B' },
-  'gray.400': { dark: '#A0AEC0', light: '#A0AEC0' },
-  'gray.500': { dark: '#718096', light: '#718096' },
-};
-
-/**
- * Convert a theme color to its hex equivalent
+ * Convert Chakra UI color to hex color code
  *
- * @param color Chakra UI color string
+ * @param color The color from Chakra UI theme
  * @param isDarkMode Whether dark mode is active
- * @returns Hex color value
+ * @returns The hex color code
  */
 export function chakraColorToHex(color: string, isDarkMode: boolean): string {
-  if (color.startsWith('#')) return color;
-  return themeColorToHex[color]
-    ? isDarkMode
-      ? themeColorToHex[color].dark
-      : themeColorToHex[color].light
-    : '#000000';
+  // This is a simplified mapping - in a real app, you might get these from the theme
+  const colorMap: { [key: string]: { dark: string; light: string } } = {
+    'teal.500': { dark: '#38B2AC', light: '#319795' },
+    'blue.500': { dark: '#4299E1', light: '#3182CE' },
+    'green.500': { dark: '#48BB78', light: '#38A169' },
+    'yellow.500': { dark: '#ECC94B', light: '#D69E2E' },
+    'red.500': { dark: '#F56565', light: '#E53E3E' },
+    'gray.500': { dark: '#718096', light: '#4A5568' },
+    'gray.300': { dark: '#CBD5E0', light: '#E2E8F0' },
+    'gray.600': { dark: '#4A5568', light: '#718096' },
+    'gray.400': { dark: '#A0AEC0', light: '#CBD5E0' },
+  };
+
+  const colorInfo = colorMap[color];
+  if (!colorInfo) return '#888888'; // Default fallback
+  
+  return getThemeColor(colorInfo.dark, colorInfo.light, isDarkMode ? 'dark' : 'light');
 }
 
 /**
- * Get Chakra UI color for an item based on active state and word count status
- *
- * @param currentWordCount The current word count
- * @param targetWordCount The target word count (string or number)
- * @param isActive Whether the item is active/selected
- * @param isDarkMode Whether dark mode is active
- * @param hasContent Whether the item has content
- * @returns A Chakra UI color string
+ * Get color based on current word count compared to target
  */
 export function getStatusColor(
   currentWordCount: number,
@@ -114,22 +122,16 @@ export function getStatusColor(
   isDarkMode: boolean,
   hasContent: boolean = true
 ): string {
-  // Default colors based on active state
-  const defaultColor = isActive
-    ? isDarkMode
-      ? 'teal.200'
-      : 'teal.600'
-    : isDarkMode
-      ? 'gray.400'
-      : 'gray.500';
-
-  // If no content or no target, return default color
-  if (!hasContent || !targetWordCount) {
-    return defaultColor;
+  // If not active or no content, return the inactive color
+  if (!isActive || !hasContent) {
+    return getThemeColor('gray.600', 'gray.300', isDarkMode ? 'dark' : 'light');
   }
 
+  const targetCount = normalizeTargetWordCount(targetWordCount);
+  if (targetCount === null) return getThemeColor('blue.400', 'blue.500', isDarkMode ? 'dark' : 'light');
+
   // Get word count status color
-  return getWordCountStatusColor(currentWordCount, targetWordCount, defaultColor);
+  return getWordCountStatusColor(currentWordCount, targetCount, getThemeColor('gray.400', 'gray.500', isDarkMode ? 'dark' : 'light'));
 }
 
 /**

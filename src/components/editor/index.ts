@@ -1,7 +1,15 @@
-// Export components that are used directly from this index
-// Based on usage in src/app/editor/page.tsx and other direct imports
-export * from './BookList';
+// Re-export all hooks
+export * from './hooks';
+
+// Re-export all UI components
+export * from './ui';
+
+// Re-export all Tiptap components
+export * from './tiptap';
+
+// Editor components
 export * from './BookHeader';
+export * from './BookList';
 export * from './BookMetadata';
 export * from './ChapterEditor';
 export * from './ChapterMetadata';
@@ -13,9 +21,4 @@ export * from './EditorTabs';
 export * from './EmptyChapterState';
 export * from './EmptyStateContainer';
 export * from './SidebarHeader';
-export * from './WordCountIndicator';
 export * from './TiptapEditor';
-
-// Components also required for imports from @/components
-export { EditorControls } from './EditorControls';
-export { EmptyStateContainer } from './EmptyStateContainer';
