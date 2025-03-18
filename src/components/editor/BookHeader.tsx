@@ -2,13 +2,16 @@
 
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
-import { Box, BoxProps, Button, Flex, Input } from '@chakra-ui/react';
-import { BookOpen, Skull, FileQuestion, User } from 'lucide-react';
+import { Book } from '@/models';
+import { countBookWords } from '@/utils/textUtils';
+import { Box, BoxProps, Button, Flex, Input, Text } from '@chakra-ui/react';
+import { BookOpen, FileQuestion, Skull, User } from 'lucide-react';
 import Link from 'next/link';
 
 interface BookHeaderProps extends BoxProps {
   bookTitle: string;
   isDangerMode: boolean;
+  book: Book;
   onBookTitleChange: (title: string) => Promise<void>;
   onToggleDangerMode: () => void;
 }
@@ -16,6 +19,7 @@ interface BookHeaderProps extends BoxProps {
 export const BookHeader = ({
   bookTitle,
   isDangerMode,
+  book,
   onBookTitleChange,
   onToggleDangerMode,
   ...props
@@ -67,6 +71,89 @@ export const BookHeader = ({
             mr={2}
             ml={{ base: 2, md: 0 }}
           />
+
+          {/* Word count display */}
+          {book && (
+            <Flex
+              direction="column"
+              fontSize="sm"
+              color={colors.mutedTextColor}
+              ml="auto"
+              mr={4}
+              display={{ base: 'none', md: 'flex' }}
+              alignItems="flex-end"
+              minW="150px"
+              pl={4}
+            >
+              <Flex alignItems="center" justifyContent="flex-end" width="100%">
+                <Text fontWeight="medium" whiteSpace="nowrap">
+                  {countBookWords(book.chapters).toLocaleString()}
+                  {book.targetWordCount && (
+                    <Text as="span">
+                      {' '}
+                      / {parseInt(book.targetWordCount, 10).toLocaleString()}{' '}
+                      {t('editor.words') || 'words'}
+                    </Text>
+                  )}
+                </Text>
+              </Flex>
+
+              {/* Completion percentage - repositioned */}
+              {book.targetWordCount && (
+                <Box
+                  fontSize="xs"
+                  mt={1}
+                  bg={(() => {
+                    const completion =
+                      countBookWords(book.chapters) / parseInt(book.targetWordCount, 10);
+                    if (completion >= 0.9 && completion <= 1.1) {
+                      // Good progress - within 10%
+                      return isDark ? 'green.800' : 'green.100';
+                    } else if (completion >= 0.8 && completion < 0.9) {
+                      // Under target - 10-20% below
+                      return isDark ? 'yellow.800' : 'yellow.100';
+                    } else if (completion > 1.1 && completion <= 1.2) {
+                      // Over target - 10-20% above
+                      return isDark ? 'blue.800' : 'blue.100';
+                    } else if (completion < 0.8) {
+                      // Far under target - more than 20% below
+                      return isDark ? 'red.800' : 'red.100';
+                    } else if (completion > 1.2) {
+                      // Far over target - more than 20% above
+                      return isDark ? 'purple.800' : 'purple.100';
+                    }
+                    return isDark ? 'rgba(0, 0, 0, 0.2)' : 'rgba(0, 0, 0, 0.05)';
+                  })()}
+                  color={(() => {
+                    const completion =
+                      countBookWords(book.chapters) / parseInt(book.targetWordCount, 10);
+                    if (completion >= 0.9 && completion <= 1.1) {
+                      return isDark ? 'green.200' : 'green.800';
+                    } else if (completion >= 0.8 && completion < 0.9) {
+                      return isDark ? 'yellow.200' : 'yellow.800';
+                    } else if (completion > 1.1 && completion <= 1.2) {
+                      return isDark ? 'blue.200' : 'blue.800';
+                    } else if (completion < 0.8) {
+                      return isDark ? 'red.200' : 'red.800';
+                    } else if (completion > 1.2) {
+                      return isDark ? 'purple.200' : 'purple.800';
+                    }
+                    return colors.mutedTextColor;
+                  })()}
+                  px={2}
+                  py={0.5}
+                  borderRadius="full"
+                  alignSelf="flex-end"
+                  whiteSpace="nowrap"
+                >
+                  {Math.round(
+                    (countBookWords(book.chapters) / parseInt(book.targetWordCount, 10)) * 100
+                  )}
+                  % {t('editor.complete') || 'complete'}
+                </Box>
+              )}
+            </Flex>
+          )}
         </Flex>
 
         {/* Profile button */}

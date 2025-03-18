@@ -83,9 +83,14 @@
     "noChapters": "Ingen kapitler ennå. Opprett ditt første kapittel for å begynne å skrive.",
     "noBookSelected": "Ingen bok valgt",
     "addChapter": "Legg til kapittel",
+    "bookDetails": "Bokdetaljer",
+    "bookWordCount": "Nåværende ordtelling",
+    "complete": "fullført",
+    "words": "ord",
+    "by": "av",
     "welcome": {
       "title": "Velkommen til Wryterio",
-      "description": "Opprett en ny bok for å starte din skriverreise."
+      "description": "Opprett en ny bok for å begynne skrivereisen din."
     },
     "noChapter": {
       "title": "Ingen kapittel valgt.",
@@ -93,9 +98,11 @@
     },
     "placeholders": {
       "bookTitle": "Boktittel",
-      "chapterTitle": "Kapiteltittel",
+      "bookAuthor": "Forfatter",
+      "bookDescription": "Beskrivelse",
+      "chapterTitle": "Kapitteltittel",
       "chapterContent": "Begynn å skrive historien din...",
-      "targetWordCount": "Mål antall ord"
+      "targetWordCount": "Mål-ordtelling"
     },
     "tooltips": {
       "newChapter": "Nytt kapittel",
@@ -522,36 +529,45 @@
     }
   },
   "changelog": {
-    "title": "Changelog",
-    "lastUpdated": "Last updated",
-    "version": "Version",
-    "date": "Date",
-    "added": "Added",
-    "changed": "Changed",
-    "fixed": "Fixed",
-    "removed": "Removed",
+    "title": "Endringslogg",
+    "lastUpdated": "Sist oppdatert",
+    "version": "Versjon",
+    "date": "Dato",
+    "added": "Lagt til",
+    "changed": "Endret",
+    "fixed": "Fikset",
+    "removed": "Fjernet",
+    "improved": "Forbedret",
+    "v030": {
+      "added": {
+        "bookMetadataTab": "Ny ikke-lukkbar bokmetadatafane for enklere tilgang til bokinformasjon"
+      },
+      "improved": {
+        "bookManagement": "Forbedret bokhåndtering med en dedikert fane for bokinformasjon"
+      }
+    },
     "v020": {
       "added": {
-        "subchapters": "Subchapters feature for better content organization",
-        "richText": "Rich text editor with formatting options",
-        "dragDrop": "Drag and drop organization for chapters and subchapters"
+        "subchapters": "Underkapittelfunksjon for bedre innholdsorganisering",
+        "richText": "Rik tekstredigerer med formateringsalternativer",
+        "dragDrop": "Dra og slipp-organisering for kapitler og underkapitler"
       },
       "changed": {
-        "ui": "Improved user interface for the editor experience",
-        "performance": "Enhanced performance for larger documents"
+        "ui": "Forbedret brukergrensesnitt for redigeringsopplevelsen",
+        "performance": "Forbedret ytelse for større dokumenter"
       }
     },
     "v010": {
       "added": {
-        "initialRelease": "Initial release of Wryterio",
-        "bookChapter": "Book and chapter management",
-        "darkMode": "Dark and light mode",
-        "textEditor": "Basic text editor",
-        "authentication": "User accounts and authentication",
-        "languages": "Multi-language support"
+        "initialRelease": "Første utgivelse av Wryterio",
+        "bookChapter": "Bok- og kapittelhåndtering",
+        "darkMode": "Mørk og lys modus",
+        "textEditor": "Grunnleggende tekstredigerer",
+        "authentication": "Brukerkontoer og autentisering",
+        "languages": "Flerspråklig støtte"
       }
     },
-    "stayTuned": "Følg med for flere oppdateringer og nye funksjoner som kommer snart!"
+    "stayTuned": "Følg med for flere oppdateringer og nye funksjoner snart!"
   },
   "guide": {
     "title": "Brukerveiledning",
@@ -564,19 +580,23 @@
       "title": "Funksjonsveiledning",
       "bookManagement": {
         "title": "Bokhåndtering",
-        "description": "Bøker er hovedbeholderne for skriveprosjektene dine. Hver bok kan inneholde flere kapitler og fungerer som en organisatorisk enhet for arbeidet ditt.",
+        "description": "Bøker er de primære beholderne for skriveprosjektene dine. Hver bok kan inneholde flere kapitler og fungerer som en organisatorisk enhet for arbeidet ditt.",
         "questions": {
           "create": {
             "question": "Hvordan oppretter jeg en ny bok?",
-            "answer": "For å opprette en ny bok, klikk på 'Ny bok'-knappen øverst i sidepanelet på editorsiden. Dette oppretter umiddelbart en ny bok med en standardtittel og et første kapittel. Den nye boken din dukker opp i sidepanelet, og du kan begynne å skrive med en gang. Standardtittelen vil være noe som 'Boktittel' som du enkelt kan endre. Du kan opprette flere bøker for å holde ulike prosjekter atskilt og organisert."
+            "answer": "For å opprette en ny bok, klikk på 'Ny bok'-knappen øverst i sidefeltet på redigeringssiden. Dette vil umiddelbart opprette en ny bok med en standardtittel og et første kapittel. Din nye bok vil dukke opp i sidefeltet, og du kan begynne å skrive med en gang. Standardtittelen vil være noe som 'Boktittel' som du enkelt kan endre. Du kan opprette flere bøker for å holde forskjellige prosjekter separate og organiserte."
           },
           "edit": {
             "question": "Hvordan redigerer jeg tittelen på boken min?",
-            "answer": "Det er to måter å redigere tittelen på boken din. Du kan klikke direkte på boktittelen i editorens øvre navigasjonsfelt, som vil bli til et redigerbart tekstfelt. Alternativt, når du velger en bok i sidepanelet, vil tittelen vises i det øvre feltet hvor du kan redigere den. Bare skriv inn den nye tittelen din, og den vil lagres automatisk mens du skriver. Å holde boktitlene dine tydelige og beskrivende hjelper deg med å raskt identifisere de ulike prosjektene dine."
+            "answer": "Det er to måter å redigere boktittelen på. Du kan klikke direkte på boktittelen i redaktørens øvre navigasjonsfelt, som vil forvandles til et redigerbart tekstfelt. Alternativt, når du velger en bok i sidefeltet, vil tittelen vises i toppfeltet hvor du kan redigere den. Bare skriv inn din nye tittel, og den vil automatisk lagres mens du skriver. Å holde boktitlene dine klare og beskrivende hjelper deg med å raskt identifisere de forskjellige prosjektene dine."
+          },
+          "bookMetadata": {
+            "question": "Hvordan redigerer jeg metadata for boken min?",
+            "answer": "Wryterio tilbyr en dedikert bokmetadatafane som vises som den første fanen i redaktøren. Denne ikke-lukkbare fanen gir deg enkel tilgang til all viktig informasjon om boken din. Her kan du redigere boktittelen, forfatternavnet, beskrivelsen, og sette et målordantall for hele boken. Bokmetadatafanen viser også ditt nåværende ordantall og fremgangen mot målet ditt, med en visuell fremdriftsindikator som oppdateres automatisk mens du skriver. Dette sentraliserte stedet gjør det enkelt å opprettholde konsistent informasjon om boken din gjennom hele skriveprosessen."
           },
           "delete": {
             "question": "Hvordan sletter jeg en bok jeg ikke lenger trenger?",
-            "answer": "For å slette en bok, finn den i sidepanelet og se etter papirkurvikonet som vises når du holder musen over boktittelen. Klikk på dette ikonet for å starte sletteprosessen. Du vil bli bedt om å bekrefte denne handlingen, siden sletting av en bok permanent fjerner alle kapitlene og innholdet. Pass på å eksportere boken din før du sletter den hvis du kan trenge innholdet senere, da denne handlingen ikke kan angres."
+            "answer": "For å slette en bok, finn den i sidefeltet og se etter søppelbøtteikonet som vises når du holder musepekeren over boktittelen. Klikk på dette ikonet for å starte sletteprosessen. Du vil bli bedt om å bekrefte denne handlingen siden sletting av en bok permanent fjerner alle kapitlene og innholdet. Sørg for å eksportere boken din før du sletter den hvis du kan trenge innholdet senere, da denne handlingen ikke kan angres."
           }
         }
       },

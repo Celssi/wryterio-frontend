@@ -32,6 +32,82 @@ export default function Changelog() {
             />
           </Box>
 
+          {/* Version 0.3.0 */}
+          <Box
+            mb={12}
+            bg={colors.contentBgColor}
+            p={10}
+            borderRadius="xl"
+            boxShadow={elementStyles.boxShadowXl}
+            width="100%"
+            position="relative"
+            borderTop="4px solid"
+            borderColor={colors.accentColor}
+            transform="translateY(0)"
+            transition="transform 0.3s ease"
+            _hover={{ transform: 'translateY(-5px)' }}
+          >
+            <SectionHeading color={colors.accentColor} textAlign="center">
+              {t('changelog.version')} 0.3.0 - 20.3.2025
+            </SectionHeading>
+
+            <Box mt={8}>
+              <Heading
+                as="h3"
+                size="md"
+                mb={4}
+                color={colors.headingColor}
+                fontWeight="semibold"
+                borderBottom="2px solid"
+                borderColor={colorMode === 'light' ? 'green.100' : 'green.900'}
+                pb={2}
+                display="inline-block"
+              >
+                {t('changelog.added')}
+              </Heading>
+              <Box
+                as="ul"
+                mb={6}
+                pl={6}
+                listStyleType="disc"
+                listStylePosition="outside"
+                ml={4}
+                p={2}
+              >
+                <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
+                  {t('changelog.v030.added.bookMetadataTab')}
+                </Box>
+              </Box>
+
+              <Heading
+                as="h3"
+                size="md"
+                mb={4}
+                color={colors.headingColor}
+                fontWeight="semibold"
+                borderBottom="2px solid"
+                borderColor={colorMode === 'light' ? 'blue.100' : 'blue.900'}
+                pb={2}
+                display="inline-block"
+              >
+                {t('changelog.improved')}
+              </Heading>
+              <Box
+                as="ul"
+                mb={4}
+                pl={6}
+                listStyleType="disc"
+                listStylePosition="outside"
+                ml={4}
+                p={2}
+              >
+                <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
+                  {t('changelog.v030.improved.bookManagement')}
+                </Box>
+              </Box>
+            </Box>
+          </Box>
+
           <Box
             mb={12}
             bg={colors.contentBgColor}

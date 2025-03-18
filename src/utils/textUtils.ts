@@ -161,3 +161,23 @@ export function getStatusHexColor(
   // Convert to hex
   return chakraColorToHex(chakraColor, isDarkMode);
 }
+
+/**
+ * Count the total number of words in a book including all chapters and subchapters
+ * 
+ * @param chapters Array of chapters in the book
+ * @returns The total word count of the book
+ */
+export function countBookWords(chapters: any[] = []): number {
+  return chapters.reduce((total, chapter) => {
+    // Count words in chapter content
+    const chapterWordCount = countWords(chapter.content || '');
+    
+    // Count words in subchapters (if any)
+    const subchapterWordCount = chapter.subchapters 
+      ? countTotalWords('', chapter.subchapters)
+      : 0;
+    
+    return total + chapterWordCount + subchapterWordCount;
+  }, 0);
+}

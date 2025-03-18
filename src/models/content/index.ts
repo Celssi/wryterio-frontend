@@ -23,4 +23,7 @@ export interface Book {
   id: string;
   title: string;
   chapters: Chapter[];
+  author?: string;
+  description?: string;
+  targetWordCount?: string;
 }

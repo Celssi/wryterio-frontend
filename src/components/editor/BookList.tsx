@@ -22,7 +22,7 @@ interface BookListProps {
   onDeleteBook: (book: Book) => void;
   onSwitchChapter: (chapterId: string) => Promise<void>;
   onDeleteChapter: (chapter: Chapter) => void;
-  onReorderChapters: (bookId: string, reorderedIds: string[]) => Promise<void>;
+  onReorderChapters: (reorderedIds: string[]) => Promise<void>;
   onCreateChapter: (bookId: string) => Promise<void>;
   onCreateSubchapter?: (parentChapterId: string) => Promise<void>;
   onDeleteSubchapter?: (subchapterId: string) => Promise<void>;
@@ -111,7 +111,7 @@ export const BookList = observer(
                       onDeleteChapter(chapter);
                     }
                   }}
-                  onChaptersReorder={reorderedIds => onReorderChapters(book.id, reorderedIds)}
+                  onChaptersReorder={reorderedIds => onReorderChapters(reorderedIds)}
                   onCreateSubchapter={onCreateSubchapter}
                   onSubchapterSelect={onSwitchChapter}
                   onSubchapterDelete={onDeleteSubchapter}

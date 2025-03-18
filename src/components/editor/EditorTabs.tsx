@@ -5,7 +5,7 @@ import { useLocalization } from '@/hooks/useLocalization';
 import { Chapter } from '@/models';
 import { countWords, getStatusHexColor } from '@/utils/textUtils';
 import { Box, Button as ChakraButton, Flex, Text } from '@chakra-ui/react';
-import { FileText, Maximize2, Minimize2, Settings, X } from 'lucide-react';
+import { Book, FileText, Maximize2, Minimize2, Settings, X } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { MouseEvent as ReactMouseEvent, useState } from 'react';
 
@@ -19,6 +19,8 @@ interface EditorTabsProps {
   setShowSettingsBar?: (show: boolean) => void;
   isFullscreen?: boolean;
   onFullscreenToggle?: () => void;
+  onShowBookMetadata?: () => void;
+  isBookMetadataVisible?: boolean;
 }
 
 export const EditorTabs = observer(
@@ -31,6 +33,8 @@ export const EditorTabs = observer(
     setShowSettingsBar,
     isFullscreen = false,
     onFullscreenToggle,
+    onShowBookMetadata,
+    isBookMetadataVisible = false,
   }: EditorTabsProps) => {
     const { colors } = useThemeValues();
     const { colorMode } = useColorMode();
@@ -86,6 +90,58 @@ export const EditorTabs = observer(
           }}
         >
           <Flex overflowX="auto">
+            {/* Book Metadata Tab - Non-closable */}
+            {onShowBookMetadata && (
+              <Flex
+                direction="row"
+                align="center"
+                py={3}
+                px={4}
+                cursor="pointer"
+                onClick={onShowBookMetadata}
+                fontWeight="medium"
+                fontSize="sm"
+                color={
+                  isBookMetadataVisible
+                    ? isDark
+                      ? 'teal.200'
+                      : 'teal.600'
+                    : colors.textColor
+                }
+                borderBottomWidth="2px"
+                borderBottomColor={
+                  isBookMetadataVisible
+                    ? isDark
+                      ? 'teal.200'
+                      : 'teal.500'
+                    : 'transparent'
+                }
+                bg={
+                  isBookMetadataVisible
+                    ? isDark
+                      ? 'rgba(45, 212, 191, 0.1)'
+                      : 'rgba(45, 212, 191, 0.08)'
+                    : 'transparent'
+                }
+                transition="all 0.2s"
+                _hover={{
+                  color: isDark ? 'teal.200' : 'teal.600',
+                }}
+                role="tab"
+                aria-selected={isBookMetadataVisible}
+              >
+                <Book size={14} color={isDark ? 'rgb(153, 246, 228)' : 'rgb(13, 148, 136)'} />
+                <Text
+                  overflow="hidden"
+                  textOverflow="ellipsis"
+                  ml={2}
+                  whiteSpace="nowrap"
+                >
+                  {t('editor.bookDetails') || 'Book Details'}
+                </Text>
+              </Flex>
+            )}
+
             {openChapters.map(chapter => (
               <Flex
                 key={chapter.id}
@@ -98,7 +154,7 @@ export const EditorTabs = observer(
                 fontWeight="medium"
                 fontSize="sm"
                 color={
-                  currentChapter?.id === chapter.id
+                  currentChapter?.id === chapter.id && !isBookMetadataVisible
                     ? isDark
                       ? 'teal.200'
                       : 'teal.600'
@@ -106,14 +162,14 @@ export const EditorTabs = observer(
                 }
                 borderBottomWidth="2px"
                 borderBottomColor={
-                  currentChapter?.id === chapter.id
+                  currentChapter?.id === chapter.id && !isBookMetadataVisible
                     ? isDark
                       ? 'teal.200'
                       : 'teal.500'
                     : 'transparent'
                 }
                 bg={
-                  currentChapter?.id === chapter.id
+                  currentChapter?.id === chapter.id && !isBookMetadataVisible
                     ? isDark
                       ? 'rgba(45, 212, 191, 0.1)'
                       : 'rgba(45, 212, 191, 0.08)'
@@ -124,7 +180,7 @@ export const EditorTabs = observer(
                   color: isDark ? 'teal.200' : 'teal.600',
                 }}
                 role="tab"
-                aria-selected={currentChapter?.id === chapter.id}
+                aria-selected={currentChapter?.id === chapter.id && !isBookMetadataVisible}
               >
                 <FileText size={14} color={getChapterIconColor(chapter)} />
                 <Text
@@ -155,7 +211,7 @@ export const EditorTabs = observer(
             ))}
           </Flex>
 
-          {currentChapter && (
+          {(currentChapter || isBookMetadataVisible) && (
             <Flex>
               <ChakraButton
                 aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}

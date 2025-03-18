@@ -122,21 +122,17 @@ const EditorPage = observer(() => {
 
   const switchBook = async (bookId: string) => {
     // Check if we're selecting the already selected book
-    const isReselecting = bookId === currentBook?.id;
+    if (bookId === currentBook?.id) {
+      return;
+    }
 
     // Use BookOperationsService to select the book
     await bookOperationsService.selectBook(bookId);
 
-    if (isReselecting) {
-      // If re-selecting the same book, toggle its expansion state
-      const isCurrentlyExpanded = uiStateStore.isBookExpanded(bookId);
-      uiStateStore.setBookExpanded(bookId, !isCurrentlyExpanded);
-    } else {
-      // When selecting a different book, expand it and collapse others
-      books.forEach(book => {
-        uiStateStore.setBookExpanded(book.id, book.id === bookId);
-      });
-    }
+    // When selecting a different book, expand it and collapse others
+    books.forEach(book => {
+      uiStateStore.setBookExpanded(book.id, book.id === bookId);
+    });
   };
 
   const switchChapter = async (chapterId: string) => {
@@ -262,7 +258,7 @@ const EditorPage = observer(() => {
               onDeleteBook={book => dialogService.openDialog('deleteBook', book)}
               onSwitchChapter={switchChapter}
               onDeleteChapter={chapter => dialogService.openDialog('deleteChapter', chapter)}
-              onReorderChapters={(bookId, reorderedIds) => bookStore.reorderChapters(reorderedIds)}
+              onReorderChapters={reorderedIds => bookStore.reorderChapters(reorderedIds)}
               onCreateChapter={createNewChapter}
               onCreateSubchapter={createSubchapter}
               onDeleteSubchapter={subchapterId => {

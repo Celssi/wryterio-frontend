@@ -83,6 +83,11 @@
     "noChapters": "Pas encore de chapitres. Créez votre premier chapitre pour commencer à écrire.",
     "noBookSelected": "Aucun livre sélectionné",
     "addChapter": "Ajouter un chapitre",
+    "bookDetails": "Détails du livre",
+    "bookWordCount": "Nombre de mots actuel",
+    "complete": "complet",
+    "words": "mots",
+    "by": "par",
     "welcome": {
       "title": "Bienvenue sur Wryterio",
       "description": "Créez un nouveau livre pour commencer votre voyage d'écriture."
@@ -92,10 +97,12 @@
       "description": "Créez un nouveau chapitre pour commencer à écrire."
     },
     "placeholders": {
-      "bookTitle": "Titre du Livre",
-      "chapterTitle": "Titre du Chapitre",
+      "bookTitle": "Titre du livre",
+      "bookAuthor": "Auteur",
+      "bookDescription": "Description",
+      "chapterTitle": "Titre du chapitre",
       "chapterContent": "Commencez à écrire votre histoire...",
-      "targetWordCount": "Nombre de Mots Cible"
+      "targetWordCount": "Nombre de mots cible"
     },
     "tooltips": {
       "newChapter": "Nouveau Chapitre",
@@ -489,36 +496,45 @@
     }
   },
   "changelog": {
-    "title": "Changelog",
-    "lastUpdated": "Last updated",
+    "title": "Journal des modifications",
+    "lastUpdated": "Dernière mise à jour",
     "version": "Version",
     "date": "Date",
-    "added": "Added",
-    "changed": "Changed",
-    "fixed": "Fixed",
-    "removed": "Removed",
+    "added": "Ajouté",
+    "changed": "Modifié",
+    "fixed": "Corrigé",
+    "removed": "Supprimé",
+    "improved": "Amélioré",
+    "v030": {
+      "added": {
+        "bookMetadataTab": "Nouvel onglet de métadonnées de livre non fermable pour un accès plus facile aux détails du livre"
+      },
+      "improved": {
+        "bookManagement": "Gestion de livres améliorée avec un onglet dédié aux détails du livre"
+      }
+    },
     "v020": {
       "added": {
-        "subchapters": "Subchapters feature for better content organization",
-        "richText": "Rich text editor with formatting options",
-        "dragDrop": "Drag and drop organization for chapters and subchapters"
+        "subchapters": "Fonction de sous-chapitres pour une meilleure organisation du contenu",
+        "richText": "Éditeur de texte enrichi avec options de formatage",
+        "dragDrop": "Organisation par glisser-déposer pour les chapitres et sous-chapitres"
       },
       "changed": {
-        "ui": "Improved user interface for the editor experience",
-        "performance": "Enhanced performance for larger documents"
+        "ui": "Interface utilisateur améliorée pour l'expérience d'édition",
+        "performance": "Performance améliorée pour les documents volumineux"
       }
     },
     "v010": {
       "added": {
-        "initialRelease": "Initial release of Wryterio",
-        "bookChapter": "Book and chapter management",
-        "darkMode": "Dark and light mode",
-        "textEditor": "Basic text editor",
-        "authentication": "User accounts and authentication",
-        "languages": "Multi-language support"
+        "initialRelease": "Version initiale de Wryterio",
+        "bookChapter": "Gestion des livres et des chapitres",
+        "darkMode": "Mode sombre et clair",
+        "textEditor": "Éditeur de texte de base",
+        "authentication": "Comptes utilisateurs et authentification",
+        "languages": "Support multilingue"
       }
     },
-    "stayTuned": "Restez à l'écoute pour plus de mises à jour et de nouvelles fonctionnalités à venir bientôt !"
+    "stayTuned": "Restez à l'écoute pour plus de mises à jour et de nouvelles fonctionnalités bientôt !"
   },
   "guide": {
     "title": "Guide d'Utilisation",
@@ -528,22 +544,26 @@
       "description": "Ce guide vous aidera à comprendre les principales fonctionnalités de Wryterio et à les utiliser efficacement. Wryterio est conçu pour être simple et intuitif, vous permettant de vous concentrer sur votre écriture sans distraction. Que vous travailliez sur un roman, une nouvelle ou tout autre projet d'écriture, Wryterio vous offre les outils nécessaires pour organiser votre travail et rester productif."
     },
     "features": {
-      "title": "Guide des Fonctionnalités",
+      "title": "Guide des fonctionnalités",
       "bookManagement": {
-        "title": "Gestion des Livres",
-        "description": "Les livres sont les conteneurs principaux de vos projets d'écriture. Chaque livre peut contenir plusieurs chapitres et sert d'unité d'organisation pour votre travail.",
+        "title": "Gestion des livres",
+        "description": "Les livres sont les conteneurs principaux pour vos projets d'écriture. Chaque livre peut contenir plusieurs chapitres et sert d'unité d'organisation pour votre travail.",
         "questions": {
           "create": {
             "question": "Comment créer un nouveau livre ?",
-            "answer": "Pour créer un nouveau livre, cliquez sur le bouton 'Nouveau Livre' en haut de la barre latérale sur la page de l'éditeur. Cela créera immédiatement un nouveau livre avec un titre par défaut et un premier chapitre. Votre nouveau livre apparaîtra dans la barre latérale, et vous pourrez commencer à écrire tout de suite. Le titre par défaut sera quelque chose comme 'Titre du Livre' que vous pourrez facilement modifier. Vous pouvez créer plusieurs livres pour garder différents projets séparés et organisés."
+            "answer": "Pour créer un nouveau livre, cliquez sur le bouton 'Nouveau livre' en haut de la barre latérale sur la page de l'éditeur. Cela créera immédiatement un nouveau livre avec un titre par défaut et un premier chapitre. Votre nouveau livre apparaîtra dans la barre latérale, et vous pourrez commencer à écrire immédiatement. Le titre par défaut sera quelque chose comme 'Titre du livre' que vous pourrez facilement modifier. Vous pouvez créer plusieurs livres pour garder différents projets séparés et organisés."
           },
           "edit": {
             "question": "Comment puis-je modifier le titre de mon livre ?",
-            "answer": "Il y a deux façons de modifier le titre de votre livre. Vous pouvez cliquer directement sur le titre du livre dans la barre de navigation supérieure de l'éditeur, qui se transformera en un champ de texte modifiable. Alternativement, lorsque vous sélectionnez un livre dans la barre latérale, son titre apparaîtra dans la barre supérieure où vous pourrez le modifier. Tapez simplement votre nouveau titre et il sera automatiquement sauvegardé pendant que vous tapez. Garder vos titres de livres clairs et descriptifs vous aide à identifier rapidement vos différents projets."
+            "answer": "Il y a deux façons de modifier le titre de votre livre. Vous pouvez cliquer directement sur le titre du livre dans la barre de navigation supérieure de l'éditeur, qui se transformera en un champ de texte modifiable. Alternativement, lorsque vous sélectionnez un livre dans la barre latérale, son titre apparaîtra dans la barre supérieure où vous pourrez le modifier. Tapez simplement votre nouveau titre et il sera automatiquement sauvegardé au fur et à mesure que vous tapez. Garder vos titres de livres clairs et descriptifs vous aide à identifier rapidement vos différents projets."
+          },
+          "bookMetadata": {
+            "question": "Comment modifier les métadonnées de mon livre ?",
+            "answer": "Wryterio propose un onglet dédié aux métadonnées du livre qui apparaît comme premier onglet dans l'éditeur. Cet onglet non fermable vous donne un accès facile à tous les détails importants de votre livre. Ici, vous pouvez modifier le titre de votre livre, le nom de l'auteur, la description et définir un nombre de mots cible pour l'ensemble du livre. L'onglet Métadonnées du livre affiche également votre nombre de mots actuel et votre progression vers votre objectif, avec une barre de progression visuelle qui se met à jour automatiquement lorsque vous écrivez. Cet emplacement centralisé facilite le maintien d'informations cohérentes sur votre livre tout au long de votre processus d'écriture."
           },
           "delete": {
             "question": "Comment supprimer un livre dont je n'ai plus besoin ?",
-            "answer": "Pour supprimer un livre, localisez-le dans la barre latérale et cherchez l'icône de corbeille qui apparaît lorsque vous passez la souris sur le titre du livre. Cliquez sur cette icône pour lancer le processus de suppression. Il vous sera demandé de confirmer cette action car supprimer un livre supprimera définitivement tous ses chapitres et contenus. Assurez-vous d'exporter votre livre avant la suppression si vous pourriez avoir besoin du contenu plus tard, car cette action ne peut pas être annulée."
+            "answer": "Pour supprimer un livre, localisez-le dans la barre latérale et cherchez l'icône de corbeille qui apparaît lorsque vous passez la souris sur le titre du livre. Cliquez sur cette icône pour lancer le processus de suppression. On vous demandera de confirmer cette action car la suppression d'un livre supprimera définitivement tous ses chapitres et son contenu. Assurez-vous d'exporter votre livre avant de le supprimer si vous pourriez avoir besoin du contenu plus tard, car cette action ne peut pas être annulée."
           }
         }
       },

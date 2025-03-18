@@ -11,6 +11,8 @@ export type BookStoreState = {
   currentBookId: string | null;
   currentChapterId: string | null;
   openChapterIds: string[];
+  lastOpenChapterByBookId: Record<string, string[]>;
+  lastActiveChapterByBookId: Record<string, string>;
 };
 
 /**

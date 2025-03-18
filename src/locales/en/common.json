@@ -83,6 +83,11 @@
     "noChapters": "No chapters yet. Create your first chapter to start writing.",
     "noBookSelected": "No book selected",
     "addChapter": "Add Chapter",
+    "bookDetails": "Book Details",
+    "bookWordCount": "Current Word Count",
+    "complete": "complete",
+    "words": "words",
+    "by": "by",
     "welcome": {
       "title": "Welcome to Wryterio",
       "description": "Create a new book to get started with your writing journey."
@@ -93,6 +98,8 @@
     },
     "placeholders": {
       "bookTitle": "Book Title",
+      "bookAuthor": "Author",
+      "bookDescription": "Description",
       "chapterTitle": "Chapter Title",
       "chapterContent": "Start writing your story...",
       "targetWordCount": "Target Word Count"
@@ -499,7 +506,16 @@
     "changed": "Changed",
     "fixed": "Fixed",
     "removed": "Removed",
+    "improved": "Improved",
     "stayTuned": "Stay tuned for more updates and new features coming soon!",
+    "v030": {
+      "added": {
+        "bookMetadataTab": "New non-closable Book Metadata tab for easier access to book details"
+      },
+      "improved": {
+        "bookManagement": "Enhanced book management with dedicated book details tab"
+      }
+    },
     "v020": {
       "added": {
         "subchapters": "Subchapters feature for better content organization",
@@ -542,6 +558,10 @@
           "edit": {
             "question": "How can I edit my book's title?",
             "answer": "There are two ways to edit your book's title. You can click directly on the book title in the editor's top navigation bar, which will turn into an editable text field. Alternatively, when you select a book in the sidebar, its title will appear in the top bar where you can edit it. Simply type your new title and it will automatically save as you type. Keeping your book titles clear and descriptive helps you quickly identify your different projects."
+          },
+          "bookMetadata": {
+            "question": "How do I edit my book's metadata?",
+            "answer": "Wryterio features a dedicated Book Metadata tab that appears as the first tab in the editor. This non-closable tab gives you easy access to all your book's important details. Here you can edit your book's title, author name, description, and set a target word count for the entire book. The Book Metadata tab also shows your current word count and progress towards your target, with a visual progress bar that updates automatically as you write. This centralized location makes it easier to maintain consistent information about your book throughout your writing process."
           },
           "delete": {
             "question": "How do I delete a book I no longer need?",

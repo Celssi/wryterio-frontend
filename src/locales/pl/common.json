@@ -20,7 +20,8 @@
     "main": "Główne",
     "account": "Konto",
     "legal": "Prawne",
-    "guide": "Przewodnik"
+    "guide": "Przewodnik",
+    "toggleMenu": "Przełącz menu"
   },
   "languages": {
     "en": "Angielski",
@@ -82,16 +83,23 @@
     "noChapters": "Brak rozdziałów. Utwórz swój pierwszy rozdział, aby zacząć pisać.",
     "noBookSelected": "Nie wybrano książki",
     "addChapter": "Dodaj rozdział",
+    "bookDetails": "Szczegóły książki",
+    "bookWordCount": "Aktualna liczba słów",
+    "complete": "ukończone",
+    "words": "słów",
+    "by": "autor",
     "welcome": {
       "title": "Witaj w Wryterio",
       "description": "Utwórz nową książkę, aby rozpocząć swoją podróż pisarską."
     },
     "noChapter": {
       "title": "Nie wybrano rozdziału.",
-      "description": "Utwórz nowy rozdział, aby zacząć pisać."
+      "description": "Utwórz nowy rozdział, aby rozpocząć pisanie."
     },
     "placeholders": {
       "bookTitle": "Tytuł książki",
+      "bookAuthor": "Autor",
+      "bookDescription": "Opis",
       "chapterTitle": "Tytuł rozdziału",
       "chapterContent": "Zacznij pisać swoją historię...",
       "targetWordCount": "Docelowa liczba słów"
@@ -498,36 +506,45 @@
     }
   },
   "changelog": {
-    "title": "Changelog",
-    "lastUpdated": "Last updated",
-    "version": "Version",
-    "date": "Date",
-    "added": "Added",
-    "changed": "Changed",
-    "fixed": "Fixed",
-    "removed": "Removed",
+    "title": "Dziennik zmian",
+    "lastUpdated": "Ostatnia aktualizacja",
+    "version": "Wersja",
+    "date": "Data",
+    "added": "Dodano",
+    "changed": "Zmieniono",
+    "fixed": "Naprawiono",
+    "removed": "Usunięto",
+    "improved": "Ulepszono",
+    "v030": {
+      "added": {
+        "bookMetadataTab": "Nowa, niezamykalna karta metadanych książki dla łatwiejszego dostępu do szczegółów książki"
+      },
+      "improved": {
+        "bookManagement": "Ulepszone zarządzanie książkami z dedykowaną kartą szczegółów książki"
+      }
+    },
     "v020": {
       "added": {
-        "subchapters": "Subchapters feature for better content organization",
-        "richText": "Rich text editor with formatting options",
-        "dragDrop": "Drag and drop organization for chapters and subchapters"
+        "subchapters": "Funkcja podrozdziałów dla lepszej organizacji treści",
+        "richText": "Edytor tekstu sformatowanego z opcjami formatowania",
+        "dragDrop": "Organizacja metodą przeciągnij i upuść dla rozdziałów i podrozdziałów"
       },
       "changed": {
-        "ui": "Improved user interface for the editor experience",
-        "performance": "Enhanced performance for larger documents"
+        "ui": "Ulepszony interfejs użytkownika dla doświadczenia edycji",
+        "performance": "Zwiększona wydajność dla większych dokumentów"
       }
     },
     "v010": {
       "added": {
-        "initialRelease": "Initial release of Wryterio",
-        "bookChapter": "Book and chapter management",
-        "darkMode": "Dark and light mode",
-        "textEditor": "Basic text editor",
-        "authentication": "User accounts and authentication",
-        "languages": "Multi-language support"
+        "initialRelease": "Pierwsze wydanie Wryterio",
+        "bookChapter": "Zarządzanie książkami i rozdziałami",
+        "darkMode": "Tryb ciemny i jasny",
+        "textEditor": "Podstawowy edytor tekstu",
+        "authentication": "Konta użytkowników i uwierzytelnianie",
+        "languages": "Obsługa wielu języków"
       }
     },
-    "stayTuned": "Bądźcie na bieżąco, aby poznać więcej aktualizacji i nowych funkcji, które pojawią się wkrótce!"
+    "stayTuned": "Śledź dalsze aktualizacje i nowe funkcje, które pojawią się wkrótce!"
   },
   "guide": {
     "title": "Przewodnik Użytkownika",
@@ -537,22 +554,26 @@
       "description": "Ten przewodnik pomoże Ci zrozumieć główne funkcje Wryterio i jak efektywnie z nich korzystać. Wryterio zostało zaprojektowane, aby było proste i intuicyjne, pozwalając Ci skupić się na pisaniu bez rozpraszania uwagi. Niezależnie od tego, czy pracujesz nad powieścią, opowiadaniem czy jakimkolwiek innym projektem pisarskim, Wryterio oferuje narzędzia potrzebne do organizacji pracy i utrzymania produktywności."
     },
     "features": {
-      "title": "Przewodnik po Funkcjach",
+      "title": "Przewodnik po funkcjach",
       "bookManagement": {
-        "title": "Zarządzanie Książkami",
+        "title": "Zarządzanie książkami",
         "description": "Książki są głównymi kontenerami dla Twoich projektów pisarskich. Każda książka może zawierać wiele rozdziałów i służy jako jednostka organizacyjna dla Twojej pracy.",
         "questions": {
           "create": {
             "question": "Jak utworzyć nową książkę?",
-            "answer": "Aby utworzyć nową książkę, kliknij przycisk 'Nowa książka' w górnej części paska bocznego na stronie edytora. Spowoduje to natychmiastowe utworzenie nowej książki z domyślnym tytułem i pierwszym rozdziałem. Twoja nowa książka pojawi się na pasku bocznym i możesz od razu zacząć pisać. Domyślny tytuł będzie czymś w rodzaju 'Tytuł Książki', który możesz łatwo zmienić. Możesz tworzyć wiele książek, aby utrzymać różne projekty oddzielnie i zorganizowane."
+            "answer": "Aby utworzyć nową książkę, kliknij przycisk 'Nowa książka' w górnej części paska bocznego na stronie edytora. Spowoduje to natychmiastowe utworzenie nowej książki z domyślnym tytułem i pierwszym rozdziałem. Twoja nowa książka pojawi się na pasku bocznym i możesz od razu zacząć pisać. Domyślny tytuł będzie czymś w rodzaju 'Tytuł książki', który możesz łatwo zmienić. Możesz tworzyć wiele książek, aby utrzymać różne projekty oddzielnie i zorganizowane."
           },
           "edit": {
             "question": "Jak edytować tytuł mojej książki?",
-            "answer": "Istnieją dwa sposoby edycji tytułu książki. Możesz kliknąć bezpośrednio na tytuł książki w górnym pasku nawigacyjnym edytora, który zmieni się w edytowalny pole tekstowe. Alternatywnie, gdy wybierzesz książkę z paska bocznego, jej tytuł zostanie wyświetlony w górnym pasku, gdzie możesz go edytować. Po prostu wpisz nowy tytuł, a zostanie on automatycznie zapisany podczas pisania. Utrzymywanie tytułów książek jako jasnych i opisowych pomaga szybko identyfikować różne projekty."
+            "answer": "Istnieją dwa sposoby edycji tytułu Twojej książki. Możesz kliknąć bezpośrednio na tytuł książki w górnym pasku nawigacyjnym edytora, który zmieni się w edytowalne pole tekstowe. Alternatywnie, gdy wybierzesz książkę na pasku bocznym, jej tytuł pojawi się w górnym pasku, gdzie możesz go edytować. Po prostu wpisz swój nowy tytuł, a zostanie on automatycznie zapisany podczas pisania. Utrzymywanie tytułów książek jasnymi i opisowymi pomaga szybko identyfikować różne projekty."
+          },
+          "bookMetadata": {
+            "question": "Jak edytować metadane mojej książki?",
+            "answer": "Wryterio oferuje dedykowaną kartę metadanych książki, która pojawia się jako pierwsza karta w edytorze. Ta niezamykalna karta zapewnia łatwy dostęp do wszystkich ważnych szczegółów Twojej książki. Tutaj możesz edytować tytuł książki, imię autora, opis i ustawić docelową liczbę słów dla całej książki. Karta metadanych książki pokazuje również Twoją obecną liczbę słów i postęp w kierunku celu, z wizualnym paskiem postępu, który automatycznie aktualizuje się podczas pisania. Ta scentralizowana lokalizacja ułatwia utrzymanie spójnych informacji o Twojej książce przez cały proces pisania."
           },
           "delete": {
             "question": "Jak usunąć książkę, której już nie potrzebuję?",
-            "answer": "Aby usunąć książkę, znajdź ją na pasku bocznym i poszukaj ikony kosza, która pojawia się, gdy najedziesz kursorem na tytuł książki. Kliknij tę ikonę, aby rozpocząć proces usuwania. Zostaniesz poproszony o potwierdzenie tej akcji, ponieważ usunięcie książki trwale usuwa wszystkie jej rozdziały i zawartość. Upewnij się, że wyeksportowałeś swoją książkę przed jej usunięciem, jeśli możesz potrzebować zawartości później, ponieważ tej akcji nie można cofnąć."
+            "answer": "Aby usunąć książkę, zlokalizuj ją na pasku bocznym i poszukaj ikony kosza, która pojawia się, gdy najedziesz kursorem na tytuł książki. Kliknij tę ikonę, aby rozpocząć proces usuwania. Zostaniesz poproszony o potwierdzenie tej akcji, ponieważ usunięcie książki trwale usuwa wszystkie jej rozdziały i zawartość. Upewnij się, że wyeksportowałeś swoją książkę przed usunięciem, jeśli możesz potrzebować treści później, ponieważ tej akcji nie można cofnąć."
           }
         }
       },
@@ -638,7 +659,7 @@
         "questions": {
           "benefits": {
             "question": "Jakie korzyści otrzymuję z Premium?",
-            "answer": "Subskrypcja Wryterio Premium odblokowuje kilka potężnych funkcji, aby ulepszyć Twoje doświadczenie pisania. Członkowie Premium mają dostęp do zaawansowanych narzędzi edycyjnych, rozszerzonej pojemności przechowywania dla większej liczby książek i rozdziałów (plan darmowy jest ograniczony do jednej książki i trzech rozdziałów), priorytetowej obsługi klienta i wczesnego dostępu do nowych funkcji, zanim zostaną udostępnione publicznie. Będziesz również mógł korzystać z Wryterio bez reklam, cieszyć się dodatkowymi opcjami motywów, aby spersonalizować swoje środowisko pisania, i uzyskać dostęp do ekskluzywnych szablonów pisania zaprojektowanych dla różnych gatunków i stylów pisania."
+            "answer": "Subskrypcja Wryterio Premium odblokowuje kilka potężnych funkcji, aby ulepszyć Twoje doświadczenie pisania. Członkowie Premium mają dostęp do zaawansowanych narzędzi edycyjnych, rozszerzonej pojemności przechowywania dla większej liczby książek i rozdziałów (plan darmowy jest ograniczony do jednej książki i trzech rozdziałów), priorytetowej obsługi klienta i wczesnego dostępu do nowych funkcji, zanim zostaną udostępnione publicznie. Będziesz również mógł korystać z Wryterio bez reklam, cieszyć się dodatkowymi opcjami motywów, aby spersonalizować swoje środowisko pisania, i uzyskać dostęp do ekskluzywnych szablonów pisania zaprojektowanych dla różnych gatunków i stylów pisania."
           },
           "upgrade": {
             "question": "Jak przejść na Premium?",

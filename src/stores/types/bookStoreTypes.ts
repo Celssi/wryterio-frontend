@@ -7,6 +7,8 @@ export type BookStoreState = {
   currentBookId: string | null;
   currentChapterId: string | null;
   openChapterIds: string[];
+  lastOpenChapterByBookId: Record<string, string[]>; // Map of bookId -> array of last opened chapter IDs
+  lastActiveChapterByBookId: Record<string, string>; // Map of bookId -> ID of the last active chapter
 };
 
 /**
@@ -30,13 +32,17 @@ export interface IBookStore {
   createBook(title: string): Promise<Book>;
   deleteBook(bookId: string): Promise<void>;
   selectBook(bookId: string): Promise<void>;
-  updateBookTitle(bookId: string, title: string): Promise<void>;
+  updateBookTitle(title: string): Promise<void>;
+  updateBookAuthor(author: string): Promise<void>;
+  updateBookDescription(description: string): Promise<void>;
+  updateBookTargetWordCount(targetWordCount: string): Promise<void>;
 
   // Chapter operations
   createChapter(title: string): Promise<Chapter>;
   deleteChapter(chapterId: string): Promise<void>;
   selectChapter(chapterId: string): Promise<void>;
   closeChapter(chapterId: string): void;
+  clearCurrentChapter(): void;
   updateChapterContent(chapterId: string, content: string): Promise<void>;
   updateChapterTitle(chapterId: string, title: string): Promise<void>;
   reorderChapters(reorderedChapterIds: string[]): Promise<void>;

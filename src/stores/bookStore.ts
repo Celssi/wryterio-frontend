@@ -19,6 +19,8 @@ export class BookStore implements IBookStore {
   currentBook: Book | null = null;
   currentChapter: Chapter | null = null;
   openChapters: Chapter[] = [];
+  lastOpenChapterByBookId: Record<string, string[]> = {};
+  lastActiveChapterByBookId: Record<string, string> = {};
   initialized: boolean = false;
   isLoading: boolean = false;
 
@@ -36,6 +38,8 @@ export class BookStore implements IBookStore {
       this.currentBook = null;
       this.currentChapter = null;
       this.openChapters = [];
+      this.lastOpenChapterByBookId = {};
+      this.lastActiveChapterByBookId = {};
       this.initialized = false;
       this.isLoading = false;
     });
@@ -104,7 +108,9 @@ export class BookStore implements IBookStore {
       const state = prepareStateForStorage(
         this.currentBook,
         this.currentChapter,
-        this.openChapters
+        this.openChapters,
+        this.lastOpenChapterByBookId,
+        this.lastActiveChapterByBookId
       );
       await firestoreService.saveBookState(currentUser.uid, state);
     }
@@ -118,15 +124,20 @@ export class BookStore implements IBookStore {
     if (currentUser) {
       const state = await firestoreService.loadBookState(currentUser.uid);
       if (state) {
-        const { currentBook, currentChapter, openChapters } = restoreStateFromStorage(
-          this.books,
-          state
-        );
+        const {
+          currentBook,
+          currentChapter,
+          openChapters,
+          lastOpenChapterByBookId,
+          lastActiveChapterByBookId,
+        } = restoreStateFromStorage(this.books, state);
 
         runInAction(() => {
           this.currentBook = currentBook;
           this.currentChapter = currentChapter;
           this.openChapters = openChapters;
+          this.lastOpenChapterByBookId = lastOpenChapterByBookId || {};
+          this.lastActiveChapterByBookId = lastActiveChapterByBookId || {};
         });
       }
     }
@@ -159,10 +170,46 @@ export class BookStore implements IBookStore {
     runInAction(() => {
       this.currentBook = book;
 
-      // Reset chapter selection when changing books
-      if (book.chapters.length > 0) {
-        this.currentChapter = book.chapters[0];
-        this.openChapters = [book.chapters[0]];
+      // Check if there are last opened chapters for this book
+      const lastChapterIds = this.lastOpenChapterByBookId[bookId] || [];
+      const chaptersToOpen: Chapter[] = [];
+      let currentChapter: Chapter | null = null;
+
+      // Find all last opened chapters that still exist
+      if (lastChapterIds.length > 0) {
+        for (const chapterId of lastChapterIds) {
+          const chapter = book.chapters.find(c => c.id === chapterId);
+          if (chapter) {
+            chaptersToOpen.push(chapter);
+          }
+        }
+      }
+
+      // If no last opened chapters were found or they don't exist anymore, use the first chapter
+      if (chaptersToOpen.length === 0 && book.chapters.length > 0) {
+        const firstChapter = book.chapters[0];
+        chaptersToOpen.push(firstChapter);
+        currentChapter = firstChapter;
+      } else if (chaptersToOpen.length > 0) {
+        // Try to set the current chapter to the last active one
+        const lastActiveChapterId = this.lastActiveChapterByBookId[bookId];
+        if (lastActiveChapterId) {
+          const activeChapter = book.chapters.find(c => c.id === lastActiveChapterId);
+          if (activeChapter) {
+            currentChapter = activeChapter;
+          } else {
+            // If the last active chapter no longer exists, use the first open chapter
+            currentChapter = chaptersToOpen[0];
+          }
+        } else {
+          // If no last active chapter is stored, use the first open chapter
+          currentChapter = chaptersToOpen[0];
+        }
+      }
+
+      if (chaptersToOpen.length > 0) {
+        this.currentChapter = currentChapter;
+        this.openChapters = chaptersToOpen;
       } else {
         this.currentChapter = null;
         this.openChapters = [];
@@ -306,6 +353,19 @@ export class BookStore implements IBookStore {
       if (this.openChapters.length === 0 && newCurrentChapter) {
         this.openChapters = [newCurrentChapter];
       }
+
+      // Update the list of open chapters for this book
+      if (this.currentBook) {
+        this.lastOpenChapterByBookId[this.currentBook.id] = this.openChapters.map(c => c.id);
+
+        // Update last active chapter if needed
+        if (
+          this.lastActiveChapterByBookId[this.currentBook.id] === chapterId &&
+          newCurrentChapter
+        ) {
+          this.lastActiveChapterByBookId[this.currentBook.id] = newCurrentChapter.id;
+        }
+      }
     });
 
     await this.saveToStorage();
@@ -381,12 +441,48 @@ export class BookStore implements IBookStore {
   async updateBookTitle(title: string) {
     if (!this.currentBook) return;
 
-    const updatedBook = bookService.updateBookTitle(this.currentBook, title);
+    const updatedBook = { ...this.currentBook, title };
+    this.updateBookInState(updatedBook);
+    this.currentBook = updatedBook;
 
-    runInAction(() => {
-      this.updateBookInState(updatedBook);
-      this.currentBook = updatedBook;
-    });
+    await this.saveToStorage();
+  }
+
+  /**
+   * Update the author of the current book
+   */
+  async updateBookAuthor(author: string) {
+    if (!this.currentBook) return;
+
+    const updatedBook = { ...this.currentBook, author };
+    this.updateBookInState(updatedBook);
+    this.currentBook = updatedBook;
+
+    await this.saveToStorage();
+  }
+
+  /**
+   * Update the description of the current book
+   */
+  async updateBookDescription(description: string) {
+    if (!this.currentBook) return;
+
+    const updatedBook = { ...this.currentBook, description };
+    this.updateBookInState(updatedBook);
+    this.currentBook = updatedBook;
+
+    await this.saveToStorage();
+  }
+
+  /**
+   * Update the target word count of the current book
+   */
+  async updateBookTargetWordCount(targetWordCount: string) {
+    if (!this.currentBook) return;
+
+    const updatedBook = { ...this.currentBook, targetWordCount };
+    this.updateBookInState(updatedBook);
+    this.currentBook = updatedBook;
 
     await this.saveToStorage();
   }
@@ -407,6 +503,13 @@ export class BookStore implements IBookStore {
       // If the chapter isn't already open, open it
       if (!this.isChapterOpen(chapterId)) {
         this.openChapters = [...this.openChapters, chapter];
+      }
+
+      // Save all open chapters for this book
+      if (this.currentBook) {
+        this.lastOpenChapterByBookId[this.currentBook.id] = this.openChapters.map(c => c.id);
+        // Save this as the last active chapter for this book
+        this.lastActiveChapterByBookId[this.currentBook.id] = chapterId;
       }
     });
 
@@ -433,8 +536,19 @@ export class BookStore implements IBookStore {
       // If we closed the current chapter, select a new one
       if (this.currentChapter?.id === chapterId) {
         // Try to select the chapter after the closed one, or before if it was the last
-        this.currentChapter =
+        const newCurrentChapter =
           updatedOpenChapters[chapterIndex] || updatedOpenChapters[chapterIndex - 1] || null;
+        this.currentChapter = newCurrentChapter;
+
+        // Update the last active chapter if we're changing it
+        if (this.currentBook && newCurrentChapter) {
+          this.lastActiveChapterByBookId[this.currentBook.id] = newCurrentChapter.id;
+        }
+      }
+
+      // Update the list of open chapters for this book
+      if (this.currentBook) {
+        this.lastOpenChapterByBookId[this.currentBook.id] = updatedOpenChapters.map(c => c.id);
       }
     });
 
@@ -655,6 +769,24 @@ export class BookStore implements IBookStore {
   findChapterOrSubchapterById(chapterId: string): Chapter | null {
     if (!this.currentBook) return null;
     return bookService.findChapterById(this.currentBook, chapterId);
+  }
+
+  /**
+   * Clear the current chapter without affecting open chapters
+   */
+  clearCurrentChapter() {
+    if (!this.currentBook) return;
+
+    runInAction(() => {
+      this.currentChapter = null;
+      
+      // Also update the last active chapter for this book
+      if (this.currentBook) {
+        delete this.lastActiveChapterByBookId[this.currentBook.id];
+      }
+    });
+
+    this.saveToStorage();
   }
 }
 

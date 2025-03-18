@@ -31,12 +31,16 @@ export function findChapterById(
 export function prepareStateForStorage(
   currentBook: Book | null,
   currentChapter: Chapter | null,
-  openChapters: Chapter[]
+  openChapters: Chapter[],
+  lastOpenChapterByBookId: Record<string, string[]> = {},
+  lastActiveChapterByBookId: Record<string, string> = {}
 ): BookStoreState {
   return {
     currentBookId: currentBook?.id || null,
     currentChapterId: currentChapter?.id || null,
     openChapterIds: openChapters.map(chapter => chapter.id),
+    lastOpenChapterByBookId,
+    lastActiveChapterByBookId,
   };
 }
 
@@ -50,11 +54,15 @@ export function restoreStateFromStorage(
   currentBook: Book | null;
   currentChapter: Chapter | null;
   openChapters: Chapter[];
+  lastOpenChapterByBookId: Record<string, string[]>;
+  lastActiveChapterByBookId: Record<string, string>;
 } {
   // Default values
   let currentBook: Book | null = null;
   let currentChapter: Chapter | null = null;
   const openChapters: Chapter[] = [];
+  const lastOpenChapterByBookId = state.lastOpenChapterByBookId || {};
+  const lastActiveChapterByBookId = state.lastActiveChapterByBookId || {};
 
   // Restore current book if it exists
   if (state.currentBookId) {
@@ -77,5 +85,5 @@ export function restoreStateFromStorage(
     }
   }
 
-  return { currentBook, currentChapter, openChapters };
+  return { currentBook, currentChapter, openChapters, lastOpenChapterByBookId, lastActiveChapterByBookId };
 }

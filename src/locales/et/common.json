@@ -83,19 +83,26 @@
     "noChapters": "Peatükke pole veel. Loo oma esimene peatükk, et alustada kirjutamist.",
     "noBookSelected": "Raamatut pole valitud",
     "addChapter": "Lisa peatükk",
+    "bookDetails": "Raamatu üksikasjad",
+    "bookWordCount": "Praegune sõnade arv",
+    "complete": "valmis",
+    "words": "sõna",
+    "by": "autor",
     "welcome": {
-      "title": "Tere tulemast Wryteriosse",
-      "description": "Loo uus raamat, et alustada oma kirjutamisretke."
+      "title": "Tere tulemast Wryteriole",
+      "description": "Loo uus raamat, et alustada oma kirjutamisteekonda."
     },
     "noChapter": {
       "title": "Peatükki pole valitud.",
-      "description": "Loo uus peatükk, et alustada oma kirjutamist."
+      "description": "Loo uus peatükk, et alustada kirjutamist."
     },
     "placeholders": {
       "bookTitle": "Raamatu pealkiri",
+      "bookAuthor": "Autor",
+      "bookDescription": "Kirjeldus",
       "chapterTitle": "Peatüki pealkiri",
       "chapterContent": "Alusta oma loo kirjutamist...",
-      "targetWordCount": "Sihtsõnade arv"
+      "targetWordCount": "Sihtmärgi sõnade arv"
     },
     "tooltips": {
       "newChapter": "Uus peatükk",
@@ -491,7 +498,7 @@
     }
   },
   "changelog": {
-    "title": "Muudatused",
+    "title": "Muudatuste logi",
     "lastUpdated": "Viimati uuendatud",
     "version": "Versioon",
     "date": "Kuupäev",
@@ -499,28 +506,37 @@
     "changed": "Muudetud",
     "fixed": "Parandatud",
     "removed": "Eemaldatud",
-    "stayTuned": "Jälgi meid, et saada teada rohkem uuendusi ja uusi funktsioone!",
+    "improved": "Täiustatud",
+    "v030": {
+      "added": {
+        "bookMetadataTab": "Uus mittesulguv raamatu metaandmete vahekaart raamatu üksikasjadele lihtsamaks juurdepääsuks"
+      },
+      "improved": {
+        "bookManagement": "Täiustatud raamatute haldamine spetsiaalse raamatu üksikasjade vahekaardiga"
+      }
+    },
     "v020": {
       "added": {
-        "subchapters": "Alapeatükkide funktsioon paremaks sisu korraldamiseks",
-        "richText": "Rikastatud tekstiredaktor vormindamise võimalustega",
-        "dragDrop": "Lohistamise ja kukkutamise korraldus peatükkide ja alapeatükkide jaoks"
+        "subchapters": "Alapeatükkide funktsioon parema sisu organiseerimiseks",
+        "richText": "Rikkalik tekstiredaktor vormindamisvalikutega",
+        "dragDrop": "Lohista ja aseta organiseerimisfunktsioon peatükkide ja alapeatükkide jaoks"
       },
       "changed": {
-        "ui": "Parandatud kasutajaliides redaktori kogemuse jaoks",
-        "performance": "Parandatud jõudlust suuremate dokumentide jaoks"
+        "ui": "Täiustatud kasutajaliides redaktori kogemuse jaoks",
+        "performance": "Suurem jõudlus mahukamate dokumentide puhul"
       }
     },
     "v010": {
       "added": {
-        "initialRelease": "Wryterio esialgne väljalase",
+        "initialRelease": "Wryterio esmaväljalase",
         "bookChapter": "Raamatute ja peatükkide haldamine",
         "darkMode": "Tume ja hele režiim",
-        "textEditor": "Põhiline tekstiredaktor",
+        "textEditor": "Baastekstiredaktor",
         "authentication": "Kasutajakontod ja autentimine",
         "languages": "Mitmekeelne tugi"
       }
-    }
+    },
+    "stayTuned": "Jälgige edasisi uuendusi ja uusi funktsioone, mis on varsti tulemas!"
   },
   "guide": {
     "title": "Kasutusjuhend",
@@ -533,19 +549,23 @@
       "title": "Funktsioonide juhend",
       "bookManagement": {
         "title": "Raamatute haldamine",
-        "description": "Raamatud on sinu kirjutamisprojektide põhikonteinerid. Iga raamat võib sisaldada mitmeid peatükke ja toimib sinu töö organiseerimise ühikuna.",
+        "description": "Raamatud on peamised mahutid teie kirjutamisprojektide jaoks. Iga raamat võib sisaldada mitut peatükki ja toimib teie töö korraldusüksusena.",
         "questions": {
           "create": {
-            "question": "Kuidas luua uus raamat?",
-            "answer": "Uue raamatu loomiseks klõpsa redaktori lehe ülaosas asuvale nupule 'Uus raamat'. See loob koheselt uue raamatu vaikepealkirja ja esimese peatükiga. Sinu uus raamat ilmub külgriba ja saad kohe kirjutama hakata. Vaikepealkiri on midagi nagu 'Raamatu pealkiri', mida saad kergesti muuta. Saad luua mitmeid raamatuid, et hoida erinevaid projekte eraldi ja organiseerituna."
+            "question": "Kuidas luua uut raamatut?",
+            "answer": "Uue raamatu loomiseks klõpsake redaktori lehe külgribal oleval nupul 'Uus raamat'. See loob kohe uue raamatu vaikepealkirja ja esimese peatükiga. Teie uus raamat ilmub külgribale ja saate kohe kirjutama hakata. Vaikimisi pealkiri on midagi sellist nagu 'Raamatu pealkiri', mida saate hõlpsasti muuta. Erinevate projektide eraldi ja korrastatud hoidmiseks saate luua mitu raamatut."
           },
           "edit": {
             "question": "Kuidas muuta oma raamatu pealkirja?",
-            "answer": "Raamatu pealkirja muutmiseks on kaks viisi. Saad klõpsata otse raamatu pealkirjal redaktori ülanavigatsiooniribal, mis muutub redigeeritavaks tekstiväljaks. Alternatiivina, kui valid raamatu külgribal, ilmub selle pealkiri ülareale, kus saad seda redigeerida. Lihtsalt kirjuta oma uus pealkiri ja see salvestatakse automaatselt kirjutamise ajal. Raamatu pealkirjade selge ja kirjeldava hoidmine aitab sul kiiresti tuvastada erinevaid projekte."
+            "answer": "Oma raamatu pealkirja muutmiseks on kaks viisi. Võite klõpsata otse raamatu pealkirjal redaktori ülemises navigeerimisribal, mis muutub redigeeritavaks tekstiväljaks. Teise võimalusena ilmub külgribalt raamatu valimisel selle pealkiri ülemisse ribale, kus saate seda muuta. Lihtsalt sisestage oma uus pealkiri ja see salvestatakse automaatselt kirjutamise ajal. Selgete ja kirjeldavate raamatupealkirjade hoidmine aitab teil kiiresti tuvastada oma erinevaid projekte."
+          },
+          "bookMetadata": {
+            "question": "Kuidas redigeerida oma raamatu metaandmeid?",
+            "answer": "Wryterio pakub spetsiaalset raamatu metaandmete vahekaarti, mis ilmub redaktoris esimese vahekaardina. See mittesulguv vahekaart annab teile lihtsa juurdepääsu kõigile oma raamatu olulistele detailidele. Siin saate muuta oma raamatu pealkirja, autori nime, kirjeldust ja määrata sõnade arvu eesmärgi kogu raamatule. Raamatu metaandmete vahekaart näitab ka teie praegust sõnade arvu ja edenemist eesmärgi poole, koos visuaalse edenemisribaga, mis uueneb automaatselt kirjutamise ajal. See tsentraliseeritud asukoht teeb lihtsamaks järjepideva teabe säilitamise teie raamatu kohta kogu kirjutamisprotsessi jooksul."
           },
           "delete": {
-            "question": "Kuidas kustutada raamatut, mida enam ei vajata?",
-            "answer": "Raamatu kustutamiseks leia see külgribalt ja otsi prügikasti ikooni, mis ilmub, kui hoiad kursorit raamatu pealkirja kohal. Klõpsa sellel ikoonil, et alustada kustutamisprotsessi. Palutakse sul seda tegevust kinnitada, kuna raamatu kustutamine kustutab jäädavalt kõik selle peatükid ja sisu. Enne kustutamist veendu, et ekspordid oma raamatu, kui võiksid sisu hiljem vajada, kuna seda tegevust ei saa tagasi võtta."
+            "question": "Kuidas kustutada raamatut, mida ma enam ei vaja?",
+            "answer": "Raamatu kustutamiseks leidke see külgribal ja otsige prügikasti ikooni, mis ilmub, kui hiirekursor liigub raamatu pealkirja kohal. Kustutamise alustamiseks klõpsake sellel ikoonil. Teil palutakse kinnitada see toiming, kuna raamatu kustutamine eemaldab jäädavalt kõik selle peatükid ja sisu. Kindlasti eksportige oma raamat enne kustutamist, kui võite hiljem sisu vajada, kuna seda toimingut ei saa tagasi võtta."
           }
         }
       },

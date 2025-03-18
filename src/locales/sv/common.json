@@ -83,9 +83,14 @@
     "noChapters": "Inga kapitel ännu. Skapa ditt första kapitel för att börja skriva.",
     "noBookSelected": "Ingen bok vald",
     "addChapter": "Lägg till kapitel",
+    "bookDetails": "Bokdetaljer",
+    "bookWordCount": "Aktuellt ordantal",
+    "complete": "komplett",
+    "words": "ord",
+    "by": "av",
     "welcome": {
       "title": "Välkommen till Wryterio",
-      "description": "Skapa en ny bok för att komma igång med din skrivresa."
+      "description": "Skapa en ny bok för att börja din skrivresa."
     },
     "noChapter": {
       "title": "Inget kapitel valt.",
@@ -93,6 +98,8 @@
     },
     "placeholders": {
       "bookTitle": "Boktitel",
+      "bookAuthor": "Författare",
+      "bookDescription": "Beskrivning",
       "chapterTitle": "Kapiteltitel",
       "chapterContent": "Börja skriva din berättelse...",
       "targetWordCount": "Målordantal"
@@ -487,36 +494,45 @@
     }
   },
   "changelog": {
-    "title": "Changelog",
-    "lastUpdated": "Last updated",
+    "title": "Ändringslogg",
+    "lastUpdated": "Senast uppdaterad",
     "version": "Version",
-    "date": "Date",
-    "added": "Added",
-    "changed": "Changed",
-    "fixed": "Fixed",
-    "removed": "Removed",
+    "date": "Datum",
+    "added": "Tillagt",
+    "changed": "Ändrat",
+    "fixed": "Fixat",
+    "removed": "Borttaget",
+    "improved": "Förbättrat",
+    "v030": {
+      "added": {
+        "bookMetadataTab": "Ny ej stängbar flikt för bokmetadata för enklare åtkomst till bokinformation"
+      },
+      "improved": {
+        "bookManagement": "Förbättrad bokhantering med en dedikerad flik för bokinformation"
+      }
+    },
     "v020": {
       "added": {
-        "subchapters": "Subchapters feature for better content organization",
-        "richText": "Rich text editor with formatting options",
-        "dragDrop": "Drag and drop organization for chapters and subchapters"
+        "subchapters": "Underkapitelfunktion för bättre innehållsorganisation",
+        "richText": "Rik textredigerare med formateringsalternativ",
+        "dragDrop": "Dra och släpp-organisation för kapitel och underkapitel"
       },
       "changed": {
-        "ui": "Improved user interface for the editor experience",
-        "performance": "Enhanced performance for larger documents"
+        "ui": "Förbättrat användargränssnitt för redigeringsupplevelsen",
+        "performance": "Förbättrad prestanda för större dokument"
       }
     },
     "v010": {
       "added": {
-        "initialRelease": "Initial release of Wryterio",
-        "bookChapter": "Book and chapter management",
-        "darkMode": "Dark and light mode",
-        "textEditor": "Basic text editor",
-        "authentication": "User accounts and authentication",
-        "languages": "Multi-language support"
+        "initialRelease": "Initial release av Wryterio",
+        "bookChapter": "Bok- och kapitelhantering",
+        "darkMode": "Mörkt och ljust läge",
+        "textEditor": "Grundläggande textredigerare",
+        "authentication": "Användarkonton och autentisering",
+        "languages": "Flerspråksstöd"
       }
     },
-    "stayTuned": "Håll utkik efter fler uppdateringar och nya funktioner som kommer snart!"
+    "stayTuned": "Håll utkik efter fler uppdateringar och nya funktioner snart!"
   },
   "guide": {
     "title": "Användarhandbok",
@@ -529,19 +545,23 @@
       "title": "Funktionsguide",
       "bookManagement": {
         "title": "Bokhantering",
-        "description": "Böcker är de huvudsakliga behållarna för dina skrivprojekt. Varje bok kan innehålla flera kapitel och fungerar som en organisatorisk enhet för ditt arbete.",
+        "description": "Böcker är de primära behållarna för dina skrivprojekt. Varje bok kan innehålla flera kapitel och fungerar som en organisatorisk enhet för ditt arbete.",
         "questions": {
           "create": {
             "question": "Hur skapar jag en ny bok?",
-            "answer": "För att skapa en ny bok, klicka på knappen 'Ny bok' högst upp i sidofältet på editorsidan. Detta skapar omedelbart en ny bok med en standardtitel och ett första kapitel. Din nya bok dyker upp i sidofältet, och du kan börja skriva direkt. Standardtiteln kommer att vara något som 'Boktitel' som du enkelt kan ändra. Du kan skapa flera böcker för att hålla olika projekt separerade och organiserade."
+            "answer": "För att skapa en ny bok, klicka på knappen 'Ny bok' högst upp i sidofältet på redigeringssidan. Detta skapar omedelbart en ny bok med en standardtitel och ett första kapitel. Din nya bok kommer att visas i sidofältet, och du kan börja skriva direkt. Standardtiteln kommer att vara något som 'Boktitel' som du enkelt kan ändra. Du kan skapa flera böcker för att hålla olika projekt separata och organiserade."
           },
           "edit": {
             "question": "Hur redigerar jag titeln på min bok?",
-            "answer": "Det finns två sätt att redigera titeln på din bok. Du kan klicka direkt på boktiteln i editorns övre navigationsfält, som kommer att förvandlas till ett redigerbart textfält. Alternativt, när du väljer en bok i sidofältet, kommer dess titel att visas i det övre fältet där du kan redigera den. Skriv bara in din nya titel, och den kommer att sparas automatiskt medan du skriver. Att hålla dina boktitlar tydliga och beskrivande hjälper dig att snabbt identifiera dina olika projekt."
+            "answer": "Det finns två sätt att redigera din boktitel. Du kan klicka direkt på boktiteln i redigerarens övre navigeringsfält, vilket kommer att förvandlas till ett redigerbart textfält. Alternativt, när du väljer en bok i sidofältet kommer dess titel att visas i den övre fältet där du kan redigera den. Skriv bara in din nya titel och den sparas automatiskt medan du skriver. Att hålla dina boktitlar tydliga och beskrivande hjälper dig att snabbt identifiera dina olika projekt."
+          },
+          "bookMetadata": {
+            "question": "Hur redigerar jag metadata för min bok?",
+            "answer": "Wryterio erbjuder en dedikerad flik för bokmetadata som visas som den första fliken i redigeraren. Denna ej stängbara flik ger dig enkel åtkomst till all viktig information om din bok. Här kan du redigera din boktitel, författarnamn, beskrivning och sätta ett målordantal för hela boken. Fliken för bokmetadata visar även ditt nuvarande ordantal och din framsteg mot ditt mål med en visuell framstegsindikator som uppdateras automatiskt medan du skriver. Denna centraliserade plats gör det enkelt att upprätthålla konsekvent information om din bok genom hela skrivprocessen."
           },
           "delete": {
-            "question": "Hur tar jag bort en bok jag inte längre behöver?",
-            "answer": "För att ta bort en bok, hitta den i sidofältet och leta efter papperskorgsikonenen som visas när du hovrar över boktiteln. Klicka på denna ikon för att starta borttagningsprocessen. Du kommer att ombes bekräfta denna åtgärd eftersom att ta bort en bok permanent tar bort alla dess kapitel och innehåll. Se till att exportera din bok innan du tar bort den om du kan behöva innehållet senare, eftersom denna åtgärd inte kan ångras."
+            "question": "Hur tar jag bort en bok som jag inte längre behöver?",
+            "answer": "För att ta bort en bok, lokalisera den i sidofältet och leta efter papperskorgikonen som visas när du hovrar över boktiteln. Klicka på denna ikon för att starta borttagningsprocessen. Du kommer att bli ombedd att bekräfta denna åtgärd eftersom att ta bort en bok permanent tar bort alla dess kapitel och innehåll. Se till att exportera din bok innan du tar bort den om du kan behöva innehållet senare, eftersom denna åtgärd inte kan ångras."
           }
         }
       },

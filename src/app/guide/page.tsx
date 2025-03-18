@@ -114,6 +114,15 @@ export default function GuidePage() {
 
                   <Box>
                     <Heading size="sm" mb={2} color={colors.accentColor}>
+                      {t('guide.features.bookManagement.questions.bookMetadata.question')}
+                    </Heading>
+                    <Text color={colors.textColor} lineHeight="taller">
+                      {t('guide.features.bookManagement.questions.bookMetadata.answer')}
+                    </Text>
+                  </Box>
+
+                  <Box>
+                    <Heading size="sm" mb={2} color={colors.accentColor}>
                       {t('guide.features.bookManagement.questions.delete.question')}
                     </Heading>
                     <Text color={colors.textColor} lineHeight="taller">

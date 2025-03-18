@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  BookMetadata,
   ChapterEditor,
   ChapterMetadata,
   EditorControls,
@@ -42,11 +43,27 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
 
   // For danger mode modal
   const [isDangerModeModalOpen, setIsDangerModeModalOpen] = useState(false);
+  // Track if book metadata tab is visible
+  const [isBookMetadataVisible, setIsBookMetadataVisible] = useState(false);
 
   // Get the edit bar mount from the store
   useEffect(() => {
     editorStateStore.setEditBarMount();
   }, [showSettingsBar, editorStateStore]);
+
+  // Set book metadata visibility to false when a chapter is selected
+  useEffect(() => {
+    if (currentChapter) {
+      setIsBookMetadataVisible(false);
+    }
+  }, [currentChapter]);
+
+  // Show book metadata tab by default when there are no open chapters
+  useEffect(() => {
+    if (currentBook && (!openChapters || openChapters.length === 0 || !currentChapter)) {
+      setIsBookMetadataVisible(true);
+    }
+  }, [currentBook, openChapters, currentChapter]);
 
   // Get the mount element from the store
   const editBarMount = editorStateStore.getEditBarMount();
@@ -61,11 +78,43 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
     }
   };
 
-  // Handler functions for book and chapter management
+  // Handler functions for book management
   const handleBookTitleUpdate = async (title: string) => {
     await bookStore.updateBookTitle(title);
   };
 
+  const handleBookAuthorUpdate = async (author: string) => {
+    if (currentBook) {
+      await bookStore.updateBookAuthor(author);
+    }
+  };
+
+  const handleBookDescriptionUpdate = async (description: string) => {
+    if (currentBook) {
+      await bookStore.updateBookDescription(description);
+    }
+  };
+
+  const handleBookTargetWordCountUpdate = async (targetWordCount: string) => {
+    if (currentBook) {
+      await bookStore.updateBookTargetWordCount(targetWordCount);
+    }
+  };
+
+  // Handle showing book metadata
+  const handleShowBookMetadata = () => {
+    setIsBookMetadataVisible(true);
+    // Clear the current chapter selection when showing book metadata
+    bookStore.clearCurrentChapter();
+  };
+
+  // Handle clicking on a chapter tab
+  const handleTabChange = (chapterId: string) => {
+    setIsBookMetadataVisible(false);
+    bookStore.selectChapter(chapterId);
+  };
+
+  // Handler functions for book and chapter management
   const handleChapterTitleUpdate = async (title: string) => {
     if (currentChapter) {
       await bookStore.updateChapterTitle(currentChapter.id, title);
@@ -101,6 +150,11 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   const handleCloseTab = async (e: ReactMouseEvent, chapterId: string) => {
     e.stopPropagation(); // Prevent tab selection when clicking the close button
     await bookStore.closeChapter(chapterId);
+    
+    // Show book metadata if all tabs are closed
+    if (openChapters.length <= 1) {
+      setIsBookMetadataVisible(true);
+    }
   };
 
   // Toggle danger mode modal
@@ -136,34 +190,61 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
         {/* Book Header */}
         <BookHeader
           bookTitle={currentBook.title}
+          book={currentBook}
           isDangerMode={isDangerMode}
           onBookTitleChange={handleBookTitleUpdate}
           onToggleDangerMode={toggleDangerModeModal}
         />
 
-        {openChapters.length > 0 ? (
+        {openChapters.length > 0 || isBookMetadataVisible ? (
           <Flex direction="column" h="100%" w="100%">
             {/* Custom Tabs */}
             <EditorTabs
               openChapters={openChapters}
               currentChapter={currentChapter}
-              onTabChange={chapterId => bookStore.selectChapter(chapterId)}
+              onTabChange={handleTabChange}
               onCloseTab={handleCloseTab}
               onChapterTitleUpdate={handleChapterTitleUpdate}
               showSettingsBar={showSettingsBar}
               setShowSettingsBar={editorStateStore.toggleSettingsBar}
               isFullscreen={isFullscreen}
               onFullscreenToggle={toggleFullscreen}
+              onShowBookMetadata={handleShowBookMetadata}
+              isBookMetadataVisible={isBookMetadataVisible}
             />
 
             {/* Tab content */}
             <Flex flex={1} direction="column" overflow="hidden">
+              {/* Book Metadata Tab Content */}
+              {isBookMetadataVisible && currentBook && (
+                <Box
+                  h="100%"
+                  p={0}
+                  display="flex"
+                  flexDirection="column"
+                  flex={1}
+                >
+                  <BookMetadata
+                    title={currentBook.title}
+                    author={currentBook.author || ''}
+                    description={currentBook.description || ''}
+                    targetWordCount={currentBook.targetWordCount || ''}
+                    book={currentBook}
+                    onTitleChange={handleBookTitleUpdate}
+                    onAuthorChange={handleBookAuthorUpdate}
+                    onDescriptionChange={handleBookDescriptionUpdate}
+                    onTargetWordCountChange={handleBookTargetWordCountUpdate}
+                  />
+                </Box>
+              )}
+
+              {/* Chapter Tabs Content */}
               {openChapters.map(chapter => (
                 <Box
                   key={chapter.id}
                   h="100%"
                   p={0}
-                  display={currentChapter?.id === chapter.id ? 'flex' : 'none'}
+                  display={currentChapter?.id === chapter.id && !isBookMetadataVisible ? 'flex' : 'none'}
                   flexDirection="column"
                   flex={1}
                 >

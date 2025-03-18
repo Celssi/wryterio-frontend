@@ -83,6 +83,11 @@
     "noChapters": "Noch keine Kapitel. Erstellen Sie Ihr erstes Kapitel, um mit dem Schreiben zu beginnen.",
     "noBookSelected": "Kein Buch ausgewählt",
     "addChapter": "Kapitel hinzufügen",
+    "bookDetails": "Buchdetails",
+    "bookWordCount": "Aktuelle Wortzahl",
+    "complete": "abgeschlossen",
+    "words": "Wörter",
+    "by": "von",
     "welcome": {
       "title": "Willkommen bei Wryterio",
       "description": "Erstellen Sie ein neues Buch, um mit Ihrer Schreibreise zu beginnen."
@@ -93,8 +98,10 @@
     },
     "placeholders": {
       "bookTitle": "Buchtitel",
+      "bookAuthor": "Autor",
+      "bookDescription": "Beschreibung",
       "chapterTitle": "Kapiteltitel",
-      "chapterContent": "Beginnen Sie Ihre Geschichte zu schreiben...",
+      "chapterContent": "Beginnen Sie, Ihre Geschichte zu schreiben...",
       "targetWordCount": "Zielwortzahl"
     },
     "tooltips": {
@@ -489,36 +496,45 @@
     }
   },
   "changelog": {
-    "title": "Changelog",
-    "lastUpdated": "Last updated",
+    "title": "Änderungsprotokoll",
+    "lastUpdated": "Zuletzt aktualisiert",
     "version": "Version",
-    "date": "Date",
-    "added": "Added",
-    "changed": "Changed",
-    "fixed": "Fixed",
-    "removed": "Removed",
+    "date": "Datum",
+    "added": "Hinzugefügt",
+    "changed": "Geändert",
+    "fixed": "Behoben",
+    "removed": "Entfernt",
+    "improved": "Verbessert",
+    "v030": {
+      "added": {
+        "bookMetadataTab": "Neuer nicht schließbarer Buchdetails-Tab für einfachen Zugriff auf Buchinformationen"
+      },
+      "improved": {
+        "bookManagement": "Verbesserte Buchverwaltung mit dediziertem Buchdetails-Tab"
+      }
+    },
     "v020": {
       "added": {
-        "subchapters": "Subchapters feature for better content organization",
-        "richText": "Rich text editor with formatting options",
-        "dragDrop": "Drag and drop organization for chapters and subchapters"
+        "subchapters": "Unterkapitel-Funktion für bessere Inhaltsorganisation",
+        "richText": "Rich-Text-Editor mit Formatierungsoptionen",
+        "dragDrop": "Drag-and-Drop-Organisation für Kapitel und Unterkapitel"
       },
       "changed": {
-        "ui": "Improved user interface for the editor experience",
-        "performance": "Enhanced performance for larger documents"
+        "ui": "Verbesserte Benutzeroberfläche für das Editor-Erlebnis",
+        "performance": "Verbesserte Leistung für größere Dokumente"
       }
     },
     "v010": {
       "added": {
-        "initialRelease": "Initial release of Wryterio",
-        "bookChapter": "Book and chapter management",
-        "darkMode": "Dark and light mode",
-        "textEditor": "Basic text editor",
-        "authentication": "User accounts and authentication",
-        "languages": "Multi-language support"
+        "initialRelease": "Erste Version von Wryterio",
+        "bookChapter": "Buch- und Kapitelverwaltung",
+        "darkMode": "Dunkler und heller Modus",
+        "textEditor": "Basis-Texteditor",
+        "authentication": "Benutzerkonten und Authentifizierung",
+        "languages": "Mehrsprachige Unterstützung"
       }
     },
-    "stayTuned": "Bleiben Sie dran für weitere Updates und neue Funktionen, die bald kommen werden!"
+    "stayTuned": "Bleiben Sie dran für weitere Updates und neue Funktionen in Kürze!"
   },
   "guide": {
     "title": "Benutzerhandbuch",
@@ -535,15 +551,19 @@
         "questions": {
           "create": {
             "question": "Wie erstelle ich ein neues Buch?",
-            "answer": "Um ein neues Buch zu erstellen, klicken Sie auf die Schaltfläche 'Neues Buch' oben in der Seitenleiste auf der Editor-Seite. Dies erstellt sofort ein neues Buch mit einem Standardtitel und einem ersten Kapitel. Ihr neues Buch erscheint in der Seitenleiste, und Sie können sofort mit dem Schreiben beginnen. Der Standardtitel wird etwas wie 'Buchtitel' sein, den Sie leicht ändern können. Sie können mehrere Bücher erstellen, um verschiedene Projekte getrennt und organisiert zu halten."
+            "answer": "Um ein neues Buch zu erstellen, klicken Sie auf die Schaltfläche 'Neues Buch' oben in der Seitenleiste auf der Editor-Seite. Dies erstellt sofort ein neues Buch mit einem Standardtitel und einem ersten Kapitel. Ihr neues Buch erscheint in der Seitenleiste und Sie können sofort mit dem Schreiben beginnen. Der Standardtitel ist etwas wie 'Buchtitel', den Sie leicht ändern können. Sie können mehrere Bücher erstellen, um verschiedene Projekte getrennt und organisiert zu halten."
           },
           "edit": {
             "question": "Wie kann ich den Titel meines Buches bearbeiten?",
-            "answer": "Es gibt zwei Möglichkeiten, den Titel Ihres Buches zu bearbeiten. Sie können direkt auf den Buchtitel in der oberen Navigationsleiste des Editors klicken, der sich in ein bearbeitbares Textfeld verwandelt. Alternativ erscheint, wenn Sie ein Buch in der Seitenleiste auswählen, sein Titel in der oberen Leiste, wo Sie ihn bearbeiten können. Geben Sie einfach Ihren neuen Titel ein, und er wird automatisch gespeichert, während Sie tippen. Wenn Sie Ihre Buchtitel klar und beschreibend halten, hilft dies, Ihre verschiedenen Projekte schnell zu identifizieren."
+            "answer": "Es gibt zwei Möglichkeiten, den Titel Ihres Buches zu bearbeiten. Sie können direkt auf den Buchtitel in der oberen Navigationsleiste des Editors klicken, der sich in ein bearbeitbares Textfeld verwandelt. Alternativ erscheint der Titel in der oberen Leiste, wenn Sie ein Buch in der Seitenleiste auswählen, wo Sie ihn bearbeiten können. Geben Sie einfach Ihren neuen Titel ein und er wird automatisch beim Tippen gespeichert. Wenn Sie Ihre Buchtitel klar und beschreibend halten, können Sie Ihre verschiedenen Projekte schnell identifizieren."
+          },
+          "bookMetadata": {
+            "question": "Wie bearbeite ich die Metadaten meines Buches?",
+            "answer": "Wryterio bietet einen speziellen Buchdetails-Tab, der als erster Tab im Editor erscheint. Dieser nicht schließbare Tab gibt Ihnen einfachen Zugriff auf alle wichtigen Details Ihres Buches. Hier können Sie den Titel Ihres Buches, den Autorennamen, die Beschreibung und das Ziel-Wortzahl für das gesamte Buch bearbeiten. Der Buchdetails-Tab zeigt auch Ihre aktuelle Wortzahl und den Fortschritt in Richtung Ihres Ziels an, mit einem visuellen Fortschrittsbalken, der sich automatisch aktualisiert, während Sie schreiben. Dieser zentrale Ort erleichtert es, konsistente Informationen über Ihr Buch während des gesamten Schreibprozesses zu pflegen."
           },
           "delete": {
             "question": "Wie lösche ich ein Buch, das ich nicht mehr benötige?",
-            "answer": "Um ein Buch zu löschen, lokalisieren Sie es in der Seitenleiste und suchen Sie nach dem Papierkorbsymbol, das erscheint, wenn Sie mit der Maus über den Buchtitel fahren. Klicken Sie auf dieses Symbol, um den Löschvorgang einzuleiten. Sie werden aufgefordert, diese Aktion zu bestätigen, da das Löschen eines Buches dauerhaft alle seine Kapitel und Inhalte löschen wird. Stellen Sie sicher, dass Sie Ihr Buch vor dem Löschen exportieren, falls Sie den Inhalt später benötigen könnten, da diese Aktion nicht rückgängig gemacht werden kann."
+            "answer": "Um ein Buch zu löschen, suchen Sie es in der Seitenleiste und suchen Sie das Papierkorbsymbol, das erscheint, wenn Sie mit der Maus über den Buchtitel fahren. Klicken Sie auf dieses Symbol, um den Löschvorgang zu starten. Sie werden gebeten, diese Aktion zu bestätigen, da beim Löschen eines Buches alle Kapitel und Inhalte dauerhaft gelöscht werden. Stellen Sie sicher, dass Sie Ihr Buch exportieren, bevor Sie es löschen, falls Sie den Inhalt später benötigen könnten, da diese Aktion nicht rückgängig gemacht werden kann."
           }
         }
       },

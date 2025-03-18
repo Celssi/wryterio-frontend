@@ -88,6 +88,11 @@
     "noChapters": "Ei vielä lukuja. Luo ensimmäinen lukusi aloittaaksesi kirjoittamisen.",
     "noBookSelected": "Ei kirjaa valittuna",
     "addChapter": "Lisää Luku",
+    "bookDetails": "Kirjan tiedot",
+    "bookWordCount": "Nykyinen sanamäärä",
+    "complete": "valmis",
+    "words": "sanaa",
+    "by": "kirjoittanut",
     "welcome": {
       "title": "Tervetuloa Wryterioon",
       "description": "Luo uusi kirja aloittaaksesi kirjoittamisen."
@@ -98,6 +103,8 @@
     },
     "placeholders": {
       "bookTitle": "Kirjan Otsikko",
+      "bookAuthor": "Kirjailija",
+      "bookDescription": "Kuvaus",
       "chapterTitle": "Luvun Otsikko",
       "chapterContent": "Aloita tarinasi kirjoittaminen...",
       "targetWordCount": "Tavoitesanamäärä"
@@ -503,6 +510,15 @@
     "changed": "Muutettu",
     "fixed": "Korjattu",
     "removed": "Poistettu",
+    "improved": "Parannettu",
+    "v030": {
+      "added": {
+        "bookMetadataTab": "Uusi kiinteä Kirjan tiedot -välilehti kirjan tietojen helpompaa käsittelyä varten"
+      },
+      "improved": {
+        "bookManagement": "Parannettu kirjojen hallinta omistetulla kirjan tiedot -välilehdellä"
+      }
+    },
     "v020": {
       "added": {
         "subchapters": "Alalukuominaisuus sisällön parempaa organisointia varten",
@@ -546,6 +562,10 @@
           "edit": {
             "question": "Miten muokkaan kirjani otsikkoa?",
             "answer": "On kaksi tapaa muokata kirjasi otsikkoa. Voit napsauttaa suoraan kirjan otsikkoa editorin ylemmässä navigointipalkissa, joka muuttuu muokattavaksi tekstikentäksi. Vaihtoehtoisesti, kun valitset kirjan sivupalkista, sen otsikko ilmestyy yläpalkkiin, jossa voit muokata sitä. Kirjoita vain uusi otsikkosi, ja se tallentuu automaattisesti kirjoittaessasi. Kirjojesi otsikoiden pitäminen selkeinä ja kuvaavina auttaa sinua tunnistamaan eri projektisi nopeasti."
+          },
+          "bookMetadata": {
+            "question": "Miten muokkaan kirjani metatietoja?",
+            "answer": "Wryteriossa on erityinen Kirjan tiedot -välilehti, joka näkyy ensimmäisenä välilehtenä editorissa. Tämä kiinteä välilehti antaa sinulle helpon pääsyn kaikkiin kirjasi tärkeisiin tietoihin. Täällä voit muokata kirjasi nimeä, tekijän nimeä, kuvausta ja asettaa tavoitesanamäärän koko kirjalle. Kirjan tiedot -välilehti näyttää myös nykyisen sanamäärän ja edistymisen kohti tavoitettasi, ja visuaalinen edistymispalkki päivittyy automaattisesti kirjoittaessasi. Tämä keskitetty sijainti helpottaa johdonmukaisten tietojen ylläpitämistä kirjastasi koko kirjoitusprosessin ajan."
           },
           "delete": {
             "question": "Miten poistan kirjan, jota en enää tarvitse?",
