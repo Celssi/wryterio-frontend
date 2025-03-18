@@ -7,7 +7,6 @@ import {
   EmptyChapterState,
   EmptyStateContainer,
 } from '@/components';
-import { GlowEffect } from '@/components/ui/effects';
 import { useColorMode } from '@/components/ui/providers/ColorMode';
 import { GradientTitle } from '@/components/ui/typography';
 import { useLocalization } from '@/hooks/useLocalization';
@@ -121,7 +120,6 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
       <EmptyStateContainer {...props}>
         <Box textAlign="center">
           <Box position="relative" mb={8} width="100%">
-            <GlowEffect />
             <GradientTitle>{t('editor.noBookSelected')}</GradientTitle>
           </Box>
           <Text fontSize="lg" mb={6} maxW="600px" textAlign="center">
