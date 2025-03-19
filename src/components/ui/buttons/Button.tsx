@@ -1,6 +1,6 @@
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { ThemeAnimations, ThemeColors, ThemeElementStyles } from '@/models/theme';
-import { getThemeValue } from '@/utils/themeUtils';
+import { getThemeValue } from '@/utils';
 import { Button as ChakraButton, ButtonProps as ChakraButtonProps } from '@chakra-ui/react';
 import { ReactNode } from 'react';
 

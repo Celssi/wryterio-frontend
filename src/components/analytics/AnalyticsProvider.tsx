@@ -1,7 +1,7 @@
 'use client';
 
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
-import { getCookieConsentStatus } from '@/components/CookieConsent';
+import { getCookieConsentStatus } from '@/utils';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 

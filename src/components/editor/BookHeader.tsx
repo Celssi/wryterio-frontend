@@ -4,7 +4,7 @@ import { useColorModeHelpers } from '@/components/editor/hooks';
 import { IconButton, WordCountDisplay } from '@/components/editor/ui';
 import { useLocalization } from '@/hooks/useLocalization';
 import { Book } from '@/models';
-import { countBookWords } from '@/utils/textUtils';
+import { countBookWords } from '@/utils/wordCountUtils';
 import { Box, BoxProps, Flex, Input } from '@chakra-ui/react';
 import { BookOpen, FileQuestion, Skull, User } from 'lucide-react';
 

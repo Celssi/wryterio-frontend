@@ -3,6 +3,7 @@
  */
 import { getThemeColor } from './themeUtils';
 import { normalizeTargetWordCount } from './wordCountUtils';
+import { chakraColorToHex } from './colorUtils';
 
 /**
  * Calculate the status color based on current word count compared to target word count
@@ -20,46 +21,39 @@ export function getWordCountStatusColor(
   const targetCount = normalizeTargetWordCount(targetWordCount);
   if (targetCount === null) return defaultColor;
 
-  const percentDifference = Math.abs((currentWordCount - targetCount) / targetCount) * 100;
-
-  if (percentDifference <= 10) {
+  // Within 10% of target - good!
+  if (currentWordCount >= targetCount * 0.9 && currentWordCount <= targetCount * 1.1) {
     return 'green.500';
-  } else if (percentDifference <= 20) {
+  }
+  // Between 80-90% of target - warning!
+  else if (currentWordCount >= targetCount * 0.8 && currentWordCount < targetCount * 0.9) {
     return 'yellow.500';
-  } else {
+  }
+  // Less than 80% of target - behind!
+  else if (currentWordCount < targetCount * 0.8) {
     return 'red.500';
   }
+  // Over 10% but less than 20% over target - slightly over
+  else if (currentWordCount > targetCount * 1.1 && currentWordCount <= targetCount * 1.2) {
+    return 'blue.500';
+  }
+  // More than 20% over target - way over
+  else if (currentWordCount > targetCount * 1.2) {
+    return 'purple.500';
+  }
+
+  return defaultColor;
 }
 
 /**
- * Convert Chakra UI color to hex color code
+ * Get the status color for UI elements based on various states
  *
- * @param color The color from Chakra UI theme
+ * @param currentWordCount The current word count
+ * @param targetWordCount The target word count (string or number)
+ * @param isActive Whether the item is active
  * @param isDarkMode Whether dark mode is active
- * @returns The hex color code
- */
-export function chakraColorToHex(color: string, isDarkMode: boolean): string {
-  // This is a simplified mapping - in a real app, you might get these from the theme
-  const colorMap: { [key: string]: { dark: string; light: string } } = {
-    'teal.500': { dark: '#38B2AC', light: '#319795' },
-    'blue.500': { dark: '#4299E1', light: '#3182CE' },
-    'green.500': { dark: '#48BB78', light: '#38A169' },
-    'yellow.500': { dark: '#ECC94B', light: '#D69E2E' },
-    'red.500': { dark: '#F56565', light: '#E53E3E' },
-    'gray.500': { dark: '#718096', light: '#4A5568' },
-    'gray.300': { dark: '#CBD5E0', light: '#E2E8F0' },
-    'gray.600': { dark: '#4A5568', light: '#718096' },
-    'gray.400': { dark: '#A0AEC0', light: '#CBD5E0' },
-  };
-
-  const colorInfo = colorMap[color];
-  if (!colorInfo) return '#888888'; // Default fallback
-
-  return getThemeColor(colorInfo.dark, colorInfo.light, isDarkMode ? 'dark' : 'light');
-}
-
-/**
- * Get color based on current word count compared to target
+ * @param hasContent Whether the item has content
+ * @returns The appropriate color for the current state
  */
 export function getStatusColor(
   currentWordCount: number,
@@ -68,32 +62,36 @@ export function getStatusColor(
   isDarkMode: boolean,
   hasContent: boolean = true
 ): string {
-  // If no content, return the inactive color
+  // If has no content, use a muted color
   if (!hasContent) {
-    return getThemeColor('gray.600', 'gray.300', isDarkMode ? 'dark' : 'light');
+    return isDarkMode ? 'gray.600' : 'gray.300';
   }
 
-  const targetCount = normalizeTargetWordCount(targetWordCount);
-  if (targetCount === null)
-    return getThemeColor('blue.400', 'blue.500', isDarkMode ? 'dark' : 'light');
+  // If active, use a stronger highlight
+  if (isActive) {
+    // Use standard status color for active items
+    return getWordCountStatusColor(currentWordCount, targetWordCount, isDarkMode ? 'gray.300' : 'gray.600');
+  }
 
-  // Get word count status color - apply regardless of active state
-  return getWordCountStatusColor(
+  // For inactive items, use a more subtle status color
+  const statusColor = getWordCountStatusColor(
     currentWordCount,
-    targetCount,
-    getThemeColor('gray.400', 'gray.500', isDarkMode ? 'dark' : 'light')
+    targetWordCount,
+    isDarkMode ? 'gray.500' : 'gray.400'
   );
+
+  return statusColor;
 }
 
 /**
- * Get a hex color value for icons based on status
+ * Get the hex color for status indicator
  *
  * @param currentWordCount The current word count
  * @param targetWordCount The target word count
  * @param isActive Whether the item is active
  * @param isDarkMode Whether dark mode is active
  * @param hasContent Whether the item has content
- * @returns A hex color value for use with icons
+ * @returns The hex color code for the status
  */
 export function getStatusHexColor(
   currentWordCount: number,
@@ -102,7 +100,6 @@ export function getStatusHexColor(
   isDarkMode: boolean,
   hasContent: boolean = true
 ): string {
-  // Get the Chakra color first
   const chakraColor = getStatusColor(
     currentWordCount,
     targetWordCount,
@@ -110,7 +107,6 @@ export function getStatusHexColor(
     isDarkMode,
     hasContent
   );
-
-  // Convert to hex
+  
   return chakraColorToHex(chakraColor, isDarkMode);
 }

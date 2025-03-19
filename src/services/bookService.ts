@@ -1,5 +1,5 @@
 import { Book, Chapter } from '@/models';
-import { filterChaptersById, mapChapterById, reorderChaptersById, updateBookChapter } from '@/utils/chapterUtils';
+import { filterChaptersById, reorderChaptersById, updateBookChapter } from '@/utils/chapterUtils';
 import { v4 as uuidv4 } from 'uuid';
 
 /**
@@ -46,7 +46,7 @@ export class BookService {
       subchapters: [],
     };
 
-    return updateBookChapter(book, parentChapterId, (chapter) => ({
+    return updateBookChapter(book, parentChapterId, chapter => ({
       ...chapter,
       subchapters: [...(chapter.subchapters || []), newSubchapter],
     }));
@@ -56,9 +56,9 @@ export class BookService {
    * Update chapter or subchapter content
    */
   updateChapterContent(book: Book, chapterId: string, content: string): Book {
-    return updateBookChapter(book, chapterId, (chapter) => ({
-      ...chapter, 
-      content
+    return updateBookChapter(book, chapterId, chapter => ({
+      ...chapter,
+      content,
     }));
   }
 
@@ -66,9 +66,9 @@ export class BookService {
    * Update chapter or subchapter title
    */
   updateChapterTitle(book: Book, chapterId: string, title: string): Book {
-    return updateBookChapter(book, chapterId, (chapter) => ({
-      ...chapter, 
-      title
+    return updateBookChapter(book, chapterId, chapter => ({
+      ...chapter,
+      title,
     }));
   }
 
@@ -76,9 +76,9 @@ export class BookService {
    * Update chapter or subchapter target word count
    */
   updateChapterTargetWordCount(book: Book, chapterId: string, targetWordCount: string): Book {
-    return updateBookChapter(book, chapterId, (chapter) => ({
-      ...chapter, 
-      targetWordCount
+    return updateBookChapter(book, chapterId, chapter => ({
+      ...chapter,
+      targetWordCount,
     }));
   }
 
@@ -106,7 +106,7 @@ export class BookService {
    * Reorder subchapters within a chapter
    */
   reorderSubchapters(book: Book, parentChapterId: string, reorderedSubchapterIds: string[]): Book {
-    return updateBookChapter(book, parentChapterId, (chapter) => {
+    return updateBookChapter(book, parentChapterId, chapter => {
       if (chapter.subchapters) {
         return {
           ...chapter,

@@ -3,7 +3,7 @@
 import { useLocalization } from '@/hooks/useLocalization';
 import { useToast } from '@/hooks/useToast';
 import { useBookStateStore, useChapterOperationsStore, useEditorStateStore } from '@/stores';
-import { countWords } from '@/utils/textUtils';
+import { countWords } from '@/utils/wordCountUtils';
 import { keyframes } from '@emotion/react';
 import { useEffect, useRef } from 'react';
 

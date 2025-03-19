@@ -5,7 +5,7 @@ import { useColorModeHelpers } from '@/components/editor/hooks';
 import { WordCountDisplay } from '@/components/editor/ui';
 import { useLocalization } from '@/hooks/useLocalization';
 import { useBookStateStore } from '@/stores';
-import { countTotalWords, countWords } from '@/utils/textUtils';
+import { countTotalWords, countWords } from '@/utils/wordCountUtils';
 import { Box, BoxProps, Flex } from '@chakra-ui/react';
 import { observer } from 'mobx-react';
 

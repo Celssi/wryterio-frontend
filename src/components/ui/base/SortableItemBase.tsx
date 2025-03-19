@@ -1,7 +1,8 @@
 'use client';
 
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { countWords, getStatusHexColor } from '@/utils/textUtils';
+import { getStatusHexColor } from '@/utils/statusColorUtils';
+import { countWords } from '@/utils/wordCountUtils';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';

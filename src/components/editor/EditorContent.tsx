@@ -18,7 +18,7 @@ import {
   useChapterOperationsStore,
   useEditorStateStore,
 } from '@/stores';
-import { countWords } from '@/utils/textUtils';
+import { countWords } from '@/utils/wordCountUtils';
 import { Box, BoxProps, Button as ChakraButton, Flex, Input, Text } from '@chakra-ui/react';
 import { Minimize2 } from 'lucide-react';
 import { observer } from 'mobx-react';

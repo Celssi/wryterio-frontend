@@ -1,6 +1,6 @@
 'use client';
 
-import { getCookieConsentStatus } from '@/components/CookieConsent';
+import { getCookieConsentStatus } from '@/utils';
 import { GoogleAnalytics as ThirdPartyGA } from '@next/third-parties/google';
 import { useEffect, useState } from 'react';
 

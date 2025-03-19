@@ -3,7 +3,8 @@
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
 import { Book } from '@/models';
-import { countBookWords, getWordCountStatusColor } from '@/utils/textUtils';
+import { getWordCountStatusColor } from '@/utils/statusColorUtils';
+import { countBookWords } from '@/utils/wordCountUtils';
 import { Box, BoxProps, Field, Flex, Input, Separator, Text, Textarea } from '@chakra-ui/react';
 
 interface BookMetadataProps extends BoxProps {

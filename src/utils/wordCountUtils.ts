@@ -38,38 +38,71 @@ export function countTotalWords(content: string = '', subchapters: any[] = []): 
 }
 
 /**
+ * Count words in an entire book structure
+ * 
+ * @param chapters Array of chapters in the book
+ * @returns The total word count for the entire book
+ */
+export function countBookWords(chapters: any[] = []): number {
+  return chapters.reduce((total, chapter) => {
+    return (
+      total +
+      countWords(chapter.content || '') +
+      countTotalWords('', chapter.subchapters || [])
+    );
+  }, 0);
+}
+
+/**
  * Normalizes a target word count to a number
  *
- * @param targetWordCount The target word count as number, string, or undefined
+ * @param targetWordCount The target word count (string or number)
  * @returns The normalized target word count as a number or null if invalid
  */
 export function normalizeTargetWordCount(
   targetWordCount: number | string | undefined | null
 ): number | null {
-  if (!targetWordCount) return null;
+  if (targetWordCount === undefined || targetWordCount === null) return null;
 
-  const targetCount =
-    typeof targetWordCount === 'string' ? parseInt(targetWordCount, 10) : targetWordCount;
+  // If it's already a number, return it
+  if (typeof targetWordCount === 'number') {
+    return targetWordCount > 0 ? targetWordCount : null;
+  }
 
-  if (isNaN(targetCount) || targetCount <= 0) return null;
+  // If it's a string, try to parse it
+  if (typeof targetWordCount === 'string') {
+    const parsed = parseInt(targetWordCount, 10);
+    if (!isNaN(parsed) && parsed > 0) {
+      return parsed;
+    }
+  }
 
-  return targetCount;
+  return null;
 }
 
 /**
- * Count the total number of words in a book including all chapters and subchapters
+ * Calculate the completion percentage of a word count compared to a target
  *
- * @param chapters Array of chapters in the book
- * @returns The total word count of the book
+ * @param currentWordCount The current word count
+ * @param targetWordCount The target word count
+ * @returns The completion percentage (0-100) or null if no valid target
  */
-export function countBookWords(chapters: any[] = []): number {
-  return chapters.reduce((total, chapter) => {
-    // Count words in chapter content
-    const chapterWordCount = countWords(chapter.content || '');
+export function calculateCompletionPercentage(
+  currentWordCount: number,
+  targetWordCount: number | string | undefined | null
+): number | null {
+  const targetCount = normalizeTargetWordCount(targetWordCount);
+  if (targetCount === null || targetCount === 0) return null;
 
-    // Count words in subchapters (if any)
-    const subchapterWordCount = chapter.subchapters ? countTotalWords('', chapter.subchapters) : 0;
+  return Math.round((currentWordCount / targetCount) * 100);
+}
 
-    return total + chapterWordCount + subchapterWordCount;
-  }, 0);
+/**
+ * Format a word count for display
+ *
+ * @param wordCount The word count to format
+ * @returns The formatted word count (e.g. "1,234")
+ */
+export function formatWordCount(wordCount: number): string {
+  return wordCount.toLocaleString();
 }

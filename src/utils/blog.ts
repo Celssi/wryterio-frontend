@@ -1,3 +1,5 @@
+'use server';
+
 import { BlogMeta, BlogPost } from '@/types/blog';
 import { promises as fs } from 'fs';
 import matter from 'gray-matter';

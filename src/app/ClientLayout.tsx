@@ -1,6 +1,6 @@
 'use client';
 
-import { CookieConsentRef } from '@/components/CookieConsent';
+import { CookieConsentRef } from '@/components/cookies';
 import { Footer } from '@/components/layout';
 import { PricingDialogManager } from '@/components/ui/feedback';
 import { Navbar } from '@/components/ui/navigation/Navbar';
@@ -9,7 +9,7 @@ import dynamic from 'next/dynamic';
 import { useCallback, useRef } from 'react';
 
 // Dynamically import CookieConsent to avoid SSR issues with localStorage
-const CookieConsent = dynamic(() => import('@/components/CookieConsent'), { ssr: false });
+const CookieConsent = dynamic(() => import('@/components/cookies/CookieConsent'), { ssr: false });
 
 export default function ClientLayout({ children }: WithChildren) {
   const cookieConsentRef = useRef<CookieConsentRef>(null);
