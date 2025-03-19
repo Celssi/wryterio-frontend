@@ -203,7 +203,8 @@
       "dangerModeActive": "Vaaratila aktiivinen"
     },
     "subchapter": "Alaluku",
-    "addSubchapter": "Lisää Alaluku"
+    "addSubchapter": "Lisää Alaluku",
+    "exitFullscreen": "Poistu koko näytön tilasta"
   },
   "features": {
     "sectionTitle": "Tärkeimmät ominaisuudet",

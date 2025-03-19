@@ -4,11 +4,13 @@ import { useColorModeHelpers } from '@/components/editor/hooks';
 import { IconButton } from '@/components/editor/ui';
 import { useLocalization } from '@/hooks';
 import { Chapter } from '@/models';
+import { useEditorStateStore } from '@/stores';
 import { countWords, getStatusHexColor } from '@/utils';
 import { Box, Flex, Tabs, Text } from '@chakra-ui/react';
 import { Book, FileText, Maximize2, Minimize2, Settings, X } from 'lucide-react';
 import { observer } from 'mobx-react';
-import { MouseEvent as ReactMouseEvent, useState } from 'react';
+import { MouseEvent as ReactMouseEvent } from 'react';
+import { useEffect } from 'react';
 
 interface EditorTabsProps {
   openChapters: Chapter[];
@@ -30,27 +32,27 @@ export const EditorTabs = observer(
     currentChapter,
     onTabChange,
     onCloseTab,
-    showSettingsBar = false,
-    setShowSettingsBar,
     isFullscreen = false,
     onFullscreenToggle,
     onShowBookMetadata,
     isBookMetadataVisible = false,
   }: EditorTabsProps) => {
+    const editorStateStore = useEditorStateStore();
+
     const { colors, isDark } = useColorModeHelpers();
-    const [localShowEditBar, setLocalShowEditBar] = useState(false);
     const { t } = useLocalization();
 
-    const isEditBarVisible = showSettingsBar !== undefined ? showSettingsBar : localShowEditBar;
+    // Add ESC key handler for fullscreen
+    useEffect(() => {
+      const handleEscKey = (event: KeyboardEvent) => {
+        if (event.key === 'Escape' && isFullscreen && onFullscreenToggle) {
+          onFullscreenToggle();
+        }
+      };
 
-    const toggleEditBar = (e: ReactMouseEvent) => {
-      e.stopPropagation();
-      if (setShowSettingsBar) {
-        setShowSettingsBar(!isEditBarVisible);
-      } else {
-        setLocalShowEditBar(!localShowEditBar);
-      }
-    };
+      window.addEventListener('keydown', handleEscKey);
+      return () => window.removeEventListener('keydown', handleEscKey);
+    }, [isFullscreen, onFullscreenToggle]);
 
     const getChapterIconColor = (chapter: Chapter): string => {
       const isActive = currentChapter?.id === chapter.id;
@@ -253,9 +255,8 @@ export const EditorTabs = observer(
                   <IconButton
                     icon={Settings}
                     aria-label="Settings"
-                    isActive={isEditBarVisible}
                     background="transparent"
-                    onClick={toggleEditBar}
+                    onClick={editorStateStore.toggleSettingsBar}
                     size="sm"
                     css={{
                       marginRight: '8px',
@@ -269,12 +270,29 @@ export const EditorTabs = observer(
                   {onFullscreenToggle && (
                     <IconButton
                       icon={isFullscreen ? Minimize2 : Maximize2}
-                      aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
                       onClick={onFullscreenToggle}
-                      size="sm"
+                      background="transparent"
+                      size={isFullscreen ? 'lg' : 'sm'}
+                      position={isFullscreen ? 'absolute' : undefined}
+                      top={isFullscreen ? '-10' : undefined}
+                      right={isFullscreen ? { base: 'initial', md: 'calc(10vw)' } : undefined}
+                      zIndex={9999}
                       css={{
+                        transition: 'all 0.2s ease',
+                        borderRadius: '8px',
+                        '& svg': {
+                          width: isFullscreen ? '32px' : '16px',
+                          height: isFullscreen ? '32px' : '16px',
+                        },
                         '&:hover': {
-                          bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
+                          transform: 'scale(1.1)',
+                          bg: isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(0, 0, 0, 0.08)',
+                          boxShadow: isDark
+                            ? '0 0 12px rgba(255, 255, 255, 0.1)'
+                            : '0 0 12px rgba(0, 0, 0, 0.1)',
+                        },
+                        '&:active': {
+                          transform: 'scale(0.95)',
                         },
                       }}
                     />

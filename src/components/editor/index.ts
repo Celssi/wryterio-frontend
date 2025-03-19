@@ -16,7 +16,6 @@ export * from './ChapterMetadata';
 export * from './CreateBookButton';
 export * from './DangerModeModal';
 export * from './EditorContent';
-export * from './EditorControls';
 export * from './EditorTabs';
 export * from './EmptyChapterState';
 export * from './EmptyStateContainer';

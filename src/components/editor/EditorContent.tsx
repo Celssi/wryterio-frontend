@@ -4,11 +4,10 @@ import {
   BookMetadata,
   ChapterEditor,
   ChapterMetadata,
-  EditorControls,
   EmptyChapterState,
   EmptyStateContainer,
 } from '@/components';
-import { Button, GradientTitle, useThemeValues } from '@/components/ui';
+import { GradientTitle, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useToast } from '@/hooks/useToast';
 import { loggingService } from '@/services';
@@ -20,10 +19,8 @@ import {
 } from '@/stores';
 import { countWords } from '@/utils/wordCountUtils';
 import { Box, BoxProps, Flex, Text } from '@chakra-ui/react';
-import { Minimize2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { MouseEvent as ReactMouseEvent, useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
 
 import { BookHeader } from './BookHeader';
 import { DangerModeModal } from './DangerModeModal';
@@ -52,11 +49,6 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   // Track if book metadata tab is visible
   const [isBookMetadataVisible, setIsBookMetadataVisible] = useState(false);
 
-  // Get the edit bar mount from the store
-  useEffect(() => {
-    editorStateStore.setEditBarMount();
-  }, [showSettingsBar, editorStateStore]);
-
   // Set book metadata visibility to false when a chapter is selected
   useEffect(() => {
     if (currentChapter) {
@@ -70,9 +62,6 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
       setIsBookMetadataVisible(true);
     }
   }, [currentBook, openChapters, currentChapter]);
-
-  // Get the mount element from the store
-  const editBarMount = editorStateStore.getEditBarMount();
 
   // Toggle fullscreen function
   const toggleFullscreen = () => {
@@ -204,6 +193,8 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
               }
               onShowBookMetadata={handleShowBookMetadata}
               isBookMetadataVisible={isBookMetadataVisible}
+              isFullscreen={isFullscreen}
+              onFullscreenToggle={toggleFullscreen}
             />
 
             {/* Editor Main Content */}
@@ -240,46 +231,29 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                   zIndex={isFullscreen ? 1000 : undefined}
                   bg={colors.bgColor}
                 >
-                  {/* Fullscreen Exit Button */}
-                  {isFullscreen && (
-                    <Button
-                      position="absolute"
-                      top="1rem"
-                      right="1rem"
-                      zIndex={1001}
-                      onClick={toggleFullscreen}
-                      aria-label="Exit Fullscreen"
-                      size="sm"
-                      variant="ghost"
-                    >
-                      <Flex align="center">
-                        <Minimize2 size={18} style={{ marginRight: '8px' }} />
-                        {t('editor.exitFullscreen')}
-                      </Flex>
-                    </Button>
-                  )}
-
                   {/* Chapter Metadata */}
-                  <ChapterMetadata
-                    title={currentChapter.title}
-                    targetWordCount={currentChapter.targetWordCount?.toString() || ''}
-                    onTitleChange={title =>
-                      chapterOperationsStore.updateChapterTitle(currentChapter.id, title)
-                    }
-                    onTargetWordCountChange={wordCount => {
-                      if (currentChapter.parentId) {
-                        chapterOperationsStore.updateSubchapterTargetWordCount(
-                          currentChapter.id,
-                          wordCount
-                        );
-                      } else {
-                        chapterOperationsStore.updateChapterTargetWordCount(
-                          currentChapter.id,
-                          wordCount
-                        );
+                  {showSettingsBar && (
+                    <ChapterMetadata
+                      title={currentChapter.title}
+                      targetWordCount={currentChapter.targetWordCount?.toString() || ''}
+                      onTitleChange={title =>
+                        chapterOperationsStore.updateChapterTitle(currentChapter.id, title)
                       }
-                    }}
-                  />
+                      onTargetWordCountChange={wordCount => {
+                        if (currentChapter.parentId) {
+                          chapterOperationsStore.updateSubchapterTargetWordCount(
+                            currentChapter.id,
+                            wordCount
+                          );
+                        } else {
+                          chapterOperationsStore.updateChapterTargetWordCount(
+                            currentChapter.id,
+                            wordCount
+                          );
+                        }
+                      }}
+                    />
+                  )}
 
                   {/* Chapter Content */}
                   <ChapterEditor
@@ -305,14 +279,6 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
           <EmptyChapterState onCreateNewChapter={handleCreateChapter} />
         )}
       </Flex>
-
-      {/* Editor Controls */}
-      {showSettingsBar && editBarMount && currentChapter && !isBookMetadataVisible
-        ? createPortal(
-            <EditorControls isFullscreen={isFullscreen} onToggleFullscreen={toggleFullscreen} />,
-            editBarMount
-          )
-        : null}
 
       {/* Danger Mode Modal */}
       <DangerModeModal

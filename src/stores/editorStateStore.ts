@@ -8,13 +8,10 @@ export class EditorStateStore {
   isFullscreen: boolean = false;
 
   // Whether the settings bar is visible
-  showSettingsBar: boolean = true;
+  showSettingsBar: boolean = false;
 
   // Whether the sidebar is open (especially important for mobile)
   isSidebarOpen: boolean = false;
-
-  // Edit bar mount point element
-  editBarMount: HTMLElement | null = null;
 
   // Danger mode states
   isDangerMode: boolean = false;
@@ -27,9 +24,7 @@ export class EditorStateStore {
   dangerIsIdle: boolean = false;
 
   constructor() {
-    makeAutoObservable(this, {
-      editBarMount: false, // Don't make this observable as it's a DOM element
-    });
+    makeAutoObservable(this);
 
     // Bind methods to ensure proper 'this' context when used as callbacks
     this.toggleSidebar = this.toggleSidebar.bind(this);
@@ -37,7 +32,6 @@ export class EditorStateStore {
     this.closeSidebarOnMobile = this.closeSidebarOnMobile.bind(this);
     this.setFullscreen = this.setFullscreen.bind(this);
     this.setSidebarOpen = this.setSidebarOpen.bind(this);
-    this.setEditBarMount = this.setEditBarMount.bind(this);
     this.toggleDangerMode = this.toggleDangerMode.bind(this);
     this.setDangerGoalType = this.setDangerGoalType.bind(this);
     this.setDangerGoalValue = this.setDangerGoalValue.bind(this);
@@ -53,7 +47,6 @@ export class EditorStateStore {
    */
   toggleSettingsBar() {
     this.showSettingsBar = !this.showSettingsBar;
-    this.updateEditBarMount();
   }
 
   /**
@@ -91,31 +84,6 @@ export class EditorStateStore {
    */
   setSidebarOpen(isOpen: boolean) {
     this.isSidebarOpen = isOpen;
-  }
-
-  /**
-   * Set the edit bar mount element
-   */
-  setEditBarMount() {
-    this.updateEditBarMount();
-  }
-
-  /**
-   * Update the edit bar mount element
-   */
-  private updateEditBarMount() {
-    if (this.showSettingsBar) {
-      this.editBarMount = document.getElementById('chapter-edit-placeholder');
-    } else {
-      this.editBarMount = null;
-    }
-  }
-
-  /**
-   * Get the edit bar mount element
-   */
-  getEditBarMount(): HTMLElement | null {
-    return this.editBarMount;
   }
 
   /**
