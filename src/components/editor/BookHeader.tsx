@@ -105,7 +105,7 @@ export const BookHeader = ({
         <IconButton
           icon={Skull}
           isActive={isDangerMode}
-          label={isDangerMode ? 'Danger Mode Active' : undefined}
+          label={isDangerMode ? t('editor.dangerMode.dangerModeActive') : undefined}
           onClick={onToggleDangerMode}
           data-testid="danger-mode-button"
           bg={isDangerMode ? 'red.500' : undefined}

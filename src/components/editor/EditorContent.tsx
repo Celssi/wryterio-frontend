@@ -8,7 +8,7 @@ import {
   EmptyChapterState,
   EmptyStateContainer,
 } from '@/components';
-import { GradientTitle, useColorMode } from '@/components/ui';
+import { Button, GradientTitle, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useToast } from '@/hooks/useToast';
 import { loggingService } from '@/services';
@@ -19,7 +19,7 @@ import {
   useEditorStateStore,
 } from '@/stores';
 import { countWords } from '@/utils/wordCountUtils';
-import { Box, BoxProps, Button as ChakraButton, Flex, Input, Text } from '@chakra-ui/react';
+import { Box, BoxProps, Flex, Text } from '@chakra-ui/react';
 import { Minimize2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { MouseEvent as ReactMouseEvent, useEffect, useState } from 'react';
@@ -42,8 +42,7 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
 
   const toast = useToast();
   const { t } = useLocalization();
-  const { colorMode } = useColorMode();
-  const isDark = colorMode === 'dark';
+  const { colors } = useThemeValues();
 
   // Use EditorStateStore for settings bar and fullscreen
   const { isFullscreen, showSettingsBar, isDangerMode } = editorStateStore;
@@ -99,29 +98,6 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
     }
   }, [showSettingsBar]);
 
-  // Handler functions for book management
-  const handleBookTitleUpdate = async (title: string) => {
-    await bookOperationsStore.updateBookTitle(title);
-  };
-
-  const handleBookAuthorUpdate = async (author: string) => {
-    if (currentBook) {
-      await bookOperationsStore.updateBookAuthor(author);
-    }
-  };
-
-  const handleBookDescriptionUpdate = async (description: string) => {
-    if (currentBook) {
-      await bookOperationsStore.updateBookDescription(description);
-    }
-  };
-
-  const handleBookTargetWordCountUpdate = async (targetWordCount: string) => {
-    if (currentBook) {
-      await bookOperationsStore.updateBookTargetWordCount(targetWordCount);
-    }
-  };
-
   // Handle showing book metadata
   const handleShowBookMetadata = () => {
     setIsBookMetadataVisible(true);
@@ -133,13 +109,6 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   const handleTabChange = (chapterId: string) => {
     setIsBookMetadataVisible(false);
     bookStateStore.selectChapter(chapterId);
-  };
-
-  // Handler functions for book and chapter management
-  const handleChapterTitleUpdate = async (title: string) => {
-    if (currentChapter) {
-      await chapterOperationsStore.updateChapterTitle(currentChapter.id, title);
-    }
   };
 
   const handleChapterContentUpdate = (content: string) => {
@@ -163,33 +132,6 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
     chapterOperationsStore.updateChapterContent(currentChapter.id, content);
   };
 
-  const handleChapterTargetWordCountUpdate = async (targetWordCount: string) => {
-    if (currentChapter) {
-      if (currentChapter.parentId) {
-        // It's a subchapter, use the subchapter-specific method
-        await chapterOperationsStore.updateSubchapterTargetWordCount(
-          currentChapter.id,
-          targetWordCount
-        );
-      } else {
-        // It's a main chapter
-        await chapterOperationsStore.updateChapterTargetWordCount(
-          currentChapter.id,
-          targetWordCount
-        );
-      }
-    }
-  };
-
-  const createNewChapter = async () => {
-    await chapterOperationsStore.addChapter(
-      `${t('editor.newChapter')} ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`
-    );
-
-    const toastData = t.raw('editor.toasts.chapterCreated') as { title: string; message: string };
-    toast.success(toastData.title, toastData.message);
-  };
-
   const handleCloseTab = async (e: ReactMouseEvent, chapterId: string) => {
     e.stopPropagation(); // Prevent tab selection when clicking the close button
     await bookStateStore.closeChapter(chapterId);
@@ -209,6 +151,15 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
       // Open modal to configure danger mode
       setIsDangerModeModalOpen(true);
     }
+  };
+
+  // Create new chapter handler
+  const handleCreateChapter = async () => {
+    await chapterOperationsStore.addChapter(
+      `${t('editor.newChapter')} ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`
+    );
+    const toastData = t.raw('editor.toasts.chapterCreated') as { title: string; message: string };
+    toast.success(toastData.title, toastData.message);
   };
 
   // Render empty state when no book is selected
@@ -235,7 +186,7 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
           bookTitle={currentBook.title}
           book={currentBook}
           isDangerMode={isDangerMode}
-          onBookTitleChange={handleBookTitleUpdate}
+          onBookTitleChange={title => bookOperationsStore.updateBookTitle(title)}
           onToggleDangerMode={toggleDangerModeModal}
         />
 
@@ -247,139 +198,127 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
               currentChapter={currentChapter}
               onTabChange={handleTabChange}
               onCloseTab={handleCloseTab}
-              onChapterTitleUpdate={handleChapterTitleUpdate}
-              showSettingsBar={showSettingsBar}
-              setShowSettingsBar={editorStateStore.toggleSettingsBar}
-              isFullscreen={isFullscreen}
-              onFullscreenToggle={toggleFullscreen}
+              onChapterTitleUpdate={title =>
+                currentChapter &&
+                chapterOperationsStore.updateChapterTitle(currentChapter.id, title)
+              }
               onShowBookMetadata={handleShowBookMetadata}
               isBookMetadataVisible={isBookMetadataVisible}
             />
 
-            {/* Tab content */}
-            <Flex flex={1} direction="column" overflow="hidden">
-              {/* Book Metadata Tab Content */}
-              {isBookMetadataVisible && currentBook && (
-                <Box h="100%" p={0} display="flex" flexDirection="column" flex={1}>
-                  <BookMetadata
-                    title={currentBook.title}
-                    author={currentBook.author || ''}
-                    description={currentBook.description || ''}
-                    targetWordCount={currentBook.targetWordCount || ''}
-                    book={currentBook}
-                    onTitleChange={handleBookTitleUpdate}
-                    onAuthorChange={handleBookAuthorUpdate}
-                    onDescriptionChange={handleBookDescriptionUpdate}
-                    onTargetWordCountChange={handleBookTargetWordCountUpdate}
-                  />
-                </Box>
+            {/* Editor Main Content */}
+            <Box flex="1" position="relative" overflowY="auto" id="editor-scroll-container">
+              {/* Show Book Metadata if selected */}
+              {isBookMetadataVisible && (
+                <BookMetadata
+                  book={currentBook}
+                  title={currentBook.title}
+                  author={currentBook.author || ''}
+                  description={currentBook.description || ''}
+                  targetWordCount={currentBook.targetWordCount?.toString() || ''}
+                  onTitleChange={title => bookOperationsStore.updateBookTitle(title)}
+                  onAuthorChange={author => bookOperationsStore.updateBookAuthor(author)}
+                  onDescriptionChange={description =>
+                    bookOperationsStore.updateBookDescription(description)
+                  }
+                  onTargetWordCountChange={wordCount =>
+                    bookOperationsStore.updateBookTargetWordCount(wordCount)
+                  }
+                />
               )}
 
-              {/* Chapter Tabs Content */}
-              {openChapters.map(chapter => (
-                <Box
-                  key={chapter.id}
+              {/* Show Chapter Editor if a chapter is selected */}
+              {currentChapter && !isBookMetadataVisible && (
+                <Flex
+                  direction="column"
                   h="100%"
-                  p={0}
-                  display={
-                    currentChapter?.id === chapter.id && !isBookMetadataVisible ? 'flex' : 'none'
-                  }
-                  flexDirection="column"
-                  flex={1}
+                  position={isFullscreen ? 'fixed' : 'relative'}
+                  left={isFullscreen ? 0 : undefined}
+                  top={isFullscreen ? 0 : undefined}
+                  right={isFullscreen ? 0 : undefined}
+                  bottom={isFullscreen ? 0 : undefined}
+                  zIndex={isFullscreen ? 1000 : undefined}
+                  bg={colors.bgColor}
                 >
-                  {/* Render chapter metadata in settings bar when settings bar is open */}
-                  {showSettingsBar && currentChapter?.id === chapter.id ? (
-                    <Box id="chapter-title-placeholder" />
-                  ) : (
-                    <ChapterMetadata
-                      title={chapter.title}
-                      targetWordCount={chapter.targetWordCount}
-                      onTitleChange={title => handleChapterTitleUpdate(title)}
-                      onTargetWordCountChange={count => handleChapterTargetWordCountUpdate(count)}
-                    />
-                  )}
-
-                  {/* Portal for chapter title input in settings bar */}
-                  {editBarMount &&
-                    currentChapter?.id === chapter.id &&
-                    createPortal(
-                      <Input
-                        value={chapter.title}
-                        onChange={e => handleChapterTitleUpdate(e.target.value)}
-                        placeholder={t('editor.placeholders.chapterTitle')}
-                        fontWeight="semibold"
-                        fontSize="md"
-                        flex="1"
-                        maxWidth="500px"
-                        p={{ base: 1, md: 2 }}
-                        pl={{ base: 1.5, md: 3 }}
-                        border="1px"
-                        borderColor="inputBorderColor"
-                        boxShadow="0 0 0 1px rgba(79, 209, 197, 0.15)"
-                        _hover={{ bg: 'textareaHoverBg' }}
-                        _focus={{
-                          boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)',
-                          bg: 'textareaHoverBg',
-                          borderColor: 'inputFocusBorderColor',
-                          outline: 'none',
-                        }}
-                        _placeholder={{
-                          color: 'gray.500',
-                          opacity: 0.8,
-                        }}
-                        borderRadius="md"
-                        color="headingColor"
-                        textOverflow="ellipsis"
-                        whiteSpace="nowrap"
-                      />,
-                      editBarMount
-                    )}
-
-                  {/* Floating fullscreen controls when in fullscreen mode */}
+                  {/* Fullscreen Exit Button */}
                   {isFullscreen && (
-                    <Box position="fixed" top={2} right={4} zIndex={1500} p={2}>
-                      <ChakraButton
-                        aria-label="Exit fullscreen"
-                        size="sm"
-                        variant="ghost"
-                        onClick={toggleFullscreen}
-                        borderRadius="full"
-                        p={2}
-                        _hover={{
-                          bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
-                        }}
-                      >
-                        <Minimize2 size={16} />
-                      </ChakraButton>
-                    </Box>
+                    <Button
+                      position="absolute"
+                      top="1rem"
+                      right="1rem"
+                      zIndex={1001}
+                      onClick={toggleFullscreen}
+                      aria-label="Exit Fullscreen"
+                      size="sm"
+                      variant="ghost"
+                    >
+                      <Flex align="center">
+                        <Minimize2 size={18} style={{ marginRight: '8px' }} />
+                        {t('editor.exitFullscreen')}
+                      </Flex>
+                    </Button>
                   )}
 
-                  {/* Render the chapter editor component */}
+                  {/* Chapter Metadata */}
+                  <ChapterMetadata
+                    title={currentChapter.title}
+                    targetWordCount={currentChapter.targetWordCount?.toString() || ''}
+                    onTitleChange={title =>
+                      chapterOperationsStore.updateChapterTitle(currentChapter.id, title)
+                    }
+                    onTargetWordCountChange={wordCount => {
+                      if (currentChapter.parentId) {
+                        chapterOperationsStore.updateSubchapterTargetWordCount(
+                          currentChapter.id,
+                          wordCount
+                        );
+                      } else {
+                        chapterOperationsStore.updateChapterTargetWordCount(
+                          currentChapter.id,
+                          wordCount
+                        );
+                      }
+                    }}
+                  />
+
+                  {/* Chapter Content */}
                   <ChapterEditor
-                    chapterId={chapter.id}
-                    content={chapter.content}
-                    targetWordCount={chapter.targetWordCount}
+                    flex="1"
+                    p="0"
+                    chapterId={currentChapter.id}
+                    content={currentChapter.content || ''}
+                    targetWordCount={currentChapter.targetWordCount}
                     isFullscreen={isFullscreen}
                     onContentChange={handleChapterContentUpdate}
-                    display={currentChapter?.id === chapter.id ? 'flex' : 'none'}
                   />
-                </Box>
-              ))}
-            </Flex>
+                </Flex>
+              )}
+
+              {/* Show Empty State if there are chapters but none selected */}
+              {!currentChapter && !isBookMetadataVisible && (
+                <EmptyChapterState onCreateNewChapter={handleCreateChapter} />
+              )}
+            </Box>
           </Flex>
         ) : (
-          <EmptyChapterState onCreateNewChapter={createNewChapter} />
+          // Empty state when no chapters exist yet
+          <EmptyChapterState onCreateNewChapter={handleCreateChapter} />
         )}
       </Flex>
 
-      {/* Use EditorControls for fullscreen controls */}
-      <EditorControls isFullscreen={isFullscreen} onToggleFullscreen={toggleFullscreen} />
+      {/* Editor Controls */}
+      {showSettingsBar && editBarMount && currentChapter && !isBookMetadataVisible
+        ? createPortal(
+            <EditorControls isFullscreen={isFullscreen} onToggleFullscreen={toggleFullscreen} />,
+            editBarMount
+          )
+        : null}
 
       {/* Danger Mode Modal */}
       <DangerModeModal
         isOpen={isDangerModeModalOpen}
         onClose={() => setIsDangerModeModalOpen(false)}
-        currentWordCount={currentChapter ? countWords(currentChapter.content) : 0}
+        currentWordCount={currentChapter ? countWords(currentChapter.content || '') : 0}
       />
     </Box>
   );

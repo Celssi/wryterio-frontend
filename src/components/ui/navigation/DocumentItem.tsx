@@ -1,9 +1,8 @@
 'use client';
 
+import { SidebarItem, SidebarItemProps } from '@/components';
 import { Book, File, FileText } from 'lucide-react';
 import { useState } from 'react';
-
-import { SidebarItem, SidebarItemProps } from './SidebarItem';
 
 export interface DocumentItemProps extends Omit<SidebarItemProps, 'icon' | 'childItems'> {
   type: 'book' | 'chapter' | 'subchapter';
