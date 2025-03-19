@@ -1,3 +1,3 @@
-export { FutureFeature } from './FutureFeature';
-export { FeatureBox } from './FeatureBox';
-export { KeyFeaturesSection } from './KeyFeaturesSection';
+export * from './FutureFeature';
+export * from './FeatureBox';
+export * from './KeyFeaturesSection';

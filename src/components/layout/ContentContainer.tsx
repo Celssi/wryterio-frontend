@@ -1,4 +1,4 @@
-import { useColorMode } from '@/components/ui/providers/ColorMode';
+import { useColorMode } from '@/components/ui';
 import { Container, ContainerProps } from '@chakra-ui/react';
 import { ReactNode } from 'react';
 

@@ -1,8 +1,8 @@
 'use client';
 
-export { BookItem } from './BookItem';
-export { SortableChapterItem } from './SortableChapterItem';
-export { SortableChapterList } from './SortableChapterList';
-export { SortableSubchapterItem } from './SortableSubchapterItem';
-export { SortableSubchapterList } from './SortableSubchapterList';
+export * from './BookItem';
+export * from './SortableChapterItem';
+export * from './SortableChapterList';
+export * from './SortableSubchapterItem';
+export * from './SortableSubchapterList';
 export * from './Card';

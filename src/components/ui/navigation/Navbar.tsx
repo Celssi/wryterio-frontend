@@ -1,10 +1,8 @@
 'use client';
 
-import { LanguageSelector } from '@/components/ui/controls';
-import { NavLink } from '@/components/ui/navigation/NavLink';
-import { ColorModeButton, useColorMode } from '@/components/ui/providers/ColorMode';
+import { ColorModeButton, LanguageSelector, NavLink, useColorMode } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
-import { useLocalization } from '@/hooks/useLocalization';
+import { useLocalization } from '@/hooks';
 import { Box, Button, Link as ChakraLink, Flex } from '@chakra-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';

@@ -1,9 +1,8 @@
 'use client';
 
 import { BackgroundContainer, ContentContainer, Header } from '@/components/layout';
-import { Button } from '@/components/ui/buttons';
-import { SettingsButtons } from '@/components/ui/buttons/SettingsButtons';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { Button, SettingsButtons } from '@/components/ui/buttons';
+import { useColorMode, useThemeValues } from '@/components/ui/providers';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/useToast';
 import { SubscriptionStatus, UserSubscription } from '@/models';

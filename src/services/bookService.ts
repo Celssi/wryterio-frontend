@@ -1,5 +1,5 @@
 import { Book, Chapter } from '@/models';
-import { filterChaptersById, reorderChaptersById, updateBookChapter } from '@/utils/chapterUtils';
+import { filterChaptersById, reorderChaptersById, updateBookChapter } from '@/utils';
 import { v4 as uuidv4 } from 'uuid';
 
 /**

@@ -1,6 +1,6 @@
 import { Header } from '@/components/layout';
 import { LanguageSelector } from '@/components/ui/controls';
-import { ColorModeButton } from '@/components/ui/providers/ColorMode';
+import { ColorModeButton } from '@/components/ui/providers';
 import { Box } from '@chakra-ui/react';
 
 /**

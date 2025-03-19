@@ -1,4 +1,4 @@
-import { useColorModeHelpers } from '@/components/editor/hooks/useColorModeHelpers';
+import { useColorModeHelpers } from '@/components/editor/hooks';
 import { Box, Button } from '@chakra-ui/react';
 import { Minimize2 } from 'lucide-react';
 

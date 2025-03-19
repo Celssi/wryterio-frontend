@@ -1,5 +1,5 @@
 import { Book } from '@/models';
-import { auth } from '@/services/firebase';
+import { auth } from '@/services';
 import { bookOperationsStore, bookStateStore, chapterOperationsStore } from '@/stores';
 
 import { dialogService, subscriptionService } from './index';

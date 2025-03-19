@@ -1,5 +1,5 @@
 import { Icon, useThemeValues } from '@/components';
-import { Card } from '@/components/ui/cards/Card';
+import { Card } from '@/components/ui';
 import { Flex, Heading, Text } from '@chakra-ui/react';
 import React from 'react';
 

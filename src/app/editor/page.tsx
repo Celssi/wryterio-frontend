@@ -2,11 +2,9 @@
 
 import { BookList, CreateBookButton, EditorContent, SidebarHeader } from '@/components/editor';
 import { Sidebar } from '@/components/layout';
-import { ConfirmationDialog } from '@/components/ui/feedback';
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
+import { ConfirmationDialog, useThemeValues } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
-import { useLocalization } from '@/hooks/useLocalization';
-import { useToast } from '@/hooks/useToast';
+import { useLocalization, useToast } from '@/hooks';
 import { Book, Chapter } from '@/models';
 import { bookOperationsService, dialogService, TranslationFunction } from '@/services';
 import {

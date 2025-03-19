@@ -1,6 +1,6 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useColorMode, useThemeValues } from '@/components/ui';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { BookMarked, ChevronRight, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react-lite';

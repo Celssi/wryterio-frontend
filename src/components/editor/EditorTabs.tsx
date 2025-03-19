@@ -2,10 +2,9 @@
 
 import { useColorModeHelpers } from '@/components/editor/hooks';
 import { IconButton } from '@/components/editor/ui';
-import { useLocalization } from '@/hooks/useLocalization';
+import { useLocalization } from '@/hooks';
 import { Chapter } from '@/models';
-import { getStatusHexColor } from '@/utils/statusColorUtils';
-import { countWords } from '@/utils/wordCountUtils';
+import { countWords, getStatusHexColor } from '@/utils';
 import { Box, Flex, Text } from '@chakra-ui/react';
 import { Book, FileText, Maximize2, Minimize2, Settings, X } from 'lucide-react';
 import { observer } from 'mobx-react';

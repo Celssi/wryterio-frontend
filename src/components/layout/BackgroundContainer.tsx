@@ -1,6 +1,6 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useColorMode, useThemeValues } from '@/components/ui';
 import { Box, BoxProps } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
 import { ReactNode } from 'react';

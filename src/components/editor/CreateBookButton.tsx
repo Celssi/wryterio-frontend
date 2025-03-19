@@ -1,5 +1,5 @@
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { useLocalization } from '@/hooks/useLocalization';
+import { useLocalization } from '@/hooks';
 import { Button, Flex, Text } from '@chakra-ui/react';
 import { BookOpen } from 'lucide-react';
 

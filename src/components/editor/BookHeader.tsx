@@ -2,7 +2,7 @@
 
 import { useColorModeHelpers } from '@/components/editor/hooks';
 import { IconButton, WordCountDisplay } from '@/components/editor/ui';
-import { useLocalization } from '@/hooks/useLocalization';
+import { useLocalization } from '@/hooks';
 import { Book } from '@/models';
 import { countBookWords } from '@/utils/wordCountUtils';
 import { Box, BoxProps, Flex, Input } from '@chakra-ui/react';

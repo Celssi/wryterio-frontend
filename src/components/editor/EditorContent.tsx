@@ -8,9 +8,8 @@ import {
   EmptyChapterState,
   EmptyStateContainer,
 } from '@/components';
-import { useColorMode } from '@/components/ui/providers/ColorMode';
-import { GradientTitle } from '@/components/ui/typography';
-import { useLocalization } from '@/hooks/useLocalization';
+import { GradientTitle, useColorMode } from '@/components/ui';
+import { useLocalization } from '@/hooks';
 import { useToast } from '@/hooks/useToast';
 import {
   useBookOperationsStore,

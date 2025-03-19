@@ -1,7 +1,4 @@
-import { Card } from '@/components/ui/cards/Card';
-import { PostMeta } from '@/components/ui/elements/PostMeta';
-import { TagList } from '@/components/ui/elements/TagList';
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
+import { Card, PostMeta, TagList, useThemeValues } from '@/components/ui';
 import { BlogMeta } from '@/types/blog';
 import { Flex, Heading, Text } from '@chakra-ui/react';
 import Link from 'next/link';

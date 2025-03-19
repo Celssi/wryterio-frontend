@@ -1,13 +1,9 @@
 'use client';
 
-import { KeyFeaturesSection } from '@/components/features';
-import { FutureFeature } from '@/components/features/FutureFeature';
+import { FutureFeature, KeyFeaturesSection } from '@/components/features';
 import { BackgroundContainer, ContentContainer, Header } from '@/components/layout';
-import { Button } from '@/components/ui/buttons';
-import { SettingsButtons } from '@/components/ui/buttons/SettingsButtons';
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
-import { SectionHeading } from '@/components/ui/typography/SectionHeading';
-import { useLocalization } from '@/hooks/useLocalization';
+import { Button, SectionHeading, SettingsButtons, useThemeValues } from '@/components/ui';
+import { useLocalization } from '@/hooks';
 import { Box, Flex, SimpleGrid, Text, useBreakpointValue } from '@chakra-ui/react';
 import Link from 'next/link';
 

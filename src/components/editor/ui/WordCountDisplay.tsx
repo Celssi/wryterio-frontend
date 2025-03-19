@@ -1,6 +1,6 @@
-import { useColorModeHelpers } from '@/components/editor/hooks/useColorModeHelpers';
-import { useLocalization } from '@/hooks/useLocalization';
-import { getCompletionBgColor, getCompletionTextColor } from '@/utils/colorUtils';
+import { useColorModeHelpers } from '@/components/editor/hooks';
+import { useLocalization } from '@/hooks';
+import { getCompletionBgColor, getCompletionTextColor } from '@/utils';
 import { Box, Flex, FlexProps, Text } from '@chakra-ui/react';
 
 interface WordCountDisplayProps extends FlexProps {

@@ -1,11 +1,12 @@
 'use client';
 
 import { useColorMode } from '@/components';
-import { AlertIcon, alertStyles } from '@/components/ui/feedback/AlertIcon';
-import { AlertContextType, AlertData, AlertType } from '@/models/alert';
+import { AlertContextType, AlertData, AlertType } from '@/models';
 import { Box, CloseButton, Flex, Portal } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
 import { createContext, ReactNode, useContext, useState } from 'react';
+
+import { AlertIcon, alertStyles } from './AlertIcon';
 
 const AlertContext = createContext<AlertContextType | undefined>(undefined);
 

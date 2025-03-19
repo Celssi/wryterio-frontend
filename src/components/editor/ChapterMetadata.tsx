@@ -1,7 +1,7 @@
 'use client';
 
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
-import { useLocalization } from '@/hooks/useLocalization';
+import { useThemeValues } from '@/components/ui';
+import { useLocalization } from '@/hooks';
 import { Box, BoxProps, Field, Flex, Input } from '@chakra-ui/react';
 
 interface ChapterMetadataProps extends BoxProps {

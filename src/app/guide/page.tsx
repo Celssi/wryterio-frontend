@@ -1,10 +1,10 @@
 'use client';
 
 import { BackgroundContainer, ContentContainer, Header } from '@/components/layout';
-import { SettingsButtons } from '@/components/ui/buttons/SettingsButtons';
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
-import { SectionHeading } from '@/components/ui/typography/SectionHeading';
-import { useLocalization } from '@/hooks/useLocalization';
+import { SettingsButtons } from '@/components/ui/buttons';
+import { useThemeValues } from '@/components/ui/providers';
+import { SectionHeading } from '@/components/ui/typography';
+import { useLocalization } from '@/hooks';
 import { Box, Flex, Heading, Text, VStack } from '@chakra-ui/react';
 import { Book, CreditCard, FileText, Layers, Settings, Skull } from 'lucide-react';
 

@@ -1,6 +1,5 @@
-import { TitleLink } from '@/components/ui/navigation/TitleLink';
-import { Tagline } from '@/components/ui/typography/Tagline';
-import { useLocalization } from '@/hooks/useLocalization';
+import { Tagline, TitleLink } from '@/components/ui';
+import { useLocalization } from '@/hooks';
 import { Box, BoxProps, Flex } from '@chakra-ui/react';
 
 export interface HeaderProps extends BoxProps {

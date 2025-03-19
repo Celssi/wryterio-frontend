@@ -1,6 +1,6 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useColorMode, useThemeValues } from '@/components/ui/providers';
 import { Link as ChakraLink } from '@chakra-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';

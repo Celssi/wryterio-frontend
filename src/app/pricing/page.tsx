@@ -1,10 +1,7 @@
 'use client';
 
 import { BackgroundContainer, ContentContainer, Header } from '@/components/layout';
-import { Button } from '@/components/ui/buttons';
-import { SettingsButtons } from '@/components/ui/buttons/SettingsButtons';
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
-import { SectionHeading } from '@/components/ui/typography/SectionHeading';
+import { Button, SectionHeading, SettingsButtons, useThemeValues } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { SubscriptionStatus } from '@/models';
 import { subscriptionService, toastService } from '@/services';

@@ -1,8 +1,7 @@
 'use client';
 
 import { BackgroundContainer } from '@/components/layout';
-import { Button } from '@/components/ui/buttons';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { Button, useColorMode, useThemeValues } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { Box, Container, Field, Flex, Heading, Input, Text, VStack } from '@chakra-ui/react';
 import { useTranslations } from 'next-intl';

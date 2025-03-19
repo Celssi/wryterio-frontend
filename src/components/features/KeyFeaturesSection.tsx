@@ -1,9 +1,8 @@
 'use client';
 
 import { FeatureBox } from '@/components/features/FeatureBox';
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
-import { SectionHeading } from '@/components/ui/typography/SectionHeading';
-import { useLocalization } from '@/hooks/useLocalization';
+import { SectionHeading, useThemeValues } from '@/components/ui';
+import { useLocalization } from '@/hooks';
 import { Box, Flex, Grid, useBreakpointValue } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
 import React from 'react';

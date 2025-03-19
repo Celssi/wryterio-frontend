@@ -1,9 +1,12 @@
 'use client';
 
-import { TiptapEditor, useDangerMode } from '@/components';
-import { useColorModeHelpers } from '@/components/editor/hooks';
-import { WordCountDisplay } from '@/components/editor/ui';
-import { useLocalization } from '@/hooks/useLocalization';
+import {
+  TiptapEditor,
+  useColorModeHelpers,
+  useDangerMode,
+  WordCountDisplay,
+} from '@/components/editor';
+import { useLocalization } from '@/hooks';
 import { useBookStateStore } from '@/stores';
 import { countTotalWords, countWords } from '@/utils/wordCountUtils';
 import { Box, BoxProps, Flex } from '@chakra-ui/react';

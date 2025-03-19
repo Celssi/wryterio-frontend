@@ -1,7 +1,7 @@
 'use client';
 
-import { useColorMode } from '@/components/ui/providers/ColorMode';
-import { useLocalization } from '@/hooks/useLocalization';
+import { useColorMode } from '@/components/ui/providers';
+import { useLocalization } from '@/hooks';
 import { Box, Button, Container, Flex, Text } from '@chakra-ui/react';
 import Link from 'next/link';
 import React from 'react';
@@ -103,4 +103,4 @@ export function ConsentBanner({ onAccept, onReject, onPolicyLinkClick }: Consent
       </Container>
     </Box>
   );
-} 
+}

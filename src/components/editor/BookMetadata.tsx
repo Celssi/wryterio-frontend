@@ -1,7 +1,7 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { useLocalization } from '@/hooks/useLocalization';
+import { useColorMode, useThemeValues } from '@/components/ui';
+import { useLocalization } from '@/hooks';
 import { Book } from '@/models';
 import { getWordCountStatusColor } from '@/utils/statusColorUtils';
 import { countBookWords } from '@/utils/wordCountUtils';

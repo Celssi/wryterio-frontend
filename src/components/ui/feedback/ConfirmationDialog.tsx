@@ -1,7 +1,7 @@
 import { useColorMode } from '@/components';
 import { DialogActionButton, DialogHeader, DialogWrapper } from '@/components/ui/dialog';
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
-import { useLocalization } from '@/hooks/useLocalization';
+import { useThemeValues } from '@/components/ui/providers';
+import { useLocalization } from '@/hooks';
 import { Box, Dialog, Flex, Text } from '@chakra-ui/react';
 import { AlertTriangle, Trash2 } from 'lucide-react';
 import { ReactNode, RefObject } from 'react';

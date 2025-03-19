@@ -1,8 +1,8 @@
 'use client';
 
 import { BookItem, SortableChapterList } from '@/components/ui/cards';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { useLocalization } from '@/hooks/useLocalization';
+import { useColorMode, useThemeValues } from '@/components/ui/providers';
+import { useLocalization } from '@/hooks';
 import { Book, Chapter } from '@/models';
 import { Badge, Box, Button, Flex, Separator, Text, VStack } from '@chakra-ui/react';
 import { Plus } from 'lucide-react';

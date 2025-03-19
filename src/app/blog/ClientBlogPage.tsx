@@ -1,10 +1,9 @@
 'use client';
 
-import { BlogList } from '@/components/BlogList';
+import { BlogList } from '@/components/blog';
 import { BackgroundContainer, ContentContainer, Header } from '@/components/layout';
-import { SettingsButtons } from '@/components/ui/buttons/SettingsButtons';
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
-import { useLocalization } from '@/hooks/useLocalization';
+import { SettingsButtons, useThemeValues } from '@/components/ui';
+import { useLocalization } from '@/hooks';
 import { BlogMeta } from '@/types/blog';
 import { Box } from '@chakra-ui/react';
 

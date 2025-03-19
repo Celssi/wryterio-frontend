@@ -1,7 +1,7 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { useLocalization } from '@/hooks/useLocalization';
+import { useColorMode, useThemeValues } from '@/components/ui';
+import { useLocalization } from '@/hooks';
 import { useEditorStateStore } from '@/stores';
 import { Box, Button, Dialog, Flex, Input, Portal, Text } from '@chakra-ui/react';
 import { AlertTriangle, Skull } from 'lucide-react';

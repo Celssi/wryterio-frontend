@@ -1,7 +1,6 @@
 'use client';
 
-import { useStores } from '@/stores';
-import { SupportedLocale } from '@/stores/languageStore';
+import { SupportedLocale, useStores } from '@/stores';
 import { useTranslations } from 'next-intl';
 
 /**

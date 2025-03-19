@@ -1,4 +1,4 @@
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useThemeValues } from '@/components/ui/providers';
 import { Flex, FlexProps, Text } from '@chakra-ui/react';
 import React from 'react';
 

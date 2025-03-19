@@ -1,11 +1,10 @@
 'use client';
 
 import { BackgroundContainer, ContentContainer, Header } from '@/components/layout';
-import { Button } from '@/components/ui/buttons';
-import { SettingsButtons } from '@/components/ui/buttons/SettingsButtons';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
-import { SectionHeading } from '@/components/ui/typography/SectionHeading';
-import { useLocalization } from '@/hooks/useLocalization';
+import { Button, SettingsButtons } from '@/components/ui/buttons';
+import { useColorMode, useThemeValues } from '@/components/ui/providers';
+import { SectionHeading } from '@/components/ui/typography';
+import { useLocalization } from '@/hooks';
 import { Box, Flex, Heading, Text } from '@chakra-ui/react';
 import Link from 'next/link';
 import React from 'react';

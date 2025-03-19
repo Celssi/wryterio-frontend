@@ -1,9 +1,4 @@
 /**
- * Color manipulation and theme utilities
- */
-import { getThemeColor } from './themeUtils';
-
-/**
  * Get the background color for completion percentage based on completion ratio
  * @param completion Completion ratio (0-1+)
  * @param isDark Whether dark mode is active
@@ -57,7 +52,7 @@ export const getCompletionTextColor = (
 
 /**
  * Convert a Chakra UI color to hex color code
- * 
+ *
  * @param color The color from Chakra UI theme
  * @param isDarkMode Whether dark mode is active
  * @returns The hex color code

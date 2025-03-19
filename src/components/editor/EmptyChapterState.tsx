@@ -1,8 +1,7 @@
 'use client';
 
-import { EmptyState } from '@/components/ui/feedback/EmptyState';
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
-import { useLocalization } from '@/hooks/useLocalization';
+import { EmptyState, useThemeValues } from '@/components/ui';
+import { useLocalization } from '@/hooks';
 import { Box, BoxProps } from '@chakra-ui/react';
 import { FileText } from 'lucide-react';
 

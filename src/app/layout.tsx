@@ -1,5 +1,5 @@
 import { Provider } from '@/components';
-import { WithChildren } from '@/models/common';
+import { WithChildren } from '@/models';
 
 import ClientLayout from './ClientLayout';
 import './globals.css';

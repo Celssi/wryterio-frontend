@@ -1,4 +1,4 @@
-import { useColorModeHelpers } from '@/components/editor/hooks/useColorModeHelpers';
+import { useColorModeHelpers } from '@/components/editor/hooks';
 import { Button, ButtonProps, Text } from '@chakra-ui/react';
 import { LucideIcon } from 'lucide-react';
 import Link from 'next/link';

@@ -1,5 +1,6 @@
 'use client';
 
+import { ConsentBanner } from '@/components';
 import {
   clearConsentNavigationFlags,
   getCookieConsentStatus,
@@ -8,8 +9,6 @@ import {
   setCookieConsentStatus,
 } from '@/utils/cookieUtils';
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from 'react';
-
-import { ConsentBanner } from './ConsentBanner';
 
 export interface CookieConsentRef {
   openSettings: () => void;

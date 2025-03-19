@@ -1,11 +1,9 @@
 'use client';
 
-import { BlogPostComponent } from '@/components/BlogPost';
+import { BlogPostComponent } from '@/components/blog';
 import { BackgroundContainer, ContentContainer } from '@/components/layout';
-import { Button } from '@/components/ui/buttons';
-import { SettingsButtons } from '@/components/ui/buttons/SettingsButtons';
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
-import { useLocalization } from '@/hooks/useLocalization';
+import { Button, SettingsButtons, useThemeValues } from '@/components/ui';
+import { useLocalization } from '@/hooks';
 import { BlogPost } from '@/types/blog';
 import { Box, Flex } from '@chakra-ui/react';
 import { ArrowLeft } from 'lucide-react';

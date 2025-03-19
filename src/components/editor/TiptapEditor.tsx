@@ -1,7 +1,6 @@
 'use client';
 
-import { useColorModeHelpers } from '@/components/editor/hooks';
-import { TiptapToolbar } from '@/components/editor/tiptap';
+import { TiptapToolbar, useColorModeHelpers } from '@/components/editor';
 import { Box } from '@chakra-ui/react';
 import Placeholder from '@tiptap/extension-placeholder';
 import Underline from '@tiptap/extension-underline';
@@ -40,6 +39,7 @@ export const TiptapEditor = ({
     onUpdate: ({ editor }) => {
       onChange(editor.getHTML());
     },
+    immediatelyRender: false,
   });
 
   // Update content from props when it changes externally

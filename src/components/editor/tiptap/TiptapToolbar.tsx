@@ -1,4 +1,4 @@
-import { useColorModeHelpers } from '@/components/editor/hooks/useColorModeHelpers';
+import { useColorModeHelpers } from '@/components/editor/hooks';
 import { Box, Button, Flex, FlexProps } from '@chakra-ui/react';
 import { Editor } from '@tiptap/react';
 import {

@@ -1,4 +1,4 @@
-import { WordCountDisplay } from '@/components/editor/ui';
+import { WordCountDisplay } from '@/components/editor';
 import { Box, BoxProps } from '@chakra-ui/react';
 
 interface WordCountIndicatorProps extends BoxProps {

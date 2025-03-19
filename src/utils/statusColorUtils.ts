@@ -1,9 +1,8 @@
 /**
  * Utility functions for calculating and managing status colors
  */
-import { getThemeColor } from './themeUtils';
-import { normalizeTargetWordCount } from './wordCountUtils';
 import { chakraColorToHex } from './colorUtils';
+import { normalizeTargetWordCount } from './wordCountUtils';
 
 /**
  * Calculate the status color based on current word count compared to target word count
@@ -62,7 +61,6 @@ export function getStatusColor(
   isDarkMode: boolean,
   hasContent: boolean = true
 ): string {
-  // If has no content, use a muted color
   if (!hasContent) {
     return isDarkMode ? 'gray.600' : 'gray.300';
   }
@@ -70,17 +68,19 @@ export function getStatusColor(
   // If active, use a stronger highlight
   if (isActive) {
     // Use standard status color for active items
-    return getWordCountStatusColor(currentWordCount, targetWordCount, isDarkMode ? 'gray.300' : 'gray.600');
+    return getWordCountStatusColor(
+      currentWordCount,
+      targetWordCount,
+      isDarkMode ? 'gray.300' : 'gray.600'
+    );
   }
 
   // For inactive items, use a more subtle status color
-  const statusColor = getWordCountStatusColor(
+  return getWordCountStatusColor(
     currentWordCount,
     targetWordCount,
     isDarkMode ? 'gray.500' : 'gray.400'
   );
-
-  return statusColor;
 }
 
 /**
@@ -107,6 +107,6 @@ export function getStatusHexColor(
     isDarkMode,
     hasContent
   );
-  
+
   return chakraColorToHex(chakraColor, isDarkMode);
 }

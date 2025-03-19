@@ -1,5 +1,5 @@
-import { Button, ButtonProps } from '@/components/ui/buttons/Button';
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
+import { Button, ButtonProps } from '@/components/ui/buttons';
+import { useThemeValues } from '@/components/ui/providers';
 import { Box, BoxProps, Flex, Heading, Text } from '@chakra-ui/react';
 import { LucideIcon } from 'lucide-react';
 import React from 'react';

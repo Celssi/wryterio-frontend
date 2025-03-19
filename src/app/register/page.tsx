@@ -2,7 +2,7 @@
 
 import { BackgroundContainer } from '@/components/layout';
 import { Button } from '@/components/ui/buttons';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useColorMode, useThemeValues } from '@/components/ui/providers';
 import { useAuth } from '@/contexts/AuthContext';
 import { Box, Container, Field, Flex, Heading, Input, Text, VStack } from '@chakra-ui/react';
 import { useTranslations } from 'next-intl';

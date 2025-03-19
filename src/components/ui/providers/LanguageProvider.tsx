@@ -1,6 +1,6 @@
 'use client';
 
-import { WithChildren } from '@/models/common';
+import { WithChildren } from '@/models';
 import { useStores } from '@/stores';
 import { observer } from 'mobx-react-lite';
 import { NextIntlClientProvider } from 'next-intl';

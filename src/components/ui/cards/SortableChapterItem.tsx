@@ -1,9 +1,9 @@
 'use client';
 
-import { SortableItemBase } from '@/components/ui/base/SortableItemBase';
+import { SortableItemBase } from '@/components/ui/base';
 import { SortableSubchapterList } from '@/components/ui/cards';
-import { useColorMode } from '@/components/ui/providers/ColorMode';
-import { useLocalization } from '@/hooks/useLocalization';
+import { useColorMode } from '@/components/ui/providers';
+import { useLocalization } from '@/hooks';
 import { Chapter } from '@/models';
 import { Box, Button, Flex } from '@chakra-ui/react';
 import { ChevronDown, ChevronRight, Plus } from 'lucide-react';

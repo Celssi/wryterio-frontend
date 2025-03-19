@@ -13,6 +13,8 @@ export { bookOperationsService } from './bookOperationsService';
 export { firestoreService } from './firestoreService';
 export { errorService } from './errorService';
 export { subscriptionService } from './subscriptionService';
+// Export firebase auth for use across the app
+export { auth, db } from './firebase';
 
 // Types that are needed by consumers
 export type { ToastType, TranslationFunction } from './toastService';

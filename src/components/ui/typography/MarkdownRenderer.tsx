@@ -1,4 +1,4 @@
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useThemeValues } from '@/components/ui/providers';
 import { Box, Heading, Text } from '@chakra-ui/react';
 import React from 'react';
 import ReactMarkdown from 'react-markdown';

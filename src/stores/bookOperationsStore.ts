@@ -1,5 +1,4 @@
-import { bookService, firestoreService } from '@/services';
-import { auth } from '@/services/firebase';
+import { auth, bookService, firestoreService } from '@/services';
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { bookStateStore } from './bookStateStore';

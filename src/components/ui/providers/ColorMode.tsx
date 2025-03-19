@@ -1,6 +1,6 @@
 'use client';
 
-import { useLocalization } from '@/hooks/useLocalization';
+import { useLocalization } from '@/hooks';
 import theme from '@/theme/colors';
 import { Box, Button, ButtonProps, Text } from '@chakra-ui/react';
 import { Moon, Sun } from 'lucide-react';

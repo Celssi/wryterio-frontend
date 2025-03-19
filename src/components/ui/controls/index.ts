@@ -1,1 +1,1 @@
-export { LanguageSelector } from './LanguageSelector';
+export * from './LanguageSelector';

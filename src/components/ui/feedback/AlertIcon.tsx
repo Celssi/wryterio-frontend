@@ -1,4 +1,4 @@
-import { AlertType } from '@/models/alert';
+import { AlertType } from '@/models';
 import { Flex, Icon } from '@chakra-ui/react';
 import { AlertCircle, AlertTriangle, CheckCircle, Info } from 'lucide-react';
 import React from 'react';

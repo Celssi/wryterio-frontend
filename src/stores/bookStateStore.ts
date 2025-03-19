@@ -1,6 +1,5 @@
 import { Book, Chapter } from '@/models';
-import { firestoreService } from '@/services';
-import { auth } from '@/services/firebase';
+import { auth, firestoreService } from '@/services';
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { IBookStateStore } from './types/bookStateTypes';

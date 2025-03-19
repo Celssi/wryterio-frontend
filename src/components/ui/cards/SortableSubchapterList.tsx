@@ -1,7 +1,7 @@
 'use client';
 
 import { SortableSubchapterItem } from '@/components';
-import { SortableListBase } from '@/components/ui/base/SortableListBase';
+import { SortableListBase } from '@/components/ui/base';
 import { Chapter } from '@/models';
 import React from 'react';
 

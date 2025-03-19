@@ -1,4 +1,4 @@
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useThemeValues } from '@/components/ui';
 import { Box, Dialog, Portal } from '@chakra-ui/react';
 import { ReactNode } from 'react';
 

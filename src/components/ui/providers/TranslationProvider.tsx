@@ -1,6 +1,6 @@
 'use client';
 
-import { useLocalization } from '@/hooks/useLocalization';
+import { useLocalization } from '@/hooks';
 import React, { createContext } from 'react';
 
 // Context to provide translation functionality

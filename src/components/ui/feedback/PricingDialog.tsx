@@ -1,7 +1,7 @@
 'use client';
 
 import { DialogActionButton, DialogHeader, DialogWrapper } from '@/components/ui/dialog';
-import { useColorMode } from '@/components/ui/providers/ColorMode';
+import { useColorMode } from '@/components/ui/providers';
 import { useAuth } from '@/contexts/AuthContext';
 import { SubscriptionStatus } from '@/models';
 import { subscriptionService, toastService } from '@/services';

@@ -48,4 +48,4 @@ export function markConsentShown(): void {
 export function clearConsentNavigationFlags(): void {
   if (typeof window === 'undefined') return;
   localStorage.removeItem('consent-shown');
-} 
+}

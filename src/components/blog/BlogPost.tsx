@@ -1,8 +1,5 @@
 // noinspection JSUnusedGlobalSymbols
-import { PostMeta } from '@/components/ui/elements/PostMeta';
-import { TagList } from '@/components/ui/elements/TagList';
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
-import { MarkdownRenderer } from '@/components/ui/typography/MarkdownRenderer';
+import { MarkdownRenderer, PostMeta, TagList, useThemeValues } from '@/components/ui';
 import { BlogPost } from '@/types/blog';
 import { Box, Container, Heading, Text } from '@chakra-ui/react';
 import React from 'react';

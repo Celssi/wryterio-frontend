@@ -1,7 +1,6 @@
-import { NavLink } from '@/components/ui/navigation/NavLink';
-import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { NavLink, useColorMode, useThemeValues } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
-import { useLocalization } from '@/hooks/useLocalization';
+import { useLocalization } from '@/hooks';
 import { APP_VERSION } from '@/utils/version';
 import { Box, Container, Flex, Heading, Text, VStack } from '@chakra-ui/react';
 
