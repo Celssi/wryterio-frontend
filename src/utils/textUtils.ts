@@ -1,7 +1,6 @@
 /**
  * Utility functions for text processing
  */
-
 import { getThemeColor } from './themeUtils';
 
 /**
@@ -41,7 +40,7 @@ export function countTotalWords(content: string = '', subchapters: any[] = []): 
 
 /**
  * Normalizes a target word count to a number
- * 
+ *
  * @param targetWordCount The target word count as number, string, or undefined
  * @returns The normalized target word count as a number or null if invalid
  */
@@ -54,7 +53,7 @@ export function normalizeTargetWordCount(
     typeof targetWordCount === 'string' ? parseInt(targetWordCount, 10) : targetWordCount;
 
   if (isNaN(targetCount) || targetCount <= 0) return null;
-  
+
   return targetCount;
 }
 
@@ -108,7 +107,7 @@ export function chakraColorToHex(color: string, isDarkMode: boolean): string {
 
   const colorInfo = colorMap[color];
   if (!colorInfo) return '#888888'; // Default fallback
-  
+
   return getThemeColor(colorInfo.dark, colorInfo.light, isDarkMode ? 'dark' : 'light');
 }
 
@@ -122,16 +121,21 @@ export function getStatusColor(
   isDarkMode: boolean,
   hasContent: boolean = true
 ): string {
-  // If not active or no content, return the inactive color
-  if (!isActive || !hasContent) {
+  // If no content, return the inactive color
+  if (!hasContent) {
     return getThemeColor('gray.600', 'gray.300', isDarkMode ? 'dark' : 'light');
   }
 
   const targetCount = normalizeTargetWordCount(targetWordCount);
-  if (targetCount === null) return getThemeColor('blue.400', 'blue.500', isDarkMode ? 'dark' : 'light');
+  if (targetCount === null)
+    return getThemeColor('blue.400', 'blue.500', isDarkMode ? 'dark' : 'light');
 
-  // Get word count status color
-  return getWordCountStatusColor(currentWordCount, targetCount, getThemeColor('gray.400', 'gray.500', isDarkMode ? 'dark' : 'light'));
+  // Get word count status color - apply regardless of active state
+  return getWordCountStatusColor(
+    currentWordCount,
+    targetCount,
+    getThemeColor('gray.400', 'gray.500', isDarkMode ? 'dark' : 'light')
+  );
 }
 
 /**
@@ -166,7 +170,7 @@ export function getStatusHexColor(
 
 /**
  * Count the total number of words in a book including all chapters and subchapters
- * 
+ *
  * @param chapters Array of chapters in the book
  * @returns The total word count of the book
  */
@@ -174,12 +178,10 @@ export function countBookWords(chapters: any[] = []): number {
   return chapters.reduce((total, chapter) => {
     // Count words in chapter content
     const chapterWordCount = countWords(chapter.content || '');
-    
+
     // Count words in subchapters (if any)
-    const subchapterWordCount = chapter.subchapters 
-      ? countTotalWords('', chapter.subchapters)
-      : 0;
-    
+    const subchapterWordCount = chapter.subchapters ? countTotalWords('', chapter.subchapters) : 0;
+
     return total + chapterWordCount + subchapterWordCount;
   }, 0);
 }

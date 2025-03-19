@@ -20,9 +20,9 @@ const WordCountIndicator = ({
       boxShadow="md"
       {...props}
     >
-      <WordCountDisplay 
-        currentWordCount={currentWordCount} 
-        targetWordCount={targetWordCount} 
+      <WordCountDisplay
+        currentWordCount={currentWordCount}
+        targetWordCount={targetWordCount}
         showPercentage={true}
       />
     </Box>

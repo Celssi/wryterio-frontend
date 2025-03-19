@@ -397,7 +397,7 @@ export class BookStore implements IBookStore {
     }
 
     const updatedBook = bookService.reorderChapters(this.currentBook, reorderedChapterIds);
-    
+
     await this.updateAndSaveBook(updatedBook);
   }
 
@@ -782,7 +782,7 @@ export class BookStore implements IBookStore {
 
     runInAction(() => {
       this.currentChapter = null;
-      
+
       // Also update the last active chapter for this book
       if (this.currentBook) {
         delete this.lastActiveChapterByBookId[this.currentBook.id];

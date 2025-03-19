@@ -77,11 +77,17 @@ export const BookMetadata = ({
             pl={{ base: 1.5, md: 3 }}
             border="1px"
             borderColor={colors.inputBorderColor}
+            boxShadow={colors.inputBoxShadow}
             _hover={{ bg: colors.textareaHoverBg }}
             _focus={{
-              boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)',
+              boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
               bg: colors.textareaHoverBg,
               borderColor: colors.inputFocusBorderColor,
+              outline: 'none',
+            }}
+            _placeholder={{
+              color: colors.inputPlaceholderColor,
+              opacity: 0.8,
             }}
             borderRadius="md"
             color={colors.headingColor}
@@ -102,11 +108,17 @@ export const BookMetadata = ({
             pl={{ base: 1.5, md: 3 }}
             border="1px"
             borderColor={colors.inputBorderColor}
+            boxShadow={colors.inputBoxShadow}
             _hover={{ bg: colors.textareaHoverBg }}
             _focus={{
-              boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)',
+              boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
               bg: colors.textareaHoverBg,
               borderColor: colors.inputFocusBorderColor,
+              outline: 'none',
+            }}
+            _placeholder={{
+              color: colors.inputPlaceholderColor,
+              opacity: 0.8,
             }}
             borderRadius="md"
             color={colors.headingColor}
@@ -128,11 +140,17 @@ export const BookMetadata = ({
             pl={{ base: 1.5, md: 3 }}
             border="1px"
             borderColor={colors.inputBorderColor}
+            boxShadow={colors.inputBoxShadow}
             _hover={{ bg: colors.textareaHoverBg }}
             _focus={{
-              boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)',
+              boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
               bg: colors.textareaHoverBg,
               borderColor: colors.inputFocusBorderColor,
+              outline: 'none',
+            }}
+            _placeholder={{
+              color: colors.inputPlaceholderColor,
+              opacity: 0.8,
             }}
             borderRadius="md"
             color={colors.textColor}
@@ -158,11 +176,17 @@ export const BookMetadata = ({
               pl={{ base: 1.5, md: 3 }}
               border="1px"
               borderColor={colors.inputBorderColor}
+              boxShadow={colors.inputBoxShadow}
               _hover={{ bg: colors.textareaHoverBg }}
               _focus={{
-                boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)',
+                boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
                 bg: colors.textareaHoverBg,
                 borderColor: colors.inputFocusBorderColor,
+                outline: 'none',
+              }}
+              _placeholder={{
+                color: colors.inputPlaceholderColor,
+                opacity: 0.8,
               }}
               borderRadius="md"
               color={colors.headingColor}

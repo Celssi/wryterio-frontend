@@ -85,5 +85,11 @@ export function restoreStateFromStorage(
     }
   }
 
-  return { currentBook, currentChapter, openChapters, lastOpenChapterByBookId, lastActiveChapterByBookId };
+  return {
+    currentBook,
+    currentChapter,
+    openChapters,
+    lastOpenChapterByBookId,
+    lastActiveChapterByBookId,
+  };
 }

@@ -1,1 +1,1 @@
-export * from './TiptapToolbar'; 
+export * from './TiptapToolbar';

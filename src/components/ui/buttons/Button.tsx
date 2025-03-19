@@ -34,11 +34,19 @@ const getVariantStyles = (variant: ButtonVariant, themeProps: ThemeStyleProps) =
       color: getThemeValue(colors.headingColor, 'white', isDark),
       _hover: {
         transform: animations.buttonHover.transform,
-        boxShadow: getThemeValue(elementStyles.buttonShadow, '0 5px 15px rgba(0, 180, 160, 0.3)', isDark),
+        boxShadow: getThemeValue(
+          elementStyles.buttonShadow,
+          '0 5px 15px rgba(0, 180, 160, 0.3)',
+          isDark
+        ),
         bg: getThemeValue(colors.primaryButtonHoverBg, 'rgba(30, 190, 180, 1)', isDark),
         borderColor: colors.primaryButtonHoverBorder,
       },
-      boxShadow: getThemeValue(elementStyles.boxShadowLg, '0 4px 12px rgba(0, 180, 160, 0.2)', isDark),
+      boxShadow: getThemeValue(
+        elementStyles.boxShadowLg,
+        '0 4px 12px rgba(0, 180, 160, 0.2)',
+        isDark
+      ),
     },
     secondary: {
       borderWidth: '2px',
@@ -46,11 +54,19 @@ const getVariantStyles = (variant: ButtonVariant, themeProps: ThemeStyleProps) =
       color: getThemeValue(colors.secondaryAccent, 'rgba(50, 120, 180, 0.9)', isDark),
       _hover: {
         transform: animations.buttonHover.transform,
-        boxShadow: getThemeValue(elementStyles.buttonShadow, '0 5px 15px rgba(100, 180, 230, 0.2)', isDark),
+        boxShadow: getThemeValue(
+          elementStyles.buttonShadow,
+          '0 5px 15px rgba(100, 180, 230, 0.2)',
+          isDark
+        ),
         borderColor: getThemeValue(colors.secondaryAccentHover, 'rgba(80, 160, 220, 0.9)', isDark),
         color: getThemeValue(colors.secondaryAccentHover, 'rgba(40, 110, 170, 1)', isDark),
       },
-      boxShadow: getThemeValue(elementStyles.boxShadowMd, '0 4px 12px rgba(100, 180, 230, 0.15)', isDark),
+      boxShadow: getThemeValue(
+        elementStyles.boxShadowMd,
+        '0 4px 12px rgba(100, 180, 230, 0.15)',
+        isDark
+      ),
       backdropFilter: 'blur(5px)',
       bg: getThemeValue('transparent', 'rgba(255, 255, 255, 0.3)', isDark),
     },
@@ -82,7 +98,7 @@ const chakraVariantMap: Record<ButtonVariant, ChakraButtonProps['variant']> = {
 const getSizeProps = (size: ChakraButtonProps['size']) => {
   // Convert size to string for switch statement, default to 'md'
   const sizeStr = size?.toString() || 'md';
-  
+
   switch (sizeStr) {
     case 'xs':
       return { height: '40px', minWidth: '40px', fontSize: 'xs', px: 3, py: 2 };
@@ -100,7 +116,7 @@ const getSizeProps = (size: ChakraButtonProps['size']) => {
 export const Button = ({ variant = 'primary', children, ...props }: ButtonProps) => {
   const { colorMode } = useColorMode();
   const { colors, elementStyles, animations } = useThemeValues();
-  
+
   // Get size-specific props based on the button size
   const sizeProps = getSizeProps(props.size);
 

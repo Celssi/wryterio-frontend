@@ -84,6 +84,7 @@
     "noBookSelected": "Nessun libro selezionato",
     "addChapter": "Aggiungi capitolo",
     "bookDetails": "Dettagli del libro",
+    "bookMetadata": "Metadati del libro",
     "bookWordCount": "Conteggio parole attuale",
     "complete": "completo",
     "words": "parole",
@@ -193,7 +194,8 @@
       "deletedTitle": "Capitolo eliminato!",
       "deletedMessage": "Sei rimasto inattivo troppo a lungo in modalità pericolo estrema. Il tuo capitolo è stato eliminato.",
       "minutes": "minuti",
-      "words": "parole"
+      "words": "parole",
+      "dangerModeActive": "Modalità Pericolo Attiva"
     },
     "subchapter": "Sottocapitolo",
     "addSubchapter": "Aggiungi sottocapitolo"
@@ -440,11 +442,14 @@
     "dialog": {
       "titleBooks": "Passa a Premium",
       "titleChapters": "Passa a Premium",
+      "titleProfile": "Passa a Premium",
       "messageBooks": "Hai raggiunto il numero massimo di libri consentiti nel piano gratuito.",
       "messageChapters": "Hai raggiunto il numero massimo di capitoli consentiti nel piano gratuito.",
+      "messageProfile": "Passa al nostro piano Premium per usufruire di libri e capitoli illimitati.",
       "maybeLater": "Forse più tardi",
       "upgradeNow": "Aggiorna ora",
-      "loading": "Caricamento..."
+      "loading": "Caricamento...",
+      "close": "Chiudi"
     },
     "plans": {
       "free": {

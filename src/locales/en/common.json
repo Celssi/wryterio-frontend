@@ -195,7 +195,8 @@
       "deletedTitle": "Chapter Deleted!",
       "deletedMessage": "You were idle for too long in extreme danger mode. Your chapter has been deleted.",
       "minutes": "minutes",
-      "words": "words"
+      "words": "words",
+      "dangerModeActive": "Danger Mode Active"
     },
     "addBook": "Add Book",
     "subchapter": "Subchapter",

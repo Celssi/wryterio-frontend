@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  webpack: (config) => {
+  webpack: config => {
     config.module.rules.push({
       test: /\.md$/,
       type: 'asset/source',
@@ -11,4 +11,4 @@ const nextConfig = {
   output: 'standalone',
 };
 
-module.exports = nextConfig; 
+module.exports = nextConfig;

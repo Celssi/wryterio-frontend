@@ -1,10 +1,9 @@
+import { NavLink } from '@/components/ui/navigation/NavLink';
 import { useColorMode, useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useAuth } from '@/contexts/AuthContext';
 import { useLocalization } from '@/hooks/useLocalization';
 import { APP_VERSION } from '@/utils/version';
 import { Box, Container, Flex, Heading, Text, VStack } from '@chakra-ui/react';
-import NextLink from 'next/link';
-import { ReactNode } from 'react';
-import { useAuth } from '@/contexts/AuthContext';
 
 interface FooterProps {
   onOpenCookieSettings?: () => void;
@@ -46,7 +45,7 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
         >
           {/* Logo and app name */}
           <Box textAlign="center" mb={{ base: 2, md: 4 }}>
-            <NextLink href="/" passHref>
+            <NavLink href="/" variant="secondary" fontSize="md" textTransform="none">
               <Heading
                 size="md"
                 fontWeight="bold"
@@ -55,7 +54,7 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
               >
                 Wryterio
               </Heading>
-            </NextLink>
+            </NavLink>
           </Box>
 
           {/* Links organized in groups */}
@@ -92,24 +91,24 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
                 {t('nav.main')}
               </Heading>
               <VStack align="center" gap={3} mt={4} width="100%">
-                <FooterLink href="/" colorMode={colorMode} accentColor={colors.accentColor}>
+                <NavLink href="/" variant="secondary" fontSize="sm" textTransform="none">
                   {t('nav.home')}
-                </FooterLink>
-                <FooterLink href="/editor" colorMode={colorMode} accentColor={colors.accentColor}>
+                </NavLink>
+                <NavLink href="/editor" variant="secondary" fontSize="sm" textTransform="none">
                   {t('nav.editor')}
-                </FooterLink>
-                <FooterLink href="/about" colorMode={colorMode} accentColor={colors.accentColor}>
+                </NavLink>
+                <NavLink href="/about" variant="secondary" fontSize="sm" textTransform="none">
                   {t('nav.about')}
-                </FooterLink>
-                <FooterLink href="/guide" colorMode={colorMode} accentColor={colors.accentColor}>
+                </NavLink>
+                <NavLink href="/guide" variant="secondary" fontSize="sm" textTransform="none">
                   {t('nav.guide')}
-                </FooterLink>
-                <FooterLink href="/pricing" colorMode={colorMode} accentColor={colors.accentColor}>
+                </NavLink>
+                <NavLink href="/pricing" variant="secondary" fontSize="sm" textTransform="none">
                   {t('nav.pricing')}
-                </FooterLink>
-                <FooterLink href="/blog" colorMode={colorMode} accentColor={colors.accentColor}>
+                </NavLink>
+                <NavLink href="/blog" variant="secondary" fontSize="sm" textTransform="none">
                   {t('nav.blog')}
-                </FooterLink>
+                </NavLink>
               </VStack>
             </Box>
 
@@ -139,27 +138,33 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
                 {t('nav.account')}
               </Heading>
               <VStack align="center" gap={3} mt={4} width="100%">
-                <FooterLink href="/profile" colorMode={colorMode} accentColor={colors.accentColor}>
+                <NavLink href="/profile" variant="secondary" fontSize="sm" textTransform="none">
                   {t('nav.profile')}
-                </FooterLink>
-                
+                </NavLink>
+
                 {user ? (
-                  <FooterLink 
-                    href="#" 
-                    colorMode={colorMode} 
-                    accentColor={colors.accentColor}
+                  <NavLink
+                    href="#"
+                    variant="secondary"
+                    fontSize="sm"
+                    textTransform="none"
                     onClick={() => logout()}
                   >
                     {t('nav.logout')}
-                  </FooterLink>
+                  </NavLink>
                 ) : (
                   <>
-                    <FooterLink href="/login" colorMode={colorMode} accentColor={colors.accentColor}>
+                    <NavLink href="/login" variant="secondary" fontSize="sm" textTransform="none">
                       {t('nav.login')}
-                    </FooterLink>
-                    <FooterLink href="/register" colorMode={colorMode} accentColor={colors.accentColor}>
+                    </NavLink>
+                    <NavLink
+                      href="/register"
+                      variant="secondary"
+                      fontSize="sm"
+                      textTransform="none"
+                    >
                       {t('nav.register')}
-                    </FooterLink>
+                    </NavLink>
                   </>
                 )}
               </VStack>
@@ -191,35 +196,34 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
                 {t('nav.legal')}
               </Heading>
               <VStack align="center" gap={3} mt={4} width="100%">
-                <FooterLink
+                <NavLink
                   href="/privacy-policy"
-                  colorMode={colorMode}
-                  accentColor={colors.accentColor}
+                  variant="secondary"
+                  fontSize="sm"
+                  textTransform="none"
                 >
                   {t('nav.privacyPolicy')}
-                </FooterLink>
-                <FooterLink
+                </NavLink>
+                <NavLink
                   href="/cookie-policy"
-                  colorMode={colorMode}
-                  accentColor={colors.accentColor}
+                  variant="secondary"
+                  fontSize="sm"
+                  textTransform="none"
                 >
                   {t('nav.cookiePolicy')}
-                </FooterLink>
-                <FooterLink
+                </NavLink>
+                <NavLink
                   href="#"
-                  colorMode={colorMode}
-                  accentColor={colors.accentColor}
+                  variant="secondary"
+                  fontSize="sm"
+                  textTransform="none"
                   onClick={onOpenCookieSettings}
                 >
                   {t('nav.cookieSettings')}
-                </FooterLink>
-                <FooterLink
-                  href="/changelog"
-                  colorMode={colorMode}
-                  accentColor={colors.accentColor}
-                >
+                </NavLink>
+                <NavLink href="/changelog" variant="secondary" fontSize="sm" textTransform="none">
                   {t('nav.changelog')}
-                </FooterLink>
+                </NavLink>
               </VStack>
             </Box>
           </Flex>
@@ -248,65 +252,11 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
             color={colorMode === 'light' ? 'gray.400' : 'gray.500'}
             fontSize="xs"
             textAlign="center"
-            mt={1}
           >
             v{APP_VERSION}
           </Text>
         </Flex>
       </Container>
     </Box>
-  );
-};
-
-interface FooterLinkProps {
-  href: string;
-  children: ReactNode;
-  colorMode: string;
-  accentColor: string;
-  onClick?: () => void;
-}
-
-const FooterLink = ({ href, children, colorMode, accentColor, onClick }: FooterLinkProps) => {
-  if (onClick) {
-    return (
-      <Text
-        as="span"
-        color={colorMode === 'light' ? 'gray.600' : 'gray.400'}
-        _hover={{
-          color: accentColor,
-          textDecoration: 'none',
-          transform: 'translateY(-2px)',
-        }}
-        fontSize="sm"
-        fontWeight="medium"
-        cursor="pointer"
-        onClick={onClick}
-        transition="all 0.2s ease"
-        textAlign="center"
-      >
-        {children}
-      </Text>
-    );
-  }
-
-  return (
-    <NextLink href={href} legacyBehavior={false}>
-      <Text
-        as="span"
-        color={colorMode === 'light' ? 'gray.600' : 'gray.400'}
-        _hover={{
-          color: accentColor,
-          textDecoration: 'none',
-          transform: 'translateY(-2px)',
-        }}
-        fontSize="sm"
-        fontWeight="medium"
-        cursor="pointer"
-        transition="all 0.2s ease"
-        textAlign="center"
-      >
-        {children}
-      </Text>
-    </NextLink>
   );
 };

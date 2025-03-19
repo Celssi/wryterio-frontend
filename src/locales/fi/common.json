@@ -89,6 +89,7 @@
     "noBookSelected": "Ei kirjaa valittuna",
     "addChapter": "Lisää Luku",
     "bookDetails": "Kirjan tiedot",
+    "bookMetadata": "Kirjan metatiedot",
     "bookWordCount": "Nykyinen sanamäärä",
     "complete": "valmis",
     "words": "sanaa",
@@ -198,7 +199,8 @@
       "deletedTitle": "Luku poistettu!",
       "deletedMessage": "Olit toimettomana liian kauan äärimmäisessä vaaratilassa. Lukusi on poistettu.",
       "minutes": "minuuttia",
-      "words": "sanaa"
+      "words": "sanaa",
+      "dangerModeActive": "Vaaratila aktiivinen"
     },
     "subchapter": "Alaluku",
     "addSubchapter": "Lisää Alaluku"
@@ -442,7 +444,8 @@
       "messageProfile": "Päivitä Premium-suunnitelmaan saadaksesi rajoittamattoman määrän kirjoja ja lukuja.",
       "maybeLater": "Ehkä myöhemmin",
       "upgradeNow": "Päivitä nyt",
-      "loading": "Ladataan..."
+      "loading": "Ladataan...",
+      "close": "Sulje"
     },
     "plans": {
       "free": {

@@ -1,7 +1,7 @@
+import { useColorMode } from '@/components';
 import { Button, ButtonProps, Flex, Text } from '@chakra-ui/react';
 import { LucideIcon } from 'lucide-react';
 import { ReactNode } from 'react';
-import { useColorMode } from '@/components';
 
 export type DialogButtonVariant = 'primary' | 'secondary' | 'danger';
 
@@ -96,4 +96,4 @@ export const DialogActionButton = ({
       </Flex>
     </Button>
   );
-}; 
+};

@@ -176,4 +176,4 @@ export const TiptapToolbar = ({ editor, ...props }: TiptapToolbarProps) => {
       </Button>
     </Flex>
   );
-}; 
+};

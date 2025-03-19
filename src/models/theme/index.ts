@@ -24,6 +24,9 @@ export interface ThemeColors {
   textareaHoverBg: string;
   inputBorderColor: string;
   inputFocusBorderColor: string;
+  inputPlaceholderColor: string;
+  inputOutlineColor: string;
+  inputBoxShadow: string;
 
   // Accent colors
   accentColor: string;

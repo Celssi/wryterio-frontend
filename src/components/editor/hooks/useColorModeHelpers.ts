@@ -13,6 +13,6 @@ export const useColorModeHelpers = () => {
     isDark,
     colors,
     elementStyles,
-    colorMode
+    colorMode,
   };
-}; 
+};

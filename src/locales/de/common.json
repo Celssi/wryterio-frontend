@@ -84,6 +84,7 @@
     "noBookSelected": "Kein Buch ausgewählt",
     "addChapter": "Kapitel hinzufügen",
     "bookDetails": "Buchdetails",
+    "bookMetadata": "Buch-Metadaten",
     "bookWordCount": "Aktuelle Wortzahl",
     "complete": "abgeschlossen",
     "words": "Wörter",
@@ -193,7 +194,8 @@
       "deletedTitle": "Kapitel gelöscht!",
       "deletedMessage": "Sie waren im Extremmodus zu lange inaktiv. Ihr Kapitel wurde gelöscht.",
       "minutes": "Minuten",
-      "words": "Wörter"
+      "words": "Wörter",
+      "dangerModeActive": "Gefahrenmodus Aktiv"
     },
     "subchapter": "Unterkapitel",
     "addSubchapter": "Unterkapitel hinzufügen"
@@ -428,15 +430,16 @@
   },
   "pricing": {
     "dialog": {
-      "titleBooks": "Upgrade auf Premium",
-      "titleChapters": "Upgrade auf Premium",
-      "titleProfile": "Upgrade auf Premium",
-      "messageBooks": "Sie haben die maximale Anzahl von Büchern im kostenlosen Plan erreicht.",
-      "messageChapters": "Sie haben die maximale Anzahl von Kapiteln im kostenlosen Plan erreicht.",
-      "messageProfile": "Upgraden Sie auf unseren Premium-Plan, um unbegrenzte Bücher und Kapitel zu genießen.",
+      "titleBooks": "Auf Premium upgraden",
+      "titleChapters": "Auf Premium upgraden",
+      "titleProfile": "Auf Premium upgraden",
+      "messageBooks": "Sie haben die maximale Anzahl an Büchern im kostenlosen Tarif erreicht.",
+      "messageChapters": "Sie haben die maximale Anzahl an Kapiteln im kostenlosen Tarif erreicht.",
+      "messageProfile": "Upgraden Sie auf unseren Premium-Tarif, um unbegrenzte Bücher und Kapitel zu genießen.",
       "maybeLater": "Vielleicht später",
       "upgradeNow": "Jetzt upgraden",
-      "loading": "Lädt..."
+      "loading": "Lädt...",
+      "close": "Schließen"
     },
     "plans": {
       "free": {

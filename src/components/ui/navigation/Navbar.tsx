@@ -1,53 +1,15 @@
+'use client';
+
 import { LanguageSelector } from '@/components/ui/controls';
+import { NavLink } from '@/components/ui/navigation/NavLink';
 import { ColorModeButton, useColorMode } from '@/components/ui/providers/ColorMode';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLocalization } from '@/hooks/useLocalization';
 import { Box, Button, Link as ChakraLink, Flex } from '@chakra-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ReactNode, useState } from 'react';
+import { useState } from 'react';
 import { FiMenu, FiX } from 'react-icons/fi';
-
-const NavLink = ({
-  href,
-  children,
-  onClick,
-}: {
-  href: string;
-  children: ReactNode;
-  onClick?: () => void;
-}) => {
-  const pathname = usePathname();
-  const isActive = pathname === href;
-  const { colorMode } = useColorMode();
-  const isDark = colorMode === 'dark';
-
-  return (
-    <ChakraLink
-      as={Link}
-      href={href}
-      onClick={onClick}
-      color={isActive ? (isDark ? 'cyan.400' : 'cyan.600') : isDark ? 'whiteAlpha.900' : 'gray.700'}
-      _hover={{
-        color: isDark ? 'cyan.400' : 'cyan.600',
-        bg: isDark ? 'whiteAlpha.200' : 'gray.100',
-      }}
-      fontWeight={isActive ? 'bold' : 'normal'}
-      fontSize="sm"
-      textTransform="uppercase"
-      letterSpacing="wide"
-      display="inline-flex"
-      alignItems="center"
-      px={4}
-      py={2}
-      textDecoration="none"
-      borderRadius="md"
-      transition="all 0.2s"
-    >
-      {children}
-    </ChakraLink>
-  );
-};
 
 export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);

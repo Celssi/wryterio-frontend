@@ -35,6 +35,9 @@ export const darkColors: ThemeColors = {
   textareaHoverBg: 'rgba(20, 45, 60, 0.6)',
   inputBorderColor: 'rgba(79, 209, 197, 0.3)',
   inputFocusBorderColor: 'teal.300',
+  inputPlaceholderColor: 'gray.500',
+  inputOutlineColor: 'rgba(79, 209, 197, 0.5)',
+  inputBoxShadow: '0 0 0 1px rgba(79, 209, 197, 0.15)',
 
   // Accent colors
   accentColor: 'teal.400',
@@ -90,6 +93,9 @@ export const lightColors: ThemeColors = {
   textareaHoverBg: 'rgba(236, 252, 255, 0.9)',
   inputBorderColor: 'rgba(79, 209, 197, 0.25)',
   inputFocusBorderColor: 'teal.400',
+  inputPlaceholderColor: 'gray.400',
+  inputOutlineColor: 'rgba(49, 151, 149, 0.4)',
+  inputBoxShadow: '0 0 0 1px rgba(49, 151, 149, 0.15)',
 
   // Accent colors - slightly more vibrant
   accentColor: 'teal.500',

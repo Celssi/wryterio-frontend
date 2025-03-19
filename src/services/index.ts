@@ -10,7 +10,6 @@ import { SubscriptionService } from './subscriptionService';
 
 // Service instances (these are used throughout the app)
 export { bookService } from './bookService';
-export { textService } from './textService';
 export { toastService } from './toastService';
 export { dialogService } from './dialogService';
 export { bookOperationsService } from './bookOperationsService';

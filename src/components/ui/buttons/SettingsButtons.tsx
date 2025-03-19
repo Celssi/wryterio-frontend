@@ -19,7 +19,7 @@ export const SettingsButtons: React.FC<SettingsButtonsProps> = ({
   zIndex = 5,
 }) => {
   const pathname = usePathname();
-  
+
   // Show settings buttons only on editor page where navbar is hidden
   if (!pathname?.startsWith('/editor')) {
     return null;

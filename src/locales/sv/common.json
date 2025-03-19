@@ -84,6 +84,7 @@
     "noBookSelected": "Ingen bok vald",
     "addChapter": "Lägg till kapitel",
     "bookDetails": "Bokdetaljer",
+    "bookMetadata": "Bokmetadata",
     "bookWordCount": "Aktuellt ordantal",
     "complete": "komplett",
     "words": "ord",
@@ -193,7 +194,8 @@
       "deletedTitle": "Kapitel raderat!",
       "deletedMessage": "Du var inaktiv för länge i extremt farligt läge. Ditt kapitel har raderats.",
       "minutes": "minuter",
-      "words": "ord"
+      "words": "ord",
+      "dangerModeActive": "Faroläge Aktivt"
     },
     "subchapter": "Underkapitel",
     "addSubchapter": "Lägg till underkapitel"
@@ -430,11 +432,14 @@
     "dialog": {
       "titleBooks": "Uppgradera till Premium",
       "titleChapters": "Uppgradera till Premium",
-      "messageBooks": "Du har nått det maximala antalet böcker som tillåts på gratisplanen.",
-      "messageChapters": "Du har nått det maximala antalet kapitel som tillåts på gratisplanen.",
+      "titleProfile": "Uppgradera till Premium",
+      "messageBooks": "Du har nått det maximala antalet böcker som tillåts i gratisplanen.",
+      "messageChapters": "Du har nått det maximala antalet kapitel som tillåts i gratisplanen.",
+      "messageProfile": "Uppgradera till vår Premiumplan för att få obegränsade böcker och kapitel.",
       "maybeLater": "Kanske senare",
       "upgradeNow": "Uppgradera nu",
-      "loading": "Laddar..."
+      "loading": "Laddar...",
+      "close": "Stäng"
     },
     "plans": {
       "free": {

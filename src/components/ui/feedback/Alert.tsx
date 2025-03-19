@@ -1,10 +1,10 @@
 'use client';
 
 import { useColorMode } from '@/components';
+import { AlertIcon, alertStyles } from '@/components/ui/feedback/AlertIcon';
 import { AlertContextType, AlertData, AlertType } from '@/models/alert';
-import { Box, CloseButton, Flex, Icon, Portal } from '@chakra-ui/react';
+import { Box, CloseButton, Flex, Portal } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
-import { AlertCircle, AlertTriangle, CheckCircle, Info } from 'lucide-react';
 import { createContext, ReactNode, useContext, useState } from 'react';
 
 const AlertContext = createContext<AlertContextType | undefined>(undefined);
@@ -15,66 +15,6 @@ export const useAlert = () => {
     throw new Error('useAlert must be used within an AlertProvider');
   }
   return context;
-};
-
-// Color schemes for different alert types
-const alertStyles: Record<
-  AlertType,
-  {
-    bg: string;
-    borderColor: string;
-    icon: typeof AlertCircle;
-    iconColor: string;
-    iconBg: string;
-  }
-> = {
-  success: {
-    bg: 'rgba(47, 133, 90, 0.8)',
-    borderColor: 'green.500',
-    icon: CheckCircle,
-    iconColor: 'green.500',
-    iconBg: 'rgba(47, 133, 90, 0.2)',
-  },
-  error: {
-    bg: 'rgba(229, 62, 62, 0.8)',
-    borderColor: 'red.500',
-    icon: AlertCircle,
-    iconColor: 'red.500',
-    iconBg: 'rgba(229, 62, 62, 0.2)',
-  },
-  warning: {
-    bg: 'rgba(221, 107, 32, 0.8)',
-    borderColor: 'orange.500',
-    icon: AlertTriangle,
-    iconColor: 'orange.500',
-    iconBg: 'rgba(221, 107, 32, 0.2)',
-  },
-  info: {
-    bg: 'rgba(49, 130, 206, 0.8)',
-    borderColor: 'blue.500',
-    icon: Info,
-    iconColor: 'blue.500',
-    iconBg: 'rgba(49, 130, 206, 0.2)',
-  },
-};
-
-const AlertIcon = ({ type }: { type: AlertType }) => {
-  const style = alertStyles[type];
-
-  return (
-    <Flex
-      flexShrink={0}
-      alignItems="center"
-      justifyContent="center"
-      width="32px"
-      height="32px"
-      borderRadius="full"
-      mr={2}
-      bg={style.iconBg}
-    >
-      <Icon as={style.icon} color={style.iconColor} boxSize="18px" />
-    </Flex>
-  );
 };
 
 // Alert component that displays a single alert

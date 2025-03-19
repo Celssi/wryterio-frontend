@@ -55,7 +55,11 @@ export class ToastService {
    * @param t Translation function
    * @param type The toast type (success, error, info)
    */
-  showTranslatedToast(translationKey: string, t: TranslationFunction, type: ToastType = 'success'): void {
+  showTranslatedToast(
+    translationKey: string,
+    t: TranslationFunction,
+    type: ToastType = 'success'
+  ): void {
     const toastData = t.raw(translationKey) as { title: string; message: string };
     this.showToast(toastData.title, toastData.message, type);
   }

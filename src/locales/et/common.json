@@ -84,6 +84,7 @@
     "noBookSelected": "Raamatut pole valitud",
     "addChapter": "Lisa peatükk",
     "bookDetails": "Raamatu üksikasjad",
+    "bookMetadata": "Raamatu metaandmed",
     "bookWordCount": "Praegune sõnade arv",
     "complete": "valmis",
     "words": "sõna",
@@ -194,7 +195,8 @@
       "deletedTitle": "Peatükk kustutatud!",
       "deletedMessage": "Oled ääreme ohurežiimis liiga kaua tegevusetu olnud. Sinu peatükk on kustutatud.",
       "minutes": "minutit",
-      "words": "sõna"
+      "words": "sõna",
+      "dangerModeActive": "Ohurežiim Aktiivne"
     },
     "addBook": "Lisa raamat",
     "subchapter": "Alapeatükk",
@@ -430,15 +432,16 @@
   },
   "pricing": {
     "dialog": {
-      "titleBooks": "Uuenda Premiumiks",
-      "titleChapters": "Uuenda Premiumiks",
-      "titleProfile": "Uuenda Premiumiks",
-      "messageBooks": "Olete jõudnud tasuta paketi lubatud maksimaalse raamatute arvuni.",
-      "messageChapters": "Olete jõudnud tasuta paketi lubatud maksimaalse peatükkide arvuni.",
-      "messageProfile": "Uuenda meie Premium paketiks, et nautida piiramatult raamatuid ja peatükke.",
+      "titleBooks": "Uuenda Preemiumile",
+      "titleChapters": "Uuenda Preemiumile",
+      "titleProfile": "Uuenda Preemiumile",
+      "messageBooks": "Oled jõudnud tasuta paketis lubatud raamatute maksimaalse arvuni.",
+      "messageChapters": "Oled jõudnud tasuta paketis lubatud peatükkide maksimaalse arvuni.",
+      "messageProfile": "Uuenda meie Preemium paketile, et nautida piiramatut arvu raamatuid ja peatükke.",
       "maybeLater": "Võib-olla hiljem",
-      "upgradeNow": "Uuenda kohe",
-      "loading": "Laadimine..."
+      "upgradeNow": "Uuenda nüüd",
+      "loading": "Laadimine...",
+      "close": "Sulge"
     },
     "plans": {
       "free": {

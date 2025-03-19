@@ -1,6 +1,6 @@
 'use client';
 
-import { TiptapEditor } from '@/components';
+import { TiptapEditor, useDangerMode } from '@/components';
 import { useColorModeHelpers } from '@/components/editor/hooks';
 import { WordCountDisplay } from '@/components/editor/ui';
 import { useLocalization } from '@/hooks/useLocalization';
@@ -8,8 +8,6 @@ import { useBookStore } from '@/stores';
 import { countTotalWords, countWords } from '@/utils/textUtils';
 import { Box, BoxProps, Flex } from '@chakra-ui/react';
 import { observer } from 'mobx-react';
-
-import { useDangerMode } from './hooks/useDangerMode';
 
 interface ChapterEditorProps extends BoxProps {
   chapterId: string;
@@ -37,7 +35,7 @@ export const ChapterEditor = observer(
     const hasSubchapters = chapter && chapter.subchapters && chapter.subchapters.length > 0;
 
     // Use our new danger mode hook
-    const { isDangerMode, dangerIsIdle, handleDangerModeTyping, animations } =
+    const { isDangerMode, dangerIsIdle, dangerExtremeMode, handleDangerModeTyping, animations } =
       useDangerMode(chapterId);
 
     // Handle typing in the editor
@@ -90,10 +88,7 @@ export const ChapterEditor = observer(
           {/* Word count indicator - using our reusable component */}
           {targetWordCount && (
             <Flex justifyContent="center" mb={4}>
-              <WordCountDisplay 
-                currentWordCount={wordCount} 
-                targetWordCount={targetWordCount} 
-              />
+              <WordCountDisplay currentWordCount={wordCount} targetWordCount={targetWordCount} />
             </Flex>
           )}
 
@@ -110,7 +105,11 @@ export const ChapterEditor = observer(
             flexDirection="column"
             animation={
               isDangerMode && dangerIsIdle
-                ? `${animations.pulseAnimation} 1.5s infinite`
+                ? `${animations.pulseAnimation} 1.5s infinite${
+                    dangerExtremeMode
+                      ? `, ${animations.extremeBgPulseAnimation} 1.5s infinite`
+                      : `, ${animations.bgPulseAnimation} 1.5s infinite`
+                  }`
                 : undefined
             }
             _before={{

@@ -2,8 +2,8 @@
 
 import { CookieConsentRef } from '@/components/CookieConsent';
 import { Footer } from '@/components/layout';
-import { Navbar } from '@/components/ui/navigation/Navbar';
 import { PricingDialogManager } from '@/components/ui/feedback';
+import { Navbar } from '@/components/ui/navigation/Navbar';
 import { WithChildren } from '@/models/common';
 import dynamic from 'next/dynamic';
 import { useCallback, useRef } from 'react';

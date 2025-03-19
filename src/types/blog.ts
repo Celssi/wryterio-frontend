@@ -15,4 +15,4 @@ export interface BlogMeta {
   date: string;
   author: string;
   tags?: string[];
-} 
+}

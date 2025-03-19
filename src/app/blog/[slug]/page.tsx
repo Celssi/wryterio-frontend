@@ -5,9 +5,7 @@ import { notFound } from 'next/navigation';
 import { ClientBlogPostPage } from './ClientBlogPostPage';
 
 // Next.js 15 expects params as a Promise
-export default async function BlogPostPage(props: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function BlogPostPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
   const post = await getBlogPost(params.slug);
 

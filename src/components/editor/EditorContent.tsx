@@ -150,7 +150,7 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   const handleCloseTab = async (e: ReactMouseEvent, chapterId: string) => {
     e.stopPropagation(); // Prevent tab selection when clicking the close button
     await bookStore.closeChapter(chapterId);
-    
+
     // Show book metadata if all tabs are closed
     if (openChapters.length <= 1) {
       setIsBookMetadataVisible(true);
@@ -217,13 +217,7 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
             <Flex flex={1} direction="column" overflow="hidden">
               {/* Book Metadata Tab Content */}
               {isBookMetadataVisible && currentBook && (
-                <Box
-                  h="100%"
-                  p={0}
-                  display="flex"
-                  flexDirection="column"
-                  flex={1}
-                >
+                <Box h="100%" p={0} display="flex" flexDirection="column" flex={1}>
                   <BookMetadata
                     title={currentBook.title}
                     author={currentBook.author || ''}
@@ -244,7 +238,9 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                   key={chapter.id}
                   h="100%"
                   p={0}
-                  display={currentChapter?.id === chapter.id && !isBookMetadataVisible ? 'flex' : 'none'}
+                  display={
+                    currentChapter?.id === chapter.id && !isBookMetadataVisible ? 'flex' : 'none'
+                  }
                   flexDirection="column"
                   flex={1}
                 >
@@ -276,11 +272,17 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                         pl={{ base: 1.5, md: 3 }}
                         border="1px"
                         borderColor="inputBorderColor"
+                        boxShadow="0 0 0 1px rgba(79, 209, 197, 0.15)"
                         _hover={{ bg: 'textareaHoverBg' }}
                         _focus={{
                           boxShadow: '0 0 0 2px rgba(49, 151, 149, 0.6)',
                           bg: 'textareaHoverBg',
                           borderColor: 'inputFocusBorderColor',
+                          outline: 'none',
+                        }}
+                        _placeholder={{
+                          color: 'gray.500',
+                          opacity: 0.8,
                         }}
                         borderRadius="md"
                         color="headingColor"
@@ -292,16 +294,7 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
 
                   {/* Floating fullscreen controls when in fullscreen mode */}
                   {isFullscreen && (
-                    <Box
-                      position="fixed"
-                      top={2}
-                      right={4}
-                      zIndex={1500}
-                      bg={isDark ? 'rgba(15, 23, 30, 0.7)' : 'rgba(255, 255, 255, 0.9)'}
-                      borderRadius="md"
-                      p={2}
-                      boxShadow="md"
-                    >
+                    <Box position="fixed" top={2} right={4} zIndex={1500} p={2}>
                       <ChakraButton
                         aria-label="Exit fullscreen"
                         size="sm"

@@ -200,21 +200,27 @@ export const EditorTabs = observer(
 
           {/* Tab Controls */}
           <Flex align="center" mr={2}>
-            {/* Settings button */}
-            <IconButton
-              icon={Settings}
-              aria-label="Settings"
-              isActive={isEditBarVisible}
-              onClick={toggleEditBar}
-            />
+            {/* Only show these controls when metadata tab is not active */}
+            {!isBookMetadataVisible && (
+              <>
+                {/* Settings button */}
+                <IconButton
+                  icon={Settings}
+                  aria-label="Settings"
+                  isActive={isEditBarVisible}
+                  background="transparent"
+                  onClick={toggleEditBar}
+                />
 
-            {/* Fullscreen toggle */}
-            {onFullscreenToggle && (
-              <IconButton
-                icon={isFullscreen ? Minimize2 : Maximize2}
-                aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-                onClick={onFullscreenToggle}
-              />
+                {/* Fullscreen toggle */}
+                {onFullscreenToggle && (
+                  <IconButton
+                    icon={isFullscreen ? Minimize2 : Maximize2}
+                    aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+                    onClick={onFullscreenToggle}
+                  />
+                )}
+              </>
             )}
           </Flex>
         </Flex>

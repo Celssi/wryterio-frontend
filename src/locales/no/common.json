@@ -84,6 +84,7 @@
     "noBookSelected": "Ingen bok valgt",
     "addChapter": "Legg til kapittel",
     "bookDetails": "Bokdetaljer",
+    "bookMetadata": "Bokmetadata",
     "bookWordCount": "Nåværende ordtelling",
     "complete": "fullført",
     "words": "ord",
@@ -193,7 +194,8 @@
       "deletedTitle": "Kapittel slettet!",
       "deletedMessage": "Du var inaktiv for lenge i ekstrem faremodus. Kapittelet ditt har blitt slettet.",
       "minutes": "minutter",
-      "words": "ord"
+      "words": "ord",
+      "dangerModeActive": "Faremodus Aktiv"
     },
     "subchapter": "Underkapittel",
     "addSubchapter": "Legg til underkapittel"
@@ -492,11 +494,14 @@
     "dialog": {
       "titleBooks": "Oppgrader til Premium",
       "titleChapters": "Oppgrader til Premium",
+      "titleProfile": "Oppgrader til Premium",
       "messageBooks": "Du har nådd maksimalt antall bøker som er tillatt i gratisplanen.",
       "messageChapters": "Du har nådd maksimalt antall kapitler som er tillatt i gratisplanen.",
+      "messageProfile": "Oppgrader til vår Premium-plan for å nyte ubegrensede bøker og kapitler.",
       "maybeLater": "Kanskje senere",
       "upgradeNow": "Oppgrader nå",
-      "loading": "Laster..."
+      "loading": "Laster...",
+      "close": "Lukk"
     },
     "plans": {
       "free": {

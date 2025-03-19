@@ -1,5 +1,5 @@
 import { useColorModeHelpers } from '@/components/editor/hooks/useColorModeHelpers';
-import { Button, ButtonProps } from '@chakra-ui/react';
+import { Button, ButtonProps, Text } from '@chakra-ui/react';
 import { LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 
@@ -10,18 +10,19 @@ interface IconButtonProps extends ButtonProps {
   label?: string;
 }
 
-export const IconButton = ({ 
-  icon: Icon, 
-  href, 
+export const IconButton = ({
+  icon: Icon,
+  href,
   isActive = false,
   label,
-  ...props 
+  ...props
 }: IconButtonProps) => {
   const { isDark } = useColorModeHelpers();
 
   const buttonContent = (
     <Button
       display="flex"
+      gap={label ? 1 : 0}
       alignItems="center"
       p={2}
       mr={2}
@@ -36,8 +37,12 @@ export const IconButton = ({
       }}
       {...props}
     >
-      <Icon size={16} style={{ marginRight: label ? 8 : 0 }} />
-      {label && label}
+      <Icon size={16} />
+      {label && (
+        <Text color={isActive ? 'white' : undefined} fontWeight={isActive ? 'semibold' : 'normal'}>
+          {label}
+        </Text>
+      )}
     </Button>
   );
 
@@ -51,4 +56,4 @@ export const IconButton = ({
   }
 
   return buttonContent;
-}; 
+};

@@ -1,10 +1,10 @@
-import { useThemeValues } from '@/components/ui/providers/ColorMode';
+import { useColorMode } from '@/components';
 import { DialogActionButton, DialogHeader, DialogWrapper } from '@/components/ui/dialog';
+import { useThemeValues } from '@/components/ui/providers/ColorMode';
 import { useLocalization } from '@/hooks/useLocalization';
 import { Box, Dialog, Flex, Text } from '@chakra-ui/react';
 import { AlertTriangle, Trash2 } from 'lucide-react';
 import { ReactNode, RefObject } from 'react';
-import { useColorMode } from '@/components';
 
 export interface ConfirmationDialogProps {
   isOpen: boolean;
@@ -39,13 +39,21 @@ export const ConfirmationDialog = ({
   const isDark = colorMode === 'dark';
 
   // Set colors based on whether this is a destructive action
-  const headerBg = isDestructive 
-    ? (isDark ? 'red.900' : 'red.50') 
-    : (isDark ? 'gray.800' : 'gray.50');
-    
+  const headerBg = isDestructive
+    ? isDark
+      ? 'red.900'
+      : 'red.50'
+    : isDark
+      ? 'gray.800'
+      : 'gray.50';
+
   const headerColor = isDestructive
-    ? (isDark ? 'white' : 'red.700')
-    : (isDark ? 'white' : 'gray.800');
+    ? isDark
+      ? 'white'
+      : 'red.700'
+    : isDark
+      ? 'white'
+      : 'gray.800';
 
   const iconBg = isDestructive ? 'red.500' : 'blue.500';
 
@@ -56,8 +64,8 @@ export const ConfirmationDialog = ({
 
   return (
     <DialogWrapper isOpen={isOpen} onClose={onClose}>
-      <DialogHeader 
-        title={title} 
+      <DialogHeader
+        title={title}
         icon={isDestructive ? Trash2 : AlertTriangle}
         bg={headerBg}
         color={headerColor}

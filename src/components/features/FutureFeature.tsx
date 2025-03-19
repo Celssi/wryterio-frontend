@@ -1,40 +1,50 @@
 import { useThemeValues } from '@/components';
-import { Box } from '@chakra-ui/react';
-import { BarChart, Cloud, FileText, Settings, Sparkles, Star, Users, Zap } from 'lucide-react';
-import React from 'react';
+import { Box, Flex } from '@chakra-ui/react';
+import {
+  BarChart,
+  Cloud,
+  FileText,
+  LucideIcon,
+  Settings,
+  Sparkles,
+  Star,
+  Users,
+  Zap,
+} from 'lucide-react';
+import React, { ReactNode } from 'react';
 
 interface FutureFeatureProps {
-  children: React.ReactNode;
+  children: ReactNode;
   icon: string;
 }
 
+const getIcon = (icon: string): LucideIcon => {
+  switch (icon) {
+    case 'analytics':
+      return BarChart;
+    case 'cloud':
+      return Cloud;
+    case 'settings':
+      return Settings;
+    case 'files':
+      return FileText;
+    case 'magic':
+      return Sparkles;
+    case 'stars':
+      return Star;
+    case 'users':
+      return Users;
+    default:
+      return Zap;
+  }
+};
+
 export function FutureFeature({ children, icon }: FutureFeatureProps) {
   const { colors } = useThemeValues();
-
-  // Choose the icon
-  const renderIcon = () => {
-    switch (icon) {
-      case 'analytics':
-        return <BarChart size={16} />;
-      case 'cloud':
-        return <Cloud size={16} />;
-      case 'settings':
-        return <Settings size={16} />;
-      case 'files':
-        return <FileText size={16} />;
-      case 'magic':
-        return <Sparkles size={16} />;
-      case 'stars':
-        return <Star size={16} />;
-      case 'users':
-        return <Users size={16} />;
-      default:
-        return <Zap size={16} />;
-    }
-  };
+  const IconComponent = getIcon(icon);
 
   return (
-    <Box display="flex" alignItems="center" gap={2} mb={3} color={colors.textColor}>
+    <Flex alignItems="center" gap={2} mb={3} color={colors.textColor}>
       <Box
         borderRadius="full"
         bg={`rgba(79, 209, 197, 0.1)`}
@@ -44,9 +54,9 @@ export function FutureFeature({ children, icon }: FutureFeatureProps) {
         justifyContent="center"
         color={colors.iconColor}
       >
-        {renderIcon()}
+        <IconComponent size={16} />
       </Box>
       {children}
-    </Box>
+    </Flex>
   );
 }

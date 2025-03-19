@@ -1,5 +1,6 @@
 import { Icon, useThemeValues } from '@/components';
-import { Box, Flex, Heading, Text } from '@chakra-ui/react';
+import { Card } from '@/components/ui/cards/Card';
+import { Flex, Heading, Text } from '@chakra-ui/react';
 import React from 'react';
 
 interface FeatureBoxProps {
@@ -9,22 +10,17 @@ interface FeatureBoxProps {
 }
 
 export function FeatureBox({ title, description, iconName }: FeatureBoxProps) {
-  const { colors, elementStyles } = useThemeValues();
+  const { colors } = useThemeValues();
 
   return (
-    <Box
+    <Card
       p={8}
       borderRadius="xl"
-      bg={colors.contentBgColor}
-      boxShadow={elementStyles.boxShadowLg}
-      borderWidth="1px"
-      borderStyle="solid"
-      borderColor={colors.borderColor}
+      variant="hover-effect"
       display="flex"
       flexDirection="column"
       alignItems="center"
       textAlign="center"
-      transition="all 0.3s ease-in-out"
       height="100%"
       position="relative"
       overflow="hidden"
@@ -40,8 +36,6 @@ export function FeatureBox({ title, description, iconName }: FeatureBoxProps) {
         transition: 'opacity 0.3s ease',
       }}
       _hover={{
-        transform: 'translateY(-5px)',
-        boxShadow: elementStyles.boxShadowXl,
         borderColor: colors.secondaryAccent,
         _after: {
           opacity: 1,
@@ -78,6 +72,6 @@ export function FeatureBox({ title, description, iconName }: FeatureBoxProps) {
       <Text color={colors.textColor} fontSize="md" lineHeight="1.7">
         {description}
       </Text>
-    </Box>
+    </Card>
   );
 }

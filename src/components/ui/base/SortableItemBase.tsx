@@ -61,8 +61,8 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
   const getIconColor = () => {
     const wordCount = isSubchapter || !subchapters.length ? countWords(content) : 0;
 
-    // Use the hex color version for the icon
-    return getStatusHexColor(wordCount, targetWordCount, isActive, colorMode === 'dark', !!content);
+    // Use the hex color version for the icon without considering active state
+    return getStatusHexColor(wordCount, targetWordCount, true, colorMode === 'dark', !!content);
   };
 
   const handleSelect = async () => {

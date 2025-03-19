@@ -84,6 +84,7 @@
     "noBookSelected": "Nie wybrano książki",
     "addChapter": "Dodaj rozdział",
     "bookDetails": "Szczegóły książki",
+    "bookMetadata": "Metadane książki",
     "bookWordCount": "Aktualna liczba słów",
     "complete": "ukończone",
     "words": "słów",
@@ -193,7 +194,8 @@
       "deletedTitle": "Rozdział usunięty!",
       "deletedMessage": "Byłeś nieaktywny zbyt długo w ekstremalnym trybie niebezpiecznym. Twój rozdział został usunięty.",
       "minutes": "minut",
-      "words": "słów"
+      "words": "słów",
+      "dangerModeActive": "Tryb Niebezpieczny Aktywny"
     },
     "subchapter": "Podrozdział",
     "addSubchapter": "Dodaj podrozdział"
@@ -446,7 +448,8 @@
       "messageProfile": "Przejdź na nasz plan Premium, aby cieszyć się nieograniczoną liczbą książek i rozdziałów.",
       "maybeLater": "Może później",
       "upgradeNow": "Ulepsz teraz",
-      "loading": "Ładowanie..."
+      "loading": "Ładowanie...",
+      "close": "Zamknij"
     },
     "plans": {
       "free": {

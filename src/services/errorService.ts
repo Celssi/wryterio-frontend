@@ -84,7 +84,7 @@ export class ErrorService {
   formatAuthError(error: ErrorWithCode | unknown): ErrorDetails {
     const errorWithCode = error as ErrorWithCode;
     const code = errorWithCode?.code || 'unknown';
-    
+
     // Default values
     let message = 'Authentication failed. Please try again.';
     let category = ErrorCategory.AUTHENTICATION;

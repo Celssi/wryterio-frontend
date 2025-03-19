@@ -194,7 +194,8 @@
       "deletedTitle": "Chapitre supprimé !",
       "deletedMessage": "Vous avez été inactif trop longtemps en mode danger extrême. Votre chapitre a été supprimé.",
       "minutes": "minutes",
-      "words": "mots"
+      "words": "mots",
+      "dangerModeActive": "Mode Danger Actif"
     },
     "subchapter": "Sous-chapitre",
     "addSubchapter": "Ajouter un sous-chapitre"
@@ -429,12 +430,12 @@
   },
   "pricing": {
     "dialog": {
-      "titleBooks": "Passez à Premium",
-      "titleChapters": "Passez à Premium",
-      "titleProfile": "Passez à Premium",
-      "messageBooks": "Vous avez atteint le nombre maximum de livres autorisés sur le plan gratuit.",
-      "messageChapters": "Vous avez atteint le nombre maximum de chapitres autorisés sur le plan gratuit.",
-      "messageProfile": "Passez à notre plan Premium pour profiter de livres et chapitres illimités.",
+      "titleBooks": "Passer à Premium",
+      "titleChapters": "Passer à Premium",
+      "titleProfile": "Passer à Premium",
+      "messageBooks": "Vous avez atteint le nombre maximum de livres autorisés dans le plan gratuit.",
+      "messageChapters": "Vous avez atteint le nombre maximum de chapitres autorisés dans le plan gratuit.",
+      "messageProfile": "Passez à notre plan Premium pour profiter de livres et de chapitres illimités.",
       "maybeLater": "Peut-être plus tard",
       "upgradeNow": "Mettre à niveau maintenant",
       "loading": "Chargement...",

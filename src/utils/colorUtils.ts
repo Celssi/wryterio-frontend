@@ -32,7 +32,7 @@ export const getCompletionBgColor = (completion: number, isDark: boolean): strin
  * @returns The appropriate text color
  */
 export const getCompletionTextColor = (
-  completion: number, 
+  completion: number,
   isDark: boolean,
   mutedTextColor: string
 ): string => {
@@ -48,4 +48,4 @@ export const getCompletionTextColor = (
     return isDark ? 'purple.200' : 'purple.800';
   }
   return mutedTextColor;
-}; 
+};
