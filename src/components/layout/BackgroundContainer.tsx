@@ -23,7 +23,7 @@ export const BackgroundContainer = ({
   const { colorMode } = useColorMode();
 
   // Default opacity based on theme if not provided
-  const opacity = videoOpacity ?? (colorMode === 'dark' ? 0.15 : 0.45);
+  const opacity = videoOpacity ?? (colorMode === 'dark' ? 0.35 : 0.45);
 
   // Enhanced shimmer animation for light mode
   const shimmer = keyframes`

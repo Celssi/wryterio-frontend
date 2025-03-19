@@ -63,7 +63,7 @@
       "description": "Wryterio stale się rozwija. Planujemy dodać więcej funkcji w przyszłości, w tym:",
       "features": {
         "cloud": "Zapisywanie w chmurze i synchronizacja",
-        "export": "Eksport do wielu formatów (PDF, EPUB)",
+        "export": "Eksport do wielu formatów",
         "formatting": "Zaawansowane opcje formatowania",
         "statistics": "Cele liczby słów i statystyki",
         "collaboration": "Funkcje współpracy"

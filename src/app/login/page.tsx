@@ -1,9 +1,9 @@
 'use client';
 
-import { BackgroundContainer } from '@/components/layout';
 import { Button, useColorMode, useThemeValues } from '@/components/ui';
+import { PageContainer, Section } from '@/components/ui/base';
 import { useAuth } from '@/contexts/AuthContext';
-import { Box, Container, Field, Flex, Heading, Input, Text, VStack } from '@chakra-ui/react';
+import { Box, Container, Field, Flex, Input, Text, VStack } from '@chakra-ui/react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -19,7 +19,7 @@ export default function LoginPage() {
   const searchParams = useSearchParams();
   const isAccountDeletion = searchParams.get('action') === 'delete';
   const { colorMode } = useColorMode();
-  const { colors, elementStyles } = useThemeValues();
+  const { colors } = useThemeValues();
   const isDark = colorMode === 'dark';
   const t = useTranslations('auth.login');
 
@@ -70,7 +70,14 @@ export default function LoginPage() {
   };
 
   return (
-    <BackgroundContainer
+    <PageContainer
+      title={isAccountDeletion ? 'Re-authenticate to Delete Account' : t('title')}
+      subtitle={
+        isAccountDeletion
+          ? 'For security reasons, you need to sign in again before deleting your account'
+          : t('subtitle')
+      }
+      maxWidth="md"
       minH="calc(100vh - 150px)"
       display="flex"
       alignItems="center"
@@ -86,31 +93,7 @@ export default function LoginPage() {
         zIndex="999"
       >
         <VStack gap={8} align="stretch">
-          <Box textAlign="center">
-            <Heading
-              size="xl"
-              color={colors.headingColor}
-              bgGradient={colors.titleGradient}
-              bgClip="text"
-            >
-              {isAccountDeletion ? 'Re-authenticate to Delete Account' : t('title')}
-            </Heading>
-            <Text mt={4} color={colors.textColor}>
-              {isAccountDeletion
-                ? 'For security reasons, you need to sign in again before deleting your account'
-                : t('subtitle')}
-            </Text>
-          </Box>
-
-          <Box
-            bg={isDark ? colors.contentBgColor : 'white'}
-            p={8}
-            borderRadius="lg"
-            boxShadow={elementStyles.boxShadowLg}
-            borderWidth="1px"
-            borderColor={isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}
-            backdropFilter="blur(10px)"
-          >
+          <Section accentColor={colors.accentColor}>
             {isAccountDeletion && (
               <Box
                 p={3}
@@ -245,9 +228,9 @@ export default function LoginPage() {
                 </Link>
               </Text>
             )}
-          </Box>
+          </Section>
         </VStack>
       </Container>
-    </BackgroundContainer>
+    </PageContainer>
   );
 }

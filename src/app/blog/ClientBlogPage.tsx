@@ -1,49 +1,30 @@
 'use client';
 
 import { BlogList } from '@/components/blog';
-import { BackgroundContainer, ContentContainer, Header } from '@/components/layout';
-import { SettingsButtons, useThemeValues } from '@/components/ui';
+import { useThemeValues } from '@/components/ui';
+import { PageContainer, Section } from '@/components/ui/base';
 import { useLocalization } from '@/hooks';
 import { BlogMeta } from '@/types/blog';
-import { Box } from '@chakra-ui/react';
 
 interface ClientBlogPageProps {
   initialPosts: BlogMeta[];
 }
 
 export function ClientBlogPage({ initialPosts }: ClientBlogPageProps) {
-  const { colors, elementStyles } = useThemeValues();
+  const { colors } = useThemeValues();
   const { t } = useLocalization();
 
   return (
-    <BackgroundContainer>
-      <ContentContainer>
-        <SettingsButtons />
-
-        <Box maxW="960px" mx="auto" px={4} pb={20} mt={10}>
-          <Box textAlign="center" mb={12}>
-            <Header
-              layout="centered"
-              title={t('blog.title')}
-              subtitle={t('blog.subtitle')}
-              titleLink="/"
-            />
-          </Box>
-
-          <Box
-            bg={colors.contentBgColor}
-            p={{ base: 4, md: 10 }}
-            borderRadius="xl"
-            boxShadow={elementStyles.boxShadowXl}
-            width="100%"
-            position="relative"
-            borderTop="4px solid"
-            borderColor={colors.accentColor}
-          >
-            <BlogList posts={initialPosts} />
-          </Box>
-        </Box>
-      </ContentContainer>
-    </BackgroundContainer>
+    <PageContainer title={t('blog.title')} subtitle={t('blog.subtitle')} titleLink="/">
+      <Section
+        accentColor={colors.accentColor}
+        maxW="960px"
+        mx="auto"
+        px={{ base: 4, md: 10 }}
+        py={{ base: 6, md: 10 }}
+      >
+        <BlogList posts={initialPosts} />
+      </Section>
+    </PageContainer>
   );
 }

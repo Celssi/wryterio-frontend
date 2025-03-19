@@ -1,10 +1,9 @@
 'use client';
 
-import { BackgroundContainer } from '@/components/layout';
-import { Button } from '@/components/ui/buttons';
-import { useColorMode, useThemeValues } from '@/components/ui/providers';
+import { Button, useColorMode, useThemeValues } from '@/components/ui';
+import { PageContainer, Section } from '@/components/ui/base';
 import { useAuth } from '@/contexts/AuthContext';
-import { Box, Container, Field, Flex, Heading, Input, Text, VStack } from '@chakra-ui/react';
+import { Box, Container, Field, Flex, Input, Text, VStack } from '@chakra-ui/react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -19,7 +18,7 @@ export default function RegisterPage() {
   const { user, register, googleLogin, error, clearError, loading } = useAuth();
   const router = useRouter();
   const { colorMode } = useColorMode();
-  const { colors, elementStyles } = useThemeValues();
+  const { colors } = useThemeValues();
   const isDark = colorMode === 'dark';
   const t = useTranslations('auth.register');
 
@@ -111,13 +110,18 @@ export default function RegisterPage() {
         alignItems="center"
         justifyContent="center"
       >
-        <Heading>{t('loading')}</Heading>
+        <Text fontSize="xl" color={colors.textColor}>
+          {t('loading')}
+        </Text>
       </Container>
     );
   }
 
   return (
-    <BackgroundContainer
+    <PageContainer
+      title={t('title')}
+      subtitle={t('subtitle')}
+      maxWidth="md"
       minH="calc(100vh - 150px)"
       display="flex"
       alignItems="center"
@@ -133,29 +137,7 @@ export default function RegisterPage() {
         zIndex="999"
       >
         <VStack gap={8} align="stretch">
-          <Box textAlign="center">
-            <Heading
-              size="xl"
-              color={colors.headingColor}
-              bgGradient={colors.titleGradient}
-              bgClip="text"
-            >
-              {t('title')}
-            </Heading>
-            <Text mt={4} color={colors.textColor}>
-              {t('subtitle')}
-            </Text>
-          </Box>
-
-          <Box
-            bg={isDark ? colors.contentBgColor : 'white'}
-            p={8}
-            borderRadius="lg"
-            boxShadow={elementStyles.boxShadowLg}
-            borderWidth="1px"
-            borderColor={isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}
-            backdropFilter="blur(10px)"
-          >
+          <Section accentColor={colors.accentColor}>
             {errorMessage && (
               <Box
                 p={3}
@@ -271,16 +253,16 @@ export default function RegisterPage() {
             </Box>
 
             <Text mt={4} textAlign="center" color={colors.textColor}>
-              {t('haveAccountText')}{' '}
+              {t('hasAccountText')}{' '}
               <Link href="/login" passHref>
                 <Box as="span" color={colors.accentColor} _hover={{ textDecoration: 'underline' }}>
                   {t('loginLink')}
                 </Box>
               </Link>
             </Text>
-          </Box>
+          </Section>
         </VStack>
       </Container>
-    </BackgroundContainer>
+    </PageContainer>
   );
 }

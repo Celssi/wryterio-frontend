@@ -63,7 +63,7 @@
       "description": "Wryterio évolue constamment. Nous prévoyons d'ajouter plus de fonctionnalités à l'avenir, notamment :",
       "features": {
         "cloud": "Sauvegarde dans le cloud et synchronisation",
-        "export": "Exportation vers plusieurs formats (PDF, EPUB)",
+        "export": "Exportation vers plusieurs formats",
         "formatting": "Options de formatage avancées",
         "statistics": "Objectifs de nombre de mots et statistiques",
         "collaboration": "Fonctionnalités de collaboration"

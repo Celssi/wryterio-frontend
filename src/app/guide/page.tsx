@@ -1,475 +1,200 @@
 'use client';
 
-import { BackgroundContainer, ContentContainer, Header } from '@/components/layout';
-import { SettingsButtons } from '@/components/ui/buttons';
+import { FAQItem, PageContainer, Section } from '@/components/ui/base';
+import { FeatureCard } from '@/components/ui/cards';
 import { useThemeValues } from '@/components/ui/providers';
-import { SectionHeading } from '@/components/ui/typography';
+import { BulletList, BulletListItem, SectionHeading } from '@/components/ui/typography';
 import { useLocalization } from '@/hooks';
-import { Box, Flex, Heading, Text, VStack } from '@chakra-ui/react';
+import { VStack } from '@chakra-ui/react';
 import { Book, CreditCard, FileText, Layers, Settings, Skull } from 'lucide-react';
 
 export default function GuidePage() {
-  const { colors, elementStyles } = useThemeValues();
+  const { colors } = useThemeValues();
   const { t } = useLocalization();
 
   return (
-    <BackgroundContainer>
-      <ContentContainer>
-        <SettingsButtons />
+    <PageContainer
+      title={t('guide.title')}
+      subtitle={t('guide.subtitle')}
+      titleLink="/"
+      maxWidth="1200px"
+    >
+      <Section accentColor={colors.accentColor}>
+        <SectionHeading color={colors.accentColor} textAlign="center" mb={2}>
+          {t('guide.introduction.title')}
+        </SectionHeading>
+        <SectionHeading as="p" size="md" textAlign="center" maxW="960px" mx="auto" mb={0}>
+          {t('guide.introduction.description')}
+        </SectionHeading>
+      </Section>
 
-        <Box maxW="1200px" mx="auto" px={4} pb={20}>
-          <Box textAlign="center" mb={12} mt={10}>
-            <Header
-              layout="centered"
-              title={t('guide.title')}
-              subtitle={t('guide.subtitle')}
-              titleLink="/"
+      <Section accentColor={colors.secondaryAccent}>
+        <SectionHeading color={colors.secondaryAccent} textAlign="center" mb={6}>
+          {t('guide.features.title')}
+        </SectionHeading>
+
+        <VStack width="100%" maxWidth="960px" mx="auto" gap={8}>
+          {/* Book Management */}
+          <FeatureCard
+            icon={<Book size={20} />}
+            title={t('guide.features.bookManagement.title')}
+            description={t('guide.features.bookManagement.description')}
+          >
+            <FAQItem
+              question={t('guide.features.bookManagement.questions.create.question')}
+              answer={t('guide.features.bookManagement.questions.create.answer')}
             />
-          </Box>
+            <FAQItem
+              question={t('guide.features.bookManagement.questions.edit.question')}
+              answer={t('guide.features.bookManagement.questions.edit.answer')}
+            />
+            <FAQItem
+              question={t('guide.features.bookManagement.questions.bookMetadata.question')}
+              answer={t('guide.features.bookManagement.questions.bookMetadata.answer')}
+            />
+            <FAQItem
+              question={t('guide.features.bookManagement.questions.delete.question')}
+              answer={t('guide.features.bookManagement.questions.delete.answer')}
+            />
+          </FeatureCard>
 
-          <Box
-            mb={12}
-            bg={colors.contentBgColor}
-            p={{ base: 4, md: 10 }}
-            borderRadius="xl"
-            boxShadow={elementStyles.boxShadowXl}
-            width="100%"
-            position="relative"
-            borderTop="4px solid"
-            borderColor={colors.accentColor}
+          {/* Chapter Management */}
+          <FeatureCard
+            icon={<Layers size={20} />}
+            title={t('guide.features.chapterManagement.title')}
+            description={t('guide.features.chapterManagement.description')}
           >
-            <SectionHeading color={colors.accentColor} textAlign="center">
-              {t('guide.introduction.title')}
-            </SectionHeading>
-            <Text
-              fontSize="lg"
-              lineHeight="tall"
-              color={colors.textColor}
-              textAlign="center"
-              maxW="960px"
-              mx="auto"
-              mb={6}
-            >
-              {t('guide.introduction.description')}
-            </Text>
-          </Box>
+            <FAQItem
+              question={t('guide.features.chapterManagement.questions.create.question')}
+              answer={t('guide.features.chapterManagement.questions.create.answer')}
+            />
+            <FAQItem
+              question={t('guide.features.chapterManagement.questions.subchapters.question')}
+              answer={t('guide.features.chapterManagement.questions.subchapters.answer')}
+            />
+            <FAQItem
+              question={t('guide.features.chapterManagement.questions.reorder.question')}
+              answer={t('guide.features.chapterManagement.questions.reorder.answer')}
+            />
+            <FAQItem
+              question={t('guide.features.chapterManagement.questions.navigate.question')}
+              answer={t('guide.features.chapterManagement.questions.navigate.answer')}
+            />
+          </FeatureCard>
 
-          <Box
-            mb={12}
-            bg={colors.contentBgColor}
-            p={{ base: 4, md: 10 }}
-            borderRadius="xl"
-            boxShadow={elementStyles.boxShadowXl}
-            width="100%"
-            position="relative"
-            borderTop="4px solid"
-            borderColor={colors.secondaryAccent}
+          {/* Editor Features */}
+          <FeatureCard
+            icon={<FileText size={20} />}
+            title={t('guide.features.editor.title')}
+            description={t('guide.features.editor.description')}
           >
-            <SectionHeading color={colors.secondaryAccent} textAlign="center" mb={6}>
-              {t('guide.features.title')}
-            </SectionHeading>
+            <FAQItem
+              question={t('guide.features.editor.questions.wordCount.question')}
+              answer={t('guide.features.editor.questions.wordCount.answer')}
+            />
+            <FAQItem
+              question={t('guide.features.editor.questions.fullscreen.question')}
+              answer={t('guide.features.editor.questions.fullscreen.answer')}
+            />
+            <FAQItem
+              question={t('guide.features.editor.questions.autoSave.question')}
+              answer={t('guide.features.editor.questions.autoSave.answer')}
+            />
+          </FeatureCard>
 
-            <VStack width="100%" maxWidth="960px" mx="auto" gap={8}>
-              {/* Book Management */}
-              <Box
-                width="100%"
-                p={{ base: 3, md: 6 }}
-                borderWidth="1px"
-                borderColor={colors.borderColor}
-                borderRadius="md"
-                overflow="hidden"
-                bg={colors.contentBgColor}
-                boxShadow={elementStyles.boxShadowSm}
-              >
-                <Flex flex="1" textAlign="left" alignItems="center" mb={4}>
-                  <Box mr={3} color={colors.accentColor}>
-                    <Book size={20} />
-                  </Box>
-                  <Heading size="md" fontWeight="bold">
-                    {t('guide.features.bookManagement.title')}
-                  </Heading>
-                </Flex>
-                <Text fontSize="md" mb={6} color={colors.textColor}>
-                  {t('guide.features.bookManagement.description')}
-                </Text>
-
-                <VStack align="stretch" gap={6}>
-                  <Box>
-                    <Heading size="sm" mb={2} color={colors.accentColor}>
-                      {t('guide.features.bookManagement.questions.create.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.bookManagement.questions.create.answer')}
-                    </Text>
-                  </Box>
-
-                  <Box>
-                    <Heading size="sm" mb={2} color={colors.accentColor}>
-                      {t('guide.features.bookManagement.questions.edit.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.bookManagement.questions.edit.answer')}
-                    </Text>
-                  </Box>
-
-                  <Box>
-                    <Heading size="sm" mb={2} color={colors.accentColor}>
-                      {t('guide.features.bookManagement.questions.bookMetadata.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.bookManagement.questions.bookMetadata.answer')}
-                    </Text>
-                  </Box>
-
-                  <Box>
-                    <Heading size="sm" mb={2} color={colors.accentColor}>
-                      {t('guide.features.bookManagement.questions.delete.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.bookManagement.questions.delete.answer')}
-                    </Text>
-                  </Box>
-                </VStack>
-              </Box>
-
-              {/* Chapter Management */}
-              <Box
-                width="100%"
-                p={{ base: 3, md: 6 }}
-                borderWidth="1px"
-                borderColor={colors.borderColor}
-                borderRadius="md"
-                overflow="hidden"
-                bg={colors.contentBgColor}
-                boxShadow={elementStyles.boxShadowSm}
-              >
-                <Flex flex="1" textAlign="left" alignItems="center" mb={4}>
-                  <Box mr={3} color={colors.accentColor}>
-                    <Layers size={20} />
-                  </Box>
-                  <Heading size="md" fontWeight="bold">
-                    {t('guide.features.chapterManagement.title')}
-                  </Heading>
-                </Flex>
-                <Text fontSize="md" mb={6} color={colors.textColor}>
-                  {t('guide.features.chapterManagement.description')}
-                </Text>
-
-                <VStack align="stretch" gap={6}>
-                  <Box>
-                    <Heading size="sm" mb={2} color={colors.accentColor}>
-                      {t('guide.features.chapterManagement.questions.create.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.chapterManagement.questions.create.answer')}
-                    </Text>
-                  </Box>
-
-                  <Box>
-                    <Heading size="sm" mb={2} color={colors.accentColor}>
-                      {t('guide.features.chapterManagement.questions.subchapters.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.chapterManagement.questions.subchapters.answer')}
-                    </Text>
-                  </Box>
-
-                  <Box>
-                    <Heading size="sm" mb={2} color={colors.accentColor}>
-                      {t('guide.features.chapterManagement.questions.reorder.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.chapterManagement.questions.reorder.answer')}
-                    </Text>
-                  </Box>
-
-                  <Box>
-                    <Heading size="sm" mb={2} color={colors.accentColor}>
-                      {t('guide.features.chapterManagement.questions.navigate.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.chapterManagement.questions.navigate.answer')}
-                    </Text>
-                  </Box>
-                </VStack>
-              </Box>
-
-              {/* Editor Features */}
-              <Box
-                width="100%"
-                p={{ base: 3, md: 6 }}
-                borderWidth="1px"
-                borderColor={colors.borderColor}
-                borderRadius="md"
-                overflow="hidden"
-                bg={colors.contentBgColor}
-                boxShadow={elementStyles.boxShadowSm}
-              >
-                <Flex flex="1" textAlign="left" alignItems="center" mb={4}>
-                  <Box mr={3} color={colors.accentColor}>
-                    <FileText size={20} />
-                  </Box>
-                  <Heading size="md" fontWeight="bold">
-                    {t('guide.features.editor.title')}
-                  </Heading>
-                </Flex>
-                <Text fontSize="md" mb={6} color={colors.textColor}>
-                  {t('guide.features.editor.description')}
-                </Text>
-
-                <VStack align="stretch" gap={6}>
-                  <Box>
-                    <Heading size="sm" mb={2} color={colors.accentColor}>
-                      {t('guide.features.editor.questions.wordCount.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.editor.questions.wordCount.answer')}
-                    </Text>
-                  </Box>
-
-                  <Box>
-                    <Heading size="sm" mb={2} color={colors.accentColor}>
-                      {t('guide.features.editor.questions.fullscreen.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.editor.questions.fullscreen.answer')}
-                    </Text>
-                  </Box>
-
-                  <Box>
-                    <Heading size="sm" mb={2} color={colors.accentColor}>
-                      {t('guide.features.editor.questions.autoSave.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.editor.questions.autoSave.answer')}
-                    </Text>
-                  </Box>
-                </VStack>
-              </Box>
-
-              {/* Danger Mode */}
-              <Box
-                width="100%"
-                p={{ base: 3, md: 6 }}
-                borderWidth="1px"
-                borderColor={colors.borderColor}
-                borderRadius="md"
-                overflow="hidden"
-                bg={colors.contentBgColor}
-                boxShadow={elementStyles.boxShadowSm}
-              >
-                <Flex flex="1" textAlign="left" alignItems="center" mb={4}>
-                  <Box mr={3} color="red.500">
-                    <Skull size={20} />
-                  </Box>
-                  <Heading size="md" fontWeight="bold">
-                    {t('guide.features.dangerMode.title')}
-                  </Heading>
-                </Flex>
-                <Text fontSize="md" mb={6} color={colors.textColor}>
-                  {t('guide.features.dangerMode.description')}
-                </Text>
-
-                <VStack align="stretch" gap={6}>
-                  <Box>
-                    <Heading size="sm" mb={2} color="red.500">
-                      {t('guide.features.dangerMode.questions.activate.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.dangerMode.questions.activate.answer')}
-                    </Text>
-                  </Box>
-
-                  <Box>
-                    <Heading size="sm" mb={2} color="red.500">
-                      {t('guide.features.dangerMode.questions.goals.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.dangerMode.questions.goals.answer')}
-                    </Text>
-                  </Box>
-
-                  <Box>
-                    <Heading size="sm" mb={2} color="red.500">
-                      {t('guide.features.dangerMode.questions.extremeMode.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.dangerMode.questions.extremeMode.answer')}
-                    </Text>
-                  </Box>
-                </VStack>
-              </Box>
-
-              {/* App Settings */}
-              <Box
-                width="100%"
-                p={{ base: 3, md: 6 }}
-                borderWidth="1px"
-                borderColor={colors.borderColor}
-                borderRadius="md"
-                overflow="hidden"
-                bg={colors.contentBgColor}
-                boxShadow={elementStyles.boxShadowSm}
-              >
-                <Flex flex="1" textAlign="left" alignItems="center" mb={4}>
-                  <Box mr={3} color={colors.accentColor}>
-                    <Settings size={20} />
-                  </Box>
-                  <Heading size="md" fontWeight="bold">
-                    {t('guide.features.settings.title')}
-                  </Heading>
-                </Flex>
-                <Text fontSize="md" mb={6} color={colors.textColor}>
-                  {t('guide.features.settings.description')}
-                </Text>
-
-                <VStack align="stretch" gap={6}>
-                  <Box>
-                    <Heading size="sm" mb={2} color={colors.accentColor}>
-                      {t('guide.features.settings.questions.language.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.settings.questions.language.answer')}
-                    </Text>
-                  </Box>
-
-                  <Box>
-                    <Heading size="sm" mb={2} color={colors.accentColor}>
-                      {t('guide.features.settings.questions.theme.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.settings.questions.theme.answer')}
-                    </Text>
-                  </Box>
-
-                  <Box>
-                    <Heading size="sm" mb={2} color={colors.accentColor}>
-                      {t('guide.features.settings.questions.password.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.settings.questions.password.answer')}
-                    </Text>
-                  </Box>
-                </VStack>
-              </Box>
-
-              {/* Premium Subscription */}
-              <Box
-                width="100%"
-                p={{ base: 3, md: 6 }}
-                borderWidth="1px"
-                borderColor={colors.borderColor}
-                borderRadius="md"
-                overflow="hidden"
-                bg={colors.contentBgColor}
-                boxShadow={elementStyles.boxShadowSm}
-              >
-                <Flex flex="1" textAlign="left" alignItems="center" mb={4}>
-                  <Box mr={3} color="green.500">
-                    <CreditCard size={20} />
-                  </Box>
-                  <Heading size="md" fontWeight="bold">
-                    {t('guide.features.premium.title')}
-                  </Heading>
-                </Flex>
-                <Text fontSize="md" mb={6} color={colors.textColor}>
-                  {t('guide.features.premium.description')}
-                </Text>
-
-                <VStack align="stretch" gap={6}>
-                  <Box>
-                    <Heading size="sm" mb={2} color="green.500">
-                      {t('guide.features.premium.questions.benefits.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.premium.questions.benefits.answer')}
-                    </Text>
-                  </Box>
-
-                  <Box>
-                    <Heading size="sm" mb={2} color="green.500">
-                      {t('guide.features.premium.questions.upgrade.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.premium.questions.upgrade.answer')}
-                    </Text>
-                  </Box>
-
-                  <Box>
-                    <Heading size="sm" mb={2} color="green.500">
-                      {t('guide.features.premium.questions.cancel.question')}
-                    </Heading>
-                    <Text color={colors.textColor} lineHeight="taller">
-                      {t('guide.features.premium.questions.cancel.answer')}
-                    </Text>
-                  </Box>
-                </VStack>
-              </Box>
-            </VStack>
-          </Box>
-
-          <Box
-            bg={colors.contentBgColor}
-            p={{ base: 4, md: 8 }}
-            borderRadius="xl"
-            boxShadow={elementStyles.boxShadowXl}
-            width="100%"
-            position="relative"
-            borderTop="4px solid"
-            borderColor={colors.accentColor}
+          {/* Danger Mode */}
+          <FeatureCard
+            icon={<Skull size={20} />}
+            title={t('guide.features.dangerMode.title')}
+            description={t('guide.features.dangerMode.description')}
+            iconColor="red.500"
           >
-            <SectionHeading color={colors.accentColor} textAlign="center" size="md">
-              {t('guide.tips.title')}
-            </SectionHeading>
-            <Text
-              fontSize="md"
-              lineHeight="tall"
-              color={colors.textColor}
-              maxW="960px"
-              mx="auto"
-              mb={4}
-            >
-              {t('guide.tips.description')}
-            </Text>
-            <Box pl={4} maxW="960px" mx="auto">
-              <Box as="ul" pl={4} style={{ listStyleType: 'disc' }}>
-                <Box as="li" mb={3}>
-                  <Text fontWeight="bold" display="inline" color={colors.accentColor}>
-                    {t('guide.tips.list.regularLabel')}{' '}
-                  </Text>
-                  <Text display="inline" color={colors.textColor} lineHeight="taller">
-                    {t('guide.tips.list.regular')}
-                  </Text>
-                </Box>
-                <Box as="li" mb={3}>
-                  <Text fontWeight="bold" display="inline" color={colors.accentColor}>
-                    {t('guide.tips.list.backupLabel')}{' '}
-                  </Text>
-                  <Text display="inline" color={colors.textColor} lineHeight="taller">
-                    {t('guide.tips.list.backup')}
-                  </Text>
-                </Box>
-                <Box as="li" mb={3}>
-                  <Text fontWeight="bold" display="inline" color={colors.accentColor}>
-                    {t('guide.tips.list.dangerModeLabel')}{' '}
-                  </Text>
-                  <Text display="inline" color={colors.textColor} lineHeight="taller">
-                    {t('guide.tips.list.dangerMode')}
-                  </Text>
-                </Box>
-                <Box as="li">
-                  <Text fontWeight="bold" display="inline" color={colors.accentColor}>
-                    {t('guide.tips.list.organizationLabel')}{' '}
-                  </Text>
-                  <Text display="inline" color={colors.textColor} lineHeight="taller">
-                    {t('guide.tips.list.organization')}
-                  </Text>
-                </Box>
-              </Box>
-            </Box>
-          </Box>
-        </Box>
-      </ContentContainer>
-    </BackgroundContainer>
+            <FAQItem
+              question={t('guide.features.dangerMode.questions.activate.question')}
+              answer={t('guide.features.dangerMode.questions.activate.answer')}
+              accentColor="red.500"
+            />
+            <FAQItem
+              question={t('guide.features.dangerMode.questions.goals.question')}
+              answer={t('guide.features.dangerMode.questions.goals.answer')}
+              accentColor="red.500"
+            />
+            <FAQItem
+              question={t('guide.features.dangerMode.questions.extremeMode.question')}
+              answer={t('guide.features.dangerMode.questions.extremeMode.answer')}
+              accentColor="red.500"
+            />
+          </FeatureCard>
+
+          {/* Settings */}
+          <FeatureCard
+            icon={<Settings size={20} />}
+            title={t('guide.features.settings.title')}
+            description={t('guide.features.settings.description')}
+          >
+            <FAQItem
+              question={t('guide.features.settings.questions.theme.question')}
+              answer={t('guide.features.settings.questions.theme.answer')}
+            />
+            <FAQItem
+              question={t('guide.features.settings.questions.language.question')}
+              answer={t('guide.features.settings.questions.language.answer')}
+            />
+            <FAQItem
+              question={t('guide.features.settings.questions.password.question')}
+              answer={t('guide.features.settings.questions.password.answer')}
+            />
+          </FeatureCard>
+
+          {/* Premium Features */}
+          <FeatureCard
+            icon={<CreditCard size={20} />}
+            title={t('guide.features.premium.title')}
+            description={t('guide.features.premium.description')}
+            iconColor="green.500"
+          >
+            <FAQItem
+              question={t('guide.features.premium.questions.benefits.question')}
+              answer={t('guide.features.premium.questions.benefits.answer')}
+              accentColor="green.500"
+            />
+            <FAQItem
+              question={t('guide.features.premium.questions.upgrade.question')}
+              answer={t('guide.features.premium.questions.upgrade.answer')}
+              accentColor="green.500"
+            />
+            <FAQItem
+              question={t('guide.features.premium.questions.cancel.question')}
+              answer={t('guide.features.premium.questions.cancel.answer')}
+              accentColor="green.500"
+            />
+          </FeatureCard>
+        </VStack>
+      </Section>
+
+      <Section accentColor={colors.accentColor}>
+        <SectionHeading color={colors.accentColor} textAlign="center" size="md">
+          {t('guide.tips.title')}
+        </SectionHeading>
+        <SectionHeading as="p" size="sm" textAlign="center" maxW="960px" mx="auto" mb={4}>
+          {t('guide.tips.description')}
+        </SectionHeading>
+
+        <BulletList>
+          <BulletListItem label={t('guide.tips.list.regularLabel')}>
+            {t('guide.tips.list.regular')}
+          </BulletListItem>
+          <BulletListItem label={t('guide.tips.list.backupLabel')}>
+            {t('guide.tips.list.backup')}
+          </BulletListItem>
+          <BulletListItem label={t('guide.tips.list.dangerModeLabel')}>
+            {t('guide.tips.list.dangerMode')}
+          </BulletListItem>
+          <BulletListItem label={t('guide.tips.list.organizationLabel')} mb={0}>
+            {t('guide.tips.list.organization')}
+          </BulletListItem>
+        </BulletList>
+      </Section>
+    </PageContainer>
   );
 }

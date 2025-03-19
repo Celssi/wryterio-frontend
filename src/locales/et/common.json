@@ -63,7 +63,7 @@
       "description": "Wryterio pidevalt areneb. Meil on plaanis lisada tulevikus rohkem funktsioone, sealhulgas:",
       "features": {
         "cloud": "Pilvesse salvestamine ja sünkroonimine",
-        "export": "Eksportimine mitmesse formaati (PDF, EPUB)",
+        "export": "Eksportimine mitmesse formaati",
         "formatting": "Täiustatud vormindamise võimalused",
         "statistics": "Sõnade arvu eesmärgid ja statistika",
         "collaboration": "Koostöö funktsioonid"

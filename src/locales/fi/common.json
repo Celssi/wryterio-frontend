@@ -68,7 +68,7 @@
       "description": "Wryterio kehittyy jatkuvasti. Suunnittelemme lisäävämme lisää ominaisuuksia tulevaisuudessa, mukaan lukien:",
       "features": {
         "cloud": "Pilvitallennus ja synkronointi",
-        "export": "Vienti useisiin muotoihin (PDF, EPUB)",
+        "export": "Vienti useisiin muotoihin",
         "formatting": "Edistyneet muotoiluvaihtoehdot",
         "statistics": "Sanamäärätavoitteet ja tilastot",
         "collaboration": "Yhteistyöominaisuudet"

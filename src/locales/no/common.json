@@ -63,7 +63,7 @@
       "description": "Wryterio er i konstant utvikling. Vi planlegger å legge til flere funksjoner i fremtiden, inkludert:",
       "features": {
         "cloud": "Skylagring og synkronisering",
-        "export": "Eksport til flere formater (PDF, EPUB)",
+        "export": "Eksport til flere formater",
         "formatting": "Avanserte formateringsalternativer",
         "statistics": "Ordtellingsmål og statistikk",
         "collaboration": "Samarbeidsfunksjoner"
