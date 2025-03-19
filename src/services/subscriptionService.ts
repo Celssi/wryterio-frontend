@@ -222,3 +222,6 @@ export class SubscriptionService {
     }
   }
 }
+
+// Create a singleton instance
+export const subscriptionService = new SubscriptionService();
