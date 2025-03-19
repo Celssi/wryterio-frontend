@@ -11,6 +11,7 @@ import {
 import { GradientTitle, useColorMode } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useToast } from '@/hooks/useToast';
+import { loggingService } from '@/services';
 import {
   useBookOperationsStore,
   useBookStateStore,
@@ -78,11 +79,25 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   const toggleFullscreen = () => {
     const newFullscreenState = !isFullscreen;
     editorStateStore.setFullscreen(newFullscreenState);
+
+    // Log the fullscreen toggle action
+    loggingService.trackFeatureUsage(
+      'editor',
+      newFullscreenState ? 'fullscreen_enabled' : 'fullscreen_disabled'
+    );
+
     // Notify parent component about fullscreen state change
     if (onFullscreenChange) {
       onFullscreenChange(newFullscreenState);
     }
   };
+
+  // Track editor settings bar usage
+  useEffect(() => {
+    if (showSettingsBar) {
+      loggingService.trackFeatureUsage('editor', 'settings_bar_opened');
+    }
+  }, [showSettingsBar]);
 
   // Handler functions for book management
   const handleBookTitleUpdate = async (title: string) => {
@@ -127,8 +142,25 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
     }
   };
 
-  const handleChapterContentUpdate = async (content: string, chapterId: string) => {
-    await chapterOperationsStore.updateChapterContent(chapterId, content);
+  const handleChapterContentUpdate = (content: string) => {
+    if (!currentChapter) return;
+
+    // Get word count before and after the update
+    const previousContent = currentChapter.content || '';
+    const previousWordCount = countWords(previousContent);
+    const newWordCount = countWords(content);
+    const wordCountDelta = newWordCount - previousWordCount;
+
+    // Track significant content updates
+    if (Math.abs(wordCountDelta) > 10) {
+      loggingService.trackFeatureUsage('editor', 'significant_content_update', {
+        chapterId: currentChapter.id,
+        wordCountDelta,
+        newWordCount,
+      });
+    }
+
+    chapterOperationsStore.updateChapterContent(currentChapter.id, content);
   };
 
   const handleChapterTargetWordCountUpdate = async (targetWordCount: string) => {

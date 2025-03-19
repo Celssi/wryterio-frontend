@@ -6,7 +6,12 @@ import { ConfirmationDialog, useThemeValues } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLocalization, useToast } from '@/hooks';
 import { Book, Chapter } from '@/models';
-import { bookOperationsService, dialogService, TranslationFunction } from '@/services';
+import {
+  bookOperationsService,
+  dialogService,
+  loggingService,
+  TranslationFunction,
+} from '@/services';
 import {
   useBookStateStore,
   useChapterOperationsStore,
@@ -46,6 +51,45 @@ const EditorPage = observer(() => {
   const cancelRef = useRef<HTMLButtonElement>(null) as RefObject<HTMLButtonElement>;
 
   const { user, loading: authLoading } = useAuth();
+
+  // Track editor page load
+  useEffect(() => {
+    loggingService.trackUserFlow('/editor', {
+      bookCount: books.length,
+      hasCurrentBook: !!currentBook,
+      hasCurrentChapter: !!currentChapter,
+    });
+
+    // Track initial state metrics
+    if (books.length > 0) {
+      loggingService.trackFeatureUsage('editor', 'page_loaded', {
+        bookCount: books.length,
+        chapterCount: books.reduce((count, book) => count + book.chapters.length, 0),
+        expandedBookCount: Object.keys(expandedBookIds).filter(id => expandedBookIds[id]).length,
+      });
+    }
+  }, [books, currentBook, currentChapter, expandedBookIds]);
+
+  // Track changes to current book and chapter
+  useEffect(() => {
+    if (currentBook) {
+      loggingService.trackFeatureUsage('editor', 'book_selected', {
+        bookId: currentBook.id,
+        bookTitle: currentBook.title,
+        chapterCount: currentBook.chapters.length,
+      });
+    }
+  }, [currentBook, currentBook?.id]);
+
+  useEffect(() => {
+    if (currentChapter) {
+      loggingService.trackFeatureUsage('editor', 'chapter_selected', {
+        chapterId: currentChapter.id,
+        chapterTitle: currentChapter.title,
+        hasParent: !!currentChapter.parentId,
+      });
+    }
+  }, [currentBook, currentChapter?.id]);
 
   const handleFullscreenChange = (fullscreenState: boolean) => {
     editorStateStore.setFullscreen(fullscreenState);

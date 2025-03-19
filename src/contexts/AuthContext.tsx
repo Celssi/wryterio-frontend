@@ -9,10 +9,11 @@ import {
   signUp,
   updateUserPassword,
 } from '@/services/firebase';
+import { loggingService, LogCategory } from '@/services';
 import { bookStateStore } from '@/stores';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
-import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
+import { createContext, ReactNode, useContext, useEffect, useState, useRef } from 'react';
 
 interface AuthContextType {
   user: User | null;
@@ -42,11 +43,54 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const router = useRouter();
+  
+  // Track login attempts for analytics
+  const loginAttemptsRef = useRef<number>(0);
+  const lastLoginAttemptRef = useRef<number>(0);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, user => {
+      const prevUserId = user?.uid;
       setUser(user);
       setLoading(false);
+      
+      // Update logging service with user ID when auth state changes
+      if (user) {
+        // Reset login attempts counter on successful login
+        loginAttemptsRef.current = 0;
+        
+        // Set user ID in logging service
+        loggingService.setUserId(user.uid);
+        
+        if (!prevUserId) {
+          // New login - track user metadata for analytics
+          const authMethod = user.providerData[0]?.providerId || 'unknown';
+          const isNewUser = user.metadata.creationTime === user.metadata.lastSignInTime;
+          
+          loggingService.info('User authenticated', LogCategory.USER_ACTION, {
+            userId: user.uid,
+            authMethod: authMethod,
+            isNewUser: isNewUser,
+            emailVerified: user.emailVerified,
+            lastLoginTime: user.metadata.lastSignInTime,
+            creationTime: user.metadata.creationTime,
+          });
+          
+          loggingService.trackFeatureUsage('authentication', authMethod);
+          
+          if (isNewUser) {
+            loggingService.trackFeatureUsage('user_lifecycle', 'new_user_created');
+          } else {
+            loggingService.trackFeatureUsage('user_lifecycle', 'returning_user');
+          }
+        }
+      } else {
+        loggingService.setUserId(null);
+        if (prevUserId) {
+          loggingService.info('User signed out', LogCategory.USER_ACTION);
+          loggingService.trackFeatureUsage('authentication', 'sign_out');
+        }
+      }
     });
 
     return () => unsubscribe();
@@ -54,12 +98,48 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const login = async (email: string, password: string) => {
     try {
+      // Track login attempt
+      loginAttemptsRef.current += 1;
+      lastLoginAttemptRef.current = Date.now();
+      
       setError(null);
       setLoading(true);
+      
+      const startTime = performance.now();
       await signIn(email, password);
+      const endTime = performance.now();
+      
+      const duration = endTime - startTime;
+      loggingService.logPerformance('Email login', duration);
+      loggingService.logUserAction('User logged in with email', { 
+        email,
+        loginAttempts: loginAttemptsRef.current,
+        duration: duration
+      });
+      
       router.push('/editor');
     } catch (err: Error | unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to login');
+      const errorMessage = err instanceof Error ? err.message : 'Failed to login';
+      setError(errorMessage);
+      
+      // Parse error for more specific tracking
+      const errorCode = (err as any)?.code || 'unknown_error';
+      
+      loggingService.error('Login failed', LogCategory.ERROR, { 
+        error: errorMessage,
+        errorCode: errorCode,
+        email,
+        loginAttempts: loginAttemptsRef.current
+      });
+      
+      // Track failed login patterns
+      if (loginAttemptsRef.current >= 3) {
+        loggingService.trackErrorPattern('multiple_login_failures', {
+          attempts: loginAttemptsRef.current,
+          email,
+          timespan: Date.now() - lastLoginAttemptRef.current
+        });
+      }
     } finally {
       setLoading(false);
     }
@@ -69,10 +149,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     try {
       setError(null);
       setLoading(true);
+      
+      const startTime = performance.now();
       await signUp(email, password);
+      const endTime = performance.now();
+      
+      loggingService.logPerformance('User registration', endTime - startTime);
+      loggingService.logUserAction('User registered with email', { email });
+      
       router.push('/editor');
     } catch (err: Error | unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to register');
+      const errorMessage = err instanceof Error ? err.message : 'Failed to register';
+      setError(errorMessage);
+      loggingService.error('Registration failed', LogCategory.ERROR, { 
+        error: errorMessage,
+        email
+      });
     } finally {
       setLoading(false);
     }
@@ -82,10 +174,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     try {
       setError(null);
       setLoading(true);
+      
+      const startTime = performance.now();
       await signInWithGoogle();
+      const endTime = performance.now();
+      
+      loggingService.logPerformance('Google login', endTime - startTime);
+      loggingService.logUserAction('User logged in with Google');
+      
       router.push('/editor');
     } catch (err: Error | unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to login with Google');
+      const errorMessage = err instanceof Error ? err.message : 'Failed to login with Google';
+      setError(errorMessage);
+      loggingService.error('Google login failed', LogCategory.ERROR, { 
+        error: errorMessage
+      });
     } finally {
       setLoading(false);
     }
@@ -94,11 +197,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const logout = async () => {
     try {
       setLoading(true);
+      loggingService.logUserAction('User logging out');
+      
       await signOut();
       bookStateStore.resetState();
       router.push('/login');
     } catch (err: Error | unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to logout');
+      const errorMessage = err instanceof Error ? err.message : 'Failed to logout';
+      setError(errorMessage);
+      loggingService.error('Logout failed', LogCategory.ERROR, { 
+        error: errorMessage
+      });
     } finally {
       setLoading(false);
     }
@@ -111,10 +220,24 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       if (!user) {
         throw new Error('No user logged in');
       }
+      
+      const startTime = performance.now();
       await updateUserPassword(user, currentPassword, newPassword);
+      const endTime = performance.now();
+      
+      loggingService.logPerformance('Password update', endTime - startTime);
+      loggingService.trackFeatureUsage('account_management', 'password_update');
+      
       return true;
     } catch (err: Error | unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to update password');
+      const errorMessage = err instanceof Error ? err.message : 'Failed to update password';
+      setError(errorMessage);
+      
+      loggingService.error('Password update failed', LogCategory.ERROR, {
+        error: errorMessage,
+        userId: user?.uid
+      });
+      
       return false;
     } finally {
       setLoading(false);
@@ -130,7 +253,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       }
 
       // For Google users, password is not required
-      if (user.providerData[0]?.providerId === 'google.com') {
+      const authMethod = user.providerData[0]?.providerId || 'unknown';
+      const accountAge = user.metadata.creationTime ? 
+        Date.now() - new Date(user.metadata.creationTime).getTime() : 
+        0;
+      
+      loggingService.trackFeatureUsage('user_lifecycle', 'account_deletion', {
+        authMethod,
+        accountAgeMs: accountAge
+      });
+      
+      if (authMethod === 'google.com') {
         await deleteUserAccount(user, '');
       } else if (!password) {
         throw new Error('Password is required to delete account');
@@ -138,10 +271,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         await deleteUserAccount(user, password);
       }
 
+      loggingService.info('User deleted their account', LogCategory.USER_ACTION, {
+        authMethod,
+        accountAgeMs: accountAge
+      });
+      
       router.push('/login');
       return true;
     } catch (err: Error | unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to delete account');
+      const errorMessage = err instanceof Error ? err.message : 'Failed to delete account';
+      setError(errorMessage);
+      
+      loggingService.error('Account deletion failed', LogCategory.ERROR, {
+        error: errorMessage,
+        userId: user?.uid
+      });
+      
       return false;
     } finally {
       setLoading(false);
