@@ -88,12 +88,9 @@ export const ChapterEditor = observer(
           pb={10}
           px={4}
         >
-          {/* Word count indicator - using our reusable component */}
-          {targetWordCount && (
-            <Flex justifyContent="center" mb={4}>
-              <WordCountDisplay currentWordCount={wordCount} targetWordCount={targetWordCount} />
-            </Flex>
-          )}
+          <Flex justifyContent="center" mb={4}>
+            <WordCountDisplay currentWordCount={wordCount} targetWordCount={targetWordCount} />
+          </Flex>
 
           <Box
             bg={isDark ? 'rgba(15, 23, 30, 0.7)' : 'rgba(255, 255, 255, 0.9)'}

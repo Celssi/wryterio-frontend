@@ -36,12 +36,8 @@ export const WordCountDisplay = ({
       <Flex alignItems="center" justifyContent="center" width="100%">
         <Text fontWeight="medium" whiteSpace="nowrap">
           {currentWordCount.toLocaleString()}
-          {hasTarget && (
-            <Text as="span">
-              {' '}
-              / {parsedTargetCount.toLocaleString()} {t('editor.words') || 'words'}
-            </Text>
-          )}
+          {hasTarget && <Text as="span"> / {parsedTargetCount.toLocaleString()}</Text>}
+          &nbsp;{t('editor.words') || 'words'}
         </Text>
       </Flex>
 

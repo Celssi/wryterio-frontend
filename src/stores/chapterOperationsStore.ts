@@ -164,7 +164,7 @@ export class ChapterOperationsStore implements IChapterOperationsStore {
       // Remove the deleted chapter from open chapters
       bookStateStore.openChapters = bookStateStore.openChapters.filter(c => c.id !== chapterId);
 
-      // If no chapters are open but we have a current chapter, open it
+      // If no chapters are open, but we have a current chapter, open it
       if (bookStateStore.openChapters.length === 0 && newCurrentChapter) {
         bookStateStore.openChapters = [newCurrentChapter];
       }

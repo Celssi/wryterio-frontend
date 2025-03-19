@@ -118,151 +118,131 @@ export default function RegisterPage() {
   }
 
   return (
-    <PageContainer
-      title={t('title')}
-      subtitle={t('subtitle')}
-      maxWidth="md"
-      minH="calc(100vh - 150px)"
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
-    >
-      <Container
-        maxW="md"
-        py={12}
-        display="flex"
-        flexDirection="column"
-        justifyContent="center"
-        minH="80vh"
-        zIndex="999"
-      >
-        <VStack gap={8} align="stretch">
-          <Section accentColor={colors.accentColor}>
-            {errorMessage && (
-              <Box
-                p={3}
-                bg={isDark ? 'rgba(254, 178, 178, 0.2)' : 'red.100'}
-                color={isDark ? 'red.200' : 'red.800'}
-                mb={4}
-                borderRadius="md"
-              >
-                {errorMessage}
-              </Box>
-            )}
+    <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="600px">
+      <Section accentColor={colors.accentColor}>
+        {errorMessage && (
+          <Box
+            p={3}
+            bg={isDark ? 'rgba(254, 178, 178, 0.2)' : 'red.100'}
+            color={isDark ? 'red.200' : 'red.800'}
+            mb={4}
+            borderRadius="md"
+          >
+            {errorMessage}
+          </Box>
+        )}
 
-            <form onSubmit={handleRegister}>
-              <VStack gap={4}>
-                <Field.Root width="100%">
-                  <Field.Label color={colors.textColor} fontWeight="medium">
-                    {t('emailLabel')}
-                  </Field.Label>
-                  <Input
-                    type="email"
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    placeholder={t('emailPlaceholder')}
-                    required
-                    bg={colors.inputBg}
-                    borderColor={colors.inputBorderColor}
-                    p={2}
-                    _focus={{
-                      borderColor: colors.inputFocusBorderColor,
-                      boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                    }}
-                    _hover={{
-                      bg: colors.textareaHoverBg,
-                    }}
-                  />
-                </Field.Root>
+        <form onSubmit={handleRegister}>
+          <VStack gap={4}>
+            <Field.Root width="100%">
+              <Field.Label color={colors.textColor} fontWeight="medium">
+                {t('emailLabel')}
+              </Field.Label>
+              <Input
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder={t('emailPlaceholder')}
+                required
+                bg={colors.inputBg}
+                borderColor={colors.inputBorderColor}
+                p={2}
+                _focus={{
+                  borderColor: colors.inputFocusBorderColor,
+                  boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
+                }}
+                _hover={{
+                  bg: colors.textareaHoverBg,
+                }}
+              />
+            </Field.Root>
 
-                <Field.Root width="100%">
-                  <Field.Label color={colors.textColor} fontWeight="medium">
-                    {t('passwordLabel')}
-                  </Field.Label>
-                  <Input
-                    type="password"
-                    value={password}
-                    onChange={e => setPassword(e.target.value)}
-                    placeholder={t('passwordPlaceholder')}
-                    required
-                    bg={colors.inputBg}
-                    borderColor={colors.inputBorderColor}
-                    p={2}
-                    _focus={{
-                      borderColor: colors.inputFocusBorderColor,
-                      boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                    }}
-                    _hover={{
-                      bg: colors.textareaHoverBg,
-                    }}
-                  />
-                  <Text fontSize="xs" color={isDark ? 'gray.400' : 'gray.600'} mt={1}>
-                    {t('passwordRequirements')}
-                  </Text>
-                </Field.Root>
+            <Field.Root width="100%">
+              <Field.Label color={colors.textColor} fontWeight="medium">
+                {t('passwordLabel')}
+              </Field.Label>
+              <Input
+                type="password"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                placeholder={t('passwordPlaceholder')}
+                required
+                bg={colors.inputBg}
+                borderColor={colors.inputBorderColor}
+                p={2}
+                _focus={{
+                  borderColor: colors.inputFocusBorderColor,
+                  boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
+                }}
+                _hover={{
+                  bg: colors.textareaHoverBg,
+                }}
+              />
+              <Text fontSize="xs" color={isDark ? 'gray.400' : 'gray.600'} mt={1}>
+                {t('passwordRequirements')}
+              </Text>
+            </Field.Root>
 
-                <Field.Root width="100%">
-                  <Field.Label color={colors.textColor} fontWeight="medium">
-                    {t('confirmPasswordLabel')}
-                  </Field.Label>
-                  <Input
-                    type="password"
-                    value={confirmPassword}
-                    onChange={e => setConfirmPassword(e.target.value)}
-                    placeholder={t('confirmPasswordPlaceholder')}
-                    required
-                    bg={colors.inputBg}
-                    borderColor={colors.inputBorderColor}
-                    p={2}
-                    _focus={{
-                      borderColor: colors.inputFocusBorderColor,
-                      boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                    }}
-                    _hover={{
-                      bg: colors.textareaHoverBg,
-                    }}
-                  />
-                </Field.Root>
+            <Field.Root width="100%">
+              <Field.Label color={colors.textColor} fontWeight="medium">
+                {t('confirmPasswordLabel')}
+              </Field.Label>
+              <Input
+                type="password"
+                value={confirmPassword}
+                onChange={e => setConfirmPassword(e.target.value)}
+                placeholder={t('confirmPasswordPlaceholder')}
+                required
+                bg={colors.inputBg}
+                borderColor={colors.inputBorderColor}
+                p={2}
+                _focus={{
+                  borderColor: colors.inputFocusBorderColor,
+                  boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
+                }}
+                _hover={{
+                  bg: colors.textareaHoverBg,
+                }}
+              />
+            </Field.Root>
 
-                <Button type="submit" variant="primary" width="full" mt={4} disabled={isSubmitting}>
-                  {isSubmitting ? t('registeringButton') : t('registerButton')}
-                </Button>
-              </VStack>
-            </form>
+            <Button type="submit" variant="primary" width="full" mt={4} disabled={isSubmitting}>
+              {isSubmitting ? t('registeringButton') : t('registerButton')}
+            </Button>
+          </VStack>
+        </form>
 
-            <Box my={6}>
-              <Flex align="center" my={4}>
-                <Box flex="1" h="1px" bg={isDark ? 'rgba(255,255,255,0.2)' : 'gray.200'} />
-                <Text mx={2} fontSize="sm" color={isDark ? 'gray.400' : 'gray.500'}>
-                  {t('orDivider')}
-                </Text>
-                <Box flex="1" h="1px" bg={isDark ? 'rgba(255,255,255,0.2)' : 'gray.200'} />
-              </Flex>
-
-              <Button
-                onClick={handleGoogleLogin}
-                width="full"
-                variant="secondary"
-                disabled={isSubmitting}
-              >
-                <Flex align="center" gap={2} justify="center">
-                  <FcGoogle size={20} />
-                  <Text>{isSubmitting ? t('googleConnectingButton') : t('googleButton')}</Text>
-                </Flex>
-              </Button>
-            </Box>
-
-            <Text mt={4} textAlign="center" color={colors.textColor}>
-              {t('hasAccountText')}{' '}
-              <Link href="/login" passHref>
-                <Box as="span" color={colors.accentColor} _hover={{ textDecoration: 'underline' }}>
-                  {t('loginLink')}
-                </Box>
-              </Link>
+        <Box my={6}>
+          <Flex align="center" my={4}>
+            <Box flex="1" h="1px" bg={isDark ? 'rgba(255,255,255,0.2)' : 'gray.200'} />
+            <Text mx={2} fontSize="sm" color={isDark ? 'gray.400' : 'gray.500'}>
+              {t('orDivider')}
             </Text>
-          </Section>
-        </VStack>
-      </Container>
+            <Box flex="1" h="1px" bg={isDark ? 'rgba(255,255,255,0.2)' : 'gray.200'} />
+          </Flex>
+
+          <Button
+            onClick={handleGoogleLogin}
+            width="full"
+            variant="secondary"
+            disabled={isSubmitting}
+          >
+            <Flex align="center" gap={2} justify="center">
+              <FcGoogle size={20} />
+              <Text>{isSubmitting ? t('googleConnectingButton') : t('googleButton')}</Text>
+            </Flex>
+          </Button>
+        </Box>
+
+        <Text mt={4} textAlign="center" color={colors.textColor}>
+          {t('hasAccountText')}{' '}
+          <Link href="/login" passHref>
+            <Box as="span" color={colors.accentColor} _hover={{ textDecoration: 'underline' }}>
+              {t('loginLink')}
+            </Box>
+          </Link>
+        </Text>
+      </Section>
     </PageContainer>
   );
 }

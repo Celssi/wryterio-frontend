@@ -31,7 +31,7 @@ export const ProtectedRoute: FC<ProtectedRouteProps> = ({ children }) => {
   }
 
   if (!user) {
-    return null; // Will redirect to login in useEffect
+    return null; // Will redirect to login page in useEffect
   }
 
   return <>{children}</>;

@@ -5,7 +5,7 @@ import { IconButton } from '@/components/editor/ui';
 import { useLocalization } from '@/hooks';
 import { Chapter } from '@/models';
 import { countWords, getStatusHexColor } from '@/utils';
-import { Box, Flex, Text } from '@chakra-ui/react';
+import { Box, Flex, Tabs, Text } from '@chakra-ui/react';
 import { Book, FileText, Maximize2, Minimize2, Settings, X } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { MouseEvent as ReactMouseEvent, useState } from 'react';
@@ -56,7 +56,6 @@ export const EditorTabs = observer(
       const isActive = currentChapter?.id === chapter.id;
       const wordCount = countWords(chapter.content || '');
 
-      // Use the hex color version for the icon
       return getStatusHexColor(
         wordCount,
         chapter.targetWordCount,
@@ -66,161 +65,226 @@ export const EditorTabs = observer(
       );
     };
 
-    // Tab colors
-    const activeTextColor = isDark ? 'teal.200' : 'teal.600';
-    const inactiveTextColor = colors.textColor;
-    const activeTabBg = isDark ? 'rgba(45, 212, 191, 0.1)' : 'rgba(45, 212, 191, 0.08)';
-    const hoverTabBg = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)';
+    // Find the index of current chapter or book metadata
+    const currentValue = isBookMetadataVisible
+      ? 'book-metadata'
+      : currentChapter?.id || openChapters[0]?.id || '';
+
+    // Tab styling
+    const activeTabColor = isDark ? 'teal.200' : 'teal.600';
+    const inactiveTextColor = isDark ? 'gray.300' : 'gray.600';
+    const tabHoverBg = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)';
+    const indicatorColor = isDark ? 'teal.200' : 'teal.500';
+
+    // Handle tab change
+    const handleTabChange = (value: string) => {
+      if (value === 'book-metadata' && onShowBookMetadata) {
+        onShowBookMetadata();
+      } else {
+        onTabChange(value);
+      }
+    };
 
     return (
       <Box>
-        <Flex
-          overflowX="auto"
-          overflowY="hidden"
-          whiteSpace="nowrap"
-          bg={colors.subHeaderBg}
-          borderBottom="1px"
-          borderColor={colors.borderColor}
-          justifyContent="space-between"
+        <Tabs.Root
+          variant="line"
+          value={currentValue}
+          onValueChange={e => handleTabChange(e.value)}
+          lazyMount
           css={{
-            '&::-webkit-scrollbar': {
-              width: '8px',
-              height: '8px',
-              background: 'transparent',
-            },
-            '&::-webkit-scrollbar-thumb': {
-              background: isDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.2)',
-              borderRadius: 'full',
-            },
+            background: colors.subHeaderBg,
+            borderBottom: '1px',
+            borderColor: colors.borderColor,
           }}
         >
-          <Flex overflowX="auto">
-            {/* Book Metadata Tab - Non-closable */}
-            {onShowBookMetadata && (
-              <Flex
-                direction="row"
-                align="center"
-                py={3}
-                px={4}
-                cursor="pointer"
-                onClick={onShowBookMetadata}
-                fontWeight={isBookMetadataVisible ? 'medium' : 'normal'}
-                color={isBookMetadataVisible ? activeTextColor : inactiveTextColor}
-                bg={isBookMetadataVisible ? activeTabBg : 'transparent'}
-                _hover={{ bg: isBookMetadataVisible ? activeTabBg : hoverTabBg }}
-                borderTopLeftRadius="md"
-                borderBottomLeftRadius={isBookMetadataVisible ? 0 : 'md'}
-                transition="all 0.15s ease"
-                borderRight="1px"
-                borderRightColor={colors.borderColor}
-                gap="8px"
-              >
-                <Book size={14} />
-                <Text
-                  fontSize="sm"
-                  display={{ base: 'none', md: 'block' }}
-                  textOverflow="ellipsis"
-                  overflow="hidden"
-                  whiteSpace="nowrap"
-                  maxW="180px"
-                  transition="all 0.15s ease"
-                >
-                  {t('editor.bookMetadata')}
-                </Text>
-              </Flex>
-            )}
-
-            {/* Chapter Tabs */}
-            {openChapters.map(chapter => (
-              <Flex
-                key={chapter.id}
-                direction="row"
-                align="center"
-                py={3}
-                px={4}
-                cursor="pointer"
-                onClick={() => onTabChange(chapter.id)}
-                fontWeight={currentChapter?.id === chapter.id ? 'medium' : 'normal'}
-                color={currentChapter?.id === chapter.id ? activeTextColor : inactiveTextColor}
-                bg={
-                  currentChapter?.id === chapter.id && !isBookMetadataVisible
-                    ? activeTabBg
-                    : 'transparent'
-                }
-                _hover={{
-                  bg:
-                    currentChapter?.id === chapter.id && !isBookMetadataVisible
-                      ? activeTabBg
-                      : hoverTabBg,
+          <Flex justify="space-between" width="100%">
+            <Box
+              flex="1"
+              overflow="hidden"
+              css={{
+                position: 'relative',
+                maxWidth: 'calc(100% - 70px)',
+              }}
+            >
+              <Tabs.List
+                css={{
+                  display: 'flex',
+                  overflowX: 'auto',
+                  overflowY: 'hidden',
+                  width: '100%',
+                  paddingBottom: '6px',
+                  paddingTop: '6px',
+                  '&::-webkit-scrollbar': {
+                    width: '6px',
+                    height: '6px',
+                    background: 'transparent',
+                  },
+                  '&::-webkit-scrollbar-thumb': {
+                    background: isDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.2)',
+                    borderRadius: 'full',
+                  },
+                  scrollbarWidth: 'thin',
+                  scrollbarColor: isDark
+                    ? 'rgba(255, 255, 255, 0.2) transparent'
+                    : 'rgba(0, 0, 0, 0.2) transparent',
+                  msOverflowStyle: 'none',
+                  flexWrap: 'nowrap',
                 }}
-                borderTopRadius="md"
-                borderBottomRadius={
-                  currentChapter?.id === chapter.id && !isBookMetadataVisible ? 0 : 'md'
-                }
-                transition="all 0.15s ease"
-                ml={1}
-                position="relative"
               >
-                <FileText
-                  size={14}
-                  color={getChapterIconColor(chapter)}
-                  style={{ marginRight: 8 }}
-                />
-                <Text
-                  fontSize="sm"
-                  display={{ base: 'none', md: 'block' }}
-                  textOverflow="ellipsis"
-                  overflow="hidden"
-                  whiteSpace="nowrap"
-                  maxW="180px"
-                  transition="all 0.15s ease"
-                >
-                  {chapter.title}
-                </Text>
-
-                {/* Close button */}
-                <Box
-                  as="span"
-                  onClick={e => onCloseTab(e, chapter.id)}
-                  ml={{ base: 2, md: 3 }}
-                  p={1}
-                  opacity={0.7}
-                  _hover={{ opacity: 1 }}
-                  lineHeight={1}
-                  borderRadius="full"
-                >
-                  <X size={14} />
-                </Box>
-              </Flex>
-            ))}
-          </Flex>
-
-          {/* Tab Controls */}
-          <Flex align="center" mr={2}>
-            {/* Only show these controls when metadata tab is not active */}
-            {!isBookMetadataVisible && (
-              <>
-                {/* Settings button */}
-                <IconButton
-                  icon={Settings}
-                  aria-label="Settings"
-                  isActive={isEditBarVisible}
-                  background="transparent"
-                  onClick={toggleEditBar}
-                />
-
-                {/* Fullscreen toggle */}
-                {onFullscreenToggle && (
-                  <IconButton
-                    icon={isFullscreen ? Minimize2 : Maximize2}
-                    aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-                    onClick={onFullscreenToggle}
-                  />
+                {/* Book Metadata Tab */}
+                {onShowBookMetadata && (
+                  <Tabs.Trigger
+                    value="book-metadata"
+                    py={2.5}
+                    px={{ base: 3, sm: 4 }}
+                    _selected={{
+                      color: activeTabColor,
+                      bg: isDark ? 'rgba(45, 212, 191, 0.1)' : 'rgba(45, 212, 191, 0.05)',
+                    }}
+                    _hover={{ bg: tabHoverBg }}
+                    css={{
+                      borderTopLeftRadius: '0.5rem',
+                      borderTopRightRadius: '0.5rem',
+                      borderRight: '1px',
+                      borderRightColor: colors.borderColor,
+                      fontWeight: isBookMetadataVisible ? 'medium' : 'normal',
+                      minWidth: { base: 'auto', sm: '120px' },
+                      flexShrink: 0,
+                      whiteSpace: 'nowrap',
+                      color: isBookMetadataVisible ? activeTabColor : inactiveTextColor,
+                      transition: 'all 0.2s ease',
+                    }}
+                  >
+                    <Flex align="center" gap={{ base: '6px', sm: '8px' }}>
+                      <Book size={16} />
+                      <Text
+                        fontSize="sm"
+                        display="block"
+                        textOverflow="ellipsis"
+                        overflow="hidden"
+                        whiteSpace="nowrap"
+                        maxW={{ base: '80px', sm: '180px' }}
+                        fontWeight={isBookMetadataVisible ? 'medium' : 'normal'}
+                      >
+                        {t('editor.bookMetadata')}
+                      </Text>
+                    </Flex>
+                  </Tabs.Trigger>
                 )}
-              </>
-            )}
+
+                {/* Chapter Tabs */}
+                {openChapters.map(chapter => (
+                  <Tabs.Trigger
+                    key={chapter.id}
+                    value={chapter.id}
+                    py={2.5}
+                    px={{ base: 3, sm: 4 }}
+                    _selected={{
+                      color: activeTabColor,
+                      bg: isDark ? 'rgba(45, 212, 191, 0.1)' : 'rgba(45, 212, 191, 0.05)',
+                    }}
+                    _hover={{ bg: tabHoverBg }}
+                    css={{
+                      borderTopRadius: '0.5rem',
+                      marginLeft: '0.25rem',
+                      fontWeight: currentChapter?.id === chapter.id ? 'medium' : 'normal',
+                      position: 'relative',
+                      minWidth: { base: 'auto', sm: '150px' },
+                      flexShrink: 0,
+                      whiteSpace: 'nowrap',
+                      color: currentChapter?.id === chapter.id ? activeTabColor : inactiveTextColor,
+                      transition: 'all 0.2s ease',
+                    }}
+                  >
+                    <Flex align="center" width="100%" justify="space-between">
+                      <Flex
+                        align="center"
+                        gap={{ base: '6px', sm: '8px' }}
+                        flex="1"
+                        overflow="hidden"
+                      >
+                        <Box flexShrink={0}>
+                          <FileText size={16} color={getChapterIconColor(chapter)} />
+                        </Box>
+                        <Text
+                          fontSize="sm"
+                          display="block"
+                          textOverflow="ellipsis"
+                          overflow="hidden"
+                          whiteSpace="nowrap"
+                          flex="1"
+                          fontWeight={currentChapter?.id === chapter.id ? 'medium' : 'normal'}
+                        >
+                          {chapter.title}
+                        </Text>
+                      </Flex>
+
+                      {/* Close button */}
+                      <Box
+                        as="span"
+                        onClick={(e: ReactMouseEvent) => onCloseTab(e, chapter.id)}
+                        ml={{ base: 2, sm: 3 }}
+                        p={1}
+                        opacity={0.6}
+                        _hover={{
+                          opacity: 1,
+                          bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
+                        }}
+                        lineHeight={1}
+                        borderRadius="full"
+                        flexShrink={0}
+                        transition="all 0.15s ease"
+                      >
+                        <X size={14} />
+                      </Box>
+                    </Flex>
+                  </Tabs.Trigger>
+                ))}
+              </Tabs.List>
+            </Box>
+
+            {/* Tab Controls */}
+            <Flex align="center" mr={3} flexShrink={0} minWidth="65px" justify="flex-end">
+              {/* Only show these controls when metadata tab is not active */}
+              {!isBookMetadataVisible && (
+                <>
+                  {/* Settings button */}
+                  <IconButton
+                    icon={Settings}
+                    aria-label="Settings"
+                    isActive={isEditBarVisible}
+                    background="transparent"
+                    onClick={toggleEditBar}
+                    size="sm"
+                    css={{
+                      marginRight: '8px',
+                      '&:hover': {
+                        bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
+                      },
+                    }}
+                  />
+
+                  {/* Fullscreen toggle */}
+                  {onFullscreenToggle && (
+                    <IconButton
+                      icon={isFullscreen ? Minimize2 : Maximize2}
+                      aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+                      onClick={onFullscreenToggle}
+                      size="sm"
+                      css={{
+                        '&:hover': {
+                          bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
+                        },
+                      }}
+                    />
+                  )}
+                </>
+              )}
+            </Flex>
           </Flex>
-        </Flex>
+          <Tabs.Indicator mt="-1.5px" height="2px" bg={indicatorColor} borderRadius="1px" />
+        </Tabs.Root>
       </Box>
     );
   }

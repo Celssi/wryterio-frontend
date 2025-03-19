@@ -150,7 +150,7 @@ export class BookStateStore implements IBookStateStore {
         }
       }
 
-      // If no last opened chapters were found or they don't exist anymore, use the first chapter
+      // If no last opened chapters were found, or they don't exist anymore, use the first chapter
       if (chaptersToOpen.length === 0 && book.chapters.length > 0) {
         const firstChapter = book.chapters[0];
         chaptersToOpen.push(firstChapter);
