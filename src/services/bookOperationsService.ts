@@ -1,6 +1,6 @@
 import { Book } from '@/models';
 import { auth } from '@/services/firebase';
-import { bookStore } from '@/stores/bookStore';
+import { bookOperationsStore, bookStateStore, chapterOperationsStore } from '@/stores';
 
 import { dialogService, subscriptionService } from './index';
 import { toastService, TranslationFunction } from './toastService';
@@ -47,7 +47,7 @@ export class BookOperationsService {
       return null;
     }
 
-    const currentBookCount = bookStore.books.length;
+    const currentBookCount = bookStateStore.books.length;
     const canCreateMore = await subscriptionService.canCreateMoreBooks(
       currentUser.uid,
       currentBookCount
@@ -58,8 +58,8 @@ export class BookOperationsService {
       return null;
     }
 
-    const newBook = await bookStore.createBook(bookTitle);
-    await bookStore.addChapter(chapterTitle);
+    const newBook = await bookOperationsStore.createBook(bookTitle);
+    await chapterOperationsStore.addChapter(chapterTitle);
 
     this.showToastNotification('editor.toasts.bookCreated', t);
 
@@ -74,11 +74,11 @@ export class BookOperationsService {
    */
   async addChapterWithToast(chapterTitle: string, t: TranslationFunction): Promise<void> {
     const currentUser = auth.currentUser;
-    if (!currentUser || !bookStore.currentBook) {
+    if (!currentUser || !bookStateStore.currentBook) {
       return;
     }
 
-    const currentChapterCount = bookStore.currentBook.chapters.length;
+    const currentChapterCount = bookStateStore.currentBook.chapters.length;
     const canCreateMore = await subscriptionService.canCreateMoreChapters(
       currentUser.uid,
       currentChapterCount
@@ -89,7 +89,7 @@ export class BookOperationsService {
       return;
     }
 
-    await bookStore.addChapter(chapterTitle);
+    await chapterOperationsStore.addChapter(chapterTitle);
     this.showToastNotification('editor.toasts.chapterCreated', t);
   }
 
@@ -100,7 +100,7 @@ export class BookOperationsService {
    * @param t Translation function
    */
   async deleteBookWithToast(bookId: string, t: TranslationFunction): Promise<void> {
-    await bookStore.deleteBook(bookId);
+    await bookOperationsStore.deleteBook(bookId);
     this.showToastNotification('editor.toasts.bookDeleted', t);
   }
 
@@ -111,7 +111,7 @@ export class BookOperationsService {
    * @param t Translation function
    */
   async deleteChapterWithToast(chapterId: string, t: TranslationFunction): Promise<void> {
-    await bookStore.deleteChapter(chapterId);
+    await chapterOperationsStore.deleteChapter(chapterId);
     this.showToastNotification('editor.toasts.chapterDeleted', t);
   }
 
@@ -122,10 +122,10 @@ export class BookOperationsService {
    * @param chapterId Optional ID of the chapter to select
    */
   async selectBook(bookId: string, chapterId?: string): Promise<void> {
-    await bookStore.selectBook(bookId);
+    await bookStateStore.selectBook(bookId);
 
     if (chapterId) {
-      await bookStore.selectChapter(chapterId);
+      await bookStateStore.selectChapter(chapterId);
     }
   }
 }

@@ -2,14 +2,15 @@
 
 import { useLocalization } from '@/hooks/useLocalization';
 import { useToast } from '@/hooks/useToast';
-import { useBookStore, useEditorStateStore } from '@/stores';
+import { useBookStateStore, useChapterOperationsStore, useEditorStateStore } from '@/stores';
 import { countWords } from '@/utils/textUtils';
 import { keyframes } from '@emotion/react';
 import { useEffect, useRef } from 'react';
 
 export const useDangerMode = (currentChapterId?: string) => {
   const toast = useToast();
-  const bookStore = useBookStore();
+  const bookStateStore = useBookStateStore();
+  const chapterOperationsStore = useChapterOperationsStore();
   const editorStateStore = useEditorStateStore();
   const { isDangerMode, dangerIsIdle, dangerExtremeMode, dangerGoalType, dangerGoalValue } =
     editorStateStore;
@@ -62,7 +63,7 @@ export const useDangerMode = (currentChapterId?: string) => {
             deleteTimerRef.current = setTimeout(async () => {
               if (currentChapterId && isDangerMode && dangerExtremeMode) {
                 // Delete the chapter
-                await bookStore.deleteChapter(currentChapterId);
+                await chapterOperationsStore.deleteChapter(currentChapterId);
 
                 // Turn off danger mode
                 editorStateStore.toggleDangerMode();
@@ -91,7 +92,7 @@ export const useDangerMode = (currentChapterId?: string) => {
       // Set up a regular goal checking interval
       goalCheckerRef.current = setInterval(() => {
         // Find the current chapter from the current book's chapters
-        const currentChapter = bookStore.currentBook?.chapters.find(
+        const currentChapter = bookStateStore.currentBook?.chapters.find(
           chapter => chapter.id === currentChapterId
         );
 
@@ -135,7 +136,7 @@ export const useDangerMode = (currentChapterId?: string) => {
   }, [
     isDangerMode,
     currentChapterId,
-    bookStore,
+    bookStateStore,
     editorStateStore,
     toast,
     t,

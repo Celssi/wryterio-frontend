@@ -19,6 +19,5 @@ export { errorService } from './errorService';
 export const subscriptionService = new SubscriptionService();
 
 // Types that are needed by consumers
-export type { ToastType } from './toastService';
-export type { TranslationFunction } from './bookOperationsService';
+export type { ToastType, TranslationFunction } from './toastService';
 export type { BookStoreState } from './firestoreService';

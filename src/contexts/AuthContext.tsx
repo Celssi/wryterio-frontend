@@ -9,7 +9,7 @@ import {
   signUp,
   updateUserPassword,
 } from '@/services/firebase';
-import { bookStore } from '@/stores/bookStore';
+import { bookStateStore } from '@/stores';
 import { onAuthStateChanged, User } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
@@ -95,7 +95,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     try {
       setLoading(true);
       await signOut();
-      bookStore.resetState();
+      bookStateStore.resetState();
       router.push('/login');
     } catch (err: Error | unknown) {
       setError(err instanceof Error ? err.message : 'Failed to logout');

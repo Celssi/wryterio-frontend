@@ -113,12 +113,9 @@ export const EditorTabs = observer(
                 transition="all 0.15s ease"
                 borderRight="1px"
                 borderRightColor={colors.borderColor}
+                gap="8px"
               >
-                <Book
-                  size={14}
-                  color={isBookMetadataVisible ? activeTextColor : inactiveTextColor}
-                  style={{ marginRight: 8 }}
-                />
+                <Book size={14} />
                 <Text
                   fontSize="sm"
                   display={{ base: 'none', md: 'block' }}

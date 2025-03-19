@@ -9,17 +9,23 @@ import { useLocalization } from '@/hooks/useLocalization';
 import { useToast } from '@/hooks/useToast';
 import { Book, Chapter } from '@/models';
 import { bookOperationsService, dialogService, TranslationFunction } from '@/services';
-import { useBookStore, useEditorStateStore, useUIStateStore } from '@/stores';
+import {
+  useBookStateStore,
+  useChapterOperationsStore,
+  useEditorStateStore,
+  useUIStateStore,
+} from '@/stores';
 import { Box, Flex, VStack } from '@chakra-ui/react';
 import { Menu } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 import React, { RefObject, useEffect, useRef } from 'react';
 
 const EditorPage = observer(() => {
-  const bookStore = useBookStore();
+  const bookStateStore = useBookStateStore();
+  const chapterOperationsStore = useChapterOperationsStore();
   const editorStateStore = useEditorStateStore();
   const uiStateStore = useUIStateStore();
-  const { books, currentBook, currentChapter } = bookStore;
+  const { books, currentBook, currentChapter } = bookStateStore;
 
   const { colors, elementStyles } = useThemeValues();
   const { t } = useLocalization();
@@ -61,7 +67,7 @@ const EditorPage = observer(() => {
 
   const createNewChapter = async (bookId: string) => {
     if (currentBook?.id !== bookId) {
-      await bookStore.selectBook(bookId);
+      await bookStateStore.selectBook(bookId);
     }
 
     // Use BookOperationsService
@@ -73,12 +79,12 @@ const EditorPage = observer(() => {
   // Load books from Firestore or localStorage on component mount
   useEffect(() => {
     const initializeBooks = async () => {
-      await bookStore.initialize();
+      await bookStateStore.initialize();
 
       // Set the current book to be expanded
-      if (bookStore.currentBook) {
+      if (bookStateStore.currentBook) {
         const expandedState = Object.fromEntries(
-          bookStore.books.map(book => [book.id, book.id === bookStore.currentBook?.id])
+          bookStateStore.books.map(book => [book.id, book.id === bookStateStore.currentBook?.id])
         );
         Object.entries(expandedState).forEach(([bookId, isExpanded]) => {
           uiStateStore.setBookExpanded(bookId, isExpanded);
@@ -90,7 +96,7 @@ const EditorPage = observer(() => {
     if (!authLoading) {
       initializeBooks();
     }
-  }, [bookStore, uiStateStore, authLoading, user]); // Added user as dependency to reinitialize when user changes
+  }, [bookStateStore, uiStateStore, authLoading, user]); // Added user as dependency to reinitialize when user changes
 
   // Create a new book - use BookOperationsService
   const createNewBook = async () => {
@@ -102,7 +108,7 @@ const EditorPage = observer(() => {
     editorStateStore.closeSidebarOnMobile();
 
     // Set only the new book to be expanded - needs to happen after the book is created
-    const newBook = bookStore.currentBook;
+    const newBook = bookStateStore.currentBook;
     if (newBook) {
       books.concat([newBook]).forEach(book => {
         uiStateStore.setBookExpanded(book.id, book.id === newBook.id);
@@ -136,13 +142,13 @@ const EditorPage = observer(() => {
   };
 
   const switchChapter = async (chapterId: string) => {
-    await bookStore.selectChapter(chapterId);
+    await bookStateStore.selectChapter(chapterId);
     editorStateStore.closeSidebarOnMobile();
   };
 
   // Create a new subchapter for a parent chapter
   const createSubchapter = async (parentChapterId: string) => {
-    const parent = bookStore.findChapterOrSubchapterById(parentChapterId);
+    const parent = bookStateStore.findChapterOrSubchapterById(parentChapterId);
     const parentTitle = parent ? parent.title : '';
     const subchapterCount = parent?.subchapters?.length || 0;
 
@@ -151,7 +157,7 @@ const EditorPage = observer(() => {
 
     try {
       // Create the subchapter
-      await bookStore.createSubchapter(parentChapterId, subchapterTitle);
+      await chapterOperationsStore.createSubchapter(parentChapterId, subchapterTitle);
 
       // Show success toast
       const toastData = t.raw('editor.toasts.subchapterCreated') as {
@@ -177,7 +183,7 @@ const EditorPage = observer(() => {
     if (!subchapter) return;
 
     try {
-      await bookStore.deleteSubchapter(subchapter.id);
+      await chapterOperationsStore.deleteSubchapter(subchapter.id);
 
       // Show success toast
       const toastData = t.raw('editor.toasts.subchapterDeleted') as {
@@ -200,7 +206,7 @@ const EditorPage = observer(() => {
   // Reorder subchapters within a parent chapter
   const reorderSubchapters = async (parentChapterId: string, reorderedIds: string[]) => {
     try {
-      await bookStore.reorderSubchapters(parentChapterId, reorderedIds);
+      await chapterOperationsStore.reorderSubchapters(parentChapterId, reorderedIds);
     } catch (error) {
       console.error('Failed to reorder subchapters:', error);
       toast.error('Error', 'Failed to reorder subchapters');
@@ -253,16 +259,18 @@ const EditorPage = observer(() => {
               currentBookId={currentBook?.id || null}
               currentChapterId={currentChapter?.id || null}
               expandedBookIds={expandedBookIds}
-              onSwitchBook={switchBook}
               onToggleExpand={toggleBookExpand}
               onDeleteBook={book => dialogService.openDialog('deleteBook', book)}
+              onSwitchBook={switchBook}
               onSwitchChapter={switchChapter}
               onDeleteChapter={chapter => dialogService.openDialog('deleteChapter', chapter)}
-              onReorderChapters={reorderedIds => bookStore.reorderChapters(reorderedIds)}
+              onReorderChapters={reorderedIds =>
+                chapterOperationsStore.reorderChapters(reorderedIds)
+              }
               onCreateChapter={createNewChapter}
               onCreateSubchapter={createSubchapter}
               onDeleteSubchapter={subchapterId => {
-                const subchapter = bookStore.findChapterOrSubchapterById(subchapterId);
+                const subchapter = bookStateStore.findChapterOrSubchapterById(subchapterId);
                 if (subchapter) {
                   dialogService.openDialog('deleteSubchapter', subchapter);
                 }

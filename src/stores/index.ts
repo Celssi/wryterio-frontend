@@ -2,7 +2,9 @@
 
 import { createContext, useContext } from 'react';
 
-import { bookStore, BookStore } from './bookStore';
+import { bookOperationsStore, BookOperationsStore } from './bookOperationsStore';
+import { bookStateStore, BookStateStore } from './bookStateStore';
+import { chapterOperationsStore, ChapterOperationsStore } from './chapterOperationsStore';
 import { EditorStateStore } from './editorStateStore';
 import { LanguageStore } from './languageStore';
 import { UIStateStore } from './uiStateStore';
@@ -11,7 +13,9 @@ import { UIStateStore } from './uiStateStore';
  * Root store interface
  */
 export interface RootStore {
-  bookStore: BookStore;
+  bookStateStore: BookStateStore;
+  bookOperationsStore: BookOperationsStore;
+  chapterOperationsStore: ChapterOperationsStore;
   languageStore: LanguageStore;
   editorStateStore: EditorStateStore;
   uiStateStore: UIStateStore;
@@ -21,7 +25,9 @@ export interface RootStore {
  * Root store containing all application stores
  */
 export const rootStore: RootStore = {
-  bookStore,
+  bookStateStore,
+  bookOperationsStore,
+  chapterOperationsStore,
   languageStore: new LanguageStore(),
   editorStateStore: new EditorStateStore(),
   uiStateStore: new UIStateStore(),
@@ -44,11 +50,27 @@ export function useStores(): RootStore {
 }
 
 /**
- * Hook to use the book store
+ * Hook to use the book state store
  */
-export function useBookStore(): BookStore {
-  const { bookStore } = useStores();
-  return bookStore;
+export function useBookStateStore(): BookStateStore {
+  const { bookStateStore } = useStores();
+  return bookStateStore;
+}
+
+/**
+ * Hook to use the book operations store
+ */
+export function useBookOperationsStore(): BookOperationsStore {
+  const { bookOperationsStore } = useStores();
+  return bookOperationsStore;
+}
+
+/**
+ * Hook to use the chapter operations store
+ */
+export function useChapterOperationsStore(): ChapterOperationsStore {
+  const { chapterOperationsStore } = useStores();
+  return chapterOperationsStore;
 }
 
 /**
@@ -68,7 +90,9 @@ export function useUIStateStore(): UIStateStore {
 }
 
 // Export individual stores
-export * from './bookStore';
+export * from './bookStateStore';
+export * from './bookOperationsStore';
+export * from './chapterOperationsStore';
 export * from './languageStore';
 export * from './editorStateStore';
 export * from './uiStateStore';

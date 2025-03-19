@@ -12,7 +12,12 @@ import { useColorMode } from '@/components/ui/providers/ColorMode';
 import { GradientTitle } from '@/components/ui/typography';
 import { useLocalization } from '@/hooks/useLocalization';
 import { useToast } from '@/hooks/useToast';
-import { useBookStore, useEditorStateStore } from '@/stores';
+import {
+  useBookOperationsStore,
+  useBookStateStore,
+  useChapterOperationsStore,
+  useEditorStateStore,
+} from '@/stores';
 import { countWords } from '@/utils/textUtils';
 import { Box, BoxProps, Button as ChakraButton, Flex, Input, Text } from '@chakra-ui/react';
 import { Minimize2 } from 'lucide-react';
@@ -29,9 +34,11 @@ interface EditorContentProps extends BoxProps {
 }
 
 export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorContentProps) => {
-  const bookStore = useBookStore();
+  const bookStateStore = useBookStateStore();
+  const chapterOperationsStore = useChapterOperationsStore();
   const editorStateStore = useEditorStateStore();
-  const { currentBook, currentChapter, openChapters } = bookStore;
+  const bookOperationsStore = useBookOperationsStore();
+  const { currentBook, currentChapter, openChapters } = bookStateStore;
 
   const toast = useToast();
   const { t } = useLocalization();
@@ -80,24 +87,24 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
 
   // Handler functions for book management
   const handleBookTitleUpdate = async (title: string) => {
-    await bookStore.updateBookTitle(title);
+    await bookOperationsStore.updateBookTitle(title);
   };
 
   const handleBookAuthorUpdate = async (author: string) => {
     if (currentBook) {
-      await bookStore.updateBookAuthor(author);
+      await bookOperationsStore.updateBookAuthor(author);
     }
   };
 
   const handleBookDescriptionUpdate = async (description: string) => {
     if (currentBook) {
-      await bookStore.updateBookDescription(description);
+      await bookOperationsStore.updateBookDescription(description);
     }
   };
 
   const handleBookTargetWordCountUpdate = async (targetWordCount: string) => {
     if (currentBook) {
-      await bookStore.updateBookTargetWordCount(targetWordCount);
+      await bookOperationsStore.updateBookTargetWordCount(targetWordCount);
     }
   };
 
@@ -105,41 +112,46 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   const handleShowBookMetadata = () => {
     setIsBookMetadataVisible(true);
     // Clear the current chapter selection when showing book metadata
-    bookStore.clearCurrentChapter();
+    bookStateStore.clearCurrentChapter();
   };
 
   // Handle clicking on a chapter tab
   const handleTabChange = (chapterId: string) => {
     setIsBookMetadataVisible(false);
-    bookStore.selectChapter(chapterId);
+    bookStateStore.selectChapter(chapterId);
   };
 
   // Handler functions for book and chapter management
   const handleChapterTitleUpdate = async (title: string) => {
     if (currentChapter) {
-      await bookStore.updateChapterTitle(currentChapter.id, title);
+      await chapterOperationsStore.updateChapterTitle(currentChapter.id, title);
     }
   };
 
   const handleChapterContentUpdate = async (content: string, chapterId: string) => {
-    await bookStore.updateChapterContent(chapterId, content);
+    await chapterOperationsStore.updateChapterContent(chapterId, content);
   };
 
   const handleChapterTargetWordCountUpdate = async (targetWordCount: string) => {
     if (currentChapter) {
-      // Check if this is a subchapter (has parentId) or a main chapter
       if (currentChapter.parentId) {
         // It's a subchapter, use the subchapter-specific method
-        await bookStore.updateSubchapterTargetWordCount(currentChapter.id, targetWordCount);
+        await chapterOperationsStore.updateSubchapterTargetWordCount(
+          currentChapter.id,
+          targetWordCount
+        );
       } else {
         // It's a main chapter
-        await bookStore.updateChapterTargetWordCount(currentChapter.id, targetWordCount);
+        await chapterOperationsStore.updateChapterTargetWordCount(
+          currentChapter.id,
+          targetWordCount
+        );
       }
     }
   };
 
   const createNewChapter = async () => {
-    await bookStore.addChapter(
+    await chapterOperationsStore.addChapter(
       `${t('editor.newChapter')} ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`
     );
 
@@ -149,7 +161,7 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
 
   const handleCloseTab = async (e: ReactMouseEvent, chapterId: string) => {
     e.stopPropagation(); // Prevent tab selection when clicking the close button
-    await bookStore.closeChapter(chapterId);
+    await bookStateStore.closeChapter(chapterId);
 
     // Show book metadata if all tabs are closed
     if (openChapters.length <= 1) {

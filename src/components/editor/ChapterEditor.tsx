@@ -4,7 +4,7 @@ import { TiptapEditor, useDangerMode } from '@/components';
 import { useColorModeHelpers } from '@/components/editor/hooks';
 import { WordCountDisplay } from '@/components/editor/ui';
 import { useLocalization } from '@/hooks/useLocalization';
-import { useBookStore } from '@/stores';
+import { useBookStateStore } from '@/stores';
 import { countTotalWords, countWords } from '@/utils/textUtils';
 import { Box, BoxProps, Flex } from '@chakra-ui/react';
 import { observer } from 'mobx-react';
@@ -28,7 +28,7 @@ export const ChapterEditor = observer(
   }: ChapterEditorProps) => {
     const { colors, elementStyles, isDark } = useColorModeHelpers();
     const { t } = useLocalization();
-    const bookStore = useBookStore();
+    const bookStore = useBookStateStore();
 
     // Get the chapter to check if it has subchapters or is a subchapter
     const chapter = bookStore.findChapterOrSubchapterById(chapterId);

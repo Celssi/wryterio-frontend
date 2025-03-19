@@ -233,31 +233,6 @@ export class BookService {
       chapters: book.chapters.map(updateChapterWithReorderedSubchapters),
     };
   }
-
-  /**
-   * Find a chapter or subchapter by ID
-   */
-  findChapterById(book: Book, chapterId: string): Chapter | null {
-    // Function to recursively find a chapter or subchapter by ID
-    const findRecursive = (chapters: Chapter[]): Chapter | null => {
-      for (const chapter of chapters) {
-        if (chapter.id === chapterId) {
-          return chapter;
-        }
-
-        if (chapter.subchapters && chapter.subchapters.length > 0) {
-          const found = findRecursive(chapter.subchapters);
-          if (found) {
-            return found;
-          }
-        }
-      }
-
-      return null;
-    };
-
-    return findRecursive(book.chapters);
-  }
 }
 
 // Create a singleton instance
