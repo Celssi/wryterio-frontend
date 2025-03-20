@@ -2,7 +2,6 @@
 
 import { useColorMode, useThemeValues } from '@/components/ui';
 import { Box, BoxProps } from '@chakra-ui/react';
-import { keyframes } from '@emotion/react';
 import { ReactNode } from 'react';
 
 export interface BackgroundContainerProps extends BoxProps {
@@ -25,12 +24,6 @@ export const BackgroundContainer = ({
   // Default opacity based on theme if not provided
   const opacity = videoOpacity ?? (colorMode === 'dark' ? 0.35 : 0.45);
 
-  // Enhanced shimmer animation for light mode
-  const shimmer = keyframes`
-    0% { background-position: -1000px 0; }
-    100% { background-position: 1000px 0; }
-  `;
-
   return (
     <Box
       bg={colors.bgColor}
@@ -51,7 +44,7 @@ export const BackgroundContainer = ({
           muted
           playsInline
           style={{
-            position: 'absolute',
+            position: 'fixed',
             top: 0,
             left: 0,
             width: '100%',
@@ -81,23 +74,6 @@ export const BackgroundContainer = ({
         pointerEvents="none"
         bg={colors.backgroundOverlayGradient}
       />
-
-      {/* Subtle shimmer effect for light mode */}
-      {colorMode !== 'dark' && (
-        <Box
-          position="absolute"
-          top="0"
-          left="0"
-          right="0"
-          bottom="0"
-          zIndex="1"
-          pointerEvents="none"
-          opacity="0.2"
-          backgroundImage={colors.shimmerGradient}
-          backgroundSize="1000px 100%"
-          animation={`${shimmer} 8s linear infinite`}
-        />
-      )}
 
       {/* Content container */}
       {children}

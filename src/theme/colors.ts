@@ -69,8 +69,6 @@ export const darkColors: ThemeColors = {
   chapterIndicatorGradient: 'linear(to-r, teal.400, cyan.600)',
   backgroundOverlayGradient:
     'linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(10,10,20,0.75) 100%)',
-  shimmerGradient:
-    'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%)',
   footerGradient:
     'linear-gradient(to bottom, rgba(20, 25, 35, 0.8) 0%, rgba(15, 20, 30, 0.9) 100%)',
 
@@ -332,8 +330,6 @@ export const lightColors: ThemeColors = {
   chapterIndicatorGradient: 'linear(to-r, teal.400, cyan.500)',
   backgroundOverlayGradient:
     'linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(240,245,255,0.4) 50%, rgba(230,240,255,0.5) 100%)',
-  shimmerGradient:
-    'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%)',
   footerGradient:
     'linear-gradient(to bottom, rgba(240, 245, 250, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%)',
 

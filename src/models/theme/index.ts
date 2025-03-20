@@ -57,7 +57,6 @@ export interface ThemeColors {
 
   // Background gradients
   backgroundOverlayGradient: string;
-  shimmerGradient: string;
   footerGradient: string;
 
   // Icon colors

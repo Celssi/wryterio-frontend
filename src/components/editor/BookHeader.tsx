@@ -36,7 +36,7 @@ export const BookHeader = ({
         borderColor={colors.borderColor}
         bg={colors.headerBg}
       >
-        <Flex align="center" flex="1" p={4}>
+        <Flex align="center" flex="1" p={{ base: 2, md: 4 }}>
           <Box
             display="inline-flex"
             alignItems="center"
@@ -115,15 +115,6 @@ export const BookHeader = ({
           }}
         />
       </Flex>
-      <Box
-        position="absolute"
-        bottom="-6px"
-        left="28px"
-        width="40px"
-        height="2px"
-        bgGradient={colors.accentGradient}
-        borderRadius="full"
-      />
     </Box>
   );
 };
