@@ -1,15 +1,16 @@
-import { useColorMode } from '@/components/ui/providers';
+import { useColorMode, useThemeValues } from '@/components/ui/providers';
 import { Text } from '@chakra-ui/react';
 
 export const Tagline = ({ visible, subtitle }: { visible: boolean; subtitle: string }) => {
   const { colorMode } = useColorMode();
+  const { colors } = useThemeValues();
 
   return visible ? (
     <Text
       fontSize="lg"
-      color={colorMode === 'dark' ? 'gray.200' : 'rgba(50, 80, 110, 0.85)'}
+      color={colors.taglineColor}
       fontStyle="italic"
-      textShadow={colorMode === 'dark' ? '0 2px 5px rgba(0,0,0,0.5)' : '0 1px 3px rgba(0,0,0,0.15)'}
+      textShadow={colors.taglineShadow}
       mt={4}
       mb={6}
       fontWeight={colorMode === 'dark' ? 'normal' : 'medium'}

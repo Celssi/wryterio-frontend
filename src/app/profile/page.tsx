@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, ConfirmationDialog, useColorMode, useThemeValues } from '@/components/ui';
+import { Button, ConfirmationDialog, useThemeValues } from '@/components/ui';
 import { PageContainer, Section } from '@/components/ui/base';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/useToast';
@@ -36,9 +36,7 @@ export default function ProfilePage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const shouldContinueDelete = searchParams.get('continue_delete') === 'true';
-  const { colorMode } = useColorMode();
   const { colors } = useThemeValues();
-  const isDark = colorMode === 'dark';
   const t = useTranslations('auth.profile');
   const tRegister = useTranslations('auth.register');
   const toast = useToast();
@@ -455,8 +453,8 @@ export default function ProfilePage() {
                 {errorMessage && (
                   <Box
                     p={3}
-                    bg={isDark ? 'rgba(254, 178, 178, 0.2)' : 'red.100'}
-                    color={isDark ? 'red.200' : 'red.800'}
+                    bg={colors.authErrorBg}
+                    color={colors.authErrorColor}
                     mb={4}
                     borderRadius="md"
                   >
@@ -508,7 +506,7 @@ export default function ProfilePage() {
                           bg: colors.textareaHoverBg,
                         }}
                       />
-                      <Text fontSize="xs" color={isDark ? 'gray.400' : 'gray.600'} mt={1}>
+                      <Text fontSize="xs" color={colors.mutedTextColor} mt={1}>
                         {tRegister('passwordRequirements')}
                       </Text>
                     </Field.Root>

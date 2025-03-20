@@ -1,4 +1,5 @@
 import { WordCountDisplay } from '@/components/editor';
+import { useThemeValues } from '@/components/ui';
 import { Box, BoxProps } from '@chakra-ui/react';
 
 interface WordCountIndicatorProps extends BoxProps {
@@ -11,11 +12,13 @@ const WordCountIndicator = ({
   targetWordCount,
   ...props
 }: WordCountIndicatorProps) => {
+  const { colors } = useThemeValues();
+
   return (
     <Box
       p={2}
       borderRadius="md"
-      bg="rgba(0, 0, 0, 0.1)"
+      bg={colors.wordCountBg}
       backdropFilter="blur(5px)"
       boxShadow="md"
       {...props}

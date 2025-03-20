@@ -1,4 +1,4 @@
-import { useColorMode } from '@/components';
+import { useThemeValues } from '@/components';
 import { Button, ButtonProps, Flex, Text } from '@chakra-ui/react';
 import { LucideIcon } from 'lucide-react';
 import { ReactNode } from 'react';
@@ -24,8 +24,7 @@ export const DialogActionButton = ({
   onClick,
   ...props
 }: DialogActionButtonProps) => {
-  const { colorMode } = useColorMode();
-  const isDark = colorMode === 'dark';
+  const { colors } = useThemeValues();
 
   // Get colors and styles based on variant
   const getButtonStyles = () => {
@@ -33,24 +32,22 @@ export const DialogActionButton = ({
       case 'danger':
         return {
           colorScheme: 'red',
-          bg: isDark ? 'red.600' : 'red.500',
+          bg: colors.dialogDangerBg,
           _hover: {
-            bg: isDark ? 'red.500' : 'red.400',
+            bg: colors.dialogDangerHoverBg,
           },
           _active: {
-            bg: isDark ? 'red.600' : 'red.500',
+            bg: colors.dialogDangerActiveBg,
           },
-          boxShadow: isDark
-            ? '0 2px 10px rgba(254, 178, 178, 0.15)'
-            : '0 2px 10px rgba(254, 178, 178, 0.2)',
+          boxShadow: colors.dialogDangerBoxShadow,
         };
       case 'secondary':
         return {
           colorScheme: 'gray',
-          bg: isDark ? 'gray.700' : 'gray.100',
-          color: isDark ? 'white' : 'gray.800',
+          bg: colors.dialogSecondaryBg,
+          color: colors.dialogSecondaryColor,
           _hover: {
-            bg: isDark ? 'gray.600' : 'gray.200',
+            bg: colors.dialogSecondaryHoverBg,
           },
           boxShadow: 'none',
         };
@@ -58,16 +55,14 @@ export const DialogActionButton = ({
       default:
         return {
           colorScheme: 'blue',
-          bg: isDark ? 'blue.600' : 'blue.500',
+          bg: colors.dialogPrimaryBg,
           _hover: {
-            bg: isDark ? 'blue.500' : 'blue.400',
+            bg: colors.dialogPrimaryHoverBg,
           },
           _active: {
-            bg: isDark ? 'blue.600' : 'blue.500',
+            bg: colors.dialogPrimaryActiveBg,
           },
-          boxShadow: isDark
-            ? '0 2px 10px rgba(74, 144, 226, 0.15)'
-            : '0 2px 10px rgba(74, 144, 226, 0.2)',
+          boxShadow: colors.dialogPrimaryBoxShadow,
         };
     }
   };
@@ -89,7 +84,7 @@ export const DialogActionButton = ({
       {...props}
     >
       <Flex align="center" gap={2}>
-        <Text as="span" color={variant === 'secondary' ? (isDark ? 'white' : 'gray.800') : 'white'}>
+        <Text as="span" color={variant === 'secondary' ? colors.dialogSecondaryColor : 'white'}>
           {children}
         </Text>
         {Icon && !isLoading && <Icon size={iconSize} color="white" />}

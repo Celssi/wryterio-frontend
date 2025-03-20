@@ -1,6 +1,7 @@
 'use client';
 
 import { TiptapToolbar, useColorModeHelpers } from '@/components/editor';
+import { useThemeValues } from '@/components/ui';
 import { Box } from '@chakra-ui/react';
 import Placeholder from '@tiptap/extension-placeholder';
 import Underline from '@tiptap/extension-underline';
@@ -20,6 +21,7 @@ export const TiptapEditor = ({
   onChange,
 }: TiptapEditorProps) => {
   const { isDark } = useColorModeHelpers();
+  const { colors } = useThemeValues();
 
   const editor = useEditor({
     extensions: [
@@ -58,7 +60,7 @@ export const TiptapEditor = ({
       <Box
         h="calc(100% - 50px)"
         overflowY="auto"
-        bg={isDark ? 'transparent' : 'white'}
+        bg={isDark ? 'transparent' : colors.editorBgColor}
         borderRadius="md"
         position="relative"
       >
@@ -69,7 +71,7 @@ export const TiptapEditor = ({
             padding: '1rem',
             fontFamily: 'Georgia, serif',
             lineHeight: '1.6rem',
-            color: isDark ? '#E2E8F0' : '#1A202C',
+            color: colors.editorTextColor,
             fontSize: '1rem',
             letterSpacing: '0.01em',
           }}
@@ -94,17 +96,17 @@ export const TiptapEditor = ({
 
         /* Style for markdown blockquotes */
         .tiptap-editor-content blockquote {
-          border-left: 3px solid ${isDark ? '#4A5568' : '#CBD5E0'};
+          border-left: 3px solid ${colors.editorBlockquoteBorderColor};
           padding-left: 1rem;
           font-style: italic;
-          color: ${isDark ? '#A0AEC0' : '#4A5568'};
+          color: ${colors.editorBlockquoteTextColor};
           margin: 1rem 0;
         }
 
         /* Style for code blocks */
         .tiptap-editor-content pre {
-          background: ${isDark ? '#2D3748' : '#F7FAFC'};
-          color: ${isDark ? '#E2E8F0' : '#1A202C'};
+          background: ${colors.editorCodeBlockBg};
+          color: ${colors.editorCodeBlockColor};
           font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
           padding: 0.75rem 1rem;
           border-radius: 5px;
@@ -114,7 +116,7 @@ export const TiptapEditor = ({
 
         /* Style for code inline */
         .tiptap-editor-content code {
-          background: ${isDark ? 'rgba(45, 55, 72, 0.5)' : 'rgba(237, 242, 247, 0.7)'};
+          background: ${colors.editorCodeInlineBg};
           border-radius: 3px;
           padding: 0.2rem 0.4rem;
           font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
@@ -145,7 +147,7 @@ export const TiptapEditor = ({
         .tiptap-editor-content.is-editor-empty:first-child::before {
           content: attr(data-placeholder);
           float: left;
-          color: ${isDark ? '#718096' : '#A0AEC0'};
+          color: ${colors.editorPlaceholderColor};
           pointer-events: none;
           height: 0;
         }
@@ -154,7 +156,7 @@ export const TiptapEditor = ({
         .tiptap-editor-content hr {
           height: 1px;
           border: none;
-          background-color: ${isDark ? '#4A5568' : '#E2E8F0'};
+          background-color: ${colors.editorHrColor};
           margin: 1.5rem 0;
         }
       `}</style>

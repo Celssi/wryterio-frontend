@@ -1,6 +1,6 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components/ui';
+import { useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { Book } from '@/models';
 import { getWordCountStatusColor } from '@/utils/statusColorUtils';
@@ -33,8 +33,6 @@ export const BookMetadata = ({
 }: BookMetadataProps) => {
   const { t } = useLocalization();
   const { colors } = useThemeValues();
-  const { colorMode } = useColorMode();
-  const isDark = colorMode === 'dark';
 
   // Calculate total word count for the book
   const totalWordCount = countBookWords(book.chapters);
@@ -50,7 +48,7 @@ export const BookMetadata = ({
   const wordCountColor = getWordCountStatusColor(
     totalWordCount,
     targetWordCount,
-    isDark ? 'teal.200' : 'teal.600'
+    colors.activeTabColor
   );
 
   return (
@@ -209,7 +207,7 @@ export const BookMetadata = ({
             <Box
               width="100%"
               height="8px"
-              bg={isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)'}
+              bg={colors.wordCountBg}
               borderRadius="full"
               overflow="hidden"
             >

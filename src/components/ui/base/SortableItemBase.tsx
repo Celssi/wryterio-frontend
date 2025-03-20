@@ -129,22 +129,10 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
         borderRadius="md"
         fontWeight={isActive ? 'medium' : 'normal'}
         fontSize={{ base: 'xs', md: 'sm' }}
-        bg={
-          isActive
-            ? colorMode === 'dark'
-              ? 'rgba(20, 120, 130, 0.2)'
-              : 'rgba(226, 232, 240, 0.8)'
-            : 'transparent'
-        }
-        color={isActive ? (colorMode === 'dark' ? 'teal.200' : 'teal.700') : colors.textColor}
+        bg={isActive ? colors.sortableItemActiveBg : 'transparent'}
+        color={isActive ? colors.sortableItemActiveColor : colors.textColor}
         _hover={{
-          bg: isActive
-            ? colorMode === 'dark'
-              ? 'rgba(20, 120, 130, 0.3)'
-              : 'rgba(226, 232, 240, 0.9)'
-            : colorMode === 'dark'
-              ? 'rgba(45, 55, 72, 0.3)'
-              : 'rgba(237, 242, 247, 0.8)',
+          bg: isActive ? colors.sortableItemActiveHoverBg : colors.sortableItemInactiveHoverBg,
         }}
         position="relative"
         overflow="hidden"
@@ -184,8 +172,8 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
               ml={2}
               borderRadius="md"
               _hover={{
-                bg: colorMode === 'dark' ? 'rgba(255, 0, 0, 0.15)' : 'rgba(255, 0, 0, 0.1)',
-                color: colorMode === 'dark' ? 'red.300' : 'red.500',
+                bg: colors.deleteButtonHoverBg,
+                color: colors.deleteButtonColor,
               }}
               opacity={isActive ? 0.6 : 0.3}
               _groupHover={{ opacity: 0.8 }}
@@ -197,7 +185,7 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
               p={2}
               minWidth="32px"
               minHeight="32px"
-              color={colorMode === 'dark' ? 'red.300' : 'red.500'}
+              color={colors.deleteButtonColor}
               aria-label={`Delete ${title}`}
               role="button"
             >

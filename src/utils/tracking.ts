@@ -11,10 +11,14 @@ export function usePageNavigationTracking() {
 
   useEffect(() => {
     // Track page view when pathname or search params change
-    loggingService.info(`Page view: ${pathname}${searchParams.toString() ? `?${searchParams.toString()}` : ''}`, LogCategory.NAVIGATION, {
-      pathname,
-      searchParams: Object.fromEntries(searchParams.entries()),
-    });
+    loggingService.info(
+      `Page view: ${pathname}${searchParams.toString() ? `?${searchParams.toString()}` : ''}`,
+      LogCategory.NAVIGATION,
+      {
+        pathname,
+        searchParams: Object.fromEntries(searchParams.entries()),
+      }
+    );
   }, [pathname, searchParams]);
 }
 
@@ -33,17 +37,17 @@ export function trackFunction<T extends (...args: any[]) => any>(
 ): T {
   return ((...args: Parameters<T>) => {
     const startTime = performance.now();
-    
+
     try {
       const result = fn(...args);
-      
+
       // Track successful execution
       loggingService.info(`Action completed: ${actionName}`, category, {
         ...additionalData,
         duration: performance.now() - startTime,
         success: true,
       });
-      
+
       return result;
     } catch (error) {
       // Track failed execution
@@ -53,8 +57,8 @@ export function trackFunction<T extends (...args: any[]) => any>(
         success: false,
         error: error instanceof Error ? error.message : String(error),
       });
-      
+
       throw error;
     }
   }) as T;
-} 
+}

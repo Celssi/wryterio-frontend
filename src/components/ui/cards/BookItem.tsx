@@ -1,6 +1,6 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components/ui';
+import { useThemeValues } from '@/components/ui';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { BookMarked, ChevronRight, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
@@ -29,7 +29,6 @@ export const BookItem = observer(
     children,
   }: BookItemProps) => {
     const { colors } = useThemeValues();
-    const { colorMode } = useColorMode();
     const [isSelecting, setIsSelecting] = useState(false);
 
     const handleSelect = async () => {
@@ -57,29 +56,17 @@ export const BookItem = observer(
           width="100%"
           borderRadius="md"
           fontWeight={isActive ? 'semibold' : 'normal'}
-          bg={
-            isActive
-              ? colorMode === 'dark'
-                ? 'rgba(45, 55, 72, 0.4)'
-                : 'rgba(226, 232, 240, 0.8)'
-              : 'transparent'
-          }
-          color={isActive ? (colorMode === 'dark' ? 'cyan.100' : 'cyan.800') : colors.textColor}
+          bg={isActive ? colors.cardActiveBg : 'transparent'}
+          color={isActive ? colors.cardActiveColor : colors.textColor}
           _hover={{
-            bg: isActive
-              ? colorMode === 'dark'
-                ? 'rgba(45, 55, 72, 0.5)'
-                : 'rgba(226, 232, 240, 0.9)'
-              : colorMode === 'dark'
-                ? 'rgba(255, 255, 255, 0.08)'
-                : 'rgba(0, 0, 0, 0.04)',
+            bg: isActive ? colors.cardActiveHoverBg : colors.inactiveItemHoverBg,
             transform: isActive ? 'none' : 'translateX(5px)',
           }}
           position="relative"
           overflow="hidden"
           textOverflow="ellipsis"
           whiteSpace="nowrap"
-          boxShadow={isActive ? 'inset 0 0 0 1px rgba(79, 209, 197, 0.3)' : 'none'}
+          boxShadow={isActive ? colors.cardBoxShadow : 'none'}
           transition="all 0.2s"
           className="book-item"
           disabled={isSelecting}
@@ -90,7 +77,7 @@ export const BookItem = observer(
               display="inline-flex"
               alignItems="center"
               mr={2}
-              color={isActive ? (colorMode === 'dark' ? 'cyan.200' : 'cyan.700') : 'gray.500'}
+              color={isActive ? colors.cardActiveIconColor : colors.cardIconColor}
             >
               <BookMarked size={16} />
             </Box>
@@ -111,8 +98,8 @@ export const BookItem = observer(
                 minHeight="40px"
                 borderRadius="md"
                 _hover={{
-                  bg: colorMode === 'dark' ? 'rgba(255, 0, 0, 0.15)' : 'rgba(255, 0, 0, 0.1)',
-                  color: colorMode === 'dark' ? 'red.300' : 'red.500',
+                  bg: colors.deleteButtonHoverBg,
+                  color: colors.deleteButtonColor,
                 }}
                 opacity={isActive ? 0.6 : 0.3}
                 _groupHover={{ opacity: 0.8 }}
@@ -121,7 +108,7 @@ export const BookItem = observer(
                 alignItems="center"
                 justifyContent="center"
                 cursor="pointer"
-                color={colorMode === 'dark' ? 'red.300' : 'red.500'}
+                color={colors.deleteButtonColor}
                 aria-label={`Delete ${title}`}
                 role="button"
               >
@@ -154,7 +141,7 @@ export const BookItem = observer(
               cursor="pointer"
               borderRadius="full"
               _hover={{
-                bg: colorMode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.04)',
+                bg: colors.expandButtonHoverBg,
               }}
               aria-label={isExpanded ? `Collapse ${title}` : `Expand ${title}`}
               role="button"

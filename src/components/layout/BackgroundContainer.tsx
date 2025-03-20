@@ -79,11 +79,7 @@ export const BackgroundContainer = ({
         bottom="0"
         zIndex="1"
         pointerEvents="none"
-        bg={
-          colorMode === 'dark'
-            ? `linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(10,10,20,0.75) 100%)`
-            : `linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(240,245,255,0.4) 50%, rgba(230,240,255,0.5) 100%)`
-        }
+        bg={colors.backgroundOverlayGradient}
       />
 
       {/* Subtle shimmer effect for light mode */}
@@ -97,7 +93,7 @@ export const BackgroundContainer = ({
           zIndex="1"
           pointerEvents="none"
           opacity="0.2"
-          backgroundImage="linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%)"
+          backgroundImage={colors.shimmerGradient}
           backgroundSize="1000px 100%"
           animation={`${shimmer} 8s linear infinite`}
         />

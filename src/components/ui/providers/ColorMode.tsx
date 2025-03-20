@@ -42,6 +42,7 @@ export function useThemeValues() {
 
 export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
   const { colorMode, toggleColorMode, mounted } = useColorMode();
+  const { colors } = useThemeValues();
   const isDark = colorMode === 'dark';
   const { t } = useLocalization();
 
@@ -53,13 +54,6 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
       </Button>
     );
   }
-
-  const styles = {
-    hoverBorderColor: isDark ? 'teal.500' : 'teal.400',
-    hoverBg: isDark ? 'rgba(20, 90, 90, 0.3)' : 'rgba(129, 230, 217, 0.2)',
-    iconColor: isDark ? 'yellow.300' : 'cyan.600',
-    textColor: isDark ? 'gray.100' : 'gray.700',
-  };
 
   return (
     <Button
@@ -81,8 +75,8 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
       alignItems="center"
       justifyContent="center"
       _hover={{
-        borderColor: styles.hoverBorderColor,
-        bg: styles.hoverBg,
+        borderColor: colors.colorModeButtonHoverBorderColor,
+        bg: colors.colorModeButtonHoverBg,
       }}
       _active={{
         transform: 'scale(0.98)',
@@ -93,11 +87,16 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
         display="inline-flex"
         mr={{ base: 1, md: 2 }}
         alignItems="center"
-        color={styles.iconColor}
+        color={colors.colorModeButtonIconColor}
       >
         {isDark ? <Sun size={16} /> : <Moon size={16} />}
       </Box>
-      <Text fontSize="sm" fontWeight="medium" whiteSpace="nowrap" color={styles.textColor}>
+      <Text
+        fontSize="sm"
+        fontWeight="medium"
+        whiteSpace="nowrap"
+        color={colors.colorModeButtonTextColor}
+      >
         {isDark ? t('theme.light') : t('theme.dark')}
       </Text>
     </Button>

@@ -2,6 +2,7 @@
 
 import { useColorModeHelpers } from '@/components/editor/hooks';
 import { IconButton } from '@/components/editor/ui';
+import { useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { Chapter } from '@/models';
 import { useEditorStateStore } from '@/stores';
@@ -9,8 +10,7 @@ import { countWords, getStatusHexColor } from '@/utils';
 import { Box, Flex, Tabs, Text } from '@chakra-ui/react';
 import { Book, FileText, Maximize2, Minimize2, Settings, X } from 'lucide-react';
 import { observer } from 'mobx-react';
-import { MouseEvent as ReactMouseEvent } from 'react';
-import { useEffect } from 'react';
+import { MouseEvent as ReactMouseEvent, useEffect } from 'react';
 
 interface EditorTabsProps {
   openChapters: Chapter[];
@@ -39,7 +39,8 @@ export const EditorTabs = observer(
   }: EditorTabsProps) => {
     const editorStateStore = useEditorStateStore();
 
-    const { colors, isDark } = useColorModeHelpers();
+    const { isDark } = useColorModeHelpers();
+    const { colors } = useThemeValues();
     const { t } = useLocalization();
 
     // Add ESC key handler for fullscreen
@@ -71,12 +72,6 @@ export const EditorTabs = observer(
     const currentValue = isBookMetadataVisible
       ? 'book-metadata'
       : currentChapter?.id || openChapters[0]?.id || '';
-
-    // Tab styling
-    const activeTabColor = isDark ? 'teal.200' : 'teal.600';
-    const inactiveTextColor = isDark ? 'gray.300' : 'gray.600';
-    const tabHoverBg = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)';
-    const indicatorColor = isDark ? 'teal.200' : 'teal.500';
 
     // Handle tab change
     const handleTabChange = (value: string) => {
@@ -123,13 +118,11 @@ export const EditorTabs = observer(
                     background: 'transparent',
                   },
                   '&::-webkit-scrollbar-thumb': {
-                    background: isDark ? 'rgba(255, 255, 255, 0.2)' : 'rgba(0, 0, 0, 0.2)',
+                    background: colors.tabScrollbarThumbBg,
                     borderRadius: 'full',
                   },
                   scrollbarWidth: 'thin',
-                  scrollbarColor: isDark
-                    ? 'rgba(255, 255, 255, 0.2) transparent'
-                    : 'rgba(0, 0, 0, 0.2) transparent',
+                  scrollbarColor: colors.tabScrollbarColor,
                   msOverflowStyle: 'none',
                   flexWrap: 'nowrap',
                 }}
@@ -141,10 +134,10 @@ export const EditorTabs = observer(
                     py={2.5}
                     px={{ base: 3, sm: 4 }}
                     _selected={{
-                      color: activeTabColor,
-                      bg: isDark ? 'rgba(45, 212, 191, 0.1)' : 'rgba(45, 212, 191, 0.05)',
+                      color: colors.activeTabColor,
+                      bg: colors.tabActiveBg,
                     }}
-                    _hover={{ bg: tabHoverBg }}
+                    _hover={{ bg: colors.tabHoverBg }}
                     css={{
                       borderTopLeftRadius: '0.5rem',
                       borderTopRightRadius: '0.5rem',
@@ -154,7 +147,9 @@ export const EditorTabs = observer(
                       minWidth: { base: 'auto', sm: '120px' },
                       flexShrink: 0,
                       whiteSpace: 'nowrap',
-                      color: isBookMetadataVisible ? activeTabColor : inactiveTextColor,
+                      color: isBookMetadataVisible
+                        ? colors.activeTabColor
+                        : colors.inactiveTabColor,
                       transition: 'all 0.2s ease',
                     }}
                   >
@@ -183,10 +178,10 @@ export const EditorTabs = observer(
                     py={2.5}
                     px={{ base: 3, sm: 4 }}
                     _selected={{
-                      color: activeTabColor,
-                      bg: isDark ? 'rgba(45, 212, 191, 0.1)' : 'rgba(45, 212, 191, 0.05)',
+                      color: colors.activeTabColor,
+                      bg: colors.tabActiveBg,
                     }}
-                    _hover={{ bg: tabHoverBg }}
+                    _hover={{ bg: colors.tabHoverBg }}
                     css={{
                       borderTopRadius: '0.5rem',
                       marginLeft: '0.25rem',
@@ -195,7 +190,10 @@ export const EditorTabs = observer(
                       minWidth: { base: 'auto', sm: '150px' },
                       flexShrink: 0,
                       whiteSpace: 'nowrap',
-                      color: currentChapter?.id === chapter.id ? activeTabColor : inactiveTextColor,
+                      color:
+                        currentChapter?.id === chapter.id
+                          ? colors.activeTabColor
+                          : colors.inactiveTabColor,
                       transition: 'all 0.2s ease',
                     }}
                   >
@@ -231,7 +229,7 @@ export const EditorTabs = observer(
                         opacity={0.6}
                         _hover={{
                           opacity: 1,
-                          bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
+                          bg: colors.closeButtonHoverBg,
                         }}
                         lineHeight={1}
                         borderRadius="full"
@@ -261,7 +259,7 @@ export const EditorTabs = observer(
                     css={{
                       marginRight: '8px',
                       '&:hover': {
-                        bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
+                        bg: colors.tabHoverBg,
                       },
                     }}
                   />
@@ -286,7 +284,7 @@ export const EditorTabs = observer(
                         },
                         '&:hover': {
                           transform: 'scale(1.1)',
-                          bg: isDark ? 'rgba(255, 255, 255, 0.15)' : 'rgba(0, 0, 0, 0.08)',
+                          bg: colors.tabHoverBg,
                           boxShadow: isDark
                             ? '0 0 12px rgba(255, 255, 255, 0.1)'
                             : '0 0 12px rgba(0, 0, 0, 0.1)',
@@ -301,7 +299,12 @@ export const EditorTabs = observer(
               )}
             </Flex>
           </Flex>
-          <Tabs.Indicator mt="-1.5px" height="2px" bg={indicatorColor} borderRadius="1px" />
+          <Tabs.Indicator
+            mt="-1.5px"
+            height="2px"
+            bg={colors.tabIndicatorColor}
+            borderRadius="1px"
+          />
         </Tabs.Root>
       </Box>
     );

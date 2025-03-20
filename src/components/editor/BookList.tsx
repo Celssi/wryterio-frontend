@@ -1,7 +1,7 @@
 'use client';
 
 import { BookItem, SortableChapterList } from '@/components/ui/cards';
-import { useColorMode, useThemeValues } from '@/components/ui/providers';
+import { useThemeValues } from '@/components/ui/providers';
 import { useLocalization } from '@/hooks';
 import { Book, Chapter } from '@/models';
 import { Badge, Box, Button, Flex, Separator, Text, VStack } from '@chakra-ui/react';
@@ -47,7 +47,6 @@ export const BookList = observer(
     onReorderSubchapters,
   }: BookListProps) => {
     const { colors } = useThemeValues();
-    const { colorMode } = useColorMode();
     const { t } = useLocalization();
 
     if (books.length === 0) {
@@ -67,10 +66,10 @@ export const BookList = observer(
           >
             {t('editor.yourBooks')}
           </Text>
-          <Box flex="1" height="1px" bgGradient="linear(to-r, cyan.700, transparent)" ml={3} />
+          <Box flex="1" height="1px" bgGradient={colors.accentGradient} ml={3} />
           <Badge
-            bg={colorMode === 'dark' ? 'rgba(8, 145, 178, 0.2)' : 'rgba(79, 209, 197, 0.1)'}
-            color={colorMode === 'dark' ? 'cyan.200' : 'teal.600'}
+            bg={colors.featureIconBg}
+            color={colors.iconColor}
             fontSize="xs"
             px={2}
             py={1}
@@ -84,14 +83,7 @@ export const BookList = observer(
         <VStack align="stretch" gap={2} mt={2}>
           {books.map((book, index) => (
             <React.Fragment key={book.id}>
-              {index > 0 && (
-                <Separator
-                  my={2}
-                  borderColor={
-                    colorMode === 'dark' ? 'rgba(8, 145, 178, 0.2)' : 'rgba(79, 209, 197, 0.3)'
-                  }
-                />
-              )}
+              {index > 0 && <Separator my={2} borderColor={colors.inputBorderColor} />}
               <BookItem
                 id={book.id}
                 title={book.title}

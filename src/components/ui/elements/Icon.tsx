@@ -18,8 +18,8 @@ export function Icon({ name }: IconProps) {
       display="flex"
       alignItems="center"
       justifyContent="center"
-      bg="rgba(20, 184, 166, 0.2)" // Using a semi-transparent version of the accent color
-      color={colors.accentColor}
+      bg={colors.iconBg}
+      color={colors.iconColor}
       fontSize="24px"
       fontWeight="bold"
       mb={6}

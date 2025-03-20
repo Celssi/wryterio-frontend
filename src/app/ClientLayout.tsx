@@ -6,7 +6,7 @@ import { Navbar, PricingDialogManager } from '@/components/ui';
 import { useApplicationTracking } from '@/hooks';
 import { WithChildren } from '@/models';
 import { LogCategory } from '@/services';
-import { usePageNavigationTracking, trackFunction } from '@/utils/tracking';
+import { trackFunction, usePageNavigationTracking } from '@/utils/tracking';
 import dynamic from 'next/dynamic';
 import { useCallback, useRef } from 'react';
 
@@ -18,7 +18,7 @@ export default function ClientLayout({ children }: WithChildren) {
 
   // Use the application tracking hook
   useApplicationTracking();
-  
+
   // Use the new hook for tracking page navigation automatically
   usePageNavigationTracking();
 

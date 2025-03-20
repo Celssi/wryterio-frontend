@@ -1,4 +1,4 @@
-import { NavLink, useColorMode, useThemeValues } from '@/components/ui';
+import { NavLink, useThemeValues } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLocalization } from '@/hooks';
 import { APP_VERSION } from '@/utils/version';
@@ -10,7 +10,6 @@ interface FooterProps {
 
 export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
   const { t } = useLocalization();
-  const { colorMode } = useColorMode();
   const { colors, elementStyles } = useThemeValues();
   const { user, logout } = useAuth();
 
@@ -22,16 +21,12 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
       py={{ base: 8, md: 12 }}
       px={4}
       borderTop="1px"
-      borderColor={colorMode === 'light' ? 'gray.200' : 'gray.700'}
-      bg={colorMode === 'light' ? 'gray.50' : 'gray.900'}
+      borderColor={colors.footerBorderColor}
+      bg={colors.footerBg}
       width="100%"
       position="relative"
       mt="auto"
-      backgroundImage={
-        colorMode === 'light'
-          ? 'linear-gradient(to bottom, rgba(240, 245, 250, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%)'
-          : 'linear-gradient(to bottom, rgba(20, 25, 35, 0.8) 0%, rgba(15, 20, 30, 0.9) 100%)'
-      }
+      backgroundImage={colors.footerGradient}
       boxShadow={elementStyles.boxShadowXl}
     >
       <Container width="100%" maxWidth="100vw">
@@ -69,7 +64,7 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
               <Heading
                 size="xs"
                 mb={4}
-                color={colorMode === 'light' ? 'gray.600' : 'gray.300'}
+                color={colors.footerHeadingColor}
                 textTransform="uppercase"
                 letterSpacing="wider"
                 fontWeight="bold"
@@ -116,7 +111,7 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
               <Heading
                 size="xs"
                 mb={4}
-                color={colorMode === 'light' ? 'gray.600' : 'gray.300'}
+                color={colors.footerHeadingColor}
                 textTransform="uppercase"
                 letterSpacing="wider"
                 fontWeight="bold"
@@ -174,7 +169,7 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
               <Heading
                 size="xs"
                 mb={4}
-                color={colorMode === 'light' ? 'gray.600' : 'gray.300'}
+                color={colors.footerHeadingColor}
                 textTransform="uppercase"
                 letterSpacing="wider"
                 fontWeight="bold"
@@ -228,30 +223,17 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
           </Flex>
 
           {/* Custom divider instead of Chakra's Divider */}
-          <Box
-            width="60%"
-            height="1px"
-            bg={colorMode === 'light' ? 'gray.200' : 'gray.700'}
-            mt={4}
-          />
+          <Box width="60%" height="1px" bg={colors.footerDividerColor} mt={4} />
 
           {/* Copyright info */}
           <Flex alignItems="center" justifyContent="center" flexWrap="wrap" mt={2}>
-            <Text
-              color={colorMode === 'light' ? 'gray.500' : 'gray.400'}
-              fontSize="sm"
-              textAlign="center"
-            >
+            <Text color={colors.footerTextColor} fontSize="sm" textAlign="center">
               &copy; {year} Wryterio. {t('footer.allRightsReserved')}
             </Text>
           </Flex>
 
           {/* Version number */}
-          <Text
-            color={colorMode === 'light' ? 'gray.400' : 'gray.500'}
-            fontSize="xs"
-            textAlign="center"
-          >
+          <Text color={colors.footerTextColor} fontSize="xs" opacity="0.6">
             v{APP_VERSION}
           </Text>
         </Flex>

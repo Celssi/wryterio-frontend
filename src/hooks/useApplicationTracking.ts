@@ -31,4 +31,4 @@ export const useApplicationTracking = () => {
       loggingService.logSessionEnd();
     };
   }, []);
-}; 
+};

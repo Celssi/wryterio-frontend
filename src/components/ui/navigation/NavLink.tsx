@@ -1,6 +1,6 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components/ui/providers';
+import { useThemeValues } from '@/components/ui/providers';
 import { Link as ChakraLink } from '@chakra-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -25,17 +25,15 @@ export const NavLink = ({
 }: NavLinkProps) => {
   const pathname = usePathname();
   const isActive = pathname === href;
-  const { colorMode } = useColorMode();
   const { colors } = useThemeValues();
-  const isDark = colorMode === 'dark';
 
   // Variant styles
   const variantStyles = {
     primary: {
-      color: isActive ? (isDark ? 'cyan.400' : 'cyan.600') : isDark ? 'whiteAlpha.900' : 'gray.700',
+      color: isActive ? colors.accentColor : colors.textColor,
       _hover: {
-        color: isDark ? 'cyan.400' : 'cyan.600',
-        bg: isDark ? 'whiteAlpha.200' : 'gray.100',
+        color: colors.accentColor,
+        bg: colors.inactiveItemHoverBg,
       },
       px: 4,
       py: 2,

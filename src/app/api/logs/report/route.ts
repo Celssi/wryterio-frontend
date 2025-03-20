@@ -1,11 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server';
 import { UserActivityReport } from '@/services';
 import { Storage } from '@google-cloud/storage';
+import { NextRequest, NextResponse } from 'next/server';
 import path from 'path';
 
 // Configure Google Cloud Storage client with service account credentials
 const storage = new Storage({
-  keyFilename: path.resolve(process.cwd(), 'serviceaccount.json')
+  keyFilename: path.resolve(process.cwd(), 'serviceaccount.json'),
 });
 const bucketName = process.env.LOGS_BUCKET_NAME || 'wryterio-logs';
 const environment = process.env.NODE_ENV || 'development';
@@ -20,17 +20,17 @@ export async function POST(request: NextRequest) {
     if (!contentType.includes('application/json')) {
       return NextResponse.json({ error: 'Only JSON content is supported' }, { status: 415 });
     }
-    
+
     // Parse report
     const report: UserActivityReport = await request.json();
-    
+
     if (!report || typeof report !== 'object') {
       return NextResponse.json({ error: 'Invalid report format' }, { status: 400 });
     }
-    
+
     // Store report in Google Cloud Storage
     await storeReportInCloudStorage(report);
-    
+
     // Success
     return NextResponse.json({ success: true });
   } catch (error) {
@@ -52,34 +52,34 @@ export async function GET() {
  */
 async function storeReportInCloudStorage(report: UserActivityReport) {
   if (!report) return;
-  
+
   try {
     // Ensure the bucket exists
     const bucket = storage.bucket(bucketName);
     const exists = await bucket.exists();
-    
+
     if (!exists[0]) {
       await bucket.create();
     }
-    
+
     // Get current date for file naming
     const now = new Date();
     const year = now.getFullYear();
     const month = (now.getMonth() + 1).toString().padStart(2, '0'); // 01-12
     const day = now.getDate().toString().padStart(2, '0'); // 01-31
-    
+
     // Create directory structure based on dates
     const userId = report.userId || 'anonymous';
     const sessionId = report.sessionId || 'unknown';
     const timestamp = now.toISOString().replace(/[:.]/g, '-');
-    
+
     // Create paths
     // Main report file path: environment/year/month/reports/report_userId_sessionId_timestamp.json
     const reportPath = `${environment}/${year}/${month}/reports/report_${userId}_${sessionId}_${timestamp}.json`;
-    
+
     // Daily summary file path: environment/year/month/summaries/summary_YYYY-MM-DD.jsonl
     const summaryPath = `${environment}/${year}/${month}/summaries/summary_${year}-${month}-${day}.jsonl`;
-    
+
     // Store the full report
     const reportFile = bucket.file(reportPath);
     await reportFile.save(JSON.stringify(report, null, 2), {
@@ -91,17 +91,17 @@ async function storeReportInCloudStorage(report: UserActivityReport) {
         day,
         userId,
         sessionId,
-        sessionDuration: report.sessionDuration.toString()
-      }
+        sessionDuration: report.sessionDuration.toString(),
+      },
     });
-    
+
     // Create a summary for quick analysis
     const summary = createReportSummary(report);
-    
+
     // Append summary to the daily summary file
     const summaryFile = bucket.file(summaryPath);
     const [summaryExists] = await summaryFile.exists();
-    
+
     if (summaryExists) {
       // Append to existing file
       const summaryLine = JSON.stringify(summary) + '\n';
@@ -112,8 +112,8 @@ async function storeReportInCloudStorage(report: UserActivityReport) {
           environment,
           year: year.toString(),
           month,
-          day
-        }
+          day,
+        },
       });
     } else {
       // Create new file
@@ -123,11 +123,11 @@ async function storeReportInCloudStorage(report: UserActivityReport) {
           environment,
           year: year.toString(),
           month,
-          day
-        }
+          day,
+        },
       });
     }
-    
+
     console.log(`Report uploaded to ${bucketName}/${reportPath}`);
     console.log(`Summary updated at ${bucketName}/${summaryPath}`);
   } catch (error) {
@@ -162,4 +162,4 @@ function getTopEntries(record: Record<string, number>, count: number): Array<[st
   return Object.entries(record)
     .sort((a, b) => b[1] - a[1])
     .slice(0, count);
-} 
+}

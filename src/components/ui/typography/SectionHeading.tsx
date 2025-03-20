@@ -1,4 +1,4 @@
-import { useColorMode, useThemeValues } from '@/components/ui';
+import { useThemeValues } from '@/components/ui';
 import { Heading, HeadingProps } from '@chakra-ui/react';
 import { ReactNode } from 'react';
 
@@ -13,16 +13,15 @@ export const SectionHeading = ({
   ...props
 }: SectionHeadingProps) => {
   const { colors } = useThemeValues();
-  const { colorMode } = useColorMode();
 
   return (
     <Heading
       as={props.as || 'h2'}
       size={props.size || 'xl'}
-      mb={props.mb || 16}
+      mb={props.mb || 8}
       textAlign={props.textAlign || 'center'}
-      color={props.color || (colorMode === 'dark' ? colors.headingColor : 'rgba(30, 60, 110, 0.9)')}
-      textShadow={colorMode === 'dark' ? '0 2px 4px rgba(0,0,0,0.3)' : '0 1px 2px rgba(0,0,0,0.1)'}
+      color={props.color || colors.sectionHeadingColor}
+      textShadow={colors.sectionHeadingShadow}
       position="relative"
       _after={
         withDecoration
@@ -32,10 +31,10 @@ export const SectionHeading = ({
               width: '60px',
               height: '4px',
               borderRadius: 'full',
-              bg: colorMode === 'dark' ? colors.accentColor : 'rgba(70, 160, 200, 0.8)',
+              bg: colors.sectionHeadingDecorBg,
               mx: 'auto',
               mt: '2',
-              boxShadow: colorMode === 'dark' ? 'none' : '0 0 10px rgba(70, 160, 200, 0.4)',
+              boxShadow: colors.sectionHeadingDecorShadow,
             }
           : undefined
       }

@@ -1,4 +1,4 @@
-import { useColorModeHelpers } from '@/components/editor/hooks';
+import { useThemeValues } from '@/components/ui';
 import { Box, Button, Flex, FlexProps } from '@chakra-ui/react';
 import { Editor } from '@tiptap/react';
 import {
@@ -19,7 +19,7 @@ interface TiptapToolbarProps extends FlexProps {
 }
 
 export const TiptapToolbar = ({ editor, ...props }: TiptapToolbarProps) => {
-  const { isDark } = useColorModeHelpers();
+  const { colors } = useThemeValues();
 
   if (!editor) {
     return null;
@@ -30,8 +30,8 @@ export const TiptapToolbar = ({ editor, ...props }: TiptapToolbarProps) => {
       p={2}
       mb={2}
       borderBottom="1px solid"
-      borderColor={isDark ? 'gray.700' : 'gray.200'}
-      bg={isDark ? 'gray.800' : 'gray.50'}
+      borderColor={colors.editorToolbarBorderColor}
+      bg={colors.editorToolbarBg}
       borderTopRadius="md"
       wrap="wrap"
       {...props}
@@ -61,7 +61,7 @@ export const TiptapToolbar = ({ editor, ...props }: TiptapToolbarProps) => {
 
       <Box
         borderLeft="1px solid"
-        borderColor={isDark ? 'gray.700' : 'gray.200'}
+        borderColor={colors.editorToolbarDividerColor}
         mx={2}
         height="20px"
       />
@@ -102,7 +102,7 @@ export const TiptapToolbar = ({ editor, ...props }: TiptapToolbarProps) => {
 
       <Box
         borderLeft="1px solid"
-        borderColor={isDark ? 'gray.700' : 'gray.200'}
+        borderColor={colors.editorToolbarDividerColor}
         mx={2}
         height="20px"
       />
@@ -132,7 +132,7 @@ export const TiptapToolbar = ({ editor, ...props }: TiptapToolbarProps) => {
 
       <Box
         borderLeft="1px solid"
-        borderColor={isDark ? 'gray.700' : 'gray.200'}
+        borderColor={colors.editorToolbarDividerColor}
         mx={2}
         height="20px"
       />
@@ -150,7 +150,7 @@ export const TiptapToolbar = ({ editor, ...props }: TiptapToolbarProps) => {
 
       <Box
         borderLeft="1px solid"
-        borderColor={isDark ? 'gray.700' : 'gray.200'}
+        borderColor={colors.editorToolbarDividerColor}
         mx={2}
         height="20px"
       />

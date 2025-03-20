@@ -1,12 +1,12 @@
 'use client';
 
-import { useColorMode } from '@/components';
+import { useColorMode, useThemeValues } from '@/components';
 import { AlertContextType, AlertData, AlertType } from '@/models';
 import { Box, CloseButton, Flex, Portal } from '@chakra-ui/react';
 import { keyframes } from '@emotion/react';
 import { createContext, ReactNode, useContext, useState } from 'react';
 
-import { AlertIcon, alertStyles } from './AlertIcon';
+import { AlertIcon, useAlertStyles } from './AlertIcon';
 
 const AlertContext = createContext<AlertContextType | undefined>(undefined);
 
@@ -21,9 +21,11 @@ export const useAlert = () => {
 // Alert component that displays a single alert
 const AlertItem = ({ alert, onDismiss }: { alert: AlertData; onDismiss: (id: string) => void }) => {
   const { colorMode } = useColorMode();
+  const { colors } = useThemeValues();
   const isDark = colorMode === 'dark';
   const { id, type, title, message } = alert;
-  const style = alertStyles[type];
+  const styles = useAlertStyles();
+  const style = styles[type];
 
   // Animation for alert entry
   const fadeInUpAnimation = keyframes`
@@ -37,7 +39,7 @@ const AlertItem = ({ alert, onDismiss }: { alert: AlertData; onDismiss: (id: str
       borderRadius="md"
       bg={style.bg}
       color="white"
-      boxShadow={isDark ? '0 4px 12px rgba(0, 0, 0, 0.3)' : '0 4px 12px rgba(0, 0, 0, 0.1)'}
+      boxShadow={isDark ? colors.alertBoxShadowDark : colors.alertBoxShadowLight}
       position="relative"
       backdropFilter="blur(8px)"
       border="1px solid"

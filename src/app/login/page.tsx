@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, useColorMode, useThemeValues } from '@/components/ui';
+import { Button, useThemeValues } from '@/components/ui';
 import { PageContainer, Section } from '@/components/ui/base';
 import { useAuth } from '@/contexts/AuthContext';
 import { Box, Field, Flex, Input, Text, VStack } from '@chakra-ui/react';
@@ -18,9 +18,7 @@ export default function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const isAccountDeletion = searchParams.get('action') === 'delete';
-  const { colorMode } = useColorMode();
   const { colors } = useThemeValues();
-  const isDark = colorMode === 'dark';
   const t = useTranslations('auth.login');
 
   // Redirect if already logged in (but not if re-authenticating for account deletion)
@@ -75,25 +73,19 @@ export default function LoginPage() {
         {isAccountDeletion && (
           <Box
             p={3}
-            bg={isDark ? 'rgba(254, 215, 215, 0.2)' : 'red.50'}
-            color={isDark ? 'red.200' : 'red.800'}
+            bg={colors.authDeleteWarningBg}
+            color={colors.authDeleteWarningColor}
             mb={4}
             borderRadius="md"
             borderLeftWidth="4px"
-            borderLeftColor={isDark ? 'red.500' : 'red.500'}
+            borderLeftColor={colors.authDeleteWarningBorder}
           >
             Your session has expired. Sign in again to complete the account deletion process.
           </Box>
         )}
 
         {errorMessage && (
-          <Box
-            p={3}
-            bg={isDark ? 'rgba(254, 178, 178, 0.2)' : 'red.100'}
-            color={isDark ? 'red.200' : 'red.800'}
-            mb={4}
-            borderRadius="md"
-          >
+          <Box p={3} bg={colors.authErrorBg} color={colors.authErrorColor} mb={4} borderRadius="md">
             {errorMessage}
           </Box>
         )}
@@ -165,11 +157,11 @@ export default function LoginPage() {
 
         <Box my={6}>
           <Flex align="center" my={4}>
-            <Box flex="1" h="1px" bg={isDark ? 'rgba(255,255,255,0.2)' : 'gray.200'} />
-            <Text mx={2} fontSize="sm" color={isDark ? 'gray.400' : 'gray.500'}>
+            <Box flex="1" h="1px" bg={colors.authDividerBg} />
+            <Text mx={2} fontSize="sm" color={colors.authDividerColor}>
               {t('orDivider')}
             </Text>
-            <Box flex="1" h="1px" bg={isDark ? 'rgba(255,255,255,0.2)' : 'gray.200'} />
+            <Box flex="1" h="1px" bg={colors.authDividerBg} />
           </Flex>
 
           <Button

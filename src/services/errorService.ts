@@ -1,5 +1,5 @@
+import { LogCategory, loggingService } from './loggingService';
 import { toastService } from './toastService';
-import { loggingService, LogCategory } from './loggingService';
 
 /**
  * Error categories for better error handling
@@ -72,7 +72,7 @@ export class ErrorService {
     code?: string;
     timestamp: Date;
   }> = [];
-  
+
   // Maximum number of recent errors to track
   private readonly MAX_RECENT_ERRORS = 10;
 
@@ -82,7 +82,7 @@ export class ErrorService {
   handleError(details: ErrorDetails): void {
     // Track the error for pattern detection
     this.trackError(details);
-    
+
     // Log the error
     this.logError(details);
 
@@ -102,52 +102,52 @@ export class ErrorService {
       code: details.code,
       timestamp: new Date(),
     });
-    
+
     // Maintain only the most recent errors
     if (this.recentErrors.length > this.MAX_RECENT_ERRORS) {
       this.recentErrors.shift();
     }
-    
+
     // Check for patterns (multiple errors of the same type in a short time)
     this.detectErrorPatterns(details);
   }
-  
+
   /**
    * Detect patterns in errors
    */
   private detectErrorPatterns(details: ErrorDetails): void {
     const ONE_MINUTE = 60 * 1000;
     const now = new Date();
-    
+
     // Count recent errors of the same category
-    const similarErrors = this.recentErrors.filter(err => 
-      err.category === details.category && 
-      now.getTime() - err.timestamp.getTime() < ONE_MINUTE
+    const similarErrors = this.recentErrors.filter(
+      err =>
+        err.category === details.category && now.getTime() - err.timestamp.getTime() < ONE_MINUTE
     );
-    
+
     // Count recent errors with the same error code
-    const sameCodeErrors = details.code ? 
-      this.recentErrors.filter(err => 
-        err.code === details.code && 
-        now.getTime() - err.timestamp.getTime() < ONE_MINUTE
-      ) : [];
-    
+    const sameCodeErrors = details.code
+      ? this.recentErrors.filter(
+          err => err.code === details.code && now.getTime() - err.timestamp.getTime() < ONE_MINUTE
+        )
+      : [];
+
     // If we see 3 or more similar errors in a short time, track the pattern
     if (similarErrors.length >= 3) {
       loggingService.trackErrorPattern(`multiple_${details.category}_errors`, {
         count: similarErrors.length,
         errorCategory: details.category,
-        timespan: 'last_minute'
+        timespan: 'last_minute',
       });
     }
-    
+
     // If we see 2 or more of the exact same error code, track the pattern
     if (sameCodeErrors.length >= 2) {
       loggingService.trackErrorPattern(`repeated_${details.code}`, {
         count: sameCodeErrors.length,
         errorCode: details.code,
         errorCategory: details.category,
-        timespan: 'last_minute'
+        timespan: 'last_minute',
       });
     }
   }
@@ -212,13 +212,13 @@ export class ErrorService {
    */
   private logError(details: ErrorDetails): void {
     loggingService.error(
-      `[${details.category.toUpperCase()}] ${details.message}`, 
+      `[${details.category.toUpperCase()}] ${details.message}`,
       LogCategory.ERROR,
       {
         errorCategory: details.category,
         errorCode: details.code,
         originalError: details.originalError,
-        ...details.context
+        ...details.context,
       }
     );
   }

@@ -11,10 +11,10 @@
  */
 export function countWords(text: string): number {
   if (!text) return 0;
-  
+
   // Strip HTML tags
   const strippedText = text.replace(/<[^>]*>/g, ' ');
-  
+
   return strippedText
     .trim()
     .split(/\s+/)

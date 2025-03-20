@@ -6,6 +6,7 @@ import {
   useDangerMode,
   WordCountDisplay,
 } from '@/components/editor';
+import { useThemeValues } from '@/components/ui';
 import { useEditSessionTracking, useLocalization } from '@/hooks';
 import { useBookStateStore } from '@/stores';
 import { countTotalWords, countWords } from '@/utils/wordCountUtils';
@@ -29,7 +30,8 @@ export const ChapterEditor = observer(
     onContentChange,
     ...props
   }: ChapterEditorProps) => {
-    const { colors, elementStyles, isDark } = useColorModeHelpers();
+    const { elementStyles } = useColorModeHelpers();
+    const { colors } = useThemeValues();
     const { t } = useLocalization();
     const bookStore = useBookStateStore();
 
@@ -94,7 +96,7 @@ export const ChapterEditor = observer(
           </Flex>
 
           <Box
-            bg={isDark ? 'rgba(15, 23, 30, 0.7)' : 'rgba(255, 255, 255, 0.9)'}
+            bg={colors.editorContainerBg}
             borderWidth="1px"
             borderColor={colors.inputBorderColor}
             borderRadius="md"
@@ -120,9 +122,7 @@ export const ChapterEditor = observer(
               left: 0,
               right: 0,
               height: '8px',
-              bgGradient: isDark
-                ? 'linear(to-r, rgba(45, 55, 72, 0.3), rgba(45, 55, 72, 0.2), rgba(45, 55, 72, 0.3))'
-                : 'linear(to-r, rgba(226, 232, 240, 0.5), rgba(203, 213, 224, 0.3), rgba(226, 232, 240, 0.5))',
+              bgGradient: colors.editorTopGradient,
             }}
           >
             <TiptapEditor

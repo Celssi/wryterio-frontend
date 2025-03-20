@@ -1,6 +1,12 @@
 'use client';
 
-import { ColorModeButton, LanguageSelector, NavLink, useColorMode } from '@/components/ui';
+import {
+  ColorModeButton,
+  LanguageSelector,
+  NavLink,
+  useColorMode,
+  useThemeValues,
+} from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLocalization } from '@/hooks';
 import { Box, Button, Link as ChakraLink, Flex } from '@chakra-ui/react';
@@ -14,6 +20,7 @@ export const Navbar = () => {
   const { user } = useAuth();
   const { t } = useLocalization();
   const { colorMode } = useColorMode();
+  const { colors } = useThemeValues();
   const isDark = colorMode === 'dark';
   const pathname = usePathname();
 
@@ -44,10 +51,10 @@ export const Navbar = () => {
       position="fixed"
       top={0}
       width="100%"
-      bg={isDark ? 'gray.900' : 'white'}
+      bg={colors.navbarBg}
       borderBottom="1px"
-      borderColor={isDark ? 'whiteAlpha.100' : 'gray.200'}
-      boxShadow={isDark ? 'none' : 'sm'}
+      borderColor={colors.navbarBorderColor}
+      boxShadow={colors.navbarBoxShadow}
       backdropFilter={isDark ? 'blur(10px)' : undefined}
       zIndex={1000}
     >
@@ -64,8 +71,8 @@ export const Navbar = () => {
           href="/"
           fontWeight="bold"
           fontSize="xl"
-          color={isDark ? 'white' : 'gray.800'}
-          _hover={{ color: isDark ? 'cyan.400' : 'cyan.600' }}
+          color={colors.navbarLogoColor}
+          _hover={{ color: colors.navbarLogoHoverColor }}
           textDecoration="none"
         >
           {t('app.name')}
@@ -92,8 +99,8 @@ export const Navbar = () => {
           onClick={toggleMobileMenu}
           p={2}
           minW="auto"
-          color={isDark ? 'white' : 'gray.700'}
-          _hover={{ bg: isDark ? 'whiteAlpha.200' : 'gray.100' }}
+          color={colors.navbarMobileMenuButtonColor}
+          _hover={{ bg: colors.navbarMobileMenuButtonHoverBg }}
         >
           {isMobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
         </Button>
@@ -106,10 +113,10 @@ export const Navbar = () => {
             top="16"
             left={0}
             right={0}
-            bg={isDark ? 'gray.900' : 'white'}
+            bg={colors.navbarBg}
             borderBottom="1px"
-            borderColor={isDark ? 'whiteAlpha.100' : 'gray.200'}
-            boxShadow={isDark ? 'none' : 'sm'}
+            borderColor={colors.navbarBorderColor}
+            boxShadow={colors.navbarBoxShadow}
             backdropFilter={isDark ? 'blur(10px)' : undefined}
             p={4}
           >

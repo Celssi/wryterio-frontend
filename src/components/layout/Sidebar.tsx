@@ -64,9 +64,9 @@ export const Sidebar = ({ children, isOpen = true, onClose, ...props }: SidebarP
           borderRadius="md"
           cursor="pointer"
           transition="all 0.2s"
-          bg={isDark ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)'}
+          bg={colors.overlayBg}
           _hover={{
-            bg: isDark ? 'rgba(0,0,0,0.3)' : 'rgba(255,255,255,0.3)',
+            bg: colors.overlayHoverBg,
             transform: 'none',
           }}
           backdropFilter="blur(5px)"
@@ -87,7 +87,7 @@ export const Sidebar = ({ children, isOpen = true, onClose, ...props }: SidebarP
             background: 'transparent',
           },
           '&::-webkit-scrollbar-thumb': {
-            background: isDark ? 'rgba(79, 209, 197, 0.3)' : 'rgba(49, 151, 149, 0.2)',
+            background: colors.scrollbarThumbBg,
             borderRadius: '24px',
           },
         }}

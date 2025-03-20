@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, useColorMode, useThemeValues } from '@/components/ui';
+import { Button, useThemeValues } from '@/components/ui';
 import { PageContainer, Section } from '@/components/ui/base';
 import { useAuth } from '@/contexts/AuthContext';
 import { Box, Container, Field, Flex, Input, Text, VStack } from '@chakra-ui/react';
@@ -17,9 +17,7 @@ export default function RegisterPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { user, register, googleLogin, error, clearError, loading } = useAuth();
   const router = useRouter();
-  const { colorMode } = useColorMode();
   const { colors } = useThemeValues();
-  const isDark = colorMode === 'dark';
   const t = useTranslations('auth.register');
 
   // Redirect if already logged in
@@ -121,13 +119,7 @@ export default function RegisterPage() {
     <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="600px">
       <Section accentColor={colors.accentColor}>
         {errorMessage && (
-          <Box
-            p={3}
-            bg={isDark ? 'rgba(254, 178, 178, 0.2)' : 'red.100'}
-            color={isDark ? 'red.200' : 'red.800'}
-            mb={4}
-            borderRadius="md"
-          >
+          <Box p={3} bg={colors.authErrorBg} color={colors.authErrorColor} mb={4} borderRadius="md">
             {errorMessage}
           </Box>
         )}
@@ -178,7 +170,7 @@ export default function RegisterPage() {
                   bg: colors.textareaHoverBg,
                 }}
               />
-              <Text fontSize="xs" color={isDark ? 'gray.400' : 'gray.600'} mt={1}>
+              <Text fontSize="xs" color={colors.mutedTextColor} mt={1}>
                 {t('passwordRequirements')}
               </Text>
             </Field.Root>
@@ -214,11 +206,11 @@ export default function RegisterPage() {
 
         <Box my={6}>
           <Flex align="center" my={4}>
-            <Box flex="1" h="1px" bg={isDark ? 'rgba(255,255,255,0.2)' : 'gray.200'} />
-            <Text mx={2} fontSize="sm" color={isDark ? 'gray.400' : 'gray.500'}>
+            <Box flex="1" h="1px" bg={colors.authDividerBg} />
+            <Text mx={2} fontSize="sm" color={colors.authDividerColor}>
               {t('orDivider')}
             </Text>
-            <Box flex="1" h="1px" bg={isDark ? 'rgba(255,255,255,0.2)' : 'gray.200'} />
+            <Box flex="1" h="1px" bg={colors.authDividerBg} />
           </Flex>
 
           <Button

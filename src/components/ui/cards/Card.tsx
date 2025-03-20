@@ -15,6 +15,7 @@ export const Card: React.FC<CardProps> = ({ children, variant = 'outlined', ...b
     borderRadius: 'lg',
     overflow: 'hidden',
     transition: 'all 0.2s',
+    bg: colors.contentBgColor,
     ...boxProps,
   };
 

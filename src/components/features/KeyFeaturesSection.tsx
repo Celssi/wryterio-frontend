@@ -44,30 +44,6 @@ export function KeyFeaturesSection() {
 
   return (
     <Box width="100%" position="relative" py={12}>
-      {/* Top and bottom accent lines */}
-      <Box
-        position="absolute"
-        top="0"
-        left="50%"
-        width="200px"
-        height="2px"
-        bg={colors.secondaryAccent}
-        opacity={0.2}
-        transform="translateX(-50%)"
-        zIndex={0}
-      />
-      <Box
-        position="absolute"
-        bottom="0"
-        left="50%"
-        width="200px"
-        height="2px"
-        bg={colors.secondaryAccent}
-        opacity={0.2}
-        transform="translateX(-50%)"
-        zIndex={0}
-      />
-
       <Flex direction="column" align="center" position="relative" zIndex={1}>
         <SectionHeading
           color={colors.secondaryAccent}
@@ -87,18 +63,12 @@ export function KeyFeaturesSection() {
           width="100%"
         >
           {features.map((feature, index) => (
-            <Box
-              key={feature.title}
-              animation={`${fadeIn} 0.8s ease-out forwards`}
-              animationDelay={featureBoxDelay(index)}
-              opacity="0"
-            >
-              <FeatureBox
-                title={feature.title}
-                description={feature.description}
-                iconName={feature.iconName}
-              />
-            </Box>
+            <FeatureBox
+              key={index}
+              title={feature.title}
+              description={feature.description}
+              iconName={feature.iconName}
+            />
           ))}
         </Grid>
       </Flex>

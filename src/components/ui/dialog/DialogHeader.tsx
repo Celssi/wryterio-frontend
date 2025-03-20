@@ -1,4 +1,4 @@
-import { useColorMode } from '@/components';
+import { useThemeValues } from '@/components';
 import { Box, Button, Dialog, Flex } from '@chakra-ui/react';
 import { LucideIcon } from 'lucide-react';
 import { RefObject } from 'react';
@@ -29,15 +29,14 @@ export const DialogHeader = ({
   cancelRef,
   closeButtonLabel = 'Close',
 }: DialogHeaderProps) => {
-  const { colorMode } = useColorMode();
-  const isDark = colorMode === 'dark';
+  const { colors } = useThemeValues();
 
   // Default colors if not provided
-  const defaultBg = isDark ? 'gray.800' : 'gray.50';
-  const defaultColor = isDark ? 'white' : 'gray.800';
+  const defaultBg = colors.dialogHeaderBg;
+  const defaultColor = colors.dialogHeaderTextColor;
 
   // Determine icon background color - derive from header bg if not explicitly provided
-  const defaultIconBg = bg?.includes('red') ? 'red.500' : 'blue.500';
+  const defaultIconBg = bg?.includes('red') ? 'red.500' : colors.dialogHeaderIconBg;
   const finalIconBg = iconBg || defaultIconBg;
 
   return (
@@ -45,7 +44,7 @@ export const DialogHeader = ({
       bg={bg || defaultBg}
       p={4}
       borderBottomWidth="1px"
-      borderBottomColor={isDark ? 'gray.700' : 'gray.200'}
+      borderBottomColor={colors.dialogHeaderBorderColor}
       position="relative"
     >
       <Flex align="center" gap={3}>
@@ -58,7 +57,7 @@ export const DialogHeader = ({
             alignItems="center"
             justifyContent="center"
           >
-            <Icon size={iconSize} color={isDark ? 'white' : 'white'} />
+            <Icon size={iconSize} color="white" />
           </Box>
         )}
         <Dialog.Title fontWeight="bold" fontSize="xl" color={color || defaultColor}>
@@ -71,14 +70,14 @@ export const DialogHeader = ({
           variant="ghost"
           size="sm"
           ref={cancelRef as any}
-          color={isDark ? 'gray.300' : 'gray.600'}
+          color={colors.dialogCloseButtonColor}
           aria-label={closeButtonLabel}
           minW="auto"
           h="auto"
           p={1}
           _hover={{
             bg: 'transparent',
-            color: isDark ? 'white' : 'black',
+            color: colors.dialogCloseButtonHoverColor,
             opacity: 0.8,
           }}
           position="absolute"

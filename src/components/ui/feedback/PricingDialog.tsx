@@ -1,7 +1,7 @@
 'use client';
 
 import { DialogActionButton, DialogHeader, DialogWrapper } from '@/components/ui/dialog';
-import { useColorMode } from '@/components/ui/providers';
+import { useColorMode, useThemeValues } from '@/components/ui/providers';
 import { useAuth } from '@/contexts/AuthContext';
 import { SubscriptionStatus } from '@/models';
 import { subscriptionService, toastService } from '@/services';
@@ -27,6 +27,7 @@ export const PricingDialog = ({
   source = 'limit',
 }: PricingDialogProps) => {
   const { colorMode } = useColorMode();
+  const { colors } = useThemeValues();
   const router = useRouter();
   const { user } = useAuth();
   const [subscription, setSubscription] = useState<{ status: SubscriptionStatus } | null>(null);
@@ -98,9 +99,6 @@ export const PricingDialog = ({
 
   const isSubscribed = subscription?.status === SubscriptionStatus.ACTIVE;
 
-  const headerBg = isDark ? 'blue.900' : 'blue.50';
-  const headerColor = isDark ? 'white' : 'blue.700';
-
   return (
     <DialogWrapper
       isOpen={isOpen}
@@ -114,8 +112,8 @@ export const PricingDialog = ({
       <DialogHeader
         title={title}
         icon={CrownIcon}
-        bg={headerBg}
-        color={headerColor}
+        bg={colors.pricingHeaderBg}
+        color={colors.pricingHeaderColor}
         onClose={onClose}
         cancelRef={cancelRef}
         closeButtonLabel={t('dialog.close')}
@@ -124,7 +122,7 @@ export const PricingDialog = ({
       <Box px={6} py={6}>
         <Dialog.Body p={0} mb={6}>
           <Flex flexDirection="column" gap={5}>
-            <Text fontWeight="medium" fontSize="md" color={isDark ? 'gray.200' : 'gray.700'}>
+            <Text fontWeight="medium" fontSize="md" color={colors.textColor}>
               {message}
             </Text>
 
@@ -135,22 +133,17 @@ export const PricingDialog = ({
                 borderRadius="lg"
                 p={5}
                 flex="1"
-                bg={isDark ? 'gray.800' : 'white'}
+                bg={colors.freePlanBg}
                 boxShadow={isDark ? 'none' : 'sm'}
                 position="relative"
                 overflow="hidden"
               >
-                <Heading as="h3" size="sm" mb={3} color={isDark ? 'gray.100' : 'gray.700'}>
+                <Heading as="h3" size="sm" mb={3} color={colors.freePlanHeadingColor}>
                   {t('plans.free.title')}
                 </Heading>
                 <Text fontSize="2xl" fontWeight="bold" mb={4}>
                   €0
-                  <Text
-                    as="span"
-                    fontSize="sm"
-                    fontWeight="normal"
-                    color={isDark ? 'gray.400' : 'gray.500'}
-                  >
+                  <Text as="span" fontSize="sm" fontWeight="normal" color={colors.mutedTextColor}>
                     {t('plans.perMonth')}
                   </Text>
                 </Text>
@@ -186,17 +179,17 @@ export const PricingDialog = ({
               {/* Premium Plan */}
               <Box
                 borderWidth="2px"
-                borderColor="blue.500"
+                borderColor={colors.premiumPlanBorderColor}
                 borderRadius="lg"
                 p={5}
                 flex="1"
-                bg={isDark ? 'blue.900' : 'blue.50'}
+                bg={colors.premiumPlanBg}
                 boxShadow="0 4px 12px rgba(66, 153, 225, 0.15)"
                 position="relative"
                 overflow="hidden"
               >
                 <Box
-                  bg="blue.500"
+                  bg={colors.premiumPlanTagBg}
                   color="white"
                   px={2}
                   py={0.5}
@@ -209,21 +202,21 @@ export const PricingDialog = ({
                   </Text>
                 </Box>
 
-                <Heading as="h3" size="sm" mb={3} color={isDark ? 'blue.100' : 'blue.700'}>
+                <Heading as="h3" size="sm" mb={3} color={colors.premiumPlanHeadingColor}>
                   {t('plans.premium.title')}
                 </Heading>
-                <Text fontSize="2xl" fontWeight="bold" mb={4} color={isDark ? 'white' : 'blue.700'}>
+                <Text fontSize="2xl" fontWeight="bold" mb={4} color={colors.premiumPlanPriceColor}>
                   €3
                   <Text
                     as="span"
                     fontSize="sm"
                     fontWeight="normal"
-                    color={isDark ? 'blue.200' : 'blue.600'}
+                    color={colors.premiumPlanDisclaimerColor}
                   >
                     {t('plans.perMonth')}
                   </Text>
                 </Text>
-                <Text fontSize="xs" color={isDark ? 'blue.200' : 'blue.600'} mt={-1} mb={2}>
+                <Text fontSize="xs" color={colors.premiumPlanDisclaimerColor} mt={-1} mb={2}>
                   {t('taxDisclaimer')}
                 </Text>
                 <Box>
@@ -251,13 +244,13 @@ export const PricingDialog = ({
               variant="ghost"
               size="sm"
               ref={cancelRef}
-              color={isDark ? 'gray.300' : 'gray.600'}
+              color={colors.mutedTextColor}
               minW="auto"
               h="auto"
               p={1}
               _hover={{
                 bg: 'transparent',
-                color: isDark ? 'white' : 'black',
+                color: colors.textColor,
                 opacity: 0.8,
               }}
               position="absolute"
@@ -277,10 +270,10 @@ export const PricingDialog = ({
               size="lg"
               borderRadius="md"
               fontWeight="medium"
-              borderColor={isDark ? 'gray.600' : 'gray.300'}
-              color={isDark ? 'gray.300' : 'gray.600'}
+              borderColor={colors.borderColor}
+              color={colors.mutedTextColor}
               _hover={{
-                bg: isDark ? 'whiteAlpha.100' : 'gray.50',
+                bg: colors.inactiveItemHoverBg,
                 transform: 'translateY(-2px)',
                 boxShadow: '0 4px 12px rgba(160, 174, 192, 0.2)',
                 borderColor: isDark ? 'gray.500' : 'gray.400',
@@ -302,14 +295,14 @@ export const PricingDialog = ({
               size="lg"
               borderRadius="md"
               fontWeight="bold"
-              bgGradient="linear(to-r, blue.400, blue.500)"
+              bgGradient={colors.upgradeButtonGradient}
               _hover={{
-                bgGradient: 'linear(to-r, blue.500, blue.600)',
+                bgGradient: colors.upgradeButtonHoverGradient,
                 transform: 'translateY(-2px)',
                 boxShadow: '0 4px 12px rgba(66, 153, 225, 0.4)',
               }}
               _active={{
-                bgGradient: 'linear(to-r, blue.600, blue.700)',
+                bgGradient: colors.upgradeButtonActiveGradient,
                 transform: 'translateY(0)',
               }}
               transition="all 0.2s ease-in-out"

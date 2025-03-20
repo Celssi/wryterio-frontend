@@ -1,47 +1,54 @@
+import { useThemeValues } from '@/components';
 import { AlertType } from '@/models';
 import { Flex, Icon } from '@chakra-ui/react';
 import { AlertCircle, AlertTriangle, CheckCircle, Info } from 'lucide-react';
 import React from 'react';
 
-// Color schemes for different alert types
-export const alertStyles: Record<
-  AlertType,
-  {
-    bg: string;
-    borderColor: string;
-    icon: typeof AlertCircle;
-    iconColor: string;
-    iconBg: string;
-  }
-> = {
-  success: {
-    bg: 'rgba(47, 133, 90, 0.8)',
-    borderColor: 'green.500',
-    icon: CheckCircle,
-    iconColor: 'green.500',
-    iconBg: 'rgba(47, 133, 90, 0.2)',
-  },
-  error: {
-    bg: 'rgba(229, 62, 62, 0.8)',
-    borderColor: 'red.500',
-    icon: AlertCircle,
-    iconColor: 'red.500',
-    iconBg: 'rgba(229, 62, 62, 0.2)',
-  },
-  warning: {
-    bg: 'rgba(221, 107, 32, 0.8)',
-    borderColor: 'orange.500',
-    icon: AlertTriangle,
-    iconColor: 'orange.500',
-    iconBg: 'rgba(221, 107, 32, 0.2)',
-  },
-  info: {
-    bg: 'rgba(49, 130, 206, 0.8)',
-    borderColor: 'blue.500',
-    icon: Info,
-    iconColor: 'blue.500',
-    iconBg: 'rgba(49, 130, 206, 0.2)',
-  },
+// Color schemes for different alert types based on theme colors
+export const useAlertStyles = () => {
+  const { colors } = useThemeValues();
+
+  const styles: Record<
+    AlertType,
+    {
+      bg: string;
+      borderColor: string;
+      icon: typeof AlertCircle;
+      iconColor: string;
+      iconBg: string;
+    }
+  > = {
+    success: {
+      bg: colors.alertSuccessBg,
+      borderColor: colors.alertSuccessBorderColor,
+      icon: CheckCircle,
+      iconColor: colors.alertSuccessIconColor,
+      iconBg: colors.alertSuccessIconBg,
+    },
+    error: {
+      bg: colors.alertErrorBg,
+      borderColor: colors.alertErrorBorderColor,
+      icon: AlertCircle,
+      iconColor: colors.alertErrorIconColor,
+      iconBg: colors.alertErrorIconBg,
+    },
+    warning: {
+      bg: colors.alertWarningBg,
+      borderColor: colors.alertWarningBorderColor,
+      icon: AlertTriangle,
+      iconColor: colors.alertWarningIconColor,
+      iconBg: colors.alertWarningIconBg,
+    },
+    info: {
+      bg: colors.alertInfoBg,
+      borderColor: colors.alertInfoBorderColor,
+      icon: Info,
+      iconColor: colors.alertInfoIconColor,
+      iconBg: colors.alertInfoIconBg,
+    },
+  };
+
+  return styles;
 };
 
 interface AlertIconProps {
@@ -50,7 +57,8 @@ interface AlertIconProps {
 }
 
 export const AlertIcon: React.FC<AlertIconProps> = ({ type, size = 'md' }) => {
-  const style = alertStyles[type];
+  const styles = useAlertStyles();
+  const style = styles[type];
 
   // Size configurations
   const sizeConfig = {

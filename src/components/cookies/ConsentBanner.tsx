@@ -1,6 +1,6 @@
 'use client';
 
-import { useColorMode } from '@/components/ui/providers';
+import { useThemeValues } from '@/components/ui/providers';
 import { useLocalization } from '@/hooks';
 import { Box, Button, Container, Flex, Text } from '@chakra-ui/react';
 import Link from 'next/link';
@@ -16,7 +16,7 @@ interface ConsentBannerProps {
  * The UI component for the cookie consent banner
  */
 export function ConsentBanner({ onAccept, onReject, onPolicyLinkClick }: ConsentBannerProps) {
-  const { colorMode } = useColorMode();
+  const { colors } = useThemeValues();
   const { t } = useLocalization();
 
   return (
@@ -26,9 +26,9 @@ export function ConsentBanner({ onAccept, onReject, onPolicyLinkClick }: Consent
       left={0}
       right={0}
       zIndex={999}
-      bg={colorMode === 'light' ? 'white' : 'gray.800'}
+      bg={colors.cookieBannerBg}
       borderTop="1px solid"
-      borderColor={colorMode === 'light' ? 'gray.200' : 'gray.700'}
+      borderColor={colors.cookieBannerBorderColor}
       boxShadow="lg"
       py={4}
     >
@@ -44,7 +44,7 @@ export function ConsentBanner({ onAccept, onReject, onPolicyLinkClick }: Consent
             <Link href="/privacy-policy" onClick={onPolicyLinkClick}>
               <Text
                 as="span"
-                color={colorMode === 'light' ? 'blue.600' : 'blue.300'}
+                color={colors.cookieBannerLinkColor}
                 fontWeight="medium"
                 textDecoration="underline"
               >
@@ -55,7 +55,7 @@ export function ConsentBanner({ onAccept, onReject, onPolicyLinkClick }: Consent
             <Link href="/cookie-policy" onClick={onPolicyLinkClick}>
               <Text
                 as="span"
-                color={colorMode === 'light' ? 'blue.600' : 'blue.300'}
+                color={colors.cookieBannerLinkColor}
                 fontWeight="medium"
                 textDecoration="underline"
               >
@@ -71,11 +71,11 @@ export function ConsentBanner({ onAccept, onReject, onPolicyLinkClick }: Consent
               onClick={onReject}
               borderRadius="md"
               fontWeight="medium"
-              borderColor={colorMode === 'light' ? 'gray.300' : 'gray.600'}
-              color={colorMode === 'light' ? 'gray.700' : 'gray.300'}
+              borderColor={colors.cookieBannerRejectButtonBorderColor}
+              color={colors.cookieBannerRejectButtonColor}
               _hover={{
-                bg: colorMode === 'light' ? 'gray.100' : 'gray.700',
-                borderColor: colorMode === 'light' ? 'gray.400' : 'gray.500',
+                bg: colors.cookieBannerRejectButtonHoverBg,
+                borderColor: colors.cookieBannerRejectButtonHoverBorderColor,
               }}
               transition="all 0.2s"
               px={5}

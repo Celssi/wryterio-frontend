@@ -68,27 +68,23 @@ export const DangerModeModal = observer(
                 }}
               >
                 <Box
-                  bg={isDark ? 'red.900' : 'red.50'}
+                  bg={colors.dangerBg}
                   p={4}
                   borderBottomWidth="1px"
-                  borderBottomColor={isDark ? 'red.800' : 'red.100'}
+                  borderBottomColor={colors.dangerBorderColor}
                 >
                   <Flex align="center" gap={3}>
                     <Box
-                      bg={isDark ? 'red.500' : 'red.500'}
+                      bg={colors.dangerIconBg}
                       p={2}
                       borderRadius="full"
                       display="flex"
                       alignItems="center"
                       justifyContent="center"
                     >
-                      <AlertTriangle size={18} color={isDark ? 'white' : 'white'} />
+                      <AlertTriangle size={18} color={colors.dangerIconColor} />
                     </Box>
-                    <Dialog.Title
-                      fontWeight="bold"
-                      fontSize="xl"
-                      color={isDark ? 'white' : 'red.700'}
-                    >
+                    <Dialog.Title fontWeight="bold" fontSize="xl" color={colors.dangerHeadingColor}>
                       {t('editor.dangerMode.title')}
                     </Dialog.Title>
                   </Flex>
@@ -118,7 +114,7 @@ export const DangerModeModal = observer(
                               marginRight: '10px',
                               width: '16px',
                               height: '16px',
-                              accentColor: '#E53E3E',
+                              accentColor: colors.dangerHighlightBorderColor,
                             }}
                           />
                           <label
@@ -140,7 +136,9 @@ export const DangerModeModal = observer(
                               marginRight: '10px',
                               width: '16px',
                               height: '16px',
-                              accentColor: '#E53E3E',
+                              accentColor: isDark
+                                ? colors.dangerHighlightBorderColor
+                                : colors.dangerHighlightBorderColor,
                             }}
                           />
                           <label
@@ -168,31 +166,30 @@ export const DangerModeModal = observer(
                         size="sm"
                         borderColor={colors.borderColor}
                         p={2}
-                        _focus={{ borderColor: 'red.500', boxShadow: '0 0 0 1px #E53E3E' }}
+                        _focus={{
+                          borderColor: colors.dangerHighlightBorderColor,
+                          boxShadow: `0 0 0 1px ${colors.dangerHighlightBorderColor}`,
+                        }}
                       />
                     </Box>
 
                     <Box
                       p={3}
-                      bg={isDark ? 'rgba(229, 62, 62, 0.15)' : 'red.50'}
+                      bg={colors.dangerHighlightBg}
                       borderRadius="md"
                       borderLeft="4px solid"
-                      borderColor="red.500"
+                      borderColor={colors.dangerHighlightBorderColor}
                       mb={4}
                     >
                       <Flex align="center" mb={2} gap={2}>
-                        <Skull color={isDark ? '#F56565' : '#E53E3E'} size={16} />
-                        <Text
-                          fontWeight="bold"
-                          fontSize="sm"
-                          color={isDark ? 'red.300' : 'red.600'}
-                        >
+                        <Skull color={colors.dangerTextColor} size={16} />
+                        <Text fontWeight="bold" fontSize="sm" color={colors.dangerTextColor}>
                           {t('editor.dangerMode.extremeMode')}
                         </Text>
                       </Flex>
 
                       <Flex justify="space-between" align="center">
-                        <Text color={isDark ? 'red.300' : 'red.600'} fontSize="xs">
+                        <Text color={colors.dangerTextColor} fontSize="xs">
                           {extremeMode
                             ? t('editor.dangerMode.extremeModeWarning')
                             : t('editor.dangerMode.description')}
@@ -214,7 +211,9 @@ export const DangerModeModal = observer(
                               height: '20px',
                               position: 'relative',
                               borderRadius: '20px',
-                              background: extremeMode ? '#E53E3E' : '#4A5568',
+                              background: extremeMode
+                                ? colors.dangerHighlightBorderColor
+                                : colors.dangerToggleBg,
                               cursor: 'pointer',
                               transition: 'background-color 0.3s',
                               marginLeft: '8px',
@@ -245,14 +244,14 @@ export const DangerModeModal = observer(
                         variant="ghost"
                         size="sm"
                         ref={cancelRef}
-                        color={colorMode === 'dark' ? 'gray.300' : 'gray.600'}
+                        color={colors.mutedTextColor}
                         aria-label={t('editor.dialogs.cancel')}
                         minW="auto"
                         h="auto"
                         p={1}
                         _hover={{
                           bg: 'transparent',
-                          color: colorMode === 'dark' ? 'white' : 'black',
+                          color: colors.textColor,
                           opacity: 0.8,
                         }}
                         position="absolute"
@@ -269,25 +268,21 @@ export const DangerModeModal = observer(
                       size="md"
                       onClick={handleStartDangerMode}
                       _hover={{
-                        bg: colorMode === 'dark' ? 'red.500' : 'red.400',
+                        bg: colors.dangerButtonHoverBg,
                       }}
                       _active={{
-                        bg: colorMode === 'dark' ? 'red.600' : 'red.500',
+                        bg: colors.dangerButtonActiveBg,
                       }}
                       fontWeight="medium"
                       transition="all 0.2s"
                       px={5}
                       py={2.5}
                       borderRadius="md"
-                      boxShadow={
-                        colorMode === 'dark'
-                          ? '0 2px 10px rgba(254, 178, 178, 0.15)'
-                          : '0 2px 10px rgba(254, 178, 178, 0.2)'
-                      }
-                      bg={colorMode === 'dark' ? 'red.600' : 'red.500'}
+                      boxShadow={colors.dangerButtonShadow}
+                      bg={colors.dangerButtonBg}
                       border="none"
                     >
-                      <Text as="span" color="white">
+                      <Text as="span" color={colors.dangerIconColor}>
                         {t('editor.dangerMode.startButton')}
                       </Text>
                     </Button>

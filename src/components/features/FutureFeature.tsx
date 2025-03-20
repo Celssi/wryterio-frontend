@@ -47,7 +47,7 @@ export function FutureFeature({ children, icon }: FutureFeatureProps) {
     <Flex alignItems="center" gap={2} mb={3} color={colors.textColor}>
       <Box
         borderRadius="full"
-        bg={`rgba(79, 209, 197, 0.1)`}
+        bg={colors.featureIconBg}
         p={2}
         display="flex"
         alignItems="center"

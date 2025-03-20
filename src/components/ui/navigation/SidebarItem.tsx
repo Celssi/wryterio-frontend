@@ -1,6 +1,6 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components/ui';
+import { useThemeValues } from '@/components/ui';
 import { Box, Button, ButtonProps, Flex, FlexProps, IconButton, Text } from '@chakra-ui/react';
 import { ChevronDown, ChevronRight, Trash2 } from 'lucide-react';
 import { ReactNode, useState } from 'react';
@@ -31,9 +31,7 @@ export const SidebarItem = ({
   childItems,
   ...props
 }: SidebarItemProps) => {
-  const { colorMode } = useColorMode();
   const { colors } = useThemeValues();
-  const isDark = colorMode === 'dark';
   const [isHovered, setIsHovered] = useState(false);
 
   const handleMouseEnter = () => setIsHovered(true);
@@ -54,16 +52,10 @@ export const SidebarItem = ({
     position: 'relative',
     cursor: 'pointer',
     transition: 'all 0.2s',
-    bg: isActive ? (isDark ? 'rgba(20, 120, 130, 0.3)' : 'rgba(49, 151, 149, 0.1)') : 'transparent',
-    color: isActive ? colors.accentColor : colors.textColor,
+    bg: isActive ? colors.sidebarItemActiveBg : 'transparent',
+    color: isActive ? colors.sidebarItemActiveColor : colors.textColor,
     _hover: {
-      bg: isDark
-        ? isActive
-          ? 'rgba(20, 120, 130, 0.4)'
-          : 'rgba(45, 55, 72, 0.4)'
-        : isActive
-          ? 'rgba(49, 151, 149, 0.2)'
-          : 'rgba(237, 242, 247, 0.8)',
+      bg: isActive ? colors.sidebarItemActiveHoverBg : colors.sidebarItemInactiveHoverBg,
       transform: 'none', // Prevent any transform on hover
     },
     _before: {
@@ -75,7 +67,7 @@ export const SidebarItem = ({
       width: '3px',
       borderRadius: '0 4px 4px 0',
       bg: colors.accentColor,
-      boxShadow: `0 0 8px ${isDark ? 'rgba(79, 209, 197, 0.5)' : 'rgba(49, 151, 149, 0.3)'}`,
+      boxShadow: colors.sidebarItemActiveIndicatorShadow,
     },
   };
 
@@ -129,7 +121,7 @@ export const SidebarItem = ({
                 onToggleExpand();
               }}
               color={colors.mutedTextColor}
-              _hover={{ bg: isDark ? 'whiteAlpha.200' : 'blackAlpha.100' }}
+              _hover={{ bg: colors.expandButtonHoverBg }}
             >
               {isExpanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
             </IconButton>
@@ -148,11 +140,11 @@ export const SidebarItem = ({
                 e.stopPropagation();
                 onDelete();
               }}
-              color="red.400"
+              color={colors.deleteButtonColor}
               opacity={isHovered ? 0.8 : 0}
               transition="opacity 0.2s"
               _hover={{
-                bg: isDark ? 'rgba(254, 178, 178, 0.15)' : 'rgba(254, 178, 178, 0.25)',
+                bg: colors.deleteButtonHoverBg,
                 opacity: 1,
               }}
             >
@@ -177,7 +169,7 @@ export const SidebarItem = ({
             top: 0,
             bottom: 0,
             width: '1px',
-            bg: isDark ? 'rgba(79, 209, 197, 0.2)' : 'rgba(49, 151, 149, 0.15)',
+            bg: colors.sidebarItemExpandedLineBg,
           }}
         >
           {childItems}
