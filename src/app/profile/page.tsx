@@ -364,7 +364,7 @@ export default function ProfilePage() {
 
   return (
     <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="800px">
-      <VStack width="100%" align="stretch">
+      <VStack gap={8} width="100%" align="stretch">
         <Section>
           <VStack gap={4} align="stretch">
             <Heading size="md" color={colors.headingColor} mb={2}>
