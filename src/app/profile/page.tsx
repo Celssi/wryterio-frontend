@@ -343,7 +343,7 @@ export default function ProfilePage() {
   if (loading) {
     // Initial loading state
     return (
-      <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="container.md">
+      <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="800px">
         <Box textAlign="center" py={10}>
           <Text fontSize="xl" color={colors.textColor}>
             {t('loading')}
@@ -359,7 +359,7 @@ export default function ProfilePage() {
   }
 
   return (
-    <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="container.md">
+    <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="800px">
       {loading ? (
         <Box textAlign="center" py={10}>
           <Text fontSize="xl" color={colors.textColor}>
