@@ -355,6 +355,7 @@
       "orDivider": "OR",
       "googleButton": "Continue with Google",
       "googleConnectingButton": "Connecting...",
+      "hasAccountText": "Already have an account?",
       "haveAccountText": "Already have an account?",
       "loginLink": "Login",
       "loading": "Loading...",

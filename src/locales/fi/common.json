@@ -359,6 +359,7 @@
       "orDivider": "TAI",
       "googleButton": "Jatka Googlella",
       "googleConnectingButton": "Yhdistetään...",
+      "hasAccountText": "Onko sinulla jo tili?",
       "haveAccountText": "Onko sinulla jo tili?",
       "loginLink": "Kirjaudu",
       "loading": "Ladataan...",
