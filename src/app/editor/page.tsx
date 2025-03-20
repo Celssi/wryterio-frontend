@@ -80,7 +80,27 @@ const EditorPage = observer(() => {
 
   // Toggle book expansion
   const toggleBookExpand = (bookId: string) => {
-    uiStateStore.setBookExpanded(bookId, !uiStateStore.isBookExpanded(bookId));
+    // Close all other books when expanding a book
+    if (!uiStateStore.isBookExpanded(bookId)) {
+      // Create new object with all books collapsed
+      const updatedExpandedState: Record<string, boolean> = {};
+      
+      // Set all books to collapsed
+      books.forEach(book => {
+        updatedExpandedState[book.id] = false;
+      });
+      
+      // Set the clicked book to expanded
+      updatedExpandedState[bookId] = true;
+      
+      // Update all book states at once
+      Object.entries(updatedExpandedState).forEach(([id, isExpanded]) => {
+        uiStateStore.setBookExpanded(id, isExpanded);
+      });
+    } else {
+      // If the book is already expanded, just collapse it
+      uiStateStore.setBookExpanded(bookId, false);
+    }
   };
 
   return (
@@ -130,7 +150,19 @@ const EditorPage = observer(() => {
               expandedBookIds={expandedBookIds}
               onToggleExpand={toggleBookExpand}
               onDeleteBook={book => dialogService.openDialog('deleteBook', book)}
-              onSwitchBook={bookId => bookOperationsService.selectBook(bookId)}
+              onSwitchBook={async bookId => {
+                await bookOperationsService.selectBook(bookId);
+                
+                // When switching books, expand only the selected book and collapse others
+                const updatedExpandedState: Record<string, boolean> = {};
+                books.forEach(book => {
+                  updatedExpandedState[book.id] = book.id === bookId;
+                });
+                
+                Object.entries(updatedExpandedState).forEach(([id, isExpanded]) => {
+                  uiStateStore.setBookExpanded(id, isExpanded);
+                });
+              }}
               onSwitchChapter={async chapterId => {
                 await bookStateStore.selectChapter(chapterId);
                 editorStateStore.closeSidebarOnMobile();

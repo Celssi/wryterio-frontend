@@ -4,21 +4,12 @@ import { FeatureBox } from '@/components/features/FeatureBox';
 import { SectionHeading, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { Box, Flex, Grid, useBreakpointValue } from '@chakra-ui/react';
-import { keyframes } from '@emotion/react';
 import React from 'react';
 
 export function KeyFeaturesSection() {
   const columnCount = useBreakpointValue({ base: 1, md: 1, lg: 3 });
   const { colors } = useThemeValues();
   const { t } = useLocalization();
-
-  // Define animations
-  const fadeIn = keyframes`
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  `;
-
-  const featureBoxDelay = (index: number) => `${0.2 + index * 0.15}s`;
 
   // Feature data with translations
   const features = [

@@ -253,7 +253,6 @@ export const EditorTabs = observer(
                   <IconButton
                     icon={Settings}
                     aria-label="Settings"
-                    background="transparent"
                     onClick={editorStateStore.toggleSettingsBar}
                     size="sm"
                     css={{
@@ -269,7 +268,6 @@ export const EditorTabs = observer(
                     <IconButton
                       icon={isFullscreen ? Minimize2 : Maximize2}
                       onClick={onFullscreenToggle}
-                      background="transparent"
                       size={isFullscreen ? 'lg' : 'sm'}
                       position={isFullscreen ? 'absolute' : undefined}
                       top={isFullscreen ? '-10' : undefined}
