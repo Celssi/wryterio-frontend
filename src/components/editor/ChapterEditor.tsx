@@ -87,7 +87,7 @@ export const ChapterEditor = observer(
           position="relative"
           display="flex"
           flexDirection="column"
-          pt={isFullscreen ? { base: 8, md: 20 } : 8}
+          pt={isFullscreen ? { base: 4, md: 20 } : { base: 4, md: 4 }}
           pb={10}
           px={4}
         >

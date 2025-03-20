@@ -81,11 +81,8 @@ export const BookHeader = ({
             <WordCountDisplay
               currentWordCount={countBookWords(book.chapters)}
               targetWordCount={book.targetWordCount}
-              ml="auto"
-              mr={4}
+              mx={2}
               display={{ base: 'none', md: 'flex' }}
-              minW="150px"
-              pl={4}
             />
           )}
         </Flex>
