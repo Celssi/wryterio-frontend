@@ -83,7 +83,6 @@ export interface ThemeColors {
   // Editor elements
   wordCountBg: string;
   editorContainerBg: string;
-  editorTopGradient: string;
 
   // Tab elements
   activeTabColor: string;

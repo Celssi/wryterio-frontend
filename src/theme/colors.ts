@@ -96,8 +96,6 @@ export const darkColors: ThemeColors = {
   // Editor elements
   wordCountBg: 'rgba(0, 0, 0, 0.1)',
   editorContainerBg: 'rgba(15, 23, 30, 0.7)',
-  editorTopGradient:
-    'linear(to-r, rgba(45, 55, 72, 0.3), rgba(45, 55, 72, 0.2), rgba(45, 55, 72, 0.3))',
 
   // Tab elements
   activeTabColor: 'teal.200',
@@ -357,8 +355,6 @@ export const lightColors: ThemeColors = {
   // Editor elements
   wordCountBg: 'rgba(0, 0, 0, 0.1)',
   editorContainerBg: 'rgba(255, 255, 255, 0.9)',
-  editorTopGradient:
-    'linear(to-r, rgba(226, 232, 240, 0.5), rgba(203, 213, 224, 0.3), rgba(226, 232, 240, 0.5))',
 
   // Tab elements
   activeTabColor: 'teal.600',

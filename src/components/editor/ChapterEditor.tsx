@@ -115,15 +115,6 @@ export const ChapterEditor = observer(
                   }`
                 : undefined
             }
-            _before={{
-              content: '""',
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              height: '8px',
-              bgGradient: colors.editorTopGradient,
-            }}
           >
             <TiptapEditor
               content={content}
