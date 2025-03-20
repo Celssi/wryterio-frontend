@@ -29,7 +29,6 @@ export function Provider({ children }: WithChildren) {
       attribute="class"
       defaultTheme="system"
       enableSystem
-      disableTransitionOnChange
       storageKey="theme"
     >
       <ChakraProvider value={defaultSystem}>
