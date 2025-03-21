@@ -4,6 +4,7 @@ import { useLocalization } from '@/hooks';
 import { useToast } from '@/hooks/useToast';
 import { useBookStateStore, useChapterOperationsStore, useEditorStateStore } from '@/stores';
 import { countWords } from '@/utils/wordCountUtils';
+import { playSound, stopSound } from '@/utils/soundUtils';
 import { keyframes } from '@emotion/react';
 import { useEffect, useRef, useState } from 'react';
 
@@ -30,6 +31,7 @@ export const useDangerMode = (currentChapterId?: string) => {
   const deleteTimerRef = useRef<NodeJS.Timeout | null>(null);
   const goalCheckerRef = useRef<NodeJS.Timeout | null>(null);
   const countdownIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const lastSoundPlayedRef = useRef<number>(0);
 
   // Define animations for danger mode
   const pulseAnimation = keyframes`
@@ -49,6 +51,16 @@ export const useDangerMode = (currentChapterId?: string) => {
     50% { background-color: rgba(229, 62, 62, 0.2); }
     100% { background-color: rgba(229, 62, 62, 0); }
   `;
+
+  // Function to handle danger sound with rate limiting
+  const playDangerSound = async () => {
+    const now = Date.now();
+    // Only play sound if at least 2 seconds have passed since last play
+    if (now - lastSoundPlayedRef.current >= 2000) {
+      await playSound('danger', true).catch(console.error); // Set loop to true
+      lastSoundPlayedRef.current = now;
+    }
+  };
 
   // Update countdown timer when in extreme danger mode and idle
   useEffect(() => {
@@ -116,25 +128,68 @@ export const useDangerMode = (currentChapterId?: string) => {
 
   // Handle typing in danger mode
   const handleDangerModeTyping = () => {
-    if (isDangerMode) {
-      editorStateStore.updateDangerLastTypingTime();
+    if (!isDangerMode) return;
 
-      // Reset timers
-      if (idleTimerRef.current) {
-        clearTimeout(idleTimerRef.current);
-      }
-      if (deleteTimerRef.current) {
-        clearTimeout(deleteTimerRef.current);
-        deleteTimerRef.current = null;
-      }
-
-      // Set new idle timer
-      idleTimerRef.current = setTimeout(() => {
-        if (isDangerMode) {
-          editorStateStore.setDangerIdleState(true);
-        }
-      }, 10000); // 10 seconds of inactivity
+    // Reset idle state if it was set
+    if (dangerIsIdle) {
+      editorStateStore.setDangerIdleState(false);
+      // Stop the danger sound immediately when typing resumes
+      stopSound('danger');
     }
+
+    // Update last typing time
+    editorStateStore.updateDangerLastTypingTime();
+
+    // Clear any existing timers
+    if (idleTimerRef.current) {
+      clearTimeout(idleTimerRef.current);
+    }
+    if (deleteTimerRef.current) {
+      clearTimeout(deleteTimerRef.current);
+    }
+    if (countdownIntervalRef.current) {
+      clearInterval(countdownIntervalRef.current);
+    }
+
+    // Set new idle timer
+    idleTimerRef.current = setTimeout(async () => {
+      editorStateStore.setDangerIdleState(true);
+      await playDangerSound(); // Play looping sound when entering idle state
+
+      if (dangerExtremeMode) {
+        // Start countdown for extreme mode
+        setExtremeModeTimeRemaining(20);
+        let timeLeft = 20;
+
+        countdownIntervalRef.current = setInterval(async () => {
+          timeLeft--;
+          setExtremeModeTimeRemaining(timeLeft);
+          
+          if (timeLeft <= 5) {
+            await playDangerSound(); // Play looping sound during last 5 seconds
+          }
+
+          if (timeLeft <= 0) {
+            if (countdownIntervalRef.current) {
+              clearInterval(countdownIntervalRef.current);
+            }
+          }
+        }, 1000);
+
+        // Set delete timer for extreme mode
+        deleteTimerRef.current = setTimeout(async () => {
+          if (currentChapterId) {
+            stopSound('danger'); // Stop the danger sound when chapter is deleted
+            await chapterOperationsStore.deleteChapter(currentChapterId);
+            toast.error(
+              t('editor.dangerMode.deletedTitle'),
+              t('editor.dangerMode.deletedMessage')
+            );
+            editorStateStore.toggleDangerMode();
+          }
+        }, 20000);
+      }
+    }, 10000);
   };
 
   // Check if goal has been reached in danger mode
@@ -200,9 +255,32 @@ export const useDangerMode = (currentChapterId?: string) => {
     dangerGoalValue,
   ]);
 
-  // Clean up timers on unmount
+  // Make sure to stop the danger sound and clean up timers when danger mode is turned off
+  useEffect(() => {
+    if (!isDangerMode) {
+      stopSound('danger');
+      // Clean up all timers when danger mode is turned off
+      if (idleTimerRef.current) {
+        clearTimeout(idleTimerRef.current);
+        idleTimerRef.current = null;
+      }
+      if (deleteTimerRef.current) {
+        clearTimeout(deleteTimerRef.current);
+        deleteTimerRef.current = null;
+      }
+      if (countdownIntervalRef.current) {
+        clearInterval(countdownIntervalRef.current);
+        countdownIntervalRef.current = null;
+      }
+      // Reset idle state
+      editorStateStore.setDangerIdleState(false);
+    }
+  }, [isDangerMode, editorStateStore]);
+
+  // Clean up timers and sounds on unmount
   useEffect(() => {
     return () => {
+      stopSound('danger');
       if (idleTimerRef.current) {
         clearTimeout(idleTimerRef.current);
       }

@@ -3,6 +3,7 @@
 import { useLocalization } from '@/hooks';
 import { useToast } from '@/hooks/useToast';
 import { useEditorStateStore } from '@/stores';
+import { playSound } from '@/utils/soundUtils';
 import { useEffect, useRef } from 'react';
 
 export const usePomodoro = () => {
@@ -45,6 +46,9 @@ export const usePomodoro = () => {
           // Handle phase transition
           const currentPhase = pomodoroPhase;
           editorStateStore.advancePomodoroPhase();
+          
+          // Play sound effect for phase change
+          playSound('pomodoro').catch(console.error);
 
           // Show notification based on completed phase
           if (currentPhase === 'work') {
