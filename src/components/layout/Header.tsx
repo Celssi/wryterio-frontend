@@ -17,7 +17,7 @@ export const Header = ({
   layout = 'split',
   title,
   subtitle,
-  titleLink = '/',
+  titleLink = '/home',
   ...props
 }: HeaderProps) => {
   const { t } = useLocalization();

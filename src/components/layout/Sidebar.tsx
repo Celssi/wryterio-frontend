@@ -30,26 +30,6 @@ export const Sidebar = ({ children, isOpen = true, onClose, ...props }: SidebarP
       backgroundImage={elementStyles.sidebarGradient}
       transition="all 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
       overflow="hidden"
-      _before={{
-        content: '""',
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        right: 0,
-        height: '1px',
-        bgGradient: 'linear(to-r, transparent, teal.400, transparent)',
-        opacity: isDark ? 0.4 : 0.2,
-      }}
-      _after={{
-        content: '""',
-        position: 'absolute',
-        top: 0,
-        right: 0,
-        bottom: 0,
-        width: '1px',
-        bgGradient: 'linear(to-b, transparent, teal.500, transparent)',
-        opacity: isDark ? 0.3 : 0.15,
-      }}
       {...props}
     >
       {onClose && (

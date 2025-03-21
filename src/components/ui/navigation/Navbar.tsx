@@ -30,7 +30,7 @@ export const Navbar = () => {
   }
 
   const navItems = [
-    { href: '/', label: t('nav.home') },
+    { href: '/home', label: t('nav.home') },
     { href: '/guide', label: t('nav.guide') },
     { href: '/about', label: t('nav.about') },
     { href: '/blog', label: t('nav.blog') },
@@ -68,7 +68,7 @@ export const Navbar = () => {
       >
         <ChakraLink
           as={Link}
-          href="/"
+          href="/home"
           fontWeight="bold"
           fontSize="xl"
           color={colors.navbarLogoColor}

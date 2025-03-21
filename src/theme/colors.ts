@@ -5,7 +5,8 @@
  * Any color changes should be made here to ensure consistency across all pages.
  */
 import { ThemeAnimations, ThemeColors, ThemeConfig, ThemeElementStyles } from '@/models';
-import { tokens, palette, alphaColors, gradients, elementStyles } from './tokens';
+
+import { alphaColors, elementStyles, gradients, tokens } from './tokens';
 
 // Animation definitions (shared between themes)
 export const animations: ThemeAnimations = {
@@ -246,7 +247,8 @@ export const darkColors: ThemeColors = {
   cookieBannerRejectButtonBorderColor: tokens.dark.component.cookieBanner.rejectButton.borderColor,
   cookieBannerRejectButtonColor: tokens.dark.component.cookieBanner.rejectButton.color,
   cookieBannerRejectButtonHoverBg: tokens.dark.component.cookieBanner.rejectButton.hoverBg,
-  cookieBannerRejectButtonHoverBorderColor: tokens.dark.component.cookieBanner.rejectButton.hoverBorderColor,
+  cookieBannerRejectButtonHoverBorderColor:
+    tokens.dark.component.cookieBanner.rejectButton.hoverBorderColor,
 
   // Navbar
   navbarBg: tokens.dark.component.navbar.bg,
@@ -503,7 +505,8 @@ export const lightColors: ThemeColors = {
   cookieBannerRejectButtonBorderColor: tokens.light.component.cookieBanner.rejectButton.borderColor,
   cookieBannerRejectButtonColor: tokens.light.component.cookieBanner.rejectButton.color,
   cookieBannerRejectButtonHoverBg: tokens.light.component.cookieBanner.rejectButton.hoverBg,
-  cookieBannerRejectButtonHoverBorderColor: tokens.light.component.cookieBanner.rejectButton.hoverBorderColor,
+  cookieBannerRejectButtonHoverBorderColor:
+    tokens.light.component.cookieBanner.rejectButton.hoverBorderColor,
 
   // Navbar
   navbarBg: tokens.light.component.navbar.bg,

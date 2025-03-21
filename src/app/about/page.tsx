@@ -17,7 +17,7 @@ export default function AboutPage() {
     <PageContainer
       title={t('about.title')}
       subtitle={t('about.subtitle')}
-      titleLink="/"
+      titleLink="/home"
       maxWidth="960px"
     >
       <Section accentColor={colors.accentColor}>
@@ -79,7 +79,7 @@ export default function AboutPage() {
           </Button>
         </Link>
 
-        <Link href="/" passHref>
+        <Link href="/home" passHref>
           <Button variant="secondary" size="lg" w="100%">
             {t('about.backToHome')}
           </Button>

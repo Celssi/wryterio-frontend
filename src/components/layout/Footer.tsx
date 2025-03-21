@@ -39,7 +39,7 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
         >
           {/* Logo and app name */}
           <Box textAlign="center" mb={{ base: 2, md: 4 }}>
-            <NavLink href="/" variant="secondary" fontSize="md" textTransform="none">
+            <NavLink href="/home" variant="secondary" fontSize="md" textTransform="none">
               <Heading
                 size="md"
                 fontWeight="bold"
@@ -85,7 +85,7 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
                 {t('nav.main')}
               </Heading>
               <VStack align="center" gap={3} mt={4} width="100%">
-                <NavLink href="/" variant="secondary" fontSize="sm" textTransform="none">
+                <NavLink href="/home" variant="secondary" fontSize="sm" textTransform="none">
                   {t('nav.home')}
                 </NavLink>
                 <NavLink href="/editor" variant="secondary" fontSize="sm" textTransform="none">

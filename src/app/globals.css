@@ -88,13 +88,6 @@ a {
   opacity: 1;
   transition: opacity 200ms ease-in-out;
 }
-.page-transition-exit {
-  opacity: 1;
-}
-.page-transition-exit-active {
-  opacity: 0;
-  transition: opacity 200ms ease-in-out;
-}
 
 /* Text selection styling */
 ::selection {
