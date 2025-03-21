@@ -5,21 +5,31 @@ import { useToast } from '@/hooks/useToast';
 import { useBookStateStore, useChapterOperationsStore, useEditorStateStore } from '@/stores';
 import { countWords } from '@/utils/wordCountUtils';
 import { keyframes } from '@emotion/react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export const useDangerMode = (currentChapterId?: string) => {
   const toast = useToast();
   const bookStateStore = useBookStateStore();
   const chapterOperationsStore = useChapterOperationsStore();
   const editorStateStore = useEditorStateStore();
-  const { isDangerMode, dangerIsIdle, dangerExtremeMode, dangerGoalType, dangerGoalValue } =
-    editorStateStore;
+  const {
+    isDangerMode,
+    dangerIsIdle,
+    dangerExtremeMode,
+    dangerGoalType,
+    dangerGoalValue,
+    dangerLastTypingTime,
+  } = editorStateStore;
   const { t } = useLocalization();
+
+  // State for tracking the countdown
+  const [extremeModeTimeRemaining, setExtremeModeTimeRemaining] = useState<number>(20);
 
   // For tracking idle time in danger mode
   const idleTimerRef = useRef<NodeJS.Timeout | null>(null);
   const deleteTimerRef = useRef<NodeJS.Timeout | null>(null);
   const goalCheckerRef = useRef<NodeJS.Timeout | null>(null);
+  const countdownIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // Define animations for danger mode
   const pulseAnimation = keyframes`
@@ -40,6 +50,70 @@ export const useDangerMode = (currentChapterId?: string) => {
     100% { background-color: rgba(229, 62, 62, 0); }
   `;
 
+  // Update countdown timer when in extreme danger mode and idle
+  useEffect(() => {
+    if (isDangerMode && dangerExtremeMode && dangerIsIdle && dangerLastTypingTime > 0) {
+      // Create a countdown interval
+      const intervalId = setInterval(async () => {
+        const idleTime = Math.floor((Date.now() - dangerLastTypingTime) / 1000);
+        // Idle time is 10 seconds, after which we start the 10-second countdown to deletion (total 20s)
+        const deletionTimeRemaining = Math.max(0, 10 - (idleTime - 10));
+
+        // Execute deletion when timer reaches zero
+        if (deletionTimeRemaining === 0 && extremeModeTimeRemaining > 0) {
+          // Clear any existing delete timer as we're handling it directly
+          if (deleteTimerRef.current) {
+            clearTimeout(deleteTimerRef.current);
+            deleteTimerRef.current = null;
+          }
+
+          // Stop this interval to prevent multiple deletions
+          clearInterval(intervalId);
+          countdownIntervalRef.current = null;
+
+          if (currentChapterId) {
+            // Delete the chapter
+            console.log('Danger mode: Executing direct chapter deletion', currentChapterId);
+            await chapterOperationsStore.deleteChapter(currentChapterId, true);
+
+            // Turn off danger mode
+            editorStateStore.toggleDangerMode();
+
+            // Show notification
+            toast.error(t('editor.dangerMode.deletedTitle'), t('editor.dangerMode.deletedMessage'));
+          }
+        }
+
+        setExtremeModeTimeRemaining(deletionTimeRemaining);
+      }, 100);
+
+      countdownIntervalRef.current = intervalId;
+
+      return () => {
+        clearInterval(intervalId);
+      };
+    } else {
+      // Reset timer when not in danger idle mode
+      setExtremeModeTimeRemaining(10);
+
+      if (countdownIntervalRef.current) {
+        clearInterval(countdownIntervalRef.current);
+        countdownIntervalRef.current = null;
+      }
+    }
+  }, [
+    isDangerMode,
+    dangerExtremeMode,
+    dangerIsIdle,
+    dangerLastTypingTime,
+    currentChapterId,
+    t,
+    chapterOperationsStore,
+    editorStateStore,
+    extremeModeTimeRemaining,
+    toast,
+  ]);
+
   // Handle typing in danger mode
   const handleDangerModeTyping = () => {
     if (isDangerMode) {
@@ -51,31 +125,13 @@ export const useDangerMode = (currentChapterId?: string) => {
       }
       if (deleteTimerRef.current) {
         clearTimeout(deleteTimerRef.current);
+        deleteTimerRef.current = null;
       }
 
       // Set new idle timer
       idleTimerRef.current = setTimeout(() => {
         if (isDangerMode) {
           editorStateStore.setDangerIdleState(true);
-
-          // If extreme mode is enabled, set a timer to delete the chapter
-          if (dangerExtremeMode) {
-            deleteTimerRef.current = setTimeout(async () => {
-              if (currentChapterId && isDangerMode && dangerExtremeMode) {
-                // Delete the chapter
-                await chapterOperationsStore.deleteChapter(currentChapterId);
-
-                // Turn off danger mode
-                editorStateStore.toggleDangerMode();
-
-                // Show notification
-                toast.error(
-                  t('editor.dangerMode.deletedTitle'),
-                  t('editor.dangerMode.deletedMessage')
-                );
-              }
-            }, 10000); // Additional 10 seconds after idle (total 20s)
-          }
         }
       }, 10000); // 10 seconds of inactivity
     }
@@ -156,6 +212,9 @@ export const useDangerMode = (currentChapterId?: string) => {
       if (goalCheckerRef.current) {
         clearInterval(goalCheckerRef.current);
       }
+      if (countdownIntervalRef.current) {
+        clearInterval(countdownIntervalRef.current);
+      }
     };
   }, []);
 
@@ -163,6 +222,7 @@ export const useDangerMode = (currentChapterId?: string) => {
     isDangerMode,
     dangerIsIdle,
     dangerExtremeMode,
+    extremeModeTimeRemaining,
     handleDangerModeTyping,
     animations: {
       pulseAnimation,

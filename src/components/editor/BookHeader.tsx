@@ -1,12 +1,14 @@
 'use client';
 
-import { useColorModeHelpers } from '@/components/editor/hooks';
+import { useColorModeHelpers, useDangerMode } from '@/components/editor/hooks';
 import { IconButton, WordCountDisplay } from '@/components/editor/ui';
 import { useLocalization } from '@/hooks';
 import { Book } from '@/models';
+import { useBookStateStore, useEditorStateStore } from '@/stores';
 import { countBookWords } from '@/utils/wordCountUtils';
 import { Box, BoxProps, Flex, Input } from '@chakra-ui/react';
 import { BookOpen, FileQuestion, Skull, User } from 'lucide-react';
+import { observer } from 'mobx-react';
 
 interface BookHeaderProps extends BoxProps {
   bookTitle: string;
@@ -16,7 +18,7 @@ interface BookHeaderProps extends BoxProps {
   onToggleDangerMode: () => void;
 }
 
-export const BookHeader = ({
+export const BookHeader = observer(({
   bookTitle,
   isDangerMode,
   book,
@@ -26,6 +28,21 @@ export const BookHeader = ({
 }: BookHeaderProps) => {
   const { t } = useLocalization();
   const { colors } = useColorModeHelpers();
+  const editorStateStore = useEditorStateStore();
+  const bookStateStore = useBookStateStore();
+  const { dangerExtremeMode, dangerIsIdle } = editorStateStore;
+  const currentChapterId = bookStateStore.currentChapter?.id;
+  const { extremeModeTimeRemaining } = useDangerMode(currentChapterId);
+  
+  // Determine button label based on danger mode state
+  let buttonLabel = undefined;
+  if (isDangerMode) {
+    if (dangerExtremeMode && dangerIsIdle && extremeModeTimeRemaining > 0) {
+      buttonLabel = t('editor.dangerMode.countdownMessage', { seconds: extremeModeTimeRemaining });
+    } else {
+      buttonLabel = t('editor.dangerMode.dangerModeActive');
+    }
+  }
 
   return (
     <Box position="relative" width="100%" {...props}>
@@ -75,7 +92,7 @@ export const BookHeader = ({
             mr={2}
             ml={{ base: 2, md: 0 }}
           />
-
+          
           {/* Word count display - now using our reusable component */}
           {book && (
             <WordCountDisplay
@@ -102,11 +119,12 @@ export const BookHeader = ({
         <IconButton
           icon={Skull}
           isActive={isDangerMode}
-          label={isDangerMode ? t('editor.dangerMode.dangerModeActive') : undefined}
+          label={buttonLabel}
           onClick={onToggleDangerMode}
           data-testid="danger-mode-button"
           bg={isDangerMode ? 'red.500' : undefined}
           borderColor={isDangerMode ? 'red.500' : undefined}
+          animation={isDangerMode && dangerExtremeMode && dangerIsIdle && extremeModeTimeRemaining > 0 ? 'pulse' : undefined}
           _hover={{
             bg: isDangerMode ? 'red.600' : undefined,
           }}
@@ -114,4 +132,4 @@ export const BookHeader = ({
       </Flex>
     </Box>
   );
-};
+});

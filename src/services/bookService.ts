@@ -86,7 +86,7 @@ export class BookService {
    * Delete a chapter or subchapter
    */
   deleteChapter(book: Book, chapterId: string): Book {
-    return {
+    return  {
       ...book,
       chapters: filterChaptersById(book.chapters, chapterId),
     };

@@ -193,6 +193,7 @@
       "goalReachedMessage": "Du har fullført skrivemålet ditt i faremodus på {goal} {type}!",
       "deletedTitle": "Kapittel slettet!",
       "deletedMessage": "Du var inaktiv for lenge i ekstrem faremodus. Kapittelet ditt har blitt slettet.",
+      "countdownMessage": "Kapittelsletting om: {seconds}s",
       "minutes": "minutter",
       "words": "ord",
       "dangerModeActive": "Faremodus Aktiv"

@@ -198,6 +198,7 @@
       "goalReachedMessage": "Olet onnistuneesti suorittanut vaaratilan kirjoitustavoitteesi {goal} {type}!",
       "deletedTitle": "Luku poistettu!",
       "deletedMessage": "Olit toimettomana liian kauan äärimmäisessä vaaratilassa. Lukusi on poistettu.",
+      "countdownMessage": "Luvun poistaminen: {seconds}s",
       "minutes": "minuuttia",
       "words": "sanaa",
       "dangerModeActive": "Vaaratila aktiivinen"

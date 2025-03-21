@@ -193,6 +193,7 @@
       "goalReachedMessage": "Sie haben Ihr Schreibziel im Gefahrenmodus von {goal} {type} erfolgreich erreicht!",
       "deletedTitle": "Kapitel gelöscht!",
       "deletedMessage": "Sie waren im Extremmodus zu lange inaktiv. Ihr Kapitel wurde gelöscht.",
+      "countdownMessage": "Kapitel-Löschung in: {seconds}s",
       "minutes": "Minuten",
       "words": "Wörter",
       "dangerModeActive": "Gefahrenmodus Aktiv"

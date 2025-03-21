@@ -8,7 +8,7 @@ export interface IChapterOperationsStore {
   // Chapter operations
   createChapter(title: string): Promise<Chapter>;
   addChapter(title: string): Promise<Chapter | null>;
-  deleteChapter(chapterId: string): Promise<void>;
+  deleteChapter(chapterId: string, fromDangerMode?: boolean): Promise<void>;
   updateChapterContent(chapterId: string, content: string): Promise<void>;
   updateChapterTitle(chapterId: string, title: string): Promise<void>;
   updateChapterTargetWordCount(chapterId: string, targetWordCount: string): Promise<void>;
@@ -16,7 +16,7 @@ export interface IChapterOperationsStore {
 
   // Subchapter operations
   createSubchapter(parentChapterId: string, title: string): Promise<Chapter | null>;
-  deleteSubchapter(subchapterId: string): Promise<void>;
+  deleteSubchapter(subchapterId: string, fromDangerMode?: boolean): Promise<void>;
   updateSubchapterContent(subchapterId: string, content: string): Promise<void>;
   updateSubchapterTitle(subchapterId: string, title: string): Promise<void>;
   updateSubchapterTargetWordCount(subchapterId: string, targetWordCount: string): Promise<void>;

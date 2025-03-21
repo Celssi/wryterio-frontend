@@ -193,6 +193,7 @@
       "goalReachedMessage": "Du har framgångsrikt slutfört ditt skrivmål i farligt läge på {goal} {type}!",
       "deletedTitle": "Kapitel raderat!",
       "deletedMessage": "Du var inaktiv för länge i extremt farligt läge. Ditt kapitel har raderats.",
+      "countdownMessage": "Kapitelradering om: {seconds}s",
       "minutes": "minuter",
       "words": "ord",
       "dangerModeActive": "Faroläge Aktivt"

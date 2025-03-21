@@ -193,6 +193,7 @@
       "goalReachedMessage": "Vous avez réussi à compléter votre objectif d'écriture en mode danger de {goal} {type} !",
       "deletedTitle": "Chapitre supprimé !",
       "deletedMessage": "Vous avez été inactif trop longtemps en mode danger extrême. Votre chapitre a été supprimé.",
+      "countdownMessage": "Suppression du chapitre dans : {seconds}s",
       "minutes": "minutes",
       "words": "mots",
       "dangerModeActive": "Mode Danger Actif"

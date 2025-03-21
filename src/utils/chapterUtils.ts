@@ -50,13 +50,16 @@ export function updateBookChapter(
  * Recursively filters chapters to remove the chapter with the specified ID
  */
 export function filterChaptersById(chapters: Chapter[], targetId: string): Chapter[] {
-  const filtered = chapters.filter(chapter => chapter.id !== targetId);
+  const filtered = chapters.filter(chapter => {
+    return chapter.id !== targetId;
+  });
 
   return filtered.map(chapter => {
     if (chapter.subchapters && chapter.subchapters.length > 0) {
+      const filteredSubchapters = filterChaptersById(chapter.subchapters, targetId);
       return {
         ...chapter,
-        subchapters: filterChaptersById(chapter.subchapters, targetId),
+        subchapters: filteredSubchapters,
       };
     }
     return chapter;

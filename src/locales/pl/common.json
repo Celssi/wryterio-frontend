@@ -193,6 +193,7 @@
       "goalReachedMessage": "Pomyślnie ukończyłeś swój cel pisania w trybie niebezpiecznym: {goal} {type}!",
       "deletedTitle": "Rozdział usunięty!",
       "deletedMessage": "Byłeś nieaktywny zbyt długo w ekstremalnym trybie niebezpiecznym. Twój rozdział został usunięty.",
+      "countdownMessage": "Usunięcie rozdziału za: {seconds}s",
       "minutes": "minut",
       "words": "słów",
       "dangerModeActive": "Tryb Niebezpieczny Aktywny"

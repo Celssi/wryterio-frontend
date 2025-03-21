@@ -130,12 +130,16 @@ export class ChapterOperationsStore implements IChapterOperationsStore {
 
   /**
    * Delete a chapter
+   * @param chapterId The ID of the chapter to delete
+   * @param fromDangerMode Optional flag to indicate if deletion is from danger mode (bypasses single chapter check)
    */
-  async deleteChapter(chapterId: string) {
-    if (!bookStateStore.currentBook) return;
+  async deleteChapter(chapterId: string, fromDangerMode: boolean = false) {
+    if (!bookStateStore.currentBook) {
+      return;
+    }
 
-    // Cannot delete if it's the only chapter
-    if (bookStateStore.currentBook.chapters.length <= 1) {
+    // Cannot delete if it's the only chapter, unless this is a danger mode deletion
+    if (bookStateStore.currentBook.chapters.length <= 1 && !fromDangerMode) {
       return;
     }
 
@@ -269,6 +273,7 @@ export class ChapterOperationsStore implements IChapterOperationsStore {
 
   /**
    * Delete a subchapter
+   * @param subchapterId The ID of the subchapter to delete
    */
   async deleteSubchapter(subchapterId: string): Promise<void> {
     if (!bookStateStore.currentBook) return;

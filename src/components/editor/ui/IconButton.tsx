@@ -1,13 +1,23 @@
+'use client';
+
 import { useColorModeHelpers } from '@/components/editor/hooks';
 import { Button, ButtonProps, Text } from '@chakra-ui/react';
+import { keyframes } from '@emotion/react';
 import { LucideIcon } from 'lucide-react';
 import Link from 'next/link';
+
+const pulseAnimation = keyframes`
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+`;
 
 interface IconButtonProps extends ButtonProps {
   icon: LucideIcon;
   href?: string;
   isActive?: boolean;
   label?: string;
+  animation?: string;
 }
 
 export const IconButton = ({
@@ -15,10 +25,11 @@ export const IconButton = ({
   href,
   isActive = false,
   label,
+  animation,
   ...props
 }: IconButtonProps) => {
   const { isDark } = useColorModeHelpers();
-
+  
   const buttonContent = (
     <Button
       display="flex"
@@ -35,6 +46,7 @@ export const IconButton = ({
       _hover={{
         bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
       }}
+      {...(animation && { animation: `${pulseAnimation} 1s infinite` })}
       {...props}
     >
       <Icon size={16} />

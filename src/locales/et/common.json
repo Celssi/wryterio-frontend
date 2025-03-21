@@ -193,7 +193,8 @@
       "goalReachedTitle": "Eesmärk saavutatud!",
       "goalReachedMessage": "Oled edukalt täitnud oma ohurežiimi kirjutamise eesmärgi {goal} {type}!",
       "deletedTitle": "Peatükk kustutatud!",
-      "deletedMessage": "Oled ääreme ohurežiimis liiga kaua tegevusetu olnud. Sinu peatükk on kustutatud.",
+      "deletedMessage": "Sa olid äärmises ohurežiimis liiga kaua tegevusetu. Sinu peatükk on kustutatud.",
+      "countdownMessage": "Peatüki kustutamine: {seconds}s",
       "minutes": "minutit",
       "words": "sõna",
       "dangerModeActive": "Ohurežiim Aktiivne"

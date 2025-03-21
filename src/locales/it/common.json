@@ -193,6 +193,7 @@
       "goalReachedMessage": "Hai completato con successo il tuo obiettivo di scrittura in modalità pericolo di {goal} {type}!",
       "deletedTitle": "Capitolo eliminato!",
       "deletedMessage": "Sei rimasto inattivo troppo a lungo in modalità pericolo estrema. Il tuo capitolo è stato eliminato.",
+      "countdownMessage": "Eliminazione capitolo in: {seconds}s",
       "minutes": "minuti",
       "words": "parole",
       "dangerModeActive": "Modalità Pericolo Attiva"
