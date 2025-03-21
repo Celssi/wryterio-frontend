@@ -272,7 +272,7 @@ export const EditorTabs = observer(
                       position={isFullscreen ? 'absolute' : undefined}
                       top={isFullscreen ? '-10' : undefined}
                       right={isFullscreen ? { base: 'initial', md: 'calc(10vw)' } : undefined}
-                      zIndex={9999}
+                      zIndex={isFullscreen ? 9999 : 1}
                       css={{
                         transition: 'all 0.2s ease',
                         borderRadius: '8px',

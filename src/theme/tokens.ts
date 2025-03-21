@@ -1,0 +1,748 @@
+/**
+ * Design Tokens
+ * 
+ * This file contains semantic tokens that define the core design language.
+ * These tokens are more abstract than raw colors and help reduce redundancy.
+ */
+
+// Core palette - raw color values that serve as our color foundation
+export const palette = {
+  // Primary brand colors
+  primary: {
+    50: 'teal.50',
+    100: 'teal.100',
+    200: 'teal.200',
+    300: 'teal.300',
+    400: 'teal.400',
+    500: 'teal.500',
+    600: 'teal.600',
+    700: 'teal.700',
+    800: 'teal.800',
+    900: 'teal.900',
+  },
+  
+  // Secondary brand colors
+  secondary: {
+    50: 'cyan.50',
+    100: 'cyan.100',
+    200: 'cyan.200',
+    300: 'cyan.300',
+    400: 'cyan.400',
+    500: 'cyan.500',
+    600: 'cyan.600',
+    700: 'cyan.700',
+    800: 'cyan.800',
+    900: 'cyan.900',
+  },
+
+  // Neutral colors for text, backgrounds, borders
+  neutral: {
+    50: 'gray.50',
+    100: 'gray.100',
+    200: 'gray.200',
+    300: 'gray.300',
+    400: 'gray.400',
+    500: 'gray.500',
+    600: 'gray.600',
+    700: 'gray.700',
+    800: 'gray.800',
+    900: 'gray.900',
+  },
+
+  // Status colors
+  status: {
+    error: {
+      light: 'red.50',
+      main: 'red.500',
+      dark: 'red.700',
+    },
+    warning: {
+      light: 'orange.50',
+      main: 'orange.500',
+      dark: 'orange.700',
+    },
+    success: {
+      light: 'green.50',
+      main: 'green.500',
+      dark: 'green.700',
+    },
+    info: {
+      light: 'blue.50',
+      main: 'blue.500',
+      dark: 'blue.700',
+    }
+  },
+
+  // Pure colors
+  pure: {
+    white: 'white',
+    black: 'black',
+  }
+};
+
+// Alpha color variants - used for overlays, backgrounds, etc.
+export const alphaColors = {
+  // Primary brand alpha
+  primary: {
+    5: 'rgba(20, 184, 166, 0.05)',
+    10: 'rgba(20, 184, 166, 0.1)',
+    20: 'rgba(20, 184, 166, 0.2)',
+    30: 'rgba(79, 209, 197, 0.3)',
+    50: 'rgba(79, 209, 197, 0.5)',
+  },
+  // Light alpha
+  light: {
+    5: 'rgba(255, 255, 255, 0.05)',
+    10: 'rgba(255, 255, 255, 0.1)',
+    20: 'rgba(255, 255, 255, 0.2)',
+    30: 'rgba(255, 255, 255, 0.3)',
+    50: 'rgba(255, 255, 255, 0.5)',
+    80: 'rgba(255, 255, 255, 0.8)',
+  },
+  // Dark alpha
+  dark: {
+    5: 'rgba(0, 0, 0, 0.05)',
+    10: 'rgba(0, 0, 0, 0.1)',
+    20: 'rgba(0, 0, 0, 0.2)',
+    30: 'rgba(0, 0, 0, 0.3)',
+    50: 'rgba(0, 0, 0, 0.5)',
+    70: 'rgba(0, 0, 0, 0.7)',
+  },
+  // Specific color combinations for UI elements
+  editorBg: {
+    dark: 'rgba(15, 23, 30, 0.7)',
+    light: 'rgba(255, 255, 255, 0.9)',
+  },
+  activeItem: {
+    dark: 'rgba(20, 120, 130, 0.5)',
+    darkHover: 'rgba(20, 120, 130, 0.6)',
+    light: 'rgba(49, 151, 149, 0.12)',
+    lightHover: 'rgba(49, 151, 149, 0.2)',
+  },
+};
+
+// Common gradients
+export const gradients = {
+  // Brand gradients
+  tealCyan: 'linear(to-r, teal.400, cyan.400)',
+  tealCyanLight: 'linear(to-r, teal.500, cyan.500)',
+  tealTransparent: 'linear(to-r, teal.400, transparent)',
+  tealCyanVertical: 'linear(to-b, teal.400, cyan.400)',
+  
+  // Action gradients
+  blue: 'linear(to-r, blue.400, blue.500)',
+  blueHover: 'linear(to-r, blue.500, blue.600)',
+  blueActive: 'linear(to-r, blue.600, blue.700)',
+  
+  // Overlay gradients
+  darkOverlay: 'linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(10,10,20,0.75) 100%)',
+  lightOverlay: 'linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(240,245,255,0.4) 50%, rgba(230,240,255,0.5) 100%)',
+  
+  // Background gradients
+  darkFooter: 'linear-gradient(to bottom, rgba(20, 25, 35, 0.8) 0%, rgba(15, 20, 30, 0.9) 100%)',
+  lightFooter: 'linear-gradient(to bottom, rgba(240, 245, 250, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%)',
+};
+
+// Semantic tokens - map raw colors to functional purposes
+export const tokens = {
+  light: {
+    // Text colors
+    text: {
+      primary: palette.neutral[800],
+      secondary: palette.neutral[600],
+      muted: palette.neutral[500],
+      inverse: palette.pure.white,
+      footer: palette.neutral[500],
+      footerHeading: palette.neutral[600],
+    },
+
+    // Background colors
+    background: {
+      primary: palette.pure.white,
+      secondary: palette.neutral[50],
+      tertiary: palette.neutral[100],
+      brand: palette.primary[500],
+      content: '#f8fafc',
+      editor: palette.pure.white,
+      sidebar: '#eef2f6',
+      header: '#e6f0f9',
+      subHeader: '#ebf5fa',
+      error: palette.status.error.light,
+      warning: palette.status.warning.light,
+      success: palette.status.success.light,
+      info: palette.status.info.light,
+      footer: palette.neutral[50],
+    },
+
+    // Border colors
+    border: {
+      primary: palette.neutral[200],
+      secondary: palette.neutral[300],
+      focus: palette.primary[500],
+      input: alphaColors.primary[30],
+      error: palette.status.error.main,
+      footer: palette.neutral[200],
+    },
+
+    // Action colors
+    action: {
+      primary: palette.primary[500],
+      primaryHover: palette.primary[600],
+      primaryActive: palette.primary[700],
+      secondary: palette.secondary[500],
+      secondaryHover: palette.secondary[600],
+      secondaryActive: palette.secondary[700],
+    },
+
+    // UI component colors
+    component: {
+      tab: {
+        active: palette.primary[600],
+        inactive: palette.neutral[600],
+        hover: alphaColors.dark[5],
+        indicator: palette.primary[500],
+        activeBg: 'rgba(45, 212, 191, 0.05)',
+        closeHover: alphaColors.dark[5],
+      },
+      card: {
+        activeBg: 'rgba(226, 232, 240, 0.8)',
+        activeHoverBg: 'rgba(226, 232, 240, 0.9)',
+        activeColor: palette.secondary[800],
+        icon: palette.neutral[500],
+        activeIcon: palette.secondary[700],
+        boxShadow: 'inset 0 0 0 1px rgba(79, 209, 197, 0.3)',
+      },
+      button: {
+        delete: {
+          hover: 'rgba(255, 0, 0, 0.1)',
+          color: palette.status.error.main,
+        },
+        expand: {
+          hover: alphaColors.dark[5],
+        },
+      },
+      sortable: {
+        activeBg: 'rgba(226, 232, 240, 0.8)',
+        activeHoverBg: 'rgba(226, 232, 240, 0.9)',
+        inactiveHoverBg: 'rgba(237, 242, 247, 0.8)',
+        activeColor: palette.primary[700],
+      },
+      sidebar: {
+        activeBg: 'rgba(49, 151, 149, 0.1)',
+        activeHoverBg: 'rgba(49, 151, 149, 0.2)',
+        inactiveHoverBg: 'rgba(237, 242, 247, 0.8)',
+        activeColor: palette.primary[600],
+        expandedLineBg: 'rgba(49, 151, 149, 0.15)',
+        activeIndicatorShadow: '0 0 8px rgba(49, 151, 149, 0.3)',
+      },
+      dialog: {
+        header: {
+          bg: palette.neutral[50],
+          borderColor: palette.neutral[200],
+          textColor: palette.neutral[800],
+          iconBg: palette.status.info.main,
+          closeColor: palette.neutral[600],
+          closeHoverColor: palette.neutral[900],
+        },
+        action: {
+          primary: {
+            bg: palette.status.info.main,
+            hoverBg: palette.status.info.light,
+            activeBg: palette.status.info.main,
+            boxShadow: '0 2px 10px rgba(74, 144, 226, 0.2)',
+          },
+          secondary: {
+            bg: palette.neutral[100],
+            hoverBg: palette.neutral[200],
+            color: palette.neutral[800],
+          },
+          danger: {
+            bg: palette.status.error.main,
+            hoverBg: palette.status.error.light,
+            activeBg: palette.status.error.main,
+            boxShadow: '0 2px 10px rgba(254, 178, 178, 0.2)',
+          },
+        },
+        pricing: {
+          headerBg: palette.status.info.light,
+          headerColor: palette.status.info.dark,
+          freePlanBg: palette.pure.white,
+          freePlanHeadingColor: palette.neutral[700],
+          premiumPlanBg: palette.status.info.light,
+          premiumPlanBorderColor: palette.status.info.main,
+          premiumPlanTagBg: palette.status.info.main,
+          premiumPlanHeadingColor: palette.status.info.dark,
+          premiumPlanTextColor: palette.status.info.dark,
+          premiumPlanPriceColor: palette.status.info.dark,
+          premiumPlanDisclaimerColor: palette.status.info.dark,
+        },
+      },
+      alert: {
+        success: {
+          bg: 'rgba(47, 133, 90, 0.8)',
+          borderColor: palette.status.success.main,
+          iconColor: palette.status.success.main,
+          iconBg: 'rgba(47, 133, 90, 0.2)',
+        },
+        error: {
+          bg: 'rgba(229, 62, 62, 0.8)',
+          borderColor: palette.status.error.main,
+          iconColor: palette.status.error.main,
+          iconBg: 'rgba(229, 62, 62, 0.2)',
+        },
+        warning: {
+          bg: 'rgba(221, 107, 32, 0.8)',
+          borderColor: palette.status.warning.main,
+          iconColor: palette.status.warning.main,
+          iconBg: 'rgba(221, 107, 32, 0.2)',
+        },
+        info: {
+          bg: 'rgba(49, 130, 206, 0.8)',
+          borderColor: palette.status.info.main,
+          iconColor: palette.status.info.main,
+          iconBg: 'rgba(49, 130, 206, 0.2)',
+        },
+        boxShadow: {
+          dark: '0 4px 12px rgba(0, 0, 0, 0.3)',
+          light: '0 4px 12px rgba(0, 0, 0, 0.1)',
+        },
+      },
+      navbar: {
+        bg: palette.pure.white,
+        borderColor: palette.neutral[200],
+        boxShadow: 'sm',
+        logoColor: palette.neutral[800],
+        logoHoverColor: palette.secondary[600],
+        mobileMenuButtonColor: palette.neutral[700],
+        mobileMenuButtonHoverBg: palette.neutral[100],
+      },
+      colorMode: {
+        hoverBorderColor: palette.primary[400],
+        hoverBg: 'rgba(129, 230, 217, 0.2)',
+        iconColor: palette.secondary[600],
+        textColor: palette.neutral[700],
+      },
+      cookieBanner: {
+        bg: palette.pure.white,
+        borderColor: palette.neutral[200],
+        linkColor: palette.status.info.dark,
+        rejectButton: {
+          borderColor: palette.neutral[300],
+          color: palette.neutral[700],
+          hoverBg: palette.neutral[100],
+          hoverBorderColor: palette.neutral[400],
+        },
+      },
+      titleLink: {
+        color: 'rgba(30, 60, 110, 0.9)',
+        shadow: '0 0 25px rgba(100, 180, 255, 0.3)',
+        underlineBg: 'rgba(70, 160, 200, 0.8)',
+        underlineShadow: '0 0 10px rgba(70, 160, 200, 0.4)',
+      },
+      sectionHeading: {
+        color: 'rgba(30, 60, 110, 0.9)',
+        shadow: '0 1px 2px rgba(0,0,0,0.1)',
+        decorBg: 'rgba(70, 160, 200, 0.8)',
+        decorShadow: '0 0 10px rgba(70, 160, 200, 0.4)',
+        borderColor: palette.neutral[200],
+        hoverBg: palette.neutral[50],
+      },
+      auth: {
+        errorBg: palette.status.error.light,
+        errorColor: palette.status.error.dark,
+        dividerBg: palette.neutral[200],
+        dividerColor: palette.neutral[500],
+        deleteWarningBg: palette.status.error.light,
+        deleteWarningColor: palette.status.error.dark,
+        deleteWarningBorder: palette.status.error.main,
+      },
+      danger: {
+        bg: palette.status.error.light,
+        borderColor: palette.status.error.light,
+        iconBg: palette.status.error.main,
+        iconColor: palette.pure.white,
+        headingColor: palette.status.error.dark,
+        textColor: palette.status.error.dark,
+        highlightBg: palette.status.error.light,
+        highlightBorderColor: palette.status.error.main,
+        buttonBg: palette.status.error.main,
+        buttonHoverBg: palette.status.error.light,
+        buttonActiveBg: palette.status.error.main,
+        buttonShadow: '0 2px 10px rgba(254, 178, 178, 0.2)',
+        toggleBg: '#4A5568',
+      },
+      tiptap: {
+        textColor: '#1A202C',
+        blockquoteBorderColor: '#CBD5E0',
+        blockquoteTextColor: '#4A5568',
+        codeBlockBg: '#F7FAFC',
+        codeBlockColor: '#1A202C',
+        codeInlineBg: 'rgba(237, 242, 247, 0.7)',
+        placeholderColor: '#A0AEC0',
+        hrColor: '#E2E8F0',
+      },
+      policy: {
+        headingColor: palette.neutral[700],
+        textColor: palette.neutral[700],
+      },
+      editorToolbar: {
+        bg: palette.neutral[50],
+        borderColor: palette.neutral[200],
+        dividerColor: palette.neutral[200],
+      },
+      icon: {
+        bg: 'rgba(20, 184, 166, 0.1)',
+      },
+      featureIcon: {
+        bg: alphaColors.primary[10],
+        color: '#2c7a7b',
+      },
+      primaryButton: {
+        bg: palette.primary[500],
+        hoverBg: palette.primary[600],
+        activeBg: palette.primary[700],
+        border: palette.primary[500],
+        hoverBorder: palette.primary[600],
+      },
+      overlay: {
+        bg: 'rgba(255, 255, 255, 0.2)',
+        hoverBg: 'rgba(255, 255, 255, 0.3)',
+        scrollbarThumb: 'rgba(49, 151, 149, 0.2)',
+      },
+      footer: {
+        bg: palette.neutral[50],
+        borderColor: palette.neutral[200],
+        dividerColor: palette.neutral[200],
+      },
+      input: {
+        bg: 'rgba(240, 249, 255, 0.7)',
+        textareaHoverBg: 'rgba(236, 252, 255, 0.9)',
+        outlineColor: 'rgba(49, 151, 149, 0.4)',
+        boxShadow: '0 0 0 1px rgba(49, 151, 149, 0.15)',
+      },
+    },
+  },
+
+  dark: {
+    // Text colors
+    text: {
+      primary: palette.pure.white,
+      secondary: palette.neutral[300],
+      muted: palette.neutral[400],
+      inverse: palette.neutral[900],
+      footer: palette.neutral[400],
+      footerHeading: palette.neutral[300],
+    },
+
+    // Background colors
+    background: {
+      primary: palette.neutral[900],
+      secondary: palette.neutral[800],
+      tertiary: palette.neutral[700],
+      brand: palette.primary[600],
+      content: '#111418',
+      editor: '#0f1216',
+      sidebar: '#162029',
+      header: '#14232b',
+      subHeader: '#101b22',
+      error: palette.status.error.dark,
+      warning: palette.status.warning.dark,
+      success: palette.status.success.dark,
+      info: palette.status.info.dark,
+      footer: palette.neutral[900],
+    },
+
+    // Border colors
+    border: {
+      primary: palette.neutral[700],
+      secondary: palette.neutral[600],
+      focus: palette.primary[400],
+      input: alphaColors.primary[30],
+      error: palette.status.error.main,
+      footer: palette.neutral[700],
+    },
+
+    // Action colors
+    action: {
+      primary: palette.primary[400],
+      primaryHover: palette.primary[300],
+      primaryActive: palette.primary[500],
+      secondary: palette.secondary[400],
+      secondaryHover: palette.secondary[300],
+      secondaryActive: palette.secondary[500],
+    },
+
+    // UI component colors
+    component: {
+      tab: {
+        active: palette.primary[200],
+        inactive: palette.neutral[300],
+        hover: alphaColors.light[5],
+        indicator: palette.primary[200],
+        activeBg: 'rgba(45, 212, 191, 0.1)',
+        closeHover: alphaColors.light[10],
+      },
+      card: {
+        activeBg: 'rgba(45, 55, 72, 0.4)',
+        activeHoverBg: 'rgba(45, 55, 72, 0.5)',
+        activeColor: palette.secondary[100],
+        icon: palette.neutral[500],
+        activeIcon: palette.secondary[200],
+        boxShadow: 'inset 0 0 0 1px rgba(79, 209, 197, 0.3)',
+      },
+      button: {
+        delete: {
+          hover: 'rgba(255, 0, 0, 0.15)',
+          color: palette.status.error.light,
+        },
+        expand: {
+          hover: alphaColors.light[10],
+        },
+      },
+      sortable: {
+        activeBg: 'rgba(20, 120, 130, 0.2)',
+        activeHoverBg: 'rgba(20, 120, 130, 0.3)',
+        inactiveHoverBg: 'rgba(45, 55, 72, 0.3)',
+        activeColor: palette.primary[200],
+      },
+      sidebar: {
+        activeBg: 'rgba(20, 120, 130, 0.3)',
+        activeHoverBg: 'rgba(20, 120, 130, 0.4)',
+        inactiveHoverBg: 'rgba(45, 55, 72, 0.4)',
+        activeColor: palette.primary[200],
+        expandedLineBg: 'rgba(79, 209, 197, 0.2)',
+        activeIndicatorShadow: '0 0 8px rgba(79, 209, 197, 0.5)',
+      },
+      dialog: {
+        header: {
+          bg: palette.neutral[800],
+          borderColor: palette.neutral[700],
+          textColor: palette.pure.white,
+          iconBg: palette.status.info.main,
+          closeColor: palette.neutral[300],
+          closeHoverColor: palette.pure.white,
+        },
+        action: {
+          primary: {
+            bg: palette.status.info.dark,
+            hoverBg: palette.status.info.main,
+            activeBg: palette.status.info.dark,
+            boxShadow: '0 2px 10px rgba(74, 144, 226, 0.15)',
+          },
+          secondary: {
+            bg: palette.neutral[700],
+            hoverBg: palette.neutral[600],
+            color: palette.pure.white,
+          },
+          danger: {
+            bg: palette.status.error.dark,
+            hoverBg: palette.status.error.main,
+            activeBg: palette.status.error.dark,
+            boxShadow: '0 2px 10px rgba(254, 178, 178, 0.15)',
+          },
+        },
+        pricing: {
+          headerBg: palette.status.info.dark,
+          headerColor: palette.pure.white,
+          freePlanBg: palette.neutral[800],
+          freePlanHeadingColor: palette.neutral[100],
+          premiumPlanBg: palette.status.info.dark,
+          premiumPlanBorderColor: palette.status.info.main,
+          premiumPlanTagBg: palette.status.info.main,
+          premiumPlanHeadingColor: palette.status.info.light,
+          premiumPlanTextColor: palette.pure.white,
+          premiumPlanPriceColor: palette.pure.white,
+          premiumPlanDisclaimerColor: palette.status.info.light,
+        },
+      },
+      alert: {
+        success: {
+          bg: 'rgba(47, 133, 90, 0.8)',
+          borderColor: palette.status.success.main,
+          iconColor: palette.status.success.main,
+          iconBg: 'rgba(47, 133, 90, 0.2)',
+        },
+        error: {
+          bg: 'rgba(229, 62, 62, 0.8)',
+          borderColor: palette.status.error.main,
+          iconColor: palette.status.error.main,
+          iconBg: 'rgba(229, 62, 62, 0.2)',
+        },
+        warning: {
+          bg: 'rgba(221, 107, 32, 0.8)',
+          borderColor: palette.status.warning.main,
+          iconColor: palette.status.warning.main,
+          iconBg: 'rgba(221, 107, 32, 0.2)',
+        },
+        info: {
+          bg: 'rgba(49, 130, 206, 0.8)',
+          borderColor: palette.status.info.main,
+          iconColor: palette.status.info.main,
+          iconBg: 'rgba(49, 130, 206, 0.2)',
+        },
+        boxShadow: {
+          dark: '0 4px 12px rgba(0, 0, 0, 0.3)',
+          light: '0 4px 12px rgba(0, 0, 0, 0.1)',
+        },
+      },
+      navbar: {
+        bg: palette.neutral[900],
+        borderColor: 'whiteAlpha.100',
+        boxShadow: 'none',
+        logoColor: palette.pure.white,
+        logoHoverColor: palette.secondary[400],
+        mobileMenuButtonColor: palette.pure.white,
+        mobileMenuButtonHoverBg: 'whiteAlpha.200',
+      },
+      colorMode: {
+        hoverBorderColor: palette.primary[500],
+        hoverBg: 'rgba(20, 90, 90, 0.3)',
+        iconColor: 'yellow.300',
+        textColor: palette.neutral[100],
+      },
+      cookieBanner: {
+        bg: palette.neutral[800],
+        borderColor: palette.neutral[700],
+        linkColor: palette.status.info.light,
+        rejectButton: {
+          borderColor: palette.neutral[600],
+          color: palette.neutral[300],
+          hoverBg: palette.neutral[700],
+          hoverBorderColor: palette.neutral[500],
+        },
+      },
+      titleLink: {
+        color: palette.pure.white,
+        shadow: '0 0 20px rgba(0, 150, 255, 0.6), 0 0 40px rgba(0, 100, 255, 0.4)',
+        underlineBg: palette.primary[400],
+        underlineShadow: 'none',
+      },
+      sectionHeading: {
+        color: palette.pure.white,
+        shadow: '0 2px 4px rgba(0,0,0,0.3)',
+        decorBg: palette.primary[400],
+        decorShadow: 'none',
+        borderColor: 'rgba(255, 255, 255, 0.1)',
+        hoverBg: 'rgba(255, 255, 255, 0.05)',
+      },
+      auth: {
+        errorBg: 'rgba(254, 178, 178, 0.2)',
+        errorColor: 'red.200',
+        dividerBg: 'rgba(255, 255, 255, 0.2)',
+        dividerColor: palette.neutral[400],
+        deleteWarningBg: 'rgba(254, 215, 215, 0.2)',
+        deleteWarningColor: 'red.200',
+        deleteWarningBorder: palette.status.error.main,
+      },
+      danger: {
+        bg: palette.status.error.dark,
+        borderColor: 'red.800',
+        iconBg: palette.status.error.main,
+        iconColor: palette.pure.white,
+        headingColor: palette.pure.white,
+        textColor: 'red.300',
+        highlightBg: 'rgba(229, 62, 62, 0.15)',
+        highlightBorderColor: palette.status.error.main,
+        buttonBg: 'red.600',
+        buttonHoverBg: palette.status.error.main,
+        buttonActiveBg: 'red.600',
+        buttonShadow: '0 2px 10px rgba(254, 178, 178, 0.15)',
+        toggleBg: '#4A5568',
+      },
+      tiptap: {
+        textColor: '#E2E8F0',
+        blockquoteBorderColor: '#4A5568',
+        blockquoteTextColor: '#A0AEC0',
+        codeBlockBg: '#2D3748',
+        codeBlockColor: '#E2E8F0',
+        codeInlineBg: 'rgba(45, 55, 72, 0.5)',
+        placeholderColor: '#718096',
+        hrColor: '#4A5568',
+      },
+      policy: {
+        headingColor: palette.neutral[100],
+        textColor: palette.neutral[300],
+      },
+      editorToolbar: {
+        bg: palette.neutral[800],
+        borderColor: palette.neutral[700],
+        dividerColor: palette.neutral[700],
+      },
+      icon: {
+        bg: 'rgba(20, 184, 166, 0.2)',
+      },
+      featureIcon: {
+        bg: alphaColors.primary[10],
+        color: '#4FD1C5',
+      },
+      primaryButton: {
+        bg: palette.primary[600],
+        hoverBg: palette.primary[500],
+        activeBg: palette.primary[700],
+        border: palette.primary[600],
+        hoverBorder: palette.primary[500],
+      },
+      overlay: {
+        bg: alphaColors.dark[20],
+        hoverBg: alphaColors.dark[30],
+        scrollbarThumb: alphaColors.primary[30],
+      },
+      footer: {
+        bg: palette.neutral[900],
+        borderColor: palette.neutral[700],
+        dividerColor: palette.neutral[700],
+      },
+      input: {
+        bg: 'rgba(16, 42, 54, 0.4)',
+        textareaHoverBg: 'rgba(20, 45, 60, 0.6)',
+        outlineColor: 'rgba(79, 209, 197, 0.5)',
+        boxShadow: '0 0 0 1px rgba(79, 209, 197, 0.15)',
+      },
+    },
+  },
+};
+
+// Element style tokens for consistent styling patterns
+export const elementStyles = {
+  light: {
+    // Gradients
+    gradient: {
+      background: 'radial-gradient(circle at 25% 10%, rgba(100, 200, 230, 0.05) 0%, transparent 50%), radial-gradient(circle at 75% 90%, rgba(79, 209, 197, 0.04) 0%, transparent 50%)',
+      header: 'linear-gradient(to right, rgba(236, 253, 255, 0.8) 0%, rgba(236, 250, 254, 0.8) 100%)',
+      sidebar: 'linear-gradient(to bottom, rgba(236, 253, 255, 0.5) 0%, rgba(240, 248, 255, 0.5) 100%)',
+      editor: 'radial-gradient(circle at 15% 50%, rgba(240, 255, 255, 0.4) 0%, transparent 70%), radial-gradient(circle at 85% 30%, rgba(224, 250, 250, 0.3) 0%, transparent 60%)',
+    },
+    
+    // Shadows
+    shadow: {
+      button: '0 2px 5px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04)',
+      sm: '0px 1px 2px rgba(0, 0, 0, 0.03), 0px 0px 1px rgba(0, 0, 0, 0.03)',
+      md: '0px 2px 4px rgba(0, 0, 0, 0.04), 0px 0px 1px rgba(0, 0, 0, 0.03)',
+      lg: '0px 4px 6px rgba(0, 0, 0, 0.03), 0px 1px 3px rgba(0, 0, 0, 0.03)',
+      xl: '0px 8px 12px rgba(0, 0, 0, 0.03), 0px 1px 2px rgba(0, 0, 0, 0.02)',
+      '2xl': '0px 12px 24px rgba(0, 0, 0, 0.03), 0px 1px 2px rgba(0, 0, 0, 0.02)',
+      editor: '0 2px 10px rgba(0, 0, 0, 0.04)',
+    },
+  },
+  
+  dark: {
+    // Gradients
+    gradient: {
+      background: 'radial-gradient(circle at 25% 10%, rgba(10, 60, 80, 0.1) 0%, transparent 50%), radial-gradient(circle at 75% 90%, rgba(16, 70, 90, 0.08) 0%, transparent 50%)',
+      header: 'linear-gradient(to right, rgba(17, 45, 60, 0.8) 0%, rgba(12, 35, 47, 0.8) 100%)',
+      sidebar: 'linear-gradient(to bottom, rgba(32, 67, 84, 0.2) 0%, rgba(8, 28, 35, 0.2) 100%)',
+      editor: 'radial-gradient(circle at 15% 50%, rgba(10, 50, 70, 0.1) 0%, transparent 60%), radial-gradient(circle at 85% 30%, rgba(10, 50, 70, 0.08) 0%, transparent 50%)',
+    },
+    
+    // Shadows
+    shadow: {
+      button: '0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1)',
+      sm: '0px 2px 4px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
+      md: '0px 4px 8px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
+      lg: '0px 8px 16px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
+      xl: '0px 16px 24px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
+      '2xl': '0px 24px 40px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
+      editor: '0 4px 20px rgba(0, 0, 0, 0.2)',
+    },
+  },
+}; 
