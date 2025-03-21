@@ -84,15 +84,15 @@ const EditorPage = observer(() => {
     if (!uiStateStore.isBookExpanded(bookId)) {
       // Create new object with all books collapsed
       const updatedExpandedState: Record<string, boolean> = {};
-      
+
       // Set all books to collapsed
       books.forEach(book => {
         updatedExpandedState[book.id] = false;
       });
-      
+
       // Set the clicked book to expanded
       updatedExpandedState[bookId] = true;
-      
+
       // Update all book states at once
       Object.entries(updatedExpandedState).forEach(([id, isExpanded]) => {
         uiStateStore.setBookExpanded(id, isExpanded);
@@ -115,8 +115,8 @@ const EditorPage = observer(() => {
       <Box
         display={{ base: 'flex', md: 'none' }}
         position="absolute"
-        top="1.1rem"
-        left="1rem"
+        top="0.6rem"
+        left="0.5rem"
         zIndex={100}
         cursor="pointer"
         onClick={editorStateStore.toggleSidebar}
@@ -152,13 +152,13 @@ const EditorPage = observer(() => {
               onDeleteBook={book => dialogService.openDialog('deleteBook', book)}
               onSwitchBook={async bookId => {
                 await bookOperationsService.selectBook(bookId);
-                
+
                 // When switching books, expand only the selected book and collapse others
                 const updatedExpandedState: Record<string, boolean> = {};
                 books.forEach(book => {
                   updatedExpandedState[book.id] = book.id === bookId;
                 });
-                
+
                 Object.entries(updatedExpandedState).forEach(([id, isExpanded]) => {
                   uiStateStore.setBookExpanded(id, isExpanded);
                 });
