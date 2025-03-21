@@ -3,6 +3,9 @@
     "name": "Wryterio",
     "description": "Une application d'écriture pour les auteurs"
   },
+  "common": {
+    "untitledBook": "Livre sans titre"
+  },
   "nav": {
     "home": "Accueil",
     "editor": "Éditeur",
@@ -197,6 +200,30 @@
       "minutes": "minutes",
       "words": "mots",
       "dangerModeActive": "Mode Danger Actif"
+    },
+    "pomodoro": {
+      "title": "MINUTEUR POMODORO",
+      "description": "La technique Pomodoro est une méthode de gestion du temps qui utilise un minuteur pour diviser le travail en intervalles, traditionnellement de 25 minutes, séparés par de courtes pauses.",
+      "workDuration": "Durée de travail (minutes) :",
+      "shortBreakDuration": "Durée de pause courte (minutes) :",
+      "longBreakDuration": "Durée de pause longue (minutes) :",
+      "totalCycles": "Nombre de cycles avant pause longue :",
+      "technique": "TECHNIQUE POMODORO",
+      "techniqueDescription": "1. Travaillez pendant une période définie. 2. Prenez une courte pause. 3. Répétez 4 fois. 4. Prenez une pause plus longue. 5. Répétez le cycle entier.",
+      "startButton": "Démarrer Pomodoro",
+      "pauseButton": "Pause",
+      "resumeButton": "Reprendre",
+      "stopButton": "Arrêter",
+      "workPhase": "Travail",
+      "shortBreakPhase": "Pause Courte",
+      "longBreakPhase": "Pause Longue",
+      "workTitle": "Retour au travail !",
+      "workMessage": "La pause est terminée. Il est temps de vous concentrer à nouveau sur votre écriture.",
+      "shortBreakTitle": "C'est l'heure d'une courte pause",
+      "shortBreakMessage": "Prenez une courte pause et rafraîchissez votre esprit.",
+      "longBreakTitle": "C'est l'heure d'une longue pause",
+      "longBreakMessage": "Bien joué ! Prenez une pause plus longue pour vous ressourcer.",
+      "pomodoroActive": "Pomodoro Actif"
     },
     "subchapter": "Sous-chapitre",
     "addSubchapter": "Ajouter un sous-chapitre"

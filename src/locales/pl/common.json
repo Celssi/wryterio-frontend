@@ -3,6 +3,9 @@
     "name": "Wryterio",
     "description": "Aplikacja do pisania dla autorów"
   },
+  "common": {
+    "untitledBook": "Książka bez tytułu"
+  },
   "nav": {
     "home": "Strona główna",
     "editor": "Edytor",
@@ -197,6 +200,30 @@
       "minutes": "minut",
       "words": "słów",
       "dangerModeActive": "Tryb Niebezpieczny Aktywny"
+    },
+    "pomodoro": {
+      "title": "TIMER POMODORO",
+      "description": "Technika Pomodoro to metoda zarządzania czasem, która wykorzystuje timer do podziału pracy na interwały, tradycyjnie 25-minutowe, rozdzielone krótkimi przerwami.",
+      "workDuration": "Czas pracy (minuty):",
+      "shortBreakDuration": "Czas krótkiej przerwy (minuty):",
+      "longBreakDuration": "Czas długiej przerwy (minuty):",
+      "totalCycles": "Liczba cykli przed długą przerwą:",
+      "technique": "TECHNIKA POMODORO",
+      "techniqueDescription": "1. Pracuj przez określony czas. 2. Zrób krótką przerwę. 3. Powtórz 4 razy. 4. Zrób dłuższą przerwę. 5. Powtórz cały cykl.",
+      "startButton": "Rozpocznij Pomodoro",
+      "pauseButton": "Pauza",
+      "resumeButton": "Wznów",
+      "stopButton": "Zatrzymaj",
+      "workPhase": "Praca",
+      "shortBreakPhase": "Krótka Przerwa",
+      "longBreakPhase": "Długa Przerwa",
+      "workTitle": "Powrót do pracy!",
+      "workMessage": "Przerwa się skończyła. Czas ponownie skupić się na pisaniu.",
+      "shortBreakTitle": "Czas na krótką przerwę",
+      "shortBreakMessage": "Zrób krótką przerwę i odśwież umysł.",
+      "longBreakTitle": "Czas na długą przerwę",
+      "longBreakMessage": "Świetna robota! Zrób dłuższą przerwę, aby naładować baterie.",
+      "pomodoroActive": "Pomodoro Aktywne"
     },
     "subchapter": "Podrozdział",
     "addSubchapter": "Dodaj podrozdział"

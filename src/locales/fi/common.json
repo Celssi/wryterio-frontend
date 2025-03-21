@@ -3,6 +3,9 @@
     "name": "Wryterio",
     "description": "Kirjoitussovellus Kirjailijoille"
   },
+  "common": {
+    "untitledBook": "Nimetön kirja"
+  },
   "blog": {
     "title": "Blogi",
     "subtitle": "Oivalluksia ja vinkkejä kirjoittamisesta, tuottavuudesta ja henkilökohtaisesta kasvusta",
@@ -202,6 +205,30 @@
       "minutes": "minuuttia",
       "words": "sanaa",
       "dangerModeActive": "Vaaratila aktiivinen"
+    },
+    "pomodoro": {
+      "title": "POMODORO-AJASTIN",
+      "description": "Pomodoro-tekniikka on ajanhallintamenetelmä, joka käyttää ajastinta työn jakamiseksi jaksoihin, perinteisesti 25 minuutin pituisiin, joita erottavat lyhyet tauot.",
+      "workDuration": "Työskentelyaika (minuuttia):",
+      "shortBreakDuration": "Lyhyen tauon kesto (minuuttia):",
+      "longBreakDuration": "Pitkän tauon kesto (minuuttia):",
+      "totalCycles": "Jaksojen määrä ennen pitkää taukoa:",
+      "technique": "POMODORO-TEKNIIKKA",
+      "techniqueDescription": "1. Työskentele asetetun ajan. 2. Pidä lyhyt tauko. 3. Toista 4 kertaa. 4. Pidä pidempi tauko. 5. Toista koko sykli.",
+      "startButton": "Aloita Pomodoro",
+      "pauseButton": "Tauko",
+      "resumeButton": "Jatka",
+      "stopButton": "Lopeta",
+      "workPhase": "Työskentely",
+      "shortBreakPhase": "Lyhyt tauko",
+      "longBreakPhase": "Pitkä tauko",
+      "workTitle": "Takaisin työhön!",
+      "workMessage": "Tauko on ohi. Aika keskittyä kirjoittamiseen jälleen.",
+      "shortBreakTitle": "Aika pitää lyhyt tauko",
+      "shortBreakMessage": "Pidä lyhyt tauko ja virkistä mielesi.",
+      "longBreakTitle": "Aika pitää pitkä tauko",
+      "longBreakMessage": "Hyvin tehty! Pidä pidempi tauko virkistyäksesi.",
+      "pomodoroActive": "Pomodoro aktiivinen"
     },
     "subchapter": "Alaluku",
     "addSubchapter": "Lisää Alaluku",
@@ -519,7 +546,8 @@
     "improved": "Parannettu",
     "v030": {
       "added": {
-        "bookMetadataTab": "Uusi kiinteä Kirjan tiedot -välilehti kirjan tietojen helpompaa käsittelyä varten"
+        "bookMetadataTab": "Uusi kiinteä Kirjan tiedot -välilehti kirjan tietojen helpompaa käsittelyä varten",
+        "pomodoroTimer": "Pomodoro-ajastin kirjoitussessioiden jäsentämiseen ja tuottavuuden parantamiseen"
       },
       "improved": {
         "bookManagement": "Parannettu kirjojen hallinta omistetulla kirjan tiedot -välilehdellä"
@@ -634,6 +662,24 @@
           "extremeMode": {
             "question": "Mitä tapahtuu tarkalleen Äärimmäisessä tilassa?",
             "answer": "Äärimmäinen tila on Vaaratilan intensiivisin versio, ja sitä tulisi käyttää varoen. Kun aktivoit Äärimmäisen tilan, ajastin aloittaa laskennan. Jos lopetat kirjoittamisen yli lyhyeksi tauoksi (20 sekuntia), nykyinen lukusi poistetaan pysyvästi. Tämä luo maksimaalisen paineen jatkaa kirjoittamista ilman keskeytyksiä. Vaikka se kuulostaa ankaralta, monet kirjoittajat huomaavat, että se poistaa vitkuttelun ja pakottaa heidät voittamaan mentaaliset blokit. Äärimmäistä tilaa tulisi käyttää vain, kun olet todella jumissa ja tarvitset dramaattisen sysäyksen sanojen virtaamiseen. Tee aina varmuuskopio ennen Äärimmäisen tilan käyttöä, jos olet huolissasi mahdollisesta sisällön menetyksestä."
+          }
+        }
+      },
+      "pomodoro": {
+        "title": "Pomodoro-ajastin",
+        "description": "Pomodoro-ajastin auttaa sinua ylläpitämään keskittymistä ja tuottavuutta jäsentämällä kirjoitussessiosi hallittaviin jaksoihin sisäänrakennetuilla tauoilla.",
+        "questions": {
+          "what": {
+            "question": "Mikä on Pomodoro-tekniikka?",
+            "answer": "Pomodoro-tekniikka on ajanhallintamenetelmä, joka käyttää ajastinta työn jakamiseen jaksoihin, perinteisesti 25 minuutin pituisiin, joita erottavat lyhyet tauot. Näitä jaksoja kutsutaan 'Pomodoroiksi'. Suoritettuasi tietyn määrän Pomodoroja (yleensä 4), pidät pidemmän tauon. Tämä tekniikka auttaa taistelemaan vitkuttelua vastaan ja ylläpitämään keskittymistä luomalla rytmin keskittyneen työn ja lepotaukojen välille. Wryteriossa Pomodoro-ajastin toteuttaa tämän tekniikan auttaakseen sinua jäsentämään kirjoitussessiosi tehokkaasti ja välttämään loppuunpalamista."
+          },
+          "customize": {
+            "question": "Miten mukautan Pomodoro-asetuksia?",
+            "answer": "Mukauttaaksesi Pomodoro-kokemustasi, napsauta ajastinkuvaketta editorin työkalupalkissa avataksesi Pomodoro-asetusikkunan. Täällä voit säätää neljää keskeistä parametria: työjakson kesto (kuinka pitkään kukin keskittynyt kirjoitussessio kestää), lyhyen tauon kesto (säännöllisten taukojesi pituus), pitkän tauon kesto (pidemmän taukosi pituus suoritettuasi sarjan työjaksoja), ja kokonaissyklien määrä ennen pitkää taukoa. Nämä asetukset mahdollistavat Pomodoro-tekniikan räätälöinnin henkilökohtaiseen työrytmiisi ja mieltymyksiisi. Esimerkiksi, jos pidät pidemmistä keskittymisjaksoista, voit asettaa 40 minuutin työjakson perinteisen 25 minuutin sijaan."
+          },
+          "use": {
+            "question": "Miten käytän Pomodoro-ajastinta kirjoittamisen aikana?",
+            "answer": "Pomodoro-asetusten määrittämisen jälkeen napsauta 'Aloita Pomodoro' aloittaaksesi ensimmäisen työjaksosi. Ajastin näkyy editorin työkalupalkissa, näyttäen nykyisen vaiheesi (Työskentely, Lyhyt tauko tai Pitkä tauko) ja jäljellä olevan ajan. Kun työjakso päättyy, saat ilmoituksen, että on aika pitää tauko. Vastaavasti, kun tauko päättyy, sinulle ilmoitetaan, että on aika palata kirjoittamiseen. Voit keskeyttää, jatkaa tai pysäyttää ajastimen milloin tahansa käyttämällä työkalupalkissa näkyviä ohjaimia. Pomodoro-ajastin toimii taustalla, antaen sinun keskittyä kirjoittamiseesi samalla kun se hellävaraisesti ohjaa työ-/taukorytmiäsi."
           }
         }
       },

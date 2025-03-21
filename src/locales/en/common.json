@@ -3,6 +3,9 @@
     "name": "Wryterio",
     "description": "A Writing App for Authors"
   },
+  "common": {
+    "untitledBook": "Untitled Book"
+  },
   "nav": {
     "home": "Home",
     "editor": "Editor",
@@ -198,6 +201,30 @@
       "minutes": "minutes",
       "words": "words",
       "dangerModeActive": "Danger Mode Active"
+    },
+    "pomodoro": {
+      "title": "POMODORO TIMER",
+      "description": "The Pomodoro Technique is a time management method that uses a timer to break work into intervals, traditionally 25 minutes in length, separated by short breaks.",
+      "workDuration": "Work duration (minutes):",
+      "shortBreakDuration": "Short break duration (minutes):",
+      "longBreakDuration": "Long break duration (minutes):",
+      "totalCycles": "Number of cycles before long break:",
+      "technique": "POMODORO TECHNIQUE",
+      "techniqueDescription": "1. Work for a set time period. 2. Take a short break. 3. Repeat 4 times. 4. Take a longer break. 5. Repeat the entire cycle.",
+      "startButton": "Start Pomodoro",
+      "pauseButton": "Pause",
+      "resumeButton": "Resume",
+      "stopButton": "Stop",
+      "workPhase": "Working",
+      "shortBreakPhase": "Short Break",
+      "longBreakPhase": "Long Break",
+      "workTitle": "Back to Work!",
+      "workMessage": "Break is over. Time to focus on your writing again.",
+      "shortBreakTitle": "Time for a Short Break",
+      "shortBreakMessage": "Take a short break and refresh your mind.",
+      "longBreakTitle": "Time for a Long Break",
+      "longBreakMessage": "Well done! Take a longer break to recharge.",
+      "pomodoroActive": "Pomodoro Active"
     },
     "addBook": "Add Book",
     "subchapter": "Subchapter",
@@ -515,7 +542,8 @@
     "stayTuned": "Stay tuned for more updates and new features coming soon!",
     "v030": {
       "added": {
-        "bookMetadataTab": "New non-closable Book Metadata tab for easier access to book details"
+        "bookMetadataTab": "New non-closable Book Metadata tab for easier access to book details",
+        "pomodoroTimer": "Pomodoro timer feature for productive writing sessions with customizable work and break durations"
       },
       "improved": {
         "bookManagement": "Enhanced book management with dedicated book details tab"
@@ -629,6 +657,24 @@
           "extremeMode": {
             "question": "What exactly happens in Extreme Mode?",
             "answer": "Extreme Mode is the most intense version of Danger Mode and should be used with caution. When you enable Extreme Mode, a timer starts counting down. If you stop typing for more than a brief pause (20 seconds), your current chapter will be deleted permanently. This creates maximum pressure to keep writing continuously. While this sounds harsh, many writers find it eliminates procrastination and forces them to push through mental blocks. Extreme Mode should only be used when you're truly stuck and need a dramatic push to get words flowing. Always make a backup before using Extreme Mode if you're concerned about potentially losing content."
+          }
+        }
+      },
+      "pomodoro": {
+        "title": "Pomodoro Timer",
+        "description": "The Pomodoro Timer helps you maintain focus and productivity by structuring your writing sessions into manageable intervals with built-in breaks.",
+        "questions": {
+          "what": {
+            "question": "What is the Pomodoro Technique?",
+            "answer": "The Pomodoro Technique is a time management method that uses a timer to break work into intervals, traditionally 25 minutes in length, separated by short breaks. These intervals are known as 'Pomodoros'. After completing a set number of Pomodoros (usually 4), you take a longer break. This technique helps combat procrastination and maintain focus by creating a rhythm of concentrated work followed by rest periods. In Wryterio, the Pomodoro Timer implements this technique to help you structure your writing sessions effectively and avoid burnout."
+          },
+          "customize": {
+            "question": "How do I customize the Pomodoro settings?",
+            "answer": "To customize your Pomodoro experience, click the timer icon in the editor toolbar to open the Pomodoro settings modal. Here you can adjust four key parameters: work duration (how long each focused writing session lasts), short break duration (the length of your regular breaks), long break duration (the length of your extended break after completing a set of work intervals), and the total number of cycles before taking a long break. These settings allow you to tailor the Pomodoro Technique to your personal work rhythm and preferences. For example, if you prefer longer focus sessions, you might set a 40-minute work duration instead of the traditional 25 minutes."
+          },
+          "use": {
+            "question": "How do I use the Pomodoro Timer during writing?",
+            "answer": "After configuring your Pomodoro settings, click 'Start Pomodoro' to begin your first work session. The timer will display in the editor toolbar, showing your current phase (Working, Short Break, or Long Break) and the time remaining. When a work session ends, you'll receive a notification that it's time for a break. Similarly, when a break ends, you'll be notified that it's time to return to writing. You can pause, resume, or stop the timer at any time using the controls that appear in the toolbar. The Pomodoro Timer runs in the background, allowing you to focus on your writing while gently guiding your work/break rhythm."
           }
         }
       },

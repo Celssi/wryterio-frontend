@@ -3,6 +3,9 @@
     "name": "Wryterio",
     "description": "En skriveapp for forfattere"
   },
+  "common": {
+    "untitledBook": "Bok uten tittel"
+  },
   "nav": {
     "home": "Hjem",
     "editor": "Editor",
@@ -197,6 +200,30 @@
       "minutes": "minutter",
       "words": "ord",
       "dangerModeActive": "Faremodus Aktiv"
+    },
+    "pomodoro": {
+      "title": "POMODORO-TIMER",
+      "description": "Pomodoro-teknikken er en tidsstyringsmetode som bruker en timer for å dele arbeidet inn i intervaller, tradisjonelt 25 minutter lange, adskilt av korte pauser.",
+      "workDuration": "Arbeidsvarighet (minutter):",
+      "shortBreakDuration": "Kort pausevarighet (minutter):",
+      "longBreakDuration": "Lang pausevarighet (minutter):",
+      "totalCycles": "Antall sykluser før lang pause:",
+      "technique": "POMODORO-TEKNIKK",
+      "techniqueDescription": "1. Arbeid i en fastsatt tidsperiode. 2. Ta en kort pause. 3. Gjenta 4 ganger. 4. Ta en lengre pause. 5. Gjenta hele syklusen.",
+      "startButton": "Start Pomodoro",
+      "pauseButton": "Pause",
+      "resumeButton": "Fortsett",
+      "stopButton": "Stopp",
+      "workPhase": "Arbeid",
+      "shortBreakPhase": "Kort Pause",
+      "longBreakPhase": "Lang Pause",
+      "workTitle": "Tilbake til arbeidet!",
+      "workMessage": "Pausen er over. Tid for å fokusere på skriving igjen.",
+      "shortBreakTitle": "Tid for en kort pause",
+      "shortBreakMessage": "Ta en kort pause og forfrisk sinnet ditt.",
+      "longBreakTitle": "Tid for en lang pause",
+      "longBreakMessage": "Godt jobbet! Ta en lengre pause for å få tilbake energien din.",
+      "pomodoroActive": "Pomodoro aktiv"
     },
     "subchapter": "Underkapittel",
     "addSubchapter": "Legg til underkapittel"
@@ -546,7 +573,8 @@
     "improved": "Forbedret",
     "v030": {
       "added": {
-        "bookMetadataTab": "Ny ikke-lukkbar bokmetadatafane for enklere tilgang til bokinformasjon"
+        "bookMetadataTab": "Ny ikke-lukkbar bokmetadatafane for enklere tilgang til bokinformasjon",
+        "pomodoroTimer": "Pomodoro-timer for å strukturere skriveøkter og forbedre produktiviteten"
       },
       "improved": {
         "bookManagement": "Forbedret bokhåndtering med en dedikert fane for bokinformasjon"
@@ -661,6 +689,24 @@
           "extremeMode": {
             "question": "Hva skjer nøyaktig i Ekstrem modus?",
             "answer": "Ekstrem modus er den mest intense versjonen av Faremodus og bør brukes med forsiktighet. Når du aktiverer Ekstrem modus, begynner en tidtaker å telle ned. Hvis du slutter å skrive i mer enn en kort pause (20 sekunder), vil det nåværende kapittelet ditt bli permanent slettet. Dette skaper maksimalt press for å fortsette å skrive uten avbrudd. Selv om det virker brutalt, finner mange forfattere at det eliminerer prokrastinering og tvinger dem til å overvinne mentale blokkeringer. Ekstrem modus bør kun brukes når du virkelig står fast og trenger et drastisk push for å få ordene til å flyte. Gjør alltid en backup før du bruker Ekstrem modus hvis du er bekymret for potensielt innholdstap."
+          }
+        }
+      },
+      "pomodoro": {
+        "title": "Pomodoro-timer",
+        "description": "Pomodoro-timeren hjelper deg med å opprettholde fokus og produktivitet ved å strukturere skriveøktene dine i håndterbare intervaller med innebygde pauser.",
+        "questions": {
+          "technique": {
+            "question": "Hva er Pomodoro-teknikken?",
+            "answer": "Pomodoro-teknikken er en tidsstyringsmetode som bruker en timer for å dele arbeidet inn i intervaller, tradisjonelt 25 minutter lange, etterfulgt av korte pauser. Disse intervallene kalles 'pomodoros'. Etter et fastsatt antall pomodoros (vanligvis 4) tar du en lengre pause. Denne metoden hjelper med å opprettholde konsentrasjon og forhindre mental tretthet ved å balansere fokusert arbeid med regelmessige pauser. I Wryterio kan du bruke Pomodoro-timeren for å strukturere skriveøktene dine, noe som kan øke produktiviteten og kreativiteten din."
+          },
+          "customize": {
+            "question": "Hvordan tilpasser jeg Pomodoro-innstillingene?",
+            "answer": "I Wryterio kan du tilpasse alle aspekter av Pomodoro-timeren for å passe din personlige arbeidsstil. For å justere innstillingene, åpne Pomodoro-timeren ved å klikke på timer-knappen i verktøylinjen. Herfra kan du endre lengden på arbeidsperiodene dine (pomodoros), de korte pausene mellom hver pomodoro, og de lange pausene som tas etter et bestemt antall sykluser. Du kan også justere antall pomodoro-sykluser som skal fullføres før en lang pause. Disse innstillingene lagres for fremtidige økter, så du trenger bare å konfigurere dem én gang hvis preferansen din forblir den samme."
+          },
+          "workflow": {
+            "question": "Hvordan bruker jeg Pomodoro-timeren under skriveøkter?",
+            "answer": "For å integrere Pomodoro-teknikken i skriveflyten din, start med å klikke på timer-knappen i verktøylinjen for å åpne Pomodoro-grensesnittet. Konfigurer innstillingene dine hvis nødvendig, og klikk deretter på 'Start' for å begynne den første arbeidsperioden din. Under arbeidsperioden, fokuser utelukkende på å skrive uten distraksjoner. Når timeren ringer, ta en kort pause som anbefalt. Bruk denne tiden til å strekke deg, hvile øynene eller fylle på vann – men unngå å sjekke e-post eller sosiale medier. Etter pausen din, start neste arbeidsperiode. Etter å ha fullført antall sykluser du har satt, ta en lengre pause for å fullstendig fornye din mentale energi. Denne strukturerte tilnærmingen kan hjelpe deg med å opprettholde høyere fokus under lengre skriveøkter."
           }
         }
       },

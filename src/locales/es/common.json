@@ -3,6 +3,9 @@
     "name": "Wryterio",
     "description": "Una aplicación de escritura para autores"
   },
+  "common": {
+    "untitledBook": "Libro sin título"
+  },
   "nav": {
     "home": "Inicio",
     "editor": "Editor",
@@ -197,6 +200,30 @@
       "minutes": "minutos",
       "words": "palabras",
       "dangerModeActive": "Modo Peligro Activo"
+    },
+    "pomodoro": {
+      "title": "TEMPORIZADOR POMODORO",
+      "description": "La técnica Pomodoro es un método de gestión del tiempo que utiliza un temporizador para dividir el trabajo en intervalos, tradicionalmente de 25 minutos de duración, separados por breves descansos.",
+      "workDuration": "Duración del trabajo (minutos):",
+      "shortBreakDuration": "Duración del descanso corto (minutos):",
+      "longBreakDuration": "Duración del descanso largo (minutos):",
+      "totalCycles": "Número de ciclos antes del descanso largo:",
+      "technique": "TÉCNICA POMODORO",
+      "techniqueDescription": "1. Trabaja durante un período de tiempo establecido. 2. Toma un breve descanso. 3. Repite 4 veces. 4. Toma un descanso más largo. 5. Repite el ciclo completo.",
+      "startButton": "Iniciar Pomodoro",
+      "pauseButton": "Pausar",
+      "resumeButton": "Reanudar",
+      "stopButton": "Detener",
+      "workPhase": "Trabajando",
+      "shortBreakPhase": "Descanso Corto",
+      "longBreakPhase": "Descanso Largo",
+      "workTitle": "¡Vuelve al trabajo!",
+      "workMessage": "El descanso ha terminado. Es hora de volver a concentrarse en tu escritura.",
+      "shortBreakTitle": "Hora de un descanso corto",
+      "shortBreakMessage": "Toma un breve descanso y refresca tu mente.",
+      "longBreakTitle": "Hora de un descanso largo",
+      "longBreakMessage": "¡Bien hecho! Toma un descanso más largo para recargar energías.",
+      "pomodoroActive": "Pomodoro Activo"
     },
     "subchapter": "Subcapítulo",
     "addSubchapter": "Añadir subcapítulo"
@@ -676,8 +703,7 @@
         "backupLabel": "Respalda tu trabajo:",
         "dangerMode": "No temas usar el Modo Peligro cuando te sientas bloqueado o desmotivado. La presión de tiempo puede ayudar a silenciar tu crítico interior y hacer que fluyan las palabras. Muchos escritores encuentran que sus mejores ideas surgen durante estas sesiones de escritura concentradas y bajo presión, cuando no tienen tiempo para cuestionarse a sí mismos.",
         "dangerModeLabel": "Usa el Modo Peligro:",
-        "organization": "Aprovecha las funciones de organización de Wryterio creando una estructura clara de capítulos antes de sumergirte en la escritura. Tener una hoja de ruta para tu libro puede prevenir el bloqueo del escritor y ayudarte a mantener un flujo narrativo coherente a lo largo de tu proyecto. Siempre puedes ajustar la estructura a medida que evoluciona tu proyecto.",
-        "organizationLabel": "Organiza tus capítulos:"
+        "organization": "Aprovecha las funciones de organización de Wryterio creando una estructura clara de capítulos antes de sumergirte en la escritura. Tener una hoja de ruta para tu libro puede prevenir el bloqueo del escritor y ayudarte a mantener un flujo narrativo coherente a lo largo de tu proyecto. Siempre puedes ajustar la estructura a medida que evoluciona tu proyecto."
       }
     }
   },

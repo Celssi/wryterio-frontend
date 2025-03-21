@@ -3,6 +3,9 @@
     "name": "Wryterio",
     "description": "Eine Schreib-App für Autoren"
   },
+  "common": {
+    "untitledBook": "Unbenanntes Buch"
+  },
   "nav": {
     "home": "Startseite",
     "editor": "Editor",
@@ -197,6 +200,30 @@
       "minutes": "Minuten",
       "words": "Wörter",
       "dangerModeActive": "Gefahrenmodus Aktiv"
+    },
+    "pomodoro": {
+      "title": "POMODORO-TIMER",
+      "description": "Die Pomodoro-Technik ist eine Zeitmanagementmethode, die einen Timer verwendet, um die Arbeit in Intervalle aufzuteilen, traditionell 25 Minuten lang, getrennt durch kurze Pausen.",
+      "workDuration": "Arbeitszeit (Minuten):",
+      "shortBreakDuration": "Kurze Pausendauer (Minuten):",
+      "longBreakDuration": "Lange Pausendauer (Minuten):",
+      "totalCycles": "Anzahl der Zyklen vor langer Pause:",
+      "technique": "POMODORO-TECHNIK",
+      "techniqueDescription": "1. Arbeite für eine festgelegte Zeit. 2. Mache eine kurze Pause. 3. Wiederhole dies 4 Mal. 4. Mache eine längere Pause. 5. Wiederhole den gesamten Zyklus.",
+      "startButton": "Pomodoro starten",
+      "pauseButton": "Pause",
+      "resumeButton": "Fortsetzen",
+      "stopButton": "Stopp",
+      "workPhase": "Arbeiten",
+      "shortBreakPhase": "Kurze Pause",
+      "longBreakPhase": "Lange Pause",
+      "workTitle": "Zurück zur Arbeit!",
+      "workMessage": "Die Pause ist vorbei. Zeit, sich wieder auf das Schreiben zu konzentrieren.",
+      "shortBreakTitle": "Zeit für eine kurze Pause",
+      "shortBreakMessage": "Mache eine kurze Pause und erfrische deinen Geist.",
+      "longBreakTitle": "Zeit für eine lange Pause",
+      "longBreakMessage": "Gut gemacht! Gönn dir eine längere Pause zur Erholung.",
+      "pomodoroActive": "Pomodoro aktiv"
     },
     "subchapter": "Unterkapitel",
     "addSubchapter": "Unterkapitel hinzufügen"

@@ -25,29 +25,41 @@ import { MouseEvent as ReactMouseEvent, useEffect, useState } from 'react';
 import { BookHeader } from './BookHeader';
 import { DangerModeModal } from './DangerModeModal';
 import { EditorTabs } from './EditorTabs';
+import { usePomodoro } from './hooks/usePomodoro';
+import { PomodoroModal } from './PomodoroModal';
 
 interface EditorContentProps extends BoxProps {
   onFullscreenChange?: (isFullscreen: boolean) => void;
 }
 
 export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorContentProps) => {
-  const bookStateStore = useBookStateStore();
-  const chapterOperationsStore = useChapterOperationsStore();
-  const editorStateStore = useEditorStateStore();
-  const bookOperationsStore = useBookOperationsStore();
-  const { currentBook, currentChapter, openChapters } = bookStateStore;
-
-  const toast = useToast();
   const { t } = useLocalization();
+  const toast = useToast();
+  const editorStateStore = useEditorStateStore();
+  const bookStateStore = useBookStateStore();
+  const bookOperationsStore = useBookOperationsStore();
+  const chapterOperationsStore = useChapterOperationsStore();
   const { colors } = useThemeValues();
 
+  // Retrieve data from stores
+  const currentBook = bookStateStore.currentBook;
+  const openChapters = bookStateStore.openChapters;
+  const currentChapter = currentBook?.chapters.find(chapter => chapter.id === bookStateStore.currentChapter?.id);
+
   // Use EditorStateStore for settings bar and fullscreen
-  const { isFullscreen, showSettingsBar, isDangerMode } = editorStateStore;
+  const { isFullscreen, showSettingsBar, isDangerMode, isPomodoroActive } = editorStateStore;
 
   // For danger mode modal
   const [isDangerModeModalOpen, setIsDangerModeModalOpen] = useState(false);
   // Track if book metadata tab is visible
   const [isBookMetadataVisible, setIsBookMetadataVisible] = useState(false);
+  const [isPomodoroModalOpen, setIsPomodoroModalOpen] = useState(false);
+
+  // Get current word count for danger mode initialization
+  const currentWordCount = currentChapter ? countWords(currentChapter.content || '') : 0;
+
+  // Hooks
+  const { formatTime, getCurrentPhaseInfo } = usePomodoro();
 
   // Set book metadata visibility to false when a chapter is selected
   useEffect(() => {
@@ -142,6 +154,17 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
     }
   };
 
+  // Toggle pomodoro modal
+  const togglePomodoroModal = () => {
+    if (isPomodoroActive) {
+      // If already in pomodoro mode, turn it off
+      editorStateStore.togglePomodoro();
+    } else {
+      // Open modal to configure pomodoro
+      setIsPomodoroModalOpen(true);
+    }
+  };
+
   // Create new chapter handler
   const handleCreateChapter = async () => {
     await chapterOperationsStore.addChapter(
@@ -177,6 +200,12 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
           isDangerMode={isDangerMode}
           onBookTitleChange={title => bookOperationsStore.updateBookTitle(title)}
           onToggleDangerMode={toggleDangerModeModal}
+          onTogglePomodoro={togglePomodoroModal}
+          isPomodoroActive={isPomodoroActive}
+          pomodoroTimeRemaining={editorStateStore.pomodoroTimeRemaining}
+          pomodoroPhase={editorStateStore.pomodoroPhase}
+          formatTime={formatTime}
+          getCurrentPhaseInfo={getCurrentPhaseInfo}
         />
 
         {openChapters.length > 0 || isBookMetadataVisible ? (
@@ -184,7 +213,7 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
             {/* Custom Tabs */}
             <EditorTabs
               openChapters={openChapters}
-              currentChapter={currentChapter}
+              currentChapter={currentChapter || null}
               onTabChange={handleTabChange}
               onCloseTab={handleCloseTab}
               onChapterTitleUpdate={title =>
@@ -284,8 +313,11 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
       <DangerModeModal
         isOpen={isDangerModeModalOpen}
         onClose={() => setIsDangerModeModalOpen(false)}
-        currentWordCount={currentChapter ? countWords(currentChapter.content || '') : 0}
+        currentWordCount={currentWordCount}
       />
+
+      {/* Pomodoro Modal */}
+      <PomodoroModal isOpen={isPomodoroModalOpen} onClose={() => setIsPomodoroModalOpen(false)} />
     </Box>
   );
 });

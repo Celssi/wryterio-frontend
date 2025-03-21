@@ -43,6 +43,9 @@ export default function Changelog() {
             <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
               {t('changelog.v030.added.bookMetadataTab')}
             </Box>
+            <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
+              {t('changelog.v030.added.pomodoroTimer')}
+            </Box>
           </Box>
 
           <Heading

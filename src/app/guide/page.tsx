@@ -6,7 +6,7 @@ import { useThemeValues } from '@/components/ui/providers';
 import { BulletList, BulletListItem, SectionHeading } from '@/components/ui/typography';
 import { useLocalization } from '@/hooks';
 import { VStack } from '@chakra-ui/react';
-import { Book, CreditCard, FileText, Layers, Settings, Skull } from 'lucide-react';
+import { Book, CreditCard, FileText, Layers, Settings, Skull, Timer } from 'lucide-react';
 
 export default function GuidePage() {
   const { colors } = useThemeValues();
@@ -123,6 +123,30 @@ export default function GuidePage() {
               question={t('guide.features.dangerMode.questions.extremeMode.question')}
               answer={t('guide.features.dangerMode.questions.extremeMode.answer')}
               accentColor="red.500"
+            />
+          </FeatureCard>
+
+          {/* Pomodoro Timer */}
+          <FeatureCard
+            icon={<Timer size={20} />}
+            title={t('guide.features.pomodoro.title')}
+            description={t('guide.features.pomodoro.description')}
+            iconColor="blue.500"
+          >
+            <FAQItem
+              question={t('guide.features.pomodoro.questions.what.question')}
+              answer={t('guide.features.pomodoro.questions.what.answer')}
+              accentColor="blue.500"
+            />
+            <FAQItem
+              question={t('guide.features.pomodoro.questions.customize.question')}
+              answer={t('guide.features.pomodoro.questions.customize.answer')}
+              accentColor="blue.500"
+            />
+            <FAQItem
+              question={t('guide.features.pomodoro.questions.use.question')}
+              answer={t('guide.features.pomodoro.questions.use.answer')}
+              accentColor="blue.500"
             />
           </FeatureCard>
 

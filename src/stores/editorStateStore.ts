@@ -22,6 +22,17 @@ export class EditorStateStore {
   dangerModeStartTime: number = 0;
   dangerWordsAtStart: number = 0;
   dangerIsIdle: boolean = false;
+  
+  // Pomodoro timer states
+  isPomodoroActive: boolean = false;
+  pomodoroPhase: 'work' | 'shortBreak' | 'longBreak' = 'work';
+  pomodoroWorkDuration: number = 25; // Default 25 minutes
+  pomodoroShortBreakDuration: number = 5; // Default 5 minutes
+  pomodoroLongBreakDuration: number = 15; // Default 15 minutes
+  pomodoroStartTime: number = 0;
+  pomodoroCycleCount: number = 0; // Tracks completed work sessions
+  pomodoroTimeRemaining: number = 0; // Remaining time in current phase (seconds)
+  pomodoroTotalCycles: number = 4; // Default 4 cycles before long break
 
   constructor() {
     makeAutoObservable(this);
@@ -40,6 +51,14 @@ export class EditorStateStore {
     this.updateDangerLastTypingTime = this.updateDangerLastTypingTime.bind(this);
     this.checkDangerModeGoalReached = this.checkDangerModeGoalReached.bind(this);
     this.resetDangerMode = this.resetDangerMode.bind(this);
+    this.togglePomodoro = this.togglePomodoro.bind(this);
+    this.resetPomodoro = this.resetPomodoro.bind(this);
+    this.setPomodoroWorkDuration = this.setPomodoroWorkDuration.bind(this);
+    this.setPomodoroShortBreakDuration = this.setPomodoroShortBreakDuration.bind(this);
+    this.setPomodoroLongBreakDuration = this.setPomodoroLongBreakDuration.bind(this);
+    this.setPomodoroTotalCycles = this.setPomodoroTotalCycles.bind(this);
+    this.updatePomodoroTimeRemaining = this.updatePomodoroTimeRemaining.bind(this);
+    this.advancePomodoroPhase = this.advancePomodoroPhase.bind(this);
   }
 
   /**
@@ -168,5 +187,102 @@ export class EditorStateStore {
       const wordsWritten = currentWordCount - this.dangerWordsAtStart;
       return wordsWritten >= this.dangerGoalValue;
     }
+  }
+
+  /**
+   * Toggle Pomodoro timer
+   */
+  togglePomodoro() {
+    this.isPomodoroActive = !this.isPomodoroActive;
+
+    if (this.isPomodoroActive) {
+      // Starting Pomodoro - initialize values
+      this.pomodoroStartTime = Date.now();
+      this.pomodoroPhase = 'work';
+      this.pomodoroCycleCount = 0;
+      this.pomodoroTimeRemaining = this.pomodoroWorkDuration * 60; // Convert to seconds
+    } else {
+      // Ending Pomodoro - reset values
+      this.resetPomodoro();
+    }
+  }
+
+  /**
+   * Reset Pomodoro timer values
+   */
+  resetPomodoro() {
+    this.pomodoroPhase = 'work';
+    this.pomodoroStartTime = 0;
+    this.pomodoroCycleCount = 0;
+    this.pomodoroTimeRemaining = 0;
+  }
+
+  /**
+   * Set Pomodoro work duration
+   */
+  setPomodoroWorkDuration(minutes: number) {
+    this.pomodoroWorkDuration = minutes;
+    if (this.isPomodoroActive && this.pomodoroPhase === 'work') {
+      this.pomodoroTimeRemaining = minutes * 60;
+    }
+  }
+
+  /**
+   * Set Pomodoro short break duration
+   */
+  setPomodoroShortBreakDuration(minutes: number) {
+    this.pomodoroShortBreakDuration = minutes;
+    if (this.isPomodoroActive && this.pomodoroPhase === 'shortBreak') {
+      this.pomodoroTimeRemaining = minutes * 60;
+    }
+  }
+
+  /**
+   * Set Pomodoro long break duration
+   */
+  setPomodoroLongBreakDuration(minutes: number) {
+    this.pomodoroLongBreakDuration = minutes;
+    if (this.isPomodoroActive && this.pomodoroPhase === 'longBreak') {
+      this.pomodoroTimeRemaining = minutes * 60;
+    }
+  }
+
+  /**
+   * Set total number of cycles before a long break
+   */
+  setPomodoroTotalCycles(cycles: number) {
+    this.pomodoroTotalCycles = cycles;
+  }
+
+  /**
+   * Update remaining time in current Pomodoro phase
+   */
+  updatePomodoroTimeRemaining(seconds: number) {
+    this.pomodoroTimeRemaining = seconds;
+  }
+
+  /**
+   * Advance to the next Pomodoro phase
+   */
+  advancePomodoroPhase() {
+    if (this.pomodoroPhase === 'work') {
+      this.pomodoroCycleCount += 1;
+      
+      // After completing specified number of work sessions, take a long break
+      if (this.pomodoroCycleCount % this.pomodoroTotalCycles === 0) {
+        this.pomodoroPhase = 'longBreak';
+        this.pomodoroTimeRemaining = this.pomodoroLongBreakDuration * 60;
+      } else {
+        this.pomodoroPhase = 'shortBreak';
+        this.pomodoroTimeRemaining = this.pomodoroShortBreakDuration * 60;
+      }
+    } else {
+      // After any break, go back to work phase
+      this.pomodoroPhase = 'work';
+      this.pomodoroTimeRemaining = this.pomodoroWorkDuration * 60;
+    }
+    
+    // Reset the start time for the new phase
+    this.pomodoroStartTime = Date.now();
   }
 }
