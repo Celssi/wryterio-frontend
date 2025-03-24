@@ -174,7 +174,7 @@ export default function RegisterPage() {
           <Button
             onClick={handleGoogleLogin}
             width="full"
-            variant="secondary"
+            variant="outline"
             disabled={isSubmitting}
           >
             <Flex align="center" gap={2} justify="center">

@@ -21,7 +21,7 @@ export function ClientBlogPostPage({ post }: ClientBlogPostPageProps) {
     <PageContainer maxWidth="960px">
       <Flex mb={6}>
         <Link href="/blog" passHref>
-          <Button variant="secondary">
+          <Button variant="outline">
             <ArrowLeft size={16} style={{ marginRight: '8px' }} />
             {t('blog.backToBlog')}
           </Button>

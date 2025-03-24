@@ -39,7 +39,10 @@ export const Navbar = () => {
           { href: '/editor', label: t('nav.editor') },
           { href: '/profile', label: t('nav.profile') },
         ]
-      : [{ href: '/pricing', label: t('nav.pricing') }]),
+      : [
+          { href: '/pricing', label: t('nav.pricing') },
+          { href: '/login', label: t('nav.login') },
+        ]),
   ];
 
   const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);

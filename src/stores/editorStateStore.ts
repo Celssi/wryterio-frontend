@@ -13,6 +13,10 @@ export class EditorStateStore {
   // Whether the sidebar is open (especially important for mobile)
   isSidebarOpen: boolean = false;
 
+  // Modal states
+  isPomodoroModalOpen: boolean = false;
+  isDangerModeModalOpen: boolean = false;
+
   // Danger mode states
   isDangerMode: boolean = false;
   dangerGoalType: 'time' | 'words' = 'time';
@@ -59,6 +63,10 @@ export class EditorStateStore {
     this.setPomodoroTotalCycles = this.setPomodoroTotalCycles.bind(this);
     this.updatePomodoroTimeRemaining = this.updatePomodoroTimeRemaining.bind(this);
     this.advancePomodoroPhase = this.advancePomodoroPhase.bind(this);
+    this.openPomodoroModal = this.openPomodoroModal.bind(this);
+    this.closePomodoroModal = this.closePomodoroModal.bind(this);
+    this.openDangerModeModal = this.openDangerModeModal.bind(this);
+    this.closeDangerModeModal = this.closeDangerModeModal.bind(this);
   }
 
   /**
@@ -284,5 +292,33 @@ export class EditorStateStore {
 
     // Reset the start time for the new phase
     this.pomodoroStartTime = Date.now();
+  }
+
+  /**
+   * Open pomodoro modal
+   */
+  openPomodoroModal() {
+    this.isPomodoroModalOpen = true;
+  }
+
+  /**
+   * Close pomodoro modal
+   */
+  closePomodoroModal() {
+    this.isPomodoroModalOpen = false;
+  }
+
+  /**
+   * Open danger mode modal
+   */
+  openDangerModeModal() {
+    this.isDangerModeModalOpen = true;
+  }
+
+  /**
+   * Close danger mode modal
+   */
+  closeDangerModeModal() {
+    this.isDangerModeModalOpen = false;
   }
 }

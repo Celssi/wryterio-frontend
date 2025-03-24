@@ -38,13 +38,17 @@ export const EditorContent = observer(() => {
   );
 
   // Use EditorStateStore for settings bar and fullscreen
-  const { isFullscreen, showSettingsBar } = editorStateStore;
+  const {
+    isFullscreen,
+    showSettingsBar,
+    isDangerModeModalOpen,
+    isPomodoroModalOpen,
+    closeDangerModeModal,
+    closePomodoroModal,
+  } = editorStateStore;
 
-  // For danger mode modal
-  const [isDangerModeModalOpen, setIsDangerModeModalOpen] = useState(false);
   // Track if book metadata tab is visible
   const [isBookMetadataVisible, setIsBookMetadataVisible] = useState(false);
-  const [isPomodoroModalOpen, setIsPomodoroModalOpen] = useState(false);
 
   // Get current word count for danger mode initialization
   const currentWordCount = currentChapter ? countWords(currentChapter.content || '') : 0;
@@ -207,12 +211,12 @@ export const EditorContent = observer(() => {
       {/* Danger Mode Modal */}
       <DangerModeModal
         isOpen={isDangerModeModalOpen}
-        onClose={() => setIsDangerModeModalOpen(false)}
+        onClose={() => closeDangerModeModal()}
         currentWordCount={currentWordCount}
       />
 
       {/* Pomodoro Modal */}
-      <PomodoroModal isOpen={isPomodoroModalOpen} onClose={() => setIsPomodoroModalOpen(false)} />
+      <PomodoroModal isOpen={isPomodoroModalOpen} onClose={() => closePomodoroModal()} />
     </Box>
   );
 });

@@ -54,7 +54,8 @@ const getVariantStyles = (variant: ButtonVariant, themeProps: ThemeStyleProps) =
       bg: isDark ? 'rgba(255, 255, 255, 0.3)' : 'transparent',
     },
     outline: {
-      borderColor: colors.borderColor,
+      borderColor: colors.primaryButtonBorder,
+      bg: isDark ? 'rgba(0, 0, 0, 0.4)' : 'rgba(255, 255, 255, 0.4)',
       _hover: {
         bg: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.02)',
       },

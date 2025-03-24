@@ -150,7 +150,7 @@ export const DangerModeModal = observer(
                       borderRadius="md"
                       borderLeft="4px solid"
                       borderColor={colors.dangerHighlightBorderColor}
-                      mb={4}
+                      my={8}
                     >
                       <Flex align="center" mb={2} gap={2}>
                         <Skull color={colors.dangerTextColor} size={16} />

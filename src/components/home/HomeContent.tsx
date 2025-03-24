@@ -46,7 +46,7 @@ export default function HomeContent() {
           </Link>
 
           <Link href="/about" passHref>
-            <Button variant="secondary" size="lg" w="100%">
+            <Button variant="outline" size="lg" w="100%">
               {t('home.learnMore')}
             </Button>
           </Link>

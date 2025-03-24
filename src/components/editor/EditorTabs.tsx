@@ -241,7 +241,7 @@ export const EditorTabs = observer(
             </Box>
 
             {/* Tab Controls */}
-            <Flex align="center" mr={3} flexShrink={0} minWidth="65px" justify="flex-end">
+            <Flex align="center" mx={3} flexShrink={0} minWidth="65px" justify="flex-end">
               {/* Only show these controls when metadata tab is not active */}
               {!isBookMetadataVisible && (
                 <>

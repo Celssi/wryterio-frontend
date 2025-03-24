@@ -1,5 +1,5 @@
 import { useThemeValues } from '@/components/ui';
-import { Box, Button, Flex, FlexProps } from '@chakra-ui/react';
+import { Button, Flex, FlexProps } from '@chakra-ui/react';
 import { Editor } from '@tiptap/react';
 import {
   Bold,
@@ -59,13 +59,6 @@ export const TiptapToolbar = ({ editor, ...props }: TiptapToolbarProps) => {
         <Italic size={16} />
       </Button>
 
-      <Box
-        borderLeft="1px solid"
-        borderColor={colors.editorToolbarDividerColor}
-        mx={2}
-        height="20px"
-      />
-
       {/* Code formatting */}
       <Button
         size="sm"
@@ -100,13 +93,6 @@ export const TiptapToolbar = ({ editor, ...props }: TiptapToolbarProps) => {
         <Quote size={16} />
       </Button>
 
-      <Box
-        borderLeft="1px solid"
-        borderColor={colors.editorToolbarDividerColor}
-        mx={2}
-        height="20px"
-      />
-
       {/* Lists */}
       <Button
         size="sm"
@@ -130,13 +116,6 @@ export const TiptapToolbar = ({ editor, ...props }: TiptapToolbarProps) => {
         <ListOrdered size={16} />
       </Button>
 
-      <Box
-        borderLeft="1px solid"
-        borderColor={colors.editorToolbarDividerColor}
-        mx={2}
-        height="20px"
-      />
-
       {/* Horizontal rule */}
       <Button
         size="sm"
@@ -147,13 +126,6 @@ export const TiptapToolbar = ({ editor, ...props }: TiptapToolbarProps) => {
       >
         <MinusSquare size={16} />
       </Button>
-
-      <Box
-        borderLeft="1px solid"
-        borderColor={colors.editorToolbarDividerColor}
-        mx={2}
-        height="20px"
-      />
 
       {/* Undo/Redo */}
       <Button

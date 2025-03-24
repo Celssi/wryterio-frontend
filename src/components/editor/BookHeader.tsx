@@ -31,6 +31,8 @@ export const BookHeader = observer(({ bookTitle, book, ...props }: BookHeaderPro
     pomodoroPhase,
     toggleDangerMode,
     togglePomodoro,
+    openPomodoroModal,
+    openDangerModeModal,
   } = editorStateStore;
   const currentChapterId = bookStateStore.currentChapter?.id;
   const { extremeModeTimeRemaining } = useDangerMode(currentChapterId);
@@ -105,7 +107,13 @@ export const BookHeader = observer(({ bookTitle, book, ...props }: BookHeaderPro
             icon={Clock}
             isActive={isPomodoroActive}
             label={pomodoroButtonLabel}
-            onClick={() => togglePomodoro()}
+            onClick={() => {
+              if (isPomodoroActive) {
+                togglePomodoro();
+              } else {
+                openPomodoroModal();
+              }
+            }}
             bg={isPomodoroActive ? phaseColor : undefined}
             borderColor={isPomodoroActive ? phaseColor : undefined}
             _hover={{
@@ -118,7 +126,13 @@ export const BookHeader = observer(({ bookTitle, book, ...props }: BookHeaderPro
             icon={Skull}
             isActive={isDangerMode}
             label={dangerButtonLabel}
-            onClick={() => toggleDangerMode(totalWordCount)}
+            onClick={() => {
+              if (isDangerMode) {
+                toggleDangerMode(totalWordCount);
+              } else {
+                openDangerModeModal();
+              }
+            }}
             bg={isDangerMode ? 'red.500' : undefined}
             borderColor={isDangerMode ? 'red.500' : undefined}
             animation={

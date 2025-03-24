@@ -620,9 +620,12 @@ const sharedComponentTokens: SharedComponentTokens = {
   },
   gradient: {
     light: {
-      background: 'radial-gradient(circle at 25% 10%, rgba(100, 200, 230, 0.05) 0%, transparent 50%)',
-      header: 'linear-gradient(to right, rgba(236, 253, 255, 0.8) 0%, rgba(236, 250, 254, 0.8) 100%)',
-      sidebar: 'linear-gradient(to bottom, rgba(236, 253, 255, 0.5) 0%, rgba(240, 248, 255, 0.5) 100%)',
+      background:
+        'radial-gradient(circle at 25% 10%, rgba(100, 200, 230, 0.05) 0%, transparent 50%)',
+      header:
+        'linear-gradient(to right, rgba(236, 253, 255, 0.8) 0%, rgba(236, 250, 254, 0.8) 100%)',
+      sidebar:
+        'linear-gradient(to bottom, rgba(236, 253, 255, 0.5) 0%, rgba(240, 248, 255, 0.5) 100%)',
       editor: 'radial-gradient(circle at 15% 50%, rgba(240, 255, 255, 0.4) 0%, transparent 70%)',
     },
     dark: {
@@ -782,7 +785,8 @@ export const tokens = {
           premiumPlanHeadingColor: sharedComponentTokens.dialog.pricing.premiumPlanHeadingColor,
           premiumPlanTextColor: sharedComponentTokens.dialog.pricing.premiumPlanTextColor,
           premiumPlanPriceColor: sharedComponentTokens.dialog.pricing.premiumPlanPriceColor,
-          premiumPlanDisclaimerColor: sharedComponentTokens.dialog.pricing.premiumPlanDisclaimerColor,
+          premiumPlanDisclaimerColor:
+            sharedComponentTokens.dialog.pricing.premiumPlanDisclaimerColor,
         },
       },
       alert: sharedComponentTokens.alert,

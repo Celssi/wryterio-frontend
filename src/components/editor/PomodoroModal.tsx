@@ -113,7 +113,7 @@ export const PomodoroModal = observer(({ isOpen, onClose }: PomodoroModalProps) 
               </Box>
 
               <Box px={6} py={5}>
-                <Dialog.Body p={0} mb={5}>
+                <Dialog.Body p={0} mb={5} gap={4} display="flex" flexDirection="column">
                   <Text fontWeight="medium" fontSize="md" mb={4}>
                     {t('editor.pomodoro.description')}
                   </Text>
@@ -161,7 +161,7 @@ export const PomodoroModal = observer(({ isOpen, onClose }: PomodoroModalProps) 
                     borderLeftWidth="4px"
                     borderLeftStyle="solid"
                     borderLeftColor={isDark ? '#90CDF4' : '#3182CE'}
-                    mb={4}
+                    my={4}
                   >
                     <Flex align="center" mb={2} gap={2}>
                       <Clock size={16} color={isDark ? '#90CDF4' : '#3182CE'} />

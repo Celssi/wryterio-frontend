@@ -137,7 +137,7 @@ export default function PricingPage() {
           </Box>
           {user === null && (
             <Box p={6} pt={0}>
-              <Button variant="secondary" width="full" onClick={() => router.push('/register')}>
+              <Button variant="outline" width="full" onClick={() => router.push('/register')}>
                 {user ? t('page.currentPlan') : t('page.signUpFree')}
               </Button>
             </Box>

@@ -138,7 +138,7 @@ export default function LoginPage() {
             onClick={handleGoogleLogin}
             width="full"
             disabled={isSubmitting}
-            variant={isAccountDeletion ? 'danger' : 'secondary'}
+            variant={isAccountDeletion ? 'danger' : 'outline'}
           >
             <Flex align="center" gap={2} justify="center">
               <FcGoogle size={20} />

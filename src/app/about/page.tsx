@@ -80,7 +80,7 @@ export default function AboutPage() {
         </Link>
 
         <Link href="/home" passHref>
-          <Button variant="secondary" size="lg" w="100%">
+          <Button variant="outline" size="lg" w="100%">
             {t('about.backToHome')}
           </Button>
         </Link>
