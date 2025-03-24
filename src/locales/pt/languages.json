@@ -1,0 +1,27 @@
+{
+  "languages": {
+    "en": "Inglês",
+    "fi": "Finlandês",
+    "de": "Alemão",
+    "fr": "Francês",
+    "es": "Espanhol",
+    "sv": "Sueco",
+    "no": "Norueguês",
+    "et": "Estoniano",
+    "it": "Italiano",
+    "pl": "Polonês",
+    "ru": "Russo",
+    "uk": "Ucraniano",
+    "da": "Dinamarquês",
+    "pt": "Português"
+  },
+  "languageSelector": {
+    "label": "Selecionar idioma"
+  },
+  "theme": {
+    "light": "Claro",
+    "dark": "Escuro",
+    "lightMode": "Modo claro",
+    "darkMode": "Modo escuro"
+  }
+} 

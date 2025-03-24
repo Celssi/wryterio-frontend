@@ -140,11 +140,9 @@ export default function LoginPage() {
 
             <Button
               type="submit"
-              variant="primary"
-              width="full"
-              mt={4}
               disabled={isSubmitting}
-              colorScheme={isAccountDeletion ? 'red' : undefined}
+              variant={isAccountDeletion ? 'danger' : 'primary'}
+              w="full"
             >
               {isSubmitting
                 ? t('loggingInButton')
@@ -167,9 +165,8 @@ export default function LoginPage() {
           <Button
             onClick={handleGoogleLogin}
             width="full"
-            variant="secondary"
             disabled={isSubmitting}
-            colorScheme={isAccountDeletion ? 'red' : undefined}
+            variant={isAccountDeletion ? 'danger' : 'secondary'}
           >
             <Flex align="center" gap={2} justify="center">
               <FcGoogle size={20} />

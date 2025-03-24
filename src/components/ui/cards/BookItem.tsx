@@ -47,7 +47,6 @@ export const BookItem = observer(
           variant={isActive ? 'solid' : 'ghost'}
           justifyContent="space-between"
           onClick={handleSelect}
-          role="group"
           size="md"
           py={{ base: 3, md: 4 }}
           px="3"
@@ -70,7 +69,6 @@ export const BookItem = observer(
           transition="all 0.2s"
           className="book-item"
           disabled={isSelecting}
-          aria-label={title}
         >
           <Flex flex="1" align="center" overflow="hidden">
             <Box
@@ -109,7 +107,6 @@ export const BookItem = observer(
                 justifyContent="center"
                 cursor="pointer"
                 color={colors.deleteButtonColor}
-                aria-label={`Delete ${title}`}
                 role="button"
               >
                 <Trash2 size={16} />
@@ -143,7 +140,6 @@ export const BookItem = observer(
               _hover={{
                 bg: colors.expandButtonHoverBg,
               }}
-              aria-label={isExpanded ? `Collapse ${title}` : `Expand ${title}`}
               role="button"
             >
               <ChevronRight size={16} />

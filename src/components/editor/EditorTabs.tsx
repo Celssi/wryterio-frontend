@@ -252,7 +252,6 @@ export const EditorTabs = observer(
                   {/* Settings button */}
                   <IconButton
                     icon={Settings}
-                    aria-label="Settings"
                     onClick={editorStateStore.toggleSettingsBar}
                     size="sm"
                     css={{

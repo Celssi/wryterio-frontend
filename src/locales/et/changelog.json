@@ -1,0 +1,53 @@
+{
+  "changelog": {
+    "title": "Muudatuste logi",
+    "lastUpdated": "Viimati uuendatud",
+    "version": "Versioon",
+    "date": "Kuupäev",
+    "added": "Lisatud",
+    "changed": "Muudetud",
+    "fixed": "Parandatud",
+    "removed": "Eemaldatud",
+    "improved": "Täiustatud",
+    "stayTuned": "Jälgige meid, et saada teavet uuenduste ja uute funktsioonide kohta!",
+    "v040": {
+      "added": {
+        "notes": "Märkmete funktsioon ideede, uurimistöö ja meeldetuletuste salvestamiseks, mis on seotud teie kirjutamisega",
+        "storyElements": "Loo elementide süsteem tegelaste, asukohtade ja muude narratiivsete komponentide jälgimiseks"
+      },
+      "improved": {
+        "metadata": "Täiustatud raamatu metaandmete haldus parema korralduse ja rohkemate valikutega"
+      }
+    },
+    "v030": {
+      "added": {
+        "bookMetadataTab": "Uus mittesuletav raamatu metaandmete vahekaart raamatuandmetele lihtsamaks juurdepääsuks",
+        "pomodoroTimer": "Pomodoro taimeri funktsioon produktiivseteks kirjutamisseanssideks kohandatavate töö- ja pauside kestustega"
+      },
+      "improved": {
+        "bookManagement": "Täiustatud raamatute haldamine pühendatud raamatu üksikasjade vahekaardiga"
+      }
+    },
+    "v020": {
+      "added": {
+        "subchapters": "Alapeatükkide funktsioon sisu paremaks korraldamiseks",
+        "richText": "Rikkalik tekstiredaktor vormindusvalikutega",
+        "dragDrop": "Peatükkide ja alapeatükkide lohistamise ja kukutamise korraldamine"
+      },
+      "changed": {
+        "ui": "Täiustatud kasutajaliides redaktori kogemuse jaoks",
+        "performance": "Täiustatud jõudlus suuremate dokumentide jaoks"
+      }
+    },
+    "v010": {
+      "added": {
+        "initialRelease": "Wryterio esialgne väljalase",
+        "bookChapter": "Raamatute ja peatükkide haldamine",
+        "darkMode": "Tume ja hele režiim",
+        "textEditor": "Põhiline tekstiredaktor",
+        "authentication": "Kasutajakontod ja autentimine",
+        "languages": "Mitmekeelne tugi"
+      }
+    }
+  }
+} 

@@ -1,0 +1,180 @@
+{
+  "guide": {
+    "title": "Brugervejledning",
+    "subtitle": "Lær hvordan du bruger funktionerne i Wryterio og får mest muligt ud af din skriveoplevelse.",
+    "introduction": {
+      "title": "Velkommen til Wryterio",
+      "description": "Denne vejledning vil hjælpe dig med at forstå hovedfunktionerne i Wryterio og hvordan du bruger dem effektivt. Wryterio er designet til at være enkelt og intuitivt, så du kan fokusere på din skrivning uden distraktioner. Uanset om du arbejder på en roman, novelle eller et andet skriveprojekt, giver Wryterio dig de værktøjer, du har brug for til at organisere dit arbejde og forblive produktiv."
+    },
+    "features": {
+      "title": "Funktionsvejledning",
+      "bookManagement": {
+        "title": "Boghåndtering",
+        "description": "Bøger er hovedbeholdere for dine skriveprojekter. Hver bog kan indeholde flere kapitler og fungerer som en organisatorisk enhed for dit arbejde.",
+        "questions": {
+          "create": {
+            "question": "Hvordan opretter jeg en ny bog?",
+            "answer": "For at oprette en ny bog skal du klikke på knappen 'Ny Bog' øverst i sidepanelet på editorsiden. Dette vil straks oprette en ny bog med en standardtitel og et første kapitel. Din nye bog vil vises i sidepanelet, og du kan begynde at skrive med det samme. Standardtitlen vil være noget som 'Bogtitel', som du nemt kan ændre. Du kan oprette flere bøger for at holde forskellige projekter separate og organiserede."
+          },
+          "bookMetadata": {
+            "question": "Hvordan redigerer jeg min bogs metadata?",
+            "answer": "Wryterio har en dedikeret fane til Bogmetadata, der vises som den første fane i editoren. Denne ikke-lukkelige fane giver dig nem adgang til alle din bogs vigtige detaljer. Her kan du redigere din bogs titel, forfatternavn, beskrivelse og indstille et målordantal for hele bogen. Fanen Bogmetadata viser også dit nuværende ordantal og fremskridt mod dit mål med en visuel fremskridtsbjælke, der opdateres automatisk, mens du skriver. Denne centraliserede placering gør det lettere at vedligeholde konsistente oplysninger om din bog gennem hele din skriveproces."
+          },
+          "delete": {
+            "question": "Hvordan sletter jeg en bog, jeg ikke længere har brug for?",
+            "answer": "For at slette en bog skal du finde den i sidepanelet og se efter skraldespandsikonet, der vises, når du holder musen over bogtitlen. Klik på dette ikon for at starte sletningsprocessen. Du vil blive bedt om at bekræfte denne handling, da sletning af en bog permanent vil fjerne alle dens kapitler og indhold. Sørg for at eksportere din bog før sletning, hvis du måske får brug for indholdet senere, da denne handling ikke kan fortrydes."
+          }
+        }
+      },
+      "chapterManagement": {
+        "title": "Kapitelhåndtering",
+        "description": "Kapitler hjælper dig med at organisere din bog i logiske sektioner, hvilket gør din skriveproces mere struktureret og lettere at navigere i.",
+        "questions": {
+          "create": {
+            "question": "Hvordan tilføjer jeg kapitler til min bog?",
+            "answer": "For at tilføje et nyt kapitel til din bog skal du først vælge bogen i sidepanelet. Klik derefter på knappen 'Tilføj Kapitel', der vises under de eksisterende kapitler. Dette vil oprette et nyt kapitel med en standardtitel som 'Nyt Kapitel 1' (tallet stiger baseret på eksisterende kapitler). Kapitlet vil vises i din bogs kapitelliste i sidepanelet, klar til at du kan begynde at skrive indhold."
+          },
+          "subchapters": {
+            "question": "Hvordan opretter og organiserer jeg underkapitler?",
+            "answer": "For at oprette et underkapitel skal du først finde forældrekapitlet i sidepanelet. Klik på udvid-knappen (trekantikonet) ved siden af kapitlet for at se dets indhold, og se derefter efter knappen 'Tilføj Underkapitel' nederst i det udvidede kapitel. Underkapitler vises indlejret under deres forældrekapitel og skaber et visuelt hierarki. Underkapitler er særligt nyttige til at opdele større kapitler i mere håndterbare sektioner eller til at organisere scener inden for et kapitel."
+          },
+          "reorder": {
+            "question": "Hvordan kan jeg ændre rækkefølgen af mine kapitler?",
+            "answer": "Wryterio gør det nemt at omarrangere dine kapitler ved hjælp af træk-og-slip-funktionalitet. Klik og hold på et hvilket som helst kapitel i sidepanelet, og træk det til dets nye position. Mens du trækker, vil du se en visuel indikator, der viser, hvor kapitlet vil blive placeret, når du slipper museknappen. Du kan flytte kapitler op eller ned i din bog eller endda trække et kapitel over på et andet kapitel for at gøre det til et underkapitel. Den samme træk-og-slip-funktionalitet fungerer til at omarrangere underkapitler inden for deres forældrekapitel."
+          },
+          "navigate": {
+            "question": "Hvad er den bedste måde at navigere mellem kapitler på?",
+            "answer": "I Wryterio navigerer du mellem kapitler ved hjælp af sidepanelet, hvor alle dine bøger og kapitler vises i en træstruktur. Klik blot på et kapitel i sidepanelet for at springe til det. Sidepanelet giver et klart organisatorisk overblik over hele din bogstruktur, hvilket gør det nemt at finde og vælge det specifikke kapitel, du vil arbejde på. Du kan udvide eller sammenklappe kapitler, der indeholder underkapitler, for bedre at organisere din visning af bogens struktur."
+          }
+        }
+      },
+      "editor": {
+        "title": "Editorfunktioner",
+        "description": "Editoren er hjertet af Wryterio og giver et rent, distriktionsfrit miljø, hvor du kan fokusere på din skrivning med nyttige værktøjer lige ved hånden.",
+        "questions": {
+          "wordCount": {
+            "question": "Hvordan fungerer ordtællingsfunktionen?",
+            "answer": "Wryterio sporer automatisk dit ordantal, mens du skriver, og viser disse oplysninger nederst i editoren. Denne funktion hjælper dig med at overvåge dine fremskridt uden at skulle tælle ord manuelt. Du kan se både det samlede ordantal for det aktuelle kapitel og i nogle visninger ordantallet for hele din bog. Dette er særligt nyttigt, hvis du arbejder mod et specifikt ordantal, såsom at opfylde et indsendelseskrav eller opretholde konsistens på tværs af kapitler."
+          },
+          "fullscreen": {
+            "question": "Hvordan kan jeg bruge fuldskærmstilstand til fokuseret skrivning?",
+            "answer": "For at gå ind i fuldskærmstilstand skal du se efter fuldskærmsikonet i editorens værktøjslinje (repræsenteret ved udvidende pile). Ved at klikke på dette ikon udvides editoren til at fylde hele din skærm og skjuler alle andre grænsefladeelementer, herunder sidepanelet, header og footer. Dette skaber et fuldstændigt distraktionsfrit miljø, hvor du kun kan fokusere på din skrivning. For at forlade fuldskærmstilstand skal du trykke på Escape-tasten eller klikke på minimere-ikonet, der vises, når du flytter markøren."
+          },
+          "autoSave": {
+            "question": "Hvordan beskytter funktionen automatisk gem mit arbejde?",
+            "answer": "Wryterios automatiske gemfunktion gemmer løbende dit arbejde, mens du skriver, hvilket eliminerer behovet for manuelt at gemme og beskytter dig mod at miste indhold på grund af uventede hændelser som browsernedbrydning eller strømafbrydelser. Du vil bemærke en lille indikator, der viser, hvornår dit arbejde sidst blev gemt. Den automatiske gemning sker efter korte pauser i din skrivning eller når du navigerer mellem kapitler. Dette betyder, at du kan fokusere på at skrive uden at bekymre dig om at miste dine fremskridt, og du kan trygt lukke applikationen velvidende, at dit arbejde er blevet bevaret."
+          }
+        }
+      },
+      "notesAndElements": {
+        "title": "Noter og Historielementer",
+        "description": "Organiser dine idéer og hold styr på karakterer, steder og andre historielementer sammen med dit manuskript for nem reference.",
+        "questions": {
+          "notes": {
+            "question": "Hvordan opretter og håndterer jeg noter?",
+            "answer": "Du kan oprette noter ved at klikke på fanen 'Noter' i sidepanelet og derefter vælge knappen 'Tilføj Note'. Noter kan bruges til at skrive idéer, påmindelser eller research, der er relevant for din skrivning. Hver note kan gives en titel og indhold, og du kan organisere dem efter bog eller kapitel. Noter kan søges i og tilgås hurtigt under skrivning, hvilket giver dig mulighed for at opretholde dit kreative flow uden at miste vigtige idéer."
+          },
+          "storyElements": {
+            "question": "Hvad er historielementer, og hvordan bruger jeg dem?",
+            "answer": "Historielementer er specialiserede noter til at spore karakterer, steder, genstande og andre tilbagevendende komponenter i din fortælling. For at oprette et historieelement skal du gå til fanen 'Historie-elementer' og vælge den type element, du vil tilføje. Hver elementtype har tilpassede felter designet til det pågældende element - for eksempel inkluderer karakterelementer felter til træk, baggrund og relationer. Du kan derefter henvise til disse elementer i din skrivning for konsistens."
+          },
+          "filter": {
+            "question": "Hvordan finder jeg specifikke noter eller elementer?",
+            "answer": "Sektionerne med noter og historielementer inkluderer et kraftfuldt filtreringssystem. Du kan søge efter titel, indhold eller elementtype. Du kan også filtrere elementer efter bog- eller kapitelassociation. Dette gør det nemt at finde det, du leder efter, selv når du har omfattende noter og historielementer. Filteret opdateres i realtid, mens du skriver, hvilket hjælper dig med hurtigt at indsnævre din søgning til den nøjagtige information, du har brug for."
+          }
+        }
+      },
+      "dangerMode": {
+        "title": "Fare-tilstand",
+        "description": "Fare-tilstand er Wryterios unikke produktivitetsfunktion, der er designet til at hjælpe dig med at overvinde skriveblokering og komme igennem vanskelige skriveperioder ved at tilføje tidspres.",
+        "questions": {
+          "activate": {
+            "question": "Hvordan aktiverer jeg Fare-tilstand?",
+            "answer": "For at aktivere Fare-tilstand skal du se efter kranieikonet i editorens header. Ved at klikke på dette ikon åbnes Fare-tilstand indstillingspanelet, hvor du kan konfigurere dine sessionsparametre. Du kan indstille tidsgrænser, ordantal mål eller vælge forskellige intensitetsniveauer. Når du har konfigureret dine præferencer, skal du klikke på knappen 'Start fare-tilstand' for at begynde din tidsbegrænsede skriveperiode. Grænsefladen vil ændre sig for at indikere, at Fare-tilstand er aktiv, ofte med visuelle signaler som en nedtællingstimer eller farveændringer for at skabe en følelse af hastværk."
+          },
+          "goals": {
+            "question": "Hvordan indstiller og bruger jeg mål i Fare-tilstand?",
+            "answer": "Når du konfigurerer Fare-tilstand, kan du indstille enten tidsbaserede mål (skriv i en bestemt varighed) eller ordantal mål (skriv et bestemt antal ord). For tidsbaserede mål skal du indtaste det antal minutter, du vil skrive kontinuerligt. For ordantal mål skal du angive, hvor mange ord du sigter efter at skrive i løbet af sessionen. Disse mål skaber produktivt pres, der kan hjælpe med at overvinde skriveblokering. Systemet vil spore dine fremskridt mod dit mål i realtid og vise dig, hvor meget tid der er tilbage, eller hvor mange ord du stadig mangler at skrive for at nå dit mål."
+          },
+          "extremeMode": {
+            "question": "Hvad sker der præcist i Ekstrem Tilstand?",
+            "answer": "Ekstrem Tilstand er den mest intense version af Fare-tilstand og bør bruges med forsigtighed. Når du aktiverer Ekstrem Tilstand, begynder en timer at tælle ned. Hvis du stopper med at skrive i mere end en kort pause (20 sekunder), vil dit nuværende kapitel blive slettet permanent. Dette skaber maksimalt pres for at fortsætte med at skrive kontinuerligt. Mens dette lyder hårdt, finder mange forfattere, at det eliminerer prokrastination og tvinger dem til at overvinde mentale blokeringer. Ekstrem Tilstand bør kun bruges, når du virkelig sidder fast og har brug for et dramatisk skub for at få ordene til at flyde. Lav altid en sikkerhedskopi, før du bruger Ekstrem Tilstand, hvis du er bekymret for potentielt at miste indhold."
+          }
+        }
+      },
+      "pomodoro": {
+        "title": "Pomodoro Timer",
+        "description": "Pomodoro Timeren hjælper dig med at opretholde fokus og produktivitet ved at strukturere dine skriveperioder i overskuelige intervaller med indbyggede pauser.",
+        "questions": {
+          "what": {
+            "question": "Hvad er Pomodoro-teknikken?",
+            "answer": "Pomodoro-teknikken er en tidsstyringsmetode, der bruger en timer til at opdele arbejdet i intervaller, traditionelt 25 minutter lange, adskilt af korte pauser. Disse intervaller er kendt som 'Pomodoros'. Efter at have gennemført et bestemt antal Pomodoros (normalt 4), tager du en længere pause. Denne teknik hjælper med at bekæmpe prokrastination og opretholde fokus ved at skabe en rytme af koncentreret arbejde efterfulgt af hvileperioder. I Wryterio implementerer Pomodoro Timeren denne teknik til at hjælpe dig med at strukturere dine skriveperioder effektivt og undgå udbrændthed."
+          },
+          "customize": {
+            "question": "Hvordan tilpasser jeg Pomodoro-indstillingerne?",
+            "answer": "For at tilpasse din Pomodoro-oplevelse skal du klikke på timerikonet i editorens værktøjslinje for at åbne Pomodoro-indstillingsvinduet. Her kan du justere fire nøgleparametre: arbejdsvarighed (hvor lang tid hver fokuseret skriveperiode varer), kort pausevarighed (længden af dine regelmæssige pauser), lang pausevarighed (længden af din forlængede pause efter at have gennemført et sæt af arbejdsintervaller) og det samlede antal cyklusser, før du tager en lang pause. Disse indstillinger giver dig mulighed for at skræddersy Pomodoro-teknikken til din personlige arbejdsrytme og præferencer. For eksempel, hvis du foretrækker længere fokusperioder, kan du indstille en 40-minutters arbejdsvarighed i stedet for de traditionelle 25 minutter."
+          },
+          "use": {
+            "question": "Hvordan bruger jeg Pomodoro Timeren under skrivning?",
+            "answer": "Efter at have konfigureret dine Pomodoro-indstillinger skal du klikke på 'Start Pomodoro' for at begynde din første arbejdsperiode. Timeren vil blive vist i editorens værktøjslinje og vise din nuværende fase (Arbejder, Kort Pause eller Lang Pause) og den resterende tid. Når en arbejdsperiode slutter, vil du modtage en meddelelse om, at det er tid til en pause. På samme måde, når en pause slutter, vil du blive underrettet om, at det er tid til at vende tilbage til skrivningen. Du kan pause, genoptage eller stoppe timeren når som helst ved hjælp af kontrollerne, der vises i værktøjslinjen. Pomodoro Timeren kører i baggrunden og giver dig mulighed for at fokusere på din skrivning, mens den blidt styrer din arbejds/pause-rytme."
+          }
+        }
+      },
+      "settings": {
+        "title": "App-indstillinger",
+        "description": "Wryterio tilbyder forskellige tilpasningsmuligheder for at skræddersy applikationen til dine præferencer og arbejdsstil.",
+        "questions": {
+          "language": {
+            "question": "Hvordan ændrer jeg applikationssproget?",
+            "answer": "Wryterio understøtter flere sprog for at gøre applikationen tilgængelig for brugere over hele verden. For at ændre sproget skal du se efter sprogdropdown i applikationsgrænsefladen. Ved at klikke på denne dropdown vises en liste over tilgængelige sprog. Vælg dit foretrukne sprog fra listen, og grænsefladen vil straks opdateres for at vise tekst på dit valgte sprog. Alle menuer, knapper og systemmeddelelser vil blive oversat, hvilket gør det lettere at bruge applikationen på dit modersmål."
+          },
+          "theme": {
+            "question": "Hvordan skifter jeg mellem lys og mørk tilstand?",
+            "answer": "Wryterio tilbyder både lys og mørk tema for at passe til forskellige arbejdsmiljøer og personlige præferencer. For at ændre temaet skal du se efter temaknappen i indstillingsmenuen, repræsenteret ved sol- og måneikonerne. Ved at klikke på denne knap skifter du mellem lys tilstand (ideel til dagbrug eller kraftigt oplyste miljøer) og mørk tilstand (som reducerer øjenbelastning i lavt belyste omgivelser og kan være mere behagelig for natlige skriveperioder). Applikationen husker din præference og vil automatisk anvende dit valgte tema, når du vender tilbage."
+          },
+          "password": {
+            "question": "Hvordan ændrer jeg min adgangskode?",
+            "answer": "For at ændre din adgangskode i Wryterio skal du navigere til Profilsiden ved at klikke på din brugeravatar og vælge 'Profil' fra dropdown-menuen. I Kontosektionen finder du en 'Skift Adgangskode'-formular, hvor du skal indtaste din nuværende adgangskode og din nye adgangskode to gange for at bekræfte. Af sikkerhedsmæssige årsager skal din nye adgangskode opfylde visse kompleksitetskrav, såsom at inkludere store og små bogstaver, tal og specialtegn. Bemærk, at hvis du har tilmeldt dig ved hjælp af Google-godkendelse, vil du ikke se denne mulighed for at ændre adgangskode. I stedet skal du ændre din adgangskode gennem dine Google-kontoindstillinger, da Google administrerer dine godkendelsesoplysninger."
+          }
+        }
+      },
+      "premium": {
+        "title": "Premium Abonnement",
+        "description": "Wryterio tilbyder et premium abonnement, der låser op for yderligere funktioner og fordele for at forbedre din skriveoplevelse.",
+        "questions": {
+          "benefits": {
+            "question": "Hvilke fordele får jeg med Premium?",
+            "answer": "Et Wryterio Premium-abonnement låser op for flere kraftfulde funktioner for at forbedre din skriveoplevelse. Premium-medlemmer får adgang til avancerede redigeringsværktøjer, udvidet lagerkapacitet til flere bøger og kapitler (gratisplanen er begrænset til én bog og tre kapitler), prioriteret kundesupport og tidlig adgang til nye funktioner, før de frigives til offentligheden. Du vil også kunne bruge Wryterio uden nogen annoncer, nyde yderligere temamuligheder til at tilpasse dit skrivemiljø og få adgang til eksklusive skriveskabeloner designet til forskellige genrer og skrivestile."
+          },
+          "upgrade": {
+            "question": "Hvordan opgraderer jeg til Premium?",
+            "answer": "For at opgradere til Wryterio Premium skal du klikke på din profilavatar i øverste højre hjørne og vælge 'Profil' fra dropdown-menuen. I Abonnementssektionen finder du en 'Opgrader til Premium'-knap. Ved at klikke på denne knap kommer du til prisside, hvor du kan se de tilgængelige abonnementsmuligheder. Vælg din foretrukne plan (månedlig, årlig eller livstid), og følg derefter betalingsprocessen drevet af Stripe, en sikker betalingsprocessor. Wryterio accepterer kreditkort og nogle gange andre betalingsmetoder afhængigt af din placering. Dine Premium-fordele vil blive aktiveret umiddelbart efter vellykket betaling."
+          },
+          "cancel": {
+            "question": "Hvordan opsiger jeg mit Premium-abonnement?",
+            "answer": "Hvis du har brug for at opsige dit Premium-abonnement, skal du gå til din Profilside ved at klikke på din brugeravatar og vælge 'Profil'. I Abonnementssektionen skal du klikke på knappen 'Administrer Abonnement', som vil tage dig til Stripe Customer Portal. Derfra skal du vælge 'Opsig Abonnement' og følge anvisningerne for at bekræfte opsigelsen. Dit abonnement vil forblive aktivt indtil slutningen af din nuværende faktureringsperiode, så du mister ikke straks adgang til Premium-funktioner. Der er ingen opsigelsesgebyrer, og du kan altid genabonnere i fremtiden. Hvis du ønsker at genaktivere før din nuværende periode slutter, vil du se en 'Genaktiver Abonnement'-mulighed i din Profil."
+          }
+        }
+      }
+    },
+    "tips": {
+      "title": "Tips til Bedre Skrivning",
+      "description": "Her er nogle tips til at hjælpe dig med at få det meste ud af Wryterio og forbedre din skriveproces:",
+      "list": {
+        "regular": "Opbyg en skrivevane ved at bruge Wryterio regelmæssigt, selv hvis det bare er i 15-30 minutter hver dag. Konsekvent praksis er nøglen til at forbedre dine skrivefærdigheder og gøre fremskridt på længere projekter. Mange succesfulde forfattere tilskriver deres produktivitet ikke til maratonskrivesessioner, men til regelmæssige, konsekvente skrivevaner, der akkumuleres over tid.",
+        "regularLabel": "Skriv regelmæssigt:",
+        "backup": "Mens Wryterio automatisk gemmer dit arbejde, er det stadig god praksis periodisk at eksportere dine bøger som en sikkerhedskopi. Dette giver et ekstra lag beskyttelse til din skrivning og giver dig mulighed for at opbevare kopier på forskellige enheder eller cloudtjenester for yderligere sikkerhed og sindsro.",
+        "backupLabel": "Sikkerhedskopier dit arbejde:",
+        "dangerMode": "Vær ikke bange for at bruge Fare-tilstand, når du føler dig fastlåst eller umotiveret. Tidspresset kan hjælpe med at bringe din indre kritiker til tavshed og få ordene til at flyde. Mange forfattere finder, at deres bedste idéer opstår under disse fokuserede, pressede skriveperioder, når de ikke har tid til at tvivle på sig selv.",
+        "dangerModeLabel": "Brug Fare-tilstand:",
+        "organization": "Udnyt Wryterios organisatoriske funktioner ved at skabe en klar kapitelstruktur, før du dykker ned i skrivningen. At have et vejkort for din bog kan forhindre skriveblokering og hjælpe dig med at opretholde et konsistent narrativt flow gennem dit projekt. Du kan altid justere strukturen, efterhånden som dit projekt udvikler sig.",
+        "organizationLabel": "Organiser dine kapitler:"
+      }
+    }
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Indsigt og tips om skrivning, produktivitet og personlig vækst",
+    "backToBlog": "Tilbage til Blog"
+  }
+} 

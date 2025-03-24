@@ -1,10 +1,10 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components/ui';
+import { DialogActionButton, useColorMode, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useEditorStateStore } from '@/stores';
-import { Box, Button, Dialog, Flex, Input, Portal, Text } from '@chakra-ui/react';
-import { AlertTriangle, Skull } from 'lucide-react';
+import { Box, Dialog, Flex, Input, Portal, Text } from '@chakra-ui/react';
+import { AlertTriangle, Skull, X } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useRef, useState } from 'react';
 
@@ -239,53 +239,22 @@ export const DangerModeModal = observer(
                   </Dialog.Body>
 
                   <Dialog.Footer gap={3} p={0} display="flex" justifyContent="flex-end" mt={4}>
-                    <Dialog.CloseTrigger asChild>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        ref={cancelRef}
-                        color={colors.mutedTextColor}
-                        aria-label={t('editor.dialogs.cancel')}
-                        minW="auto"
-                        h="auto"
-                        p={1}
-                        _hover={{
-                          bg: 'transparent',
-                          color: colors.textColor,
-                          opacity: 0.8,
-                        }}
-                        position="absolute"
-                        top="18px"
-                        right="16px"
-                      >
-                        <Box as="span" fontSize="3xl" fontWeight="normal">
-                          ×
-                        </Box>
-                      </Button>
-                    </Dialog.CloseTrigger>
-                    <Button
-                      colorScheme="red"
-                      size="md"
-                      onClick={handleStartDangerMode}
-                      _hover={{
-                        bg: colors.dangerButtonHoverBg,
-                      }}
-                      _active={{
-                        bg: colors.dangerButtonActiveBg,
-                      }}
-                      fontWeight="medium"
-                      transition="all 0.2s"
-                      px={5}
-                      py={2.5}
-                      borderRadius="md"
-                      boxShadow={colors.dangerButtonShadow}
-                      bg={colors.dangerButtonBg}
-                      border="none"
+                    <Dialog.CloseTrigger
+                      position="absolute"
+                      top="12px"
+                      right="12px"
+                      zIndex="1"
+                      p="2"
+                      borderRadius="full"
+                      _hover={{ bg: isDark ? 'whiteAlpha.200' : 'blackAlpha.50' }}
                     >
+                      <X size={18} color={isDark ? 'white' : '#718096'} />
+                    </Dialog.CloseTrigger>
+                    <DialogActionButton variant="danger" onClick={handleStartDangerMode}>
                       <Text as="span" color={colors.dangerIconColor}>
                         {t('editor.dangerMode.startButton')}
                       </Text>
-                    </Button>
+                    </DialogActionButton>
                   </Dialog.Footer>
                 </Box>
               </Dialog.Content>

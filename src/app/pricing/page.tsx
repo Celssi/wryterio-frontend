@@ -135,28 +135,26 @@ export default function PricingPage() {
               <Text color={colors.textColor}>{t('plans.free.threeChapters')}</Text>
             </Box>
           </Box>
-          <Box p={6} pt={0}>
-            <Button
-              variant="secondary"
-              width="full"
-              onClick={() => router.push('/register')}
-              disabled={user !== null}
-              size="md"
-              height="48px"
-              minWidth="100px"
-              fontSize="md"
-              padding="12px 24px"
-              aria-label={user ? t('page.currentPlan') : t('page.signUpFree')}
-            >
-              {user ? t('page.currentPlan') : t('page.signUpFree')}
-            </Button>
-          </Box>
+          {user === null && (
+            <Box p={6} pt={0}>
+              <Button variant="secondary" width="full" onClick={() => router.push('/register')}>
+                {user ? t('page.currentPlan') : t('page.signUpFree')}
+              </Button>
+            </Box>
+          )}
         </Section>
 
         {/* Premium Plan */}
         <Section accentColor={colors.accentColor}>
           <Box position="relative">
-            <Box bg={colors.accentColor} px={4} py={1} width="100%" textAlign="center">
+            <Box
+              bg={colors.accentColor}
+              px={4}
+              py={1}
+              width="100%"
+              textAlign="center"
+              borderRadius="md"
+            >
               <Text fontSize="sm" fontWeight="bold" color="white">
                 {t('plans.recommended')}
               </Text>
@@ -208,12 +206,6 @@ export default function PricingPage() {
               width="full"
               onClick={isSubscribed ? handleManageSubscription : handleSubscribe}
               loading={isLoading}
-              size="md"
-              height="48px"
-              minWidth="100px"
-              fontSize="md"
-              padding="12px 24px"
-              aria-label={isSubscribed ? t('page.manageSubscription') : t('page.subscribeNow')}
             >
               {isSubscribed ? t('page.manageSubscription') : t('page.subscribeNow')}
             </Button>

@@ -71,7 +71,6 @@ export const DialogHeader = ({
           size="sm"
           ref={cancelRef as any}
           color={colors.dialogCloseButtonColor}
-          aria-label={closeButtonLabel}
           minW="auto"
           h="auto"
           p={1}

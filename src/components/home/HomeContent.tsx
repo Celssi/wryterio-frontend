@@ -121,7 +121,6 @@ export default function HomeContent() {
                   marginTop: '20px',
                   minHeight: '48px',
                 }}
-                aria-label={t('pricing.page.signUpFree')}
               >
                 <Button variant="outline" size="md" width="full" mt={4}>
                   {t('pricing.page.signUpFree')}
@@ -194,7 +193,6 @@ export default function HomeContent() {
                   marginTop: '20px',
                   minHeight: '48px',
                 }}
-                aria-label={t('pricing.page.subscribeNow')}
               >
                 <Button variant="primary" size="md" width="full" mt={4}>
                   {t('pricing.page.subscribeNow')}
@@ -206,4 +204,4 @@ export default function HomeContent() {
       </Flex>
     </PageContainer>
   );
-} 
+}

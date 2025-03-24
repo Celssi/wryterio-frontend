@@ -1,0 +1,180 @@
+{
+  "guide": {
+    "title": "Käyttöopas",
+    "subtitle": "Opi käyttämään Wryterion ominaisuuksia ja saa paras mahdollinen kirjoituskokemus.",
+    "introduction": {
+      "title": "Tervetuloa Wryterioon",
+      "description": "Tämän oppaan avulla ymmärrät Wryterion pääominaisuudet ja miten käyttää niitä tehokkaasti. Wryterio on suunniteltu olemaan yksinkertainen ja intuitiivinen, jotta voit keskittyä kirjoittamiseen ilman häiriötekijöitä. Kirjoitat sitten romaania, novellia tai mitä tahansa muuta kirjoitusprojektia, Wryterio tarjoaa työkalut, joita tarvitset työsi organisointiin ja tuottavuuden ylläpitämiseen."
+    },
+    "features": {
+      "title": "Ominaisuusopas",
+      "bookManagement": {
+        "title": "Kirjojen hallinta",
+        "description": "Kirjat ovat kirjoitusprojektiesi pääsäiliöt. Jokainen kirja voi sisältää useita lukuja ja toimii työsi organisointiyksikkönä.",
+        "questions": {
+          "create": {
+            "question": "Miten luon uuden kirjan?",
+            "answer": "Luodaksesi uuden kirjan, napsauta 'Uusi kirja' -painiketta sivupalkin yläosassa editorisivulla. Tämä luo välittömästi uuden kirjan oletusotsikoilla ja ensimmäisellä luvulla. Uusi kirjasi ilmestyy sivupalkkiin, ja voit aloittaa kirjoittamisen heti. Oletusotsikko on jotain kuten 'Kirjan otsikko', jonka voit helposti muuttaa. Voit luoda useita kirjoja pitääksesi eri projektit erillään ja organisoituina."
+          },
+          "bookMetadata": {
+            "question": "Miten muokkaan kirjani metatietoja?",
+            "answer": "Wryteriossa on omistettu Kirjan metatiedot -välilehti, joka näkyy ensimmäisenä välilehtenä editorissa. Tästä suljettavissa olevasta välilehdestä pääset helposti käsiksi kaikkiin kirjasi tärkeisiin tietoihin. Täällä voit muokata kirjasi otsikkoa, tekijän nimeä, kuvausta ja asettaa tavoitesanamäärän koko kirjalle. Kirjan metatiedot -välilehti näyttää myös nykyisen sanamääräsi ja edistymisesi kohti tavoitettasi, visuaalisen edistymispalkin avulla, joka päivittyy automaattisesti kirjoittaessasi. Tämä keskitetty sijainti helpottaa kirjasi yhdenmukaisten tietojen ylläpitoa koko kirjoitusprosessin ajan."
+          },
+          "delete": {
+            "question": "Miten poistan kirjan, jota en enää tarvitse?",
+            "answer": "Poistaaksesi kirjan, etsi se sivupalkista ja etsi roskakorikuvake, joka ilmestyy, kun viet hiiren kirjan otsikon päälle. Napsauta tätä kuvaketta aloittaaksesi poistoprosessin. Sinulta kysytään vahvistusta tälle toiminnolle, koska kirjan poistaminen poistaa pysyvästi kaikki sen luvut ja sisällön. Muista viedä kirjasi ennen poistamista, jos saatat tarvita sisältöä myöhemmin, sillä tätä toimintoa ei voi kumota."
+          }
+        }
+      },
+      "chapterManagement": {
+        "title": "Lukujen hallinta",
+        "description": "Luvut auttavat sinua järjestämään kirjasi loogisiin osioihin, tehden kirjoitusprosessistasi jäsennellymmän ja helpomman navigoida.",
+        "questions": {
+          "create": {
+            "question": "Miten lisään lukuja kirjaani?",
+            "answer": "Lisätäksesi uuden luvun kirjaasi, valitse ensin kirja sivupalkista. Napsauta sitten 'Lisää luku' -painiketta, joka ilmestyy olemassa olevien lukujen alle. Tämä luo uuden luvun oletusotsikolla kuten 'Uusi luku 1' (numero kasvaa olemassa olevien lukujen perusteella). Luku ilmestyy kirjasi lukuluetteloon sivupalkkiin, valmiina sisällön kirjoittamisen aloittamiseen."
+          },
+          "subchapters": {
+            "question": "Miten luon ja järjestän alalukuja?",
+            "answer": "Luodaksesi alaluvun, etsi ensin pääluku sivupalkista. Napsauta laajennuspainiketta (kolmioikoni) luvun vieressä nähdäksesi sen sisällön, ja etsi sitten 'Lisää alaluku' -painike laajennetun luvun alareunassa. Alaluvut näkyvät sisennettyinä pääluvun alla, luoden visuaalisen hierarkian. Alaluvut ovat erityisen hyödyllisiä suurempien lukujen jakamisessa hallittavampiin osioihin tai kohtausten järjestämisessä luvun sisällä."
+          },
+          "reorder": {
+            "question": "Miten voin muuttaa lukujeni järjestystä?",
+            "answer": "Wryterio tekee lukujen uudelleenjärjestämisestä helppoa vedä ja pudota -toiminnallisuuden avulla. Napsauta ja pidä kiinni mistä tahansa luvusta sivupalkissa, ja vedä se sitten uuteen sijaintiinsa. Vetäessäsi näet visuaalisen osoittimen, joka näyttää, mihin luku sijoitetaan, kun vapautat hiiren painikkeen. Voit siirtää lukuja ylös tai alas kirjassasi, tai jopa vetää luvun toisen luvun päälle tehdäksesi siitä alaluvun. Sama vedä ja pudota -toiminnallisuus toimii alalukujen uudelleenjärjestämisessä niiden pääluvun sisällä."
+          },
+          "navigate": {
+            "question": "Mikä on paras tapa navigoida lukujen välillä?",
+            "answer": "Wryteriossa navigoit lukujen välillä käyttämällä sivupalkkia, missä kaikki kirjasi ja lukusi näkyvät puurakenteessa. Napsauta yksinkertaisesti mitä tahansa lukua sivupalkissa siirtyäksesi siihen. Sivupalkki tarjoaa selkeän organisoidun näkymän koko kirjasi rakenteesta, tehden helpoksi löytää ja valita tietty luku, jota haluat työstää. Voit laajentaa tai supistaa lukuja, jotka sisältävät alalukuja, järjestääksesi paremmin näkymäsi kirjan rakenteesta."
+          }
+        }
+      },
+      "editor": {
+        "title": "Editorin ominaisuudet",
+        "description": "Editori on Wryterion sydän, tarjoten puhtaan, häiriöttömän ympäristön, jossa voit keskittyä kirjoittamiseen hyödyllisten työkalujen ollessa käden ulottuvilla.",
+        "questions": {
+          "wordCount": {
+            "question": "Miten sanamääräominaisuus toimii?",
+            "answer": "Wryterio seuraa automaattisesti sanamäärääsi kirjoittaessasi, näyttäen tämän tiedon editorin alaosassa. Tämä ominaisuus auttaa sinua seuraamaan edistymistäsi ilman, että sinun tarvitsee laskea sanoja manuaalisesti. Voit nähdä sekä nykyisen luvun kokonaissanamäärän että joissakin näkymissä koko kirjasi sanamäärän. Tämä on erityisen hyödyllistä, jos työskentelet kohti tiettyä sanamäärätavoitetta, kuten toimitusvaatimuksen täyttämistä tai lukujen välisen johdonmukaisuuden ylläpitämistä."
+          },
+          "fullscreen": {
+            "question": "Miten voin käyttää koko näytön tilaa keskittyneeseen kirjoittamiseen?",
+            "answer": "Siirtyäksesi koko näytön tilaan, etsi koko näytön kuvake editorin työkalupalkista (kuvattu laajenevilla nuolilla). Tämän kuvakkeen napsauttaminen laajentaa editorin täyttämään koko näyttösi, piilottaen kaikki muut käyttöliittymäelementit, mukaan lukien sivupalkin, ylätunnisteen ja alatunnisteen. Tämä luo täysin häiriöttömän ympäristön, jossa voit keskittyä ainoastaan kirjoittamiseesi. Poistuaksesi koko näytön tilasta, paina Escape-näppäintä tai napsauta pienennä-kuvaketta, joka ilmestyy, kun liikutat kursoriasi."
+          },
+          "autoSave": {
+            "question": "Miten automaattinen tallennus suojaa työtäni?",
+            "answer": "Wryterion automaattinen tallennusominaisuus tallentaa työtäsi jatkuvasti kirjoittaessasi, poistaen tarpeen manuaaliselle tallentamiselle ja suojaten sinua sisällön menettämiseltä odottamattomien tapahtumien, kuten selainkaatumisten tai sähkökatkosten, vuoksi. Huomaat pienen ilmaisimen, joka näyttää, milloin työsi viimeksi tallennettiin. Automaattinen tallennus tapahtuu lyhyiden taukojen jälkeen kirjoittamisessasi tai kun navigoit lukujen välillä. Tämä tarkoittaa, että voit keskittyä kirjoittamiseen ilman huolta edistymisesi menettämisestä, ja voit sulkea sovelluksen turvallisesti tietäen, että työsi on säilytetty."
+          }
+        }
+      },
+      "notesAndElements": {
+        "title": "Muistiinpanot ja tarinaelementit",
+        "description": "Järjestä ideasi ja pidä kirjaa hahmoista, paikoista ja muista tarinaelementeistä käsikirjoituksesi rinnalla helppoa viittausta varten.",
+        "questions": {
+          "notes": {
+            "question": "Miten luon ja hallitsen muistiinpanoja?",
+            "answer": "Voit luoda muistiinpanoja napsauttamalla 'Muistiinpanot'-välilehteä sivupalkissa ja valitsemalla sitten 'Lisää muistiinpano' -painikkeen. Muistiinpanoja voidaan käyttää ideoiden, muistutusten tai kirjoittamiseen liittyvän tutkimuksen kirjaamiseen. Jokaiselle muistiinpanolle voidaan antaa otsikko ja sisältö, ja voit järjestää ne kirjan tai luvun mukaan. Muistiinpanot ovat haettavissa ja niihin pääsee nopeasti käsiksi kirjoittamisen aikana, mikä mahdollistaa luovan virtauksen ylläpitämisen menettämättä tärkeitä ideoita."
+          },
+          "storyElements": {
+            "question": "Mitä ovat tarinaelementit ja miten käytän niitä?",
+            "answer": "Tarinaelementit ovat erikoistuneita muistiinpanoja hahmojen, paikkojen, esineiden ja muiden toistuvien narratiivin komponenttien seuraamiseen. Luodaksesi tarinaelementtiin, mene 'Tarinaelementit'-välilehdelle ja valitse elementin tyyppi, jonka haluat lisätä. Jokaisella elementtityypillä on kyseiselle elementille suunnitellut mukautetut kentät - esimerkiksi hahmoelementin kenttiin sisältyvät piirteet, tausta ja suhteet. Voit sitten viitata näihin elementteihin kirjoituksessasi johdonmukaisuuden vuoksi."
+          },
+          "filter": {
+            "question": "Miten löydän tiettyjä muistiinpanoja tai elementtejä?",
+            "answer": "Muistiinpanojen ja tarinaelementtien osioissa on tehokas suodatusjärjestelmä. Voit hakea otsikon, sisällön tai elementtityypin perusteella. Voit myös suodattaa elementtejä kirjan tai luvun yhteyden perusteella. Tämä tekee helpoksi löytää etsimäsi, vaikka sinulla olisi laajoja muistiinpanoja ja tarinaelementtejä. Suodatin päivittyy reaaliajassa kirjoittaessasi, auttaen sinua nopeasti rajaamaan hakusi juuri tarvitsemaasi tietoon."
+          }
+        }
+      },
+      "dangerMode": {
+        "title": "Vaara-tila",
+        "description": "Vaara-tila on Wryterion ainutlaatuinen tuottavuusominaisuus, joka on suunniteltu auttamaan sinua voittamaan kirjoitusesteen ja puskemaan vaikeiden kirjoitusistuntojen läpi lisäämällä aikapainetta.",
+        "questions": {
+          "activate": {
+            "question": "Miten kytken Vaara-tilan päälle?",
+            "answer": "Aktivoidaksesi Vaara-tilan, etsi pääkallokuvake editorin yläosasta. Tämän kuvakkeen napsauttaminen avaa Vaara-tilan asetuspaneelin, jossa voit määrittää istuntoparametrisi. Voit asettaa aikarajoja, sanamäärätavoitteita tai valita eri intensiteettitasoja. Kun olet määrittänyt asetuksesi, napsauta 'Aloita Vaara-tila' -painiketta aloittaaksesi ajastetun kirjoitusistuntosi. Käyttöliittymä muuttuu osoittamaan, että Vaara-tila on aktiivinen, usein visuaalisilla vihjeillä kuten ajastimen laskurilla tai värimuutoksilla kiireellisyyden tunteen luomiseksi."
+          },
+          "goals": {
+            "question": "Miten asetan ja käytän tavoitteita Vaara-tilassa?",
+            "answer": "Vaara-tilaa määrittäessäsi voit asettaa joko aikaperusteisia tavoitteita (kirjoita tietyn ajan) tai sanamäärätavoitteita (kirjoita tietty määrä sanoja). Aikaperusteisille tavoitteille syötä minuuttimäärä, jonka haluat kirjoittaa jatkuvasti. Sanamäärätavoitteille määritä, kuinka monta sanaa tähtäät kirjoittamaan istunnon aikana. Nämä tavoitteet luovat tuottavaa painetta, joka voi auttaa voittamaan kirjoitusesteen. Järjestelmä seuraa edistymistäsi kohti tavoitettasi reaaliajassa, näyttäen kuinka paljon aikaa on jäljellä tai kuinka monta sanaa sinun vielä tarvitsee kirjoittaa saavuttaaksesi tavoitteesi."
+          },
+          "extremeMode": {
+            "question": "Mitä tarkalleen tapahtuu Äärimmäisessä tilassa?",
+            "answer": "Äärimmäinen tila on Vaara-tilan intensiivisin versio, ja sitä tulee käyttää varoen. Kun otat käyttöön Äärimmäisen tilan, ajastin alkaa laskea alaspäin. Jos lopetat kirjoittamisen pidemmäksi aikaa kuin lyhyt tauko (20 sekuntia), nykyinen lukusi poistetaan pysyvästi. Tämä luo maksimaalisen paineen jatkaa kirjoittamista keskeytyksettä. Vaikka tämä kuulostaa ankaralta, monet kirjoittajat huomaavat, että se poistaa viivyttelyn ja pakottaa heidät läpäisemään henkiset esteet. Äärimmäistä tilaa tulisi käyttää vain, kun olet todella jumissa ja tarvitset dramaattisen sysäyksen saadaksesi sanat virtaamaan. Tee aina varmuuskopio ennen Äärimmäisen tilan käyttöä, jos olet huolissasi mahdollisesta sisällön menettämisestä."
+          }
+        }
+      },
+      "pomodoro": {
+        "title": "Pomodoro-ajastin",
+        "description": "Pomodoro-ajastin auttaa sinua ylläpitämään keskittymistä ja tuottavuutta jäsentämällä kirjoitusistuntosi hallittaviin jaksoihin, joihin sisältyy taukoja.",
+        "questions": {
+          "what": {
+            "question": "Mikä on Pomodoro-tekniikka?",
+            "answer": "Pomodoro-tekniikka on ajanhallintamenetelmä, joka käyttää ajastinta työn jakamiseen jaksoihin, perinteisesti 25 minuutin pituisiin, joiden välissä on lyhyitä taukoja. Näitä jaksoja kutsutaan 'Pomodoro-jaksoiksi'. Suoritettuasi tietyn määrän Pomodoroja (yleensä 4), pidät pidemmän tauon. Tämä tekniikka auttaa torjumaan prokrastinaatiota ja ylläpitämään keskittymistä luomalla rytmin keskittyneen työskentelyn ja lepotaukojen välillä. Wryteriossa Pomodoro-ajastin toteuttaa tätä tekniikkaa auttaakseen sinua jäsentämään kirjoitusistuntosi tehokkaasti ja välttämään loppuunpalamista."
+          },
+          "customize": {
+            "question": "Miten mukautan Pomodoro-asetuksia?",
+            "answer": "Mukauttaaksesi Pomodoro-kokemustasi, napsauta ajastinkuvaketta editorin työkalupalkissa avataksesi Pomodoro-asetusvalikon. Täällä voit säätää neljää keskeistä parametria: työskentelyjakson kesto (kuinka kauan kukin keskittynyt kirjoitusistunto kestää), lyhyen tauon kesto (tavallisten taukojen pituus), pitkän tauon kesto (pidennetyn tauon pituus suoritettuasi sarjan työskentelyjaksoja) ja jaksojen kokonaismäärä ennen pitkän tauon pitämistä. Nämä asetukset mahdollistavat Pomodoro-tekniikan räätälöinnin omaan työrytmiisi ja mieltymyksiisi sopivaksi. Esimerkiksi, jos suosit pidempiä keskittymisjaksoja, voit asettaa 40 minuutin työskentelyjakson perinteisen 25 minuutin sijaan."
+          },
+          "use": {
+            "question": "Miten käytän Pomodoro-ajastinta kirjoittamisen aikana?",
+            "answer": "Määritettyäsi Pomodoro-asetukset, napsauta 'Aloita Pomodoro' aloittaaksesi ensimmäisen työskentelyistuntosi. Ajastin näkyy editorin työkalupalkissa ja näyttää nykyisen vaiheesi (Työskentely, Lyhyt tauko tai Pitkä tauko) sekä jäljellä olevan ajan. Kun työskentelyistunto päättyy, saat ilmoituksen, että on aika pitää tauko. Vastaavasti, kun tauko päättyy, saat ilmoituksen, että on aika palata kirjoittamiseen. Voit keskeyttää, jatkaa tai pysäyttää ajastimen milloin tahansa käyttämällä työkalupalkissa näkyviä säätimille. Pomodoro-ajastin toimii taustalla, jolloin voit keskittyä kirjoittamiseen samalla kun se ohjaa hellävaraisesti työ- ja taukorytmiäsi."
+          }
+        }
+      },
+      "settings": {
+        "title": "Sovelluksen asetukset",
+        "description": "Wryterio tarjoaa erilaisia mukautusmahdollisuuksia sovelluksen räätälöimiseksi mieltymystesi ja työskentelytapasi mukaan.",
+        "questions": {
+          "language": {
+            "question": "Miten vaihdan sovelluksen kielen?",
+            "answer": "Wryterio tukee useita kieliä tehdäkseen sovelluksesta saavutettavan käyttäjille maailmanlaajuisesti. Vaihtaaksesi kielen, etsi kielivalikko sovelluksen käyttöliittymässä. Tämän pudotusvalikon napsauttaminen näyttää luettelon saatavilla olevista kielistä. Valitse haluamasi kieli luettelosta, ja käyttöliittymä päivittyy välittömästi näyttämään tekstin valitsemallasi kielellä. Kaikki valikot, painikkeet ja järjestelmäviestit käännetään, mikä helpottaa sovelluksen käyttöä omalla äidinkielelläsi."
+          },
+          "theme": {
+            "question": "Miten vaihdan vaalean ja tumman tilan välillä?",
+            "answer": "Wryterio tarjoaa sekä vaalean että tumman teeman sopimaan erilaisiin työympäristöihin ja henkilökohtaisiin mieltymyksiin. Vaihtaaksesi teemaa, etsi teemakytkin asetusvalikosta, jota edustavat aurinko- ja kuukuvakkeet. Tämän kytkimen napsauttaminen vaihtaa vaalean tilan (ihanteellinen päiväkäyttöön tai kirkkaasti valaistuihin ympäristöihin) ja tumman tilan (joka vähentää silmien rasitusta vähävaloisissa olosuhteissa ja voi olla mukavampi yökirjoitusistuntoihin) välillä. Sovellus muistaa valintasi ja soveltaa automaattisesti valitsemaasi teemaa, kun palaat."
+          },
+          "password": {
+            "question": "Miten vaihdan salasanani?",
+            "answer": "Vaihtaaksesi salasanasi Wryteriossa, siirry Profiili-sivulle napsauttamalla käyttäjäkuvaasi ja valitsemalla 'Profiili' pudotusvalikosta. Tili-osiossa löydät 'Vaihda salasana' -lomakkeen, johon sinun on syötettävä nykyinen salasanasi ja uusi salasanasi kahdesti vahvistusta varten. Turvallisuussyistä uuden salasanasi on täytettävä tietyt vaatimukset, kuten sisällettävä isoja ja pieniä kirjaimia, numeroita ja erikoismerkkejä. Huomaa, että jos olet rekisteröitynyt Google-tunnistuksen avulla, et näe tätä salasananvaihtovaihtoehtoa. Sen sijaan sinun on vaihdettava salasanasi Google-tilisi asetusten kautta, koska Google hallinnoi tunnistustietojasi."
+          }
+        }
+      },
+      "premium": {
+        "title": "Premium-tilaus",
+        "description": "Wryterio tarjoaa premium-tilauksen, joka avaa lisäominaisuuksia ja -etuja kirjoituskokemuksesi parantamiseksi.",
+        "questions": {
+          "benefits": {
+            "question": "Mitä etuja saan Premiumilla?",
+            "answer": "Wryterio Premium -tilaus avaa useita tehokkaita ominaisuuksia kirjoituskokemuksesi parantamiseksi. Premium-jäsenet saavat käyttöönsä edistyneitä muokkaustyökaluja, laajennettua tallennustilaa useammille kirjoille ja luvuille (ilmainen suunnitelma on rajoitettu yhteen kirjaan ja kolmeen lukuun), ensisijaisen asiakastuen ja varhaisen pääsyn uusiin ominaisuuksiin ennen kuin ne julkaistaan yleisesti. Voit myös käyttää Wryteriota ilman mainoksia, nauttia lisäteemavaihtoehdoista kirjoitusympäristösi mukauttamiseen ja käyttää eksklusiivisia kirjoitusmalleja, jotka on suunniteltu eri genreille ja kirjoitustyyleille."
+          },
+          "upgrade": {
+            "question": "Miten päivitän Premiumiin?",
+            "answer": "Päivittääksesi Wryterio Premiumiin, napsauta profiilisi avatar-kuvaa oikeassa yläkulmassa ja valitse 'Profiili' pudotusvalikosta. Tilaus-osiossa löydät 'Päivitä Premiumiin' -painikkeen. Tämän painikkeen napsauttaminen vie sinut hinnoittelusivulle, jossa näet saatavilla olevat tilausvaihtoehdot. Valitse haluamasi suunnitelma (kuukausittainen, vuosittainen tai elinikäinen), ja seuraa sitten Stripen, turvallisen maksunkäsittelijän, tarjoamaa maksuprosessia. Wryterio hyväksyy luottokortit ja joskus muita maksutapoja sijaintisi mukaan. Premium-etusi aktivoituvat välittömästi onnistuneen maksun jälkeen."
+          },
+          "cancel": {
+            "question": "Miten peruutan Premium-tilaukseni?",
+            "answer": "Jos sinun täytyy peruuttaa Premium-tilauksesi, mene Profiili-sivullesi napsauttamalla käyttäjäkuvaasi ja valitsemalla 'Profiili'. Tilaus-osiossa napsauta 'Hallitse tilausta' -painiketta, joka vie sinut Stripe Customer Portaliin. Sieltä valitse 'Peruuta tilaus' ja seuraa kehotteita vahvistaaksesi peruutuksen. Tilauksesi pysyy aktiivisena nykyisen laskutusjakson loppuun asti, joten et menetä välittömästi pääsyä Premium-ominaisuuksiin. Peruutuksesta ei aiheudu maksuja, ja voit aina tilata uudelleen tulevaisuudessa. Jos haluat aktivoida tilauksesi uudelleen ennen nykyisen jakson päättymistä, näet 'Aktivoi tilaus uudelleen' -vaihtoehdon Profiilissasi."
+          }
+        }
+      }
+    },
+    "tips": {
+      "title": "Vinkkejä parempaan kirjoittamiseen",
+      "description": "Tässä on joitain vinkkejä, jotka auttavat sinua saamaan eniten irti Wryteriosta ja parantamaan kirjoitusprosessiasi:",
+      "list": {
+        "regular": "Rakenna kirjoitustapa käyttämällä Wryteriota säännöllisesti, vaikka vain 15-30 minuuttia päivässä. Johdonmukainen harjoittelu on avain kirjoitustaitojesi parantamiseen ja pidempien projektien edistämiseen. Monet menestyneet kirjailijat attribuoivat tuottavuutensa eivät maratonkirjoitusistuntoihin vaan säännöllisiin, johdonmukaisiin kirjoitustapoihin, jotka kertyvät ajan myötä.",
+        "regularLabel": "Kirjoita säännöllisesti:",
+        "backup": "Vaikka Wryterio tallentaa työsi automaattisesti, on silti hyvä käytäntö viedä kirjasi säännöllisesti varmuuskopioksi. Tämä tarjoaa ylimääräisen suojakerroksen kirjoituksillesi ja mahdollistaa kopioiden säilyttämisen eri laitteilla tai pilvitallennuspalveluissa lisäturvallisuuden ja mielenrauhan vuoksi.",
+        "backupLabel": "Varmuuskopioi työsi:",
+        "dangerMode": "Älä pelkää käyttää Vaara-tilaa, kun tunnet olevasi jumissa tai epämotivoitunut. Aikapaine voi auttaa hiljentämään sisäisen kriitikkosi ja saamaan sanat virtaamaan. Monet kirjoittajat huomaavat, että heidän parhaat ideansa syntyvät näiden keskittyneiden, paineen alla olevien kirjoitusistuntojen aikana, kun heillä ei ole aikaa epäillä itseään.",
+        "dangerModeLabel": "Käytä Vaara-tilaa:",
+        "organization": "Hyödynnä Wryterion organisointiominaisuuksia luomalla selkeä lukurakenne ennen kirjoittamiseen syventymistä. Kirjasi tiekartan omaaminen voi estää kirjoitusesteen ja auttaa sinua ylläpitämään johdonmukaista kerrontaa läpi projektisi. Voit aina säätää rakennetta projektisi kehittyessä.",
+        "organizationLabel": "Organisoi lukusi:"
+      }
+    }
+  },
+  "blog": {
+    "title": "Blogi",
+    "subtitle": "Oivalluksia ja vinkkejä kirjoittamisesta, tuottavuudesta ja henkilökohtaisesta kasvusta",
+    "backToBlog": "Takaisin blogiin"
+  }
+} 

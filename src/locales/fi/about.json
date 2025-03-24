@@ -1,0 +1,111 @@
+{
+  "about": {
+    "title": "Tietoja Wryteriosta",
+    "subtitle": "Moderni kirjoitussovellus kirjailijoille, jotka haluavat keskittyä tärkeimpään - sanoihinsa.",
+    "mission": {
+      "title": "Tehtävämme",
+      "description": "Wryterio luotiin yksinkertaisella tavoitteella: tarjota kirjoittajille häiriötön ympäristö, jossa he voivat keskittyä tärkeimpään - tarinansa kirjoittamiseen. Uskomme, että kirjoitusprosessin tulisi olla yksinkertainen, intuitiivinen ja miellyttävä."
+    },
+    "futurePlans": {
+      "title": "Tulevaisuuden suunnitelmat",
+      "description": "Wryterio kehittyy jatkuvasti. Aiomme lisätä tulevaisuudessa lisää ominaisuuksia, mukaan lukien:",
+      "features": {
+        "cloud": "Pilvipalvelutallentaminen ja synkronointi",
+        "export": "Vienti useisiin muotoihin",
+        "formatting": "Edistyneet muotoiluasetukset",
+        "statistics": "Sanamäärätavoitteet ja tilastot",
+        "collaboration": "Yhteistyöominaisuudet"
+      }
+    },
+    "startWriting": "Aloita kirjoittaminen",
+    "backToHome": "Takaisin etusivulle"
+  },
+  "policyPages": {
+    "common": {
+      "returnToHome": "Palaa etusivulle",
+      "lastUpdated": "Viimeksi päivitetty"
+    },
+    "privacy": {
+      "title": "Tietosuojakäytäntö",
+      "introduction": {
+        "heading": "1. Johdanto",
+        "content": "Tämä tietosuojakäytäntö selittää, kuinka keräämme, käytämme, säilytämme ja suojaamme henkilötietojasi käyttäessäsi verkkosivustoamme. Kunnioitamme yksityisyyttäsi ja olemme sitoutuneet suojaamaan henkilötietojasi."
+      },
+      "informationWeCollect": {
+        "heading": "2. Tiedot, joita keräämme",
+        "content": "Keräämme tietoja, jotka annat meille suoraan, kuten kun luot tilin, käytät palveluitamme tai otat yhteyttä tukeen."
+      },
+      "howWeUseInformation": {
+        "heading": "3. Kuinka käytämme tietojasi",
+        "content": "Käytämme tietojasi palveluidemme tarjoamiseen, ylläpitämiseen ja parantamiseen, uusien ominaisuuksien kehittämiseen ja käyttäjiemme suojaamiseen."
+      },
+      "cookies": {
+        "heading": "4. Evästeet ja seurantateknologiat",
+        "content": "Käytämme evästeitä ja samankaltaisia seurantateknologioita seurataksemme toimintaa verkkosivustollamme ja tallentaaksemme tiettyjä tietoja."
+      },
+      "dataSharing": {
+        "heading": "5. Tietojen jakaminen ja luovuttaminen",
+        "content": "Emme jaa henkilötietojasi kolmansien osapuolten kanssa, paitsi kuten tässä tietosuojakäytännössä on kuvattu."
+      },
+      "dataSecurity": {
+        "heading": "6. Tietoturva",
+        "content": "Ryhdymme kohtuullisiin toimenpiteisiin suojellaksemme henkilötietojasi häviämiseltä, varkaudelta, väärinkäytöltä, luvattomalta pääsyltä, luovuttamiselta, muuttamiselta ja tuhoamiselta."
+      },
+      "yourRights": {
+        "heading": "7. Oikeutesi",
+        "content": "Sijaintisi mukaan sinulla voi olla tiettyjä oikeuksia koskien henkilötietojasi, kuten oikeus päästä käsiksi tietoihisi, korjata tai poistaa tietosi."
+      },
+      "changes": {
+        "heading": "8. Muutokset tähän tietosuojakäytäntöön",
+        "content": "Saatamme päivittää tätä tietosuojakäytäntöä ajoittain. Ilmoitamme kaikista muutoksista julkaisemalla uuden tietosuojakäytännön tällä sivulla."
+      },
+      "contact": {
+        "heading": "9. Ota yhteyttä",
+        "content": "Jos sinulla on kysyttävää tästä tietosuojakäytännöstä, ota meihin yhteyttä."
+      }
+    },
+    "cookie": {
+      "title": "Evästekäytäntö",
+      "introduction": {
+        "heading": "1. Johdanto",
+        "content": "Tämä evästekäytäntö selittää, miten käytämme evästeitä ja samankaltaisia teknologioita verkkosivustollamme, sekä valintamahdollisuutesi näiden teknologioiden suhteen."
+      },
+      "whatAreCookies": {
+        "heading": "2. Mitä evästeet ovat",
+        "content": "Evästeet ovat pieniä tekstitiedostoja, jotka sijoitetaan laitteeseesi, kun vierailet verkkosivustolla. Niitä käytetään laajalti verkkosivustojen tehokkaamman toiminnan mahdollistamiseksi ja tietojen tarjoamiseksi verkkosivuston omistajille."
+      },
+      "typeOfCookies": {
+        "heading": "3. Käyttämämme evästetyypit",
+        "content": "Käytämme erilaisia evästeitä eri tarkoituksiin, mukaan lukien välttämättömät evästeet, suorituskykyevästeet, toiminnallisuusevästeet ja kohdennus-/mainosevästeet."
+      },
+      "essentialCookies": {
+        "heading": "4. Välttämättömät evästeet",
+        "content": "Nämä evästeet ovat välttämättömiä verkkosivuston asianmukaisen toiminnan kannalta, eikä niitä voi poistaa käytöstä järjestelmissämme."
+      },
+      "performanceCookies": {
+        "heading": "5. Suorituskykyevästeet",
+        "content": "Nämä evästeet mahdollistavat käyntien ja liikenteen lähteiden laskemisen, jotta voimme mitata ja parantaa sivustomme suorituskykyä."
+      },
+      "functionalityCookies": {
+        "heading": "6. Toiminnallisuusevästeet",
+        "content": "Nämä evästeet mahdollistavat verkkosivuston parannetun toiminnallisuuden ja personoinnin tarjoamisen."
+      },
+      "targetingCookies": {
+        "heading": "7. Kohdennus-/mainosevästeet",
+        "content": "Nämä evästeet voivat olla asetettu sivustomme kautta mainoskumppaneidemme toimesta kiinnostuksiesi profiilin luomiseksi ja näyttääkseen sinulle relevantteja mainoksia muilla sivustoilla."
+      },
+      "managingCookies": {
+        "heading": "8. Evästeiden hallinta",
+        "content": "Voit asettaa selaimesi kieltäytymään kaikista tai joistakin selaimen evästeistä, tai hälyttämään sinua, kun verkkosivustot asettavat tai käyttävät evästeitä."
+      },
+      "changes": {
+        "heading": "9. Muutokset tähän evästekäytäntöön",
+        "content": "Saatamme päivittää tätä evästekäytäntöä ajoittain. Ilmoitamme kaikista muutoksista julkaisemalla uuden evästekäytännön tällä sivulla."
+      },
+      "contact": {
+        "heading": "10. Ota yhteyttä",
+        "content": "Jos sinulla on kysyttävää tästä evästekäytännöstä, ota meihin yhteyttä."
+      }
+    }
+  }
+} 

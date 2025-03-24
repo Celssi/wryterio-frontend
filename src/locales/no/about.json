@@ -1,0 +1,111 @@
+{
+  "about": {
+    "title": "Om Wryterio",
+    "subtitle": "En moderne skriveapplikasjon designet for forfattere som ønsker å fokusere på det som betyr mest - ordene deres.",
+    "mission": {
+      "title": "Vårt oppdrag",
+      "description": "Wryterio ble skapt med et enkelt mål: å gi forfattere et distraksjonfritt miljø hvor de kan fokusere på det som betyr mest - å skrive historien sin. Vi mener at skriveprosessen bør være enkel, intuitiv og hyggelig."
+    },
+    "futurePlans": {
+      "title": "Fremtidsplaner",
+      "description": "Wryterio er i konstant utvikling. Vi planlegger å legge til flere funksjoner i fremtiden, inkludert:",
+      "features": {
+        "cloud": "Skylagring og synkronisering",
+        "export": "Eksport til flere formater",
+        "formatting": "Avanserte formateringsalternativer",
+        "statistics": "Ordtellingsmål og statistikk",
+        "collaboration": "Samarbeidsfunksjoner"
+      }
+    },
+    "startWriting": "Begynn å skrive",
+    "backToHome": "Tilbake til hjemmesiden"
+  },
+  "policyPages": {
+    "common": {
+      "returnToHome": "Tilbake til hjemmesiden",
+      "lastUpdated": "Sist oppdatert"
+    },
+    "privacy": {
+      "title": "Personvernerklæring",
+      "introduction": {
+        "heading": "1. Innledning",
+        "content": "Denne personvernerklæringen forklarer hvordan vi samler inn, bruker, lagrer og beskytter personopplysningene dine når du bruker nettstedet vårt. Vi respekterer personvernet ditt og er forpliktet til å beskytte personopplysningene dine."
+      },
+      "informationWeCollect": {
+        "heading": "2. Informasjon vi samler inn",
+        "content": "Vi samler inn informasjon som du gir direkte til oss, for eksempel når du oppretter en konto, bruker tjenestene våre eller kontakter oss for støtte."
+      },
+      "howWeUseInformation": {
+        "heading": "3. Hvordan vi bruker informasjonen din",
+        "content": "Vi bruker informasjonen din til å levere, vedlikeholde og forbedre tjenestene våre, til å utvikle nye funksjoner og til å beskytte brukerne våre."
+      },
+      "cookies": {
+        "heading": "4. Informasjonskapsler og sporingsteknologier",
+        "content": "Vi bruker informasjonskapsler og lignende sporingsteknologier for å spore aktivitet på nettstedet vårt og for å lagre visse opplysninger."
+      },
+      "dataSharing": {
+        "heading": "5. Datadeling og avsløring",
+        "content": "Vi deler ikke personopplysningene dine med tredjeparter unntatt som beskrevet i denne personvernerklæringen."
+      },
+      "dataSecurity": {
+        "heading": "6. Datasikkerhet",
+        "content": "Vi tar rimelige forholdsregler for å beskytte personopplysningene dine mot tap, tyveri, misbruk, uautorisert tilgang, avsløring, endring og ødeleggelse."
+      },
+      "yourRights": {
+        "heading": "7. Dine rettigheter",
+        "content": "Avhengig av hvor du befinner deg, kan du ha visse rettigheter angående personopplysningene dine, som retten til å få tilgang til, korrigere eller slette dataene dine."
+      },
+      "changes": {
+        "heading": "8. Endringer i denne personvernerklæringen",
+        "content": "Vi kan oppdatere denne personvernerklæringen fra tid til annen. Vi vil varsle deg om eventuelle endringer ved å publisere den nye personvernerklæringen på denne siden."
+      },
+      "contact": {
+        "heading": "9. Kontakt oss",
+        "content": "Hvis du har spørsmål om denne personvernerklæringen, vennligst kontakt oss."
+      }
+    },
+    "cookie": {
+      "title": "Informasjonskapselspolicy",
+      "introduction": {
+        "heading": "1. Innledning",
+        "content": "Denne informasjonskapselspolicyen forklarer hvordan vi bruker informasjonskapsler og lignende teknologier på nettstedet vårt, og valgene dine angående disse teknologiene."
+      },
+      "whatAreCookies": {
+        "heading": "2. Hva er informasjonskapsler",
+        "content": "Informasjonskapsler er små tekstfiler som plasseres på enheten din når du besøker et nettsted. De brukes i stor grad for å få nettsteder til å fungere mer effektivt og gi informasjon til nettstedeierne."
+      },
+      "typeOfCookies": {
+        "heading": "3. Typer informasjonskapsler vi bruker",
+        "content": "Vi bruker forskjellige typer informasjonskapsler for ulike formål, inkludert nødvendige informasjonskapsler, ytelseskapser, funksjonalitetskapser og målrettings-/annonsekapser."
+      },
+      "essentialCookies": {
+        "heading": "4. Nødvendige informasjonskapsler",
+        "content": "Disse informasjonskapslene er nødvendige for at nettstedet skal fungere riktig og kan ikke deaktiveres i systemene våre."
+      },
+      "performanceCookies": {
+        "heading": "5. Ytelseskapser",
+        "content": "Disse informasjonskapslene lar oss telle besøk og trafikkkilder slik at vi kan måle og forbedre ytelsen til nettstedet vårt."
+      },
+      "functionalityCookies": {
+        "heading": "6. Funksjonalitetskapser",
+        "content": "Disse informasjonskapslene gjør det mulig for nettstedet å tilby forbedret funksjonalitet og personalisering."
+      },
+      "targetingCookies": {
+        "heading": "7. Målrettings-/annonsekapser",
+        "content": "Disse informasjonskapslene kan settes via nettstedet vårt av våre annonsepartnere for å bygge en profil av interessene dine og vise deg relevante annonser på andre nettsteder."
+      },
+      "managingCookies": {
+        "heading": "8. Hvordan administrere informasjonskapsler",
+        "content": "Du kan stille inn nettleseren din til å nekte alle eller noen nettleserinformasjonskapsler, eller til å varsle deg når nettsteder setter eller får tilgang til informasjonskapsler."
+      },
+      "changes": {
+        "heading": "9. Endringer i denne informasjonskapselspolicyen",
+        "content": "Vi kan oppdatere denne informasjonskapselspolicyen fra tid til annen. Vi vil varsle deg om eventuelle endringer ved å publisere den nye informasjonskapselspolicyen på denne siden."
+      },
+      "contact": {
+        "heading": "10. Kontakt oss",
+        "content": "Hvis du har spørsmål om denne informasjonskapselspolicyen, vennligst kontakt oss."
+      }
+    }
+  }
+} 

@@ -68,9 +68,6 @@ export const LanguageSelector = observer(() => {
         variant="outline"
         size="sm"
         title="Select language"
-        aria-label="Select language"
-        aria-expanded={isOpen}
-        aria-haspopup="listbox"
         minWidth={{ base: '40px', md: '100px' }}
         height="48px"
         px={{ base: 3, md: 4 }}
@@ -108,8 +105,6 @@ export const LanguageSelector = observer(() => {
             minWidth="150px"
             maxHeight="300px"
             overflow="auto"
-            role="listbox"
-            aria-label="Select language"
           >
             {supportedLocales.map(locale => (
               <Box
@@ -126,8 +121,6 @@ export const LanguageSelector = observer(() => {
                 minHeight="48px"
                 cursor="pointer"
                 _hover={{ bg: 'gray.100', _dark: { bg: 'gray.700' } }}
-                role="option"
-                aria-selected={currentLocale === locale}
               >
                 <Flex alignItems="center" height="100%">
                   <Text fontSize="md" mr={2}>

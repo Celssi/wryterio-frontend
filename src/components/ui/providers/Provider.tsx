@@ -25,12 +25,7 @@ export function Provider({ children }: WithChildren) {
   const gaId = 'G-3ML9R2XN5J';
 
   return (
-    <NextThemeProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
-      storageKey="theme"
-    >
+    <NextThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="theme">
       <ChakraProvider value={defaultSystem}>
         <StoreProvider>
           <LanguageProvider>

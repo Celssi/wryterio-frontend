@@ -22,7 +22,7 @@ export class EditorStateStore {
   dangerModeStartTime: number = 0;
   dangerWordsAtStart: number = 0;
   dangerIsIdle: boolean = false;
-  
+
   // Pomodoro timer states
   isPomodoroActive: boolean = false;
   pomodoroPhase: 'work' | 'shortBreak' | 'longBreak' = 'work';
@@ -267,7 +267,7 @@ export class EditorStateStore {
   advancePomodoroPhase() {
     if (this.pomodoroPhase === 'work') {
       this.pomodoroCycleCount += 1;
-      
+
       // After completing specified number of work sessions, take a long break
       if (this.pomodoroCycleCount % this.pomodoroTotalCycles === 0) {
         this.pomodoroPhase = 'longBreak';
@@ -281,7 +281,7 @@ export class EditorStateStore {
       this.pomodoroPhase = 'work';
       this.pomodoroTimeRemaining = this.pomodoroWorkDuration * 60;
     }
-    
+
     // Reset the start time for the new phase
     this.pomodoroStartTime = Date.now();
   }

@@ -8,6 +8,7 @@ interface DialogWrapperProps {
   children: ReactNode;
   maxW?: string;
   pt?: string;
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   animation?: {
     duration?: string;
     timingFunction?: string;
@@ -47,7 +48,8 @@ export const DialogWrapper = ({
               borderRadius="lg"
               boxShadow={elementStyles.boxShadowXl}
               p={0}
-              maxW={maxW}
+              maxW={'100vw'}
+              w={maxW}
               overflow="hidden"
               animation="dialogIn 0.2s ease-out"
               style={{

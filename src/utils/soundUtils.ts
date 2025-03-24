@@ -5,23 +5,27 @@ export const playSound = async (soundName: 'danger' | 'pomodoro', loop: boolean 
   try {
     // Try to get cached audio
     let audio = audioCache[soundName];
-    
+
     // If not cached, create new audio object
     if (!audio) {
       audio = new Audio();
       audio.src = `/${soundName}.mp3`; // Remove 'sounds/' from path since files are in root of public
       audioCache[soundName] = audio;
-      
+
       // Log the attempted URL
       console.log(`Loading sound from: ${audio.src}`);
-      
+
       // Wait for audio to be loaded
       await new Promise((resolve, reject) => {
         audio.addEventListener('canplaythrough', resolve, { once: true });
-        audio.addEventListener('error', (e) => {
-          reject(new Error(`Failed to load audio: ${e.message}`));
-        }, { once: true });
-        
+        audio.addEventListener(
+          'error',
+          e => {
+            reject(new Error(`Failed to load audio: ${e.message}`));
+          },
+          { once: true }
+        );
+
         // Force load the audio
         audio.load();
       });
@@ -42,7 +46,7 @@ export const playSound = async (soundName: 'danger' | 'pomodoro', loop: boolean 
       console.error('Error details:', {
         message: error.message,
         stack: error.stack,
-        name: error.name
+        name: error.name,
       });
     }
   }
@@ -55,4 +59,4 @@ export const stopSound = (soundName: 'danger' | 'pomodoro') => {
     audio.pause();
     audio.currentTime = 0;
   }
-}; 
+};

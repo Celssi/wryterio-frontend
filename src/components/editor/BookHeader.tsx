@@ -5,7 +5,7 @@ import { useLocalization } from '@/hooks';
 import { Book } from '@/models';
 import { useBookStateStore, useEditorStateStore } from '@/stores';
 import { countWords } from '@/utils/wordCountUtils';
-import { Box, BoxProps, Flex, Input } from '@chakra-ui/react';
+import { Box, BoxProps, Flex, Heading } from '@chakra-ui/react';
 import { BookOpen, Clock, FileQuestion, Skull, User } from 'lucide-react';
 import { observer } from 'mobx-react';
 
@@ -86,46 +86,11 @@ export const BookHeader = observer(
           bg={colors.headerBg}
           flexDirection={{ base: 'column', md: 'row' }}
         >
-          <Flex w="full">
-            <Box
-              display="inline-flex"
-              alignItems="center"
-              p={2}
-              visibility={{ base: 'hidden', md: 'visible' }}
-            >
-              <BookOpen size={18} color={colors.iconColor} />
-            </Box>
-            <Input
-              value={bookTitle}
-              onChange={e => onBookTitleChange(e.target.value)}
-              fontWeight="bold"
-              fontSize="lg"
-              placeholder={t('editor.placeholders.bookTitle')}
-              bg={colors.inputBg}
-              p={{ base: 1.5, md: 2.5 }}
-              pl={{ base: 1, md: 3 }}
-              border="1px"
-              borderColor={colors.inputBorderColor}
-              boxShadow={colors.inputBoxShadow}
-              _hover={{ bg: colors.textareaHoverBg }}
-              _focus={{
-                boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
-                bg: colors.textareaHoverBg,
-                borderColor: colors.inputFocusBorderColor,
-                outline: 'none',
-              }}
-              _placeholder={{
-                color: colors.inputPlaceholderColor,
-                opacity: 0.8,
-              }}
-              borderRadius="md"
-              color={colors.headingColor}
-              textOverflow="ellipsis"
-              whiteSpace="nowrap"
-              w="full"
-              mr={2}
-              ml={{ base: 2, md: 0 }}
-            />
+          <Flex w="full" align="center" gap="2">
+            <BookOpen size={18} color={colors.iconColor} />
+            <Heading fontSize="lg" fontWeight="bold">
+              {bookTitle}
+            </Heading>
           </Flex>
 
           <Flex>

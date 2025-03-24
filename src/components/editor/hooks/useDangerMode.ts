@@ -3,8 +3,8 @@
 import { useLocalization } from '@/hooks';
 import { useToast } from '@/hooks/useToast';
 import { useBookStateStore, useChapterOperationsStore, useEditorStateStore } from '@/stores';
-import { countWords } from '@/utils/wordCountUtils';
 import { playSound, stopSound } from '@/utils/soundUtils';
+import { countWords } from '@/utils/wordCountUtils';
 import { keyframes } from '@emotion/react';
 import { useEffect, useRef, useState } from 'react';
 
@@ -164,7 +164,7 @@ export const useDangerMode = (currentChapterId?: string) => {
         countdownIntervalRef.current = setInterval(async () => {
           timeLeft--;
           setExtremeModeTimeRemaining(timeLeft);
-          
+
           if (timeLeft <= 5) {
             await playDangerSound(); // Play looping sound during last 5 seconds
           }
@@ -181,10 +181,7 @@ export const useDangerMode = (currentChapterId?: string) => {
           if (currentChapterId) {
             stopSound('danger'); // Stop the danger sound when chapter is deleted
             await chapterOperationsStore.deleteChapter(currentChapterId);
-            toast.error(
-              t('editor.dangerMode.deletedTitle'),
-              t('editor.dangerMode.deletedMessage')
-            );
+            toast.error(t('editor.dangerMode.deletedTitle'), t('editor.dangerMode.deletedMessage'));
             editorStateStore.toggleDangerMode();
           }
         }, 20000);

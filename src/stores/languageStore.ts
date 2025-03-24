@@ -12,7 +12,9 @@ export type SupportedLocale =
   | 'it'
   | 'pl'
   | 'ru'
-  | 'uk';
+  | 'uk'
+  | 'da'
+  | 'pt';
 
 export class LanguageStore {
   currentLocale: SupportedLocale = 'en';
@@ -52,12 +54,12 @@ export class LanguageStore {
   }
 
   isSupportedLocale(locale: string): locale is SupportedLocale {
-    return ['en', 'fi', 'de', 'fr', 'es', 'sv', 'no', 'et', 'it', 'pl', 'ru', 'uk'].includes(
+    return ['en', 'fi', 'de', 'fr', 'es', 'sv', 'no', 'et', 'it', 'pl', 'ru', 'uk', 'da', 'pt'].includes(
       locale
     );
   }
 
   get allLocales(): SupportedLocale[] {
-    return ['en', 'fi', 'de', 'fr', 'es', 'sv', 'no', 'et', 'it', 'pl', 'ru', 'uk'];
+    return ['en', 'fi', 'de', 'fr', 'es', 'sv', 'no', 'et', 'it', 'pl', 'ru', 'uk', 'da', 'pt'];
   }
 }

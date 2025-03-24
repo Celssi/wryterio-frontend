@@ -1,0 +1,53 @@
+{
+  "changelog": {
+    "title": "Muutosloki",
+    "lastUpdated": "Viimeksi päivitetty",
+    "version": "Versio",
+    "date": "Päivämäärä",
+    "added": "Lisätty",
+    "changed": "Muutettu",
+    "fixed": "Korjattu",
+    "removed": "Poistettu",
+    "improved": "Parannettu",
+    "stayTuned": "Pysy kuulolla lisäpäivitysten ja uusien ominaisuuksien varalta!",
+    "v040": {
+      "added": {
+        "notes": "Muistiinpano-ominaisuus ideoiden, tutkimusten ja kirjoittamiseen liittyvien muistutusten tallentamiseen",
+        "storyElements": "Tarinaelementit-järjestelmä hahmojen, paikkojen ja muiden kerronnan komponenttien seurantaan"
+      },
+      "improved": {
+        "metadata": "Paranneltu kirjan metatietojen hallinta paremmalla organisoinnilla ja useammilla vaihtoehdoilla"
+      }
+    },
+    "v030": {
+      "added": {
+        "bookMetadataTab": "Uusi ei-suljettava Kirjan metatiedot -välilehti kirjan tietojen helpompaan käyttöön",
+        "pomodoroTimer": "Pomodoro-ajastin ominaisuus tuottavia kirjoitussessioita varten mukautettavilla työ- ja taukoajoilla"
+      },
+      "improved": {
+        "bookManagement": "Paranneltu kirjojen hallinta omalla kirjan tiedot -välilehdellä"
+      }
+    },
+    "v020": {
+      "added": {
+        "subchapters": "Alaluvut-ominaisuus parempaan sisällön organisointiin",
+        "richText": "Rikas tekstieditori muotoiluvaihtoehtojen kanssa",
+        "dragDrop": "Vedä ja pudota -organisointi luvuille ja alaluvuille"
+      },
+      "changed": {
+        "ui": "Parannettu käyttöliittymä editorikokemukseen",
+        "performance": "Parannettu suorituskyky suuremmille dokumenteille"
+      }
+    },
+    "v010": {
+      "added": {
+        "initialRelease": "Wryterion ensimmäinen julkaisu",
+        "bookChapter": "Kirjojen ja lukujen hallinta",
+        "darkMode": "Tumma ja vaalea tila",
+        "textEditor": "Perus tekstieditori",
+        "authentication": "Käyttäjätilit ja todentaminen",
+        "languages": "Monikielinen tuki"
+      }
+    }
+  }
+} 

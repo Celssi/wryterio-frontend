@@ -1,0 +1,37 @@
+{
+  "home": {
+    "tagline": "Nowoczesna aplikacja do pisania dla autorów, która pomaga łatwo organizować i pisać twoje książki.",
+    "startWriting": "Zacznij pisać",
+    "learnMore": "Dowiedz się więcej"
+  },
+  "features": {
+    "sectionTitle": "Główne funkcje",
+    "chapterManagement": {
+      "title": "Zarządzanie rozdziałami",
+      "description": "Organizuj swoją książkę na rozdziały i łatwo nawiguj między nimi. Wryterio pomaga utrzymać twoje pisanie uporządkowane i zorganizowane, ułatwiając zarządzanie dużymi projektami pisarskimi."
+    },
+    "distractionFree": {
+      "title": "Pisanie bez rozpraszania",
+      "description": "Nasz czysty, minimalistyczny interfejs pomaga skupić się na pisaniu bez zbędnych rozpraszaczy. Prosty design stawia twój tekst na pierwszym miejscu."
+    },
+    "darkMode": {
+      "title": "Tryb ciemny i jasny",
+      "description": "Pisz wygodnie w dzień i w nocy dzięki wsparciu motywów. Wybierz temat wizualny, który najlepiej pasuje do twojego otoczenia i preferencji."
+    }
+  },
+  "cookieConsent": {
+    "message": "Używamy plików cookie, aby poprawić Twoje doświadczenie na naszej stronie. Klikając \"Akceptuj wszystkie\", wyrażasz zgodę na użycie plików cookie do analityki i spersonalizowanych treści. Odwiedź naszą",
+    "privacyPolicy": "Politykę prywatności",
+    "and": "i",
+    "cookiePolicy": "Politykę cookies",
+    "learnMore": "aby dowiedzieć się więcej.",
+    "acceptAll": "Akceptuj wszystkie",
+    "rejectAll": "Odrzuć wszystkie"
+  },
+  "footer": {
+    "allRightsReserved": "Wszelkie prawa zastrzeżone.",
+    "privacyPolicy": "Polityka prywatności",
+    "cookiePolicy": "Polityka cookies",
+    "cookieSettings": "Ustawienia cookies"
+  }
+} 

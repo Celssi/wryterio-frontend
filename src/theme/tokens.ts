@@ -1,6 +1,6 @@
 /**
  * Design Tokens
- * 
+ *
  * This file contains semantic tokens that define the core design language.
  * These tokens are more abstract than raw colors and help reduce redundancy.
  */
@@ -20,7 +20,7 @@ export const palette = {
     800: 'teal.800',
     900: 'teal.900',
   },
-  
+
   // Secondary brand colors
   secondary: {
     50: 'cyan.50',
@@ -70,14 +70,14 @@ export const palette = {
       light: 'blue.50',
       main: 'blue.500',
       dark: 'blue.700',
-    }
+    },
   },
 
   // Pure colors
   pure: {
     white: 'white',
     black: 'black',
-  }
+  },
 };
 
 // Alpha color variants - used for overlays, backgrounds, etc.
@@ -128,19 +128,21 @@ export const gradients = {
   tealCyanLight: 'linear(to-r, teal.500, cyan.500)',
   tealTransparent: 'linear(to-r, teal.400, transparent)',
   tealCyanVertical: 'linear(to-b, teal.400, cyan.400)',
-  
+
   // Action gradients
   blue: 'linear(to-r, blue.400, blue.500)',
   blueHover: 'linear(to-r, blue.500, blue.600)',
   blueActive: 'linear(to-r, blue.600, blue.700)',
-  
+
   // Overlay gradients
   darkOverlay: 'linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(10,10,20,0.75) 100%)',
-  lightOverlay: 'linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(240,245,255,0.4) 50%, rgba(230,240,255,0.5) 100%)',
-  
+  lightOverlay:
+    'linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(240,245,255,0.4) 50%, rgba(230,240,255,0.5) 100%)',
+
   // Background gradients
   darkFooter: 'linear-gradient(to bottom, rgba(20, 25, 35, 0.8) 0%, rgba(15, 20, 30, 0.9) 100%)',
-  lightFooter: 'linear-gradient(to bottom, rgba(240, 245, 250, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%)',
+  lightFooter:
+    'linear-gradient(to bottom, rgba(240, 245, 250, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%)',
 };
 
 // Semantic tokens - map raw colors to functional purposes
@@ -403,6 +405,7 @@ export const tokens = {
         activeBg: palette.primary[700],
         border: palette.primary[500],
         hoverBorder: palette.primary[600],
+        color: 'white',
       },
       overlay: {
         bg: 'rgba(255, 255, 255, 0.2)',
@@ -681,6 +684,7 @@ export const tokens = {
         activeBg: palette.primary[700],
         border: palette.primary[600],
         hoverBorder: palette.primary[500],
+        color: 'white',
       },
       overlay: {
         bg: alphaColors.dark[20],
@@ -707,12 +711,16 @@ export const elementStyles = {
   light: {
     // Gradients
     gradient: {
-      background: 'radial-gradient(circle at 25% 10%, rgba(100, 200, 230, 0.05) 0%, transparent 50%), radial-gradient(circle at 75% 90%, rgba(79, 209, 197, 0.04) 0%, transparent 50%)',
-      header: 'linear-gradient(to right, rgba(236, 253, 255, 0.8) 0%, rgba(236, 250, 254, 0.8) 100%)',
-      sidebar: 'linear-gradient(to bottom, rgba(236, 253, 255, 0.5) 0%, rgba(240, 248, 255, 0.5) 100%)',
-      editor: 'radial-gradient(circle at 15% 50%, rgba(240, 255, 255, 0.4) 0%, transparent 70%), radial-gradient(circle at 85% 30%, rgba(224, 250, 250, 0.3) 0%, transparent 60%)',
+      background:
+        'radial-gradient(circle at 25% 10%, rgba(100, 200, 230, 0.05) 0%, transparent 50%), radial-gradient(circle at 75% 90%, rgba(79, 209, 197, 0.04) 0%, transparent 50%)',
+      header:
+        'linear-gradient(to right, rgba(236, 253, 255, 0.8) 0%, rgba(236, 250, 254, 0.8) 100%)',
+      sidebar:
+        'linear-gradient(to bottom, rgba(236, 253, 255, 0.5) 0%, rgba(240, 248, 255, 0.5) 100%)',
+      editor:
+        'radial-gradient(circle at 15% 50%, rgba(240, 255, 255, 0.4) 0%, transparent 70%), radial-gradient(circle at 85% 30%, rgba(224, 250, 250, 0.3) 0%, transparent 60%)',
     },
-    
+
     // Shadows
     shadow: {
       button: '0 2px 5px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04)',
@@ -724,16 +732,18 @@ export const elementStyles = {
       editor: '0 2px 10px rgba(0, 0, 0, 0.04)',
     },
   },
-  
+
   dark: {
     // Gradients
     gradient: {
-      background: 'radial-gradient(circle at 25% 10%, rgba(10, 60, 80, 0.1) 0%, transparent 50%), radial-gradient(circle at 75% 90%, rgba(16, 70, 90, 0.08) 0%, transparent 50%)',
+      background:
+        'radial-gradient(circle at 25% 10%, rgba(10, 60, 80, 0.1) 0%, transparent 50%), radial-gradient(circle at 75% 90%, rgba(16, 70, 90, 0.08) 0%, transparent 50%)',
       header: 'linear-gradient(to right, rgba(17, 45, 60, 0.8) 0%, rgba(12, 35, 47, 0.8) 100%)',
       sidebar: 'linear-gradient(to bottom, rgba(32, 67, 84, 0.2) 0%, rgba(8, 28, 35, 0.2) 100%)',
-      editor: 'radial-gradient(circle at 15% 50%, rgba(10, 50, 70, 0.1) 0%, transparent 60%), radial-gradient(circle at 85% 30%, rgba(10, 50, 70, 0.08) 0%, transparent 50%)',
+      editor:
+        'radial-gradient(circle at 15% 50%, rgba(10, 50, 70, 0.1) 0%, transparent 60%), radial-gradient(circle at 85% 30%, rgba(10, 50, 70, 0.08) 0%, transparent 50%)',
     },
-    
+
     // Shadows
     shadow: {
       button: '0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1)',
@@ -741,8 +751,9 @@ export const elementStyles = {
       md: '0px 4px 8px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
       lg: '0px 8px 16px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
       xl: '0px 16px 24px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
-      '2xl': '0px 24px 40px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
+      '2xl':
+        '0px 24px 40px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
       editor: '0 4px 20px rgba(0, 0, 0, 0.2)',
     },
   },
-}; 
+};

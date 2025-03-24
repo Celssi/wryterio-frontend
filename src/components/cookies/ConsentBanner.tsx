@@ -2,9 +2,11 @@
 
 import { useThemeValues } from '@/components/ui/providers';
 import { useLocalization } from '@/hooks';
-import { Box, Button, Container, Flex, Text } from '@chakra-ui/react';
+import { Box, Container, Flex, Text } from '@chakra-ui/react';
 import Link from 'next/link';
 import React from 'react';
+
+import { Button } from '../ui';
 
 interface ConsentBannerProps {
   onAccept: () => void;
@@ -65,37 +67,10 @@ export function ConsentBanner({ onAccept, onReject, onPolicyLinkClick }: Consent
             {t('cookieConsent.learnMore')}
           </Text>
           <Flex gap={3} mt={{ base: 2, md: 0 }} flexShrink={0}>
-            <Button
-              size="md"
-              variant="outline"
-              onClick={onReject}
-              borderRadius="md"
-              fontWeight="medium"
-              borderColor={colors.cookieBannerRejectButtonBorderColor}
-              color={colors.cookieBannerRejectButtonColor}
-              _hover={{
-                bg: colors.cookieBannerRejectButtonHoverBg,
-                borderColor: colors.cookieBannerRejectButtonHoverBorderColor,
-              }}
-              transition="all 0.2s"
-              px={5}
-            >
+            <Button variant="outline" onClick={onReject}>
               {t('cookieConsent.rejectAll')}
             </Button>
-            <Button
-              size="md"
-              colorScheme="blue"
-              onClick={onAccept}
-              borderRadius="md"
-              fontWeight="medium"
-              boxShadow="sm"
-              _hover={{
-                transform: 'translateY(-1px)',
-                boxShadow: 'md',
-              }}
-              transition="all 0.2s"
-              px={5}
-            >
+            <Button variant="primary" onClick={onAccept}>
               {t('cookieConsent.acceptAll')}
             </Button>
           </Flex>

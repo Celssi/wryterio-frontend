@@ -1,0 +1,72 @@
+{
+  "pricing": {
+    "dialog": {
+      "titleBooks": "Uuenda Preemiumile",
+      "titleChapters": "Uuenda Preemiumile",
+      "titleProfile": "Uuenda Preemiumile",
+      "messageBooks": "Olete jõudnud tasuta plaani maksimaalse lubatud raamatute arvuni.",
+      "messageChapters": "Olete jõudnud tasuta plaani maksimaalse lubatud peatükkide arvuni.",
+      "messageProfile": "Uuendage meie Preemium-plaanile, et nautida piiramatut arvu raamatuid ja peatükke.",
+      "maybeLater": "Võib-olla hiljem",
+      "upgradeNow": "Uuenda kohe",
+      "loading": "Laadimine...",
+      "close": "Sulge"
+    },
+    "plans": {
+      "free": {
+        "title": "Tasuta plaan",
+        "oneBook": "1 raamat",
+        "threeChapters": "3 peatükki raamatu kohta"
+      },
+      "premium": {
+        "title": "Preemium-plaan",
+        "unlimitedBooks": "Piiramatu arv raamatuid",
+        "unlimitedChapters": "Piiramatu arv peatükke"
+      },
+      "perMonth": "/kuu",
+      "recommended": "SOOVITATAV"
+    },
+    "errors": {
+      "checkoutFailed": "Kassaseansi loomine ebaõnnestus",
+      "portalFailed": "Tellimuse haldamise avamine ebaõnnestus"
+    },
+    "loginRequired": "Tellimiseks palun logige sisse",
+    "taxDisclaimer": "Näidatud hind ei sisalda kohaldatavaid makse, mis võidakse lisada kassas.",
+    "page": {
+      "title": "Valige oma plaan",
+      "subtitle": "Avage Wryterio täielik potentsiaal meie Preemium-tellimusega",
+      "currentPlan": "Praegune plaan",
+      "signUpFree": "Registreeru tasuta",
+      "subscribeNow": "Telli kohe",
+      "manageSubscription": "Halda tellimust",
+      "viewDetails": "Vaata üksikasju",
+      "plans": {
+        "free": {
+          "basicTools": "Põhilised kirjutamistööriistad"
+        },
+        "premium": {
+          "prioritySupport": "Prioriteetne tugi"
+        }
+      },
+      "faq": {
+        "title": "Korduma kippuvad küsimused",
+        "cancel": {
+          "question": "Kas saan oma tellimuse igal ajal tühistada?",
+          "answer": "Jah, saate oma tellimuse igal ajal tühistada. Teil on jätkuvalt juurdepääs Preemium-funktsioonidele kuni arveldusperioodi lõpuni."
+        },
+        "content": {
+          "question": "Mis juhtub minu sisuga, kui ma tühistan?",
+          "answer": "Teie sisu jääb puutumatuks ka pärast tühistamist. Kuid te ei saa lisada uusi raamatuid või peatükke üle tasuta plaani piiride, kuni te uuesti ei telli."
+        },
+        "trial": {
+          "question": "Kas on olemas tasuta prooviperiood?",
+          "answer": "Praegu me tasuta prooviperioodi ei paku, kuid meie tasuta plaan võimaldab teil kogeda põhifunktsioone enne, kui otsustate uuendada."
+        },
+        "security": {
+          "question": "Kui turvaline on minu makseteave?",
+          "answer": "Kõik maksed töödeldakse turvaliselt läbi Stripe'i, PCI-nõuetele vastava maksete töötleja. Me ei salvesta kunagi teie krediitkaardi andmeid oma serveritesse."
+        }
+      }
+    }
+  }
+} 

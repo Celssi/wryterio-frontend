@@ -5,7 +5,7 @@ import { Button as ChakraButton, ButtonProps as ChakraButtonProps } from '@chakr
 import { ReactNode } from 'react';
 
 // Define our custom variant types
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
 
 // Separate interface for theme-dependent style props
 interface ThemeStyleProps {
@@ -81,6 +81,27 @@ const getVariantStyles = (variant: ButtonVariant, themeProps: ThemeStyleProps) =
         bg: getThemeValue('rgba(255, 255, 255, 0.05)', 'rgba(0, 0, 0, 0.02)', isDark),
       },
     },
+    danger: {
+      borderWidth: '2px',
+      borderColor: colors.dangerBorderColor,
+      bg: colors.dangerButtonBg,
+      color: 'white',
+      _hover: {
+        transform: animations.buttonHover.transform,
+        boxShadow: getThemeValue(
+          elementStyles.buttonShadow,
+          '0 5px 15px rgba(220, 38, 38, 0.3)',
+          isDark
+        ),
+        bg: colors.dangerButtonHoverBg,
+        borderColor: colors.dangerBorderColor,
+      },
+      boxShadow: getThemeValue(
+        elementStyles.boxShadowLg,
+        colors.dangerButtonShadow,
+        isDark
+      ),
+    },
   };
 
   return variantStyles[variant];
@@ -92,6 +113,7 @@ const chakraVariantMap: Record<ButtonVariant, ChakraButtonProps['variant']> = {
   secondary: 'outline',
   outline: 'outline',
   ghost: 'ghost',
+  danger: 'solid',
 };
 
 // Define minimum sizes that meet accessibility standards

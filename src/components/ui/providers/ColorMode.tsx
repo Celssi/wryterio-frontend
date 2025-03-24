@@ -60,7 +60,6 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
       ref={ref}
       onClick={toggleColorMode}
       title={isDark ? t('theme.lightMode') : t('theme.darkMode')}
-      aria-label={isDark ? t('theme.lightMode') : t('theme.darkMode')}
       variant="outline"
       size="sm"
       minWidth={{ base: '40px', md: '100px' }}

@@ -1,9 +1,9 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components/ui';
+import { DialogActionButton, Input, useColorMode, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useEditorStateStore } from '@/stores';
-import { Box, Button, Dialog, Flex, Input, Portal, Text } from '@chakra-ui/react';
+import { Box, Dialog, Flex, Portal, Text } from '@chakra-ui/react';
 import { Clock, Timer, X } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useState } from 'react';
@@ -118,97 +118,41 @@ export const PomodoroModal = observer(({ isOpen, onClose }: PomodoroModalProps) 
                     {t('editor.pomodoro.description')}
                   </Text>
 
-                  <Box mb={4}>
-                    <Text mb={2} fontWeight="medium" fontSize="sm">
-                      {t('editor.pomodoro.workDuration')}
-                    </Text>
-                    <Input
-                      type="number"
-                      value={workDuration}
-                      onChange={e => setWorkDuration(Number(e.target.value))}
-                      min={1}
-                      max={120}
-                      size="md"
-                      height="40px"
-                      borderColor={colors.borderColor}
-                      width="100%"
-                      borderRadius="md"
-                      px={3}
-                      _focus={{
-                        borderColor: isDark ? '#90CDF4' : '#3182CE',
-                        boxShadow: `0 0 0 1px ${isDark ? '#90CDF4' : '#3182CE'}`,
-                      }}
-                    />
-                  </Box>
+                  <Input
+                    type="number"
+                    value={workDuration}
+                    onChange={e => setWorkDuration(Number(e.target.value))}
+                    min={1}
+                    max={120}
+                    label={t('editor.pomodoro.workDuration')}
+                  />
 
-                  <Box mb={4}>
-                    <Text mb={2} fontWeight="medium" fontSize="sm">
-                      {t('editor.pomodoro.shortBreakDuration')}
-                    </Text>
-                    <Input
-                      type="number"
-                      value={shortBreakDuration}
-                      onChange={e => setShortBreakDuration(Number(e.target.value))}
-                      min={1}
-                      max={60}
-                      size="md"
-                      height="40px"
-                      borderColor={colors.borderColor}
-                      width="100%"
-                      borderRadius="md"
-                      px={3}
-                      _focus={{
-                        borderColor: isDark ? '#90CDF4' : '#3182CE',
-                        boxShadow: `0 0 0 1px ${isDark ? '#90CDF4' : '#3182CE'}`,
-                      }}
-                    />
-                  </Box>
+                  <Input
+                    type="number"
+                    value={shortBreakDuration}
+                    onChange={e => setShortBreakDuration(Number(e.target.value))}
+                    min={1}
+                    max={60}
+                    label={t('editor.pomodoro.shortBreakDuration')}
+                  />
 
-                  <Box mb={4}>
-                    <Text mb={2} fontWeight="medium" fontSize="sm">
-                      {t('editor.pomodoro.longBreakDuration')}
-                    </Text>
-                    <Input
-                      type="number"
-                      value={longBreakDuration}
-                      onChange={e => setLongBreakDuration(Number(e.target.value))}
-                      min={1}
-                      max={60}
-                      size="md"
-                      height="40px"
-                      borderColor={colors.borderColor}
-                      width="100%"
-                      borderRadius="md"
-                      px={3}
-                      _focus={{
-                        borderColor: isDark ? '#90CDF4' : '#3182CE',
-                        boxShadow: `0 0 0 1px ${isDark ? '#90CDF4' : '#3182CE'}`,
-                      }}
-                    />
-                  </Box>
+                  <Input
+                    type="number"
+                    value={longBreakDuration}
+                    onChange={e => setLongBreakDuration(Number(e.target.value))}
+                    min={1}
+                    max={60}
+                    label={t('editor.pomodoro.longBreakDuration')}
+                  />
 
-                  <Box mb={4}>
-                    <Text mb={2} fontWeight="medium" fontSize="sm">
-                      {t('editor.pomodoro.totalCycles')}
-                    </Text>
-                    <Input
-                      type="number"
-                      value={totalCycles}
-                      onChange={e => setTotalCycles(Number(e.target.value))}
-                      min={1}
-                      max={10}
-                      size="md"
-                      height="40px"
-                      borderColor={colors.borderColor}
-                      width="100%"
-                      borderRadius="md"
-                      px={3}
-                      _focus={{
-                        borderColor: isDark ? '#90CDF4' : '#3182CE',
-                        boxShadow: `0 0 0 1px ${isDark ? '#90CDF4' : '#3182CE'}`,
-                      }}
-                    />
-                  </Box>
+                  <Input
+                    type="number"
+                    value={totalCycles}
+                    onChange={e => setTotalCycles(Number(e.target.value))}
+                    min={1}
+                    max={10}
+                    label={t('editor.pomodoro.totalCycles')}
+                  />
 
                   <Box
                     p={3}
@@ -233,23 +177,9 @@ export const PomodoroModal = observer(({ isOpen, onClose }: PomodoroModalProps) 
                 </Dialog.Body>
 
                 <Dialog.Footer gap={3} p={0} display="flex" justifyContent="flex-end" mt={4}>
-                  <Button
-                    bg={isDark ? '#2B6CB0' : '#3182CE'}
-                    color="white"
-                    size="sm"
-                    onClick={handleStartPomodoro}
-                    aria-label={t('editor.pomodoro.startButton')}
-                    minW="auto"
-                    h="auto"
-                    py={2}
-                    px={4}
-                    fontWeight="medium"
-                    _hover={{
-                      bg: isDark ? '#2C5282' : '#2B6CB0',
-                    }}
-                  >
+                  <DialogActionButton onClick={handleStartPomodoro}>
                     {t('editor.pomodoro.startButton')}
-                  </Button>
+                  </DialogActionButton>
                 </Dialog.Footer>
               </Box>
             </Dialog.Content>

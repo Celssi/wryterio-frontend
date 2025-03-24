@@ -1,0 +1,106 @@
+{
+  "pricing": {
+    "dialog": {
+      "titleBooks": "Passer à Premium",
+      "titleChapters": "Passer à Premium",
+      "titleProfile": "Passer à Premium",
+      "messageBooks": "Vous avez atteint le nombre maximum de livres autorisés sur le plan gratuit.",
+      "messageChapters": "Vous avez atteint le nombre maximum de chapitres autorisés sur le plan gratuit.",
+      "messageProfile": "Passez à notre plan Premium pour profiter de livres et de chapitres illimités.",
+      "maybeLater": "Peut-être plus tard",
+      "upgradeNow": "Mettre à niveau maintenant",
+      "loading": "Chargement...",
+      "close": "Fermer"
+    },
+    "title": "Tarifs",
+    "subtitle": "Choisissez le plan qui correspond à vos besoins",
+    "startFreeTrial": "Commencer votre essai gratuit",
+    "taxDisclaimer": "Le prix affiché n'inclut pas les taxes applicables, qui peuvent être ajoutées lors du paiement.",
+    "duration": {
+      "monthly": "Mensuel",
+      "yearly": "Annuel",
+      "lifetime": "À vie",
+      "subscribe": "S'abonner",
+      "save": "Économisez {discount}% en payant annuellement",
+      "buy": "Acheter maintenant"
+    },
+    "plans": {
+      "perMonth": "/mois",
+      "recommended": "RECOMMANDÉ",
+      "free": {
+        "title": "Gratuit",
+        "oneBook": "1 livre",
+        "threeChapters": "3 chapitres par livre",
+        "price": "0€",
+        "forever": "Pour toujours",
+        "description": "Parfait pour s'essayer à l'écriture",
+        "features": {
+          "oneBook": "1 livre",
+          "threeChapters": "3 chapitres par livre",
+          "basicEditor": "Éditeur de texte de base",
+          "standardSupport": "Support standard"
+        }
+      },
+      "premium": {
+        "title": "Premium",
+        "unlimitedBooks": "Livres illimités",
+        "unlimitedChapters": "Chapitres illimités",
+        "price": "7,99€",
+        "perMonth": "par mois",
+        "perYear": "par an",
+        "oneTime": "paiement unique",
+        "description": "Pour les écrivains sérieux",
+        "features": {
+          "unlimitedBooks": "Livres illimités",
+          "unlimitedChapters": "Chapitres illimités",
+          "advancedEditor": "Éditeur de texte avancé",
+          "prioritySupport": "Support prioritaire",
+          "noAds": "Pas de publicités",
+          "earlyAccess": "Accès anticipé aux nouvelles fonctionnalités",
+          "darkMode": "Thèmes clair et sombre",
+          "exportFormats": "Exportation en plusieurs formats",
+          "cloudBackup": "Sauvegarde cloud"
+        }
+      }
+    },
+    "comparison": {
+      "title": "Comparaison des plans",
+      "feature": "Fonctionnalité",
+      "free": "Gratuit",
+      "premium": "Premium"
+    },
+    "faq": {
+      "title": "Questions fréquemment posées",
+      "questions": {
+        "refund": {
+          "question": "Puis-je obtenir un remboursement?",
+          "answer": "Oui, nous proposons une garantie de remboursement de 30 jours pour tous les abonnements Premium. Si vous n'êtes pas satisfait de votre expérience pour une raison quelconque, contactez-nous dans les 30 jours suivant votre achat pour un remboursement complet."
+        },
+        "cancel": {
+          "question": "Comment puis-je annuler mon abonnement?",
+          "answer": "Vous pouvez annuler votre abonnement à tout moment depuis votre page de profil. Allez dans Paramètres > Compte > Gérer l'abonnement. Votre abonnement restera actif jusqu'à la fin de la période de facturation en cours."
+        },
+        "upgrade": {
+          "question": "Puis-je passer à Premium plus tard?",
+          "answer": "Absolument! Vous pouvez commencer avec notre plan gratuit et passer à Premium à tout moment lorsque vous aurez besoin de fonctionnalités plus avancées."
+        },
+        "difference": {
+          "question": "Quelle est la différence entre les plans?",
+          "answer": "Le plan gratuit est idéal pour les débutants ou pour tester l'application, mais il est limité à un livre et trois chapitres. Le plan Premium débloque toutes les fonctionnalités sans aucune limitation - livres illimités, chapitres illimités, exportation avancée, et bien plus encore."
+        },
+        "payment": {
+          "question": "Quels modes de paiement acceptez-vous?",
+          "answer": "Nous acceptons les cartes de crédit (Visa, Mastercard, American Express) et PayPal pour tous les plans payants. Pour certaines régions, nous proposons également des options de paiement locales supplémentaires."
+        }
+      }
+    },
+    "subscription": {
+      "currentPlan": "Votre plan actuel:",
+      "manage": "Gérer votre abonnement",
+      "upgradeNow": "Passez maintenant à Premium",
+      "renewsOn": "Se renouvelle le",
+      "expiredOn": "A expiré le",
+      "lifetimePlan": "Plan à vie"
+    }
+  }
+} 

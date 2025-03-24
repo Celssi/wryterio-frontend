@@ -1,0 +1,37 @@
+{
+  "home": {
+    "tagline": "A modern writing app for authors that helps you organize and write your books with ease.",
+    "startWriting": "Start Writing",
+    "learnMore": "Learn More"
+  },
+  "features": {
+    "sectionTitle": "Key Features",
+    "chapterManagement": {
+      "title": "Chapter Management",
+      "description": "Organize your book into chapters and easily navigate between them. Wryterio helps you keep your writing structured and organized, making it easier to manage large writing projects."
+    },
+    "distractionFree": {
+      "title": "Distraction-Free Writing",
+      "description": "Our clean, minimalist interface helps you focus on your writing without unnecessary distractions. The simple design puts your content front and center."
+    },
+    "darkMode": {
+      "title": "Dark & Light Mode",
+      "description": "Write comfortably day or night with theme support. Choose the visual theme that works best for your environment and preferences."
+    }
+  },
+  "cookieConsent": {
+    "message": "We use cookies to enhance your experience on our website. By clicking \"Accept All\", you consent to the use of cookies for analytics and personalized content. Visit our",
+    "privacyPolicy": "Privacy Policy",
+    "and": "and",
+    "cookiePolicy": "Cookie Policy",
+    "learnMore": "to learn more.",
+    "acceptAll": "Accept All",
+    "rejectAll": "Reject All"
+  },
+  "footer": {
+    "allRightsReserved": "All rights reserved.",
+    "privacyPolicy": "Privacy Policy",
+    "cookiePolicy": "Cookie Policy",
+    "cookieSettings": "Cookie Settings"
+  }
+} 

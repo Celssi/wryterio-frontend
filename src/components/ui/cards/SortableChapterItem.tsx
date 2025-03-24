@@ -84,7 +84,6 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
         minHeight="40px"
         height="40px"
         p={2}
-        aria-label={isExpanded ? `Collapse ${title}` : `Expand ${title}`}
       >
         {isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
       </Button>

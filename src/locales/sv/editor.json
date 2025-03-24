@@ -1,0 +1,198 @@
+{
+  "editor": {
+    "newBook": "Ny bok",
+    "newChapter": "Nytt kapitel",
+    "books": "Böcker",
+    "myBooks": "Mina böcker",
+    "yourBooks": "Dina böcker",
+    "chapters": "Kapitel",
+    "noBooks": "Inga böcker än. Skapa din första bok för att börja skriva.",
+    "noChapters": "Inga kapitel än. Skapa ditt första kapitel för att börja skriva.",
+    "noBookSelected": "Ingen bok vald",
+    "addChapter": "Lägg till kapitel",
+    "bookDetails": "Bokdetaljer",
+    "bookMetadata": "Bokmetadata",
+    "bookWordCount": "Nuvarande ordantal",
+    "complete": "färdig",
+    "words": "ord",
+    "by": "av",
+    "welcome": {
+      "title": "Välkommen till Wryterio",
+      "description": "Skapa en ny bok för att börja din skrivresa."
+    },
+    "noChapter": {
+      "title": "Inget kapitel valt.",
+      "description": "Skapa ett nytt kapitel för att börja skriva."
+    },
+    "placeholders": {
+      "bookTitle": "Boktitel",
+      "bookAuthor": "Författare",
+      "bookDescription": "Beskrivning",
+      "chapterTitle": "Kapiteltitel",
+      "chapterContent": "Börja skriva din berättelse...",
+      "targetWordCount": "Målordantal"
+    },
+    "tabs": {
+      "basicInfo": "Grundläggande info",
+      "notes": "Anteckningar",
+      "storyElements": "Berättelseelement"
+    },
+    "notes": {
+      "addNew": "Lägg till en ny anteckning",
+      "placeholder": "Skriv din anteckning här...",
+      "addButton": "Lägg till anteckning",
+      "empty": "Inga anteckningar än. Lägg till din första anteckning ovan.",
+      "editNote": "Redigera anteckning",
+      "deleteNote": "Ta bort anteckning",
+      "deleteConfirmation": "Är du säker på att du vill ta bort denna anteckning? Denna åtgärd kan inte ångras."
+    },
+    "storyElements": {
+      "addNew": "Lägg till ett nytt berättelseelement",
+      "type": "Typ",
+      "name": "Namn",
+      "description": "Beskrivning",
+      "namePlaceholder": "Ange elementets namn...",
+      "descriptionPlaceholder": "Ange elementets beskrivning...",
+      "addCharacter": "Lägg till karaktär",
+      "addPlace": "Lägg till plats",
+      "addItem": "Lägg till föremål",
+      "empty": "Inga berättelseelement än. Lägg till ditt första element ovan.",
+      "filterBy": "Filtrera efter",
+      "all": "Alla element",
+      "character": "Karaktär",
+      "place": "Plats",
+      "item": "Föremål",
+      "editElement": "Redigera berättelseelement",
+      "deleteElement": "Ta bort berättelseelement",
+      "deleteConfirmation": "Är du säker på att du vill ta bort detta berättelseelement? Denna åtgärd kan inte ångras.",
+      "badge": {
+        "character": "Karaktär",
+        "place": "Plats",
+        "item": "Föremål"
+      }
+    },
+    "tooltips": {
+      "newChapter": "Nytt kapitel",
+      "addChapter": "Lägg till kapitel",
+      "fullscreen": "Gå till helskärmsläge",
+      "exitFullscreen": "Avsluta helskärmsläge",
+      "settings": "Kapitelinställningar"
+    },
+    "wordCount": {
+      "goodProgress": "Bra framsteg! Ditt ordantal är inom 10% av målet.",
+      "underTarget": "Du närmar dig! Du är mellan 10-20% under ditt målordantal.",
+      "overTarget": "Du har överskridit ditt mål med 10-20%. Bra jobbat!",
+      "farUnderTarget": "Du är mer än 20% under ditt målordantal.",
+      "farOverTarget": "Du har överskridit ditt mål med mer än 20%. Utmärkt!",
+      "includesSubchapters": "Inkluderar underkapitel"
+    },
+    "actions": {
+      "createBook": "Skapa bok",
+      "createChapter": "Skapa kapitel",
+      "addChapter": "Lägg till kapitel",
+      "delete": "Ta bort",
+      "save": "Spara",
+      "edit": "Redigera"
+    },
+    "confirmDelete": {
+      "book": "Är du säker på att du vill ta bort denna bok? Denna åtgärd kan inte ångras.",
+      "chapter": "Är du säker på att du vill ta bort detta kapitel? Denna åtgärd kan inte ångras."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Ta bort bok",
+        "message": "Är du säker på att du vill ta bort \"{title}\"? Denna åtgärd kan inte ångras.",
+        "additionalMessage": "Alla kapitel i denna bok kommer att tas bort permanent.",
+        "confirmButton": "Ta bort"
+      },
+      "deleteChapter": {
+        "title": "Ta bort kapitel",
+        "message": "Är du säker på att du vill ta bort {title}? Denna åtgärd kan inte ångras.",
+        "confirmButton": "Ta bort kapitel"
+      },
+      "deleteSubchapter": {
+        "title": "Ta bort underkapitel",
+        "message": "Är du säker på att du vill ta bort {title}? Denna åtgärd kan inte ångras.",
+        "confirmButton": "Ta bort underkapitel"
+      },
+      "confirm": "Bekräfta",
+      "cancel": "Avbryt",
+      "delete": "Ta bort",
+      "noUndo": "Denna åtgärd kan inte ångras."
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "Lyckades!",
+        "message": "Boken skapades framgångsrikt"
+      },
+      "chapterCreated": {
+        "title": "Lyckades!",
+        "message": "Kapitlet skapades framgångsrikt"
+      },
+      "chapterDeleted": {
+        "title": "Lyckades!",
+        "message": "Kapitlet togs bort framgångsrikt"
+      },
+      "bookDeleted": {
+        "title": "Lyckades!",
+        "message": "Boken togs bort framgångsrikt"
+      },
+      "subchapterCreated": {
+        "title": "Lyckades!",
+        "message": "Underkapitlet skapades framgångsrikt"
+      },
+      "subchapterDeleted": {
+        "title": "Lyckades!",
+        "message": "Underkapitlet togs bort framgångsrikt"
+      }
+    },
+    "dangerMode": {
+      "title": "FAROLÄGE",
+      "description": "I faroläge måste du skriva kontinuerligt tills du når ditt mål. Om du slutar skriva i 10 sekunder kommer editorn att blinka rött för att påminna dig.",
+      "setGoal": "Sätt ditt mål:",
+      "timeBased": "Tidsbaserat",
+      "wordCountBased": "Ordantalbaserat",
+      "minutesToWrite": "Minuter att skriva:",
+      "wordsToWrite": "Ord att skriva:",
+      "extremeMode": "EXTREMT LÄGE",
+      "warning": "VARNING",
+      "extremeModeWarning": "I extremt läge, om du slutar skriva i 20 sekunder, kommer hela kapitlet att RADERAS. Denna åtgärd kan inte ångras.",
+      "startButton": "Starta faroläge",
+      "goalReachedTitle": "Mål uppnått!",
+      "goalReachedMessage": "Du har framgångsrikt slutfört ditt faroläge-skrivmål på {goal} {type}!",
+      "deletedTitle": "Kapitel raderat!",
+      "deletedMessage": "Du var inaktiv för länge i extremt faroläge. Ditt kapitel har raderats.",
+      "countdownMessage": "Kapitel raderas om: {seconds}s",
+      "minutes": "minuter",
+      "words": "ord",
+      "dangerModeActive": "Faroläge aktivt"
+    },
+    "pomodoro": {
+      "title": "POMODORO-TIMER",
+      "description": "Pomodoro-tekniken är en tidshanteringsmetod som använder en timer för att dela upp arbetet i intervaller, traditionellt 25 minuter långa, separerade av korta pauser.",
+      "workDuration": "Arbetsperiod (minuter):",
+      "shortBreakDuration": "Kort pauslängd (minuter):",
+      "longBreakDuration": "Lång pauslängd (minuter):",
+      "totalCycles": "Antal cykler innan lång paus:",
+      "technique": "POMODORO-TEKNIK",
+      "techniqueDescription": "1. Arbeta under en inställd tidsperiod. 2. Ta en kort paus. 3. Upprepa 4 gånger. 4. Ta en längre paus. 5. Upprepa hela cykeln.",
+      "startButton": "Starta Pomodoro",
+      "pauseButton": "Pausa",
+      "resumeButton": "Återuppta",
+      "stopButton": "Stoppa",
+      "workPhase": "Arbetar",
+      "shortBreakPhase": "Kort paus",
+      "longBreakPhase": "Lång paus",
+      "workTitle": "Tillbaka till arbetet!",
+      "workMessage": "Pausen är över. Dags att fokusera på ditt skrivande igen.",
+      "shortBreakTitle": "Dags för en kort paus",
+      "shortBreakMessage": "Ta en kort paus och förfriska ditt sinne.",
+      "longBreakTitle": "Dags för en lång paus",
+      "longBreakMessage": "Bra jobbat! Ta en längre paus för att ladda batterierna.",
+      "pomodoroActive": "Pomodoro aktiv"
+    },
+    "addBook": "Lägg till bok",
+    "subchapter": "Underkapitel",
+    "addSubchapter": "Lägg till underkapitel"
+  }
+} 

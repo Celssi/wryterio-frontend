@@ -1,0 +1,53 @@
+{
+  "changelog": {
+    "title": "Historia zmian",
+    "lastUpdated": "Ostatnia aktualizacja",
+    "version": "Wersja",
+    "date": "Data",
+    "added": "Dodano",
+    "changed": "Zmieniono",
+    "fixed": "Naprawiono",
+    "removed": "Usunięto",
+    "improved": "Ulepszono",
+    "stayTuned": "Śledź nas, aby otrzymywać informacje o aktualizacjach i nowych funkcjach, które wkrótce się pojawią!",
+    "v040": {
+      "added": {
+        "notes": "Funkcja notatek do zapisywania pomysłów, badań i przypomnień związanych z pisaniem",
+        "storyElements": "System elementów fabularnych do śledzenia postaci, lokacji i innych komponentów narracyjnych"
+      },
+      "improved": {
+        "metadata": "Ulepszone zarządzanie metadanymi książki z lepszą organizacją i większą liczbą opcji"
+      }
+    },
+    "v030": {
+      "added": {
+        "bookMetadataTab": "Nowa niezamykalna karta metadanych książki dla łatwiejszego dostępu do szczegółów książki",
+        "pomodoroTimer": "Funkcja timera Pomodoro dla produktywnych sesji pisania z możliwością dostosowania czasu pracy i przerw"
+      },
+      "improved": {
+        "bookManagement": "Ulepszone zarządzanie książkami z dedykowaną kartą szczegółów książki"
+      }
+    },
+    "v020": {
+      "added": {
+        "subchapters": "Funkcja podrozdziałów dla lepszej organizacji treści",
+        "richText": "Edytor tekstu sformatowanego z opcjami formatowania",
+        "dragDrop": "Organizacja rozdziałów i podrozdziałów poprzez przeciąganie i upuszczanie"
+      },
+      "changed": {
+        "ui": "Ulepszony interfejs użytkownika dla doświadczenia edytora",
+        "performance": "Zwiększona wydajność dla większych dokumentów"
+      }
+    },
+    "v010": {
+      "added": {
+        "initialRelease": "Pierwsze wydanie Wryterio",
+        "bookChapter": "Zarządzanie książkami i rozdziałami",
+        "darkMode": "Tryb ciemny i jasny",
+        "textEditor": "Podstawowy edytor tekstu",
+        "authentication": "Konta użytkowników i uwierzytelnianie",
+        "languages": "Obsługa wielu języków"
+      }
+    }
+  }
+} 

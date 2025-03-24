@@ -101,7 +101,6 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
         opacity={0.6}
         _hover={{ opacity: 0.9 }}
         mr={leftMargin}
-        aria-label="Drag to reorder"
         touchAction="none"
         userSelect="none"
         style={{
@@ -139,7 +138,6 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
         transition="all 0.2s"
         textAlign="left"
         disabled={isSelecting}
-        aria-label={title}
       >
         <Flex align="center" width="100%">
           <Box display="inline-flex" mr={{ base: 1.5, md: 2 }} alignItems="center" flexShrink={0}>
@@ -186,8 +184,6 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
               minWidth="32px"
               minHeight="32px"
               color={colors.deleteButtonColor}
-              aria-label={`Delete ${title}`}
-              role="button"
             >
               <Trash2 size={14} />
             </Box>

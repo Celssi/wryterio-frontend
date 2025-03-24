@@ -46,7 +46,7 @@ export const usePomodoro = () => {
           // Handle phase transition
           const currentPhase = pomodoroPhase;
           editorStateStore.advancePomodoroPhase();
-          
+
           // Play sound effect for phase change
           playSound('pomodoro').catch(console.error);
 

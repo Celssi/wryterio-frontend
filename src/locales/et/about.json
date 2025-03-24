@@ -1,0 +1,111 @@
+{
+  "about": {
+    "title": "Wryteriost",
+    "subtitle": "Kaasaegne kirjutamisrakendus, mis on loodud autoritele, kes soovivad keskenduda kõige olulisemale - oma sõnadele.",
+    "mission": {
+      "title": "Meie missioon",
+      "description": "Wryterio loodi lihtsa eesmärgiga: pakkuda kirjanikele häirimata keskkonda, kus nad saavad keskenduda kõige olulisemale - oma loo kirjutamisele. Usume, et kirjutamisprotsess peaks olema lihtne, intuitiivne ja nauditav."
+    },
+    "futurePlans": {
+      "title": "Tulevikuplaanid",
+      "description": "Wryterio areneb pidevalt. Plaanime tulevikus lisada rohkem funktsioone, sealhulgas:",
+      "features": {
+        "cloud": "Pilves salvestamine ja sünkroniseerimine",
+        "export": "Eksport mitmesse formaati",
+        "formatting": "Täiustatud vormindamise võimalused",
+        "statistics": "Sõnade arvu eesmärgid ja statistika",
+        "collaboration": "Koostöö funktsioonid"
+      }
+    },
+    "startWriting": "Alusta kirjutamist",
+    "backToHome": "Tagasi avalehele"
+  },
+  "policyPages": {
+    "common": {
+      "returnToHome": "Tagasi avalehele",
+      "lastUpdated": "Viimati uuendatud"
+    },
+    "privacy": {
+      "title": "Privaatsuspoliitika",
+      "introduction": {
+        "heading": "1. Sissejuhatus",
+        "content": "See privaatsuspoliitika selgitab, kuidas me kogume, kasutame, säilitame ja kaitseme teie isikuandmeid, kui kasutate meie veebilehte. Austame teie privaatsust ja oleme pühendunud teie isikuandmete kaitsmisele."
+      },
+      "informationWeCollect": {
+        "heading": "2. Teave, mida me kogume",
+        "content": "Kogume teavet, mida te meile otse edastate, näiteks konto loomisel, teenuste kasutamisel või kui võtate meiega ühendust toe saamiseks."
+      },
+      "howWeUseInformation": {
+        "heading": "3. Kuidas me teie teavet kasutame",
+        "content": "Kasutame teie teavet, et pakkuda, hooldada ja parandada oma teenuseid, arendada uusi funktsioone ja kaitsta oma kasutajaid."
+      },
+      "cookies": {
+        "heading": "4. Küpsised ja jälgimistehnoloogiad",
+        "content": "Kasutame küpsiseid ja sarnaseid jälgimistehnoloogiaid, et jälgida tegevust meie veebilehel ning säilitada teatud teavet."
+      },
+      "dataSharing": {
+        "heading": "5. Andmete jagamine ja avalikustamine",
+        "content": "Me ei jaga teie isikuandmeid kolmandate osapooltega, välja arvatud selles privaatsuspoliitikas kirjeldatud viisidel."
+      },
+      "dataSecurity": {
+        "heading": "6. Andmete turvalisus",
+        "content": "Võtame mõistlikke meetmeid, et aidata kaitsta teie isikuandmeid kadumise, varguse, väärkasutuse, volitamata juurdepääsu, avalikustamise, muutmise ja hävitamise eest."
+      },
+      "yourRights": {
+        "heading": "7. Teie õigused",
+        "content": "Sõltuvalt teie asukohast võivad teil olla teatud õigused seoses oma isikuandmetega, näiteks õigus pääseda juurde, parandada või kustutada oma andmeid."
+      },
+      "changes": {
+        "heading": "8. Muudatused selles privaatsuspoliitikas",
+        "content": "Võime aeg-ajalt seda privaatsuspoliitikat uuendada. Teavitame teid muudatustest, postitades uue privaatsuspoliitika sellele lehele."
+      },
+      "contact": {
+        "heading": "9. Võtke meiega ühendust",
+        "content": "Kui teil on küsimusi selle privaatsuspoliitika kohta, võtke meiega ühendust."
+      }
+    },
+    "cookie": {
+      "title": "Küpsiste poliitika",
+      "introduction": {
+        "heading": "1. Sissejuhatus",
+        "content": "See küpsiste poliitika selgitab, kuidas me kasutame küpsiseid ja sarnaseid tehnoloogiaid oma veebilehel ning millised valikud teil nende tehnoloogiate osas on."
+      },
+      "whatAreCookies": {
+        "heading": "2. Mis on küpsised",
+        "content": "Küpsised on väikesed tekstifailid, mis paigutatakse teie seadmesse, kui külastate veebilehte. Neid kasutatakse laialdaselt, et veebilehed töötaksid tõhusamalt ja annaksid teavet veebilehe omanikele."
+      },
+      "typeOfCookies": {
+        "heading": "3. Küpsiste tüübid, mida kasutame",
+        "content": "Kasutame erinevat tüüpi küpsiseid erinevatel eesmärkidel, sealhulgas hädavajalikud küpsised, jõudlusküpsised, funktsionaalsed küpsised ja sihtimis-/reklaamiküpsised."
+      },
+      "essentialCookies": {
+        "heading": "4. Hädavajalikud küpsised",
+        "content": "Need küpsised on vajalikud veebilehe nõuetekohaseks toimimiseks ja neid ei saa meie süsteemides keelata."
+      },
+      "performanceCookies": {
+        "heading": "5. Jõudlusküpsised",
+        "content": "Need küpsised võimaldavad meil loendada külastusi ja liiklusallikaid, et saaksime mõõta ja parandada oma saidi jõudlust."
+      },
+      "functionalityCookies": {
+        "heading": "6. Funktsionaalsed küpsised",
+        "content": "Need küpsised võimaldavad veebilehel pakkuda täiustatud funktsionaalsust ja isikupärastamist."
+      },
+      "targetingCookies": {
+        "heading": "7. Sihtimis-/reklaamiküpsised",
+        "content": "Neid küpsiseid võivad seada meie reklaamispartnerid meie saidi kaudu, et luua teie huvidest profiil ja näidata teile asjakohaseid reklaame teistel saitidel."
+      },
+      "managingCookies": {
+        "heading": "8. Kuidas küpsiseid hallata",
+        "content": "Saate seadistada oma brauseri keelduma kõikidest või mõnedest brauseri küpsistest või teavitama teid, kui veebilehed küpsiseid seavad või neile juurde pääsevad."
+      },
+      "changes": {
+        "heading": "9. Muudatused selles küpsiste poliitikas",
+        "content": "Võime aeg-ajalt seda küpsiste poliitikat uuendada. Teavitame teid muudatustest, postitades uue küpsiste poliitika sellele lehele."
+      },
+      "contact": {
+        "heading": "10. Võtke meiega ühendust",
+        "content": "Kui teil on küsimusi selle küpsiste poliitika kohta, võtke meiega ühendust."
+      }
+    }
+  }
+} 

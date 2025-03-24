@@ -1,0 +1,53 @@
+{
+  "changelog": {
+    "title": "Endringslogg",
+    "lastUpdated": "Sist oppdatert",
+    "version": "Versjon",
+    "date": "Dato",
+    "added": "Lagt til",
+    "changed": "Endret",
+    "fixed": "Fikset",
+    "removed": "Fjernet",
+    "improved": "Forbedret",
+    "stayTuned": "Følg med for flere oppdateringer og nye funksjoner som kommer snart!",
+    "v040": {
+      "added": {
+        "notes": "Notatfunksjon for å fange ideer, forskning og påminnelser relatert til skrivingen din",
+        "storyElements": "Historieelementssystem for å holde styr på karakterer, steder og andre fortellingskomponenter"
+      },
+      "improved": {
+        "metadata": "Forbedret håndtering av bokmetadata med bedre organisering og flere alternativer"
+      }
+    },
+    "v030": {
+      "added": {
+        "bookMetadataTab": "Ny ikke-lukkbar Bokmetadata-fane for enklere tilgang til bokdetaljer",
+        "pomodoroTimer": "Pomodoro-tidtakerfunksjon for produktive skriveøkter med tilpassbare arbeids- og pausevarigheter"
+      },
+      "improved": {
+        "bookManagement": "Forbedret bokhåndtering med dedikert bokdetaljer-fane"
+      }
+    },
+    "v020": {
+      "added": {
+        "subchapters": "Underkapittelfunksjon for bedre innholdsorganisering",
+        "richText": "Rik tekstredigering med formateringsalternativer",
+        "dragDrop": "Dra og slipp-organisering for kapitler og underkapitler"
+      },
+      "changed": {
+        "ui": "Forbedret brukergrensesnitt for redigeringsopplevelsen",
+        "performance": "Forbedret ytelse for større dokumenter"
+      }
+    },
+    "v010": {
+      "added": {
+        "initialRelease": "Første utgivelse av Wryterio",
+        "bookChapter": "Bok- og kapittelbehandling",
+        "darkMode": "Mørk og lys modus",
+        "textEditor": "Grunnleggende tekstredigering",
+        "authentication": "Brukerkontoer og autentisering",
+        "languages": "Flerspråklig støtte"
+      }
+    }
+  }
+} 

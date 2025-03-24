@@ -1,0 +1,198 @@
+{
+  "editor": {
+    "newBook": "Ny bok",
+    "newChapter": "Nytt kapittel",
+    "books": "Bøker",
+    "myBooks": "Mine bøker",
+    "yourBooks": "Dine bøker",
+    "chapters": "Kapitler",
+    "noBooks": "Ingen bøker ennå. Opprett din første bok for å begynne å skrive.",
+    "noChapters": "Ingen kapitler ennå. Opprett ditt første kapittel for å begynne å skrive.",
+    "noBookSelected": "Ingen bok valgt",
+    "addChapter": "Legg til kapittel",
+    "bookDetails": "Bokdetaljer",
+    "bookMetadata": "Bokmetadata",
+    "bookWordCount": "Nåværende ordtelling",
+    "complete": "fullført",
+    "words": "ord",
+    "by": "av",
+    "welcome": {
+      "title": "Velkommen til Wryterio",
+      "description": "Opprett en ny bok for å starte skriveprosjektet ditt."
+    },
+    "noChapter": {
+      "title": "Ingen kapittel valgt.",
+      "description": "Opprett et nytt kapittel for å begynne å skrive."
+    },
+    "placeholders": {
+      "bookTitle": "Boktittel",
+      "bookAuthor": "Forfatter",
+      "bookDescription": "Beskrivelse",
+      "chapterTitle": "Kapitteltittel",
+      "chapterContent": "Begynn å skrive historien din...",
+      "targetWordCount": "Mål for antall ord"
+    },
+    "tabs": {
+      "basicInfo": "Grunnleggende info",
+      "notes": "Notater",
+      "storyElements": "Historielementer"
+    },
+    "notes": {
+      "addNew": "Legg til et nytt notat",
+      "placeholder": "Skriv notatet ditt her...",
+      "addButton": "Legg til notat",
+      "empty": "Ingen notater ennå. Legg til ditt første notat ovenfor.",
+      "editNote": "Rediger notat",
+      "deleteNote": "Slett notat",
+      "deleteConfirmation": "Er du sikker på at du vil slette dette notatet? Denne handlingen kan ikke angres."
+    },
+    "storyElements": {
+      "addNew": "Legg til et nytt historieelement",
+      "type": "Type",
+      "name": "Navn",
+      "description": "Beskrivelse",
+      "namePlaceholder": "Angi elementets navn...",
+      "descriptionPlaceholder": "Angi elementets beskrivelse...",
+      "addCharacter": "Legg til karakter",
+      "addPlace": "Legg til sted",
+      "addItem": "Legg til gjenstand",
+      "empty": "Ingen historielementer ennå. Legg til ditt første element ovenfor.",
+      "filterBy": "Filtrer etter",
+      "all": "Alle elementer",
+      "character": "Karakter",
+      "place": "Sted",
+      "item": "Gjenstand",
+      "editElement": "Rediger historieelement",
+      "deleteElement": "Slett historieelement",
+      "deleteConfirmation": "Er du sikker på at du vil slette dette historieelementet? Denne handlingen kan ikke angres.",
+      "badge": {
+        "character": "Karakter",
+        "place": "Sted",
+        "item": "Gjenstand"
+      }
+    },
+    "tooltips": {
+      "newChapter": "Nytt kapittel",
+      "addChapter": "Legg til kapittel",
+      "fullscreen": "Gå til fullskjermmodus",
+      "exitFullscreen": "Avslutt fullskjermmodus",
+      "settings": "Kapittelinnstillinger"
+    },
+    "wordCount": {
+      "goodProgress": "God framgang! Ordtellingen din er innenfor 10% av målet.",
+      "underTarget": "Du nærmer deg! Du er mellom 10-20% under målordtellingen din.",
+      "overTarget": "Du har overskredet målet ditt med 10-20%. Godt jobbet!",
+      "farUnderTarget": "Du er mer enn 20% under målordtellingen din.",
+      "farOverTarget": "Du har overskredet målet ditt med mer enn 20%. Utmerket!",
+      "includesSubchapters": "Inkluderer underkapitler"
+    },
+    "actions": {
+      "createBook": "Opprett bok",
+      "createChapter": "Opprett kapittel",
+      "addChapter": "Legg til kapittel",
+      "delete": "Slett",
+      "save": "Lagre",
+      "edit": "Rediger"
+    },
+    "confirmDelete": {
+      "book": "Er du sikker på at du vil slette denne boken? Denne handlingen kan ikke angres.",
+      "chapter": "Er du sikker på at du vil slette dette kapittelet? Denne handlingen kan ikke angres."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Slett bok",
+        "message": "Er du sikker på at du vil slette \"{title}\"? Denne handlingen kan ikke angres.",
+        "additionalMessage": "Alle kapitler i denne boken vil bli permanent slettet.",
+        "confirmButton": "Slett"
+      },
+      "deleteChapter": {
+        "title": "Slett kapittel",
+        "message": "Er du sikker på at du vil slette {title}? Denne handlingen kan ikke angres.",
+        "confirmButton": "Slett kapittel"
+      },
+      "deleteSubchapter": {
+        "title": "Slett underkapittel",
+        "message": "Er du sikker på at du vil slette {title}? Denne handlingen kan ikke angres.",
+        "confirmButton": "Slett underkapittel"
+      },
+      "confirm": "Bekreft",
+      "cancel": "Avbryt",
+      "delete": "Slett",
+      "noUndo": "Denne handlingen kan ikke angres."
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "Suksess!",
+        "message": "Boken ble opprettet"
+      },
+      "chapterCreated": {
+        "title": "Suksess!",
+        "message": "Kapittelet ble opprettet"
+      },
+      "chapterDeleted": {
+        "title": "Suksess!",
+        "message": "Kapittelet ble slettet"
+      },
+      "bookDeleted": {
+        "title": "Suksess!",
+        "message": "Boken ble slettet"
+      },
+      "subchapterCreated": {
+        "title": "Suksess!",
+        "message": "Underkapittelet ble opprettet"
+      },
+      "subchapterDeleted": {
+        "title": "Suksess!",
+        "message": "Underkapittelet ble slettet"
+      }
+    },
+    "dangerMode": {
+      "title": "FAREMODUS",
+      "description": "I faremodus må du skrive kontinuerlig til du når målet ditt. Hvis du stopper å skrive i 10 sekunder, vil redigeringsprogrammet blinke rødt for å minne deg på det.",
+      "setGoal": "Sett målet ditt:",
+      "timeBased": "Tidsbasert",
+      "wordCountBased": "Ordtellingsbasert",
+      "minutesToWrite": "Minutter å skrive:",
+      "wordsToWrite": "Ord å skrive:",
+      "extremeMode": "EKSTREM MODUS",
+      "warning": "ADVARSEL",
+      "extremeModeWarning": "I ekstrem modus, hvis du stopper å skrive i 20 sekunder, vil hele kapittelet bli SLETTET. Denne handlingen kan ikke angres.",
+      "startButton": "Start faremodus",
+      "goalReachedTitle": "Mål nådd!",
+      "goalReachedMessage": "Du har fullført skrivemålet ditt i faremodus på {goal} {type}!",
+      "deletedTitle": "Kapittel slettet!",
+      "deletedMessage": "Du var inaktiv for lenge i ekstrem faremodus. Kapittelet ditt har blitt slettet.",
+      "countdownMessage": "Kapittel slettes om: {seconds}s",
+      "minutes": "minutter",
+      "words": "ord",
+      "dangerModeActive": "Faremodus aktiv"
+    },
+    "pomodoro": {
+      "title": "POMODORO-TIMER",
+      "description": "Pomodoro-teknikken er en tidsstyringsmetode som bruker en timer for å dele arbeidet inn i intervaller, tradisjonelt 25 minutter lange, atskilt av korte pauser.",
+      "workDuration": "Arbeidsvarighet (minutter):",
+      "shortBreakDuration": "Kort pausevarighet (minutter):",
+      "longBreakDuration": "Lang pausevarighet (minutter):",
+      "totalCycles": "Antall sykluser før lang pause:",
+      "technique": "POMODORO-TEKNIKK",
+      "techniqueDescription": "1. Arbeid i en fastsatt tidsperiode. 2. Ta en kort pause. 3. Gjenta 4 ganger. 4. Ta en lengre pause. 5. Gjenta hele syklusen.",
+      "startButton": "Start Pomodoro-timer",
+      "pauseButton": "Pause",
+      "resumeButton": "Fortsett",
+      "stopButton": "Stopp",
+      "workPhase": "Arbeid",
+      "shortBreakPhase": "Kort pause",
+      "longBreakPhase": "Lang pause",
+      "workTitle": "Tilbake til arbeidet!",
+      "workMessage": "Pausen er over. På tide å fokusere på skrivingen din igjen.",
+      "shortBreakTitle": "Tid for en kort pause",
+      "shortBreakMessage": "Ta en kort pause og frist opp tankene dine.",
+      "longBreakTitle": "Tid for en lang pause",
+      "longBreakMessage": "Godt jobbet! Ta en lengre pause for å lade batteriene.",
+      "pomodoroActive": "Pomodoro aktiv"
+    },
+    "addBook": "Legg til bok",
+    "subchapter": "Underkapittel",
+    "addSubchapter": "Legg til underkapittel"
+  }
+} 

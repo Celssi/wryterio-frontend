@@ -1,0 +1,198 @@
+{
+  "editor": {
+    "newBook": "Uusi kirja",
+    "newChapter": "Uusi luku",
+    "books": "Kirjat",
+    "myBooks": "Omat kirjani",
+    "yourBooks": "Kirjasi",
+    "chapters": "Luvut",
+    "noBooks": "Ei vielä kirjoja. Luo ensimmäinen kirjasi aloittaaksesi kirjoittamisen.",
+    "noChapters": "Ei vielä lukuja. Luo ensimmäinen lukusi aloittaaksesi kirjoittamisen.",
+    "noBookSelected": "Ei valittua kirjaa",
+    "addChapter": "Lisää luku",
+    "bookDetails": "Kirjan tiedot",
+    "bookMetadata": "Kirjan metatiedot",
+    "bookWordCount": "Nykyinen sanamäärä",
+    "complete": "valmis",
+    "words": "sanaa",
+    "by": "tekijä",
+    "welcome": {
+      "title": "Tervetuloa Wryterioon",
+      "description": "Luo uusi kirja aloittaaksesi kirjoitusmatkasi."
+    },
+    "noChapter": {
+      "title": "Ei lukua valittuna.",
+      "description": "Luo uusi luku aloittaaksesi kirjoittamisen."
+    },
+    "placeholders": {
+      "bookTitle": "Kirjan nimi",
+      "bookAuthor": "Kirjailija",
+      "bookDescription": "Kuvaus",
+      "chapterTitle": "Luvun otsikko",
+      "chapterContent": "Ala kirjoittaa tarinaasi...",
+      "targetWordCount": "Tavoitesanamäärä"
+    },
+    "tabs": {
+      "basicInfo": "Perustiedot",
+      "notes": "Muistiinpanot",
+      "storyElements": "Tarinaelementit"
+    },
+    "notes": {
+      "addNew": "Lisää uusi muistiinpano",
+      "placeholder": "Kirjoita muistiinpanosi tähän...",
+      "addButton": "Lisää muistiinpano",
+      "empty": "Ei vielä muistiinpanoja. Lisää ensimmäinen muistiinpanosi yllä.",
+      "editNote": "Muokkaa muistiinpanoa",
+      "deleteNote": "Poista muistiinpano",
+      "deleteConfirmation": "Haluatko varmasti poistaa tämän muistiinpanon? Tätä toimintoa ei voi kumota."
+    },
+    "storyElements": {
+      "addNew": "Lisää uusi tarinaelementti",
+      "type": "Tyyppi",
+      "name": "Nimi",
+      "description": "Kuvaus",
+      "namePlaceholder": "Syötä elementin nimi...",
+      "descriptionPlaceholder": "Syötä elementin kuvaus...",
+      "addCharacter": "Lisää hahmo",
+      "addPlace": "Lisää paikka",
+      "addItem": "Lisää esine",
+      "empty": "Ei vielä tarinaelementtejä. Lisää ensimmäinen elementtisi yllä.",
+      "filterBy": "Suodata",
+      "all": "Kaikki elementit",
+      "character": "Hahmo",
+      "place": "Paikka",
+      "item": "Esine",
+      "editElement": "Muokkaa tarinaelementtiä",
+      "deleteElement": "Poista tarinaelementti",
+      "deleteConfirmation": "Haluatko varmasti poistaa tämän tarinaelementin? Tätä toimintoa ei voi kumota.",
+      "badge": {
+        "character": "Hahmo",
+        "place": "Paikka",
+        "item": "Esine"
+      }
+    },
+    "tooltips": {
+      "newChapter": "Uusi luku",
+      "addChapter": "Lisää luku",
+      "fullscreen": "Siirry koko näytön tilaan",
+      "exitFullscreen": "Poistu koko näytön tilasta",
+      "settings": "Luvun asetukset"
+    },
+    "wordCount": {
+      "goodProgress": "Hyvää edistystä! Sanamääräsi on 10% sisällä tavoitteesta.",
+      "underTarget": "Lähestyt! Olet 10-20% alle tavoitesanamäärästäsi.",
+      "overTarget": "Olet ylittänyt tavoitteesi 10-20%. Hienoa työtä!",
+      "farUnderTarget": "Olet yli 20% alle tavoitesanamääräsi.",
+      "farOverTarget": "Olet ylittänyt tavoitteesi yli 20%. Erinomaista!",
+      "includesSubchapters": "Sisältää alaluvut"
+    },
+    "actions": {
+      "createBook": "Luo kirja",
+      "createChapter": "Luo luku",
+      "addChapter": "Lisää luku",
+      "delete": "Poista",
+      "save": "Tallenna",
+      "edit": "Muokkaa"
+    },
+    "confirmDelete": {
+      "book": "Haluatko varmasti poistaa tämän kirjan? Tätä toimintoa ei voi kumota.",
+      "chapter": "Haluatko varmasti poistaa tämän luvun? Tätä toimintoa ei voi kumota."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Poista kirja",
+        "message": "Haluatko varmasti poistaa kirjan \"{title}\"? Tätä toimintoa ei voi kumota.",
+        "additionalMessage": "Kaikki tämän kirjan luvut poistetaan pysyvästi.",
+        "confirmButton": "Poista"
+      },
+      "deleteChapter": {
+        "title": "Poista luku",
+        "message": "Haluatko varmasti poistaa luvun {title}? Tätä toimintoa ei voi kumota.",
+        "confirmButton": "Poista luku"
+      },
+      "deleteSubchapter": {
+        "title": "Poista alaluku",
+        "message": "Haluatko varmasti poistaa alaluvun {title}? Tätä toimintoa ei voi kumota.",
+        "confirmButton": "Poista alaluku"
+      },
+      "confirm": "Vahvista",
+      "cancel": "Peruuta",
+      "delete": "Poista",
+      "noUndo": "Tätä toimintoa ei voi kumota."
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "Onnistui!",
+        "message": "Kirja luotu onnistuneesti"
+      },
+      "chapterCreated": {
+        "title": "Onnistui!",
+        "message": "Luku luotu onnistuneesti"
+      },
+      "chapterDeleted": {
+        "title": "Onnistui!",
+        "message": "Luku poistettu onnistuneesti"
+      },
+      "bookDeleted": {
+        "title": "Onnistui!",
+        "message": "Kirja poistettu onnistuneesti"
+      },
+      "subchapterCreated": {
+        "title": "Onnistui!",
+        "message": "Alaluku luotu onnistuneesti"
+      },
+      "subchapterDeleted": {
+        "title": "Onnistui!",
+        "message": "Alaluku poistettu onnistuneesti"
+      }
+    },
+    "dangerMode": {
+      "title": "VAARATILA",
+      "description": "Vaaratilassa sinun täytyy kirjoittaa jatkuvasti, kunnes saavutat tavoitteesi. Jos lopetat kirjoittamisen 10 sekunniksi, editori alkaa välkkyä punaisena muistuttaakseen sinua.",
+      "setGoal": "Aseta tavoitteesi:",
+      "timeBased": "Aikaperusteinen",
+      "wordCountBased": "Sanamääräperusteinen",
+      "minutesToWrite": "Kirjoitusminuutit:",
+      "wordsToWrite": "Kirjoitettavat sanat:",
+      "extremeMode": "ÄÄRIMMÄINEN TILA",
+      "warning": "VAROITUS",
+      "extremeModeWarning": "Äärimmäisessä tilassa, jos lopetat kirjoittamisen 20 sekunniksi, koko luku POISTETAAN. Tätä toimintoa ei voi kumota.",
+      "startButton": "Aloita vaaratila",
+      "goalReachedTitle": "Tavoite saavutettu!",
+      "goalReachedMessage": "Olet onnistuneesti suorittanut vaaratilan kirjoitustavoitteesi {goal} {type}!",
+      "deletedTitle": "Luku poistettu!",
+      "deletedMessage": "Olit liian kauan toimettomana äärimmäisessä vaaratilassa. Lukusi on poistettu.",
+      "countdownMessage": "Luvun poistaminen: {seconds}s",
+      "minutes": "minuuttia",
+      "words": "sanaa",
+      "dangerModeActive": "Vaaratila aktiivinen"
+    },
+    "pomodoro": {
+      "title": "POMODORO-AJASTIN",
+      "description": "Pomodoro-tekniikka on ajanhallintamenetelmä, joka käyttää ajastinta työn jakamiseksi jaksoihin, perinteisesti 25 minuutin pituisiin, joiden välissä on lyhyitä taukoja.",
+      "workDuration": "Työskentelyjakson kesto (minuuttia):",
+      "shortBreakDuration": "Lyhyen tauon kesto (minuuttia):",
+      "longBreakDuration": "Pitkän tauon kesto (minuuttia):",
+      "totalCycles": "Jaksojen määrä ennen pitkää taukoa:",
+      "technique": "POMODORO-TEKNIIKKA",
+      "techniqueDescription": "1. Työskentele tietyn ajan. 2. Pidä lyhyt tauko. 3. Toista 4 kertaa. 4. Pidä pidempi tauko. 5. Toista koko kierto.",
+      "startButton": "Aloita Pomodoro",
+      "pauseButton": "Tauko",
+      "resumeButton": "Jatka",
+      "stopButton": "Lopeta",
+      "workPhase": "Työskentely",
+      "shortBreakPhase": "Lyhyt tauko",
+      "longBreakPhase": "Pitkä tauko",
+      "workTitle": "Takaisin työhön!",
+      "workMessage": "Tauko on ohi. Aika keskittyä kirjoittamiseen jälleen.",
+      "shortBreakTitle": "Aika lyhyelle tauolle",
+      "shortBreakMessage": "Pidä lyhyt tauko ja virkistä mielesi.",
+      "longBreakTitle": "Aika pitkälle tauolle",
+      "longBreakMessage": "Hyvin tehty! Pidä pidempi tauko ladataksesi akkusi.",
+      "pomodoroActive": "Pomodoro aktiivinen"
+    },
+    "addBook": "Lisää kirja",
+    "subchapter": "Alaluku",
+    "addSubchapter": "Lisää alaluku"
+  }
+} 

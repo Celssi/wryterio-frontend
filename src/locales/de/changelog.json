@@ -1,0 +1,53 @@
+{
+  "changelog": {
+    "title": "Änderungsprotokoll",
+    "lastUpdated": "Zuletzt aktualisiert",
+    "version": "Version",
+    "date": "Datum",
+    "added": "Hinzugefügt",
+    "changed": "Geändert",
+    "fixed": "Behoben",
+    "removed": "Entfernt",
+    "improved": "Verbessert",
+    "stayTuned": "Bleiben Sie dran für weitere Updates und neue Funktionen, die bald kommen!",
+    "v040": {
+      "added": {
+        "notes": "Notizfunktion zum Erfassen von Ideen, Recherchen und Erinnerungen im Zusammenhang mit deinem Schreiben",
+        "storyElements": "Story-Elemente-System zum Verfolgen von Charakteren, Orten und anderen narrativen Komponenten"
+      },
+      "improved": {
+        "metadata": "Verbesserte Verwaltung von Buch-Metadaten mit besserer Organisation und mehr Optionen"
+      }
+    },
+    "v030": {
+      "added": {
+        "bookMetadataTab": "Neuer nicht-schließbarer Buch-Metadaten-Tab für einfacheren Zugriff auf Buchdetails",
+        "pomodoroTimer": "Pomodoro-Timer-Funktion für produktive Schreibsitzungen mit anpassbaren Arbeits- und Pausendauern"
+      },
+      "improved": {
+        "bookManagement": "Verbesserte Buchverwaltung mit dediziertem Buchdetails-Tab"
+      }
+    },
+    "v020": {
+      "added": {
+        "subchapters": "Unterkapitel-Funktion für bessere Inhaltsorganisation",
+        "richText": "Rich-Text-Editor mit Formatierungsoptionen",
+        "dragDrop": "Drag-and-Drop-Organisation für Kapitel und Unterkapitel"
+      },
+      "changed": {
+        "ui": "Verbesserte Benutzeroberfläche für das Editor-Erlebnis",
+        "performance": "Verbesserte Leistung für größere Dokumente"
+      }
+    },
+    "v010": {
+      "added": {
+        "initialRelease": "Erstveröffentlichung von Wryterio",
+        "bookChapter": "Buch- und Kapitelverwaltung",
+        "darkMode": "Dunkel- und Hellmodus",
+        "textEditor": "Einfacher Texteditor",
+        "authentication": "Benutzerkonten und Authentifizierung",
+        "languages": "Mehrsprachige Unterstützung"
+      }
+    }
+  }
+} 

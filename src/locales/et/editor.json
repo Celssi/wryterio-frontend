@@ -1,0 +1,198 @@
+{
+  "editor": {
+    "newBook": "Uus raamat",
+    "newChapter": "Uus peatükk",
+    "books": "Raamatud",
+    "myBooks": "Minu raamatud",
+    "yourBooks": "Sinu raamatud",
+    "chapters": "Peatükid",
+    "noBooks": "Raamatuid pole veel. Loo oma esimene raamat, et alustada kirjutamist.",
+    "noChapters": "Peatükke pole veel. Loo oma esimene peatükk, et alustada kirjutamist.",
+    "noBookSelected": "Raamatut pole valitud",
+    "addChapter": "Lisa peatükk",
+    "bookDetails": "Raamatu üksikasjad",
+    "bookMetadata": "Raamatu metaandmed",
+    "bookWordCount": "Praegune sõnade arv",
+    "complete": "valmis",
+    "words": "sõna",
+    "by": "autor",
+    "welcome": {
+      "title": "Tere tulemast Wryteriole",
+      "description": "Loo uus raamat, et alustada oma kirjutamisteekonda."
+    },
+    "noChapter": {
+      "title": "Peatükki pole valitud.",
+      "description": "Loo uus peatükk, et alustada kirjutamist."
+    },
+    "placeholders": {
+      "bookTitle": "Raamatu pealkiri",
+      "bookAuthor": "Autor",
+      "bookDescription": "Kirjeldus",
+      "chapterTitle": "Peatüki pealkiri",
+      "chapterContent": "Alusta oma loo kirjutamist...",
+      "targetWordCount": "Eesmärgiline sõnade arv"
+    },
+    "tabs": {
+      "basicInfo": "Põhiinfo",
+      "notes": "Märkmed",
+      "storyElements": "Loo elemendid"
+    },
+    "notes": {
+      "addNew": "Lisa uus märge",
+      "placeholder": "Sisesta oma märge siia...",
+      "addButton": "Lisa märge",
+      "empty": "Märkmeid pole veel. Lisa oma esimene märge ülal.",
+      "editNote": "Muuda märget",
+      "deleteNote": "Kustuta märge",
+      "deleteConfirmation": "Kas oled kindel, et soovid selle märkme kustutada? Seda toimingut ei saa tagasi võtta."
+    },
+    "storyElements": {
+      "addNew": "Lisa uus loo element",
+      "type": "Tüüp",
+      "name": "Nimi",
+      "description": "Kirjeldus",
+      "namePlaceholder": "Sisesta elemendi nimi...",
+      "descriptionPlaceholder": "Sisesta elemendi kirjeldus...",
+      "addCharacter": "Lisa tegelane",
+      "addPlace": "Lisa koht",
+      "addItem": "Lisa ese",
+      "empty": "Loo elemente pole veel. Lisa oma esimene element ülal.",
+      "filterBy": "Filtreeri",
+      "all": "Kõik elemendid",
+      "character": "Tegelane",
+      "place": "Koht",
+      "item": "Ese",
+      "editElement": "Muuda loo elementi",
+      "deleteElement": "Kustuta loo element",
+      "deleteConfirmation": "Kas oled kindel, et soovid selle loo elemendi kustutada? Seda toimingut ei saa tagasi võtta.",
+      "badge": {
+        "character": "Tegelane",
+        "place": "Koht",
+        "item": "Ese"
+      }
+    },
+    "tooltips": {
+      "newChapter": "Uus peatükk",
+      "addChapter": "Lisa peatükk",
+      "fullscreen": "Sisene täisekraani režiimi",
+      "exitFullscreen": "Välju täisekraani režiimist",
+      "settings": "Peatüki seaded"
+    },
+    "wordCount": {
+      "goodProgress": "Hea progress! Sinu sõnade arv on eesmärgist 10% piires.",
+      "underTarget": "Läheneb! Oled oma eesmärgilisest sõnade arvust 10-20% madalamal.",
+      "overTarget": "Oled ületanud oma eesmärgi 10-20% võrra. Suurepärane töö!",
+      "farUnderTarget": "Oled oma eesmärgilisest sõnade arvust rohkem kui 20% madalamal.",
+      "farOverTarget": "Oled ületanud oma eesmärgi rohkem kui 20% võrra. Suurepärane!",
+      "includesSubchapters": "Kaasa arvatud alapeatükid"
+    },
+    "actions": {
+      "createBook": "Loo raamat",
+      "createChapter": "Loo peatükk",
+      "addChapter": "Lisa peatükk",
+      "delete": "Kustuta",
+      "save": "Salvesta",
+      "edit": "Muuda"
+    },
+    "confirmDelete": {
+      "book": "Kas oled kindel, et soovid selle raamatu kustutada? Seda toimingut ei saa tagasi võtta.",
+      "chapter": "Kas oled kindel, et soovid selle peatüki kustutada? Seda toimingut ei saa tagasi võtta."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Kustuta raamat",
+        "message": "Kas oled kindel, et soovid kustutada \"{title}\"? Seda toimingut ei saa tagasi võtta.",
+        "additionalMessage": "Kõik selle raamatu peatükid kustutatakse jäädavalt.",
+        "confirmButton": "Kustuta"
+      },
+      "deleteChapter": {
+        "title": "Kustuta peatükk",
+        "message": "Kas oled kindel, et soovid kustutada {title}? Seda toimingut ei saa tagasi võtta.",
+        "confirmButton": "Kustuta peatükk"
+      },
+      "deleteSubchapter": {
+        "title": "Kustuta alapeatükk",
+        "message": "Kas oled kindel, et soovid kustutada {title}? Seda toimingut ei saa tagasi võtta.",
+        "confirmButton": "Kustuta alapeatükk"
+      },
+      "confirm": "Kinnita",
+      "cancel": "Tühista",
+      "delete": "Kustuta",
+      "noUndo": "Seda toimingut ei saa tagasi võtta."
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "Õnnestus!",
+        "message": "Raamat edukalt loodud"
+      },
+      "chapterCreated": {
+        "title": "Õnnestus!",
+        "message": "Peatükk edukalt loodud"
+      },
+      "chapterDeleted": {
+        "title": "Õnnestus!",
+        "message": "Peatükk edukalt kustutatud"
+      },
+      "bookDeleted": {
+        "title": "Õnnestus!",
+        "message": "Raamat edukalt kustutatud"
+      },
+      "subchapterCreated": {
+        "title": "Õnnestus!",
+        "message": "Alapeatükk edukalt loodud"
+      },
+      "subchapterDeleted": {
+        "title": "Õnnestus!",
+        "message": "Alapeatükk edukalt kustutatud"
+      }
+    },
+    "dangerMode": {
+      "title": "OHUREŽIIM",
+      "description": "Ohurežiimis pead kirjutama pidevalt, kuni saavutad oma eesmärgi. Kui lõpetad trükkimise 10 sekundiks, pulseerib redaktor punaselt, et sulle meelde tuletada.",
+      "setGoal": "Määra oma eesmärk:",
+      "timeBased": "Ajapõhine",
+      "wordCountBased": "Sõnade arvul põhinev",
+      "minutesToWrite": "Minuteid kirjutamiseks:",
+      "wordsToWrite": "Kirjutatavad sõnad:",
+      "extremeMode": "ÄÄRMUSLIK REŽIIM",
+      "warning": "HOIATUS",
+      "extremeModeWarning": "Äärmuslikus režiimis, kui lõpetad trükkimise 20 sekundiks, KUSTUTATAKSE kogu peatükk. Seda toimingut ei saa tagasi võtta.",
+      "startButton": "Käivita ohurežiim",
+      "goalReachedTitle": "Eesmärk saavutatud!",
+      "goalReachedMessage": "Oled edukalt täitnud oma ohurežiimi kirjutamise eesmärgi {goal} {type}!",
+      "deletedTitle": "Peatükk kustutatud!",
+      "deletedMessage": "Sa olid äärmuslikus ohurežiimis liiga kaua passiivne. Sinu peatükk on kustutatud.",
+      "countdownMessage": "Peatüki kustutamine toimub: {seconds}s",
+      "minutes": "minutit",
+      "words": "sõna",
+      "dangerModeActive": "Ohurežiim aktiivne"
+    },
+    "pomodoro": {
+      "title": "POMODORO TAIMER",
+      "description": "Pomodoro tehnika on ajajuhtimise meetod, mis kasutab taimerit töö jagamiseks intervallideks, traditsiooniliselt 25 minutit pikad, eraldatud lühikeste pausidega.",
+      "workDuration": "Töö kestus (minutites):",
+      "shortBreakDuration": "Lühikese pausi kestus (minutites):",
+      "longBreakDuration": "Pika pausi kestus (minutites):",
+      "totalCycles": "Tsüklite arv enne pikka pausi:",
+      "technique": "POMODORO TEHNIKA",
+      "techniqueDescription": "1. Tööta määratud aja jooksul. 2. Tee lühike paus. 3. Korda 4 korda. 4. Tee pikem paus. 5. Korda kogu tsüklit.",
+      "startButton": "Alusta Pomodoro",
+      "pauseButton": "Peata",
+      "resumeButton": "Jätka",
+      "stopButton": "Lõpeta",
+      "workPhase": "Töötamine",
+      "shortBreakPhase": "Lühike paus",
+      "longBreakPhase": "Pikk paus",
+      "workTitle": "Tagasi tööle!",
+      "workMessage": "Paus on läbi. Aeg keskenduda taas kirjutamisele.",
+      "shortBreakTitle": "Aeg lühikeseks pausiks",
+      "shortBreakMessage": "Tee lühike paus ja värskenda oma mõtteid.",
+      "longBreakTitle": "Aeg pikaks pausiks",
+      "longBreakMessage": "Tubli! Tee pikem paus, et taastuda.",
+      "pomodoroActive": "Pomodoro aktiivne"
+    },
+    "addBook": "Lisa raamat",
+    "subchapter": "Alapeatükk",
+    "addSubchapter": "Lisa alapeatükk"
+  }
+} 

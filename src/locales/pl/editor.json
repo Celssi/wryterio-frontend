@@ -1,0 +1,198 @@
+{
+  "editor": {
+    "newBook": "Nowa książka",
+    "newChapter": "Nowy rozdział",
+    "books": "Książki",
+    "myBooks": "Moje książki",
+    "yourBooks": "Twoje książki",
+    "chapters": "Rozdziały",
+    "noBooks": "Brak książek. Utwórz swoją pierwszą książkę, aby zacząć pisać.",
+    "noChapters": "Brak rozdziałów. Utwórz swój pierwszy rozdział, aby zacząć pisać.",
+    "noBookSelected": "Nie wybrano książki",
+    "addChapter": "Dodaj rozdział",
+    "bookDetails": "Szczegóły książki",
+    "bookMetadata": "Metadane książki",
+    "bookWordCount": "Aktualna liczba słów",
+    "complete": "ukończone",
+    "words": "słów",
+    "by": "autor",
+    "welcome": {
+      "title": "Witaj w Wryterio",
+      "description": "Utwórz nową książkę, aby rozpocząć swoją pisarską podróż."
+    },
+    "noChapter": {
+      "title": "Nie wybrano rozdziału.",
+      "description": "Utwórz nowy rozdział, aby zacząć pisać."
+    },
+    "placeholders": {
+      "bookTitle": "Tytuł książki",
+      "bookAuthor": "Autor",
+      "bookDescription": "Opis",
+      "chapterTitle": "Tytuł rozdziału",
+      "chapterContent": "Zacznij pisać swoją historię...",
+      "targetWordCount": "Docelowa liczba słów"
+    },
+    "tabs": {
+      "basicInfo": "Podstawowe informacje",
+      "notes": "Notatki",
+      "storyElements": "Elementy historii"
+    },
+    "notes": {
+      "addNew": "Dodaj nową notatkę",
+      "placeholder": "Wpisz swoją notatkę tutaj...",
+      "addButton": "Dodaj notatkę",
+      "empty": "Brak notatek. Dodaj swoją pierwszą notatkę powyżej.",
+      "editNote": "Edytuj notatkę",
+      "deleteNote": "Usuń notatkę",
+      "deleteConfirmation": "Czy na pewno chcesz usunąć tę notatkę? Tej akcji nie można cofnąć."
+    },
+    "storyElements": {
+      "addNew": "Dodaj nowy element historii",
+      "type": "Typ",
+      "name": "Nazwa",
+      "description": "Opis",
+      "namePlaceholder": "Wpisz nazwę elementu...",
+      "descriptionPlaceholder": "Wpisz opis elementu...",
+      "addCharacter": "Dodaj postać",
+      "addPlace": "Dodaj miejsce",
+      "addItem": "Dodaj przedmiot",
+      "empty": "Brak elementów historii. Dodaj swój pierwszy element powyżej.",
+      "filterBy": "Filtruj według",
+      "all": "Wszystkie elementy",
+      "character": "Postać",
+      "place": "Miejsce",
+      "item": "Przedmiot",
+      "editElement": "Edytuj element historii",
+      "deleteElement": "Usuń element historii",
+      "deleteConfirmation": "Czy na pewno chcesz usunąć ten element historii? Tej akcji nie można cofnąć.",
+      "badge": {
+        "character": "Postać",
+        "place": "Miejsce",
+        "item": "Przedmiot"
+      }
+    },
+    "tooltips": {
+      "newChapter": "Nowy rozdział",
+      "addChapter": "Dodaj rozdział",
+      "fullscreen": "Przejdź do trybu pełnoekranowego",
+      "exitFullscreen": "Wyjdź z trybu pełnoekranowego",
+      "settings": "Ustawienia rozdziału"
+    },
+    "wordCount": {
+      "goodProgress": "Dobry postęp! Twoja liczba słów mieści się w granicach 10% od celu.",
+      "underTarget": "Coraz bliżej! Jesteś 10-20% poniżej docelowej liczby słów.",
+      "overTarget": "Przekroczyłeś swój cel o 10-20%. Świetna robota!",
+      "farUnderTarget": "Jesteś ponad 20% poniżej docelowej liczby słów.",
+      "farOverTarget": "Przekroczyłeś swój cel o ponad 20%. Doskonale!",
+      "includesSubchapters": "Uwzględnia podrozdziały"
+    },
+    "actions": {
+      "createBook": "Utwórz książkę",
+      "createChapter": "Utwórz rozdział",
+      "addChapter": "Dodaj rozdział",
+      "delete": "Usuń",
+      "save": "Zapisz",
+      "edit": "Edytuj"
+    },
+    "confirmDelete": {
+      "book": "Czy na pewno chcesz usunąć tę książkę? Tej akcji nie można cofnąć.",
+      "chapter": "Czy na pewno chcesz usunąć ten rozdział? Tej akcji nie można cofnąć."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Usuń książkę",
+        "message": "Czy na pewno chcesz usunąć \"{title}\"? Tej akcji nie można cofnąć.",
+        "additionalMessage": "Wszystkie rozdziały w tej książce zostaną trwale usunięte.",
+        "confirmButton": "Usuń"
+      },
+      "deleteChapter": {
+        "title": "Usuń rozdział",
+        "message": "Czy na pewno chcesz usunąć {title}? Tej akcji nie można cofnąć.",
+        "confirmButton": "Usuń rozdział"
+      },
+      "deleteSubchapter": {
+        "title": "Usuń podrozdział",
+        "message": "Czy na pewno chcesz usunąć {title}? Tej akcji nie można cofnąć.",
+        "confirmButton": "Usuń podrozdział"
+      },
+      "confirm": "Potwierdź",
+      "cancel": "Anuluj",
+      "delete": "Usuń",
+      "noUndo": "Tej akcji nie można cofnąć."
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "Sukces!",
+        "message": "Książka utworzona pomyślnie"
+      },
+      "chapterCreated": {
+        "title": "Sukces!",
+        "message": "Rozdział utworzony pomyślnie"
+      },
+      "chapterDeleted": {
+        "title": "Sukces!",
+        "message": "Rozdział usunięty pomyślnie"
+      },
+      "bookDeleted": {
+        "title": "Sukces!",
+        "message": "Książka usunięta pomyślnie"
+      },
+      "subchapterCreated": {
+        "title": "Sukces!",
+        "message": "Podrozdział utworzony pomyślnie"
+      },
+      "subchapterDeleted": {
+        "title": "Sukces!",
+        "message": "Podrozdział usunięty pomyślnie"
+      }
+    },
+    "dangerMode": {
+      "title": "TRYB NIEBEZPIECZNY",
+      "description": "W trybie niebezpiecznym musisz pisać nieprzerwanie, aż osiągniesz swój cel. Jeśli przestaniesz pisać na 10 sekund, edytor zacznie pulsować na czerwono, aby ci przypomnieć.",
+      "setGoal": "Ustaw swój cel:",
+      "timeBased": "Oparty na czasie",
+      "wordCountBased": "Oparty na liczbie słów",
+      "minutesToWrite": "Minuty do pisania:",
+      "wordsToWrite": "Słowa do napisania:",
+      "extremeMode": "TRYB EKSTREMALNY",
+      "warning": "OSTRZEŻENIE",
+      "extremeModeWarning": "W trybie ekstremalnym, jeśli przestaniesz pisać na 20 sekund, cały rozdział zostanie USUNIĘTY. Tej akcji nie można cofnąć.",
+      "startButton": "Rozpocznij tryb niebezpieczny",
+      "goalReachedTitle": "Cel osiągnięty!",
+      "goalReachedMessage": "Pomyślnie ukończyłeś swój cel pisania w trybie niebezpiecznym wynoszący {goal} {type}!",
+      "deletedTitle": "Rozdział usunięty!",
+      "deletedMessage": "Byłeś nieaktywny zbyt długo w ekstremalnym trybie niebezpiecznym. Twój rozdział został usunięty.",
+      "countdownMessage": "Usunięcie rozdziału za: {seconds}s",
+      "minutes": "minuty",
+      "words": "słowa",
+      "dangerModeActive": "Tryb niebezpieczny aktywny"
+    },
+    "pomodoro": {
+      "title": "TIMER POMODORO",
+      "description": "Technika Pomodoro to metoda zarządzania czasem, która wykorzystuje timer do podziału pracy na interwały, tradycyjnie 25-minutowe, oddzielone krótkimi przerwami.",
+      "workDuration": "Czas pracy (minuty):",
+      "shortBreakDuration": "Czas krótkiej przerwy (minuty):",
+      "longBreakDuration": "Czas długiej przerwy (minuty):",
+      "totalCycles": "Liczba cykli przed długą przerwą:",
+      "technique": "TECHNIKA POMODORO",
+      "techniqueDescription": "1. Pracuj przez określony czas. 2. Zrób krótką przerwę. 3. Powtórz 4 razy. 4. Zrób dłuższą przerwę. 5. Powtórz cały cykl.",
+      "startButton": "Rozpocznij Pomodoro",
+      "pauseButton": "Pauza",
+      "resumeButton": "Wznów",
+      "stopButton": "Zatrzymaj",
+      "workPhase": "Praca",
+      "shortBreakPhase": "Krótka przerwa",
+      "longBreakPhase": "Długa przerwa",
+      "workTitle": "Powrót do pracy!",
+      "workMessage": "Przerwa się skończyła. Czas znów skupić się na pisaniu.",
+      "shortBreakTitle": "Czas na krótką przerwę",
+      "shortBreakMessage": "Zrób sobie krótką przerwę i odśwież umysł.",
+      "longBreakTitle": "Czas na długą przerwę",
+      "longBreakMessage": "Świetnie! Zrób sobie dłuższą przerwę, aby nabrać sił.",
+      "pomodoroActive": "Pomodoro aktywne"
+    },
+    "addBook": "Dodaj książkę",
+    "subchapter": "Podrozdział",
+    "addSubchapter": "Dodaj podrozdział"
+  }
+} 

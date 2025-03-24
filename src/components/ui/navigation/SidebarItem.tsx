@@ -110,7 +110,6 @@ export const SidebarItem = ({
         <Flex alignItems="center" opacity={isHovered || isActive ? 1 : 0.6} flexShrink={0}>
           {hasChildren && onToggleExpand && (
             <IconButton
-              aria-label={isExpanded ? 'Collapse' : 'Expand'}
               variant="ghost"
               size="xs"
               minW="auto"
@@ -129,7 +128,6 @@ export const SidebarItem = ({
 
           {onDelete && (
             <IconButton
-              aria-label="Delete"
               variant="ghost"
               size="xs"
               minW="auto"

@@ -6,16 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/useToast';
 import { SubscriptionStatus, UserSubscription } from '@/models';
 import { subscriptionService } from '@/services';
-import {
-  Box,
-  Button as ChakraButton,
-  Field,
-  Flex,
-  Heading,
-  Input,
-  Text,
-  VStack,
-} from '@chakra-ui/react';
+import { Box, Field, Flex, Heading, Input, Text, VStack } from '@chakra-ui/react';
 import { Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -548,32 +539,18 @@ export default function ProfilePage() {
         )}
 
         <Section>
-          <VStack gap={4} align="stretch">
-            <Heading size="md" color="red.500" mb={2}>
+          <Flex gap={8} flexDirection="column">
+            <Heading size="md" color="red.500">
               {t('deleteAccount')}
             </Heading>
             <Text color={colors.mutedTextColor}>{t('deleteAccountWarning')}</Text>
-            <ChakraButton
-              width="fit-content"
-              onClick={() => setIsDeleteDialogOpen(true)}
-              color="white"
-              bg="red.500"
-              _hover={{ bg: 'red.600' }}
-              borderColor="red.500"
-              borderWidth="1px"
-              py={3}
-              px={5}
-              height="auto"
-              fontSize="md"
-              fontWeight="medium"
-              borderRadius="md"
-            >
+            <Button onClick={() => setIsDeleteDialogOpen(true)} w="fit-content" variant="danger">
               <Flex align="center" gap={2}>
                 <Trash2 size={16} />
                 <Text>{t('deleteAccount')}</Text>
               </Flex>
-            </ChakraButton>
-          </VStack>
+            </Button>
+          </Flex>
         </Section>
       </VStack>
 

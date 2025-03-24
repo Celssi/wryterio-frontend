@@ -1,0 +1,111 @@
+{
+  "about": {
+    "title": "Om Wryterio",
+    "subtitle": "En moderne skriveapplikation designet til forfattere, der vil fokusere på det, der betyder mest - deres ord.",
+    "mission": {
+      "title": "Vores Mission",
+      "description": "Wryterio blev skabt med et enkelt mål: at give forfattere et distraktionsfrit miljø, hvor de kan fokusere på det, der betyder mest - at skrive deres historie. Vi mener, at skriveprocessen skal være enkel, intuitiv og behagelig."
+    },
+    "futurePlans": {
+      "title": "Fremtidsplaner",
+      "description": "Wryterio udvikler sig konstant. Vi planlægger at tilføje flere funktioner i fremtiden, herunder:",
+      "features": {
+        "cloud": "Cloud-lagring og synkronisering",
+        "export": "Eksport til flere formater",
+        "formatting": "Avancerede formateringsmuligheder",
+        "statistics": "Ordtællingsmål og statistikker",
+        "collaboration": "Samarbejdsfunktioner"
+      }
+    },
+    "startWriting": "Begynd at Skrive",
+    "backToHome": "Tilbage til Forsiden"
+  },
+  "policyPages": {
+    "common": {
+      "returnToHome": "Tilbage til Forsiden",
+      "lastUpdated": "Sidst opdateret"
+    },
+    "privacy": {
+      "title": "Privatlivspolitik",
+      "introduction": {
+        "heading": "1. Introduktion",
+        "content": "Denne privatlivspolitik forklarer, hvordan vi indsamler, bruger, gemmer og beskytter dine personlige oplysninger, når du bruger vores hjemmeside. Vi respekterer dit privatliv og er forpligtet til at beskytte dine personlige data."
+      },
+      "informationWeCollect": {
+        "heading": "2. Information Vi Indsamler",
+        "content": "Vi indsamler information, som du direkte giver os, såsom når du opretter en konto, bruger vores tjenester eller kontakter os for support."
+      },
+      "howWeUseInformation": {
+        "heading": "3. Hvordan Vi Bruger Din Information",
+        "content": "Vi bruger dine oplysninger til at levere, vedligeholde og forbedre vores tjenester, til at udvikle nye funktioner og til at beskytte vores brugere."
+      },
+      "cookies": {
+        "heading": "4. Cookies og Sporingsteknologier",
+        "content": "Vi bruger cookies og lignende sporingsteknologier til at spore aktivitet på vores hjemmeside og til at gemme visse oplysninger."
+      },
+      "dataSharing": {
+        "heading": "5. Datadeling og Offentliggørelse",
+        "content": "Vi deler ikke dine personlige oplysninger med tredjeparter, undtagen som beskrevet i denne privatlivspolitik."
+      },
+      "dataSecurity": {
+        "heading": "6. Datasikkerhed",
+        "content": "Vi tager rimelige foranstaltninger for at hjælpe med at beskytte dine personlige oplysninger mod tab, tyveri, misbrug, uautoriseret adgang, offentliggørelse, ændring og ødelæggelse."
+      },
+      "yourRights": {
+        "heading": "7. Dine Rettigheder",
+        "content": "Afhængigt af din placering kan du have visse rettigheder vedrørende dine personlige oplysninger, såsom retten til at få adgang til, rette eller slette dine data."
+      },
+      "changes": {
+        "heading": "8. Ændringer i Denne Privatlivspolitik",
+        "content": "Vi kan opdatere denne privatlivspolitik fra tid til anden. Vi vil underrette dig om eventuelle ændringer ved at offentliggøre den nye privatlivspolitik på denne side."
+      },
+      "contact": {
+        "heading": "9. Kontakt Os",
+        "content": "Hvis du har spørgsmål om denne privatlivspolitik, bedes du kontakte os."
+      }
+    },
+    "cookie": {
+      "title": "Cookiepolitik",
+      "introduction": {
+        "heading": "1. Introduktion",
+        "content": "Denne cookiepolitik forklarer, hvordan vi bruger cookies og lignende teknologier på vores hjemmeside, og dine valg vedrørende disse teknologier."
+      },
+      "whatAreCookies": {
+        "heading": "2. Hvad Er Cookies",
+        "content": "Cookies er små tekstfiler, der placeres på din enhed, når du besøger en hjemmeside. De bruges i vid udstrækning til at få hjemmesider til at fungere mere effektivt og give oplysninger til hjemmesideejerne."
+      },
+      "typeOfCookies": {
+        "heading": "3. Typer af Cookies Vi Bruger",
+        "content": "Vi bruger forskellige typer cookies til forskellige formål, herunder nødvendige cookies, præstationscookies, funktionalitetscookies og målretning/reklamecookies."
+      },
+      "essentialCookies": {
+        "heading": "4. Nødvendige Cookies",
+        "content": "Disse cookies er nødvendige for, at hjemmesiden kan fungere korrekt og kan ikke deaktiveres i vores systemer."
+      },
+      "performanceCookies": {
+        "heading": "5. Præstationscookies",
+        "content": "Disse cookies giver os mulighed for at tælle besøg og trafikkilder, så vi kan måle og forbedre vores sites ydeevne."
+      },
+      "functionalityCookies": {
+        "heading": "6. Funktionalitetscookies",
+        "content": "Disse cookies gør det muligt for hjemmesiden at give forbedret funktionalitet og personalisering."
+      },
+      "targetingCookies": {
+        "heading": "7. Målretning/Reklamecookies",
+        "content": "Disse cookies kan indstilles gennem vores site af vores annonceringspartnere for at opbygge en profil af dine interesser og vise dig relevante annoncer på andre sites."
+      },
+      "managingCookies": {
+        "heading": "8. Sådan Administrerer Du Cookies",
+        "content": "Du kan indstille din browser til at afvise alle eller nogle browsercookies eller til at advare dig, når hjemmesider indstiller eller tilgår cookies."
+      },
+      "changes": {
+        "heading": "9. Ændringer i Denne Cookiepolitik",
+        "content": "Vi kan opdatere denne cookiepolitik fra tid til anden. Vi vil underrette dig om eventuelle ændringer ved at offentliggøre den nye cookiepolitik på denne side."
+      },
+      "contact": {
+        "heading": "10. Kontakt Os",
+        "content": "Hvis du har spørgsmål om denne cookiepolitik, bedes du kontakte os."
+      }
+    }
+  }
+} 

@@ -82,6 +82,7 @@ export const darkColors: ThemeColors = {
   primaryButtonActiveBg: tokens.dark.component.primaryButton.activeBg,
   primaryButtonBorder: tokens.dark.component.primaryButton.border,
   primaryButtonHoverBorder: tokens.dark.component.primaryButton.hoverBorder,
+  primaryButtonColor: tokens.dark.component.primaryButton.color,
 
   // Overlay colors
   overlayBg: tokens.dark.component.overlay.bg,
@@ -340,6 +341,7 @@ export const lightColors: ThemeColors = {
   primaryButtonActiveBg: tokens.light.component.primaryButton.activeBg,
   primaryButtonBorder: tokens.light.component.primaryButton.border,
   primaryButtonHoverBorder: tokens.light.component.primaryButton.hoverBorder,
+  primaryButtonColor: tokens.light.component.primaryButton.color,
 
   // Overlay colors
   overlayBg: tokens.light.component.overlay.bg,

@@ -29,7 +29,7 @@ export const IconButton = ({
   ...props
 }: IconButtonProps) => {
   const { isDark } = useColorModeHelpers();
-  
+
   const buttonContent = (
     <Button
       display="flex"

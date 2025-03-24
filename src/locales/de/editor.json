@@ -1,0 +1,198 @@
+{
+  "editor": {
+    "newBook": "Neues Buch",
+    "newChapter": "Neues Kapitel",
+    "books": "Bücher",
+    "myBooks": "Meine Bücher",
+    "yourBooks": "Deine Bücher",
+    "chapters": "Kapitel",
+    "noBooks": "Noch keine Bücher. Erstelle dein erstes Buch, um mit dem Schreiben zu beginnen.",
+    "noChapters": "Noch keine Kapitel. Erstelle dein erstes Kapitel, um mit dem Schreiben zu beginnen.",
+    "noBookSelected": "Kein Buch ausgewählt",
+    "addChapter": "Kapitel hinzufügen",
+    "bookDetails": "Buchdetails",
+    "bookMetadata": "Buch-Metadaten",
+    "bookWordCount": "Aktuelle Wortzahl",
+    "complete": "fertig",
+    "words": "Wörter",
+    "by": "von",
+    "welcome": {
+      "title": "Willkommen bei Wryterio",
+      "description": "Erstelle ein neues Buch, um mit deiner Schreibreise zu beginnen."
+    },
+    "noChapter": {
+      "title": "Kein Kapitel ausgewählt.",
+      "description": "Erstelle ein neues Kapitel, um mit dem Schreiben zu beginnen."
+    },
+    "placeholders": {
+      "bookTitle": "Buchtitel",
+      "bookAuthor": "Autor",
+      "bookDescription": "Beschreibung",
+      "chapterTitle": "Kapiteltitel",
+      "chapterContent": "Beginne, deine Geschichte zu schreiben...",
+      "targetWordCount": "Ziel-Wortzahl"
+    },
+    "tabs": {
+      "basicInfo": "Grundinformationen",
+      "notes": "Notizen",
+      "storyElements": "Geschichtselemente"
+    },
+    "notes": {
+      "addNew": "Eine neue Notiz hinzufügen",
+      "placeholder": "Gib deine Notiz hier ein...",
+      "addButton": "Notiz hinzufügen",
+      "empty": "Noch keine Notizen. Füge deine erste Notiz oben hinzu.",
+      "editNote": "Notiz bearbeiten",
+      "deleteNote": "Notiz löschen",
+      "deleteConfirmation": "Bist du sicher, dass du diese Notiz löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden."
+    },
+    "storyElements": {
+      "addNew": "Ein neues Geschichtselement hinzufügen",
+      "type": "Typ",
+      "name": "Name",
+      "description": "Beschreibung",
+      "namePlaceholder": "Elementname eingeben...",
+      "descriptionPlaceholder": "Elementbeschreibung eingeben...",
+      "addCharacter": "Charakter hinzufügen",
+      "addPlace": "Ort hinzufügen",
+      "addItem": "Gegenstand hinzufügen",
+      "empty": "Noch keine Geschichtselemente. Füge dein erstes Element oben hinzu.",
+      "filterBy": "Filtern nach",
+      "all": "Alle Elemente",
+      "character": "Charakter",
+      "place": "Ort",
+      "item": "Gegenstand",
+      "editElement": "Geschichtselement bearbeiten",
+      "deleteElement": "Geschichtselement löschen",
+      "deleteConfirmation": "Bist du sicher, dass du dieses Geschichtselement löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "badge": {
+        "character": "Charakter",
+        "place": "Ort",
+        "item": "Gegenstand"
+      }
+    },
+    "tooltips": {
+      "newChapter": "Neues Kapitel",
+      "addChapter": "Kapitel hinzufügen",
+      "fullscreen": "Vollbildmodus aktivieren",
+      "exitFullscreen": "Vollbildmodus verlassen",
+      "settings": "Kapiteleinstellungen"
+    },
+    "wordCount": {
+      "goodProgress": "Guter Fortschritt! Deine Wortzahl liegt innerhalb von 10% des Ziels.",
+      "underTarget": "Es wird näher! Du bist zwischen 10-20% unter deiner Ziel-Wortzahl.",
+      "overTarget": "Du hast dein Ziel um 10-20% überschritten. Gute Arbeit!",
+      "farUnderTarget": "Du bist mehr als 20% unter deiner Ziel-Wortzahl.",
+      "farOverTarget": "Du hast dein Ziel um mehr als 20% überschritten. Ausgezeichnet!",
+      "includesSubchapters": "Beinhaltet Unterkapitel"
+    },
+    "actions": {
+      "createBook": "Buch erstellen",
+      "createChapter": "Kapitel erstellen",
+      "addChapter": "Kapitel hinzufügen",
+      "delete": "Löschen",
+      "save": "Speichern",
+      "edit": "Bearbeiten"
+    },
+    "confirmDelete": {
+      "book": "Bist du sicher, dass du dieses Buch löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "chapter": "Bist du sicher, dass du dieses Kapitel löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Buch löschen",
+        "message": "Bist du sicher, dass du \"{title}\" löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.",
+        "additionalMessage": "Alle Kapitel in diesem Buch werden dauerhaft gelöscht.",
+        "confirmButton": "Löschen"
+      },
+      "deleteChapter": {
+        "title": "Kapitel löschen",
+        "message": "Bist du sicher, dass du {title} löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.",
+        "confirmButton": "Kapitel löschen"
+      },
+      "deleteSubchapter": {
+        "title": "Unterkapitel löschen",
+        "message": "Bist du sicher, dass du {title} löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.",
+        "confirmButton": "Unterkapitel löschen"
+      },
+      "confirm": "Bestätigen",
+      "cancel": "Abbrechen",
+      "delete": "Löschen",
+      "noUndo": "Diese Aktion kann nicht rückgängig gemacht werden."
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "Erfolg!",
+        "message": "Buch erfolgreich erstellt"
+      },
+      "chapterCreated": {
+        "title": "Erfolg!",
+        "message": "Kapitel erfolgreich erstellt"
+      },
+      "chapterDeleted": {
+        "title": "Erfolg!",
+        "message": "Kapitel erfolgreich gelöscht"
+      },
+      "bookDeleted": {
+        "title": "Erfolg!",
+        "message": "Buch erfolgreich gelöscht"
+      },
+      "subchapterCreated": {
+        "title": "Erfolg!",
+        "message": "Unterkapitel erfolgreich erstellt"
+      },
+      "subchapterDeleted": {
+        "title": "Erfolg!",
+        "message": "Unterkapitel erfolgreich gelöscht"
+      }
+    },
+    "dangerMode": {
+      "title": "GEFAHRENMODUS",
+      "description": "Im Gefahrenmodus musst du kontinuierlich schreiben, bis du dein Ziel erreichst. Wenn du 10 Sekunden lang nicht tippst, pulsiert der Editor rot, um dich zu erinnern.",
+      "setGoal": "Lege dein Ziel fest:",
+      "timeBased": "Zeitbasiert",
+      "wordCountBased": "Wortbasiert",
+      "minutesToWrite": "Minuten zum Schreiben:",
+      "wordsToWrite": "Zu schreibende Wörter:",
+      "extremeMode": "EXTREMMODUS",
+      "warning": "WARNUNG",
+      "extremeModeWarning": "Im Extremmodus wird das gesamte Kapitel GELÖSCHT, wenn du 20 Sekunden lang nicht tippst. Diese Aktion kann nicht rückgängig gemacht werden.",
+      "startButton": "Gefahrenmodus starten",
+      "goalReachedTitle": "Ziel erreicht!",
+      "goalReachedMessage": "Du hast dein Schreibziel im Gefahrenmodus von {goal} {type} erfolgreich abgeschlossen!",
+      "deletedTitle": "Kapitel gelöscht!",
+      "deletedMessage": "Du warst zu lange inaktiv im extremen Gefahrenmodus. Dein Kapitel wurde gelöscht.",
+      "countdownMessage": "Kapitel wird gelöscht in: {seconds}s",
+      "minutes": "Minuten",
+      "words": "Wörter",
+      "dangerModeActive": "Gefahrenmodus aktiv"
+    },
+    "pomodoro": {
+      "title": "POMODORO-TIMER",
+      "description": "Die Pomodoro-Technik ist eine Zeitmanagementmethode, die einen Timer verwendet, um die Arbeit in Intervalle zu unterteilen, traditionell 25 Minuten lang, getrennt durch kurze Pausen.",
+      "workDuration": "Arbeitsdauer (Minuten):",
+      "shortBreakDuration": "Kurze Pausendauer (Minuten):",
+      "longBreakDuration": "Lange Pausendauer (Minuten):",
+      "totalCycles": "Anzahl der Zyklen vor langer Pause:",
+      "technique": "POMODORO-TECHNIK",
+      "techniqueDescription": "1. Arbeite für einen festgelegten Zeitraum. 2. Mache eine kurze Pause. 3. Wiederhole 4 Mal. 4. Mache eine längere Pause. 5. Wiederhole den gesamten Zyklus.",
+      "startButton": "Pomodoro starten",
+      "pauseButton": "Pausieren",
+      "resumeButton": "Fortsetzen",
+      "stopButton": "Stoppen",
+      "workPhase": "Arbeiten",
+      "shortBreakPhase": "Kurze Pause",
+      "longBreakPhase": "Lange Pause",
+      "workTitle": "Zurück zur Arbeit!",
+      "workMessage": "Die Pause ist vorbei. Zeit, sich wieder auf das Schreiben zu konzentrieren.",
+      "shortBreakTitle": "Zeit für eine kurze Pause",
+      "shortBreakMessage": "Mache eine kurze Pause und erfrische deinen Geist.",
+      "longBreakTitle": "Zeit für eine lange Pause",
+      "longBreakMessage": "Gut gemacht! Gönn dir eine längere Pause zum Auftanken.",
+      "pomodoroActive": "Pomodoro aktiv"
+    },
+    "addBook": "Buch hinzufügen",
+    "subchapter": "Unterkapitel",
+    "addSubchapter": "Unterkapitel hinzufügen"
+  }
+} 

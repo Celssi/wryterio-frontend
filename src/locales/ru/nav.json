@@ -1,0 +1,22 @@
+{
+  "nav": {
+    "home": "Главная",
+    "editor": "Редактор",
+    "about": "О нас",
+    "profile": "Профиль",
+    "pricing": "Цены",
+    "blog": "Блог",
+    "privacyPolicy": "Политика конфиденциальности",
+    "cookiePolicy": "Политика cookies",
+    "cookieSettings": "Настройки cookies",
+    "login": "Войти",
+    "register": "Регистрация",
+    "logout": "Выйти",
+    "changelog": "История изменений",
+    "main": "Главная",
+    "account": "Учетная запись",
+    "legal": "Юридическая информация",
+    "guide": "Руководство пользователя",
+    "toggleMenu": "Переключить меню"
+  }
+} 

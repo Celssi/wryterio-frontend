@@ -1,0 +1,22 @@
+{
+  "nav": {
+    "home": "Início",
+    "editor": "Editor",
+    "about": "Sobre",
+    "profile": "Perfil",
+    "pricing": "Preços",
+    "blog": "Blog",
+    "privacyPolicy": "Política de Privacidade",
+    "cookiePolicy": "Política de Cookies",
+    "cookieSettings": "Configurações de Cookies",
+    "login": "Entrar",
+    "register": "Registrar",
+    "logout": "Sair",
+    "changelog": "Registro de Alterações",
+    "main": "Principal",
+    "account": "Conta",
+    "legal": "Legal",
+    "guide": "Guia do Usuário",
+    "toggleMenu": "Alternar menu"
+  }
+} 

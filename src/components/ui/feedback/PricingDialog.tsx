@@ -1,12 +1,13 @@
 'use client';
 
+import { Button } from '@/components';
 import { DialogActionButton, DialogHeader, DialogWrapper } from '@/components/ui/dialog';
 import { useColorMode, useThemeValues } from '@/components/ui/providers';
 import { useAuth } from '@/contexts/AuthContext';
 import { SubscriptionStatus } from '@/models';
 import { subscriptionService, toastService } from '@/services';
-import { Box, Button, Dialog, Flex, Heading, Text } from '@chakra-ui/react';
-import { CheckIcon, CrownIcon } from 'lucide-react';
+import { Box, Dialog, Flex, Heading, Text } from '@chakra-ui/react';
+import { CheckIcon, CrownIcon, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { RefObject, useEffect, useState } from 'react';
@@ -239,75 +240,24 @@ export const PricingDialog = ({
         </Dialog.Body>
 
         <Dialog.Footer gap={3} p={0} display="flex" justifyContent="flex-end" mt={8}>
-          <Dialog.CloseTrigger asChild>
-            <Button
-              variant="ghost"
-              size="sm"
-              ref={cancelRef}
-              color={colors.mutedTextColor}
-              minW="auto"
-              h="auto"
-              p={1}
-              _hover={{
-                bg: 'transparent',
-                color: colors.textColor,
-                opacity: 0.8,
-              }}
-              position="absolute"
-              top="18px"
-              right="16px"
-            >
-              <Box as="span" fontSize="3xl" fontWeight="normal">
-                ×
-              </Box>
-            </Button>
+          <Dialog.CloseTrigger
+            position="absolute"
+            top="12px"
+            right="12px"
+            zIndex="1"
+            p="2"
+            borderRadius="full"
+            _hover={{ bg: isDark ? 'whiteAlpha.200' : 'blackAlpha.50' }}
+          >
+            <X size={18} color={isDark ? 'white' : '#718096'} />
           </Dialog.CloseTrigger>
 
           <Flex w="100%" justifyContent="space-between" gap={4}>
-            <Button
-              variant="outline"
-              onClick={onClose}
-              size="lg"
-              borderRadius="md"
-              fontWeight="medium"
-              borderColor={colors.borderColor}
-              color={colors.mutedTextColor}
-              _hover={{
-                bg: colors.inactiveItemHoverBg,
-                transform: 'translateY(-2px)',
-                boxShadow: '0 4px 12px rgba(160, 174, 192, 0.2)',
-                borderColor: isDark ? 'gray.500' : 'gray.400',
-              }}
-              _active={{
-                bg: isDark ? 'whiteAlpha.200' : 'gray.100',
-                transform: 'translateY(0)',
-              }}
-              transition="all 0.2s ease-in-out"
-              px={8}
-            >
+            <Button variant="outline" onClick={onClose}>
               {t('dialog.maybeLater')}
             </Button>
 
-            <Button
-              colorScheme="blue"
-              onClick={handleSubscribe}
-              disabled={isLoading}
-              size="lg"
-              borderRadius="md"
-              fontWeight="bold"
-              bgGradient={colors.upgradeButtonGradient}
-              _hover={{
-                bgGradient: colors.upgradeButtonHoverGradient,
-                transform: 'translateY(-2px)',
-                boxShadow: '0 4px 12px rgba(66, 153, 225, 0.4)',
-              }}
-              _active={{
-                bgGradient: colors.upgradeButtonActiveGradient,
-                transform: 'translateY(0)',
-              }}
-              transition="all 0.2s ease-in-out"
-              px={8}
-            >
+            <Button onClick={handleSubscribe} disabled={isLoading}>
               {isLoading ? t('dialog.loading') : t('dialog.upgradeNow')}
             </Button>
           </Flex>

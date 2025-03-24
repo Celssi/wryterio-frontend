@@ -1,0 +1,180 @@
+{
+  "guide": {
+    "title": "Guide d'utilisation",
+    "subtitle": "Découvrez comment utiliser les fonctionnalités de Wryterio et tirer le meilleur parti de votre expérience d'écriture.",
+    "introduction": {
+      "title": "Bienvenue sur Wryterio",
+      "description": "Ce guide vous aidera à comprendre les principales fonctionnalités de Wryterio et comment les utiliser efficacement. Wryterio est conçu pour être simple et intuitif, vous permettant de vous concentrer sur votre écriture sans distractions. Que vous travailliez sur un roman, une nouvelle ou tout autre projet d'écriture, Wryterio fournit les outils dont vous avez besoin pour organiser votre travail et rester productif."
+    },
+    "features": {
+      "title": "Guide des fonctionnalités",
+      "bookManagement": {
+        "title": "Gestion des livres",
+        "description": "Les livres sont les conteneurs principaux pour vos projets d'écriture. Chaque livre peut contenir plusieurs chapitres et sert d'unité organisationnelle pour votre travail.",
+        "questions": {
+          "create": {
+            "question": "Comment créer un nouveau livre ?",
+            "answer": "Pour créer un nouveau livre, cliquez sur le bouton 'Nouveau Livre' en haut de la barre latérale sur la page de l'éditeur. Cela créera immédiatement un nouveau livre avec un titre par défaut et un premier chapitre. Votre nouveau livre apparaîtra dans la barre latérale, et vous pouvez commencer à écrire tout de suite. Le titre par défaut sera quelque chose comme 'Titre du Livre' que vous pouvez facilement modifier. Vous pouvez créer plusieurs livres pour garder différents projets séparés et organisés."
+          },
+          "bookMetadata": {
+            "question": "Comment modifier les métadonnées de mon livre ?",
+            "answer": "Wryterio dispose d'un onglet dédié aux Métadonnées du Livre qui apparaît comme le premier onglet dans l'éditeur. Cet onglet non fermable vous donne un accès facile à tous les détails importants de votre livre. Ici, vous pouvez modifier le titre de votre livre, le nom de l'auteur, la description et définir un nombre de mots cible pour l'ensemble du livre. L'onglet Métadonnées du Livre affiche également votre nombre de mots actuel et votre progression vers votre objectif, avec une barre de progression visuelle qui se met à jour automatiquement au fur et à mesure que vous écrivez. Cet emplacement centralisé facilite le maintien d'informations cohérentes sur votre livre tout au long de votre processus d'écriture."
+          },
+          "delete": {
+            "question": "Comment supprimer un livre dont je n'ai plus besoin ?",
+            "answer": "Pour supprimer un livre, localisez-le dans la barre latérale et cherchez l'icône de corbeille qui apparaît lorsque vous survolez le titre du livre. Cliquez sur cette icône pour initier le processus de suppression. Vous serez invité à confirmer cette action car la suppression d'un livre supprimera définitivement tous ses chapitres et son contenu. Assurez-vous d'exporter votre livre avant la suppression si vous pourriez avoir besoin du contenu plus tard, car cette action ne peut pas être annulée."
+          }
+        }
+      },
+      "chapterManagement": {
+        "title": "Gestion des chapitres",
+        "description": "Les chapitres vous aident à organiser votre livre en sections logiques, rendant votre processus d'écriture plus structuré et plus facile à naviguer.",
+        "questions": {
+          "create": {
+            "question": "Comment ajouter des chapitres à mon livre ?",
+            "answer": "Pour ajouter un nouveau chapitre à votre livre, sélectionnez d'abord le livre dans la barre latérale. Ensuite, cliquez sur le bouton 'Ajouter un Chapitre' qui apparaît sous les chapitres existants. Cela créera un nouveau chapitre avec un titre par défaut comme 'Nouveau Chapitre 1' (le nombre s'incrémente en fonction des chapitres existants). Le chapitre apparaîtra dans la liste des chapitres de votre livre dans la barre latérale, prêt pour que vous commenciez à écrire du contenu."
+          },
+          "subchapters": {
+            "question": "Comment créer et organiser des sous-chapitres ?",
+            "answer": "Pour créer un sous-chapitre, trouvez d'abord le chapitre parent dans la barre latérale. Cliquez sur le bouton d'expansion (icône de triangle) à côté du chapitre pour voir son contenu, puis cherchez le bouton 'Ajouter un Sous-chapitre' au bas du chapitre développé. Les sous-chapitres apparaissent imbriqués sous leur chapitre parent, créant une hiérarchie visuelle. Les sous-chapitres sont particulièrement utiles pour décomposer des chapitres plus volumineux en sections plus gérables ou pour organiser des scènes au sein d'un chapitre."
+          },
+          "reorder": {
+            "question": "Comment puis-je changer l'ordre de mes chapitres ?",
+            "answer": "Wryterio facilite la réorganisation de vos chapitres en utilisant la fonctionnalité de glisser-déposer. Cliquez simplement et maintenez sur n'importe quel chapitre dans la barre latérale, puis faites-le glisser vers sa nouvelle position. Pendant que vous faites glisser, vous verrez un indicateur visuel montrant où le chapitre sera placé lorsque vous relâcherez le bouton de la souris. Vous pouvez déplacer les chapitres vers le haut ou vers le bas dans votre livre, ou même faire glisser un chapitre sur un autre chapitre pour en faire un sous-chapitre. La même fonctionnalité de glisser-déposer fonctionne pour réorganiser les sous-chapitres au sein de leur chapitre parent."
+          },
+          "navigate": {
+            "question": "Quelle est la meilleure façon de naviguer entre les chapitres ?",
+            "answer": "Dans Wryterio, vous naviguez entre les chapitres en utilisant la barre latérale, où tous vos livres et chapitres sont affichés dans une structure arborescente. Cliquez simplement sur n'importe quel chapitre dans la barre latérale pour y accéder. La barre latérale fournit une vue organisationnelle claire de toute la structure de votre livre, facilitant la recherche et la sélection du chapitre spécifique sur lequel vous souhaitez travailler. Vous pouvez développer ou réduire les chapitres qui contiennent des sous-chapitres pour mieux organiser votre vue de la structure du livre."
+          }
+        }
+      },
+      "editor": {
+        "title": "Fonctionnalités de l'éditeur",
+        "description": "L'éditeur est le cœur de Wryterio, offrant un environnement propre et sans distraction où vous pouvez vous concentrer sur votre écriture avec des outils utiles à portée de main.",
+        "questions": {
+          "wordCount": {
+            "question": "Comment fonctionne la fonction de comptage de mots ?",
+            "answer": "Wryterio suit automatiquement votre nombre de mots pendant que vous écrivez, affichant cette information au bas de l'éditeur. Cette fonctionnalité vous aide à surveiller votre progression sans avoir à compter manuellement les mots. Vous pouvez voir à la fois le nombre total de mots pour le chapitre actuel et, dans certaines vues, le nombre de mots pour l'ensemble de votre livre. C'est particulièrement utile si vous travaillez vers un objectif spécifique de nombre de mots, comme répondre à une exigence de soumission ou maintenir une cohérence entre les chapitres."
+          },
+          "fullscreen": {
+            "question": "Comment puis-je utiliser le mode plein écran pour une écriture concentrée ?",
+            "answer": "Pour entrer en mode plein écran, cherchez l'icône plein écran dans la barre d'outils de l'éditeur (représentée par des flèches d'expansion). Cliquer sur cette icône agrandira l'éditeur pour remplir tout votre écran, masquant tous les autres éléments d'interface, y compris la barre latérale, l'en-tête et le pied de page. Cela crée un environnement complètement sans distraction où vous pouvez vous concentrer uniquement sur votre écriture. Pour quitter le mode plein écran, appuyez sur la touche Échap ou cliquez sur l'icône de minimisation qui apparaît lorsque vous déplacez votre curseur."
+          },
+          "autoSave": {
+            "question": "Comment la fonction de sauvegarde automatique protège-t-elle mon travail ?",
+            "answer": "La fonction de sauvegarde automatique de Wryterio enregistre continuellement votre travail pendant que vous tapez, éliminant le besoin de sauvegarder manuellement et vous protégeant de la perte de contenu due à des événements inattendus comme des plantages de navigateur ou des coupures de courant. Vous remarquerez un petit indicateur qui montre quand votre travail a été sauvegardé pour la dernière fois. La sauvegarde automatique se produit après de brèves pauses dans votre frappe ou lorsque vous naviguez entre les chapitres. Cela signifie que vous pouvez vous concentrer sur l'écriture sans vous soucier de perdre votre progression, et vous pouvez fermer l'application en toute sécurité en sachant que votre travail a été préservé."
+          }
+        }
+      },
+      "notesAndElements": {
+        "title": "Notes et Éléments d'histoire",
+        "description": "Organisez vos idées et gardez une trace des personnages, des lieux et d'autres éléments d'histoire aux côtés de votre manuscrit pour une référence facile.",
+        "questions": {
+          "notes": {
+            "question": "Comment créer et gérer des notes ?",
+            "answer": "Vous pouvez créer des notes en cliquant sur l'onglet 'Notes' dans la barre latérale, puis en sélectionnant le bouton 'Ajouter une Note'. Les notes peuvent être utilisées pour noter des idées, des rappels ou des recherches pertinentes pour votre écriture. Chaque note peut recevoir un titre et un contenu, et vous pouvez les organiser par livre ou chapitre. Les notes sont recherchables et peuvent être consultées rapidement pendant l'écriture, vous permettant de maintenir votre flux créatif sans perdre d'idées importantes."
+          },
+          "storyElements": {
+            "question": "Que sont les éléments d'histoire et comment les utiliser ?",
+            "answer": "Les éléments d'histoire sont des notes spécialisées pour suivre les personnages, les lieux, les objets et autres composants récurrents de votre récit. Pour créer un élément d'histoire, allez dans l'onglet 'Éléments d'Histoire' et sélectionnez le type d'élément que vous souhaitez ajouter. Chaque type d'élément possède des champs personnalisés conçus pour cet élément - par exemple, les éléments de personnage incluent des champs pour les traits, l'historique et les relations. Vous pouvez ensuite faire référence à ces éléments dans votre écriture pour assurer la cohérence."
+          },
+          "filter": {
+            "question": "Comment trouver des notes ou des éléments spécifiques ?",
+            "answer": "Les sections de notes et d'éléments d'histoire incluent un puissant système de filtrage. Vous pouvez rechercher par titre, contenu ou type d'élément. Vous pouvez également filtrer les éléments par association de livre ou de chapitre. Cela facilite la recherche de ce que vous cherchez, même lorsque vous avez des notes et des éléments d'histoire étendus. Le filtre se met à jour en temps réel au fur et à mesure que vous tapez, vous aidant à réduire rapidement votre recherche aux informations exactes dont vous avez besoin."
+          }
+        }
+      },
+      "dangerMode": {
+        "title": "Mode Danger",
+        "description": "Le Mode Danger est la fonctionnalité de productivité unique de Wryterio conçue pour vous aider à surmonter le blocage de l'écrivain et à avancer dans les sessions d'écriture difficiles en ajoutant une pression temporelle.",
+        "questions": {
+          "activate": {
+            "question": "Comment activer le Mode Danger ?",
+            "answer": "Pour activer le Mode Danger, cherchez l'icône de crâne dans l'en-tête de l'éditeur. Cliquer sur cette icône ouvrira le panneau des paramètres du Mode Danger, où vous pourrez configurer les paramètres de votre session. Vous pouvez définir des limites de temps, des objectifs de nombre de mots ou choisir différents niveaux d'intensité. Une fois que vous avez configuré vos préférences, cliquez sur le bouton 'Démarrer le Mode Danger' pour commencer votre session d'écriture chronométrée. L'interface changera pour indiquer que le Mode Danger est actif, souvent avec des repères visuels comme un compte à rebours ou des changements de couleur pour créer un sentiment d'urgence."
+          },
+          "goals": {
+            "question": "Comment définir et utiliser des objectifs en Mode Danger ?",
+            "answer": "Lors de la configuration du Mode Danger, vous pouvez définir des objectifs basés sur le temps (écrire pendant une durée spécifique) ou des objectifs de nombre de mots (écrire un certain nombre de mots). Pour les objectifs basés sur le temps, entrez le nombre de minutes pendant lesquelles vous souhaitez écrire en continu. Pour les objectifs de nombre de mots, spécifiez combien de mots vous visez à écrire pendant la session. Ces objectifs créent une pression productive qui peut aider à surmonter le blocage de l'écrivain. Le système suivra votre progression vers votre objectif en temps réel, vous montrant combien de temps il reste ou combien de mots vous devez encore écrire pour atteindre votre cible."
+          },
+          "extremeMode": {
+            "question": "Que se passe-t-il exactement en Mode Extrême ?",
+            "answer": "Le Mode Extrême est la version la plus intense du Mode Danger et doit être utilisé avec prudence. Lorsque vous activez le Mode Extrême, un compte à rebours commence. Si vous arrêtez de taper pendant plus d'une brève pause (20 secondes), votre chapitre actuel sera définitivement supprimé. Cela crée une pression maximale pour continuer à écrire en continu. Bien que cela semble sévère, de nombreux écrivains trouvent que cela élimine la procrastination et les force à surmonter les blocages mentaux. Le Mode Extrême ne doit être utilisé que lorsque vous êtes vraiment bloqué et que vous avez besoin d'une poussée dramatique pour faire couler les mots. Faites toujours une sauvegarde avant d'utiliser le Mode Extrême si vous craignez de perdre potentiellement du contenu."
+          }
+        }
+      },
+      "pomodoro": {
+        "title": "Minuteur Pomodoro",
+        "description": "Le Minuteur Pomodoro vous aide à maintenir la concentration et la productivité en structurant vos sessions d'écriture en intervalles gérables avec des pauses intégrées.",
+        "questions": {
+          "what": {
+            "question": "Qu'est-ce que la Technique Pomodoro ?",
+            "answer": "La Technique Pomodoro est une méthode de gestion du temps qui utilise un minuteur pour diviser le travail en intervalles, traditionnellement de 25 minutes, séparés par de courtes pauses. Ces intervalles sont connus sous le nom de 'Pomodoros'. Après avoir complété un certain nombre de Pomodoros (généralement 4), vous prenez une pause plus longue. Cette technique aide à combattre la procrastination et à maintenir la concentration en créant un rythme de travail concentré suivi de périodes de repos. Dans Wryterio, le Minuteur Pomodoro implémente cette technique pour vous aider à structurer efficacement vos sessions d'écriture et à éviter l'épuisement."
+          },
+          "customize": {
+            "question": "Comment personnaliser les paramètres Pomodoro ?",
+            "answer": "Pour personnaliser votre expérience Pomodoro, cliquez sur l'icône du minuteur dans la barre d'outils de l'éditeur pour ouvrir la fenêtre des paramètres Pomodoro. Ici, vous pouvez ajuster quatre paramètres clés : la durée de travail (combien de temps dure chaque session d'écriture concentrée), la durée de la pause courte (la longueur de vos pauses régulières), la durée de la pause longue (la longueur de votre pause prolongée après avoir complété un ensemble d'intervalles de travail), et le nombre total de cycles avant de prendre une pause longue. Ces paramètres vous permettent d'adapter la Technique Pomodoro à votre rythme de travail personnel et à vos préférences. Par exemple, si vous préférez des sessions de concentration plus longues, vous pourriez définir une durée de travail de 40 minutes au lieu des 25 minutes traditionnelles."
+          },
+          "use": {
+            "question": "Comment utiliser le Minuteur Pomodoro pendant l'écriture ?",
+            "answer": "Après avoir configuré vos paramètres Pomodoro, cliquez sur 'Démarrer Pomodoro' pour commencer votre première session de travail. Le minuteur s'affichera dans la barre d'outils de l'éditeur, montrant votre phase actuelle (Travail, Pause Courte ou Pause Longue) et le temps restant. Lorsqu'une session de travail se termine, vous recevrez une notification indiquant qu'il est temps de faire une pause. De même, lorsqu'une pause se termine, vous serez notifié qu'il est temps de revenir à l'écriture. Vous pouvez mettre en pause, reprendre ou arrêter le minuteur à tout moment en utilisant les contrôles qui apparaissent dans la barre d'outils. Le Minuteur Pomodoro fonctionne en arrière-plan, vous permettant de vous concentrer sur votre écriture tout en guidant doucement votre rythme de travail/pause."
+          }
+        }
+      },
+      "settings": {
+        "title": "Paramètres de l'Application",
+        "description": "Wryterio offre diverses options de personnalisation pour adapter l'application à vos préférences et à votre style de travail.",
+        "questions": {
+          "language": {
+            "question": "Comment changer la langue de l'application ?",
+            "answer": "Wryterio prend en charge plusieurs langues pour rendre l'application accessible aux utilisateurs du monde entier. Pour changer la langue, cherchez le menu déroulant de langue dans l'interface de l'application. En cliquant sur ce menu déroulant, une liste des langues disponibles s'affichera. Sélectionnez votre langue préférée dans la liste, et l'interface se mettra immédiatement à jour pour afficher le texte dans la langue choisie. Tous les menus, boutons et messages système seront traduits, facilitant l'utilisation de l'application dans votre langue maternelle."
+          },
+          "theme": {
+            "question": "Comment basculer entre les modes clair et sombre ?",
+            "answer": "Wryterio propose des thèmes clairs et sombres pour s'adapter à différents environnements de travail et préférences personnelles. Pour changer de thème, cherchez le bouton de basculement de thème dans le menu des paramètres, représenté par des icônes de soleil et de lune. Cliquer sur ce bouton basculera entre le mode clair (idéal pour une utilisation diurne ou dans des environnements bien éclairés) et le mode sombre (qui réduit la fatigue oculaire dans des conditions de faible luminosité et peut être plus confortable pour les sessions d'écriture nocturnes). L'application mémorise votre préférence et appliquera automatiquement le thème choisi lorsque vous reviendrez."
+          },
+          "password": {
+            "question": "Comment changer mon mot de passe ?",
+            "answer": "Pour changer votre mot de passe dans Wryterio, naviguez vers la page Profil en cliquant sur votre avatar utilisateur et en sélectionnant 'Profil' dans le menu déroulant. Dans la section Compte, vous trouverez un formulaire 'Changer de Mot de Passe' où vous devrez entrer votre mot de passe actuel et votre nouveau mot de passe deux fois pour confirmation. Pour des raisons de sécurité, votre nouveau mot de passe doit répondre à certaines exigences de complexité telles que l'inclusion de lettres majuscules et minuscules, de chiffres et de caractères spéciaux. Notez que si vous vous êtes inscrit en utilisant l'authentification Google, vous ne verrez pas cette option de changement de mot de passe. À la place, vous devrez changer votre mot de passe via les paramètres de votre compte Google, car Google gère vos informations d'authentification."
+          }
+        }
+      },
+      "premium": {
+        "title": "Abonnement Premium",
+        "description": "Wryterio propose un abonnement premium qui débloque des fonctionnalités et avantages supplémentaires pour améliorer votre expérience d'écriture.",
+        "questions": {
+          "benefits": {
+            "question": "Quels avantages ai-je avec Premium ?",
+            "answer": "Un abonnement Wryterio Premium débloque plusieurs fonctionnalités puissantes pour améliorer votre expérience d'écriture. Les membres Premium ont accès à des outils d'édition avancés, une capacité de stockage étendue pour plus de livres et de chapitres (le plan gratuit est limité à un livre et trois chapitres), un support client prioritaire et un accès anticipé aux nouvelles fonctionnalités avant qu'elles ne soient publiées pour le grand public. Vous pourrez également utiliser Wryterio sans publicités, profiter d'options de thème supplémentaires pour personnaliser votre environnement d'écriture et accéder à des modèles d'écriture exclusifs conçus pour différents genres et styles d'écriture."
+          },
+          "upgrade": {
+            "question": "Comment passer à Premium ?",
+            "answer": "Pour passer à Wryterio Premium, cliquez sur votre avatar de profil dans le coin supérieur droit et sélectionnez 'Profil' dans le menu déroulant. Dans la section Abonnement, vous trouverez un bouton 'Passer à Premium'. Cliquer sur ce bouton vous amènera à la page des tarifs où vous pourrez voir les options d'abonnement disponibles. Choisissez votre plan préféré (mensuel, annuel ou à vie), puis suivez le processus de paiement propulsé par Stripe, un processeur de paiement sécurisé. Wryterio accepte les cartes de crédit et parfois d'autres méthodes de paiement selon votre emplacement. Vos avantages Premium seront activés immédiatement après le paiement réussi."
+          },
+          "cancel": {
+            "question": "Comment annuler mon abonnement Premium ?",
+            "answer": "Si vous devez annuler votre abonnement Premium, allez sur votre page Profil en cliquant sur votre avatar utilisateur et en sélectionnant 'Profil'. Dans la section Abonnement, cliquez sur le bouton 'Gérer l'Abonnement', qui vous mènera au Portail Client Stripe. De là, sélectionnez 'Annuler l'Abonnement' et suivez les instructions pour confirmer l'annulation. Votre abonnement restera actif jusqu'à la fin de votre période de facturation actuelle, vous ne perdrez donc pas immédiatement l'accès aux fonctionnalités Premium. Il n'y a pas de frais d'annulation, et vous pouvez toujours vous réabonner à l'avenir. Si vous souhaitez réactiver avant la fin de votre période actuelle, vous verrez une option 'Réactiver l'Abonnement' dans votre Profil."
+          }
+        }
+      }
+    },
+    "tips": {
+      "title": "Conseils pour une Meilleure Écriture",
+      "description": "Voici quelques conseils pour vous aider à tirer le meilleur parti de Wryterio et améliorer votre processus d'écriture :",
+      "list": {
+        "regular": "Construisez une habitude d'écriture en utilisant Wryterio régulièrement, même si ce n'est que pendant 15-30 minutes chaque jour. Une pratique constante est essentielle pour améliorer vos compétences d'écriture et progresser sur des projets plus longs. De nombreux auteurs à succès attribuent leur productivité non pas à des sessions d'écriture marathon, mais à des habitudes d'écriture régulières et constantes qui s'accumulent avec le temps.",
+        "regularLabel": "Écrivez régulièrement :",
+        "backup": "Bien que Wryterio sauvegarde automatiquement votre travail, c'est toujours une bonne pratique d'exporter périodiquement vos livres comme sauvegarde. Cela fournit une couche de protection supplémentaire pour votre écriture et vous permet de conserver des copies sur différents appareils ou services de stockage cloud pour plus de sécurité et de tranquillité d'esprit.",
+        "backupLabel": "Sauvegardez votre travail :",
+        "dangerMode": "N'ayez pas peur d'utiliser le Mode Danger lorsque vous vous sentez bloqué ou démotivé. La pression temporelle peut aider à faire taire votre critique intérieure et à faire couler les mots. De nombreux écrivains trouvent que leurs meilleures idées émergent durant ces sessions d'écriture concentrées et sous pression, lorsqu'ils n'ont pas le temps de remettre en question leurs choix.",
+        "dangerModeLabel": "Utilisez le Mode Danger :",
+        "organization": "Profitez des fonctionnalités d'organisation de Wryterio en créant une structure de chapitres claire avant de vous lancer dans l'écriture. Avoir une feuille de route pour votre livre peut prévenir le blocage de l'écrivain et vous aider à maintenir un flux narratif cohérent tout au long de votre projet. Vous pouvez toujours ajuster la structure au fur et à mesure que votre projet évolue.",
+        "organizationLabel": "Organisez vos chapitres :"
+      }
+    }
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Perspectives et conseils sur l'écriture, la productivité et la croissance personnelle",
+    "backToBlog": "Retour au Blog"
+  }
+} 

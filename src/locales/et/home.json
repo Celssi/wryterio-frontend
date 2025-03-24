@@ -1,0 +1,37 @@
+{
+  "home": {
+    "tagline": "Kaasaegne kirjutamisrakendus autoritele, mis aitab teil oma raamatuid hõlpsalt organiseerida ja kirjutada.",
+    "startWriting": "Alusta kirjutamist",
+    "learnMore": "Lisateave"
+  },
+  "features": {
+    "sectionTitle": "Põhifunktsioonid",
+    "chapterManagement": {
+      "title": "Peatükkide haldamine",
+      "description": "Organiseerige oma raamat peatükkideks ja liikuge nende vahel hõlpsalt. Wryterio aitab hoida teie kirjutist struktureerituna ja organiseerituna, lihtsustades suurte kirjutamisprojektide haldamist."
+    },
+    "distractionFree": {
+      "title": "Segamatu kirjutamine",
+      "description": "Meie puhas, minimalistlik liides aitab teil keskenduda kirjutamisele ilma tarbetute segajateta. Lihtne disain seab teie sisu esikohale."
+    },
+    "darkMode": {
+      "title": "Tume ja hele režiim",
+      "description": "Kirjutage mugavalt päeval ja öösel teemade toega. Valige visuaalne teema, mis sobib teie keskkonna ja eelistustega kõige paremini."
+    }
+  },
+  "cookieConsent": {
+    "message": "Kasutame küpsiseid, et täiustada teie kogemust meie veebisaidil. Klõpsates \"Nõustu kõigiga\", nõustute küpsiste kasutamisega analüütika ja isikupärastatud sisu jaoks. Külastage meie",
+    "privacyPolicy": "Privaatsuspoliitikat",
+    "and": "ja",
+    "cookiePolicy": "Küpsiste poliitikat",
+    "learnMore": "et saada rohkem teavet.",
+    "acceptAll": "Nõustu kõigiga",
+    "rejectAll": "Keeldu kõigist"
+  },
+  "footer": {
+    "allRightsReserved": "Kõik õigused kaitstud.",
+    "privacyPolicy": "Privaatsuspoliitika",
+    "cookiePolicy": "Küpsiste poliitika",
+    "cookieSettings": "Küpsiste seaded"
+  }
+} 

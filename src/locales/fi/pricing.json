@@ -1,0 +1,72 @@
+{
+  "pricing": {
+    "dialog": {
+      "titleBooks": "Päivitä Premium-versioon",
+      "titleChapters": "Päivitä Premium-versioon",
+      "titleProfile": "Päivitä Premium-versioon",
+      "messageBooks": "Olet saavuttanut ilmaisversiossa sallittujen kirjojen enimmäismäärän.",
+      "messageChapters": "Olet saavuttanut ilmaisversiossa sallittujen lukujen enimmäismäärän.",
+      "messageProfile": "Päivitä Premium-versioon saadaksesi rajoittamattoman määrän kirjoja ja lukuja.",
+      "maybeLater": "Ehkä myöhemmin",
+      "upgradeNow": "Päivitä nyt",
+      "loading": "Ladataan...",
+      "close": "Sulje"
+    },
+    "plans": {
+      "free": {
+        "title": "Ilmainen versio",
+        "oneBook": "1 kirja",
+        "threeChapters": "3 lukua per kirja"
+      },
+      "premium": {
+        "title": "Premium-versio",
+        "unlimitedBooks": "Rajoittamaton määrä kirjoja",
+        "unlimitedChapters": "Rajoittamaton määrä lukuja"
+      },
+      "perMonth": "/kuukausi",
+      "recommended": "SUOSITELTU"
+    },
+    "errors": {
+      "checkoutFailed": "Kassaistunnon luominen epäonnistui",
+      "portalFailed": "Tilauksen hallintasivun avaaminen epäonnistui"
+    },
+    "loginRequired": "Ole hyvä ja kirjaudu sisään tilataksesi",
+    "taxDisclaimer": "Näytetty hinta ei sisällä sovellettavia veroja, jotka saatetaan lisätä kassalla.",
+    "page": {
+      "title": "Valitse suunnitelmasi",
+      "subtitle": "Avaa Wryterion koko potentiaali Premium-tilauksella",
+      "currentPlan": "Nykyinen suunnitelma",
+      "signUpFree": "Rekisteröidy ilmaiseksi",
+      "subscribeNow": "Tilaa nyt",
+      "manageSubscription": "Hallitse tilausta",
+      "viewDetails": "Näytä tiedot",
+      "plans": {
+        "free": {
+          "basicTools": "Peruskirjoitustyökalut"
+        },
+        "premium": {
+          "prioritySupport": "Ensisijainen tuki"
+        }
+      },
+      "faq": {
+        "title": "Usein kysytyt kysymykset",
+        "cancel": {
+          "question": "Voinko peruuttaa tilaukseni milloin tahansa?",
+          "answer": "Kyllä, voit peruuttaa tilauksesi milloin tahansa. Sinulla on pääsy Premium-ominaisuuksiin laskutuskauden loppuun asti."
+        },
+        "content": {
+          "question": "Mitä sisällölleni tapahtuu, jos peruutan?",
+          "answer": "Sisältösi säilyy koskemattomana myös peruutuksen jälkeen. Et kuitenkaan voi lisätä uusia kirjoja tai lukuja ilmaisversion rajoitusten yli ennen kuin tilaat uudelleen."
+        },
+        "trial": {
+          "question": "Onko kokeilujakso saatavilla?",
+          "answer": "Emme tällä hetkellä tarjoa ilmaista kokeilujaksoa, mutta ilmaisversiomme avulla voit kokea perusominaisuudet ennen päivitystä."
+        },
+        "security": {
+          "question": "Kuinka turvallisia maksutietoni ovat?",
+          "answer": "Kaikki maksut käsitellään turvallisesti Stripen kautta, joka on PCI-yhteensopiva maksunkäsittelijä. Emme koskaan tallenna luottokorttitietojasi palvelimillemme."
+        }
+      }
+    }
+  }
+} 

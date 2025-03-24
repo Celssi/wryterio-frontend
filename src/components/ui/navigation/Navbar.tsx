@@ -93,7 +93,6 @@ export const Navbar = () => {
 
         {/* Mobile Navigation Toggle */}
         <Button
-          aria-label={t('nav.toggleMenu')}
           display={{ base: 'block', md: 'none' }}
           variant="ghost"
           onClick={toggleMobileMenu}

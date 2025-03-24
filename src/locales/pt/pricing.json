@@ -1,0 +1,72 @@
+{
+  "pricing": {
+    "dialog": {
+      "titleBooks": "Atualize para Premium",
+      "titleChapters": "Atualize para Premium",
+      "titleProfile": "Atualize para Premium",
+      "messageBooks": "Você atingiu o número máximo de livros permitidos no plano gratuito.",
+      "messageChapters": "Você atingiu o número máximo de capítulos permitidos no plano gratuito.",
+      "messageProfile": "Atualize para nosso plano Premium para desfrutar de livros e capítulos ilimitados.",
+      "maybeLater": "Talvez Depois",
+      "upgradeNow": "Atualizar Agora",
+      "loading": "Carregando...",
+      "close": "Fechar"
+    },
+    "plans": {
+      "free": {
+        "title": "Plano Gratuito",
+        "oneBook": "1 livro",
+        "threeChapters": "3 capítulos por livro"
+      },
+      "premium": {
+        "title": "Plano Premium",
+        "unlimitedBooks": "Livros ilimitados",
+        "unlimitedChapters": "Capítulos ilimitados"
+      },
+      "perMonth": "/mês",
+      "recommended": "RECOMENDADO"
+    },
+    "errors": {
+      "checkoutFailed": "Falha ao criar sessão de pagamento",
+      "portalFailed": "Falha ao abrir gerenciamento de assinatura"
+    },
+    "loginRequired": "Por favor, faça login para assinar",
+    "taxDisclaimer": "O preço mostrado exclui impostos aplicáveis, que podem ser adicionados no checkout.",
+    "page": {
+      "title": "Escolha Seu Plano",
+      "subtitle": "Desbloqueie todo o potencial do Wryterio com nossa assinatura Premium",
+      "currentPlan": "Plano Atual",
+      "signUpFree": "Cadastre-se Gratuitamente",
+      "subscribeNow": "Assine Agora",
+      "manageSubscription": "Gerenciar Assinatura",
+      "viewDetails": "Ver Detalhes",
+      "plans": {
+        "free": {
+          "basicTools": "Ferramentas básicas de escrita"
+        },
+        "premium": {
+          "prioritySupport": "Suporte prioritário"
+        }
+      },
+      "faq": {
+        "title": "Perguntas Frequentes",
+        "cancel": {
+          "question": "Posso cancelar minha assinatura a qualquer momento?",
+          "answer": "Sim, você pode cancelar sua assinatura a qualquer momento. Você continuará tendo acesso aos recursos Premium até o final do seu período de faturamento."
+        },
+        "content": {
+          "question": "O que acontece com meu conteúdo se eu cancelar?",
+          "answer": "Seu conteúdo permanece intacto mesmo após o cancelamento. No entanto, você não poderá adicionar novos livros ou capítulos além dos limites do plano gratuito até que você assine novamente."
+        },
+        "trial": {
+          "question": "Existe um período de teste gratuito?",
+          "answer": "Atualmente não oferecemos um período de teste gratuito, mas nosso plano gratuito permite que você experimente os recursos principais antes de decidir fazer o upgrade."
+        },
+        "security": {
+          "question": "Quão seguras são minhas informações de pagamento?",
+          "answer": "Todos os pagamentos são processados com segurança através do Stripe, um processador de pagamentos compatível com PCI. Nunca armazenamos suas informações de cartão de crédito em nossos servidores."
+        }
+      }
+    }
+  }
+} 

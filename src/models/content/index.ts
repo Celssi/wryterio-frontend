@@ -5,6 +5,25 @@
  */
 
 /**
+ * Represents a note within a book
+ */
+export interface Note {
+  id: string;
+  content: string;
+  createdAt: Date;
+}
+
+/**
+ * Represents a story element (character, place, item) within a book
+ */
+export interface StoryElement {
+  id: string;
+  name: string;
+  description: string;
+  type: 'character' | 'place' | 'item';
+}
+
+/**
  * Represents a chapter within a book
  */
 export interface Chapter {
@@ -26,4 +45,6 @@ export interface Book {
   author?: string;
   description?: string;
   targetWordCount?: string;
+  notes?: Note[];
+  storyElements?: StoryElement[];
 }

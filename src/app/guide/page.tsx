@@ -45,10 +45,6 @@ export default function GuidePage() {
               answer={t('guide.features.bookManagement.questions.create.answer')}
             />
             <FAQItem
-              question={t('guide.features.bookManagement.questions.edit.question')}
-              answer={t('guide.features.bookManagement.questions.edit.answer')}
-            />
-            <FAQItem
               question={t('guide.features.bookManagement.questions.bookMetadata.question')}
               answer={t('guide.features.bookManagement.questions.bookMetadata.answer')}
             />
@@ -99,6 +95,30 @@ export default function GuidePage() {
             <FAQItem
               question={t('guide.features.editor.questions.autoSave.question')}
               answer={t('guide.features.editor.questions.autoSave.answer')}
+            />
+          </FeatureCard>
+
+          {/* Notes and Story Elements */}
+          <FeatureCard
+            icon={<FileText size={20} />}
+            title={t('guide.features.notesAndElements.title')}
+            description={t('guide.features.notesAndElements.description')}
+            iconColor="teal.500"
+          >
+            <FAQItem
+              question={t('guide.features.notesAndElements.questions.notes.question')}
+              answer={t('guide.features.notesAndElements.questions.notes.answer')}
+              accentColor="teal.500"
+            />
+            <FAQItem
+              question={t('guide.features.notesAndElements.questions.storyElements.question')}
+              answer={t('guide.features.notesAndElements.questions.storyElements.answer')}
+              accentColor="teal.500"
+            />
+            <FAQItem
+              question={t('guide.features.notesAndElements.questions.filter.question')}
+              answer={t('guide.features.notesAndElements.questions.filter.answer')}
+              accentColor="teal.500"
             />
           </FeatureCard>
 

@@ -31,6 +31,8 @@ export function useLocalization() {
       pl: '🇵🇱',
       ru: '🇷🇺',
       uk: '🇺🇦',
+      da: '🇩🇰',
+      pt: '🇵🇹',
     } as Record<SupportedLocale, string>,
   };
 }

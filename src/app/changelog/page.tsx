@@ -19,6 +19,56 @@ export default function Changelog() {
       titleLink="/"
       maxWidth="960px"
     >
+      {/* Version 0.4.0 */}
+      <Section accentColor={colors.accentColor}>
+        <SectionHeading color={colors.accentColor} textAlign="center">
+          {t('changelog.version')} 0.4.0 - 22.3.2025
+        </SectionHeading>
+
+        <Box mt={8}>
+          <Heading
+            as="h3"
+            size="md"
+            mb={4}
+            color={colors.headingColor}
+            fontWeight="semibold"
+            borderBottom="2px solid"
+            borderColor={colorMode === 'light' ? 'green.100' : 'green.500'}
+            pb={2}
+            display="inline-block"
+          >
+            {t('changelog.added')}
+          </Heading>
+          <Box as="ul" mb={6} pl={6} listStyleType="disc" listStylePosition="outside" ml={4} p={2}>
+            <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
+              {t('changelog.v040.added.notes')}
+            </Box>
+            <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
+              {t('changelog.v040.added.storyElements')}
+            </Box>
+          </Box>
+
+          <Heading
+            as="h3"
+            size="md"
+            mb={4}
+            color={colors.headingColor}
+            fontWeight="semibold"
+            borderBottom="2px solid"
+            borderColor={colorMode === 'light' ? 'blue.100' : 'blue.500'}
+            pb={2}
+            display="inline-block"
+          >
+            {t('changelog.improved')}
+          </Heading>
+          <Box as="ul" mb={4} pl={6} listStyleType="disc" listStylePosition="outside" ml={4} p={2}>
+            <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
+              {t('changelog.v040.improved.metadata')}
+            </Box>
+          </Box>
+        </Box>
+      </Section>
+
       {/* Version 0.3.0 */}
       <Section accentColor={colors.accentColor}>
         <SectionHeading color={colors.accentColor} textAlign="center">
