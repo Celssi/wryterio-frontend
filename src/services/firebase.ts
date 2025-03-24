@@ -12,7 +12,7 @@ import {
   updatePassword,
   User,
 } from 'firebase/auth';
-import { collection, deleteDoc, doc, getDocs, getFirestore, writeBatch } from 'firebase/firestore';
+import { getFirestore } from 'firebase/firestore';
 
 import { errorService } from './errorService';
 
@@ -111,12 +111,6 @@ export const deleteUserAccount = async (user: User, password: string) => {
     // For Google-authenticated users, no password is needed
     if (user.providerData[0]?.providerId === 'google.com') {
       try {
-        // Cancel user's Stripe subscription
-        await cancelUserSubscription(user.uid);
-
-        // Delete user data from Firestore
-        await deleteUserDataFromFirestore(user.uid);
-
         // Delete the user account
         await firebaseDeleteUser(user);
         return true;
@@ -130,8 +124,6 @@ export const deleteUserAccount = async (user: User, password: string) => {
           const result = await signInWithPopup(auth, googleProvider);
 
           // Try deletion again with fresh credentials
-          await cancelUserSubscription(user.uid);
-          await deleteUserDataFromFirestore(user.uid);
           await firebaseDeleteUser(result.user);
           return true;
         }
@@ -155,70 +147,10 @@ export const deleteUserAccount = async (user: User, password: string) => {
       }
     }
 
-    // Cancel user's Stripe subscription
-    await cancelUserSubscription(user.uid);
-
-    // Delete user data from Firestore
-    await deleteUserDataFromFirestore(user.uid);
-
     // Delete the user account
     await firebaseDeleteUser(user);
     return true;
   } catch (error) {
-    throw error;
-  }
-};
-
-/**
- * Cancel a user's subscription when they delete their account
- */
-const cancelUserSubscription = async (userId: string) => {
-  try {
-    const response = await fetch('/api/cancel-subscription', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ userId }),
-    });
-
-    if (!response.ok) {
-      console.error('Failed to cancel subscription:', await response.text());
-    }
-  } catch (error) {
-    // Log error but don't block account deletion
-    console.error('Error cancelling subscription:', error);
-  }
-};
-
-/**
- * Delete all user data from Firestore
- */
-const deleteUserDataFromFirestore = async (userId: string) => {
-  try {
-    // Get reference to user's books collection
-    const booksRef = collection(db, 'users', userId, 'books');
-    const booksSnapshot = await getDocs(booksRef);
-
-    // Use batch to efficiently delete all books
-    const batch = writeBatch(db);
-
-    // Add each book document to the batch delete
-    booksSnapshot.forEach(bookDoc => {
-      batch.delete(doc(db, 'users', userId, 'books', bookDoc.id));
-    });
-
-    // Commit the batch delete
-    await batch.commit();
-
-    // Finally, delete the user document itself if it exists
-    try {
-      await deleteDoc(doc(db, 'users', userId));
-    } catch (error) {
-      console.log('User document deletion error (may be normal):', error);
-    }
-  } catch (error) {
-    console.error('Error deleting user data from Firestore:', error);
     throw error;
   }
 };

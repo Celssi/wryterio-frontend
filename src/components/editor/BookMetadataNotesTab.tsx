@@ -4,40 +4,39 @@ import { Button, Textarea, useThemeValues } from '@/components/ui';
 import { DialogActionButton, DialogHeader, DialogWrapper } from '@/components/ui/dialog';
 import { ConfirmationDialog } from '@/components/ui/feedback';
 import { useLocalization } from '@/hooks';
-import { Box, BoxProps, Field, Flex, IconButton, Separator, Text, VStack } from '@chakra-ui/react';
+import { Note } from '@/models/content';
+import { useBookMetadataStore, useBookStateStore } from '@/stores';
+import { Box, Field, Flex, IconButton, Text, VStack } from '@chakra-ui/react';
+import { Timestamp } from 'firebase-admin/firestore';
 import { Edit2, Plus, Trash2 } from 'lucide-react';
+import { observer } from 'mobx-react';
 import { RefObject, useEffect, useRef, useState } from 'react';
 
-interface Note {
-  id: string;
-  content: string;
-  createdAt: Date;
-}
+const getDateString = (date: Timestamp) => {
+  const fireBaseTime = new Date(date.seconds * 1000 + date.nanoseconds / 1000000);
 
-interface BookMetadataNotesTabProps extends BoxProps {
-  notes: Note[];
-  onAddNoteAction: (note: Omit<Note, 'id' | 'createdAt'>) => void;
-  onUpdateNoteAction: (id: string, content: string) => void;
-  onDeleteNoteAction: (id: string) => void;
-}
+  return fireBaseTime.toLocaleDateString();
+};
 
-export const BookMetadataNotesTab = ({
-  notes,
-  onAddNoteAction,
-  onUpdateNoteAction,
-  onDeleteNoteAction,
-}: BookMetadataNotesTabProps) => {
+export const BookMetadataNotesTab = observer(() => {
   const { t } = useLocalization();
   const { colors, elementStyles } = useThemeValues();
+  const { currentBook } = useBookStateStore();
+  const { addNote, updateNote, deleteNote } = useBookMetadataStore();
+
   const [selectedNote, setSelectedNote] = useState<Note | null>(null);
   const [noteToDelete, setNoteToDelete] = useState<Note | null>(null);
   const [newNoteContent, setNewNoteContent] = useState('');
   const [editNoteContent, setEditNoteContent] = useState('');
   const cancelRef = useRef<HTMLButtonElement>(null) as RefObject<HTMLButtonElement>;
 
+  if (!currentBook) return null;
+
+  const notes = currentBook.notes || [];
+
   const handleAddNote = () => {
-    if (newNoteContent.trim() && onAddNoteAction) {
-      onAddNoteAction({ content: newNoteContent });
+    if (newNoteContent.trim()) {
+      addNote({ content: newNoteContent });
       setNewNoteContent('');
     }
   };
@@ -50,15 +49,15 @@ export const BookMetadataNotesTab = ({
   }, [selectedNote]);
 
   const handleUpdateNote = () => {
-    if (selectedNote && editNoteContent.trim() && onUpdateNoteAction) {
-      onUpdateNoteAction(selectedNote.id, editNoteContent);
+    if (selectedNote && editNoteContent.trim()) {
+      updateNote(selectedNote.id, editNoteContent);
       setSelectedNote(null);
     }
   };
 
   return (
     <VStack gap={4} p={4} alignItems="start">
-      <Box w="full" maxW="800px">
+      <Box w="full" maxW="800px" borderBottom={`1px solid ${colors.borderColor}`} pb={8}>
         <Field.Root>
           <Field.Label>{t('editor.notes.addNew')}</Field.Label>
           <Textarea
@@ -80,83 +79,83 @@ export const BookMetadataNotesTab = ({
         </Button>
       </Box>
 
-      <Separator colorPalette="orange" />
-
-      {notes.length === 0 ? (
-        <Box
-          textAlign="center"
-          py={6}
-          color={colors.mutedTextColor}
-          bg={colors.contentBgColor}
-          borderRadius="md"
-          p={4}
-          border="1px dashed"
-          borderColor={colors.borderColor}
-          w="full"
-        >
-          <Text>{t('editor.notes.empty')}</Text>
-        </Box>
-      ) : (
-        notes.map(note => (
+      <Box mt={4}>
+        {notes.length === 0 ? (
           <Box
-            key={note.id}
-            p={4}
-            border="1px"
-            borderColor={colors.borderColor}
+            textAlign="center"
+            py={6}
+            color={colors.mutedTextColor}
+            bg={colors.contentBgColor}
             borderRadius="md"
-            bg={colors.textareaHoverBg}
-            mb={3}
-            boxShadow={elementStyles.boxShadowSm}
-            _hover={{
-              borderColor: colors.accentColor,
-              boxShadow: elementStyles.boxShadowMd,
-            }}
-            transition="all 0.2s"
+            p={4}
+            border="1px dashed"
+            borderColor={colors.borderColor}
             w="full"
           >
-            <Flex justify="space-between" align="start" gap={4}>
-              <Text flex="1" color={colors.textColor}>
-                {note.content}
-              </Text>
-              <Flex gap={2}>
-                <IconButton
-                  size="sm"
-                  bg={colors.dialogPrimaryBg}
-                  color="white"
-                  _hover={{ bg: colors.dialogPrimaryHoverBg }}
-                  _active={{ bg: colors.dialogPrimaryActiveBg }}
-                  boxShadow={colors.dialogPrimaryBoxShadow}
-                  onClick={() => setSelectedNote(note)}
-                  p={2}
-                  minW="32px"
-                  h="32px"
-                >
-                  <Edit2 size={16} />
-                </IconButton>
-                <IconButton
-                  size="sm"
-                  bg={colors.dialogDangerBg}
-                  color="white"
-                  _hover={{ bg: colors.dialogDangerHoverBg }}
-                  _active={{ bg: colors.dialogDangerActiveBg }}
-                  boxShadow={colors.dialogDangerBoxShadow}
-                  onClick={() => setNoteToDelete(note)}
-                  p={2}
-                  minW="32px"
-                  h="32px"
-                >
-                  <Trash2 size={16} />
-                </IconButton>
-              </Flex>
-            </Flex>
-            {note.createdAt?.toLocaleDateString && (
-              <Text fontSize="sm" color={colors.mutedTextColor} mt={2} fontStyle="italic">
-                {note.createdAt.toLocaleDateString()}
-              </Text>
-            )}
+            <Text>{t('editor.notes.empty')}</Text>
           </Box>
-        ))
-      )}
+        ) : (
+          notes.map(note => (
+            <Box
+              key={note.id}
+              p={4}
+              border="1px"
+              borderColor={colors.borderColor}
+              borderRadius="md"
+              bg={colors.textareaHoverBg}
+              mb={3}
+              boxShadow={elementStyles.boxShadowSm}
+              _hover={{
+                borderColor: colors.accentColor,
+                boxShadow: elementStyles.boxShadowMd,
+              }}
+              transition="all 0.2s"
+              w="full"
+            >
+              <Flex justify="space-between" align="start" gap={4}>
+                <Text flex="1" color={colors.textColor}>
+                  {note.content}
+                </Text>
+                <Flex gap={2}>
+                  <IconButton
+                    size="sm"
+                    bg={colors.dialogPrimaryBg}
+                    color="white"
+                    _hover={{ bg: colors.dialogPrimaryHoverBg }}
+                    _active={{ bg: colors.dialogPrimaryActiveBg }}
+                    boxShadow={colors.dialogPrimaryBoxShadow}
+                    onClick={() => setSelectedNote(note)}
+                    p={2}
+                    minW="32px"
+                    h="32px"
+                  >
+                    <Edit2 size={16} />
+                  </IconButton>
+                  <IconButton
+                    size="sm"
+                    bg={colors.dialogDangerBg}
+                    color="white"
+                    _hover={{ bg: colors.dialogDangerHoverBg }}
+                    _active={{ bg: colors.dialogDangerActiveBg }}
+                    boxShadow={colors.dialogDangerBoxShadow}
+                    onClick={() => setNoteToDelete(note)}
+                    p={2}
+                    minW="32px"
+                    h="32px"
+                  >
+                    <Trash2 size={16} />
+                  </IconButton>
+                </Flex>
+              </Flex>
+              {note.createdAt && (
+                <Text fontSize="sm" color={colors.mutedTextColor} mt={2} fontStyle="italic">
+                  {getDateString(note.createdAt)}
+                </Text>
+              )}
+            </Box>
+          ))
+        )}
+      </Box>
 
       {/* Edit Note Dialog */}
       {selectedNote && (
@@ -202,8 +201,8 @@ export const BookMetadataNotesTab = ({
         isOpen={!!noteToDelete}
         onClose={() => setNoteToDelete(null)}
         onConfirm={() => {
-          if (onDeleteNoteAction && noteToDelete) {
-            onDeleteNoteAction(noteToDelete.id);
+          if (noteToDelete) {
+            deleteNote(noteToDelete.id);
           }
           setNoteToDelete(null);
         }}
@@ -216,4 +215,4 @@ export const BookMetadataNotesTab = ({
       />
     </VStack>
   );
-};
+});

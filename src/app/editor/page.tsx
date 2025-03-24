@@ -49,13 +49,6 @@ const EditorPage = observer(() => {
   // Use the tracking hook instead of inline tracking logic
   useEditorTracking(books, currentBook, currentChapter, expandedBookIds);
 
-  const handleFullscreenChange = (fullscreenState: boolean) => {
-    editorStateStore.setFullscreen(fullscreenState);
-    if (fullscreenState) {
-      editorStateStore.setSidebarOpen(false); // Close sidebar when entering fullscreen mode
-    }
-  };
-
   // Load books from Firestore or localStorage on component mount
   useEffect(() => {
     const initializeBooks = async () => {
@@ -77,31 +70,6 @@ const EditorPage = observer(() => {
       initializeBooks();
     }
   }, [bookStateStore, uiStateStore, authLoading, user]);
-
-  // Toggle book expansion
-  const toggleBookExpand = (bookId: string) => {
-    // Close all other books when expanding a book
-    if (!uiStateStore.isBookExpanded(bookId)) {
-      // Create new object with all books collapsed
-      const updatedExpandedState: Record<string, boolean> = {};
-
-      // Set all books to collapsed
-      books.forEach(book => {
-        updatedExpandedState[book.id] = false;
-      });
-
-      // Set the clicked book to expanded
-      updatedExpandedState[bookId] = true;
-
-      // Update all book states at once
-      Object.entries(updatedExpandedState).forEach(([id, isExpanded]) => {
-        uiStateStore.setBookExpanded(id, isExpanded);
-      });
-    } else {
-      // If the book is already expanded, just collapse it
-      uiStateStore.setBookExpanded(bookId, false);
-    }
-  };
 
   return (
     <Flex
@@ -148,58 +116,6 @@ const EditorPage = observer(() => {
               currentBookId={currentBook?.id || null}
               currentChapterId={currentChapter?.id || null}
               expandedBookIds={expandedBookIds}
-              onToggleExpand={toggleBookExpand}
-              onDeleteBook={book => dialogService.openDialog('deleteBook', book)}
-              onSwitchBook={async bookId => {
-                await bookOperationsService.selectBook(bookId);
-
-                // When switching books, expand only the selected book and collapse others
-                const updatedExpandedState: Record<string, boolean> = {};
-                books.forEach(book => {
-                  updatedExpandedState[book.id] = book.id === bookId;
-                });
-
-                Object.entries(updatedExpandedState).forEach(([id, isExpanded]) => {
-                  uiStateStore.setBookExpanded(id, isExpanded);
-                });
-              }}
-              onSwitchChapter={async chapterId => {
-                await bookStateStore.selectChapter(chapterId);
-                editorStateStore.closeSidebarOnMobile();
-              }}
-              onDeleteChapter={chapter => dialogService.openDialog('deleteChapter', chapter)}
-              onReorderChapters={reorderedIds =>
-                chapterOperationsStore.reorderChapters(reorderedIds)
-              }
-              onCreateChapter={async bookId => {
-                if (currentBook?.id !== bookId) {
-                  await bookStateStore.selectBook(bookId);
-                }
-                const chapterTitle = `${t('editor.newChapter')} ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`;
-                await bookOperationsService.addChapterWithToast(
-                  chapterTitle,
-                  t as TranslationFunction
-                );
-                editorStateStore.closeSidebarOnMobile();
-              }}
-              onCreateSubchapter={async parentChapterId => {
-                const parent = bookStateStore.findChapterOrSubchapterById(parentChapterId);
-                const parentTitle = parent ? parent.title : '';
-                const subchapterCount = parent?.subchapters?.length || 0;
-                const subchapterTitle = `${parentTitle} - ${t('editor.subchapter')} ${subchapterCount + 1}`;
-                await chapterOperationsStore.createSubchapter(parentChapterId, subchapterTitle);
-                editorStateStore.closeSidebarOnMobile();
-              }}
-              onDeleteSubchapter={subchapterId => {
-                const subchapter = bookStateStore.findChapterOrSubchapterById(subchapterId);
-                if (subchapter) {
-                  dialogService.openDialog('deleteSubchapter', subchapter);
-                }
-                return Promise.resolve();
-              }}
-              onReorderSubchapters={async (parentChapterId, reorderedIds) => {
-                await chapterOperationsStore.reorderSubchapters(parentChapterId, reorderedIds);
-              }}
             />
           )}
         </VStack>
@@ -207,7 +123,7 @@ const EditorPage = observer(() => {
 
       {/* Editor content area */}
       <Box flex={1} position="relative" overflow="hidden">
-        <EditorContent onFullscreenChange={handleFullscreenChange} flex={1} height="100%" />
+        <EditorContent flex={1} height="100%" />
       </Box>
 
       {/* Confirmation Dialogs */}

@@ -3,6 +3,7 @@
  *
  * This file contains models related to the content structure of books and chapters.
  */
+import { Timestamp } from 'firebase/firestore';
 
 /**
  * Represents a note within a book
@@ -10,7 +11,7 @@
 export interface Note {
   id: string;
   content: string;
-  createdAt: Date;
+  createdAt: Timestamp;
 }
 
 /**

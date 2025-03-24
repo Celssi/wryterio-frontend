@@ -2,42 +2,26 @@
 
 import { Input, Textarea, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
-import { Book } from '@/models';
+import { useBookOperationsStore, useBookStateStore } from '@/stores';
 import { getWordCountStatusColor } from '@/utils/statusColorUtils';
 import { countBookWords } from '@/utils/wordCountUtils';
-import { Box, BoxProps, Field, Flex, Separator, Text, VStack } from '@chakra-ui/react';
+import { Box, Field, Flex, Separator, Text, VStack } from '@chakra-ui/react';
+import { observer } from 'mobx-react';
 
-interface BookMetadataBasicTabProps extends BoxProps {
-  title: string;
-  author: string;
-  description: string;
-  targetWordCount: string;
-  book: Book;
-  onTitleChangeAction: (title: string) => void;
-  onAuthorChangeAction: (author: string) => void;
-  onDescriptionChangeAction: (description: string) => void;
-  onTargetWordCountChangeAction: (targetWordCount: string) => void;
-}
-
-export const BookMetadataBasicTab = ({
-  title,
-  author,
-  description,
-  targetWordCount,
-  book,
-  onTitleChangeAction,
-  onAuthorChangeAction,
-  onDescriptionChangeAction,
-  onTargetWordCountChangeAction,
-}: BookMetadataBasicTabProps) => {
+export const BookMetadataBasicTab = observer(() => {
   const { t } = useLocalization();
   const { colors } = useThemeValues();
+  const { currentBook } = useBookStateStore();
+  const { updateBookTitle, updateBookAuthor, updateBookDescription, updateBookTargetWordCount } =
+    useBookOperationsStore();
+
+  if (!currentBook) return null;
 
   // Calculate total word count for the book
-  const totalWordCount = countBookWords(book.chapters);
+  const totalWordCount = countBookWords(currentBook.chapters);
 
   // Calculate percentage for progress bar
-  const targetCount = parseInt(targetWordCount, 10);
+  const targetCount = parseInt(currentBook.targetWordCount || '0', 10);
   const progressPercentage =
     !isNaN(targetCount) && targetCount > 0
       ? Math.min(100, Math.round((totalWordCount / targetCount) * 100))
@@ -46,15 +30,15 @@ export const BookMetadataBasicTab = ({
   // Get color for word count status
   const wordCountColor = getWordCountStatusColor(
     totalWordCount,
-    targetWordCount,
+    currentBook.targetWordCount || '',
     colors.activeTabColor
   );
 
   return (
     <VStack gap={4} p={4} maxW="800px">
       <Input
-        value={title}
-        onChange={e => onTitleChangeAction(e.target.value)}
+        value={currentBook.title}
+        onChange={e => updateBookTitle(e.target.value)}
         placeholder={t('editor.placeholders.bookTitle')}
         label={t('editor.placeholders.bookTitle')}
         color={colors.headingColor}
@@ -62,8 +46,8 @@ export const BookMetadataBasicTab = ({
       />
 
       <Input
-        value={author}
-        onChange={e => onAuthorChangeAction(e.target.value)}
+        value={currentBook.author || ''}
+        onChange={e => updateBookAuthor(e.target.value)}
         placeholder={t('editor.placeholders.bookAuthor')}
         label={t('editor.placeholders.bookAuthor')}
         textOverflow="ellipsis"
@@ -72,8 +56,8 @@ export const BookMetadataBasicTab = ({
       <Field.Root>
         <Field.Label>{t('editor.placeholders.bookDescription')}</Field.Label>
         <Textarea
-          value={description}
-          onChange={e => onDescriptionChangeAction(e.target.value)}
+          value={currentBook.description || ''}
+          onChange={e => updateBookDescription(e.target.value)}
           placeholder={t('editor.placeholders.bookDescription')}
           minHeight="120px"
         />
@@ -83,8 +67,8 @@ export const BookMetadataBasicTab = ({
 
       <Flex gap={4} direction={{ base: 'column', md: 'row' }} w="full">
         <Input
-          value={targetWordCount}
-          onChange={e => onTargetWordCountChangeAction(e.target.value)}
+          value={currentBook.targetWordCount || ''}
+          onChange={e => updateBookTargetWordCount(e.target.value)}
           placeholder={t('editor.placeholders.targetWordCount')}
           label={t('editor.placeholders.targetWordCount')}
           textOverflow="ellipsis"
@@ -99,7 +83,7 @@ export const BookMetadataBasicTab = ({
         </Field.Root>
       </Flex>
 
-      {targetWordCount && !isNaN(targetCount) && targetCount > 0 && (
+      {currentBook.targetWordCount && !isNaN(targetCount) && targetCount > 0 && (
         <Box mt={1} mb={3} w="full">
           <Box
             width="full"
@@ -133,4 +117,4 @@ export const BookMetadataBasicTab = ({
       )}
     </VStack>
   );
-};
+});

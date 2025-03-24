@@ -9,140 +9,127 @@ import { Box, BoxProps, Flex, Heading } from '@chakra-ui/react';
 import { BookOpen, Clock, FileQuestion, Skull, User } from 'lucide-react';
 import { observer } from 'mobx-react';
 
+import { usePomodoro } from './hooks/usePomodoro';
 import { IconButton } from './ui';
 
 interface BookHeaderProps extends BoxProps {
   bookTitle: string;
-  isDangerMode: boolean;
-  isPomodoroActive?: boolean;
   book: Book;
-  onToggleDangerMode: () => void;
-  onTogglePomodoro?: () => void;
-  pomodoroTimeRemaining?: number;
-  pomodoroPhase?: 'work' | 'shortBreak' | 'longBreak';
-  formatTime?: (seconds: number) => string;
-  getCurrentPhaseInfo?: () => { label: string; color: string };
 }
 
-export const BookHeader = observer(
-  ({
-    bookTitle,
+export const BookHeader = observer(({ bookTitle, book, ...props }: BookHeaderProps) => {
+  const { t } = useLocalization();
+  const { colors } = useColorModeHelpers();
+  const editorStateStore = useEditorStateStore();
+  const bookStateStore = useBookStateStore();
+  const {
+    dangerExtremeMode,
+    dangerIsIdle,
     isDangerMode,
-    isPomodoroActive = false,
-    book,
-    onToggleDangerMode,
-    onTogglePomodoro,
+    isPomodoroActive,
     pomodoroTimeRemaining,
     pomodoroPhase,
-    formatTime,
-    getCurrentPhaseInfo,
-    ...props
-  }: BookHeaderProps) => {
-    const { t } = useLocalization();
-    const { colors } = useColorModeHelpers();
-    const editorStateStore = useEditorStateStore();
-    const bookStateStore = useBookStateStore();
-    const { dangerExtremeMode, dangerIsIdle } = editorStateStore;
-    const currentChapterId = bookStateStore.currentChapter?.id;
-    const { extremeModeTimeRemaining } = useDangerMode(currentChapterId);
+    toggleDangerMode,
+    togglePomodoro,
+  } = editorStateStore;
+  const currentChapterId = bookStateStore.currentChapter?.id;
+  const { extremeModeTimeRemaining } = useDangerMode(currentChapterId);
+  const { formatTime, getCurrentPhaseInfo } = usePomodoro();
 
-    // Determine button label based on danger mode state
-    let dangerButtonLabel = undefined;
-    if (isDangerMode) {
-      if (dangerExtremeMode && dangerIsIdle && extremeModeTimeRemaining > 0) {
-        dangerButtonLabel = t('editor.dangerMode.countdownMessage', {
-          seconds: extremeModeTimeRemaining,
-        });
-      } else {
-        dangerButtonLabel = t('editor.dangerMode.dangerModeActive');
-      }
+  // Determine button label based on danger mode state
+  let dangerButtonLabel = undefined;
+  if (isDangerMode) {
+    if (dangerExtremeMode && dangerIsIdle && extremeModeTimeRemaining > 0) {
+      dangerButtonLabel = t('editor.dangerMode.countdownMessage', {
+        seconds: extremeModeTimeRemaining,
+      });
+    } else {
+      dangerButtonLabel = t('editor.dangerMode.dangerModeActive');
     }
-
-    // Determine pomodoro button label based on state
-    let pomodoroButtonLabel = undefined;
-    let phaseColor = undefined;
-
-    if (isPomodoroActive && pomodoroPhase && formatTime && getCurrentPhaseInfo) {
-      const formattedTime = formatTime(pomodoroTimeRemaining || 0);
-      const phaseInfo = getCurrentPhaseInfo();
-      pomodoroButtonLabel = `${phaseInfo.label} - ${formattedTime}`;
-      phaseColor = phaseInfo.color;
-    }
-
-    const totalWordCount =
-      book.chapters?.reduce((total, chapter) => total + countWords(chapter.content || ''), 0) || 0;
-
-    return (
-      <Box position="relative" width="100%" {...props}>
-        <Flex
-          align="center"
-          flex="1"
-          p={{ base: 2, md: 4 }}
-          gap={{ base: 2, md: 0 }}
-          justifyContent="space-between"
-          borderColor={colors.borderColor}
-          bg={colors.headerBg}
-          direction={{ base: 'column', md: 'row' }}
-        >
-          <Flex w="full" align="center" gap="2">
-            <BookOpen size={18} color={colors.iconColor} />
-            <Heading fontSize="lg" fontWeight="bold">
-              {bookTitle}
-            </Heading>
-          </Flex>
-
-          <Flex>
-            {/* Word count display - now using our reusable component */}
-            {book && (
-              <WordCountDisplay
-                currentWordCount={totalWordCount}
-                targetWordCount={book.targetWordCount}
-                mx={2}
-                display={{ base: 'none', md: 'flex' }}
-              />
-            )}
-
-            {/* Profile button */}
-            <IconButton icon={User} href="/profile" aria-label="Profile" />
-
-            {/* Guide button */}
-            <IconButton icon={FileQuestion} href="/guide" aria-label="Guide" />
-
-            {/* Pomodoro button */}
-            {onTogglePomodoro && (
-              <IconButton
-                icon={Clock}
-                isActive={isPomodoroActive}
-                label={pomodoroButtonLabel}
-                onClick={onTogglePomodoro}
-                bg={isPomodoroActive ? phaseColor : undefined}
-                borderColor={isPomodoroActive ? phaseColor : undefined}
-                _hover={{
-                  bg: isPomodoroActive ? phaseColor : undefined,
-                }}
-              />
-            )}
-
-            {/* Danger mode button */}
-            <IconButton
-              icon={Skull}
-              isActive={isDangerMode}
-              label={dangerButtonLabel}
-              onClick={onToggleDangerMode}
-              bg={isDangerMode ? 'red.500' : undefined}
-              borderColor={isDangerMode ? 'red.500' : undefined}
-              animation={
-                isDangerMode && dangerExtremeMode && dangerIsIdle && extremeModeTimeRemaining > 0
-                  ? 'pulse'
-                  : undefined
-              }
-              _hover={{
-                bg: isDangerMode ? 'red.600' : undefined,
-              }}
-            />
-          </Flex>
-        </Flex>
-      </Box>
-    );
   }
-);
+
+  // Determine pomodoro button label based on state
+  let pomodoroButtonLabel = undefined;
+  let phaseColor = undefined;
+
+  if (isPomodoroActive && pomodoroPhase) {
+    const formattedTime = formatTime(pomodoroTimeRemaining || 0);
+    const phaseInfo = getCurrentPhaseInfo();
+    pomodoroButtonLabel = `${phaseInfo.label} - ${formattedTime}`;
+    phaseColor = phaseInfo.color;
+  }
+
+  const totalWordCount =
+    book.chapters?.reduce((total, chapter) => total + countWords(chapter.content || ''), 0) || 0;
+
+  return (
+    <Box position="relative" width="100%" {...props}>
+      <Flex
+        align="center"
+        flex="1"
+        p={{ base: 2, md: 4 }}
+        gap={{ base: 2, md: 0 }}
+        justifyContent="space-between"
+        borderColor={colors.borderColor}
+        bg={colors.headerBg}
+        direction={{ base: 'column', md: 'row' }}
+      >
+        <Flex w="full" align="center" gap="2">
+          <BookOpen size={18} color={colors.iconColor} />
+          <Heading fontSize="lg" fontWeight="bold">
+            {bookTitle}
+          </Heading>
+        </Flex>
+
+        <Flex>
+          {/* Word count display */}
+          {book && (
+            <WordCountDisplay
+              currentWordCount={totalWordCount}
+              targetWordCount={book.targetWordCount}
+              mx={2}
+              display={{ base: 'none', md: 'flex' }}
+            />
+          )}
+
+          {/* Profile button */}
+          <IconButton icon={User} href="/profile" aria-label="Profile" />
+
+          {/* Guide button */}
+          <IconButton icon={FileQuestion} href="/guide" aria-label="Guide" />
+
+          {/* Pomodoro button */}
+          <IconButton
+            icon={Clock}
+            isActive={isPomodoroActive}
+            label={pomodoroButtonLabel}
+            onClick={() => togglePomodoro()}
+            bg={isPomodoroActive ? phaseColor : undefined}
+            borderColor={isPomodoroActive ? phaseColor : undefined}
+            _hover={{
+              bg: isPomodoroActive ? phaseColor : undefined,
+            }}
+          />
+
+          {/* Danger mode button */}
+          <IconButton
+            icon={Skull}
+            isActive={isDangerMode}
+            label={dangerButtonLabel}
+            onClick={() => toggleDangerMode(totalWordCount)}
+            bg={isDangerMode ? 'red.500' : undefined}
+            borderColor={isDangerMode ? 'red.500' : undefined}
+            animation={
+              isDangerMode && dangerExtremeMode && dangerIsIdle && extremeModeTimeRemaining > 0
+                ? 'pulse'
+                : undefined
+            }
+            _hover={{
+              bg: isDangerMode ? 'red.600' : undefined,
+            }}
+          />
+        </Flex>
+      </Flex>
+    </Box>
+  );
+});

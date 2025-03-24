@@ -2,6 +2,8 @@
 
 import { createContext, useContext } from 'react';
 
+import { bookListStore } from './bookListStore';
+import { bookMetadataStore, BookMetadataStore } from './bookMetadataStore';
 import { bookOperationsStore, BookOperationsStore } from './bookOperationsStore';
 import { bookStateStore, BookStateStore } from './bookStateStore';
 import { chapterOperationsStore, ChapterOperationsStore } from './chapterOperationsStore';
@@ -19,6 +21,7 @@ export interface RootStore {
   languageStore: LanguageStore;
   editorStateStore: EditorStateStore;
   uiStateStore: UIStateStore;
+  bookMetadataStore: BookMetadataStore;
 }
 
 /**
@@ -31,6 +34,7 @@ export const rootStore: RootStore = {
   languageStore: new LanguageStore(),
   editorStateStore: new EditorStateStore(),
   uiStateStore: new UIStateStore(),
+  bookMetadataStore,
 };
 
 /**
@@ -88,6 +92,21 @@ export function useUIStateStore(): UIStateStore {
   const { uiStateStore } = useStores();
   return uiStateStore;
 }
+
+/**
+ * Hook to use the book metadata store
+ */
+export function useBookMetadataStore(): BookMetadataStore {
+  const { bookMetadataStore } = useStores();
+  return bookMetadataStore;
+}
+
+/**
+ * Hook to use the book list store
+ */
+export const useBookListStore = () => {
+  return bookListStore;
+};
 
 // Export individual stores
 export * from './bookStateStore';

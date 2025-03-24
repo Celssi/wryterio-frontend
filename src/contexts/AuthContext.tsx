@@ -11,7 +11,12 @@ import {
   updateUserPassword,
 } from '@/services/firebase';
 import { bookStateStore } from '@/stores';
-import { onAuthStateChanged, User } from 'firebase/auth';
+import {
+  EmailAuthProvider,
+  onAuthStateChanged,
+  reauthenticateWithCredential,
+  User,
+} from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { createContext, ReactNode, useContext, useEffect, useRef, useState } from 'react';
 
@@ -264,11 +269,31 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       });
 
       if (authMethod === 'google.com') {
+        // For Google users, we can delete directly
         await deleteUserAccount(user, '');
       } else if (!password) {
         throw new Error('Password is required to delete account');
       } else {
+        // For email/password users, re-authenticate before deletion
+        const credential = EmailAuthProvider.credential(user.email!, password);
+        await reauthenticateWithCredential(user, credential);
         await deleteUserAccount(user, password);
+      }
+
+      // Call the API to handle server-side cleanup
+      const response = await fetch('/api/users', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          action: 'deleteUser',
+          userId: user.uid,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to delete user data');
       }
 
       loggingService.info('User deleted their account', LogCategory.USER_ACTION, {

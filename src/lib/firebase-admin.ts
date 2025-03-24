@@ -1,5 +1,6 @@
 import { SubscriptionStatus } from '@/models';
 import { cert, getApps, initializeApp } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import Stripe from 'stripe';
 
@@ -23,11 +24,14 @@ export function initAdmin() {
       credential: cert(firebaseAdminConfig),
     });
   }
-  return getFirestore();
+  return {
+    db: getFirestore(),
+    auth: getAuth(),
+  };
 }
 
-// Export a singleton instance of Firestore
-export const adminDb = initAdmin();
+// Export singleton instances
+export const { db: adminDb, auth: adminAuth } = initAdmin();
 
 /**
  * Utility function to cancel a user's Stripe subscription

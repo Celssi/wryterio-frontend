@@ -3,7 +3,10 @@
 import { BookItem, SortableChapterList } from '@/components/ui/cards';
 import { useThemeValues } from '@/components/ui/providers';
 import { useLocalization } from '@/hooks';
-import { Book, Chapter } from '@/models';
+import { Book } from '@/models';
+import { dialogService } from '@/services';
+import { TranslationFunction } from '@/services/toastService';
+import { useBookListStore, useChapterOperationsStore } from '@/stores';
 import { Badge, Box, Button, Flex, Separator, Text, VStack } from '@chakra-ui/react';
 import { Plus } from 'lucide-react';
 import { observer } from 'mobx-react';
@@ -17,37 +20,14 @@ interface BookListProps {
   currentBookId: string | null;
   currentChapterId: string | null;
   expandedBookIds: Record<string, boolean>;
-  onSwitchBook: (bookId: string) => Promise<void>;
-  onToggleExpand: (bookId: string) => void;
-  onDeleteBook: (book: Book) => void;
-  onSwitchChapter: (chapterId: string) => Promise<void>;
-  onDeleteChapter: (chapter: Chapter) => void;
-  onReorderChapters: (reorderedIds: string[]) => Promise<void>;
-  onCreateChapter: (bookId: string) => Promise<void>;
-  onCreateSubchapter?: (parentChapterId: string) => Promise<void>;
-  onDeleteSubchapter?: (subchapterId: string) => Promise<void>;
-  onReorderSubchapters?: (parentChapterId: string, reorderedIds: string[]) => Promise<void>;
 }
 
 export const BookList = observer(
-  ({
-    books,
-    currentBookId,
-    currentChapterId,
-    expandedBookIds,
-    onSwitchBook,
-    onToggleExpand,
-    onDeleteBook,
-    onSwitchChapter,
-    onDeleteChapter,
-    onReorderChapters,
-    onCreateChapter,
-    onCreateSubchapter,
-    onDeleteSubchapter,
-    onReorderSubchapters,
-  }: BookListProps) => {
+  ({ books, currentBookId, currentChapterId, expandedBookIds }: BookListProps) => {
     const { colors } = useThemeValues();
     const { t } = useLocalization();
+    const bookListStore = useBookListStore();
+    const chapterOperationsStore = useChapterOperationsStore();
 
     if (books.length === 0) {
       return null;
@@ -89,25 +69,29 @@ export const BookList = observer(
                 title={book.title}
                 isActive={currentBookId === book.id}
                 isExpanded={expandedBookIds[book.id] || false}
-                onSelect={onSwitchBook}
-                onToggleExpand={onToggleExpand}
-                onDelete={() => onDeleteBook(book)}
+                onSelect={bookListStore.switchBook}
+                onToggleExpand={bookListStore.toggleBookExpand}
+                onDelete={() => dialogService.openDialog('deleteBook', book)}
               >
                 <SortableChapterList
                   chapters={book.chapters}
                   currentChapterId={currentChapterId}
-                  onChapterSelectAction={onSwitchChapter}
+                  onChapterSelectAction={bookListStore.switchChapter}
                   onChapterDeleteAction={chapterId => {
                     const chapter = book.chapters.find(c => c.id === chapterId);
                     if (chapter) {
-                      onDeleteChapter(chapter);
+                      dialogService.openDialog('deleteChapter', chapter);
                     }
                   }}
-                  onChaptersReorderAction={reorderedIds => onReorderChapters(reorderedIds)}
-                  onCreateSubchapterAction={onCreateSubchapter}
-                  onSubchapterSelectAction={onSwitchChapter}
-                  onSubchapterDeleteAction={onDeleteSubchapter}
-                  onSubchaptersReorderAction={onReorderSubchapters}
+                  onChaptersReorderAction={reorderedIds =>
+                    chapterOperationsStore.reorderChapters(reorderedIds)
+                  }
+                  onCreateSubchapterAction={parentId =>
+                    bookListStore.createSubchapter(parentId, t as TranslationFunction)
+                  }
+                  onSubchapterSelectAction={bookListStore.switchChapter}
+                  onSubchapterDeleteAction={bookListStore.deleteSubchapter}
+                  onSubchaptersReorderAction={bookListStore.reorderSubchapters}
                 />
 
                 <Box textAlign="center" mt={2} px={2}>
@@ -115,7 +99,7 @@ export const BookList = observer(
                     size="sm"
                     variant="ghost"
                     w="full"
-                    onClick={() => onCreateChapter(book.id)}
+                    onClick={() => bookListStore.createChapter(book.id, t as TranslationFunction)}
                   >
                     <Flex align="center">
                       <Plus size={14} style={{ marginRight: '8px' }} />

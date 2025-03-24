@@ -9,35 +9,24 @@ import {
 } from '@/components';
 import { GradientTitle, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
-import { useToast } from '@/hooks/useToast';
 import { loggingService } from '@/services';
-import {
-  useBookOperationsStore,
-  useBookStateStore,
-  useChapterOperationsStore,
-  useEditorStateStore,
-} from '@/stores';
+import { bookOperationsService } from '@/services/bookOperationsService';
+import { TranslationFunction } from '@/services/toastService';
+import { useBookStateStore, useChapterOperationsStore, useEditorStateStore } from '@/stores';
 import { countWords } from '@/utils/wordCountUtils';
-import { Box, BoxProps, Flex, Text } from '@chakra-ui/react';
+import { Box, Flex, Text } from '@chakra-ui/react';
 import { observer } from 'mobx-react';
-import { MouseEvent as ReactMouseEvent, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { BookHeader } from './BookHeader';
 import { DangerModeModal } from './DangerModeModal';
 import { EditorTabs } from './EditorTabs';
-import { usePomodoro } from './hooks/usePomodoro';
 import { PomodoroModal } from './PomodoroModal';
 
-interface EditorContentProps extends BoxProps {
-  onFullscreenChange?: (isFullscreen: boolean) => void;
-}
-
-export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorContentProps) => {
+export const EditorContent = observer(() => {
   const { t } = useLocalization();
-  const toast = useToast();
   const editorStateStore = useEditorStateStore();
   const bookStateStore = useBookStateStore();
-  const bookOperationsStore = useBookOperationsStore();
   const chapterOperationsStore = useChapterOperationsStore();
   const { colors } = useThemeValues();
 
@@ -49,7 +38,7 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   );
 
   // Use EditorStateStore for settings bar and fullscreen
-  const { isFullscreen, showSettingsBar, isDangerMode, isPomodoroActive } = editorStateStore;
+  const { isFullscreen, showSettingsBar } = editorStateStore;
 
   // For danger mode modal
   const [isDangerModeModalOpen, setIsDangerModeModalOpen] = useState(false);
@@ -59,9 +48,6 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
 
   // Get current word count for danger mode initialization
   const currentWordCount = currentChapter ? countWords(currentChapter.content || '') : 0;
-
-  // Hooks
-  const { formatTime, getCurrentPhaseInfo } = usePomodoro();
 
   // Set book metadata visibility to false when a chapter is selected
   useEffect(() => {
@@ -77,23 +63,6 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
     }
   }, [currentBook, openChapters, currentChapter]);
 
-  // Toggle fullscreen function
-  const toggleFullscreen = () => {
-    const newFullscreenState = !isFullscreen;
-    editorStateStore.setFullscreen(newFullscreenState);
-
-    // Log the fullscreen toggle action
-    loggingService.trackFeatureUsage(
-      'editor',
-      newFullscreenState ? 'fullscreen_enabled' : 'fullscreen_disabled'
-    );
-
-    // Notify parent component about fullscreen state change
-    if (onFullscreenChange) {
-      onFullscreenChange(newFullscreenState);
-    }
-  };
-
   // Track editor settings bar usage
   useEffect(() => {
     if (showSettingsBar) {
@@ -106,12 +75,6 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
     setIsBookMetadataVisible(true);
     // Clear the current chapter selection when showing book metadata
     bookStateStore.clearCurrentChapter();
-  };
-
-  // Handle clicking on a chapter tab
-  const handleTabChange = (chapterId: string) => {
-    setIsBookMetadataVisible(false);
-    bookStateStore.selectChapter(chapterId);
   };
 
   const handleChapterContentUpdate = (content: string) => {
@@ -135,195 +98,17 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
     chapterOperationsStore.updateChapterContent(currentChapter.id, content);
   };
 
-  const handleCloseTab = async (e: ReactMouseEvent, chapterId: string) => {
-    e.stopPropagation(); // Prevent tab selection when clicking the close button
-    await bookStateStore.closeChapter(chapterId);
-
-    // Show book metadata if all tabs are closed
-    if (openChapters.length <= 1) {
-      setIsBookMetadataVisible(true);
-    }
-  };
-
-  // Toggle danger mode modal
-  const toggleDangerModeModal = () => {
-    if (isDangerMode) {
-      // If already in danger mode, turn it off
-      editorStateStore.toggleDangerMode();
-    } else {
-      // Open modal to configure danger mode
-      setIsDangerModeModalOpen(true);
-    }
-  };
-
-  // Toggle pomodoro modal
-  const togglePomodoroModal = () => {
-    if (isPomodoroActive) {
-      // If already in pomodoro mode, turn it off
-      editorStateStore.togglePomodoro();
-    } else {
-      // Open modal to configure pomodoro
-      setIsPomodoroModalOpen(true);
-    }
-  };
-
-  // Create new chapter handler
   const handleCreateChapter = async () => {
-    await chapterOperationsStore.addChapter(
-      `${t('editor.newChapter')} ${currentBook?.chapters.length ? currentBook.chapters.length + 1 : 1}`
-    );
-    const toastData = t.raw('editor.toasts.chapterCreated') as { title: string; message: string };
-    toast.success(toastData.title, toastData.message);
-  };
-
-  // Safe wrapper functions for note operations
-  const handleAddNote = (note: { content: string }) => {
-    try {
-      if (!currentBook) return;
-
-      const noteObject = {
-        id: crypto.randomUUID(),
-        content: note.content,
-        createdAt: new Date(),
-      };
-
-      const updatedBook = {
-        ...currentBook,
-        notes: [...(currentBook.notes || []), noteObject],
-      };
-
-      bookStateStore.updateBookInState(updatedBook);
-      bookStateStore.currentBook = updatedBook;
-      bookOperationsStore.saveToStorage();
-    } catch (error) {
-      console.error('Error adding note:', error);
-    }
-  };
-
-  const handleUpdateNote = (id: string, content: string) => {
-    try {
-      if (!currentBook || !currentBook.notes) return;
-
-      const noteIndex = currentBook.notes.findIndex(note => note.id === id);
-      if (noteIndex === -1) return;
-
-      const updatedNotes = [...currentBook.notes];
-      updatedNotes[noteIndex] = {
-        ...updatedNotes[noteIndex],
-        content,
-      };
-
-      const updatedBook = {
-        ...currentBook,
-        notes: updatedNotes,
-      };
-
-      bookStateStore.updateBookInState(updatedBook);
-      bookStateStore.currentBook = updatedBook;
-      bookOperationsStore.saveToStorage();
-    } catch (error) {
-      console.error('Error updating note:', error);
-    }
-  };
-
-  const handleDeleteNote = (id: string) => {
-    try {
-      if (!currentBook || !currentBook.notes) return;
-
-      const updatedNotes = currentBook.notes.filter(note => note.id !== id);
-
-      const updatedBook = {
-        ...currentBook,
-        notes: updatedNotes,
-      };
-
-      bookStateStore.updateBookInState(updatedBook);
-      bookStateStore.currentBook = updatedBook;
-      bookOperationsStore.saveToStorage();
-    } catch (error) {
-      console.error('Error deleting note:', error);
-    }
-  };
-
-  // Safe wrapper functions for story element operations
-  const handleAddStoryElement = (element: { name: string; description: string; type: string }) => {
-    try {
-      if (!currentBook) return;
-
-      const storyElement = {
-        id: crypto.randomUUID(),
-        name: element.name,
-        description: element.description,
-        type: element.type as 'character' | 'place' | 'item',
-      };
-
-      const updatedBook = {
-        ...currentBook,
-        storyElements: [...(currentBook.storyElements || []), storyElement],
-      };
-
-      bookStateStore.updateBookInState(updatedBook);
-      bookStateStore.currentBook = updatedBook;
-      bookOperationsStore.saveToStorage();
-    } catch (error) {
-      console.error('Error adding story element:', error);
-    }
-  };
-
-  const handleUpdateStoryElement = (
-    id: string,
-    element: { name: string; description: string; type: string }
-  ) => {
-    try {
-      if (!currentBook || !currentBook.storyElements) return;
-
-      const elementIndex = currentBook.storyElements.findIndex(e => e.id === id);
-      if (elementIndex === -1) return;
-
-      const updatedElements = [...currentBook.storyElements];
-      updatedElements[elementIndex] = {
-        ...updatedElements[elementIndex],
-        name: element.name,
-        description: element.description,
-        type: element.type as 'character' | 'place' | 'item',
-      };
-
-      const updatedBook = {
-        ...currentBook,
-        storyElements: updatedElements,
-      };
-
-      bookStateStore.updateBookInState(updatedBook);
-      bookStateStore.currentBook = updatedBook;
-      bookOperationsStore.saveToStorage();
-    } catch (error) {
-      console.error('Error updating story element:', error);
-    }
-  };
-
-  const handleDeleteStoryElement = (id: string) => {
-    try {
-      if (!currentBook || !currentBook.storyElements) return;
-
-      const updatedElements = currentBook.storyElements.filter(element => element.id !== id);
-
-      const updatedBook = {
-        ...currentBook,
-        storyElements: updatedElements,
-      };
-
-      bookStateStore.updateBookInState(updatedBook);
-      bookStateStore.currentBook = updatedBook;
-      bookOperationsStore.saveToStorage();
-    } catch (error) {
-      console.error('Error deleting story element:', error);
-    }
+    if (!currentBook) return;
+    const chapterTitle = `${t('editor.newChapter')} ${currentBook.chapters.length ? currentBook.chapters.length + 1 : 1}`;
+    await bookOperationsService.addChapterWithToast(chapterTitle, t as TranslationFunction);
+    editorStateStore.closeSidebarOnMobile();
   };
 
   // Render empty state when no book is selected
   if (!currentBook) {
     return (
-      <EmptyStateContainer {...props}>
+      <EmptyStateContainer>
         <Box textAlign="center">
           <Box position="relative" mb={8} width="100%">
             <GradientTitle>{t('editor.noBookSelected')}</GradientTitle>
@@ -337,21 +122,10 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   }
 
   return (
-    <Box position="relative" width="100%" height="100%" {...props}>
+    <Box position="relative" width="100%" height="100%">
       <Flex direction="column" overflow="hidden" h="100%">
         {/* Book Header */}
-        <BookHeader
-          bookTitle={currentBook.title}
-          book={currentBook}
-          isDangerMode={isDangerMode}
-          onToggleDangerMode={toggleDangerModeModal}
-          onTogglePomodoro={togglePomodoroModal}
-          isPomodoroActive={isPomodoroActive}
-          pomodoroTimeRemaining={editorStateStore.pomodoroTimeRemaining}
-          pomodoroPhase={editorStateStore.pomodoroPhase}
-          formatTime={formatTime}
-          getCurrentPhaseInfo={getCurrentPhaseInfo}
-        />
+        <BookHeader bookTitle={currentBook.title} book={currentBook} />
 
         {openChapters.length > 0 || isBookMetadataVisible ? (
           <Flex direction="column" h="100%" w="100%">
@@ -359,46 +133,14 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
             <EditorTabs
               openChapters={openChapters}
               currentChapter={currentChapter || null}
-              onTabChange={handleTabChange}
-              onCloseTab={handleCloseTab}
-              onChapterTitleUpdate={title =>
-                currentChapter &&
-                chapterOperationsStore.updateChapterTitle(currentChapter.id, title)
-              }
               onShowBookMetadata={handleShowBookMetadata}
               isBookMetadataVisible={isBookMetadataVisible}
-              isFullscreen={isFullscreen}
-              onFullscreenToggle={toggleFullscreen}
             />
 
             {/* Editor Main Content */}
             <Box flex="1" position="relative" overflowY="auto" id="editor-scroll-container">
               {/* Show Book Metadata if selected */}
-              {isBookMetadataVisible && (
-                <BookMetadata
-                  book={currentBook}
-                  title={currentBook.title}
-                  author={currentBook.author || ''}
-                  description={currentBook.description || ''}
-                  targetWordCount={currentBook.targetWordCount?.toString() || ''}
-                  notes={currentBook.notes || []}
-                  storyElements={currentBook.storyElements || []}
-                  onTitleChangeAction={title => bookOperationsStore.updateBookTitle(title)}
-                  onAuthorChangeAction={author => bookOperationsStore.updateBookAuthor(author)}
-                  onDescriptionChangeAction={description =>
-                    bookOperationsStore.updateBookDescription(description)
-                  }
-                  onTargetWordCountChangeAction={wordCount =>
-                    bookOperationsStore.updateBookTargetWordCount(wordCount)
-                  }
-                  onAddNoteAction={handleAddNote}
-                  onUpdateNoteAction={handleUpdateNote}
-                  onDeleteNoteAction={handleDeleteNote}
-                  onAddStoryElementAction={handleAddStoryElement}
-                  onUpdateStoryElementAction={handleUpdateStoryElement}
-                  onDeleteStoryElementAction={handleDeleteStoryElement}
-                />
-              )}
+              {isBookMetadataVisible && <BookMetadata />}
 
               {/* Show Chapter Editor if a chapter is selected */}
               {currentChapter && !isBookMetadataVisible && (

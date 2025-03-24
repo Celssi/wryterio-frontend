@@ -4,21 +4,21 @@ import { Button, Input, Textarea, useThemeValues } from '@/components/ui';
 import { DialogActionButton, DialogHeader, DialogWrapper } from '@/components/ui/dialog';
 import { ConfirmationDialog } from '@/components/ui/feedback';
 import { useLocalization } from '@/hooks';
+import { useBookMetadataStore, useBookStateStore } from '@/stores';
 import {
   Badge,
   Box,
-  BoxProps,
   createListCollection,
   Field,
   Flex,
   IconButton,
   Portal,
   Select,
-  Separator,
   Text,
   VStack,
 } from '@chakra-ui/react';
 import { Edit2, Plus, Trash2 } from 'lucide-react';
+import { observer } from 'mobx-react';
 import { RefObject, useEffect, useRef, useState } from 'react';
 
 interface StoryElement {
@@ -28,21 +28,12 @@ interface StoryElement {
   type: 'character' | 'place' | 'item';
 }
 
-interface BookMetadataStoryElementsTabProps extends BoxProps {
-  storyElements: StoryElement[];
-  onAddStoryElementAction: (element: Omit<StoryElement, 'id'>) => void;
-  onUpdateStoryElementAction: (id: string, element: Omit<StoryElement, 'id'>) => void;
-  onDeleteStoryElementAction: (id: string) => void;
-}
-
-export const BookMetadataStoryElementsTab = ({
-  storyElements,
-  onAddStoryElementAction,
-  onUpdateStoryElementAction,
-  onDeleteStoryElementAction,
-}: BookMetadataStoryElementsTabProps) => {
+export const BookMetadataStoryElementsTab = observer(() => {
   const { t } = useLocalization();
   const { colors, elementStyles } = useThemeValues();
+  const { currentBook } = useBookStateStore();
+  const { addStoryElement, updateStoryElement, deleteStoryElement } = useBookMetadataStore();
+
   const [selectedElement, setSelectedElement] = useState<StoryElement | null>(null);
   const [elementToDelete, setElementToDelete] = useState<StoryElement | null>(null);
   const [newElement, setNewElement] = useState<Omit<StoryElement, 'id'>>({
@@ -57,6 +48,10 @@ export const BookMetadataStoryElementsTab = ({
     type: 'character',
   });
   const cancelRef = useRef<HTMLButtonElement>(null) as RefObject<HTMLButtonElement>;
+
+  if (!currentBook) return null;
+
+  const storyElements = currentBook.storyElements || [];
 
   // Create collection for element types
   const elementTypes = createListCollection({
@@ -78,8 +73,8 @@ export const BookMetadataStoryElementsTab = ({
   });
 
   const handleAddStoryElement = () => {
-    if (newElement.name.trim() && onAddStoryElementAction) {
-      onAddStoryElementAction(newElement);
+    if (newElement.name.trim()) {
+      addStoryElement(newElement);
       setNewElement({ name: '', description: '', type: 'character' });
     }
   };
@@ -96,19 +91,32 @@ export const BookMetadataStoryElementsTab = ({
   }, [selectedElement]);
 
   const handleUpdateElement = () => {
-    if (editElement.name.trim() && onUpdateStoryElementAction && selectedElement) {
-      onUpdateStoryElementAction(selectedElement.id, editElement);
+    if (editElement.name.trim() && selectedElement) {
+      updateStoryElement(selectedElement.id, editElement);
       setSelectedElement(null);
     }
   };
 
+  // Filter elements based on selected type
+  const filteredElements =
+    filterType === 'all'
+      ? storyElements
+      : storyElements.filter(element => element.type === filterType);
+
   return (
     <VStack gap={4} p={4} w="full" alignItems="start">
-      <Box w="full" maxW="800px">
-        <Field.Root mb={4}>
+      <VStack
+        w="full"
+        maxW="800px"
+        alignItems="start"
+        gap={4}
+        borderBottom={`1px solid ${colors.borderColor}`}
+        pb={8}
+      >
+        <Field.Root mb={2}>
           <Field.Label>{t('editor.storyElements.addNew')}</Field.Label>
         </Field.Root>
-        <Flex gap={4} mb={4}>
+        <Flex gap={4} w="full">
           <Box minWidth="200px">
             <Field.Root>
               <Field.Label>{t('editor.storyElements.type')}</Field.Label>
@@ -194,13 +202,10 @@ export const BookMetadataStoryElementsTab = ({
             </Text>
           </Flex>
         </Button>
-      </Box>
+      </VStack>
 
-      <Separator />
-
-      {storyElements.length === 0 ? (
+      {filteredElements.length === 0 ? (
         <Box
-          py={6}
           color={colors.mutedTextColor}
           bg={colors.contentBgColor}
           borderRadius="md"
@@ -213,7 +218,7 @@ export const BookMetadataStoryElementsTab = ({
         </Box>
       ) : (
         <>
-          <Flex mb={4} gap={4} alignItems="center">
+          <Flex my={4} gap={4} alignItems="center">
             <Text fontWeight="medium">{t('editor.storyElements.filterBy')}:</Text>
             <Select.Root
               collection={filterTypes}
@@ -259,10 +264,9 @@ export const BookMetadataStoryElementsTab = ({
               </Portal>
             </Select.Root>
           </Flex>
-          {storyElements
-            .filter(element => filterType === 'all' || element.type === filterType)
-            .sort((a, b) => a.name.localeCompare(b.name))
-            .map(element => (
+
+          <VStack gap={4} w="full">
+            {filteredElements.map(element => (
               <Box
                 key={element.id}
                 p={4}
@@ -270,7 +274,6 @@ export const BookMetadataStoryElementsTab = ({
                 borderColor={colors.borderColor}
                 borderRadius="md"
                 bg={colors.textareaHoverBg}
-                mb={3}
                 boxShadow={elementStyles.boxShadowSm}
                 _hover={{
                   borderColor: colors.accentColor,
@@ -279,10 +282,10 @@ export const BookMetadataStoryElementsTab = ({
                 transition="all 0.2s"
                 w="full"
               >
-                <Flex w="full">
-                  <Box w="full">
-                    <Flex gap={2} mb={2}>
-                      <Text fontWeight="bold" color={colors.headingColor}>
+                <Flex justify="space-between" align="start" gap={4}>
+                  <Box flex="1">
+                    <Flex align="center" gap={2} mb={2}>
+                      <Text fontWeight="medium" color={colors.textColor}>
                         {element.name}
                       </Text>
                       <Badge
@@ -345,32 +348,27 @@ export const BookMetadataStoryElementsTab = ({
                 </Flex>
               </Box>
             ))}
+          </VStack>
         </>
       )}
 
-      {/* Edit Story Element Dialog */}
+      {/* Edit Element Dialog */}
       {selectedElement && (
         <DialogWrapper
           isOpen={!!selectedElement}
           onClose={() => setSelectedElement(null)}
-          size="lg"
           maxW="600px"
+          size="lg"
         >
           <DialogHeader
             title={t('editor.storyElements.editElement')}
             onClose={() => setSelectedElement(null)}
             icon={Edit2}
-            iconBg={
-              selectedElement.type === 'character'
-                ? 'blue.500'
-                : selectedElement.type === 'place'
-                  ? 'green.500'
-                  : 'purple.500'
-            }
+            iconBg="blue.500"
           />
           <Box p={4}>
             <Field.Root mb={4}>
-              <Field.Label htmlFor="editElementType">{t('editor.storyElements.type')}</Field.Label>
+              <Field.Label>{t('editor.storyElements.type')}</Field.Label>
               <Select.Root
                 collection={elementTypes}
                 size="md"
@@ -389,16 +387,9 @@ export const BookMetadataStoryElementsTab = ({
                   borderColor={colors.inputBorderColor}
                   boxShadow={colors.inputBoxShadow}
                   _hover={{ bg: colors.textareaHoverBg }}
-                  _focus={{
-                    boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
-                    bg: colors.textareaHoverBg,
-                    borderColor: colors.inputFocusBorderColor,
-                    outline: 'none',
-                  }}
                   borderRadius="md"
                   fontSize="md"
                   fontWeight="medium"
-                  bg={colors.inputBg}
                 >
                   <Select.Trigger>
                     <Select.ValueText
@@ -418,7 +409,7 @@ export const BookMetadataStoryElementsTab = ({
                 </Select.Control>
                 <Portal>
                   <Select.Positioner style={{ zIndex: 2000 }}>
-                    <Select.Content w="300px">
+                    <Select.Content w="200px">
                       {elementTypes.items.map(type => (
                         <Select.Item item={type} key={type.value} p="2">
                           {t(`editor.storyElements.${type.value}`) || type.label}
@@ -431,26 +422,25 @@ export const BookMetadataStoryElementsTab = ({
               </Select.Root>
             </Field.Root>
 
-            <Input
-              label={t('editor.storyElements.name')}
-              id="editElementName"
-              value={editElement.name}
-              onChange={e => setEditElement({ ...editElement, name: e.target.value })}
-              placeholder={t('editor.storyElements.namePlaceholder')}
-            />
+            <Field.Root mb={4}>
+              <Field.Label>{t('editor.storyElements.name')}</Field.Label>
+              <Input
+                value={editElement.name}
+                onChange={e => setEditElement({ ...editElement, name: e.target.value })}
+                placeholder={t('editor.storyElements.namePlaceholder')}
+              />
+            </Field.Root>
 
             <Field.Root mb={4}>
-              <Field.Label htmlFor="editElementDescription">
-                {t('editor.storyElements.description')}
-              </Field.Label>
+              <Field.Label>{t('editor.storyElements.description')}</Field.Label>
               <Textarea
-                id="editElementDescription"
                 value={editElement.description}
                 onChange={e => setEditElement({ ...editElement, description: e.target.value })}
                 placeholder={t('editor.storyElements.descriptionPlaceholder')}
                 minHeight="150px"
               />
             </Field.Root>
+
             <Flex justify="flex-end" gap={2}>
               <DialogActionButton variant="secondary" onClick={() => setSelectedElement(null)}>
                 {t('editor.dialogs.cancel')}
@@ -467,13 +457,13 @@ export const BookMetadataStoryElementsTab = ({
         </DialogWrapper>
       )}
 
-      {/* Delete Story Element Confirmation Dialog */}
+      {/* Delete Element Confirmation Dialog */}
       <ConfirmationDialog
         isOpen={!!elementToDelete}
         onClose={() => setElementToDelete(null)}
         onConfirm={() => {
-          if (onDeleteStoryElementAction && elementToDelete) {
-            onDeleteStoryElementAction(elementToDelete.id);
+          if (elementToDelete) {
+            deleteStoryElement(elementToDelete.id);
           }
           setElementToDelete(null);
         }}
@@ -486,4 +476,4 @@ export const BookMetadataStoryElementsTab = ({
       />
     </VStack>
   );
-};
+});

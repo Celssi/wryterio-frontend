@@ -5,7 +5,7 @@ import { IconButton } from '@/components/editor/ui';
 import { useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { Chapter } from '@/models';
-import { useEditorStateStore } from '@/stores';
+import { useBookStateStore, useEditorStateStore } from '@/stores';
 import { countWords, getStatusHexColor } from '@/utils';
 import { Box, Flex, Tabs, Text } from '@chakra-ui/react';
 import { Book, FileText, Maximize2, Minimize2, Settings, X } from 'lucide-react';
@@ -15,13 +15,6 @@ import { MouseEvent as ReactMouseEvent, useEffect } from 'react';
 interface EditorTabsProps {
   openChapters: Chapter[];
   currentChapter: Chapter | null;
-  onTabChange: (chapterId: string) => void;
-  onCloseTab: (e: ReactMouseEvent, chapterId: string) => void;
-  onChapterTitleUpdate?: (title: string) => void;
-  showSettingsBar?: boolean;
-  setShowSettingsBar?: (show: boolean) => void;
-  isFullscreen?: boolean;
-  onFullscreenToggle?: () => void;
   onShowBookMetadata?: () => void;
   isBookMetadataVisible?: boolean;
 }
@@ -30,14 +23,11 @@ export const EditorTabs = observer(
   ({
     openChapters,
     currentChapter,
-    onTabChange,
-    onCloseTab,
-    isFullscreen = false,
-    onFullscreenToggle,
     onShowBookMetadata,
     isBookMetadataVisible = false,
   }: EditorTabsProps) => {
     const editorStateStore = useEditorStateStore();
+    const bookStateStore = useBookStateStore();
 
     const { isDark } = useColorModeHelpers();
     const { colors } = useThemeValues();
@@ -46,14 +36,14 @@ export const EditorTabs = observer(
     // Add ESC key handler for fullscreen
     useEffect(() => {
       const handleEscKey = (event: KeyboardEvent) => {
-        if (event.key === 'Escape' && isFullscreen && onFullscreenToggle) {
-          onFullscreenToggle();
+        if (event.key === 'Escape' && editorStateStore.isFullscreen) {
+          editorStateStore.setFullscreen(false);
         }
       };
 
       window.addEventListener('keydown', handleEscKey);
       return () => window.removeEventListener('keydown', handleEscKey);
-    }, [isFullscreen, onFullscreenToggle]);
+    }, [editorStateStore.isFullscreen, editorStateStore]);
 
     const getChapterIconColor = (chapter: Chapter): string => {
       const isActive = currentChapter?.id === chapter.id;
@@ -78,8 +68,14 @@ export const EditorTabs = observer(
       if (value === 'book-metadata' && onShowBookMetadata) {
         onShowBookMetadata();
       } else {
-        onTabChange(value);
+        bookStateStore.selectChapter(value);
       }
+    };
+
+    // Handle close tab
+    const handleCloseTab = async (e: ReactMouseEvent, chapterId: string) => {
+      e.stopPropagation(); // Prevent tab selection when clicking the close button
+      await bookStateStore.closeChapter(chapterId);
     };
 
     return (
@@ -223,7 +219,7 @@ export const EditorTabs = observer(
                       {/* Close button */}
                       <Box
                         as="span"
-                        onClick={(e: ReactMouseEvent) => onCloseTab(e, chapter.id)}
+                        onClick={(e: ReactMouseEvent) => handleCloseTab(e, chapter.id)}
                         ml={{ base: 2, sm: 3 }}
                         p={1}
                         opacity={0.6}
@@ -263,35 +259,37 @@ export const EditorTabs = observer(
                   />
 
                   {/* Fullscreen toggle */}
-                  {onFullscreenToggle && (
-                    <IconButton
-                      icon={isFullscreen ? Minimize2 : Maximize2}
-                      onClick={onFullscreenToggle}
-                      size={isFullscreen ? 'lg' : 'sm'}
-                      position={isFullscreen ? 'absolute' : undefined}
-                      top={isFullscreen ? '-10' : undefined}
-                      right={isFullscreen ? { base: 'initial', md: 'calc(10vw)' } : undefined}
-                      zIndex={isFullscreen ? 9999 : 1}
-                      css={{
-                        transition: 'all 0.2s ease',
-                        borderRadius: '8px',
-                        '& svg': {
-                          width: isFullscreen ? '32px' : '16px',
-                          height: isFullscreen ? '32px' : '16px',
-                        },
-                        '&:hover': {
-                          transform: 'scale(1.1)',
-                          bg: colors.tabHoverBg,
-                          boxShadow: isDark
-                            ? '0 0 12px rgba(255, 255, 255, 0.1)'
-                            : '0 0 12px rgba(0, 0, 0, 0.1)',
-                        },
-                        '&:active': {
-                          transform: 'scale(0.95)',
-                        },
-                      }}
-                    />
-                  )}
+                  <IconButton
+                    icon={editorStateStore.isFullscreen ? Minimize2 : Maximize2}
+                    onClick={() => editorStateStore.setFullscreen(!editorStateStore.isFullscreen)}
+                    size={editorStateStore.isFullscreen ? 'lg' : 'sm'}
+                    position={editorStateStore.isFullscreen ? 'absolute' : undefined}
+                    top={editorStateStore.isFullscreen ? '-10' : undefined}
+                    right={
+                      editorStateStore.isFullscreen
+                        ? { base: 'initial', md: 'calc(10vw)' }
+                        : undefined
+                    }
+                    zIndex={editorStateStore.isFullscreen ? 9999 : 1}
+                    css={{
+                      transition: 'all 0.2s ease',
+                      borderRadius: '8px',
+                      '& svg': {
+                        width: editorStateStore.isFullscreen ? '32px' : '16px',
+                        height: editorStateStore.isFullscreen ? '32px' : '16px',
+                      },
+                      '&:hover': {
+                        transform: 'scale(1.1)',
+                        bg: colors.tabHoverBg,
+                        boxShadow: isDark
+                          ? '0 0 12px rgba(255, 255, 255, 0.1)'
+                          : '0 0 12px rgba(0, 0, 0, 0.1)',
+                      },
+                      '&:active': {
+                        transform: 'scale(0.95)',
+                      },
+                    }}
+                  />
                 </>
               )}
             </Flex>

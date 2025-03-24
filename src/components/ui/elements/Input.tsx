@@ -1,5 +1,11 @@
 import { useThemeValues } from '@/components/ui/providers';
-import { Box, Input as ChakraInput, InputProps as ChakraInputProps, Text } from '@chakra-ui/react';
+import {
+  Box,
+  Input as ChakraInput,
+  InputProps as ChakraInputProps,
+  Field,
+  Text,
+} from '@chakra-ui/react';
 import { FC, forwardRef } from 'react';
 
 export interface InputProps extends ChakraInputProps {
@@ -18,16 +24,16 @@ const Input: FC<InputProps> = forwardRef<HTMLInputElement, InputProps>(
     const { colors } = useThemeValues();
 
     return (
-      <Box width={isFullWidth ? 'full' : 'auto'} mb={3}>
+      <Field.Root width={isFullWidth ? 'full' : 'auto'}>
         {label && (
-          <Text fontSize="sm" fontWeight="medium" mb={2} display="block">
+          <Field.Label fontSize="sm" fontWeight="medium" display="block">
             {label}
             {isRequired && (
-              <Box as="span" color="red.500" ml={1}>
+              <Box as="span" color={colors.dangerBorderColor} ml={1}>
                 *
               </Box>
             )}
-          </Text>
+          </Field.Label>
         )}
         <ChakraInput
           ref={ref}
@@ -36,13 +42,13 @@ const Input: FC<InputProps> = forwardRef<HTMLInputElement, InputProps>(
           bg={colors.inputBg}
           border="1px"
           p="2"
-          borderColor={error ? 'red.500' : colors.inputBorderColor}
+          borderColor={error ? colors.dangerBorderColor : colors.inputBorderColor}
           boxShadow={colors.inputBoxShadow}
           _hover={{ bg: colors.textareaHoverBg }}
           _focus={{
-            boxShadow: `0 0 0 2px ${error ? 'red.500' : colors.inputOutlineColor}`,
+            boxShadow: `0 0 0 2px ${error ? colors.dangerBorderColor : colors.inputOutlineColor}`,
             bg: colors.textareaHoverBg,
-            borderColor: error ? 'red.500' : colors.inputFocusBorderColor,
+            borderColor: error ? colors.dangerBorderColor : colors.inputFocusBorderColor,
             outline: 'none',
           }}
           _placeholder={{
@@ -55,16 +61,16 @@ const Input: FC<InputProps> = forwardRef<HTMLInputElement, InputProps>(
           {...props}
         />
         {helperText && !error && (
-          <Text fontSize="xs" mt={1} color="gray.500">
+          <Text fontSize="xs" mt={1} color={colors.mutedTextColor}>
             {helperText}
           </Text>
         )}
         {error && (
-          <Text fontSize="xs" mt={1} color="red.500">
+          <Text fontSize="xs" mt={1} color={colors.dangerBorderColor}>
             {error}
           </Text>
         )}
-      </Box>
+      </Field.Root>
     );
   }
 );
