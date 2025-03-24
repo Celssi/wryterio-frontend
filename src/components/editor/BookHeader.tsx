@@ -75,8 +75,10 @@ export const BookHeader = observer(({ bookTitle, book, ...props }: BookHeaderPro
         direction={{ base: 'column', md: 'row' }}
       >
         <Flex w="full" align="center" gap="2">
-          <BookOpen size={18} color={colors.iconColor} />
-          <Heading fontSize="lg" fontWeight="bold">
+          <Box display={{ base: 'none', md: 'visible' }}>
+            <BookOpen size={18} color={colors.iconColor} />
+          </Box>
+          <Heading fontSize="lg" fontWeight="bold" ml={{ base: 12, md: 0 }} pr={{ base: 4, md: 0 }}>
             {bookTitle}
           </Heading>
         </Flex>

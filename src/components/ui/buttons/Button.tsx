@@ -1,6 +1,5 @@
 import { useColorMode, useThemeValues } from '@/components/ui';
 import { ThemeAnimations, ThemeColors, ThemeElementStyles } from '@/models';
-import { getThemeValue } from '@/utils';
 import { Button as ChakraButton, ButtonProps as ChakraButtonProps } from '@chakra-ui/react';
 import { ReactNode } from 'react';
 
@@ -30,55 +29,39 @@ const getVariantStyles = (variant: ButtonVariant, themeProps: ThemeStyleProps) =
     primary: {
       borderWidth: '2px',
       borderColor: colors.primaryButtonBorder,
-      bg: getThemeValue(colors.primaryButtonBg, 'rgba(40, 180, 170, 0.95)', isDark),
-      color: getThemeValue(colors.headingColor, 'white', isDark),
+      bg: colors.primaryButtonBg,
+      color: colors.primaryButtonColor,
       _hover: {
         transform: animations.buttonHover.transform,
-        boxShadow: getThemeValue(
-          elementStyles.buttonShadow,
-          '0 5px 15px rgba(0, 180, 160, 0.3)',
-          isDark
-        ),
-        bg: getThemeValue(colors.primaryButtonHoverBg, 'rgba(30, 190, 180, 1)', isDark),
+        boxShadow: elementStyles.buttonShadow,
+        bg: colors.primaryButtonHoverBg,
         borderColor: colors.primaryButtonHoverBorder,
       },
-      boxShadow: getThemeValue(
-        elementStyles.boxShadowLg,
-        '0 4px 12px rgba(0, 180, 160, 0.2)',
-        isDark
-      ),
+      boxShadow: elementStyles.boxShadowLg,
     },
     secondary: {
       borderWidth: '2px',
-      borderColor: getThemeValue(colors.secondaryAccent, 'rgba(100, 180, 230, 0.8)', isDark),
-      color: getThemeValue(colors.secondaryAccent, 'rgba(50, 120, 180, 0.9)', isDark),
+      borderColor: colors.secondaryAccent,
+      color: colors.secondaryAccent,
       _hover: {
         transform: animations.buttonHover.transform,
-        boxShadow: getThemeValue(
-          elementStyles.buttonShadow,
-          '0 5px 15px rgba(100, 180, 230, 0.2)',
-          isDark
-        ),
-        borderColor: getThemeValue(colors.secondaryAccentHover, 'rgba(80, 160, 220, 0.9)', isDark),
-        color: getThemeValue(colors.secondaryAccentHover, 'rgba(40, 110, 170, 1)', isDark),
+        boxShadow: elementStyles.buttonShadow,
+        borderColor: colors.secondaryAccentHover,
+        color: colors.secondaryAccentHover,
       },
-      boxShadow: getThemeValue(
-        elementStyles.boxShadowMd,
-        '0 4px 12px rgba(100, 180, 230, 0.15)',
-        isDark
-      ),
+      boxShadow: elementStyles.boxShadowMd,
       backdropFilter: 'blur(5px)',
-      bg: getThemeValue('transparent', 'rgba(255, 255, 255, 0.3)', isDark),
+      bg: isDark ? 'rgba(255, 255, 255, 0.3)' : 'transparent',
     },
     outline: {
       borderColor: colors.borderColor,
       _hover: {
-        bg: getThemeValue('rgba(255, 255, 255, 0.05)', 'rgba(0, 0, 0, 0.02)', isDark),
+        bg: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.02)',
       },
     },
     ghost: {
       _hover: {
-        bg: getThemeValue('rgba(255, 255, 255, 0.05)', 'rgba(0, 0, 0, 0.02)', isDark),
+        bg: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.02)',
       },
     },
     danger: {
@@ -88,15 +71,11 @@ const getVariantStyles = (variant: ButtonVariant, themeProps: ThemeStyleProps) =
       color: 'white',
       _hover: {
         transform: animations.buttonHover.transform,
-        boxShadow: getThemeValue(
-          elementStyles.buttonShadow,
-          '0 5px 15px rgba(220, 38, 38, 0.3)',
-          isDark
-        ),
+        boxShadow: elementStyles.buttonShadow,
         bg: colors.dangerButtonHoverBg,
         borderColor: colors.dangerBorderColor,
       },
-      boxShadow: getThemeValue(elementStyles.boxShadowLg, colors.dangerButtonShadow, isDark),
+      boxShadow: elementStyles.boxShadowLg,
     },
   };
 
