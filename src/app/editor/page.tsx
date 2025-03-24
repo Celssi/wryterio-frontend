@@ -123,7 +123,7 @@ const EditorPage = observer(() => {
 
       {/* Editor content area */}
       <Box flex={1} position="relative" overflow="hidden">
-        <EditorContent flex={1} height="100%" />
+        <EditorContent />
       </Box>
 
       {/* Confirmation Dialogs */}
