@@ -16,7 +16,6 @@ interface BookHeaderProps extends BoxProps {
   isDangerMode: boolean;
   isPomodoroActive?: boolean;
   book: Book;
-  onBookTitleChange: (title: string) => Promise<void>;
   onToggleDangerMode: () => void;
   onTogglePomodoro?: () => void;
   pomodoroTimeRemaining?: number;
@@ -31,7 +30,6 @@ export const BookHeader = observer(
     isDangerMode,
     isPomodoroActive = false,
     book,
-    onBookTitleChange,
     onToggleDangerMode,
     onTogglePomodoro,
     pomodoroTimeRemaining,
@@ -84,7 +82,7 @@ export const BookHeader = observer(
           justifyContent="space-between"
           borderColor={colors.borderColor}
           bg={colors.headerBg}
-          flexDirection={{ base: 'column', md: 'row' }}
+          direction={{ base: 'column', md: 'row' }}
         >
           <Flex w="full" align="center" gap="2">
             <BookOpen size={18} color={colors.iconColor} />

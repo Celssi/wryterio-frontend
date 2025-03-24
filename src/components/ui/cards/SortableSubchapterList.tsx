@@ -8,17 +8,17 @@ import React from 'react';
 interface SortableSubchapterListProps {
   subchapters: Chapter[];
   currentChapterId: string | null;
-  onSubchapterSelect: (id: string) => Promise<void>;
-  onSubchapterDelete?: (id: string) => Promise<void>;
-  onSubchaptersReorder: (reorderedSubchapterIds: string[]) => Promise<void>;
+  onSubchapterSelectAction: (id: string) => Promise<void>;
+  onSubchapterDeleteAction?: (id: string) => Promise<void>;
+  onSubchaptersReorderAction: (reorderedSubchapterIds: string[]) => Promise<void>;
 }
 
 export const SortableSubchapterList: React.FC<SortableSubchapterListProps> = ({
   subchapters,
   currentChapterId,
-  onSubchapterSelect,
-  onSubchapterDelete,
-  onSubchaptersReorder,
+  onSubchapterSelectAction,
+  onSubchapterDeleteAction,
+  onSubchaptersReorderAction,
 }) => {
   // Render function for individual subchapter items
   const renderSubchapterItem = (subchapter: Chapter) => (
@@ -29,8 +29,8 @@ export const SortableSubchapterList: React.FC<SortableSubchapterListProps> = ({
       content={subchapter.content}
       targetWordCount={subchapter.targetWordCount}
       isActive={currentChapterId === subchapter.id}
-      onSelect={onSubchapterSelect}
-      onDelete={onSubchapterDelete}
+      onSelectAction={onSubchapterSelectAction}
+      onDeleteAction={onSubchapterDeleteAction}
     />
   );
 
@@ -38,8 +38,8 @@ export const SortableSubchapterList: React.FC<SortableSubchapterListProps> = ({
   return (
     <SortableListBase
       items={subchapters}
-      onReorder={onSubchaptersReorder}
-      renderItem={renderSubchapterItem}
+      onReorderAction={onSubchaptersReorderAction}
+      renderItemAction={renderSubchapterItem}
       listStyles={{
         padding: { base: 4, md: 6 },
         margin: { base: 1, md: 2 },

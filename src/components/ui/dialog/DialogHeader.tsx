@@ -27,7 +27,6 @@ export const DialogHeader = ({
   iconBg,
   onClose,
   cancelRef,
-  closeButtonLabel = 'Close',
 }: DialogHeaderProps) => {
   const { colors } = useThemeValues();
 

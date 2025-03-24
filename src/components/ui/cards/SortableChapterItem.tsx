@@ -17,12 +17,12 @@ export interface SortableChapterItemProps {
   targetWordCount?: string | number;
   subchapters?: Chapter[];
   currentChapterId: string | null;
-  onSelect: (id: string) => Promise<void>;
-  onDelete?: (id: string) => void;
-  onCreateSubchapter?: (parentId: string) => Promise<void>;
-  onSubchapterSelect?: (id: string) => Promise<void>;
-  onSubchapterDelete?: (id: string) => Promise<void>;
-  onSubchaptersReorder?: (parentId: string, reorderedIds: string[]) => Promise<void>;
+  onSelectAction: (id: string) => Promise<void>;
+  onDeleteAction?: (id: string) => void;
+  onCreateSubchapterAction?: (parentId: string) => Promise<void>;
+  onSubchapterSelectAction?: (id: string) => Promise<void>;
+  onSubchapterDeleteAction?: (id: string) => Promise<void>;
+  onSubchaptersReorderAction?: (parentId: string, reorderedIds: string[]) => Promise<void>;
 }
 
 export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
@@ -33,12 +33,12 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
   targetWordCount,
   subchapters = [],
   currentChapterId,
-  onSelect,
-  onDelete,
-  onCreateSubchapter,
-  onSubchapterSelect,
-  onSubchapterDelete,
-  onSubchaptersReorder,
+  onSelectAction,
+  onDeleteAction,
+  onCreateSubchapterAction,
+  onSubchapterSelectAction,
+  onSubchapterDeleteAction,
+  onSubchaptersReorderAction,
 }) => {
   const { colorMode } = useColorMode();
   const { t } = useLocalization();
@@ -61,8 +61,8 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
 
   const handleCreateSubchapter = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (onCreateSubchapter) {
-      await onCreateSubchapter(id);
+    if (onCreateSubchapterAction) {
+      await onCreateSubchapterAction(id);
       setIsExpanded(true);
     }
   };
@@ -74,8 +74,8 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
         size="xs"
         borderRadius="md"
         onClick={toggleExpand}
-        disabled={!hasSubchapters && !onCreateSubchapter}
-        opacity={hasSubchapters || onCreateSubchapter ? 0.7 : 0.3}
+        disabled={!hasSubchapters && !onCreateSubchapterAction}
+        opacity={hasSubchapters || onCreateSubchapterAction ? 0.7 : 0.3}
         _hover={{
           opacity: 0.9,
           bg: colorMode === 'dark' ? 'whiteAlpha.200' : 'blackAlpha.100',
@@ -90,9 +90,9 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
     </Box>
   );
 
-  const safeOnDelete = onDelete
+  const safeOnDelete = onDeleteAction
     ? async (id: string) => {
-        if (onDelete) onDelete(id);
+        if (onDeleteAction) onDeleteAction(id);
         return Promise.resolve();
       }
     : undefined;
@@ -106,23 +106,23 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
         content={content}
         targetWordCount={targetWordCount}
         subchapters={subchapters}
-        onSelect={onSelect}
-        onDelete={safeOnDelete}
+        onSelectAction={onSelectAction}
+        onDeleteAction={safeOnDelete}
         rightActions={rightActions}
         isSubchapter={false}
       />
 
-      {isExpanded && hasSubchapters && onSubchapterSelect && onSubchaptersReorder && (
+      {isExpanded && hasSubchapters && onSubchapterSelectAction && onSubchaptersReorderAction && (
         <SortableSubchapterList
           subchapters={subchapters}
           currentChapterId={currentChapterId}
-          onSubchapterSelect={onSubchapterSelect}
-          onSubchapterDelete={onSubchapterDelete}
-          onSubchaptersReorder={reorderedIds => onSubchaptersReorder(id, reorderedIds)}
+          onSubchapterSelectAction={onSubchapterSelectAction}
+          onSubchapterDeleteAction={onSubchapterDeleteAction}
+          onSubchaptersReorderAction={reorderedIds => onSubchaptersReorderAction(id, reorderedIds)}
         />
       )}
 
-      {isExpanded && onCreateSubchapter && (
+      {isExpanded && onCreateSubchapterAction && (
         <Box pl={{ base: 4, md: 6 }} width="100%" mt={2}>
           <Button
             size="xs"

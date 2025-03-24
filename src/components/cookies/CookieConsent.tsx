@@ -100,9 +100,9 @@ const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, r
 
   return (
     <ConsentBanner
-      onAccept={handleAccept}
-      onReject={handleReject}
-      onPolicyLinkClick={handlePolicyLinkClick}
+      onAcceptAction={handleAccept}
+      onRejectAction={handleReject}
+      onPolicyLinkClickAction={handlePolicyLinkClick}
     />
   );
 });

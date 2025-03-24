@@ -539,7 +539,7 @@ export default function ProfilePage() {
         )}
 
         <Section>
-          <Flex gap={8} flexDirection="column">
+          <Flex gap={8} direction="column">
             <Heading size="md" color="red.500">
               {t('deleteAccount')}
             </Heading>

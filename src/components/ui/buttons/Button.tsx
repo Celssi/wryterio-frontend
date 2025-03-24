@@ -96,11 +96,7 @@ const getVariantStyles = (variant: ButtonVariant, themeProps: ThemeStyleProps) =
         bg: colors.dangerButtonHoverBg,
         borderColor: colors.dangerBorderColor,
       },
-      boxShadow: getThemeValue(
-        elementStyles.boxShadowLg,
-        colors.dangerButtonShadow,
-        isDark
-      ),
+      boxShadow: getThemeValue(elementStyles.boxShadowLg, colors.dangerButtonShadow, isDark),
     },
   };
 

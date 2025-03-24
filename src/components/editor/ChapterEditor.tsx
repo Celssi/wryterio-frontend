@@ -118,7 +118,7 @@ export const ChapterEditor = observer(
           >
             <TiptapEditor
               content={content}
-              onChange={handleEditorChangeWithDangerMode}
+              onChangeAction={handleEditorChangeWithDangerMode}
               placeholder={t('editor.placeholders.chapterContent')}
             />
           </Box>

@@ -34,7 +34,7 @@ export const PricingDialogManager = observer(() => {
   return (
     <PricingDialog
       isOpen={isOpen}
-      onClose={handleClose}
+      onCloseAction={handleClose}
       cancelRef={cancelButtonRef}
       limitType={dialogData?.limitType}
       source={dialogData?.source}

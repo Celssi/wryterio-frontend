@@ -14,7 +14,7 @@ import { RefObject, useEffect, useState } from 'react';
 
 export interface PricingDialogProps {
   isOpen: boolean;
-  onClose: () => void;
+  onCloseAction: () => void;
   cancelRef: RefObject<HTMLButtonElement | null>;
   limitType?: 'book' | 'chapter';
   source?: 'profile' | 'limit';
@@ -22,7 +22,7 @@ export interface PricingDialogProps {
 
 export const PricingDialog = ({
   isOpen,
-  onClose,
+  onCloseAction,
   cancelRef,
   limitType,
   source = 'limit',
@@ -103,7 +103,7 @@ export const PricingDialog = ({
   return (
     <DialogWrapper
       isOpen={isOpen}
-      onClose={onClose}
+      onClose={onCloseAction}
       maxW="600px"
       animation={{
         duration: '0.3s',
@@ -115,14 +115,14 @@ export const PricingDialog = ({
         icon={CrownIcon}
         bg={colors.pricingHeaderBg}
         color={colors.pricingHeaderColor}
-        onClose={onClose}
+        onClose={onCloseAction}
         cancelRef={cancelRef}
         closeButtonLabel={t('dialog.close')}
       />
 
       <Box px={6} py={6}>
         <Dialog.Body p={0} mb={6}>
-          <Flex flexDirection="column" gap={5}>
+          <Flex direction="column" gap={5}>
             <Text fontWeight="medium" fontSize="md" color={colors.textColor}>
               {message}
             </Text>
@@ -253,7 +253,7 @@ export const PricingDialog = ({
           </Dialog.CloseTrigger>
 
           <Flex w="100%" justifyContent="space-between" gap={4}>
-            <Button variant="outline" onClick={onClose}>
+            <Button variant="outline" onClick={onCloseAction}>
               {t('dialog.maybeLater')}
             </Button>
 

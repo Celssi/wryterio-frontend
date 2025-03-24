@@ -77,7 +77,7 @@ export const ConfirmationDialog = ({
 
       <Box px={6} py={5}>
         <Dialog.Body p={0} mb={5}>
-          <Flex flexDirection="column" gap={2}>
+          <Flex direction="column" gap={2}>
             <Text fontWeight="medium" fontSize="md">
               {message}
             </Text>

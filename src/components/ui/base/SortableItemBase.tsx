@@ -16,8 +16,8 @@ export interface SortableItemBaseProps {
   content?: string;
   targetWordCount?: string | number;
   subchapters?: any[];
-  onSelect: (id: string) => Promise<void>;
-  onDelete?: (id: string) => Promise<void>;
+  onSelectAction: (id: string) => Promise<void>;
+  onDeleteAction?: (id: string) => Promise<void>;
   className?: string;
   style?: React.CSSProperties;
   rightActions?: React.ReactNode;
@@ -34,8 +34,8 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
   content = '',
   targetWordCount,
   subchapters = [],
-  onSelect,
-  onDelete,
+  onSelectAction,
+  onDeleteAction,
   rightActions,
   leftMargin = 1,
   width = { base: 'calc(100% - 76px)', md: '163px', lg: '263px' },
@@ -70,7 +70,7 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
     if (isSelecting) return;
     setIsSelecting(true);
     try {
-      await onSelect(id);
+      await onSelectAction(id);
     } catch (error) {
       console.error(`Error selecting ${isSubchapter ? 'subchapter' : 'chapter'}:`, error);
     } finally {
@@ -154,12 +154,12 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
           </Text>
 
           {/* Delete button */}
-          {onDelete && (
+          {onDeleteAction && (
             <Box
               onClick={e => {
                 e.stopPropagation();
-                if (onDelete) {
-                  onDelete(id).catch(error => {
+                if (onDeleteAction) {
+                  onDeleteAction(id).catch(error => {
                     console.error(
                       `Error deleting ${isSubchapter ? 'subchapter' : 'chapter'}:`,
                       error

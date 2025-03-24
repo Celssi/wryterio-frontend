@@ -9,15 +9,19 @@ import React from 'react';
 import { Button } from '../ui';
 
 interface ConsentBannerProps {
-  onAccept: () => void;
-  onReject: () => void;
-  onPolicyLinkClick: () => void;
+  onAcceptAction: () => void;
+  onRejectAction: () => void;
+  onPolicyLinkClickAction: () => void;
 }
 
 /**
  * The UI component for the cookie consent banner
  */
-export function ConsentBanner({ onAccept, onReject, onPolicyLinkClick }: ConsentBannerProps) {
+export function ConsentBanner({
+  onAcceptAction,
+  onRejectAction,
+  onPolicyLinkClickAction,
+}: ConsentBannerProps) {
   const { colors } = useThemeValues();
   const { t } = useLocalization();
 
@@ -43,7 +47,7 @@ export function ConsentBanner({ onAccept, onReject, onPolicyLinkClick }: Consent
         >
           <Text fontSize={{ base: 'sm', md: 'md' }} lineHeight="tall">
             {t('cookieConsent.message')}{' '}
-            <Link href="/privacy-policy" onClick={onPolicyLinkClick}>
+            <Link href="/privacy-policy" onClick={onPolicyLinkClickAction}>
               <Text
                 as="span"
                 color={colors.cookieBannerLinkColor}
@@ -54,7 +58,7 @@ export function ConsentBanner({ onAccept, onReject, onPolicyLinkClick }: Consent
               </Text>
             </Link>{' '}
             {t('cookieConsent.and')}{' '}
-            <Link href="/cookie-policy" onClick={onPolicyLinkClick}>
+            <Link href="/cookie-policy" onClick={onPolicyLinkClickAction}>
               <Text
                 as="span"
                 color={colors.cookieBannerLinkColor}
@@ -67,10 +71,10 @@ export function ConsentBanner({ onAccept, onReject, onPolicyLinkClick }: Consent
             {t('cookieConsent.learnMore')}
           </Text>
           <Flex gap={3} mt={{ base: 2, md: 0 }} flexShrink={0}>
-            <Button variant="outline" onClick={onReject}>
+            <Button variant="outline" onClick={onRejectAction}>
               {t('cookieConsent.rejectAll')}
             </Button>
-            <Button variant="primary" onClick={onAccept}>
+            <Button variant="primary" onClick={onAcceptAction}>
               {t('cookieConsent.acceptAll')}
             </Button>
           </Flex>

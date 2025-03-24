@@ -96,18 +96,18 @@ export const BookList = observer(
                 <SortableChapterList
                   chapters={book.chapters}
                   currentChapterId={currentChapterId}
-                  onChapterSelect={onSwitchChapter}
-                  onChapterDelete={chapterId => {
+                  onChapterSelectAction={onSwitchChapter}
+                  onChapterDeleteAction={chapterId => {
                     const chapter = book.chapters.find(c => c.id === chapterId);
                     if (chapter) {
                       onDeleteChapter(chapter);
                     }
                   }}
-                  onChaptersReorder={reorderedIds => onReorderChapters(reorderedIds)}
-                  onCreateSubchapter={onCreateSubchapter}
-                  onSubchapterSelect={onSwitchChapter}
-                  onSubchapterDelete={onDeleteSubchapter}
-                  onSubchaptersReorder={onReorderSubchapters}
+                  onChaptersReorderAction={reorderedIds => onReorderChapters(reorderedIds)}
+                  onCreateSubchapterAction={onCreateSubchapter}
+                  onSubchapterSelectAction={onSwitchChapter}
+                  onSubchapterDeleteAction={onDeleteSubchapter}
+                  onSubchaptersReorderAction={onReorderSubchapters}
                 />
 
                 <Box textAlign="center" mt={2} px={2}>

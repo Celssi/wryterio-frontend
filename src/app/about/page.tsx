@@ -72,7 +72,7 @@ export default function AboutPage() {
         </SimpleGrid>
       </Section>
 
-      <Flex gap={{ base: 2, md: 8 }} justify="center" flexDirection={{ base: 'column', md: 'row' }}>
+      <Flex gap={{ base: 2, md: 8 }} justify="center" direction={{ base: 'column', md: 'row' }}>
         <Link href="/editor" passHref>
           <Button variant="primary" size="lg" w="100%">
             {t('about.startWriting')}

@@ -32,7 +32,7 @@ export const LanguageProvider = observer(({ children }: WithChildren) => {
     async function loadMessages() {
       try {
         const locale = languageStore.currentLocale;
-        
+
         // Load all translation files for the requested locale and merge them
         const [
           app,
@@ -45,19 +45,31 @@ export const LanguageProvider = observer(({ children }: WithChildren) => {
           account,
           pricing,
           changelog,
-          guide
+          guide,
         ] = await Promise.all([
           import(`@/locales/${locale}/app.json`).then(module => module.default).catch(() => ({})),
-          import(`@/locales/${locale}/common.json`).then(module => module.default).catch(() => ({})),
+          import(`@/locales/${locale}/common.json`)
+            .then(module => module.default)
+            .catch(() => ({})),
           import(`@/locales/${locale}/nav.json`).then(module => module.default).catch(() => ({})),
-          import(`@/locales/${locale}/languages.json`).then(module => module.default).catch(() => ({})),
+          import(`@/locales/${locale}/languages.json`)
+            .then(module => module.default)
+            .catch(() => ({})),
           import(`@/locales/${locale}/home.json`).then(module => module.default).catch(() => ({})),
           import(`@/locales/${locale}/about.json`).then(module => module.default).catch(() => ({})),
-          import(`@/locales/${locale}/editor.json`).then(module => module.default).catch(() => ({})),
-          import(`@/locales/${locale}/account.json`).then(module => module.default).catch(() => ({})),
-          import(`@/locales/${locale}/pricing.json`).then(module => module.default).catch(() => ({})),
-          import(`@/locales/${locale}/changelog.json`).then(module => module.default).catch(() => ({})),
-          import(`@/locales/${locale}/guide.json`).then(module => module.default).catch(() => ({}))
+          import(`@/locales/${locale}/editor.json`)
+            .then(module => module.default)
+            .catch(() => ({})),
+          import(`@/locales/${locale}/account.json`)
+            .then(module => module.default)
+            .catch(() => ({})),
+          import(`@/locales/${locale}/pricing.json`)
+            .then(module => module.default)
+            .catch(() => ({})),
+          import(`@/locales/${locale}/changelog.json`)
+            .then(module => module.default)
+            .catch(() => ({})),
+          import(`@/locales/${locale}/guide.json`).then(module => module.default).catch(() => ({})),
         ]);
 
         // Merge all translation files
@@ -72,9 +84,9 @@ export const LanguageProvider = observer(({ children }: WithChildren) => {
           ...account,
           ...pricing,
           ...changelog,
-          ...guide
+          ...guide,
         };
-        
+
         setMessages(mergedMessages);
       } catch (error) {
         console.error('Failed to load messages:', error);
@@ -91,7 +103,7 @@ export const LanguageProvider = observer(({ children }: WithChildren) => {
             account,
             pricing,
             changelog,
-            guide
+            guide,
           ] = await Promise.all([
             import('@/locales/en/app.json').then(module => module.default).catch(() => ({})),
             import('@/locales/en/common.json').then(module => module.default).catch(() => ({})),
@@ -103,7 +115,7 @@ export const LanguageProvider = observer(({ children }: WithChildren) => {
             import('@/locales/en/account.json').then(module => module.default).catch(() => ({})),
             import('@/locales/en/pricing.json').then(module => module.default).catch(() => ({})),
             import('@/locales/en/changelog.json').then(module => module.default).catch(() => ({})),
-            import('@/locales/en/guide.json').then(module => module.default).catch(() => ({}))
+            import('@/locales/en/guide.json').then(module => module.default).catch(() => ({})),
           ]);
 
           // Merge all translation files
@@ -118,9 +130,9 @@ export const LanguageProvider = observer(({ children }: WithChildren) => {
             ...account,
             ...pricing,
             ...changelog,
-            ...guide
+            ...guide,
           };
-          
+
           setMessages(mergedMessages);
         } catch (fallbackError) {
           console.error('Failed to load fallback messages:', fallbackError);

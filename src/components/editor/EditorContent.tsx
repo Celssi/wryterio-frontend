@@ -179,27 +179,22 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   // Safe wrapper functions for note operations
   const handleAddNote = (note: { content: string }) => {
     try {
-      // Implement addNote functionality inline if the store method is not available
-      if (typeof bookOperationsStore.addNote !== 'function') {
-        if (!currentBook) return;
+      if (!currentBook) return;
 
-        const noteObject = {
-          id: crypto.randomUUID(),
-          content: note.content,
-          createdAt: new Date(),
-        };
+      const noteObject = {
+        id: crypto.randomUUID(),
+        content: note.content,
+        createdAt: new Date(),
+      };
 
-        const updatedBook = {
-          ...currentBook,
-          notes: [...(currentBook.notes || []), noteObject],
-        };
+      const updatedBook = {
+        ...currentBook,
+        notes: [...(currentBook.notes || []), noteObject],
+      };
 
-        bookStateStore.updateBookInState(updatedBook);
-        bookStateStore.currentBook = updatedBook;
-        bookOperationsStore.saveToStorage();
-      } else {
-        bookOperationsStore.addNote(note.content);
-      }
+      bookStateStore.updateBookInState(updatedBook);
+      bookStateStore.currentBook = updatedBook;
+      bookOperationsStore.saveToStorage();
     } catch (error) {
       console.error('Error adding note:', error);
     }
@@ -207,30 +202,25 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
 
   const handleUpdateNote = (id: string, content: string) => {
     try {
-      // Implement updateNote functionality inline if the store method is not available
-      if (typeof bookOperationsStore.updateNote !== 'function') {
-        if (!currentBook || !currentBook.notes) return;
+      if (!currentBook || !currentBook.notes) return;
 
-        const noteIndex = currentBook.notes.findIndex(note => note.id === id);
-        if (noteIndex === -1) return;
+      const noteIndex = currentBook.notes.findIndex(note => note.id === id);
+      if (noteIndex === -1) return;
 
-        const updatedNotes = [...currentBook.notes];
-        updatedNotes[noteIndex] = {
-          ...updatedNotes[noteIndex],
-          content,
-        };
+      const updatedNotes = [...currentBook.notes];
+      updatedNotes[noteIndex] = {
+        ...updatedNotes[noteIndex],
+        content,
+      };
 
-        const updatedBook = {
-          ...currentBook,
-          notes: updatedNotes,
-        };
+      const updatedBook = {
+        ...currentBook,
+        notes: updatedNotes,
+      };
 
-        bookStateStore.updateBookInState(updatedBook);
-        bookStateStore.currentBook = updatedBook;
-        bookOperationsStore.saveToStorage();
-      } else {
-        bookOperationsStore.updateNote(id, content);
-      }
+      bookStateStore.updateBookInState(updatedBook);
+      bookStateStore.currentBook = updatedBook;
+      bookOperationsStore.saveToStorage();
     } catch (error) {
       console.error('Error updating note:', error);
     }
@@ -238,23 +228,18 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
 
   const handleDeleteNote = (id: string) => {
     try {
-      // Implement deleteNote functionality inline if the store method is not available
-      if (typeof bookOperationsStore.deleteNote !== 'function') {
-        if (!currentBook || !currentBook.notes) return;
+      if (!currentBook || !currentBook.notes) return;
 
-        const updatedNotes = currentBook.notes.filter(note => note.id !== id);
+      const updatedNotes = currentBook.notes.filter(note => note.id !== id);
 
-        const updatedBook = {
-          ...currentBook,
-          notes: updatedNotes,
-        };
+      const updatedBook = {
+        ...currentBook,
+        notes: updatedNotes,
+      };
 
-        bookStateStore.updateBookInState(updatedBook);
-        bookStateStore.currentBook = updatedBook;
-        bookOperationsStore.saveToStorage();
-      } else {
-        bookOperationsStore.deleteNote(id);
-      }
+      bookStateStore.updateBookInState(updatedBook);
+      bookStateStore.currentBook = updatedBook;
+      bookOperationsStore.saveToStorage();
     } catch (error) {
       console.error('Error deleting note:', error);
     }
@@ -263,28 +248,23 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
   // Safe wrapper functions for story element operations
   const handleAddStoryElement = (element: { name: string; description: string; type: string }) => {
     try {
-      // Implement addStoryElement functionality inline if the store method is not available
-      if (typeof bookOperationsStore.addStoryElement !== 'function') {
-        if (!currentBook) return;
+      if (!currentBook) return;
 
-        const storyElement = {
-          id: crypto.randomUUID(),
-          name: element.name,
-          description: element.description,
-          type: element.type as 'character' | 'place' | 'item',
-        };
+      const storyElement = {
+        id: crypto.randomUUID(),
+        name: element.name,
+        description: element.description,
+        type: element.type as 'character' | 'place' | 'item',
+      };
 
-        const updatedBook = {
-          ...currentBook,
-          storyElements: [...(currentBook.storyElements || []), storyElement],
-        };
+      const updatedBook = {
+        ...currentBook,
+        storyElements: [...(currentBook.storyElements || []), storyElement],
+      };
 
-        bookStateStore.updateBookInState(updatedBook);
-        bookStateStore.currentBook = updatedBook;
-        bookOperationsStore.saveToStorage();
-      } else {
-        bookOperationsStore.addStoryElement(element);
-      }
+      bookStateStore.updateBookInState(updatedBook);
+      bookStateStore.currentBook = updatedBook;
+      bookOperationsStore.saveToStorage();
     } catch (error) {
       console.error('Error adding story element:', error);
     }
@@ -295,32 +275,27 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
     element: { name: string; description: string; type: string }
   ) => {
     try {
-      // Implement updateStoryElement functionality inline if the store method is not available
-      if (typeof bookOperationsStore.updateStoryElement !== 'function') {
-        if (!currentBook || !currentBook.storyElements) return;
+      if (!currentBook || !currentBook.storyElements) return;
 
-        const elementIndex = currentBook.storyElements.findIndex(e => e.id === id);
-        if (elementIndex === -1) return;
+      const elementIndex = currentBook.storyElements.findIndex(e => e.id === id);
+      if (elementIndex === -1) return;
 
-        const updatedElements = [...currentBook.storyElements];
-        updatedElements[elementIndex] = {
-          ...updatedElements[elementIndex],
-          name: element.name,
-          description: element.description,
-          type: element.type as 'character' | 'place' | 'item',
-        };
+      const updatedElements = [...currentBook.storyElements];
+      updatedElements[elementIndex] = {
+        ...updatedElements[elementIndex],
+        name: element.name,
+        description: element.description,
+        type: element.type as 'character' | 'place' | 'item',
+      };
 
-        const updatedBook = {
-          ...currentBook,
-          storyElements: updatedElements,
-        };
+      const updatedBook = {
+        ...currentBook,
+        storyElements: updatedElements,
+      };
 
-        bookStateStore.updateBookInState(updatedBook);
-        bookStateStore.currentBook = updatedBook;
-        bookOperationsStore.saveToStorage();
-      } else {
-        bookOperationsStore.updateStoryElement(id, element);
-      }
+      bookStateStore.updateBookInState(updatedBook);
+      bookStateStore.currentBook = updatedBook;
+      bookOperationsStore.saveToStorage();
     } catch (error) {
       console.error('Error updating story element:', error);
     }
@@ -328,23 +303,18 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
 
   const handleDeleteStoryElement = (id: string) => {
     try {
-      // Implement deleteStoryElement functionality inline if the store method is not available
-      if (typeof bookOperationsStore.deleteStoryElement !== 'function') {
-        if (!currentBook || !currentBook.storyElements) return;
+      if (!currentBook || !currentBook.storyElements) return;
 
-        const updatedElements = currentBook.storyElements.filter(element => element.id !== id);
+      const updatedElements = currentBook.storyElements.filter(element => element.id !== id);
 
-        const updatedBook = {
-          ...currentBook,
-          storyElements: updatedElements,
-        };
+      const updatedBook = {
+        ...currentBook,
+        storyElements: updatedElements,
+      };
 
-        bookStateStore.updateBookInState(updatedBook);
-        bookStateStore.currentBook = updatedBook;
-        bookOperationsStore.saveToStorage();
-      } else {
-        bookOperationsStore.deleteStoryElement(id);
-      }
+      bookStateStore.updateBookInState(updatedBook);
+      bookStateStore.currentBook = updatedBook;
+      bookOperationsStore.saveToStorage();
     } catch (error) {
       console.error('Error deleting story element:', error);
     }
@@ -374,7 +344,6 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
           bookTitle={currentBook.title}
           book={currentBook}
           isDangerMode={isDangerMode}
-          onBookTitleChange={title => bookOperationsStore.updateBookTitle(title)}
           onToggleDangerMode={toggleDangerModeModal}
           onTogglePomodoro={togglePomodoroModal}
           isPomodoroActive={isPomodoroActive}
@@ -414,20 +383,20 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                   targetWordCount={currentBook.targetWordCount?.toString() || ''}
                   notes={currentBook.notes || []}
                   storyElements={currentBook.storyElements || []}
-                  onTitleChange={title => bookOperationsStore.updateBookTitle(title)}
-                  onAuthorChange={author => bookOperationsStore.updateBookAuthor(author)}
-                  onDescriptionChange={description =>
+                  onTitleChangeAction={title => bookOperationsStore.updateBookTitle(title)}
+                  onAuthorChangeAction={author => bookOperationsStore.updateBookAuthor(author)}
+                  onDescriptionChangeAction={description =>
                     bookOperationsStore.updateBookDescription(description)
                   }
-                  onTargetWordCountChange={wordCount =>
+                  onTargetWordCountChangeAction={wordCount =>
                     bookOperationsStore.updateBookTargetWordCount(wordCount)
                   }
-                  onAddNote={handleAddNote}
-                  onUpdateNote={handleUpdateNote}
-                  onDeleteNote={handleDeleteNote}
-                  onAddStoryElement={handleAddStoryElement}
-                  onUpdateStoryElement={handleUpdateStoryElement}
-                  onDeleteStoryElement={handleDeleteStoryElement}
+                  onAddNoteAction={handleAddNote}
+                  onUpdateNoteAction={handleUpdateNote}
+                  onDeleteNoteAction={handleDeleteNote}
+                  onAddStoryElementAction={handleAddStoryElement}
+                  onUpdateStoryElementAction={handleUpdateStoryElement}
+                  onDeleteStoryElementAction={handleDeleteStoryElement}
                 />
               )}
 
@@ -449,10 +418,10 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
                     <ChapterMetadata
                       title={currentChapter.title}
                       targetWordCount={currentChapter.targetWordCount?.toString() || ''}
-                      onTitleChange={title =>
+                      onTitleChangeAction={title =>
                         chapterOperationsStore.updateChapterTitle(currentChapter.id, title)
                       }
-                      onTargetWordCountChange={wordCount => {
+                      onTargetWordCountChangeAction={wordCount => {
                         if (currentChapter.parentId) {
                           chapterOperationsStore.updateSubchapterTargetWordCount(
                             currentChapter.id,
@@ -483,13 +452,13 @@ export const EditorContent = observer(({ onFullscreenChange, ...props }: EditorC
 
               {/* Show Empty State if there are chapters but none selected */}
               {!currentChapter && !isBookMetadataVisible && (
-                <EmptyChapterState onCreateNewChapter={handleCreateChapter} />
+                <EmptyChapterState onCreateNewChapterAction={handleCreateChapter} />
               )}
             </Box>
           </Flex>
         ) : (
           // Empty state when no chapters exist yet
-          <EmptyChapterState onCreateNewChapter={handleCreateChapter} />
+          <EmptyChapterState onCreateNewChapterAction={handleCreateChapter} />
         )}
       </Flex>
 

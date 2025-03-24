@@ -1,12 +1,19 @@
 'use client';
 
-import { DialogActionButton, useColorMode, useThemeValues } from '@/components/ui';
+import {
+  DialogActionButton,
+  Input,
+  RadioButton,
+  Toggle,
+  useColorMode,
+  useThemeValues,
+} from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useEditorStateStore } from '@/stores';
-import { Box, Dialog, Flex, Input, Portal, Text } from '@chakra-ui/react';
+import { Box, Dialog, Flex, Portal, Text } from '@chakra-ui/react';
 import { AlertTriangle, Skull, X } from 'lucide-react';
 import { observer } from 'mobx-react';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 
 interface DangerModeModalProps {
   isOpen: boolean;
@@ -21,7 +28,6 @@ export const DangerModeModal = observer(
     const { colors, elementStyles } = useThemeValues();
     const { colorMode } = useColorMode();
     const isDark = colorMode === 'dark';
-    const cancelRef = useRef(null);
 
     // Local state for the form - force 'time' as default
     const [goalType, setGoalType] = useState<'time' | 'words'>('time');
@@ -102,74 +108,39 @@ export const DangerModeModal = observer(
                       </Text>
 
                       <Flex direction="column" gap={3}>
-                        <Flex align="center">
-                          <input
-                            type="radio"
-                            id="time-goal"
-                            name="goal-type"
-                            value="time"
-                            checked={goalType === 'time'}
-                            onChange={() => setGoalType('time')}
-                            style={{
-                              marginRight: '10px',
-                              width: '16px',
-                              height: '16px',
-                              accentColor: colors.dangerHighlightBorderColor,
-                            }}
-                          />
-                          <label
-                            htmlFor="time-goal"
-                            style={{ fontSize: '14px', cursor: 'pointer' }}
-                          >
-                            {t('editor.dangerMode.timeBased')}
-                          </label>
-                        </Flex>
-                        <Flex align="center">
-                          <input
-                            type="radio"
-                            id="words-goal"
-                            name="goal-type"
-                            value="words"
-                            checked={goalType === 'words'}
-                            onChange={() => setGoalType('words')}
-                            style={{
-                              marginRight: '10px',
-                              width: '16px',
-                              height: '16px',
-                              accentColor: isDark
-                                ? colors.dangerHighlightBorderColor
-                                : colors.dangerHighlightBorderColor,
-                            }}
-                          />
-                          <label
-                            htmlFor="words-goal"
-                            style={{ fontSize: '14px', cursor: 'pointer' }}
-                          >
-                            {t('editor.dangerMode.wordCountBased')}
-                          </label>
-                        </Flex>
+                        <RadioButton
+                          id="time-goal"
+                          name="goal-type"
+                          value="time"
+                          checked={goalType === 'time'}
+                          onChange={() => setGoalType('time')}
+                          label={t('editor.dangerMode.timeBased')}
+                          accentColor={colors.dangerHighlightBorderColor}
+                        />
+                        <RadioButton
+                          id="words-goal"
+                          name="goal-type"
+                          value="words"
+                          checked={goalType === 'words'}
+                          onChange={() => setGoalType('words')}
+                          label={t('editor.dangerMode.wordCountBased')}
+                          accentColor={colors.dangerHighlightBorderColor}
+                        />
                       </Flex>
                     </Box>
 
                     <Box mb={4}>
-                      <Text mb={2} fontWeight="medium" fontSize="sm">
-                        {goalType === 'time'
-                          ? t('editor.dangerMode.minutesToWrite')
-                          : t('editor.dangerMode.wordsToWrite')}
-                      </Text>
                       <Input
                         type="number"
                         value={goalValue}
                         onChange={e => setGoalValue(Number(e.target.value))}
                         min={1}
                         max={goalType === 'time' ? 120 : 10000}
-                        size="sm"
-                        borderColor={colors.borderColor}
-                        p={2}
-                        _focus={{
-                          borderColor: colors.dangerHighlightBorderColor,
-                          boxShadow: `0 0 0 1px ${colors.dangerHighlightBorderColor}`,
-                        }}
+                        label={
+                          goalType === 'time'
+                            ? t('editor.dangerMode.minutesToWrite')
+                            : t('editor.dangerMode.wordsToWrite')
+                        }
                       />
                     </Box>
 
@@ -188,53 +159,19 @@ export const DangerModeModal = observer(
                         </Text>
                       </Flex>
 
-                      <Flex justify="space-between" align="center">
-                        <Text color={colors.dangerTextColor} fontSize="xs">
-                          {extremeMode
+                      <Toggle
+                        id="extreme-mode"
+                        checked={extremeMode}
+                        onChange={e => setExtremeMode(e.target.checked)}
+                        description={
+                          extremeMode
                             ? t('editor.dangerMode.extremeModeWarning')
-                            : t('editor.dangerMode.description')}
-                        </Text>
-
-                        <div className="toggle-switch">
-                          <input
-                            type="checkbox"
-                            id="extreme-mode"
-                            checked={extremeMode}
-                            onChange={e => setExtremeMode(e.target.checked)}
-                            style={{ display: 'none' }}
-                          />
-                          <label
-                            htmlFor="extreme-mode"
-                            style={{
-                              display: 'inline-block',
-                              width: '36px',
-                              height: '20px',
-                              position: 'relative',
-                              borderRadius: '20px',
-                              background: extremeMode
-                                ? colors.dangerHighlightBorderColor
-                                : colors.dangerToggleBg,
-                              cursor: 'pointer',
-                              transition: 'background-color 0.3s',
-                              marginLeft: '8px',
-                              flexShrink: 0,
-                            }}
-                          >
-                            <span
-                              style={{
-                                position: 'absolute',
-                                top: '2px',
-                                left: extremeMode ? '18px' : '2px',
-                                width: '16px',
-                                height: '16px',
-                                borderRadius: '50%',
-                                transition: 'left 0.3s',
-                                background: 'white',
-                              }}
-                            />
-                          </label>
-                        </div>
-                      </Flex>
+                            : t('editor.dangerMode.description')
+                        }
+                        activeColor={colors.dangerHighlightBorderColor}
+                        inactiveColor={colors.dangerToggleBg}
+                        textColor={colors.dangerTextColor}
+                      />
                     </Box>
                   </Dialog.Body>
 

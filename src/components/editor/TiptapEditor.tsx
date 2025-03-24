@@ -12,13 +12,13 @@ import { useEffect } from 'react';
 interface TiptapEditorProps {
   content: string;
   placeholder?: string;
-  onChange: (content: string) => void;
+  onChangeAction: (content: string) => void;
 }
 
 export const TiptapEditor = ({
   content,
   placeholder = 'Start writing here...',
-  onChange,
+  onChangeAction,
 }: TiptapEditorProps) => {
   const { isDark } = useColorModeHelpers();
   const { colors } = useThemeValues();
@@ -39,7 +39,7 @@ export const TiptapEditor = ({
       },
     },
     onUpdate: ({ editor }) => {
-      onChange(editor.getHTML());
+      onChangeAction(editor.getHTML());
     },
     immediatelyRender: false,
   });

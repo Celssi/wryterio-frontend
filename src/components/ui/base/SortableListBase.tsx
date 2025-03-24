@@ -21,8 +21,8 @@ import React from 'react';
 
 export interface SortableListBaseProps<T extends { id: string }> extends BoxProps {
   items: T[];
-  onReorder: (reorderedIds: string[]) => Promise<void>;
-  renderItem: (item: T) => React.ReactNode;
+  onReorderAction: (reorderedIds: string[]) => Promise<void>;
+  renderItemAction: (item: T) => React.ReactNode;
   listStyles?: {
     padding?: BoxProps['pl'];
     margin?: BoxProps['mt'];
@@ -33,8 +33,8 @@ export interface SortableListBaseProps<T extends { id: string }> extends BoxProp
 
 export function SortableListBase<T extends { id: string }>({
   items,
-  onReorder,
-  renderItem,
+  onReorderAction,
+  renderItemAction,
   listStyles = {},
   ...props
 }: SortableListBaseProps<T>) {
@@ -61,7 +61,7 @@ export function SortableListBase<T extends { id: string }>({
           oldIndex,
           newIndex
         );
-        onReorder(newOrder).catch(error => {
+        onReorderAction(newOrder).catch(error => {
           console.error('Error reordering items:', error);
         });
       }
@@ -93,7 +93,7 @@ export function SortableListBase<T extends { id: string }>({
     >
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
         <SortableContext items={items.map(item => item.id)} strategy={verticalListSortingStrategy}>
-          {items.map(item => renderItem(item))}
+          {items.map(item => renderItemAction(item))}
         </SortableContext>
       </DndContext>
     </Box>

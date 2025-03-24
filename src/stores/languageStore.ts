@@ -54,9 +54,22 @@ export class LanguageStore {
   }
 
   isSupportedLocale(locale: string): locale is SupportedLocale {
-    return ['en', 'fi', 'de', 'fr', 'es', 'sv', 'no', 'et', 'it', 'pl', 'ru', 'uk', 'da', 'pt'].includes(
-      locale
-    );
+    return [
+      'en',
+      'fi',
+      'de',
+      'fr',
+      'es',
+      'sv',
+      'no',
+      'et',
+      'it',
+      'pl',
+      'ru',
+      'uk',
+      'da',
+      'pt',
+    ].includes(locale);
   }
 
   get allLocales(): SupportedLocale[] {

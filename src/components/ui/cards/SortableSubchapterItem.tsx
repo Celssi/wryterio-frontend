@@ -9,8 +9,8 @@ export interface SortableSubchapterItemProps {
   isActive: boolean;
   content?: string;
   targetWordCount?: string | number;
-  onSelect: (id: string) => Promise<void>;
-  onDelete?: (id: string) => Promise<void>;
+  onSelectAction: (id: string) => Promise<void>;
+  onDeleteAction?: (id: string) => Promise<void>;
 }
 
 export const SortableSubchapterItem: React.FC<SortableSubchapterItemProps> = ({
@@ -19,8 +19,8 @@ export const SortableSubchapterItem: React.FC<SortableSubchapterItemProps> = ({
   isActive,
   content = '',
   targetWordCount,
-  onSelect,
-  onDelete,
+  onSelectAction,
+  onDeleteAction,
 }) => {
   // Simply use the base component with subchapter-specific settings
   return (
@@ -30,8 +30,8 @@ export const SortableSubchapterItem: React.FC<SortableSubchapterItemProps> = ({
       isActive={isActive}
       content={content}
       targetWordCount={targetWordCount}
-      onSelect={onSelect}
-      onDelete={onDelete}
+      onSelectAction={onSelectAction}
+      onDeleteAction={onDeleteAction}
       isSubchapter={true}
       // Adjust styling for subchapters
       width={{ base: 'calc(100% - 59px)', md: '198px', lg: '288px' }}

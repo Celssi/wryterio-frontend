@@ -6,10 +6,13 @@ import { Box, BoxProps } from '@chakra-ui/react';
 import { FileText } from 'lucide-react';
 
 interface EmptyChapterStateProps extends BoxProps {
-  onCreateNewChapter: () => Promise<void>;
+  onCreateNewChapterAction: () => Promise<void>;
 }
 
-export const EmptyChapterState = ({ onCreateNewChapter, ...props }: EmptyChapterStateProps) => {
+export const EmptyChapterState = ({
+  onCreateNewChapterAction,
+  ...props
+}: EmptyChapterStateProps) => {
   const { t } = useLocalization();
   const { colors, elementStyles } = useThemeValues();
 
@@ -30,7 +33,7 @@ export const EmptyChapterState = ({ onCreateNewChapter, ...props }: EmptyChapter
         description={t('editor.noChapter.description')}
         icon={FileText}
         actionText={t('editor.tooltips.addChapter')}
-        onAction={onCreateNewChapter}
+        onAction={onCreateNewChapterAction}
         variant="default"
         maxW="500px"
         p={10}

@@ -37,7 +37,7 @@ export default function HomeContent() {
           m={4}
           justify="center"
           animation={`${fadeInAnimation} 1.6s ease-out`}
-          flexDirection={{ base: 'column', md: 'row' }}
+          direction={{ base: 'column', md: 'row' }}
         >
           <Link href="/editor" passHref>
             <Button variant="primary" size="lg" w="100%">

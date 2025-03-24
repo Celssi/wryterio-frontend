@@ -1,9 +1,9 @@
 'use client';
 
-import { Button, useThemeValues } from '@/components/ui';
+import { Button, Input, useThemeValues } from '@/components/ui';
 import { PageContainer, Section } from '@/components/ui/base';
 import { useAuth } from '@/contexts/AuthContext';
-import { Box, Field, Flex, Input, Text, VStack } from '@chakra-ui/react';
+import { Box, Flex, Text, VStack } from '@chakra-ui/react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -92,51 +92,23 @@ export default function LoginPage() {
 
         <form onSubmit={handleLogin}>
           <VStack gap={4}>
-            <Field.Root width="100%">
-              <Field.Label color={colors.textColor} fontWeight="medium">
-                {t('emailLabel')}
-              </Field.Label>
-              <Input
-                type="email"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                placeholder={t('emailPlaceholder')}
-                required
-                bg={colors.inputBg}
-                borderColor={colors.inputBorderColor}
-                p={2}
-                _focus={{
-                  borderColor: colors.inputFocusBorderColor,
-                  boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                }}
-                _hover={{
-                  bg: colors.textareaHoverBg,
-                }}
-              />
-            </Field.Root>
+            <Input
+              type="email"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              placeholder={t('emailPlaceholder')}
+              required
+              label={t('emailLabel')}
+            />
 
-            <Field.Root width="100%">
-              <Field.Label color={colors.textColor} fontWeight="medium">
-                {t('passwordLabel')}
-              </Field.Label>
-              <Input
-                type="password"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                placeholder={t('passwordPlaceholder')}
-                required
-                bg={colors.inputBg}
-                borderColor={colors.inputBorderColor}
-                p={2}
-                _focus={{
-                  borderColor: colors.inputFocusBorderColor,
-                  boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                }}
-                _hover={{
-                  bg: colors.textareaHoverBg,
-                }}
-              />
-            </Field.Root>
+            <Input
+              type="password"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              placeholder={t('passwordPlaceholder')}
+              required
+              label={t('passwordLabel')}
+            />
 
             <Button
               type="submit"
