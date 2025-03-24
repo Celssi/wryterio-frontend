@@ -145,6 +145,516 @@ export const gradients = {
     'linear-gradient(to bottom, rgba(240, 245, 250, 0.8) 0%, rgba(255, 255, 255, 0.9) 100%)',
 };
 
+// Types for shared component tokens
+type TiptapTokens = {
+  textColor: string;
+  blockquoteBorderColor: string;
+  blockquoteTextColor: string;
+  codeBlockBg: string;
+  codeBlockColor: string;
+  codeInlineBg: string;
+  placeholderColor: string;
+  hrColor: string;
+};
+
+type CardTokens = {
+  activeBg: string;
+  activeHoverBg: string;
+  activeColor: string;
+  icon: string;
+  activeIcon: string;
+};
+
+type OverlayTokens = {
+  bg: string;
+  hoverBg: string;
+};
+
+type DangerTokens = {
+  bg: string;
+  borderColor: string;
+  headingColor: string;
+  textColor: string;
+  highlightBg: string;
+  highlightBorderColor: string;
+  buttonBg: string;
+  buttonHoverBg: string;
+  buttonActiveBg: string;
+};
+
+type AlertTokens = {
+  success: {
+    bg: string;
+    borderColor: string;
+    iconColor: string;
+    iconBg: string;
+  };
+  error: {
+    bg: string;
+    borderColor: string;
+    iconColor: string;
+    iconBg: string;
+  };
+  warning: {
+    bg: string;
+    borderColor: string;
+    iconColor: string;
+    iconBg: string;
+  };
+  info: {
+    bg: string;
+    borderColor: string;
+    iconColor: string;
+    iconBg: string;
+  };
+  boxShadow: {
+    dark: string;
+    light: string;
+  };
+};
+
+type DialogTokens = {
+  action: {
+    primary: {
+      boxShadow: string;
+    };
+    danger: {
+      boxShadow: string;
+    };
+  };
+  header: {
+    iconBg: string;
+    closeColor: string;
+    closeHoverColor: string;
+  };
+  pricing: {
+    headerBg: string;
+    headerColor: string;
+    freePlanBg: string;
+    freePlanHeadingColor: string;
+    premiumPlanBg: string;
+    premiumPlanBorderColor: string;
+    premiumPlanTagBg: string;
+    premiumPlanHeadingColor: string;
+    premiumPlanTextColor: string;
+    premiumPlanPriceColor: string;
+    premiumPlanDisclaimerColor: string;
+  };
+};
+
+type SharedComponentTokens = {
+  alert: AlertTokens;
+  dialog: DialogTokens;
+  danger: {
+    light: DangerTokens;
+    dark: DangerTokens;
+    iconBg: string;
+    iconColor: string;
+    buttonShadow: string;
+    toggleBg: string;
+  };
+  primaryButton: {
+    color: string;
+  };
+  footer: {
+    dividerColor: string;
+  };
+  editorToolbar: {
+    dividerColor: string;
+  };
+  policy: {
+    textColor: string;
+  };
+  featureIcon: {
+    bg: string;
+  };
+  icon: {
+    bg: string;
+  };
+  overlay: {
+    light: OverlayTokens;
+    dark: OverlayTokens;
+    scrollbarThumb: string;
+  };
+  button: {
+    delete: {
+      hover: string;
+    };
+    expand: {
+      hover: string;
+    };
+  };
+  card: {
+    light: CardTokens;
+    dark: CardTokens;
+    boxShadow: string;
+  };
+  sortable: {
+    activeBg: string;
+    activeHoverBg: string;
+    inactiveHoverBg: string;
+    activeColor: string;
+  };
+  sidebar: {
+    activeBg: string;
+    activeHoverBg: string;
+    inactiveHoverBg: string;
+    activeColor: string;
+    expandedLineBg: string;
+    activeIndicatorShadow: string;
+  };
+  tab: {
+    activeBg: string;
+    closeHover: string;
+  };
+  titleLink: {
+    underlineBg: string;
+    underlineShadow: string;
+  };
+  sectionHeading: {
+    decorBg: string;
+    decorShadow: string;
+    hoverBg: string;
+  };
+  auth: {
+    errorColor: string;
+    dividerColor: string;
+    deleteWarningColor: string;
+    deleteWarningBorder: string;
+  };
+  cookieBanner: {
+    rejectButton: {
+      hoverBorderColor: string;
+    };
+  };
+  colorMode: {
+    hoverBorderColor: string;
+    hoverBg: string;
+    iconColor: string;
+    textColor: string;
+  };
+  navbar: {
+    logoHoverColor: string;
+    mobileMenuButtonHoverBg: string;
+  };
+  tiptap: {
+    light: TiptapTokens;
+    dark: TiptapTokens;
+  };
+  shadow: {
+    subtle: {
+      light: string;
+      dark: string;
+    };
+    medium: {
+      light: string;
+      dark: string;
+    };
+    strong: {
+      light: string;
+      dark: string;
+    };
+  };
+  gradient: {
+    light: {
+      background: string;
+      header: string;
+      sidebar: string;
+      editor: string;
+    };
+    dark: {
+      background: string;
+      header: string;
+      sidebar: string;
+      editor: string;
+    };
+  };
+  hover: {
+    light: string;
+    dark: string;
+  };
+  active: {
+    light: string;
+    dark: string;
+  };
+  input: {
+    boxShadow: string;
+    light: {
+      bg: string;
+      hoverBg: string;
+      outlineColor: string;
+    };
+    dark: {
+      bg: string;
+      hoverBg: string;
+      outlineColor: string;
+    };
+  };
+};
+
+// Shared component tokens
+const sharedComponentTokens: SharedComponentTokens = {
+  alert: {
+    success: {
+      bg: 'rgba(47, 133, 90, 0.8)',
+      borderColor: palette.status.success.main,
+      iconColor: palette.status.success.main,
+      iconBg: 'rgba(47, 133, 90, 0.2)',
+    },
+    error: {
+      bg: 'rgba(229, 62, 62, 0.8)',
+      borderColor: palette.status.error.main,
+      iconColor: palette.status.error.main,
+      iconBg: 'rgba(229, 62, 62, 0.2)',
+    },
+    warning: {
+      bg: 'rgba(221, 107, 32, 0.8)',
+      borderColor: palette.status.warning.main,
+      iconColor: palette.status.warning.main,
+      iconBg: 'rgba(221, 107, 32, 0.2)',
+    },
+    info: {
+      bg: 'rgba(49, 130, 206, 0.8)',
+      borderColor: palette.status.info.main,
+      iconColor: palette.status.info.main,
+      iconBg: 'rgba(49, 130, 206, 0.2)',
+    },
+    boxShadow: {
+      dark: '0 4px 12px rgba(0, 0, 0, 0.3)',
+      light: '0 4px 12px rgba(0, 0, 0, 0.1)',
+    },
+  },
+  dialog: {
+    action: {
+      primary: {
+        boxShadow: '0 2px 10px rgba(74, 144, 226, 0.2)',
+      },
+      danger: {
+        boxShadow: '0 2px 10px rgba(254, 178, 178, 0.2)',
+      },
+    },
+    header: {
+      iconBg: palette.status.info.main,
+      closeColor: palette.neutral[600],
+      closeHoverColor: palette.neutral[900],
+    },
+    pricing: {
+      headerBg: palette.status.info.light,
+      headerColor: palette.status.info.dark,
+      freePlanBg: palette.pure.white,
+      freePlanHeadingColor: palette.neutral[700],
+      premiumPlanBg: palette.status.info.light,
+      premiumPlanBorderColor: palette.status.info.main,
+      premiumPlanTagBg: palette.status.info.main,
+      premiumPlanHeadingColor: palette.status.info.dark,
+      premiumPlanTextColor: palette.status.info.dark,
+      premiumPlanPriceColor: palette.status.info.dark,
+      premiumPlanDisclaimerColor: palette.status.info.dark,
+    },
+  },
+  danger: {
+    light: {
+      bg: palette.status.error.light,
+      borderColor: palette.status.error.light,
+      headingColor: palette.status.error.dark,
+      textColor: palette.status.error.dark,
+      highlightBg: palette.status.error.light,
+      highlightBorderColor: palette.status.error.main,
+      buttonBg: palette.status.error.main,
+      buttonHoverBg: palette.status.error.light,
+      buttonActiveBg: palette.status.error.main,
+    },
+    dark: {
+      bg: palette.status.error.dark,
+      borderColor: 'var(--chakra-colors-red-800)',
+      headingColor: palette.pure.white,
+      textColor: 'var(--chakra-colors-red-300)',
+      highlightBg: 'rgba(229, 62, 62, 0.15)',
+      highlightBorderColor: palette.status.error.main,
+      buttonBg: 'var(--chakra-colors-red-600)',
+      buttonHoverBg: palette.status.error.main,
+      buttonActiveBg: 'var(--chakra-colors-red-600)',
+    },
+    iconBg: palette.status.error.main,
+    iconColor: palette.pure.white,
+    buttonShadow: '0 2px 10px rgba(254, 178, 178, 0.2)',
+    toggleBg: '#4A5568',
+  },
+  primaryButton: {
+    color: 'white',
+  },
+  footer: {
+    dividerColor: palette.neutral[200],
+  },
+  editorToolbar: {
+    dividerColor: palette.neutral[200],
+  },
+  policy: {
+    textColor: palette.neutral[700],
+  },
+  featureIcon: {
+    bg: alphaColors.primary[10],
+  },
+  icon: {
+    bg: 'rgba(20, 184, 166, 0.1)',
+  },
+  overlay: {
+    light: {
+      bg: 'rgba(255, 255, 255, 0.2)',
+      hoverBg: 'rgba(255, 255, 255, 0.3)',
+    },
+    dark: {
+      bg: alphaColors.dark[20],
+      hoverBg: alphaColors.dark[30],
+    },
+    scrollbarThumb: alphaColors.primary[30],
+  },
+  button: {
+    delete: {
+      hover: 'rgba(255, 0, 0, 0.1)',
+    },
+    expand: {
+      hover: alphaColors.dark[5],
+    },
+  },
+  card: {
+    light: {
+      activeBg: 'rgba(226, 232, 240, 0.8)',
+      activeHoverBg: 'rgba(226, 232, 240, 0.9)',
+      activeColor: palette.secondary[800],
+      icon: palette.neutral[500],
+      activeIcon: palette.secondary[700],
+    },
+    dark: {
+      activeBg: 'rgba(45, 55, 72, 0.4)',
+      activeHoverBg: 'rgba(45, 55, 72, 0.5)',
+      activeColor: palette.secondary[100],
+      icon: palette.neutral[500],
+      activeIcon: palette.secondary[200],
+    },
+    boxShadow: 'inset 0 0 0 1px rgba(79, 209, 197, 0.3)',
+  },
+  sortable: {
+    activeBg: 'rgba(226, 232, 240, 0.8)',
+    activeHoverBg: 'rgba(226, 232, 240, 0.9)',
+    inactiveHoverBg: 'rgba(237, 242, 247, 0.8)',
+    activeColor: palette.primary[700],
+  },
+  sidebar: {
+    activeBg: 'rgba(49, 151, 149, 0.1)',
+    activeHoverBg: 'rgba(49, 151, 149, 0.2)',
+    inactiveHoverBg: 'rgba(237, 242, 247, 0.8)',
+    activeColor: palette.primary[600],
+    expandedLineBg: 'rgba(49, 151, 149, 0.15)',
+    activeIndicatorShadow: '0 0 8px rgba(49, 151, 149, 0.3)',
+  },
+  tab: {
+    activeBg: 'rgba(45, 212, 191, 0.05)',
+    closeHover: alphaColors.dark[5],
+  },
+  titleLink: {
+    underlineBg: 'rgba(70, 160, 200, 0.8)',
+    underlineShadow: '0 0 10px rgba(70, 160, 200, 0.4)',
+  },
+  sectionHeading: {
+    decorBg: 'rgba(70, 160, 200, 0.8)',
+    decorShadow: '0 0 10px rgba(70, 160, 200, 0.4)',
+    hoverBg: palette.neutral[50],
+  },
+  auth: {
+    errorColor: palette.status.error.dark,
+    dividerColor: palette.neutral[500],
+    deleteWarningColor: palette.status.error.dark,
+    deleteWarningBorder: palette.status.error.main,
+  },
+  cookieBanner: {
+    rejectButton: {
+      hoverBorderColor: palette.neutral[400],
+    },
+  },
+  colorMode: {
+    hoverBorderColor: palette.primary[400],
+    hoverBg: 'rgba(129, 230, 217, 0.2)',
+    iconColor: palette.secondary[600],
+    textColor: palette.neutral[700],
+  },
+  navbar: {
+    logoHoverColor: palette.secondary[600],
+    mobileMenuButtonHoverBg: palette.neutral[100],
+  },
+  tiptap: {
+    light: {
+      textColor: '#1A202C',
+      blockquoteBorderColor: '#CBD5E0',
+      blockquoteTextColor: '#4A5568',
+      codeBlockBg: '#F7FAFC',
+      codeBlockColor: '#1A202C',
+      codeInlineBg: 'rgba(237, 242, 247, 0.7)',
+      placeholderColor: '#A0AEC0',
+      hrColor: '#E2E8F0',
+    },
+    dark: {
+      textColor: '#E2E8F0',
+      blockquoteBorderColor: '#4A5568',
+      blockquoteTextColor: '#A0AEC0',
+      codeBlockBg: '#2D3748',
+      codeBlockColor: '#E2E8F0',
+      codeInlineBg: 'rgba(45, 55, 72, 0.5)',
+      placeholderColor: '#718096',
+      hrColor: '#4A5568',
+    },
+  },
+  shadow: {
+    subtle: {
+      light: '0px 1px 2px rgba(0, 0, 0, 0.05)',
+      dark: '0px 2px 4px color-mix(in srgb, black 64%, transparent)',
+    },
+    medium: {
+      light: '0px 4px 6px rgba(0, 0, 0, 0.05)',
+      dark: '0px 8px 16px color-mix(in srgb, black 64%, transparent)',
+    },
+    strong: {
+      light: '0px 8px 16px rgba(0, 0, 0, 0.1)',
+      dark: '0px 16px 32px color-mix(in srgb, black 64%, transparent)',
+    },
+  },
+  gradient: {
+    light: {
+      background: 'radial-gradient(circle at 25% 10%, rgba(100, 200, 230, 0.05) 0%, transparent 50%)',
+      header: 'linear-gradient(to right, rgba(236, 253, 255, 0.8) 0%, rgba(236, 250, 254, 0.8) 100%)',
+      sidebar: 'linear-gradient(to bottom, rgba(236, 253, 255, 0.5) 0%, rgba(240, 248, 255, 0.5) 100%)',
+      editor: 'radial-gradient(circle at 15% 50%, rgba(240, 255, 255, 0.4) 0%, transparent 70%)',
+    },
+    dark: {
+      background: 'radial-gradient(circle at 25% 10%, rgba(10, 60, 80, 0.1) 0%, transparent 50%)',
+      header: 'linear-gradient(to right, rgba(17, 45, 60, 0.8) 0%, rgba(12, 35, 47, 0.8) 100%)',
+      sidebar: 'linear-gradient(to bottom, rgba(32, 67, 84, 0.2) 0%, rgba(8, 28, 35, 0.2) 100%)',
+      editor: 'radial-gradient(circle at 15% 50%, rgba(10, 50, 70, 0.1) 0%, transparent 60%)',
+    },
+  },
+  hover: {
+    light: alphaColors.dark[5],
+    dark: alphaColors.light[5],
+  },
+  active: {
+    light: alphaColors.dark[10],
+    dark: alphaColors.light[10],
+  },
+  input: {
+    boxShadow: '0 0 0 1px rgba(49, 151, 149, 0.15)',
+    light: {
+      bg: 'rgba(240, 249, 255, 0.7)',
+      hoverBg: 'rgba(236, 252, 255, 0.9)',
+      outlineColor: 'rgba(49, 151, 149, 0.4)',
+    },
+    dark: {
+      bg: 'rgba(16, 42, 54, 0.4)',
+      hoverBg: 'rgba(20, 45, 60, 0.6)',
+      outlineColor: 'rgba(79, 209, 197, 0.5)',
+    },
+  },
+};
+
 // Semantic tokens - map raw colors to functional purposes
 export const tokens = {
   light: {
@@ -203,31 +713,27 @@ export const tokens = {
         inactive: palette.neutral[600],
         hover: alphaColors.dark[5],
         indicator: palette.primary[500],
-        activeBg: 'rgba(45, 212, 191, 0.05)',
-        closeHover: alphaColors.dark[5],
+        activeBg: sharedComponentTokens.tab.activeBg,
+        closeHover: sharedComponentTokens.tab.closeHover,
       },
       card: {
-        activeBg: 'rgba(226, 232, 240, 0.8)',
-        activeHoverBg: 'rgba(226, 232, 240, 0.9)',
-        activeColor: palette.secondary[800],
-        icon: palette.neutral[500],
-        activeIcon: palette.secondary[700],
-        boxShadow: 'inset 0 0 0 1px rgba(79, 209, 197, 0.3)',
+        ...sharedComponentTokens.card.light,
+        boxShadow: sharedComponentTokens.card.boxShadow,
       },
       button: {
         delete: {
-          hover: 'rgba(255, 0, 0, 0.1)',
+          hover: sharedComponentTokens.button.delete.hover,
           color: palette.status.error.main,
         },
         expand: {
-          hover: alphaColors.dark[5],
+          hover: sharedComponentTokens.button.expand.hover,
         },
       },
       sortable: {
-        activeBg: 'rgba(226, 232, 240, 0.8)',
-        activeHoverBg: 'rgba(226, 232, 240, 0.9)',
-        inactiveHoverBg: 'rgba(237, 242, 247, 0.8)',
-        activeColor: palette.primary[700],
+        activeBg: sharedComponentTokens.sortable.activeBg,
+        activeHoverBg: sharedComponentTokens.sortable.activeHoverBg,
+        inactiveHoverBg: sharedComponentTokens.sortable.inactiveHoverBg,
+        activeColor: sharedComponentTokens.sortable.activeColor,
       },
       sidebar: {
         activeBg: 'rgba(49, 151, 149, 0.1)',
@@ -242,16 +748,16 @@ export const tokens = {
           bg: palette.neutral[50],
           borderColor: palette.neutral[200],
           textColor: palette.neutral[800],
-          iconBg: palette.status.info.main,
-          closeColor: palette.neutral[600],
-          closeHoverColor: palette.neutral[900],
+          iconBg: sharedComponentTokens.dialog.header.iconBg,
+          closeColor: sharedComponentTokens.dialog.header.closeColor,
+          closeHoverColor: sharedComponentTokens.dialog.header.closeHoverColor,
         },
         action: {
           primary: {
             bg: palette.status.info.main,
             hoverBg: palette.status.info.light,
             activeBg: palette.status.info.main,
-            boxShadow: '0 2px 10px rgba(74, 144, 226, 0.2)',
+            boxShadow: sharedComponentTokens.dialog.action.primary.boxShadow,
           },
           secondary: {
             bg: palette.neutral[100],
@@ -262,67 +768,38 @@ export const tokens = {
             bg: palette.status.error.main,
             hoverBg: palette.status.error.light,
             activeBg: palette.status.error.main,
-            boxShadow: '0 2px 10px rgba(254, 178, 178, 0.2)',
+            boxShadow: sharedComponentTokens.dialog.action.danger.boxShadow,
           },
         },
         pricing: {
-          headerBg: palette.status.info.light,
-          headerColor: palette.status.info.dark,
-          freePlanBg: palette.pure.white,
-          freePlanHeadingColor: palette.neutral[700],
-          premiumPlanBg: palette.status.info.light,
-          premiumPlanBorderColor: palette.status.info.main,
-          premiumPlanTagBg: palette.status.info.main,
-          premiumPlanHeadingColor: palette.status.info.dark,
-          premiumPlanTextColor: palette.status.info.dark,
-          premiumPlanPriceColor: palette.status.info.dark,
-          premiumPlanDisclaimerColor: palette.status.info.dark,
+          headerBg: sharedComponentTokens.dialog.pricing.headerBg,
+          headerColor: sharedComponentTokens.dialog.pricing.headerColor,
+          freePlanBg: sharedComponentTokens.dialog.pricing.freePlanBg,
+          freePlanHeadingColor: sharedComponentTokens.dialog.pricing.freePlanHeadingColor,
+          premiumPlanBg: sharedComponentTokens.dialog.pricing.premiumPlanBg,
+          premiumPlanBorderColor: sharedComponentTokens.dialog.pricing.premiumPlanBorderColor,
+          premiumPlanTagBg: sharedComponentTokens.dialog.pricing.premiumPlanTagBg,
+          premiumPlanHeadingColor: sharedComponentTokens.dialog.pricing.premiumPlanHeadingColor,
+          premiumPlanTextColor: sharedComponentTokens.dialog.pricing.premiumPlanTextColor,
+          premiumPlanPriceColor: sharedComponentTokens.dialog.pricing.premiumPlanPriceColor,
+          premiumPlanDisclaimerColor: sharedComponentTokens.dialog.pricing.premiumPlanDisclaimerColor,
         },
       },
-      alert: {
-        success: {
-          bg: 'rgba(47, 133, 90, 0.8)',
-          borderColor: palette.status.success.main,
-          iconColor: palette.status.success.main,
-          iconBg: 'rgba(47, 133, 90, 0.2)',
-        },
-        error: {
-          bg: 'rgba(229, 62, 62, 0.8)',
-          borderColor: palette.status.error.main,
-          iconColor: palette.status.error.main,
-          iconBg: 'rgba(229, 62, 62, 0.2)',
-        },
-        warning: {
-          bg: 'rgba(221, 107, 32, 0.8)',
-          borderColor: palette.status.warning.main,
-          iconColor: palette.status.warning.main,
-          iconBg: 'rgba(221, 107, 32, 0.2)',
-        },
-        info: {
-          bg: 'rgba(49, 130, 206, 0.8)',
-          borderColor: palette.status.info.main,
-          iconColor: palette.status.info.main,
-          iconBg: 'rgba(49, 130, 206, 0.2)',
-        },
-        boxShadow: {
-          dark: '0 4px 12px rgba(0, 0, 0, 0.3)',
-          light: '0 4px 12px rgba(0, 0, 0, 0.1)',
-        },
-      },
+      alert: sharedComponentTokens.alert,
       navbar: {
         bg: palette.pure.white,
         borderColor: palette.neutral[200],
         boxShadow: 'sm',
         logoColor: palette.neutral[800],
-        logoHoverColor: palette.secondary[600],
+        logoHoverColor: sharedComponentTokens.navbar.logoHoverColor,
         mobileMenuButtonColor: palette.neutral[700],
-        mobileMenuButtonHoverBg: palette.neutral[100],
+        mobileMenuButtonHoverBg: sharedComponentTokens.navbar.mobileMenuButtonHoverBg,
       },
       colorMode: {
-        hoverBorderColor: palette.primary[400],
-        hoverBg: 'rgba(129, 230, 217, 0.2)',
-        iconColor: palette.secondary[600],
-        textColor: palette.neutral[700],
+        hoverBorderColor: sharedComponentTokens.colorMode.hoverBorderColor,
+        hoverBg: sharedComponentTokens.colorMode.hoverBg,
+        iconColor: sharedComponentTokens.colorMode.iconColor,
+        textColor: sharedComponentTokens.colorMode.textColor,
       },
       cookieBanner: {
         bg: palette.pure.white,
@@ -332,71 +809,62 @@ export const tokens = {
           borderColor: palette.neutral[300],
           color: palette.neutral[700],
           hoverBg: palette.neutral[100],
-          hoverBorderColor: palette.neutral[400],
+          hoverBorderColor: sharedComponentTokens.cookieBanner.rejectButton.hoverBorderColor,
         },
       },
       titleLink: {
         color: 'rgba(30, 60, 110, 0.9)',
         shadow: '0 0 25px rgba(100, 180, 255, 0.3)',
-        underlineBg: 'rgba(70, 160, 200, 0.8)',
-        underlineShadow: '0 0 10px rgba(70, 160, 200, 0.4)',
+        underlineBg: sharedComponentTokens.titleLink.underlineBg,
+        underlineShadow: sharedComponentTokens.titleLink.underlineShadow,
       },
       sectionHeading: {
         color: 'rgba(30, 60, 110, 0.9)',
         shadow: '0 1px 2px rgba(0,0,0,0.1)',
-        decorBg: 'rgba(70, 160, 200, 0.8)',
-        decorShadow: '0 0 10px rgba(70, 160, 200, 0.4)',
+        decorBg: sharedComponentTokens.sectionHeading.decorBg,
+        decorShadow: sharedComponentTokens.sectionHeading.decorShadow,
         borderColor: palette.neutral[200],
-        hoverBg: palette.neutral[50],
+        hoverBg: sharedComponentTokens.sectionHeading.hoverBg,
       },
       auth: {
         errorBg: palette.status.error.light,
-        errorColor: palette.status.error.dark,
+        errorColor: sharedComponentTokens.auth.errorColor,
         dividerBg: palette.neutral[200],
-        dividerColor: palette.neutral[500],
+        dividerColor: sharedComponentTokens.auth.dividerColor,
         deleteWarningBg: palette.status.error.light,
-        deleteWarningColor: palette.status.error.dark,
-        deleteWarningBorder: palette.status.error.main,
+        deleteWarningColor: sharedComponentTokens.auth.deleteWarningColor,
+        deleteWarningBorder: sharedComponentTokens.auth.deleteWarningBorder,
       },
       danger: {
-        bg: palette.status.error.light,
-        borderColor: palette.status.error.light,
-        iconBg: palette.status.error.main,
-        iconColor: palette.pure.white,
-        headingColor: palette.status.error.dark,
-        textColor: palette.status.error.dark,
-        highlightBg: palette.status.error.light,
-        highlightBorderColor: palette.status.error.main,
-        buttonBg: palette.status.error.main,
-        buttonHoverBg: palette.status.error.light,
-        buttonActiveBg: palette.status.error.main,
-        buttonShadow: '0 2px 10px rgba(254, 178, 178, 0.2)',
-        toggleBg: '#4A5568',
+        bg: sharedComponentTokens.danger.light.bg,
+        borderColor: sharedComponentTokens.danger.light.borderColor,
+        iconBg: sharedComponentTokens.danger.iconBg,
+        iconColor: sharedComponentTokens.danger.iconColor,
+        headingColor: sharedComponentTokens.danger.light.headingColor,
+        textColor: sharedComponentTokens.danger.light.textColor,
+        highlightBg: sharedComponentTokens.danger.light.highlightBg,
+        highlightBorderColor: sharedComponentTokens.danger.light.highlightBorderColor,
+        buttonBg: sharedComponentTokens.danger.light.buttonBg,
+        buttonHoverBg: sharedComponentTokens.danger.light.buttonHoverBg,
+        buttonActiveBg: sharedComponentTokens.danger.light.buttonActiveBg,
+        buttonShadow: sharedComponentTokens.danger.buttonShadow,
+        toggleBg: sharedComponentTokens.danger.toggleBg,
       },
-      tiptap: {
-        textColor: '#1A202C',
-        blockquoteBorderColor: '#CBD5E0',
-        blockquoteTextColor: '#4A5568',
-        codeBlockBg: '#F7FAFC',
-        codeBlockColor: '#1A202C',
-        codeInlineBg: 'rgba(237, 242, 247, 0.7)',
-        placeholderColor: '#A0AEC0',
-        hrColor: '#E2E8F0',
-      },
+      tiptap: sharedComponentTokens.tiptap.light,
       policy: {
         headingColor: palette.neutral[700],
-        textColor: palette.neutral[700],
+        textColor: sharedComponentTokens.policy.textColor,
       },
       editorToolbar: {
         bg: palette.neutral[50],
         borderColor: palette.neutral[200],
-        dividerColor: palette.neutral[200],
+        dividerColor: sharedComponentTokens.editorToolbar.dividerColor,
       },
       icon: {
-        bg: 'rgba(20, 184, 166, 0.1)',
+        bg: sharedComponentTokens.icon.bg,
       },
       featureIcon: {
-        bg: alphaColors.primary[10],
+        bg: sharedComponentTokens.featureIcon.bg,
         color: '#2c7a7b',
       },
       primaryButton: {
@@ -405,23 +873,23 @@ export const tokens = {
         activeBg: palette.primary[700],
         border: palette.primary[500],
         hoverBorder: palette.primary[600],
-        color: 'white',
+        color: sharedComponentTokens.primaryButton.color,
       },
       overlay: {
-        bg: 'rgba(255, 255, 255, 0.2)',
-        hoverBg: 'rgba(255, 255, 255, 0.3)',
-        scrollbarThumb: 'rgba(49, 151, 149, 0.2)',
+        bg: sharedComponentTokens.overlay.light.bg,
+        hoverBg: sharedComponentTokens.overlay.light.hoverBg,
+        scrollbarThumb: sharedComponentTokens.overlay.scrollbarThumb,
       },
       footer: {
         bg: palette.neutral[50],
         borderColor: palette.neutral[200],
-        dividerColor: palette.neutral[200],
+        dividerColor: sharedComponentTokens.footer.dividerColor,
       },
       input: {
-        bg: 'rgba(240, 249, 255, 0.7)',
-        textareaHoverBg: 'rgba(236, 252, 255, 0.9)',
-        outlineColor: 'rgba(49, 151, 149, 0.4)',
-        boxShadow: '0 0 0 1px rgba(49, 151, 149, 0.15)',
+        bg: sharedComponentTokens.input.light.bg,
+        textareaHoverBg: sharedComponentTokens.input.light.hoverBg,
+        outlineColor: sharedComponentTokens.input.light.outlineColor,
+        boxShadow: sharedComponentTokens.input.boxShadow,
       },
     },
   },
@@ -486,20 +954,16 @@ export const tokens = {
         closeHover: alphaColors.light[10],
       },
       card: {
-        activeBg: 'rgba(45, 55, 72, 0.4)',
-        activeHoverBg: 'rgba(45, 55, 72, 0.5)',
-        activeColor: palette.secondary[100],
-        icon: palette.neutral[500],
-        activeIcon: palette.secondary[200],
-        boxShadow: 'inset 0 0 0 1px rgba(79, 209, 197, 0.3)',
+        ...sharedComponentTokens.card.dark,
+        boxShadow: sharedComponentTokens.card.boxShadow,
       },
       button: {
         delete: {
-          hover: 'rgba(255, 0, 0, 0.15)',
+          hover: sharedComponentTokens.button.delete.hover,
           color: palette.status.error.light,
         },
         expand: {
-          hover: alphaColors.light[10],
+          hover: sharedComponentTokens.button.expand.hover,
         },
       },
       sortable: {
@@ -521,7 +985,7 @@ export const tokens = {
           bg: palette.neutral[800],
           borderColor: palette.neutral[700],
           textColor: palette.pure.white,
-          iconBg: palette.status.info.main,
+          iconBg: sharedComponentTokens.dialog.header.iconBg,
           closeColor: palette.neutral[300],
           closeHoverColor: palette.pure.white,
         },
@@ -530,7 +994,7 @@ export const tokens = {
             bg: palette.status.info.dark,
             hoverBg: palette.status.info.main,
             activeBg: palette.status.info.dark,
-            boxShadow: '0 2px 10px rgba(74, 144, 226, 0.15)',
+            boxShadow: sharedComponentTokens.dialog.action.primary.boxShadow,
           },
           secondary: {
             bg: palette.neutral[700],
@@ -541,7 +1005,7 @@ export const tokens = {
             bg: palette.status.error.dark,
             hoverBg: palette.status.error.main,
             activeBg: palette.status.error.dark,
-            boxShadow: '0 2px 10px rgba(254, 178, 178, 0.15)',
+            boxShadow: sharedComponentTokens.dialog.action.danger.boxShadow,
           },
         },
         pricing: {
@@ -558,36 +1022,7 @@ export const tokens = {
           premiumPlanDisclaimerColor: palette.status.info.light,
         },
       },
-      alert: {
-        success: {
-          bg: 'rgba(47, 133, 90, 0.8)',
-          borderColor: palette.status.success.main,
-          iconColor: palette.status.success.main,
-          iconBg: 'rgba(47, 133, 90, 0.2)',
-        },
-        error: {
-          bg: 'rgba(229, 62, 62, 0.8)',
-          borderColor: palette.status.error.main,
-          iconColor: palette.status.error.main,
-          iconBg: 'rgba(229, 62, 62, 0.2)',
-        },
-        warning: {
-          bg: 'rgba(221, 107, 32, 0.8)',
-          borderColor: palette.status.warning.main,
-          iconColor: palette.status.warning.main,
-          iconBg: 'rgba(221, 107, 32, 0.2)',
-        },
-        info: {
-          bg: 'rgba(49, 130, 206, 0.8)',
-          borderColor: palette.status.info.main,
-          iconColor: palette.status.info.main,
-          iconBg: 'rgba(49, 130, 206, 0.2)',
-        },
-        boxShadow: {
-          dark: '0 4px 12px rgba(0, 0, 0, 0.3)',
-          light: '0 4px 12px rgba(0, 0, 0, 0.1)',
-        },
-      },
+      alert: sharedComponentTokens.alert,
       navbar: {
         bg: palette.neutral[900],
         borderColor: 'var(--chakra-colors-white-alpha-100)',
@@ -632,50 +1067,41 @@ export const tokens = {
         errorBg: 'rgba(254, 178, 178, 0.2)',
         errorColor: 'var(--chakra-colors-red-200)',
         dividerBg: 'rgba(255, 255, 255, 0.2)',
-        dividerColor: palette.neutral[400],
+        dividerColor: sharedComponentTokens.auth.dividerColor,
         deleteWarningBg: 'rgba(254, 215, 215, 0.2)',
         deleteWarningColor: 'var(--chakra-colors-red-200)',
-        deleteWarningBorder: palette.status.error.main,
+        deleteWarningBorder: sharedComponentTokens.auth.deleteWarningBorder,
       },
       danger: {
-        bg: palette.status.error.dark,
-        borderColor: 'var(--chakra-colors-red-800)',
-        iconBg: palette.status.error.main,
-        iconColor: palette.pure.white,
-        headingColor: palette.pure.white,
-        textColor: 'var(--chakra-colors-red-300)',
-        highlightBg: 'rgba(229, 62, 62, 0.15)',
-        highlightBorderColor: palette.status.error.main,
-        buttonBg: 'var(--chakra-colors-red-600)',
-        buttonHoverBg: palette.status.error.main,
-        buttonActiveBg: 'var(--chakra-colors-red-600)',
-        buttonShadow: '0 2px 10px rgba(254, 178, 178, 0.15)',
-        toggleBg: '#4A5568',
+        bg: sharedComponentTokens.danger.dark.bg,
+        borderColor: sharedComponentTokens.danger.dark.borderColor,
+        iconBg: sharedComponentTokens.danger.iconBg,
+        iconColor: sharedComponentTokens.danger.iconColor,
+        headingColor: sharedComponentTokens.danger.dark.headingColor,
+        textColor: sharedComponentTokens.danger.dark.textColor,
+        highlightBg: sharedComponentTokens.danger.dark.highlightBg,
+        highlightBorderColor: sharedComponentTokens.danger.dark.highlightBorderColor,
+        buttonBg: sharedComponentTokens.danger.dark.buttonBg,
+        buttonHoverBg: sharedComponentTokens.danger.dark.buttonHoverBg,
+        buttonActiveBg: sharedComponentTokens.danger.dark.buttonActiveBg,
+        buttonShadow: sharedComponentTokens.danger.buttonShadow,
+        toggleBg: sharedComponentTokens.danger.toggleBg,
       },
-      tiptap: {
-        textColor: '#E2E8F0',
-        blockquoteBorderColor: '#4A5568',
-        blockquoteTextColor: '#A0AEC0',
-        codeBlockBg: '#2D3748',
-        codeBlockColor: '#E2E8F0',
-        codeInlineBg: 'rgba(45, 55, 72, 0.5)',
-        placeholderColor: '#718096',
-        hrColor: '#4A5568',
-      },
+      tiptap: sharedComponentTokens.tiptap.dark,
       policy: {
         headingColor: palette.neutral[100],
-        textColor: palette.neutral[300],
+        textColor: sharedComponentTokens.policy.textColor,
       },
       editorToolbar: {
         bg: palette.neutral[800],
         borderColor: palette.neutral[700],
-        dividerColor: palette.neutral[700],
+        dividerColor: sharedComponentTokens.editorToolbar.dividerColor,
       },
       icon: {
-        bg: 'rgba(20, 184, 166, 0.2)',
+        bg: sharedComponentTokens.icon.bg,
       },
       featureIcon: {
-        bg: alphaColors.primary[10],
+        bg: sharedComponentTokens.featureIcon.bg,
         color: '#4FD1C5',
       },
       primaryButton: {
@@ -684,23 +1110,23 @@ export const tokens = {
         activeBg: palette.primary[700],
         border: palette.primary[600],
         hoverBorder: palette.primary[500],
-        color: 'white',
+        color: sharedComponentTokens.primaryButton.color,
       },
       overlay: {
-        bg: alphaColors.dark[20],
-        hoverBg: alphaColors.dark[30],
-        scrollbarThumb: alphaColors.primary[30],
+        bg: sharedComponentTokens.overlay.dark.bg,
+        hoverBg: sharedComponentTokens.overlay.dark.hoverBg,
+        scrollbarThumb: sharedComponentTokens.overlay.scrollbarThumb,
       },
       footer: {
         bg: palette.neutral[900],
         borderColor: palette.neutral[700],
-        dividerColor: palette.neutral[700],
+        dividerColor: sharedComponentTokens.footer.dividerColor,
       },
       input: {
-        bg: 'rgba(16, 42, 54, 0.4)',
-        textareaHoverBg: 'rgba(20, 45, 60, 0.6)',
-        outlineColor: 'rgba(79, 209, 197, 0.5)',
-        boxShadow: '0 0 0 1px rgba(79, 209, 197, 0.15)',
+        bg: sharedComponentTokens.input.dark.bg,
+        textareaHoverBg: sharedComponentTokens.input.dark.hoverBg,
+        outlineColor: sharedComponentTokens.input.dark.outlineColor,
+        boxShadow: sharedComponentTokens.input.boxShadow,
       },
     },
   },
@@ -711,49 +1137,38 @@ export const elementStyles = {
   light: {
     // Gradients
     gradient: {
-      background:
-        'radial-gradient(circle at 25% 10%, rgba(100, 200, 230, 0.05) 0%, transparent 50%), radial-gradient(circle at 75% 90%, rgba(79, 209, 197, 0.04) 0%, transparent 50%)',
-      header:
-        'linear-gradient(to right, rgba(236, 253, 255, 0.8) 0%, rgba(236, 250, 254, 0.8) 100%)',
-      sidebar:
-        'linear-gradient(to bottom, rgba(236, 253, 255, 0.5) 0%, rgba(240, 248, 255, 0.5) 100%)',
-      editor:
-        'radial-gradient(circle at 15% 50%, rgba(240, 255, 255, 0.4) 0%, transparent 70%), radial-gradient(circle at 85% 30%, rgba(224, 250, 250, 0.3) 0%, transparent 60%)',
+      background: sharedComponentTokens.gradient.light.background,
+      header: sharedComponentTokens.gradient.light.header,
+      sidebar: sharedComponentTokens.gradient.light.sidebar,
+      editor: sharedComponentTokens.gradient.light.editor,
     },
 
     // Shadows
     shadow: {
-      button: '0 2px 5px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04)',
-      sm: '0px 1px 2px rgba(0, 0, 0, 0.03), 0px 0px 1px rgba(0, 0, 0, 0.03)',
-      md: '0px 2px 4px rgba(0, 0, 0, 0.04), 0px 0px 1px rgba(0, 0, 0, 0.03)',
-      lg: '0px 4px 6px rgba(0, 0, 0, 0.03), 0px 1px 3px rgba(0, 0, 0, 0.03)',
-      xl: '0px 8px 12px rgba(0, 0, 0, 0.03), 0px 1px 2px rgba(0, 0, 0, 0.02)',
-      '2xl': '0px 12px 24px rgba(0, 0, 0, 0.03), 0px 1px 2px rgba(0, 0, 0, 0.02)',
-      editor: '0 2px 10px rgba(0, 0, 0, 0.04)',
+      subtle: sharedComponentTokens.shadow.subtle.light,
+      medium: sharedComponentTokens.shadow.medium.light,
+      strong: sharedComponentTokens.shadow.strong.light,
+      button: sharedComponentTokens.shadow.subtle.light,
+      editor: sharedComponentTokens.shadow.subtle.light,
     },
   },
 
   dark: {
     // Gradients
     gradient: {
-      background:
-        'radial-gradient(circle at 25% 10%, rgba(10, 60, 80, 0.1) 0%, transparent 50%), radial-gradient(circle at 75% 90%, rgba(16, 70, 90, 0.08) 0%, transparent 50%)',
-      header: 'linear-gradient(to right, rgba(17, 45, 60, 0.8) 0%, rgba(12, 35, 47, 0.8) 100%)',
-      sidebar: 'linear-gradient(to bottom, rgba(32, 67, 84, 0.2) 0%, rgba(8, 28, 35, 0.2) 100%)',
-      editor:
-        'radial-gradient(circle at 15% 50%, rgba(10, 50, 70, 0.1) 0%, transparent 60%), radial-gradient(circle at 85% 30%, rgba(10, 50, 70, 0.08) 0%, transparent 50%)',
+      background: sharedComponentTokens.gradient.dark.background,
+      header: sharedComponentTokens.gradient.dark.header,
+      sidebar: sharedComponentTokens.gradient.dark.sidebar,
+      editor: sharedComponentTokens.gradient.dark.editor,
     },
 
     // Shadows
     shadow: {
-      button: '0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1)',
-      sm: '0px 2px 4px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
-      md: '0px 4px 8px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
-      lg: '0px 8px 16px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
-      xl: '0px 16px 24px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
-      '2xl':
-        '0px 24px 40px color-mix(in srgb, black 64%, transparent), 0px 0px 1px inset color-mix(in srgb, var(--chakra-colors-gray-300) 30%, transparent)',
-      editor: '0 4px 20px rgba(0, 0, 0, 0.2)',
+      subtle: sharedComponentTokens.shadow.subtle.dark,
+      medium: sharedComponentTokens.shadow.medium.dark,
+      strong: sharedComponentTokens.shadow.strong.dark,
+      button: sharedComponentTokens.shadow.subtle.dark,
+      editor: sharedComponentTokens.shadow.medium.dark,
     },
   },
 };

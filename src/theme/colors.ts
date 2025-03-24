@@ -547,11 +547,11 @@ export const darkElementStyles: ThemeElementStyles = {
 
   // Shadows
   buttonShadow: elementStyles.dark.shadow.button,
-  boxShadowSm: elementStyles.dark.shadow.sm,
-  boxShadowMd: elementStyles.dark.shadow.md,
-  boxShadowLg: elementStyles.dark.shadow.lg,
-  boxShadowXl: elementStyles.dark.shadow.xl,
-  boxShadow2xl: elementStyles.dark.shadow['2xl'],
+  boxShadowSm: elementStyles.dark.shadow.subtle,
+  boxShadowMd: elementStyles.dark.shadow.medium,
+  boxShadowLg: elementStyles.dark.shadow.strong,
+  boxShadowXl: elementStyles.dark.shadow.strong,
+  boxShadow2xl: elementStyles.dark.shadow.strong,
   editorShadow: elementStyles.dark.shadow.editor,
 };
 
@@ -565,11 +565,11 @@ export const lightElementStyles: ThemeElementStyles = {
 
   // Shadows - more refined with less intensity
   buttonShadow: elementStyles.light.shadow.button,
-  boxShadowSm: elementStyles.light.shadow.sm,
-  boxShadowMd: elementStyles.light.shadow.md,
-  boxShadowLg: elementStyles.light.shadow.lg,
-  boxShadowXl: elementStyles.light.shadow.xl,
-  boxShadow2xl: elementStyles.light.shadow['2xl'],
+  boxShadowSm: elementStyles.light.shadow.subtle,
+  boxShadowMd: elementStyles.light.shadow.medium,
+  boxShadowLg: elementStyles.light.shadow.strong,
+  boxShadowXl: elementStyles.light.shadow.strong,
+  boxShadow2xl: elementStyles.light.shadow.strong,
   editorShadow: elementStyles.light.shadow.editor,
 };
 
