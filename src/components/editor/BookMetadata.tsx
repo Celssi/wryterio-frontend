@@ -35,13 +35,11 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
         variant="line"
         value={activeTab.toString()}
         onValueChange={e => setActiveTab(parseInt(e.value))}
-        css={{
-          background: colors.subHeaderBg,
-          borderBottom: '1px',
-          borderColor: colors.borderColor,
-        }}
+        background={colors.subHeaderBg}
+        borderBottom="1px"
+        borderColor={colors.borderColor}
       >
-        <Tabs.List>
+        <Tabs.List display="flex" justifyContent={{ base: 'center', md: 'start' }}>
           <Tabs.Trigger
             value="0"
             py={2.5}

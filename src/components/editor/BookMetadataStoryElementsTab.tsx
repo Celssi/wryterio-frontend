@@ -218,7 +218,7 @@ export const BookMetadataStoryElementsTab = observer(() => {
         </Box>
       ) : (
         <>
-          <Flex my={4} gap={4} alignItems="center">
+          <Flex my={4} gap={4} alignItems="center" w="full">
             <Text fontWeight="medium">{t('editor.storyElements.filterBy')}:</Text>
             <Select.Root
               collection={filterTypes}
@@ -265,7 +265,7 @@ export const BookMetadataStoryElementsTab = observer(() => {
             </Select.Root>
           </Flex>
 
-          <VStack gap={4} w="full">
+          <VStack gap={4} w="full" maxW="800px" alignItems="flex-start">
             {filteredElements.map(element => (
               <Box
                 key={element.id}
@@ -284,36 +284,36 @@ export const BookMetadataStoryElementsTab = observer(() => {
               >
                 <Flex justify="space-between" align="start" gap={4}>
                   <Box flex="1">
-                    <Flex align="center" gap={2} mb={2}>
-                      <Text fontWeight="medium" color={colors.textColor}>
+                    <Badge
+                      colorScheme={
+                        element.type === 'character'
+                          ? colors.alertInfoIconColor
+                          : element.type === 'place'
+                            ? colors.alertSuccessIconColor
+                            : colors.alertWarningIconColor
+                      }
+                      borderRadius="md"
+                      px={2}
+                      py={1}
+                      fontWeight="medium"
+                      textTransform="capitalize"
+                      border="1px solid"
+                      borderColor={
+                        element.type === 'character'
+                          ? colors.alertInfoBorderColor
+                          : element.type === 'place'
+                            ? colors.alertSuccessBorderColor
+                            : colors.alertWarningBorderColor
+                      }
+                    >
+                      {t(`editor.storyElements.badge.${element.type}`) || element.type}
+                    </Badge>
+                    <VStack gap={2} mt={4} alignItems="flex-start" w="full">
+                      <Text fontWeight="bolder" color={colors.headingColor}>
                         {element.name}
                       </Text>
-                      <Badge
-                        colorScheme={
-                          element.type === 'character'
-                            ? colors.alertInfoIconColor
-                            : element.type === 'place'
-                              ? colors.alertSuccessIconColor
-                              : colors.alertWarningIconColor
-                        }
-                        borderRadius="md"
-                        px={2}
-                        py={1}
-                        fontWeight="medium"
-                        textTransform="capitalize"
-                        border="1px solid"
-                        borderColor={
-                          element.type === 'character'
-                            ? colors.alertInfoBorderColor
-                            : element.type === 'place'
-                              ? colors.alertSuccessBorderColor
-                              : colors.alertWarningBorderColor
-                        }
-                      >
-                        {t(`editor.storyElements.badge.${element.type}`) || element.type}
-                      </Badge>
-                    </Flex>
-                    <Text color={colors.textColor}>{element.description}</Text>
+                      <Text color={colors.textColor}>{element.description}</Text>
+                    </VStack>
                   </Box>
                   <Flex gap={2}>
                     <IconButton

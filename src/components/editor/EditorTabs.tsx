@@ -95,10 +95,9 @@ export const EditorTabs = observer(
             <Box
               flex="1"
               overflow="hidden"
-              css={{
-                position: 'relative',
-                maxWidth: 'calc(100% - 70px)',
-              }}
+              w="full"
+              position="relative"
+              maxWidth={isBookMetadataVisible ? '100%' : 'calc(100% - 70px)'}
             >
               <Tabs.List
                 css={{
@@ -241,58 +240,55 @@ export const EditorTabs = observer(
             </Box>
 
             {/* Tab Controls */}
-            <Flex align="center" mx={3} flexShrink={0} minWidth="65px" justify="flex-end">
-              {/* Only show these controls when metadata tab is not active */}
-              {!isBookMetadataVisible && (
-                <>
-                  {/* Settings button */}
-                  <IconButton
-                    icon={Settings}
-                    onClick={editorStateStore.toggleSettingsBar}
-                    size="sm"
-                    css={{
-                      marginRight: '8px',
-                      '&:hover': {
-                        bg: colors.tabHoverBg,
-                      },
-                    }}
-                  />
+            {!isBookMetadataVisible && (
+              <Flex align="center" mx={3} flexShrink={0} minWidth="65px" justify="flex-end">
+                {/* Settings button */}
+                <IconButton
+                  icon={Settings}
+                  onClick={editorStateStore.toggleSettingsBar}
+                  size="sm"
+                  css={{
+                    marginRight: '8px',
+                    '&:hover': {
+                      bg: colors.tabHoverBg,
+                    },
+                  }}
+                />
 
-                  {/* Fullscreen toggle */}
-                  <IconButton
-                    icon={editorStateStore.isFullscreen ? Minimize2 : Maximize2}
-                    onClick={() => editorStateStore.setFullscreen(!editorStateStore.isFullscreen)}
-                    size={editorStateStore.isFullscreen ? 'lg' : 'sm'}
-                    position={editorStateStore.isFullscreen ? 'absolute' : undefined}
-                    top={editorStateStore.isFullscreen ? '-10' : undefined}
-                    right={
-                      editorStateStore.isFullscreen
-                        ? { base: 'initial', md: 'calc(10vw)' }
-                        : undefined
-                    }
-                    zIndex={editorStateStore.isFullscreen ? 9999 : 1}
-                    css={{
-                      transition: 'all 0.2s ease',
-                      borderRadius: '8px',
-                      '& svg': {
-                        width: editorStateStore.isFullscreen ? '32px' : '16px',
-                        height: editorStateStore.isFullscreen ? '32px' : '16px',
-                      },
-                      '&:hover': {
-                        transform: 'scale(1.1)',
-                        bg: colors.tabHoverBg,
-                        boxShadow: isDark
-                          ? '0 0 12px rgba(255, 255, 255, 0.1)'
-                          : '0 0 12px rgba(0, 0, 0, 0.1)',
-                      },
-                      '&:active': {
-                        transform: 'scale(0.95)',
-                      },
-                    }}
-                  />
-                </>
-              )}
-            </Flex>
+                {/* Fullscreen toggle */}
+                <IconButton
+                  icon={editorStateStore.isFullscreen ? Minimize2 : Maximize2}
+                  onClick={() => editorStateStore.setFullscreen(!editorStateStore.isFullscreen)}
+                  size={editorStateStore.isFullscreen ? 'lg' : 'sm'}
+                  position={editorStateStore.isFullscreen ? 'absolute' : undefined}
+                  top={editorStateStore.isFullscreen ? '-10' : undefined}
+                  right={
+                    editorStateStore.isFullscreen
+                      ? { base: 'initial', md: 'calc(10vw)' }
+                      : undefined
+                  }
+                  zIndex={editorStateStore.isFullscreen ? 9999 : 1}
+                  css={{
+                    transition: 'all 0.2s ease',
+                    borderRadius: '8px',
+                    '& svg': {
+                      width: editorStateStore.isFullscreen ? '32px' : '16px',
+                      height: editorStateStore.isFullscreen ? '32px' : '16px',
+                    },
+                    '&:hover': {
+                      transform: 'scale(1.1)',
+                      bg: colors.tabHoverBg,
+                      boxShadow: isDark
+                        ? '0 0 12px rgba(255, 255, 255, 0.1)'
+                        : '0 0 12px rgba(0, 0, 0, 0.1)',
+                    },
+                    '&:active': {
+                      transform: 'scale(0.95)',
+                    },
+                  }}
+                />
+              </Flex>
+            )}
           </Flex>
           <Tabs.Indicator
             mt="-1.5px"

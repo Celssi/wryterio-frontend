@@ -73,7 +73,7 @@ const EditorPage = observer(() => {
 
   return (
     <Flex
-      h="100vh"
+      minH="100vh"
       overflow="hidden"
       bg={colors.bgColor}
       position="relative"

@@ -12,8 +12,7 @@ export const BookMetadataBasicTab = observer(() => {
   const { t } = useLocalization();
   const { colors } = useThemeValues();
   const { currentBook } = useBookStateStore();
-  const { updateBookTitle, updateBookAuthor, updateBookDescription, updateBookTargetWordCount } =
-    useBookOperationsStore();
+  const bookOperationsStore = useBookOperationsStore();
 
   if (!currentBook) return null;
 
@@ -38,7 +37,7 @@ export const BookMetadataBasicTab = observer(() => {
     <VStack gap={4} p={4} maxW="800px">
       <Input
         value={currentBook.title}
-        onChange={e => updateBookTitle(e.target.value)}
+        onChange={e => bookOperationsStore.updateBookTitle(e.target.value)}
         placeholder={t('editor.placeholders.bookTitle')}
         label={t('editor.placeholders.bookTitle')}
         color={colors.headingColor}
@@ -47,7 +46,7 @@ export const BookMetadataBasicTab = observer(() => {
 
       <Input
         value={currentBook.author || ''}
-        onChange={e => updateBookAuthor(e.target.value)}
+        onChange={e => bookOperationsStore.updateBookAuthor(e.target.value)}
         placeholder={t('editor.placeholders.bookAuthor')}
         label={t('editor.placeholders.bookAuthor')}
         textOverflow="ellipsis"
@@ -57,18 +56,18 @@ export const BookMetadataBasicTab = observer(() => {
         <Field.Label>{t('editor.placeholders.bookDescription')}</Field.Label>
         <Textarea
           value={currentBook.description || ''}
-          onChange={e => updateBookDescription(e.target.value)}
+          onChange={e => bookOperationsStore.updateBookDescription(e.target.value)}
           placeholder={t('editor.placeholders.bookDescription')}
           minHeight="120px"
         />
       </Field.Root>
 
-      <Separator />
+      <Separator w="full" mb="2" />
 
       <Flex gap={4} direction={{ base: 'column', md: 'row' }} w="full">
         <Input
           value={currentBook.targetWordCount || ''}
-          onChange={e => updateBookTargetWordCount(e.target.value)}
+          onChange={e => bookOperationsStore.updateBookTargetWordCount(e.target.value)}
           placeholder={t('editor.placeholders.targetWordCount')}
           label={t('editor.placeholders.targetWordCount')}
           textOverflow="ellipsis"

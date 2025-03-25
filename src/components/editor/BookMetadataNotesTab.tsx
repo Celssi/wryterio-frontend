@@ -71,6 +71,7 @@ export const BookMetadataNotesTab = observer(() => {
           onClick={handleAddNote}
           disabled={!newNoteContent.trim()}
           boxShadow={elementStyles.boxShadowLg}
+          w={{ base: 'full', md: 'auto' }}
         >
           <Flex align="center" gap={2}>
             <Plus size={16} />
@@ -111,6 +112,7 @@ export const BookMetadataNotesTab = observer(() => {
               }}
               transition="all 0.2s"
               w="full"
+              maxW="800px"
             >
               <Flex justify="space-between" align="start" gap={4}>
                 <Text flex="1" color={colors.textColor}>
