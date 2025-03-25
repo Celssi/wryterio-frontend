@@ -331,7 +331,7 @@ export default function ProfilePage() {
     }
   };
 
-  if (loading) {
+  if (loading || isDeleting) {
     // Initial loading state
     return (
       <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="800px">
