@@ -14,9 +14,12 @@
       "googleConnectingButton": "Verbindung wird hergestellt...",
       "noAccountText": "Haben Sie noch kein Konto?",
       "registerLink": "Registrieren",
+      "forgotPassword": "Passwort vergessen?",
+      "resetEmailSent": "Passwort-Reset-E-Mail wurde gesendet. Bitte überprüfen Sie Ihren Posteingang.",
       "loading": "Wird geladen...",
       "errors": {
-        "credentialsRequired": "E-Mail und Passwort sind erforderlich"
+        "credentialsRequired": "E-Mail und Passwort sind erforderlich",
+        "emailRequired": "E-Mail ist für die Passwortzurücksetzung erforderlich"
       }
     },
     "register": {

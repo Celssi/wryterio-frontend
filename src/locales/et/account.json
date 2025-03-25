@@ -14,9 +14,12 @@
       "googleConnectingButton": "Ühendamine...",
       "noAccountText": "Pole kontot?",
       "registerLink": "Registreeru",
+      "forgotPassword": "Unustasid parooli?",
+      "resetEmailSent": "Parooli taastamise e-post on saadetud. Palun kontrolli oma postkasti.",
       "loading": "Laadimine...",
       "errors": {
-        "credentialsRequired": "E-post ja parool on vajalikud"
+        "credentialsRequired": "E-post ja parool on vajalikud",
+        "emailRequired": "E-post on vajalik parooli taastamiseks"
       }
     },
     "register": {

@@ -14,9 +14,12 @@
       "googleConnectingButton": "Conectando...",
       "noAccountText": "Não tem uma conta?",
       "registerLink": "Registrar",
+      "forgotPassword": "Esqueceu sua senha?",
+      "resetEmailSent": "Um e-mail de redefinição de senha foi enviado. Por favor, verifique sua caixa de entrada.",
       "loading": "Carregando...",
       "errors": {
-        "credentialsRequired": "Email e senha são obrigatórios"
+        "credentialsRequired": "Email e senha são obrigatórios",
+        "emailRequired": "Email é obrigatório para redefinir a senha"
       }
     },
     "register": {

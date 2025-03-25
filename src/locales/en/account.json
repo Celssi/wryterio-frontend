@@ -14,9 +14,12 @@
       "googleConnectingButton": "Connecting...",
       "noAccountText": "Don't have an account?",
       "registerLink": "Register",
+      "forgotPassword": "Forgot Password?",
+      "resetEmailSent": "Password reset email has been sent. Please check your inbox.",
       "loading": "Loading...",
       "errors": {
-        "credentialsRequired": "Email and password are required"
+        "credentialsRequired": "Email and password are required",
+        "emailRequired": "Email is required for password reset"
       }
     },
     "register": {

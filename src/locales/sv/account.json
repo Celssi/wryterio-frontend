@@ -14,9 +14,12 @@
       "googleConnectingButton": "Ansluter...",
       "noAccountText": "Har du inget konto?",
       "registerLink": "Registrera",
+      "forgotPassword": "Glömt lösenord?",
+      "resetEmailSent": "Ett lösenordsåterställningsmail har skickats. Kontrollera din inkorg.",
       "loading": "Laddar...",
       "errors": {
-        "credentialsRequired": "E-post och lösenord krävs"
+        "credentialsRequired": "E-post och lösenord krävs",
+        "emailRequired": "E-post krävs för lösenordsåterställning"
       }
     },
     "register": {

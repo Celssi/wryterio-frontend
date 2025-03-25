@@ -14,9 +14,12 @@
       "googleConnectingButton": "Connessione in corso...",
       "noAccountText": "Non hai un account?",
       "registerLink": "Registrati",
+      "forgotPassword": "Password dimenticata?",
+      "resetEmailSent": "È stato inviato un'email per il ripristino della password. Controlla la tua casella di posta.",
       "loading": "Caricamento...",
       "errors": {
-        "credentialsRequired": "Email e password sono richieste"
+        "credentialsRequired": "Email e password sono richieste",
+        "emailRequired": "L'email è richiesta per il ripristino della password"
       }
     },
     "register": {

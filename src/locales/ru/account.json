@@ -14,9 +14,12 @@
       "googleConnectingButton": "Соединение...",
       "noAccountText": "Нет учетной записи?",
       "registerLink": "Зарегистрироваться",
+      "forgotPassword": "Забыли пароль?",
+      "resetEmailSent": "Отправлено письмо для сброса пароля. Пожалуйста, проверьте вашу почту.",
       "loading": "Загрузка...",
       "errors": {
-        "credentialsRequired": "Требуется ввести электронную почту и пароль"
+        "credentialsRequired": "Требуется ввести электронную почту и пароль",
+        "emailRequired": "Электронная почта требуется для сброса пароля"
       }
     },
     "register": {

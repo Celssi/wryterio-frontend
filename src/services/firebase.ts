@@ -7,6 +7,7 @@ import {
   getAuth,
   GoogleAuthProvider,
   reauthenticateWithCredential,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
   updatePassword,
@@ -151,6 +152,17 @@ export const deleteUserAccount = async (user: User, password: string) => {
     await firebaseDeleteUser(user);
     return true;
   } catch (error) {
+    throw error;
+  }
+};
+
+export const sendPasswordReset = async (email: string) => {
+  try {
+    await sendPasswordResetEmail(auth, email);
+    return true;
+  } catch (error) {
+    const errorDetails = errorService.formatAuthError(error);
+    errorService.handleError(errorDetails);
     throw error;
   }
 };

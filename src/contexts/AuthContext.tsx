@@ -4,6 +4,7 @@ import { LogCategory, loggingService } from '@/services';
 import {
   auth,
   deleteUserAccount,
+  sendPasswordReset,
   signIn,
   signInWithGoogle,
   signOut,
@@ -30,6 +31,7 @@ interface AuthContextType {
   googleLogin: () => Promise<void>;
   updatePassword: (currentPassword: string, newPassword: string) => Promise<boolean>;
   deleteAccount: (password?: string) => Promise<boolean>;
+  resetPassword: (email: string) => Promise<boolean>;
   clearError: () => void;
 }
 
@@ -318,6 +320,35 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
+  const resetPassword = async (email: string) => {
+    try {
+      setError(null);
+      setLoading(true);
+
+      const startTime = performance.now();
+      await sendPasswordReset(email);
+      const endTime = performance.now();
+
+      loggingService.logPerformance('Password reset email sent', endTime - startTime);
+      loggingService.trackFeatureUsage('account_management', 'password_reset_requested');
+
+      return true;
+    } catch (err: Error | unknown) {
+      const errorMessage =
+        err instanceof Error ? err.message : 'Failed to send password reset email';
+      setError(errorMessage);
+
+      loggingService.error('Password reset failed', LogCategory.ERROR, {
+        error: errorMessage,
+        email,
+      });
+
+      return false;
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const clearError = () => {
     setError(null);
   };
@@ -334,6 +365,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         googleLogin,
         updatePassword,
         deleteAccount,
+        resetPassword,
         clearError,
       }}
     >

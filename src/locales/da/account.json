@@ -14,9 +14,12 @@
       "googleConnectingButton": "Forbinder...",
       "noAccountText": "Har du ikke en konto?",
       "registerLink": "Tilmeld dig",
+      "forgotPassword": "Glemt adgangskode?",
+      "resetEmailSent": "Der er sendt en nulstilling af adgangskode via email. Tjek venligst din indbakke.",
       "loading": "Indlæser...",
       "errors": {
-        "credentialsRequired": "Email og adgangskode er påkrævet"
+        "credentialsRequired": "Email og adgangskode er påkrævet",
+        "emailRequired": "Email er påkrævet for at nulstille adgangskode"
       }
     },
     "register": {

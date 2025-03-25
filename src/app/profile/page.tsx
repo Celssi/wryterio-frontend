@@ -1,12 +1,12 @@
 'use client';
 
-import { Button, ConfirmationDialog, useThemeValues } from '@/components/ui';
+import { Button, ConfirmationDialog, Input, useThemeValues } from '@/components/ui';
 import { PageContainer, Section } from '@/components/ui/base';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/useToast';
 import { SubscriptionStatus, UserSubscription } from '@/models';
 import { subscriptionService } from '@/services';
-import { Box, Field, Flex, Heading, Input, Text, VStack } from '@chakra-ui/react';
+import { Box, Field, Flex, Heading, Text, VStack } from '@chakra-ui/react';
 import { Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -561,28 +561,18 @@ export default function ProfilePage() {
         onConfirm={handleDeleteAccount}
         title={t('deleteAccountConfirmation')}
         message={
-          <>
+          <Flex gap={4} direction="column">
             <Text mb={4}>{t('deleteAccountWarning')}</Text>
             {!shouldContinueDelete && !isGoogleUser && (
-              <Box mt={4}>
-                <Field.Label color={colors.textColor} mb={2}>
-                  {t('currentPasswordLabel')}
-                </Field.Label>
-                <Input
-                  type="password"
-                  value={deletePassword}
-                  onChange={e => setDeletePassword(e.target.value)}
-                  placeholder={t('currentPasswordPlaceholder')}
-                  bg={colors.inputBg}
-                  borderColor={colors.inputBorderColor}
-                  _focus={{
-                    borderColor: colors.inputFocusBorderColor,
-                    boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                  }}
-                />
-              </Box>
+              <Input
+                label={t('currentPasswordLabel')}
+                type="password"
+                value={deletePassword}
+                onChange={e => setDeletePassword(e.target.value)}
+                placeholder={t('currentPasswordPlaceholder')}
+              />
             )}
-          </>
+          </Flex>
         }
         confirmButtonText={isDeleting ? 'Deleting...' : t('confirmDelete')}
         cancelRef={cancelRef as any}

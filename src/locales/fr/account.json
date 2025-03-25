@@ -2,16 +2,24 @@
   "auth": {
     "login": {
       "title": "Connexion",
-      "email": "Email",
-      "password": "Mot de passe",
-      "button": "Se connecter",
-      "forgotPassword": "Mot de passe oublié?",
-      "registerPrompt": "Vous n'avez pas de compte?",
+      "subtitle": "Accédez à vos projets d'écriture",
+      "emailLabel": "Email",
+      "emailPlaceholder": "votreemail@exemple.com",
+      "passwordLabel": "Mot de passe",
+      "passwordPlaceholder": "********",
+      "loginButton": "Se connecter",
+      "loggingInButton": "Connexion en cours...",
+      "orDivider": "OU",
+      "googleButton": "Continuer avec Google",
+      "googleConnectingButton": "Connexion en cours...",
+      "noAccountText": "Vous n'avez pas de compte ?",
       "registerLink": "S'inscrire",
+      "forgotPassword": "Mot de passe oublié ?",
+      "resetEmailSent": "Un lien de réinitialisation a été envoyé. Veuillez vérifier votre boîte de réception.",
+      "loading": "Chargement...",
       "errors": {
-        "invalidCredentials": "Email ou mot de passe incorrect",
-        "userNotFound": "Utilisateur non trouvé",
-        "serverError": "Erreur du serveur, veuillez réessayer plus tard"
+        "credentialsRequired": "L'email et le mot de passe sont requis",
+        "emailRequired": "L'email est requis pour la réinitialisation du mot de passe"
       }
     },
     "register": {

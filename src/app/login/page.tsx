@@ -7,14 +7,15 @@ import { Box, Flex, Text, VStack } from '@chakra-ui/react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, MouseEvent, useEffect, useState } from 'react';
 import { FcGoogle } from 'react-icons/fc';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { user, login, googleLogin, error, clearError } = useAuth();
+  const [isResetEmailSent, setIsResetEmailSent] = useState(false);
+  const { user, login, googleLogin, error, clearError, resetPassword } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
   const isAccountDeletion = searchParams.get('action') === 'delete';
@@ -67,6 +68,25 @@ export default function LoginPage() {
     }
   };
 
+  const handleForgotPassword = async (e: MouseEvent) => {
+    e.preventDefault();
+    if (!email) {
+      setErrorMessage(t('errors.emailRequired'));
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const success = await resetPassword(email);
+      if (success) {
+        setIsResetEmailSent(true);
+        setErrorMessage(null);
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="600px">
       <Section accentColor={colors.accentColor}>
@@ -87,6 +107,18 @@ export default function LoginPage() {
         {errorMessage && (
           <Box p={3} bg={colors.authErrorBg} color={colors.authErrorColor} mb={4} borderRadius="md">
             {errorMessage}
+          </Box>
+        )}
+
+        {isResetEmailSent && (
+          <Box
+            p={3}
+            bg={colors.alertSuccessBg}
+            color={colors.alertSuccessIconColor}
+            mb={4}
+            borderRadius="md"
+          >
+            {t('resetEmailSent')}
           </Box>
         )}
 
@@ -124,6 +156,20 @@ export default function LoginPage() {
             </Button>
           </VStack>
         </form>
+
+        {!isAccountDeletion && (
+          <Box mt={2} textAlign="right">
+            <Button
+              variant="ghost"
+              onClick={handleForgotPassword}
+              disabled={isSubmitting}
+              color={colors.accentColor}
+              _hover={{ textDecoration: 'underline' }}
+            >
+              {t('forgotPassword')}
+            </Button>
+          </Box>
+        )}
 
         <Box my={6}>
           <Flex align="center" my={4}>

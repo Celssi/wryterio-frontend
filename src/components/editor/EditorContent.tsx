@@ -112,16 +112,23 @@ export const EditorContent = observer(() => {
   // Render empty state when no book is selected
   if (!currentBook) {
     return (
-      <EmptyStateContainer>
-        <Box textAlign="center">
-          <Box position="relative" mb={8} width="100%">
-            <GradientTitle>{t('editor.noBookSelected')}</GradientTitle>
-          </Box>
-          <Text fontSize="lg" mb={6} maxW="600px" textAlign="center">
-            {t('editor.welcome.description')}
-          </Text>
-        </Box>
-      </EmptyStateContainer>
+      <Box position="relative" width="100%" height="100%">
+        <Flex direction="column" overflow="hidden" h="100%">
+          {/* Book Header */}
+          <BookHeader />
+
+          <EmptyStateContainer>
+            <Box textAlign="center">
+              <Box position="relative" mb={8} width="100%">
+                <GradientTitle>{t('editor.noBookSelected')}</GradientTitle>
+              </Box>
+              <Text fontSize="lg" mb={6} maxW="600px" textAlign="center">
+                {t('editor.welcome.description')}
+              </Text>
+            </Box>
+          </EmptyStateContainer>
+        </Flex>
+      </Box>
     );
   }
 

@@ -14,9 +14,12 @@
       "googleConnectingButton": "Conectando...",
       "noAccountText": "¿No tienes una cuenta?",
       "registerLink": "Registrarse",
+      "forgotPassword": "¿Olvidaste tu contraseña?",
+      "resetEmailSent": "Se ha enviado un correo de restablecimiento de contraseña. Por favor, revisa tu bandeja de entrada.",
       "loading": "Cargando...",
       "errors": {
-        "credentialsRequired": "Se requiere correo electrónico y contraseña"
+        "credentialsRequired": "Se requiere correo electrónico y contraseña",
+        "emailRequired": "Se requiere correo electrónico para restablecer la contraseña"
       }
     },
     "register": {

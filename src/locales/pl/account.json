@@ -14,9 +14,12 @@
       "googleConnectingButton": "Łączenie...",
       "noAccountText": "Nie masz konta?",
       "registerLink": "Zarejestruj się",
+      "forgotPassword": "Zapomniałeś hasła?",
+      "resetEmailSent": "Wysłano e-mail z resetowaniem hasła. Sprawdź swoją skrzynkę odbiorczą.",
       "loading": "Ładowanie...",
       "errors": {
-        "credentialsRequired": "Email i hasło są wymagane"
+        "credentialsRequired": "Email i hasło są wymagane",
+        "emailRequired": "Email jest wymagany do resetowania hasła"
       }
     },
     "register": {

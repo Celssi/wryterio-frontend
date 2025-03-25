@@ -14,9 +14,12 @@
       "googleConnectingButton": "Yhdistetään...",
       "noAccountText": "Eikö sinulla ole tiliä?",
       "registerLink": "Rekisteröidy",
+      "forgotPassword": "Unohditko salasanan?",
+      "resetEmailSent": "Salasanan palautuslinkki on lähetetty. Tarkista sähköpostisi.",
       "loading": "Ladataan...",
       "errors": {
-        "credentialsRequired": "Sähköposti ja salasana vaaditaan"
+        "credentialsRequired": "Sähköposti ja salasana vaaditaan",
+        "emailRequired": "Sähköposti vaaditaan salasanan palautusta varten"
       }
     },
     "register": {

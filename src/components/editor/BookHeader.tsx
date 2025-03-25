@@ -13,8 +13,8 @@ import { usePomodoro } from './hooks/usePomodoro';
 import { IconButton } from './ui';
 
 interface BookHeaderProps extends BoxProps {
-  bookTitle: string;
-  book: Book;
+  bookTitle?: string;
+  book?: Book;
 }
 
 export const BookHeader = observer(({ bookTitle, book, ...props }: BookHeaderProps) => {
@@ -62,7 +62,9 @@ export const BookHeader = observer(({ bookTitle, book, ...props }: BookHeaderPro
   }
 
   const totalWordCount =
-    book.chapters?.reduce((total, chapter) => total + countWords(chapter.content || ''), 0) || 0;
+    book && book.chapters
+      ? book.chapters.reduce((total, chapter) => total + countWords(chapter.content || ''), 0)
+      : 0;
 
   return (
     <Box position="relative" width="100%" {...props}>
@@ -76,20 +78,22 @@ export const BookHeader = observer(({ bookTitle, book, ...props }: BookHeaderPro
         bg={colors.headerBg}
         direction={{ base: 'column', md: 'row' }}
       >
-        <Flex w="full" align="center" gap="2">
-          <Box display={{ base: 'none', md: 'visible' }}>
-            <BookOpen size={18} color={colors.iconColor} />
-          </Box>
-          <Heading
-            fontSize="lg"
-            fontWeight="bold"
-            mt="2px"
-            ml={{ base: 12, md: 0 }}
-            pr={{ base: 4, md: 0 }}
-          >
-            {bookTitle}
-          </Heading>
-        </Flex>
+        {book && (
+          <Flex w="full" align="center" gap="2">
+            <Box display={{ base: 'none', md: 'visible' }}>
+              <BookOpen size={18} color={colors.iconColor} />
+            </Box>
+            <Heading
+              fontSize="lg"
+              fontWeight="bold"
+              mt="2px"
+              ml={{ base: 12, md: 0 }}
+              pr={{ base: 4, md: 0 }}
+            >
+              {bookTitle}
+            </Heading>
+          </Flex>
+        )}
 
         <Flex>
           {/* Word count display */}
@@ -99,6 +103,7 @@ export const BookHeader = observer(({ bookTitle, book, ...props }: BookHeaderPro
               targetWordCount={book.targetWordCount}
               mx={2}
               display={{ base: 'none', md: 'flex' }}
+              justifyContent="center"
             />
           )}
 
@@ -109,47 +114,51 @@ export const BookHeader = observer(({ bookTitle, book, ...props }: BookHeaderPro
           <IconButton icon={FileQuestion} href="/guide" aria-label="Guide" />
 
           {/* Pomodoro button */}
-          <IconButton
-            icon={Clock}
-            isActive={isPomodoroActive}
-            label={pomodoroButtonLabel}
-            onClick={() => {
-              if (isPomodoroActive) {
-                togglePomodoro();
-              } else {
-                openPomodoroModal();
-              }
-            }}
-            bg={isPomodoroActive ? phaseColor : undefined}
-            borderColor={isPomodoroActive ? phaseColor : undefined}
-            _hover={{
-              bg: isPomodoroActive ? phaseColor : undefined,
-            }}
-          />
+          {book && (
+            <IconButton
+              icon={Clock}
+              isActive={isPomodoroActive}
+              label={pomodoroButtonLabel}
+              onClick={() => {
+                if (isPomodoroActive) {
+                  togglePomodoro();
+                } else {
+                  openPomodoroModal();
+                }
+              }}
+              bg={isPomodoroActive ? phaseColor : undefined}
+              borderColor={isPomodoroActive ? phaseColor : undefined}
+              _hover={{
+                bg: isPomodoroActive ? phaseColor : undefined,
+              }}
+            />
+          )}
 
           {/* Danger mode button */}
-          <IconButton
-            icon={Skull}
-            isActive={isDangerMode}
-            label={dangerButtonLabel}
-            onClick={() => {
-              if (isDangerMode) {
-                toggleDangerMode(totalWordCount);
-              } else {
-                openDangerModeModal();
+          {book && (
+            <IconButton
+              icon={Skull}
+              isActive={isDangerMode}
+              label={dangerButtonLabel}
+              onClick={() => {
+                if (isDangerMode) {
+                  toggleDangerMode(totalWordCount);
+                } else {
+                  openDangerModeModal();
+                }
+              }}
+              bg={isDangerMode ? 'red.500' : undefined}
+              borderColor={isDangerMode ? 'red.500' : undefined}
+              animation={
+                isDangerMode && dangerExtremeMode && dangerIsIdle && extremeModeTimeRemaining > 0
+                  ? 'pulse'
+                  : undefined
               }
-            }}
-            bg={isDangerMode ? 'red.500' : undefined}
-            borderColor={isDangerMode ? 'red.500' : undefined}
-            animation={
-              isDangerMode && dangerExtremeMode && dangerIsIdle && extremeModeTimeRemaining > 0
-                ? 'pulse'
-                : undefined
-            }
-            _hover={{
-              bg: isDangerMode ? 'red.600' : undefined,
-            }}
-          />
+              _hover={{
+                bg: isDangerMode ? 'red.600' : undefined,
+              }}
+            />
+          )}
         </Flex>
       </Flex>
     </Box>

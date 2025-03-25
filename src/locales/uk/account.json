@@ -14,9 +14,12 @@
       "googleConnectingButton": "З'єднання...",
       "noAccountText": "Немає облікового запису?",
       "registerLink": "Зареєструватися",
+      "forgotPassword": "Забули пароль?",
+      "resetEmailSent": "Надіслано лист для скидання пароля. Будь ласка, перевірте вашу пошту.",
       "loading": "Завантаження...",
       "errors": {
-        "credentialsRequired": "Потрібно ввести електронну пошту та пароль"
+        "credentialsRequired": "Потрібно ввести електронну пошту та пароль",
+        "emailRequired": "Електронна пошта потрібна для скидання пароля"
       }
     },
     "register": {

@@ -14,9 +14,12 @@
       "googleConnectingButton": "Kobler til...",
       "noAccountText": "Har du ikke konto?",
       "registerLink": "Registrer deg",
+      "forgotPassword": "Glemt passord?",
+      "resetEmailSent": "E-post for tilbakestilling av passord er sendt. Vennligst sjekk innboksen din.",
       "loading": "Laster...",
       "errors": {
-        "credentialsRequired": "E-post og passord er påkrevd"
+        "credentialsRequired": "E-post og passord er påkrevd",
+        "emailRequired": "E-post er påkrevd for tilbakestilling av passord"
       }
     },
     "register": {
