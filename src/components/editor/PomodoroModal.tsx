@@ -55,7 +55,7 @@ export const PomodoroModal = observer(({ isOpen, onClose }: PomodoroModalProps) 
           transition="all 0.2s ease-in-out"
         />
         <Dialog.Positioner>
-          <Box pt="10vh">
+          <Box pt={{ base: '2vh', md: '10vh' }}>
             <Dialog.Content
               bg={colors.contentBgColor}
               borderColor={colors.borderColor}
