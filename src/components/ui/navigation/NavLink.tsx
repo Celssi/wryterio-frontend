@@ -13,6 +13,7 @@ interface NavLinkProps {
   variant?: 'primary' | 'secondary' | 'minimal';
   fontSize?: string;
   textTransform?: string;
+  isExternal?: boolean;
 }
 
 export const NavLink = ({
@@ -22,6 +23,7 @@ export const NavLink = ({
   variant = 'primary',
   fontSize = 'sm',
   textTransform = 'uppercase',
+  isExternal = false,
 }: NavLinkProps) => {
   const pathname = usePathname();
   const isActive = pathname === href;
@@ -60,7 +62,7 @@ export const NavLink = ({
 
   return (
     <ChakraLink
-      as={Link}
+      as={isExternal ? 'a' : Link}
       href={href}
       onClick={onClick}
       fontWeight={isActive ? 'bold' : 'normal'}
@@ -71,6 +73,8 @@ export const NavLink = ({
       alignItems="center"
       textDecoration="none"
       transition="all 0.2s"
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener noreferrer' : undefined}
       {...variantStyles[variant]}
     >
       {children}

@@ -220,6 +220,62 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
                 </NavLink>
               </VStack>
             </Box>
+
+            {/* Other Projects group */}
+            <Box minW={{ base: '100%', md: '160px' }}>
+              <Heading
+                size="xs"
+                mb={4}
+                color={colors.footerHeadingColor}
+                textTransform="uppercase"
+                letterSpacing="wider"
+                fontWeight="bold"
+                position="relative"
+                textAlign="center"
+                width="100%"
+                _after={{
+                  content: '""',
+                  position: 'absolute',
+                  bottom: '-8px',
+                  left: '50%',
+                  transform: 'translateX(-50%)',
+                  width: '40px',
+                  height: '2px',
+                  bg: colors.accentColor,
+                }}
+              >
+                {t('nav.otherProjects')}
+              </Heading>
+              <VStack align="center" gap={3} mt={4} width="100%">
+                <NavLink
+                  href="https://journario.com"
+                  variant="secondary"
+                  fontSize="sm"
+                  textTransform="none"
+                  isExternal
+                >
+                  Journario
+                </NavLink>
+                <NavLink
+                  href="https://esotericwitch.com"
+                  variant="secondary"
+                  fontSize="sm"
+                  textTransform="none"
+                  isExternal
+                >
+                  Esoteric Witch
+                </NavLink>
+                <NavLink
+                  href="https://celssi.fi"
+                  variant="secondary"
+                  fontSize="sm"
+                  textTransform="none"
+                  isExternal
+                >
+                  Celssi
+                </NavLink>
+              </VStack>
+            </Box>
           </Flex>
 
           {/* Custom divider instead of Chakra's Divider */}
