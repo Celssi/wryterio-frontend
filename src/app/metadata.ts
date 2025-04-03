@@ -35,14 +35,14 @@ export const metadata: Metadata = {
       'Empower your writing process with Wryterio, a modern app that helps authors organize and write books with multiple chapters.',
     siteName: 'Wryterio',
     locale: 'en_US',
-    images: [{ url: '/icons/og.png', width: 1200, height: 630, alt: 'Wryterio' }],
+    images: [{ url: '/logo.png', alt: 'Wryterio' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Wryterio - A Writing App for Authors',
     description:
       'Empower your writing process with Wryterio, a modern app that helps authors organize and write books with multiple chapters.',
-    images: [{ url: '/icons/og.png', width: 1200, height: 630, alt: 'Wryterio' }],
+    images: [{ url: '/logo.png', alt: 'Wryterio' }],
   },
   alternates: {
     canonical: 'https://www.wryterio.com',

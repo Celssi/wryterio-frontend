@@ -9,14 +9,16 @@ export const metadata: Metadata = {
     title: 'Changelog | Wryterio',
     description:
       "Stay up to date with the latest features and improvements in Wryterio. View our changelog to see what's new.",
+    images: [{ url: '/logo.png', alt: 'Wryterio' }],
   },
   twitter: {
     title: 'Changelog | Wryterio',
     description:
       "Stay up to date with the latest features and improvements in Wryterio. View our changelog to see what's new.",
+    images: [{ url: '/logo.png', alt: 'Wryterio' }],
   },
 };
 
 export default function ChangelogLayout({ children }: { children: ReactNode }) {
-  return children;
+  return <>{children}</>;
 }

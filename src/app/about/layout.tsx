@@ -9,14 +9,16 @@ export const metadata: Metadata = {
     title: 'About Wryterio - Our Story and Mission',
     description:
       'Learn about Wryterio, a modern writing application designed for authors who want to focus on what matters most - their words. Discover our mission and future plans.',
+    images: [{ url: '/logo.png', alt: 'Wryterio' }],
   },
   twitter: {
     title: 'About Wryterio - Our Story and Mission',
     description:
       'Learn about Wryterio, a modern writing application designed for authors who want to focus on what matters most - their words. Discover our mission and future plans.',
+    images: [{ url: '/logo.png', alt: 'Wryterio' }],
   },
 };
 
 export default function AboutLayout({ children }: { children: ReactNode }) {
-  return children;
+  return <>{children}</>;
 }

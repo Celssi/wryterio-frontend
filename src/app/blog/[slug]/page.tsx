@@ -33,6 +33,16 @@ export async function generateMetadata(props: {
   return {
     title: `${post.title} | Wryterio.com`,
     description: post.description,
+    openGraph: {
+      title: `${post.title} | Wryterio.com`,
+      description: post.description,
+      images: [{ url: '/logo.png', alt: 'Wryterio' }],
+    },
+    twitter: {
+      title: `${post.title} | Wryterio.com`,
+      description: post.description,
+      images: [{ url: '/logo.png', alt: 'Wryterio' }],
+    },
   };
 }
 

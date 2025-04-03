@@ -24,6 +24,21 @@ const nextConfig: NextConfig = {
     turbo: {},
   },
   output: 'standalone' as const,
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'www.wryterio.com',
+          },
+        ],
+        destination: 'https://wryterio.com/:path*',
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default analyzeBundles(withNextIntl(withPWA(pwaConfig)(nextConfig)));
