@@ -191,6 +191,15 @@
       "longBreakMessage": "Tubli! Tee pikem paus, et taastuda.",
       "pomodoroActive": "Pomodoro aktiivne"
     },
+    "export": {
+      "title": "EKSPORDI RAAMAT",
+      "description": "Ekspordi oma raamatu sisu erinevates formaatides kasutamiseks teistes rakendustes või avaldamiseks.",
+      "formatLabel": "Vali formaat:",
+      "formatDocx": "Word dokument (.docx)",
+      "formatMarkdown": "Markdown dokument (.md)",
+      "exportButton": "Ekspordi Raamat",
+      "downloadReady": "Sinu eksport on allalaadimiseks valmis"
+    },
     "addBook": "Lisa raamat",
     "subchapter": "Alapeatükk",
     "addSubchapter": "Lisa alapeatükk"

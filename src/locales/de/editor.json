@@ -191,6 +191,15 @@
       "longBreakMessage": "Gut gemacht! Gönn dir eine längere Pause zum Auftanken.",
       "pomodoroActive": "Pomodoro aktiv"
     },
+    "export": {
+      "title": "BUCH EXPORTIEREN",
+      "description": "Exportieren Sie Ihren Buchinhalt in verschiedenen Formaten zur Verwendung in anderen Anwendungen oder zum Veröffentlichen.",
+      "formatLabel": "Format auswählen:",
+      "formatDocx": "Word-Dokument (.docx)",
+      "formatMarkdown": "Markdown-Dokument (.md)",
+      "exportButton": "Buch exportieren",
+      "downloadReady": "Ihr Export ist zum Herunterladen bereit"
+    },
     "addBook": "Buch hinzufügen",
     "subchapter": "Unterkapitel",
     "addSubchapter": "Unterkapitel hinzufügen"

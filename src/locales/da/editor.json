@@ -191,6 +191,15 @@
       "longBreakMessage": "Godt klaret! Tag en længere pause for at genoplade.",
       "pomodoroActive": "Pomodoro Aktiv"
     },
+    "export": {
+      "title": "EKSPORTER BOG",
+      "description": "Eksporter dit bogindhold i forskellige formater til brug i andre applikationer eller til udgivelse.",
+      "formatLabel": "Vælg format:",
+      "formatDocx": "Word-dokument (.docx)",
+      "formatMarkdown": "Markdown-dokument (.md)",
+      "exportButton": "Eksporter Bog",
+      "downloadReady": "Din eksport er klar til download"
+    },
     "addBook": "Tilføj Bog",
     "subchapter": "Underkapitel",
     "addSubchapter": "Tilføj Underkapitel"

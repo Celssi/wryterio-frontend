@@ -6,7 +6,7 @@ import { Book } from '@/models';
 import { useBookStateStore, useEditorStateStore } from '@/stores';
 import { countWords } from '@/utils/wordCountUtils';
 import { Box, BoxProps, Flex, Heading } from '@chakra-ui/react';
-import { BookOpen, Clock, FileQuestion, Skull, User } from 'lucide-react';
+import { BookOpen, Clock, FileDown, FileQuestion, Skull, User } from 'lucide-react';
 import { observer } from 'mobx-react';
 
 import { usePomodoro } from './hooks/usePomodoro';
@@ -33,6 +33,7 @@ export const BookHeader = observer(({ bookTitle, book, ...props }: BookHeaderPro
     togglePomodoro,
     openPomodoroModal,
     openDangerModeModal,
+    openExportModal,
   } = editorStateStore;
   const currentChapterId = bookStateStore.currentChapter?.id;
   const { extremeModeTimeRemaining } = useDangerMode(currentChapterId);
@@ -112,6 +113,11 @@ export const BookHeader = observer(({ bookTitle, book, ...props }: BookHeaderPro
 
           {/* Guide button */}
           <IconButton icon={FileQuestion} href="/guide" aria-label="Guide" />
+
+          {/* Export button */}
+          {book && (
+            <IconButton icon={FileDown} onClick={() => openExportModal()} aria-label="Export" />
+          )}
 
           {/* Pomodoro button */}
           {book && (

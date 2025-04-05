@@ -191,6 +191,15 @@
       "longBreakMessage": "Hyvin tehty! Pidä pidempi tauko ladataksesi akkusi.",
       "pomodoroActive": "Pomodoro aktiivinen"
     },
+    "export": {
+      "title": "VIE KIRJA",
+      "description": "Vie kirjasi sisältö eri muodoissa käytettäväksi muissa sovelluksissa tai julkaisua varten.",
+      "formatLabel": "Valitse muoto:",
+      "formatDocx": "Word-dokumentti (.docx)",
+      "formatMarkdown": "Markdown-dokumentti (.md)",
+      "exportButton": "Vie Kirja",
+      "downloadReady": "Vientisi on valmis ladattavaksi"
+    },
     "addBook": "Lisää kirja",
     "subchapter": "Alaluku",
     "addSubchapter": "Lisää alaluku"

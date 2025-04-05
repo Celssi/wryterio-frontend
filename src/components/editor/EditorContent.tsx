@@ -21,6 +21,7 @@ import { useEffect, useState } from 'react';
 import { BookHeader } from './BookHeader';
 import { DangerModeModal } from './DangerModeModal';
 import { EditorTabs } from './EditorTabs';
+import { ExportModal } from './ExportModal';
 import { PomodoroModal } from './PomodoroModal';
 
 export const EditorContent = observer(() => {
@@ -45,6 +46,8 @@ export const EditorContent = observer(() => {
     isPomodoroModalOpen,
     closeDangerModeModal,
     closePomodoroModal,
+    isExportModalOpen,
+    closeExportModal,
   } = editorStateStore;
 
   // Track if book metadata tab is visible
@@ -224,6 +227,9 @@ export const EditorContent = observer(() => {
 
       {/* Pomodoro Modal */}
       <PomodoroModal isOpen={isPomodoroModalOpen} onClose={() => closePomodoroModal()} />
+
+      {/* Export Modal */}
+      <ExportModal isOpen={isExportModalOpen} onClose={() => closeExportModal()} />
     </Box>
   );
 });

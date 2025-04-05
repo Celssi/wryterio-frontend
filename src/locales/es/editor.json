@@ -191,6 +191,15 @@
       "longBreakMessage": "¡Bien hecho! Toma un descanso más largo para recargarte.",
       "pomodoroActive": "Pomodoro Activo"
     },
+    "export": {
+      "title": "EXPORTAR LIBRO",
+      "description": "Exporta el contenido de tu libro en diferentes formatos para usarlo en otras aplicaciones o para publicarlo.",
+      "formatLabel": "Selecciona el formato:",
+      "formatDocx": "Documento Word (.docx)",
+      "formatMarkdown": "Documento Markdown (.md)",
+      "exportButton": "Exportar Libro",
+      "downloadReady": "Tu exportación está lista para descargar"
+    },
     "addBook": "Añadir Libro",
     "subchapter": "Subcapítulo",
     "addSubchapter": "Añadir Subcapítulo"

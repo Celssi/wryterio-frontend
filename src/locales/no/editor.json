@@ -191,6 +191,15 @@
       "longBreakMessage": "Godt jobbet! Ta en lengre pause for å lade batteriene.",
       "pomodoroActive": "Pomodoro aktiv"
     },
+    "export": {
+      "title": "EKSPORTER BOK",
+      "description": "Eksporter bokinnholdet ditt i forskjellige formater for bruk i andre applikasjoner eller for publisering.",
+      "formatLabel": "Velg format:",
+      "formatDocx": "Word-dokument (.docx)",
+      "formatMarkdown": "Markdown-dokument (.md)",
+      "exportButton": "Eksporter Bok",
+      "downloadReady": "Eksporten din er klar for nedlasting"
+    },
     "addBook": "Legg til bok",
     "subchapter": "Underkapittel",
     "addSubchapter": "Legg til underkapittel"

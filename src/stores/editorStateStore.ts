@@ -16,6 +16,7 @@ export class EditorStateStore {
   // Modal states
   isPomodoroModalOpen: boolean = false;
   isDangerModeModalOpen: boolean = false;
+  isExportModalOpen: boolean = false;
 
   // Danger mode states
   isDangerMode: boolean = false;
@@ -67,6 +68,8 @@ export class EditorStateStore {
     this.closePomodoroModal = this.closePomodoroModal.bind(this);
     this.openDangerModeModal = this.openDangerModeModal.bind(this);
     this.closeDangerModeModal = this.closeDangerModeModal.bind(this);
+    this.openExportModal = this.openExportModal.bind(this);
+    this.closeExportModal = this.closeExportModal.bind(this);
   }
 
   /**
@@ -320,5 +323,19 @@ export class EditorStateStore {
    */
   closeDangerModeModal() {
     this.isDangerModeModalOpen = false;
+  }
+
+  /**
+   * Open export modal
+   */
+  openExportModal() {
+    this.isExportModalOpen = true;
+  }
+
+  /**
+   * Close export modal
+   */
+  closeExportModal() {
+    this.isExportModalOpen = false;
   }
 }

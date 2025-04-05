@@ -7,13 +7,13 @@
 
 // Service instances (these are used throughout the app)
 export { bookService } from './bookService';
-export { toastService } from './toastService';
-export { dialogService } from './dialogService';
+export * from './toastService';
+export * from './dialogService';
 export { bookOperationsService } from './bookOperationsService';
 export { firestoreService } from './firestoreService';
-export { errorService } from './errorService';
-export { subscriptionService } from './subscriptionService';
-export { loggingService } from './loggingService';
+export * from './errorService';
+export * from './subscriptionService';
+export * from './loggingService';
 // Export firebase auth for use across the app
 export { auth, db } from './firebase';
 
@@ -22,3 +22,5 @@ export type { ToastType, TranslationFunction } from './toastService';
 export type { BookStoreState } from './firestoreService';
 export { LogLevel, LogCategory } from './loggingService';
 export type { LogEntry, UserActivityReport } from './loggingService';
+
+export * as exportService from './exportService';
