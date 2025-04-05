@@ -30,17 +30,20 @@ export async function generateMetadata(props: {
     };
   }
 
+  // Enhanced description with reading time
+  const enhancedDescription = `${post.description} (${post.wordCount.toLocaleString()} words, ${post.readingTime})`;
+
   return {
-    title: `${post.title} | Wryterio.com`,
-    description: post.description,
+    title: `${post.title} | ${post.readingTime} | Wryterio.com`,
+    description: enhancedDescription,
     openGraph: {
-      title: `${post.title} | Wryterio.com`,
-      description: post.description,
+      title: `${post.title} | ${post.readingTime} | Wryterio.com`,
+      description: enhancedDescription,
       images: [{ url: '/logo.png', alt: 'Wryterio' }],
     },
     twitter: {
-      title: `${post.title} | Wryterio.com`,
-      description: post.description,
+      title: `${post.title} | ${post.readingTime} | Wryterio.com`,
+      description: enhancedDescription,
       images: [{ url: '/logo.png', alt: 'Wryterio' }],
     },
   };

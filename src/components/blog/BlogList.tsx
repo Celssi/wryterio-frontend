@@ -26,7 +26,14 @@ export const BlogList: React.FC<BlogListProps> = ({ posts }) => {
               {post.title}
             </Heading>
 
-            <PostMeta author={post.author} date={post.date} mb={3} size="sm" />
+            <PostMeta 
+              author={post.author} 
+              date={post.date} 
+              wordCount={post.wordCount}
+              readingTime={post.readingTime}
+              mb={3} 
+              size="sm" 
+            />
 
             <Text color={colors.textColor} mb={4}>
               {post.description}

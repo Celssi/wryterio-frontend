@@ -27,7 +27,14 @@ export const BlogPostComponent: React.FC<BlogPostProps> = ({ post }) => {
             {post.title}
           </Heading>
 
-          <PostMeta author={post.author} date={post.date} mb={6} size="lg" />
+          <PostMeta 
+            author={post.author} 
+            date={post.date} 
+            wordCount={post.wordCount}
+            readingTime={post.readingTime}
+            mb={6} 
+            size="lg" 
+          />
 
           {post.tags && <TagList tags={post.tags} mb={8} size="lg" />}
 

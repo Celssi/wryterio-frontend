@@ -6,6 +6,8 @@ export interface BlogPost {
   content: string;
   author: string;
   tags?: string[];
+  wordCount: number;
+  readingTime: string;
 }
 
 export interface BlogMeta {
@@ -15,4 +17,6 @@ export interface BlogMeta {
   date: string;
   author: string;
   tags?: string[];
+  wordCount: number;
+  readingTime: string;
 }
