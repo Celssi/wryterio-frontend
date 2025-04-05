@@ -17,7 +17,22 @@ export function findChapterById(
   chapterId: string
 ): { book: Book; chapter: Chapter } | undefined {
   for (const book of books) {
-    const chapter = book.chapters.find(chapter => chapter.id === chapterId);
+    // Helper function to recursively search through chapters and subchapters
+    const findChapterRecursively = (chapters: Chapter[]): Chapter | null => {
+      for (const chapter of chapters) {
+        if (chapter.id === chapterId) {
+          return chapter;
+        }
+
+        if (chapter.subchapters && chapter.subchapters.length > 0) {
+          const found = findChapterRecursively(chapter.subchapters);
+          if (found) return found;
+        }
+      }
+      return null;
+    };
+
+    const chapter = findChapterRecursively(book.chapters);
     if (chapter) {
       return { book, chapter };
     }
@@ -71,8 +86,22 @@ export function restoreStateFromStorage(
 
   // Restore current chapter if it exists
   if (state.currentChapterId && currentBook) {
-    currentChapter =
-      currentBook.chapters.find(chapter => chapter.id === state.currentChapterId) || null;
+    // Helper function to find a chapter by ID in a nested structure
+    const findChapterById = (chapters: Chapter[]): Chapter | null => {
+      for (const chapter of chapters) {
+        if (chapter.id === state.currentChapterId) {
+          return chapter;
+        }
+
+        if (chapter.subchapters && chapter.subchapters.length > 0) {
+          const found = findChapterById(chapter.subchapters);
+          if (found) return found;
+        }
+      }
+      return null;
+    };
+
+    currentChapter = findChapterById(currentBook.chapters);
   }
 
   // Restore open chapters

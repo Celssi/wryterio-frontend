@@ -34,9 +34,9 @@ export const EditorContent = observer(() => {
   // Retrieve data from stores
   const currentBook = bookStateStore.currentBook;
   const openChapters = bookStateStore.openChapters;
-  const currentChapter = currentBook?.chapters.find(
-    chapter => chapter.id === bookStateStore.currentChapter?.id
-  );
+  const currentChapter = bookStateStore.currentChapter
+    ? bookStateStore.findChapterOrSubchapterById(bookStateStore.currentChapter.id)
+    : null;
 
   // Use EditorStateStore for settings bar and fullscreen
   const {
@@ -83,6 +83,13 @@ export const EditorContent = observer(() => {
     // Clear the current chapter selection when showing book metadata
     bookStateStore.clearCurrentChapter();
   };
+
+  // Ensure book metadata isn't visible when a chapter is selected
+  useEffect(() => {
+    if (currentChapter && isBookMetadataVisible) {
+      setIsBookMetadataVisible(false);
+    }
+  }, [currentChapter, isBookMetadataVisible]);
 
   const handleChapterContentUpdate = (content: string) => {
     if (!currentChapter) return;
@@ -149,6 +156,7 @@ export const EditorContent = observer(() => {
               currentChapter={currentChapter || null}
               onShowBookMetadata={handleShowBookMetadata}
               isBookMetadataVisible={isBookMetadataVisible}
+              onHideBookMetadata={() => setIsBookMetadataVisible(false)}
             />
 
             {/* Editor Main Content */}

@@ -1,6 +1,8 @@
 'use client';
 
 import { SidebarItem, SidebarItemProps } from '@/components';
+import { getStatusHexColor } from '@/utils/statusColorUtils';
+import { countWords } from '@/utils/wordCountUtils';
 import { Book, File, FileText } from 'lucide-react';
 import { useState } from 'react';
 
@@ -8,6 +10,12 @@ export interface DocumentItemProps extends Omit<SidebarItemProps, 'icon' | 'chil
   type: 'book' | 'chapter' | 'subchapter';
   hasSubItems?: boolean;
   subItems?: DocumentSubItem[];
+  content?: string;
+  targetWordCount?: string | number;
+  // For book items to calculate total word count across chapters and subchapters
+  chapters?: any[];
+  // For chapter items that might have subchapters
+  subchapters?: any[];
 }
 
 export interface DocumentSubItem {
@@ -17,6 +25,8 @@ export interface DocumentSubItem {
   hasSubItems?: boolean;
   subItems?: DocumentSubItem[];
   isActive?: boolean;
+  content?: string;
+  targetWordCount?: string | number;
 }
 
 export const DocumentItem = ({
@@ -29,6 +39,10 @@ export const DocumentItem = ({
   onToggleExpand,
   onDelete,
   onSelect,
+  content = '',
+  targetWordCount,
+  chapters = [],
+  subchapters = [],
   ...props
 }: DocumentItemProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -40,16 +54,76 @@ export const DocumentItem = ({
     }
   };
 
+  // Calculate total word count for books by recursively counting words in chapters and subchapters
+  const calculateTotalWords = (items: any[] = []) => {
+    let total = 0;
+
+    const countItemWords = (item: any) => {
+      // Count words in this item
+      total += countWords(item.content || '');
+
+      // Recursively count words in subchapters/subitems
+      if (item.subchapters && item.subchapters.length > 0) {
+        item.subchapters.forEach(countItemWords);
+      }
+      if (item.subItems && item.subItems.length > 0) {
+        item.subItems.forEach(countItemWords);
+      }
+    };
+
+    items.forEach(countItemWords);
+    return total;
+  };
+
+  const getIconColor = () => {
+    let wordCount = 0;
+    let itemHasContent = false;
+
+    if (type === 'book') {
+      wordCount = calculateTotalWords(chapters);
+      itemHasContent = wordCount > 0;
+    } else if (type === 'chapter') {
+      // First add the chapter's own content
+      wordCount = countWords(content || '');
+
+      // Then add content from subchapters if they exist
+      if (subItems && subItems.length > 0) {
+        wordCount += calculateTotalWords(subItems);
+      }
+
+      // Also check for subchapters property which might be used instead of subItems
+      if (subchapters && subchapters.length > 0) {
+        wordCount += calculateTotalWords(subchapters);
+      }
+
+      itemHasContent = !!content || wordCount > 0;
+    } else if (type === 'subchapter') {
+      wordCount = countWords(content || '');
+      itemHasContent = !!content;
+    }
+
+    // Return hex color based on status
+    return getStatusHexColor(
+      wordCount,
+      targetWordCount,
+      true,
+      document.documentElement.dataset.theme === 'dark',
+      itemHasContent
+    );
+  };
+
   const renderIcon = () => {
+    const iconColor = getIconColor();
+
     switch (type) {
       case 'book':
-        return <Book size={18} />;
+        return <Book size={18} color={iconColor} />;
       case 'chapter':
-        return <FileText size={18} />;
+        return <FileText size={18} color={iconColor} />;
       case 'subchapter':
-        return <File size={16} />;
+        return <File size={16} color={iconColor} />;
       default:
-        return <File size={16} />;
+        return <File size={16} color={iconColor} />;
     }
   };
 
@@ -67,6 +141,8 @@ export const DocumentItem = ({
             isActive={item.isActive}
             hasSubItems={item.hasSubItems}
             subItems={item.subItems}
+            content={item.content}
+            targetWordCount={item.targetWordCount}
             onSelect={() => console.log(`Selected ${item.title}`)}
             onDelete={() => console.log(`Delete ${item.title}`)}
           />

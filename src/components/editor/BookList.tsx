@@ -72,6 +72,8 @@ export const BookList = observer(
                 onSelect={bookListStore.switchBook}
                 onToggleExpand={bookListStore.toggleBookExpand}
                 onDelete={() => dialogService.openDialog('deleteBook', book)}
+                chapters={book.chapters}
+                targetWordCount={book.targetWordCount}
               >
                 <SortableChapterList
                   chapters={book.chapters}

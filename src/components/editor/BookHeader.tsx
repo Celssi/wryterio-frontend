@@ -39,6 +39,25 @@ export const BookHeader = observer(({ bookTitle, book, ...props }: BookHeaderPro
   const { extremeModeTimeRemaining } = useDangerMode(currentChapterId);
   const { formatTime, getCurrentPhaseInfo } = usePomodoro();
 
+  const calculateTotalWords = (chapters: Book['chapters'] = []) => {
+    let total = 0;
+
+    const countChapterWords = (chapter: any) => {
+      // Count words in this chapter
+      total += countWords(chapter.content || '');
+
+      // Recursively count words in subchapters
+      if (chapter.subchapters && chapter.subchapters.length > 0) {
+        chapter.subchapters.forEach(countChapterWords);
+      }
+    };
+
+    chapters.forEach(countChapterWords);
+    return total;
+  };
+
+  const totalWordCount = book ? calculateTotalWords(book.chapters) : 0;
+
   // Determine button label based on danger mode state
   let dangerButtonLabel = undefined;
   if (isDangerMode) {
@@ -61,11 +80,6 @@ export const BookHeader = observer(({ bookTitle, book, ...props }: BookHeaderPro
     pomodoroButtonLabel = `${phaseInfo.label} - ${formattedTime}`;
     phaseColor = phaseInfo.color;
   }
-
-  const totalWordCount =
-    book && book.chapters
-      ? book.chapters.reduce((total, chapter) => total + countWords(chapter.content || ''), 0)
-      : 0;
 
   return (
     <Box position="relative" width="100%" {...props}>

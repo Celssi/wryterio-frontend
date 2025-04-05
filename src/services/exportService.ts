@@ -45,14 +45,6 @@ const bookToHtml = (book: Book): string => {
     html += `<p style="text-align: center; font-style: italic;">By ${book.author}</p>`;
   }
 
-  // Add description if available
-  if (book.description) {
-    html += `<div style="margin: 40px 0;"><p>${book.description}</p></div>`;
-  }
-
-  // Page break
-  html += `<br style="page-break-before: always">`;
-
   // Add chapters
   book.chapters.forEach(chapter => {
     html += chapterToHtml(chapter);
@@ -85,9 +77,6 @@ const chapterToHtml = (chapter: Chapter, level: number = 2): string => {
       html += chapterToHtml(subchapter, level + 1);
     });
   }
-
-  // Add page break after chapter
-  html += `<br style="page-break-before: always">`;
 
   return html;
 };

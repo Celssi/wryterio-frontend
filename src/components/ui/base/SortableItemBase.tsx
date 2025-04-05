@@ -60,7 +60,37 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
   } as React.CSSProperties;
 
   const getIconColor = () => {
-    const wordCount = isSubchapter || !subchapters.length ? countWords(content) : 0;
+    let wordCount = 0;
+
+    // For subchapters, just count the content
+    if (isSubchapter) {
+      wordCount = countWords(content || '');
+    }
+    // For chapters, count content plus all subchapter content
+    else {
+      // First add the chapter's own content
+      wordCount = countWords(content || '');
+
+      // Then add content from subchapters if they exist
+      if (subchapters && subchapters.length > 0) {
+        // Recursive function to count words in subchapters
+        const countSubchapterWords = (items: any[] = []) => {
+          let total = 0;
+
+          for (const item of items) {
+            total += countWords(item.content || '');
+
+            if (item.subchapters && item.subchapters.length > 0) {
+              total += countSubchapterWords(item.subchapters);
+            }
+          }
+
+          return total;
+        };
+
+        wordCount += countSubchapterWords(subchapters);
+      }
+    }
 
     // Use the hex color version for the icon without considering active state
     return getStatusHexColor(wordCount, targetWordCount, true, colorMode === 'dark', !!content);

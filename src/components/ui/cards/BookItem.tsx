@@ -1,6 +1,8 @@
 'use client';
 
 import { useThemeValues } from '@/components/ui';
+import { getStatusHexColor } from '@/utils/statusColorUtils';
+import { countWords } from '@/utils/wordCountUtils';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { BookMarked, ChevronRight, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
@@ -15,6 +17,8 @@ export interface BookItemProps {
   onToggleExpand: (id: string) => void;
   onDelete?: (id: string) => void;
   children?: ReactNode;
+  chapters?: any[];
+  targetWordCount?: string | number;
 }
 
 export const BookItem = observer(
@@ -27,9 +31,39 @@ export const BookItem = observer(
     onToggleExpand,
     onDelete,
     children,
+    chapters = [],
+    targetWordCount,
   }: BookItemProps) => {
     const { colors } = useThemeValues();
     const [isSelecting, setIsSelecting] = useState(false);
+
+    const calculateTotalWords = (items: any[] = []) => {
+      let total = 0;
+
+      const countItemWords = (item: any) => {
+        total += countWords(item.content || '');
+
+        if (item.subchapters && item.subchapters.length > 0) {
+          item.subchapters.forEach(countItemWords);
+        }
+      };
+
+      items.forEach(countItemWords);
+      return total;
+    };
+
+    const getIconColor = () => {
+      const wordCount = calculateTotalWords(chapters);
+      const hasContent = wordCount > 0;
+
+      return getStatusHexColor(
+        wordCount,
+        targetWordCount,
+        true,
+        document.documentElement.dataset.theme === 'dark',
+        hasContent
+      );
+    };
 
     const handleSelect = async () => {
       if (isSelecting) return;
@@ -71,13 +105,8 @@ export const BookItem = observer(
           disabled={isSelecting}
         >
           <Flex flex="1" align="center" overflow="hidden">
-            <Box
-              display="inline-flex"
-              alignItems="center"
-              mr={2}
-              color={isActive ? colors.cardActiveIconColor : colors.cardIconColor}
-            >
-              <BookMarked size={16} />
+            <Box display="inline-flex" alignItems="center" mr={2}>
+              <BookMarked size={16} color={getIconColor()} />
             </Box>
             <Text overflow="hidden" textOverflow="ellipsis">
               {title}

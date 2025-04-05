@@ -16,6 +16,7 @@ interface EditorTabsProps {
   openChapters: Chapter[];
   currentChapter: Chapter | null;
   onShowBookMetadata?: () => void;
+  onHideBookMetadata?: () => void;
   isBookMetadataVisible?: boolean;
 }
 
@@ -24,6 +25,7 @@ export const EditorTabs = observer(
     openChapters,
     currentChapter,
     onShowBookMetadata,
+    onHideBookMetadata,
     isBookMetadataVisible = false,
   }: EditorTabsProps) => {
     const editorStateStore = useEditorStateStore();
@@ -69,6 +71,10 @@ export const EditorTabs = observer(
         onShowBookMetadata();
       } else {
         bookStateStore.selectChapter(value);
+        // Ensure book metadata is not visible when selecting a chapter/subchapter
+        if (isBookMetadataVisible && onHideBookMetadata) {
+          onHideBookMetadata();
+        }
       }
     };
 
