@@ -266,15 +266,6 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
                   Esoteric Witch
                 </NavLink>
                 <NavLink
-                  href="https://minimalistichappiness.com"
-                  variant="secondary"
-                  fontSize="sm"
-                  textTransform="none"
-                  isExternal
-                >
-                  Minimalistic Happiness
-                </NavLink>
-                <NavLink
                   href="https://celssi.fi"
                   variant="secondary"
                   fontSize="sm"
