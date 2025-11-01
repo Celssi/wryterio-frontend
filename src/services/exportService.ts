@@ -114,15 +114,61 @@ export const exportToDocx = async (book: Book): Promise<void> => {
 };
 
 /**
- * Convert HTML content to plain text
+ * Convert HTML content to markdown-formatted text
  *
  * @param html HTML content to convert
- * @returns Plain text version of HTML content
+ * @returns Markdown-formatted text with preserved paragraph breaks
  */
 const htmlToPlainText = (html: string): string => {
+  if (!html) return '';
+
+  let text = html;
+
+  // Convert paragraph tags to double newlines for proper markdown paragraph separation
+  text = text.replace(/<\/p>\s*<p>/gi, '\n\n');
+  text = text.replace(/<p[^>]*>/gi, '');
+  text = text.replace(/<\/p>/gi, '\n\n');
+
+  // Convert line breaks to single newlines
+  text = text.replace(/<br\s*\/?>/gi, '\n');
+
+  // Convert strong/bold tags to markdown bold
+  text = text.replace(/<strong[^>]*>(.*?)<\/strong>/gi, '**$1**');
+  text = text.replace(/<b[^>]*>(.*?)<\/b>/gi, '**$1**');
+
+  // Convert em/italic tags to markdown italic
+  text = text.replace(/<em[^>]*>(.*?)<\/em>/gi, '*$1*');
+  text = text.replace(/<i[^>]*>(.*?)<\/i>/gi, '*$1*');
+
+  // Convert unordered lists
+  text = text.replace(/<ul[^>]*>/gi, '\n');
+  text = text.replace(/<\/ul>/gi, '\n');
+  text = text.replace(/<li[^>]*>/gi, '- ');
+  text = text.replace(/<\/li>/gi, '\n');
+
+  // Convert ordered lists
+  text = text.replace(/<ol[^>]*>/gi, '\n');
+  text = text.replace(/<\/ol>/gi, '\n');
+
+  // Convert blockquotes
+  text = text.replace(/<blockquote[^>]*>/gi, '\n> ');
+  text = text.replace(/<\/blockquote>/gi, '\n');
+
+  // Remove any remaining HTML tags
+  text = text.replace(/<[^>]+>/g, '');
+
+  // Decode HTML entities
   const tempEl = document.createElement('div');
-  tempEl.innerHTML = html;
-  return tempEl.textContent || tempEl.innerText || '';
+  tempEl.innerHTML = text;
+  text = tempEl.textContent || tempEl.innerText || '';
+
+  // Clean up excessive newlines (more than 2 consecutive)
+  text = text.replace(/\n{3,}/g, '\n\n');
+
+  // Trim whitespace from start and end
+  text = text.trim();
+
+  return text;
 };
 
 /**
