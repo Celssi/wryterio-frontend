@@ -200,6 +200,26 @@
       "exportButton": "Ekspordi Raamat",
       "downloadReady": "Sinu eksport on allalaadimiseks valmis"
     },
+    "import": {
+      "title": "Impordi raamat Markdownist",
+      "button": "Impordi raamat",
+      "description": "Vali Markdown fail, et importida see raamatuna. Fail analüüsitakse ja peatükid luuakse pealkirjade põhjal.",
+      "selectFile": "Vali fail",
+      "browseFile": "Klõpsa faili sirvimiseks",
+      "importButton": "Impordi raamat",
+      "tip": "Nipp:",
+      "tipDescription": "Kasuta ## peatükkide ja ### alapeatükkide jaoks. Lisa faili algusesse front-matter pealkirja, autori ja kirjeldusega.",
+      "errors": {
+        "invalidFileType": "Kehtetu failitüüp",
+        "invalidFileTypeMessage": "Palun vali Markdown fail (.md või .markdown)",
+        "importFailed": "Import ebaõnnestus",
+        "importFailedMessage": "Sinu markdown faili importimisel tekkis viga"
+      },
+      "success": {
+        "title": "Import õnnestus",
+        "message": "\"{title}\" on edukalt imporditud"
+      }
+    },
     "addBook": "Lisa raamat",
     "subchapter": "Alapeatükk",
     "addSubchapter": "Lisa alapeatükk"

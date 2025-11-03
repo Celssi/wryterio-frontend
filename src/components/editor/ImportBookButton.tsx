@@ -1,4 +1,5 @@
 import { Button } from '@/components';
+import { useLocalization } from '@/hooks';
 import { Flex, Text } from '@chakra-ui/react';
 import { FileUp } from 'lucide-react';
 
@@ -10,12 +11,14 @@ interface ImportBookButtonProps {
 }
 
 export const ImportBookButton = ({ onClick }: ImportBookButtonProps) => {
+  const { t } = useLocalization();
+
   return (
     <Button onClick={onClick} w="full" variant="outline">
       <Flex align="center">
         <FileUp size={15} style={{ marginRight: '8px' }} />
         <Text fontSize="sm" fontWeight="medium">
-          Import Book
+          {t('editor.import.button')}
         </Text>
       </Flex>
     </Button>

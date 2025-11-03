@@ -1,6 +1,7 @@
 'use client';
 
 import { DialogActionButton, useColorMode, useThemeValues } from '@/components/ui';
+import { useLocalization } from '@/hooks';
 import { useToast } from '@/hooks/useToast';
 import { importService } from '@/services';
 import { useBookOperationsStore } from '@/stores';
@@ -16,6 +17,7 @@ interface ImportModalProps {
 
 export const ImportModal = observer(({ isOpen, onClose }: ImportModalProps) => {
   const bookOperationsStore = useBookOperationsStore();
+  const { t } = useLocalization();
   const { colors, elementStyles } = useThemeValues();
   const { colorMode } = useColorMode();
   const isDark = colorMode === 'dark';
@@ -31,7 +33,10 @@ export const ImportModal = observer(({ isOpen, onClose }: ImportModalProps) => {
     if (file) {
       // Check if file is markdown
       if (!file.name.endsWith('.md') && !file.name.endsWith('.markdown')) {
-        toast.error('Invalid file type', 'Please select a Markdown file (.md or .markdown)');
+        toast.error(
+          t('editor.import.errors.invalidFileType'),
+          t('editor.import.errors.invalidFileTypeMessage')
+        );
         return;
       }
       setSelectedFile(file);
@@ -52,7 +57,10 @@ export const ImportModal = observer(({ isOpen, onClose }: ImportModalProps) => {
       // Add the book to the store
       await bookOperationsStore.importBook(book);
 
-      toast.success('Import successful', `"${book.title}" has been imported successfully`);
+      toast.success(
+        t('editor.import.success.title'),
+        t('editor.import.success.message', { title: book.title })
+      );
 
       // Reset and close
       setSelectedFile(null);
@@ -62,7 +70,10 @@ export const ImportModal = observer(({ isOpen, onClose }: ImportModalProps) => {
       onClose();
     } catch (error) {
       console.error('Import error:', error);
-      toast.error('Import failed', 'There was an error importing your markdown file');
+      toast.error(
+        t('editor.import.errors.importFailed'),
+        t('editor.import.errors.importFailedMessage')
+      );
     } finally {
       setIsImporting(false);
     }
@@ -133,7 +144,7 @@ export const ImportModal = observer(({ isOpen, onClose }: ImportModalProps) => {
                     fontSize="xl"
                     color={isDark ? '#90CDF4' : '#3182CE'}
                   >
-                    Import Book from Markdown
+                    {t('editor.import.title')}
                   </Dialog.Title>
                 </Flex>
               </Box>
@@ -141,13 +152,12 @@ export const ImportModal = observer(({ isOpen, onClose }: ImportModalProps) => {
               <Box px={6} py={5}>
                 <Dialog.Body p={0} mb={5} gap={4} display="flex" flexDirection="column">
                   <Text fontWeight="medium" fontSize="md" mb={4}>
-                    Select a Markdown file to import as a book. The file will be parsed and chapters
-                    will be created based on headings.
+                    {t('editor.import.description')}
                   </Text>
 
                   <Box>
                     <Text fontWeight="medium" mb={2}>
-                      Select File
+                      {t('editor.import.selectFile')}
                     </Text>
 
                     {/* Hidden file input */}
@@ -178,7 +188,7 @@ export const ImportModal = observer(({ isOpen, onClose }: ImportModalProps) => {
                       <Flex direction="column" align="center" gap={2}>
                         <Upload size={24} color={isDark ? '#90CDF4' : '#3182CE'} />
                         <Text fontSize="sm" color={isDark ? 'gray.300' : 'gray.600'}>
-                          {selectedFile ? selectedFile.name : 'Click to browse for a file'}
+                          {selectedFile ? selectedFile.name : t('editor.import.browseFile')}
                         </Text>
                         {selectedFile && (
                           <Text fontSize="xs" color={isDark ? 'gray.400' : 'gray.500'}>
@@ -199,8 +209,7 @@ export const ImportModal = observer(({ isOpen, onClose }: ImportModalProps) => {
                     my={4}
                   >
                     <Text fontSize="sm" color={isDark ? 'gray.300' : 'gray.700'}>
-                      <strong>Tip:</strong> Use ## for chapters and ### for subchapters. Add
-                      front-matter at the top with title, author, and description.
+                      <strong>{t('editor.import.tip')}</strong> {t('editor.import.tipDescription')}
                     </Text>
                   </Box>
                 </Dialog.Body>
@@ -211,7 +220,7 @@ export const ImportModal = observer(({ isOpen, onClose }: ImportModalProps) => {
                     loading={isImporting}
                     disabled={!selectedFile || isImporting}
                   >
-                    Import Book
+                    {t('editor.import.importButton')}
                   </DialogActionButton>
                 </Dialog.Footer>
               </Box>

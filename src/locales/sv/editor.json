@@ -200,6 +200,26 @@
       "exportButton": "Exportera bok",
       "downloadReady": "Din export är redo att laddas ner"
     },
+    "import": {
+      "title": "Importera bok från Markdown",
+      "button": "Importera bok",
+      "description": "Välj en Markdown-fil att importera som en bok. Filen kommer att analyseras och kapitel kommer att skapas baserat på rubriker.",
+      "selectFile": "Välj fil",
+      "browseFile": "Klicka för att bläddra efter en fil",
+      "importButton": "Importera bok",
+      "tip": "Tips:",
+      "tipDescription": "Använd ## för kapitel och ### för underkapitel. Lägg till front-matter överst med titel, författare och beskrivning.",
+      "errors": {
+        "invalidFileType": "Ogiltig filtyp",
+        "invalidFileTypeMessage": "Välj en Markdown-fil (.md eller .markdown)",
+        "importFailed": "Import misslyckades",
+        "importFailedMessage": "Det uppstod ett fel vid import av din markdown-fil"
+      },
+      "success": {
+        "title": "Import lyckades",
+        "message": "\"{title}\" har importerats framgångsrikt"
+      }
+    },
     "addBook": "Lägg till bok",
     "subchapter": "Underkapitel",
     "addSubchapter": "Lägg till underkapitel"
