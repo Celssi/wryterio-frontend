@@ -126,9 +126,6 @@ export const importFromMarkdown = async (fileContent: string, fileName: string):
     // Use "-" for author if not provided in front-matter
     const author = frontMatter.author || '-';
 
-    // Keep description undefined if not provided in front-matter
-    const description = frontMatter.description || undefined;
-
     // Parse markdown content into sections
     const sections = parseMarkdownSections(content);
 
@@ -136,12 +133,13 @@ export const importFromMarkdown = async (fileContent: string, fileName: string):
     const chapters = await sectionsToChapters(sections);
 
     // Create and return the book object
+    // Only include description if it exists to avoid undefined values in Firestore
     const book: Book = {
       id: uuidv4(),
       title,
       chapters,
       author,
-      description,
+      ...(frontMatter.description && { description: frontMatter.description }),
     };
 
     return book;
