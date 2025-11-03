@@ -200,6 +200,26 @@
       "exportButton": "Eksportuj Książkę",
       "downloadReady": "Twój eksport jest gotowy do pobrania"
     },
+    "import": {
+      "title": "Importuj książkę z Markdown",
+      "button": "Importuj książkę",
+      "description": "Wybierz plik Markdown do zaimportowania jako książka. Plik zostanie przeanalizowany, a rozdziały zostaną utworzone na podstawie nagłówków.",
+      "selectFile": "Wybierz plik",
+      "browseFile": "Kliknij, aby przeglądać pliki",
+      "importButton": "Importuj książkę",
+      "tip": "Wskazówka:",
+      "tipDescription": "Użyj ## dla rozdziałów i ### dla podrozdziałów. Dodaj front-matter na górze z tytułem, autorem i opisem.",
+      "errors": {
+        "invalidFileType": "Nieprawidłowy typ pliku",
+        "invalidFileTypeMessage": "Proszę wybrać plik Markdown (.md lub .markdown)",
+        "importFailed": "Import nie powiódł się",
+        "importFailedMessage": "Wystąpił błąd podczas importowania pliku markdown"
+      },
+      "success": {
+        "title": "Import pomyślny",
+        "message": "\"{title}\" został pomyślnie zaimportowany"
+      }
+    },
     "addBook": "Dodaj książkę",
     "subchapter": "Podrozdział",
     "addSubchapter": "Dodaj podrozdział"

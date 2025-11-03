@@ -200,6 +200,26 @@
       "exportButton": "Esporta Libro",
       "downloadReady": "La tua esportazione è pronta per il download"
     },
+    "import": {
+      "title": "Importa libro da Markdown",
+      "button": "Importa libro",
+      "description": "Seleziona un file Markdown da importare come libro. Il file verrà analizzato e i capitoli verranno creati in base ai titoli.",
+      "selectFile": "Seleziona file",
+      "browseFile": "Clicca per cercare un file",
+      "importButton": "Importa libro",
+      "tip": "Suggerimento:",
+      "tipDescription": "Usa ## per i capitoli e ### per i sottocapitoli. Aggiungi front-matter all'inizio con titolo, autore e descrizione.",
+      "errors": {
+        "invalidFileType": "Tipo di file non valido",
+        "invalidFileTypeMessage": "Seleziona un file Markdown (.md o .markdown)",
+        "importFailed": "Importazione fallita",
+        "importFailedMessage": "Si è verificato un errore durante l'importazione del file markdown"
+      },
+      "success": {
+        "title": "Importazione riuscita",
+        "message": "\"{title}\" è stato importato con successo"
+      }
+    },
     "addBook": "Aggiungi Libro",
     "subchapter": "Sottocapitolo",
     "addSubchapter": "Aggiungi Sottocapitolo"

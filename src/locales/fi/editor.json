@@ -200,6 +200,26 @@
       "exportButton": "Vie Kirja",
       "downloadReady": "Vientisi on valmis ladattavaksi"
     },
+    "import": {
+      "title": "Tuo kirja Markdownista",
+      "button": "Tuo kirja",
+      "description": "Valitse Markdown-tiedosto tuotavaksi kirjaksi. Tiedosto jäsennetään ja luvut luodaan otsikoiden perusteella.",
+      "selectFile": "Valitse tiedosto",
+      "browseFile": "Napsauta selataksesi tiedostoa",
+      "importButton": "Tuo kirja",
+      "tip": "Vinkki:",
+      "tipDescription": "Käytä ## luvuille ja ### alaluvuille. Lisää tiedoston alkuun front-matter otsikolla, kirjailijalla ja kuvauksella.",
+      "errors": {
+        "invalidFileType": "Virheellinen tiedostotyyppi",
+        "invalidFileTypeMessage": "Valitse Markdown-tiedosto (.md tai .markdown)",
+        "importFailed": "Tuonti epäonnistui",
+        "importFailedMessage": "Markdown-tiedostosi tuonnissa tapahtui virhe"
+      },
+      "success": {
+        "title": "Tuonti onnistui",
+        "message": "\"{title}\" on tuotu onnistuneesti"
+      }
+    },
     "addBook": "Lisää kirja",
     "subchapter": "Alaluku",
     "addSubchapter": "Lisää alaluku"

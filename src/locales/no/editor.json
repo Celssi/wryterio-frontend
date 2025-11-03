@@ -200,6 +200,26 @@
       "exportButton": "Eksporter Bok",
       "downloadReady": "Eksporten din er klar for nedlasting"
     },
+    "import": {
+      "title": "Importer bok fra Markdown",
+      "button": "Importer bok",
+      "description": "Velg en Markdown-fil for å importere som en bok. Filen vil bli analysert og kapitler vil bli opprettet basert på overskrifter.",
+      "selectFile": "Velg fil",
+      "browseFile": "Klikk for å bla gjennom filer",
+      "importButton": "Importer bok",
+      "tip": "Tips:",
+      "tipDescription": "Bruk ## for kapitler og ### for underkapitler. Legg til front-matter på toppen med tittel, forfatter og beskrivelse.",
+      "errors": {
+        "invalidFileType": "Ugyldig filtype",
+        "invalidFileTypeMessage": "Vennligst velg en Markdown-fil (.md eller .markdown)",
+        "importFailed": "Import mislyktes",
+        "importFailedMessage": "Det oppstod en feil ved import av markdown-filen din"
+      },
+      "success": {
+        "title": "Import vellykket",
+        "message": "\"{title}\" har blitt importert"
+      }
+    },
     "addBook": "Legg til bok",
     "subchapter": "Underkapittel",
     "addSubchapter": "Legg til underkapittel"
