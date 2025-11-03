@@ -120,8 +120,13 @@ export const importFromMarkdown = async (fileContent: string, fileName: string):
     const { data: frontMatter, content } = matter(fileContent);
 
     // Extract book metadata from front-matter or use defaults
-    const title = frontMatter.title || fileName.replace(/\.md$/, '');
-    const author = frontMatter.author || undefined;
+    // Use filename (without .md or .markdown extension) as title if not provided in front-matter
+    const title = frontMatter.title || fileName.replace(/\.md$/, '').replace(/\.markdown$/, '');
+
+    // Use "-" for author if not provided in front-matter
+    const author = frontMatter.author || '-';
+
+    // Keep description undefined if not provided in front-matter
     const description = frontMatter.description || undefined;
 
     // Parse markdown content into sections
