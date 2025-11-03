@@ -47,6 +47,21 @@ export class BookOperationsStore implements IBookOperationsStore {
   }
 
   /**
+   * Import an existing book (e.g., from markdown)
+   */
+  async importBook(book: import('@/models').Book) {
+    runInAction(() => {
+      bookStateStore.books.push(book);
+      bookStateStore.currentBook = book;
+      bookStateStore.currentChapter = book.chapters[0] || null;
+      bookStateStore.openChapters = book.chapters[0] ? [book.chapters[0]] : [];
+    });
+
+    await this.saveToStorage();
+    return book;
+  }
+
+  /**
    * Delete the current book
    */
   async deleteBook(bookId: string) {
