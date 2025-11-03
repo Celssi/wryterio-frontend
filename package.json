@@ -42,6 +42,7 @@
     "jspdf": "^3.0.1",
     "jszip": "^3.10.1",
     "lucide-react": "^0.483.0",
+    "marked": "^16.4.1",
     "mobx": "^6.13.7",
     "mobx-react": "^9.2.0",
     "mobx-react-lite": "^4.1.0",

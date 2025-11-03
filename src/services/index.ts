@@ -24,3 +24,4 @@ export { LogLevel, LogCategory } from './loggingService';
 export type { LogEntry, UserActivityReport } from './loggingService';
 
 export * as exportService from './exportService';
+export * as importService from './importService';

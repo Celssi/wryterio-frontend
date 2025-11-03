@@ -1,6 +1,13 @@
 'use client';
 
-import { BookList, CreateBookButton, EditorContent, SidebarHeader } from '@/components/editor';
+import {
+  BookList,
+  CreateBookButton,
+  EditorContent,
+  ImportBookButton,
+  ImportModal,
+  SidebarHeader,
+} from '@/components/editor';
 import { Sidebar } from '@/components/layout';
 import { ConfirmationDialog, useThemeValues } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
@@ -16,7 +23,7 @@ import {
 import { Box, Flex, VStack } from '@chakra-ui/react';
 import { Menu } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
-import React, { RefObject, useEffect, useRef } from 'react';
+import React, { RefObject, useEffect, useRef, useState } from 'react';
 
 const EditorPage = observer(() => {
   const bookStateStore = useBookStateStore();
@@ -45,6 +52,9 @@ const EditorPage = observer(() => {
   const cancelRef = useRef<HTMLButtonElement>(null) as RefObject<HTMLButtonElement>;
 
   const { user, loading: authLoading } = useAuth();
+
+  // State for import modal
+  const [isImportModalOpen, setIsImportModalOpen] = useState(false);
 
   // Use the tracking hook instead of inline tracking logic
   useEditorTracking(books, currentBook, currentChapter, expandedBookIds);
@@ -108,6 +118,9 @@ const EditorPage = observer(() => {
               )
             }
           />
+
+          {/* Import Book Button */}
+          <ImportBookButton onClick={() => setIsImportModalOpen(true)} />
 
           {/* Use BookList component */}
           {books.length > 0 && (
@@ -186,6 +199,9 @@ const EditorPage = observer(() => {
         cancelRef={cancelRef}
         isDestructive={true}
       />
+
+      {/* Import Book Modal */}
+      <ImportModal isOpen={isImportModalOpen} onClose={() => setIsImportModalOpen(false)} />
     </Flex>
   );
 });
