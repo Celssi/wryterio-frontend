@@ -6,7 +6,7 @@ import { ConfirmationDialog } from '@/components/ui/feedback';
 import { useLocalization } from '@/hooks';
 import type { PlotTimelinePoint } from '@/models/content';
 import { useBookMetadataStore, useBookStateStore } from '@/stores';
-import { Badge, Box, Field, Flex, IconButton, Separator, Text, VStack } from '@chakra-ui/react';
+import { Badge, Box, Field, Flex, IconButton, Text, VStack } from '@chakra-ui/react';
 import { Edit2, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { RefObject, useEffect, useRef, useState } from 'react';
