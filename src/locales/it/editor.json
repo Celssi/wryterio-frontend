@@ -35,7 +35,8 @@
     "tabs": {
       "basicInfo": "Informazioni di Base",
       "notes": "Note",
-      "storyElements": "Elementi della Storia"
+      "storyElements": "Elementi della Storia",
+      "plotTimeline": "Cronologia della Trama"
     },
     "notes": {
       "addNew": "Aggiungi una nuova nota",
@@ -70,6 +71,15 @@
         "place": "Luogo",
         "item": "Oggetto"
       }
+    },
+    "plotTimeline": {
+      "description": "Crea una cronologia della trama usando la struttura Save the Cat per organizzare i momenti chiave della tua storia.",
+      "generateTemplate": "Genera Modello Save the Cat",
+      "noTargetWordCount": "Imposta un conteggio parole obiettivo nella scheda Informazioni di Base per vedere i suggerimenti di parole e pagine.",
+      "notes": "Le Tue Note",
+      "notesPlaceholder": "Aggiungi le tue note su questo punto della trama...",
+      "deletePoint": "Elimina Punto della Trama",
+      "deleteConfirmation": "Sei sicuro di voler eliminare questo punto della trama?"
     },
     "tooltips": {
       "newChapter": "Nuovo Capitolo",

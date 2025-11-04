@@ -35,7 +35,8 @@
     "tabs": {
       "basicInfo": "Põhiinfo",
       "notes": "Märkmed",
-      "storyElements": "Loo elemendid"
+      "storyElements": "Loo elemendid",
+      "plotTimeline": "Süžee ajatelg"
     },
     "notes": {
       "addNew": "Lisa uus märge",
@@ -70,6 +71,15 @@
         "place": "Koht",
         "item": "Ese"
       }
+    },
+    "plotTimeline": {
+      "description": "Loo süžee ajatelg Save the Cat struktuuri abil, et korraldada oma loo võtmemomendid.",
+      "generateTemplate": "Genereeri Save the Cat mall",
+      "noTargetWordCount": "Määra eesmärgiline sõnade arv Põhiinfo vahekaardil, et näha sõnade ja lehtede arvu soovitusi.",
+      "notes": "Sinu märkmed",
+      "notesPlaceholder": "Lisa oma märkmed selle süžeepunkti kohta...",
+      "deletePoint": "Kustuta süžeepunkt",
+      "deleteConfirmation": "Kas oled kindel, et soovid selle süžeepunkti kustutada?"
     },
     "tooltips": {
       "newChapter": "Uus peatükk",

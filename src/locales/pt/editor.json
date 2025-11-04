@@ -35,7 +35,8 @@
     "tabs": {
       "basicInfo": "Informações Básicas",
       "notes": "Notas",
-      "storyElements": "Elementos da História"
+      "storyElements": "Elementos da História",
+      "plotTimeline": "Linha do Tempo do Enredo"
     },
     "notes": {
       "addNew": "Adicionar uma nova nota",
@@ -70,6 +71,15 @@
         "place": "Lugar",
         "item": "Item"
       }
+    },
+    "plotTimeline": {
+      "description": "Crie uma linha do tempo do enredo usando a estrutura Save the Cat para organizar os momentos-chave da sua história.",
+      "generateTemplate": "Gerar Modelo Save the Cat",
+      "noTargetWordCount": "Defina uma meta de palavras na aba Informações Básicas para ver sugestões de palavras e páginas.",
+      "notes": "Suas Notas",
+      "notesPlaceholder": "Adicione suas notas sobre este ponto do enredo...",
+      "deletePoint": "Excluir Ponto do Enredo",
+      "deleteConfirmation": "Tem certeza de que deseja excluir este ponto do enredo?"
     },
     "tooltips": {
       "newChapter": "Novo Capítulo",
