@@ -35,7 +35,8 @@
     "tabs": {
       "basicInfo": "Grundläggande info",
       "notes": "Anteckningar",
-      "storyElements": "Berättelseelement"
+      "storyElements": "Berättelseelement",
+      "plotTimeline": "Handlingstidslinje"
     },
     "notes": {
       "addNew": "Lägg till en ny anteckning",
@@ -70,6 +71,15 @@
         "place": "Plats",
         "item": "Föremål"
       }
+    },
+    "plotTimeline": {
+      "description": "Skapa en handlingstidslinje med Save the Cat-strukturen för att organisera din berättelses nyckelmoment.",
+      "generateTemplate": "Generera Save the Cat-mall",
+      "noTargetWordCount": "Ange ett målordantal på fliken Grundläggande info för att se ord- och sidförslag.",
+      "notes": "Dina anteckningar",
+      "notesPlaceholder": "Lägg till dina anteckningar om denna handlingspunkt...",
+      "deletePoint": "Ta bort handlingspunkt",
+      "deleteConfirmation": "Är du säker på att du vill ta bort denna handlingspunkt?"
     },
     "tooltips": {
       "newChapter": "Nytt kapitel",

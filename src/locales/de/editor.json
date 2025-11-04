@@ -35,7 +35,8 @@
     "tabs": {
       "basicInfo": "Grundinformationen",
       "notes": "Notizen",
-      "storyElements": "Geschichtselemente"
+      "storyElements": "Geschichtselemente",
+      "plotTimeline": "Handlungszeitstrahl"
     },
     "notes": {
       "addNew": "Eine neue Notiz hinzufügen",
@@ -70,6 +71,15 @@
         "place": "Ort",
         "item": "Gegenstand"
       }
+    },
+    "plotTimeline": {
+      "description": "Erstelle einen Handlungszeitstrahl mit der Save the Cat-Struktur, um die Schlüsselmomente deiner Geschichte zu organisieren.",
+      "generateTemplate": "Save the Cat-Vorlage generieren",
+      "noTargetWordCount": "Lege eine Ziel-Wortzahl in der Registerkarte Grundinformationen fest, um Wort- und Seitenzahlvorschläge zu sehen.",
+      "notes": "Deine Notizen",
+      "notesPlaceholder": "Füge deine Notizen zu diesem Handlungspunkt hinzu...",
+      "deletePoint": "Handlungspunkt löschen",
+      "deleteConfirmation": "Bist du sicher, dass du diesen Handlungspunkt löschen möchtest?"
     },
     "tooltips": {
       "newChapter": "Neues Kapitel",

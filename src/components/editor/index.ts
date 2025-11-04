@@ -13,6 +13,7 @@ export * from './BookList';
 export * from './BookMetadata';
 export * from './BookMetadataBasicTab';
 export * from './BookMetadataNotesTab';
+export * from './BookMetadataPlotTimelineTab';
 export * from './BookMetadataStoryElementsTab';
 export * from './ChapterEditor';
 export * from './ChapterMetadata';

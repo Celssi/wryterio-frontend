@@ -35,7 +35,8 @@
     "tabs": {
       "basicInfo": "Grundlæggende Info",
       "notes": "Noter",
-      "storyElements": "Historie-elementer"
+      "storyElements": "Historie-elementer",
+      "plotTimeline": "Plot-tidslinje"
     },
     "notes": {
       "addNew": "Tilføj en ny note",
@@ -70,6 +71,15 @@
         "place": "Sted",
         "item": "Genstand"
       }
+    },
+    "plotTimeline": {
+      "description": "Opret en plot-tidslinje ved hjælp af Save the Cat-strukturen for at organisere din histories nøglemoments.",
+      "generateTemplate": "Generer Save the Cat-skabelon",
+      "noTargetWordCount": "Indstil et mål for ordtælling i fanen Grundlæggende Info for at se ord- og sideantalsforslag.",
+      "notes": "Dine Noter",
+      "notesPlaceholder": "Tilføj dine noter om dette plotpunkt...",
+      "deletePoint": "Slet Plotpunkt",
+      "deleteConfirmation": "Er du sikker på, at du vil slette dette plotpunkt?"
     },
     "tooltips": {
       "newChapter": "Nyt Kapitel",

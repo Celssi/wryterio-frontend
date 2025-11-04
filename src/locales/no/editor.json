@@ -35,7 +35,8 @@
     "tabs": {
       "basicInfo": "Grunnleggende info",
       "notes": "Notater",
-      "storyElements": "Historielementer"
+      "storyElements": "Historielementer",
+      "plotTimeline": "Handlingstidslinje"
     },
     "notes": {
       "addNew": "Legg til et nytt notat",
@@ -70,6 +71,15 @@
         "place": "Sted",
         "item": "Gjenstand"
       }
+    },
+    "plotTimeline": {
+      "description": "Opprett en handlingstidslinje ved hjelp av Save the Cat-strukturen for å organisere historiens nøkkelmomenter.",
+      "generateTemplate": "Generer Save the Cat-mal",
+      "noTargetWordCount": "Angi et mål for antall ord i fanen Grunnleggende info for å se ord- og sideforslag.",
+      "notes": "Dine notater",
+      "notesPlaceholder": "Legg til dine notater om dette handlingspunktet...",
+      "deletePoint": "Slett handlingspunkt",
+      "deleteConfirmation": "Er du sikker på at du vil slette dette handlingspunktet?"
     },
     "tooltips": {
       "newChapter": "Nytt kapittel",

@@ -35,7 +35,8 @@
     "tabs": {
       "basicInfo": "Informations de Base",
       "notes": "Notes",
-      "storyElements": "Éléments d'Histoire"
+      "storyElements": "Éléments d'Histoire",
+      "plotTimeline": "Chronologie de l'Intrigue"
     },
     "notes": {
       "addNew": "Ajouter une nouvelle note",
@@ -70,6 +71,15 @@
         "place": "Lieu",
         "item": "Objet"
       }
+    },
+    "plotTimeline": {
+      "description": "Créez une chronologie de l'intrigue en utilisant la structure Save the Cat pour organiser les moments clés de votre histoire.",
+      "generateTemplate": "Générer le Modèle Save the Cat",
+      "noTargetWordCount": "Définissez un nombre de mots cible dans l'onglet Informations de Base pour voir les suggestions de mots et de pages.",
+      "notes": "Vos Notes",
+      "notesPlaceholder": "Ajoutez vos notes sur ce point de l'intrigue...",
+      "deletePoint": "Supprimer le Point de l'Intrigue",
+      "deleteConfirmation": "Êtes-vous sûr de vouloir supprimer ce point de l'intrigue ?"
     },
     "tooltips": {
       "newChapter": "Nouveau Chapitre",

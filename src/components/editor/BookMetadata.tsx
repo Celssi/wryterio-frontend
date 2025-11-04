@@ -3,6 +3,7 @@
 import {
   BookMetadataBasicTab,
   BookMetadataNotesTab,
+  BookMetadataPlotTimelineTab,
   BookMetadataStoryElementsTab,
 } from '@/components';
 import { useThemeValues } from '@/components/ui';
@@ -79,6 +80,19 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
           >
             {t('editor.tabs.storyElements')}
           </Tabs.Trigger>
+          <Tabs.Trigger
+            value="3"
+            py={2.5}
+            px={{ base: 3, sm: 4 }}
+            _selected={{
+              color: colors.activeTabColor,
+              fontWeight: 'semibold',
+              borderColor: colors.activeTabColor,
+            }}
+            _hover={{ color: colors.headingColor }}
+          >
+            {t('editor.tabs.plotTimeline')}
+          </Tabs.Trigger>
         </Tabs.List>
 
         <Tabs.Content value="0">
@@ -91,6 +105,10 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
 
         <Tabs.Content value="2">
           <BookMetadataStoryElementsTab />
+        </Tabs.Content>
+
+        <Tabs.Content value="3">
+          <BookMetadataPlotTimelineTab />
         </Tabs.Content>
       </Tabs.Root>
     </Box>

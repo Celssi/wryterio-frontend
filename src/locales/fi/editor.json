@@ -35,7 +35,8 @@
     "tabs": {
       "basicInfo": "Perustiedot",
       "notes": "Muistiinpanot",
-      "storyElements": "Tarinaelementit"
+      "storyElements": "Tarinaelementit",
+      "plotTimeline": "Juonen aikajana"
     },
     "notes": {
       "addNew": "Lisää uusi muistiinpano",
@@ -70,6 +71,15 @@
         "place": "Paikka",
         "item": "Esine"
       }
+    },
+    "plotTimeline": {
+      "description": "Luo juonen aikajana käyttäen Save the Cat -rakennetta järjestääksesi tarinasi avainhetket.",
+      "generateTemplate": "Luo Save the Cat -pohja",
+      "noTargetWordCount": "Aseta tavoitesanamäärä Perustiedot-välilehdellä nähdäksesi sana- ja sivumääräehdotukset.",
+      "notes": "Muistiinpanosi",
+      "notesPlaceholder": "Lisää muistiinpanosi tästä juonipisteestä...",
+      "deletePoint": "Poista juonipiste",
+      "deleteConfirmation": "Haluatko varmasti poistaa tämän juonipisteen?"
     },
     "tooltips": {
       "newChapter": "Uusi luku",
