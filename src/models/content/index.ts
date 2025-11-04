@@ -25,6 +25,19 @@ export interface StoryElement {
 }
 
 /**
+ * Represents a point in the plot timeline using the Save the Cat structure
+ */
+export interface PlotTimelinePoint {
+  id: string;
+  name: string;
+  description: string;
+  percentageStart: number;
+  percentageEnd: number;
+  act: 1 | 2 | 3 | 4; // Act 1, Act 2A (2), Act 2B (3), Act 3 (4)
+  notes?: string;
+}
+
+/**
  * Represents a chapter within a book
  */
 export interface Chapter {
@@ -48,4 +61,5 @@ export interface Book {
   targetWordCount?: string;
   notes?: Note[];
   storyElements?: StoryElement[];
+  plotTimeline?: PlotTimelinePoint[];
 }
