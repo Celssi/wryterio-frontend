@@ -75,11 +75,85 @@
     "plotTimeline": {
       "description": "Opret en plot-tidslinje ved hjælp af Save the Cat-strukturen for at organisere din histories nøglemoments.",
       "generateTemplate": "Generer Save the Cat-skabelon",
-      "noTargetWordCount": "Indstil et mål for ordtælling i fanen Grundlæggende Info for at se ord- og sideantalsforslag.",
+      "noTargetWordCount": "Indstil et mål for ordtælling i fanen Grundlæggende Info for at se ordtællingsforslag.",
       "notes": "Dine Noter",
       "notesPlaceholder": "Tilføj dine noter om dette plotpunkt...",
       "deletePoint": "Slet Plotpunkt",
-      "deleteConfirmation": "Er du sikker på, at du vil slette dette plotpunkt?"
+      "deleteConfirmation": "Er du sikker på, at du vil slette dette plotpunkt?",
+      "editPoint": "Rediger Plotpunkt",
+      "pointName": "Punktnavn",
+      "pointNamePlaceholder": "Indtast plotpunktets navn...",
+      "pointDescription": "Beskrivelse",
+      "pointDescriptionPlaceholder": "Indtast plotpunktets beskrivelse...",
+      "addNewPoint": "Tilføj Nyt Plotpunkt",
+      "percentageStart": "Start %",
+      "percentageEnd": "Slut %",
+      "act": "Akt",
+      "addPoint": "Tilføj Plotpunkt",
+      "clearAll": "Ryd Alle",
+      "clearAllConfirmation": "Er du sikker på, at du vil rydde hele plot-tidslinjen? Dette vil slette alle plotpunkter.",
+      "points": {
+        "openingImage": {
+          "name": "Åbningsbillede",
+          "description": "Det første indtryk af helten og deres verden"
+        },
+        "themeStated": {
+          "name": "Tema Angivet",
+          "description": "En karakter antyder historiens centrale tema"
+        },
+        "setup": {
+          "name": "Opsætning",
+          "description": "Udforsker heltens fejlbehæftede status quo"
+        },
+        "catalyst": {
+          "name": "Katalysator",
+          "description": "En udløsende hændelse opstår, der ændrer heltens liv"
+        },
+        "debate": {
+          "name": "Debat",
+          "description": "Helten reagerer på katalysatoren og stiller spørgsmålstegn ved deres næste skridt"
+        },
+        "breakIntoTwo": {
+          "name": "Brud ind i To",
+          "description": "Helten beslutter at handle og træder ind i en ny verden eller måde at tænke på"
+        },
+        "bStory": {
+          "name": "B-Historie",
+          "description": "En sekundær historielinje introduceres, ofte et forhold der hjælper helten"
+        },
+        "funAndGames": {
+          "name": "Sjov og Spil",
+          "description": "Helten udforsker deres nye verden og møder udfordringer og sejre"
+        },
+        "midpoint": {
+          "name": "Midtpunkt",
+          "description": "En betydelig begivenhed opstår, der hæver indsatsen eller præsenterer en falsk sejr"
+        },
+        "badGuysCloseIn": {
+          "name": "Skurkene Nærmer Sig",
+          "description": "Tingene begynder at gå ned ad bakke for helten"
+        },
+        "allIsLost": {
+          "name": "Alt Er Tabt",
+          "description": "Helten oplever et stort nederlag og rammer bunden"
+        },
+        "darkNightOfTheSoul": {
+          "name": "Mørk Nat for Sjælen",
+          "description": "Helten står over for deres fortvivlelse og reflekterer over, hvad der gik galt"
+        },
+        "breakIntoThree": {
+          "name": "Brud ind i Tre",
+          "description": "Helten indser en afgørende sandhed, der fører dem til en ny plan"
+        },
+        "finale": {
+          "name": "Finalen",
+          "description": "Helten konfronterer den endelige udfordring"
+        },
+        "finalImage": {
+          "name": "Slutbillede",
+          "description": "Et spejlbillede af åbningsbilledet, der viser hvor meget helten har ændret sig"
+        }
+      }
     },
     "tooltips": {
       "newChapter": "Nyt Kapitel",

@@ -75,11 +75,85 @@
     "plotTimeline": {
       "description": "Skapa en handlingstidslinje med Save the Cat-strukturen för att organisera din berättelses nyckelmoment.",
       "generateTemplate": "Generera Save the Cat-mall",
-      "noTargetWordCount": "Ange ett målordantal på fliken Grundläggande info för att se ord- och sidförslag.",
+      "noTargetWordCount": "Ange ett målordantal på fliken Grundläggande info för att se ordantalförslag.",
       "notes": "Dina anteckningar",
       "notesPlaceholder": "Lägg till dina anteckningar om denna handlingspunkt...",
       "deletePoint": "Ta bort handlingspunkt",
-      "deleteConfirmation": "Är du säker på att du vill ta bort denna handlingspunkt?"
+      "deleteConfirmation": "Är du säker på att du vill ta bort denna handlingspunkt?",
+      "editPoint": "Redigera handlingspunkt",
+      "pointName": "Punktnamn",
+      "pointNamePlaceholder": "Ange handlingspunktens namn...",
+      "pointDescription": "Beskrivning",
+      "pointDescriptionPlaceholder": "Ange handlingspunktens beskrivning...",
+      "addNewPoint": "Lägg till ny handlingspunkt",
+      "percentageStart": "Start %",
+      "percentageEnd": "Slut %",
+      "act": "Akt",
+      "addPoint": "Lägg till handlingspunkt",
+      "clearAll": "Rensa allt",
+      "clearAllConfirmation": "Är du säker på att du vill rensa hela handlingstidslinjen? Detta kommer att ta bort alla handlingspunkter.",
+      "points": {
+        "openingImage": {
+          "name": "Öppningsbild",
+          "description": "Det första intrycket av hjälten och deras värld"
+        },
+        "themeStated": {
+          "name": "Tema angivet",
+          "description": "En karaktär antyder berättelsens centrala tema"
+        },
+        "setup": {
+          "name": "Uppställning",
+          "description": "Utforskar hjältens bristfälliga status quo"
+        },
+        "catalyst": {
+          "name": "Katalysator",
+          "description": "En utlösande händelse inträffar som förändrar hjältens liv"
+        },
+        "debate": {
+          "name": "Debatt",
+          "description": "Hjälten reagerar på katalysatorn och ifrågasätter sitt nästa steg"
+        },
+        "breakIntoTwo": {
+          "name": "Brytning till två",
+          "description": "Hjälten bestämmer sig för att agera och går in i en ny värld eller ett nytt tankesätt"
+        },
+        "bStory": {
+          "name": "B-berättelse",
+          "description": "En sekundär berättelse introduceras, ofta en relation som hjälper hjälten"
+        },
+        "funAndGames": {
+          "name": "Kul och lek",
+          "description": "Hjälten utforskar sin nya värld och möter utmaningar och triumfer"
+        },
+        "midpoint": {
+          "name": "Mittpunkt",
+          "description": "En betydande händelse inträffar som höjer insatserna eller presenterar en falsk seger"
+        },
+        "badGuysCloseIn": {
+          "name": "De onda närmar sig",
+          "description": "Sakerna börjar gå utför för hjälten"
+        },
+        "allIsLost": {
+          "name": "Allt är förlorat",
+          "description": "Hjälten upplever ett stort nederlag och når botten"
+        },
+        "darkNightOfTheSoul": {
+          "name": "Själens mörka natt",
+          "description": "Hjälten konfronterar sin förtvivlan och reflekterar över vad som gick fel"
+        },
+        "breakIntoThree": {
+          "name": "Brytning till tre",
+          "description": "Hjälten inser en avgörande sanning som leder dem till en ny plan"
+        },
+        "finale": {
+          "name": "Finalen",
+          "description": "Hjälten konfronterar den slutliga utmaningen"
+        },
+        "finalImage": {
+          "name": "Slutbild",
+          "description": "En spegelbild av öppningsbilden som visar hur mycket hjälten har förändrats"
+        }
+      }
     },
     "tooltips": {
       "newChapter": "Nytt kapitel",
