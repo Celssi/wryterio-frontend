@@ -75,11 +75,85 @@
     "plotTimeline": {
       "description": "Create a plot timeline using the Save the Cat structure to organize your story's key moments.",
       "generateTemplate": "Generate Save the Cat Template",
-      "noTargetWordCount": "Set a target word count in the Basic Info tab to see word and page count suggestions.",
+      "noTargetWordCount": "Set a target word count in the Basic Info tab to see word count suggestions.",
       "notes": "Your Notes",
       "notesPlaceholder": "Add your notes about this plot point...",
       "deletePoint": "Delete Plot Point",
-      "deleteConfirmation": "Are you sure you want to delete this plot point?"
+      "deleteConfirmation": "Are you sure you want to delete this plot point?",
+      "editPoint": "Edit Plot Point",
+      "pointName": "Point Name",
+      "pointNamePlaceholder": "Enter the plot point name...",
+      "pointDescription": "Description",
+      "pointDescriptionPlaceholder": "Enter the plot point description...",
+      "addNewPoint": "Add New Plot Point",
+      "percentageStart": "Start %",
+      "percentageEnd": "End %",
+      "act": "Act",
+      "addPoint": "Add Plot Point",
+      "clearAll": "Clear All",
+      "clearAllConfirmation": "Are you sure you want to clear the entire plot timeline? This will delete all plot points.",
+      "points": {
+        "openingImage": {
+          "name": "Opening Image",
+          "description": "The first impression of the hero and their world"
+        },
+        "themeStated": {
+          "name": "Theme Stated",
+          "description": "A character hints at the story's central theme"
+        },
+        "setup": {
+          "name": "Setup",
+          "description": "Explores the hero's flawed status quo"
+        },
+        "catalyst": {
+          "name": "Catalyst",
+          "description": "An inciting incident occurs, changing the hero's life"
+        },
+        "debate": {
+          "name": "Debate",
+          "description": "The hero reacts to the catalyst and questions their next move"
+        },
+        "breakIntoTwo": {
+          "name": "Break into Two",
+          "description": "The hero decides to act and enters a new world or way of thinking"
+        },
+        "bStory": {
+          "name": "B Story",
+          "description": "A secondary storyline is introduced, often a relationship that helps the hero"
+        },
+        "funAndGames": {
+          "name": "Fun and Games",
+          "description": "The hero explores their new world, facing challenges and triumphs"
+        },
+        "midpoint": {
+          "name": "Midpoint",
+          "description": "A significant event occurs, raising the stakes or presenting a false victory"
+        },
+        "badGuysCloseIn": {
+          "name": "Bad Guys Close In",
+          "description": "Things start to go downhill for the hero"
+        },
+        "allIsLost": {
+          "name": "All Is Lost",
+          "description": "The hero experiences a major defeat, hitting rock bottom"
+        },
+        "darkNightOfTheSoul": {
+          "name": "Dark Night of the Soul",
+          "description": "The hero faces their despair and reflects on what went wrong"
+        },
+        "breakIntoThree": {
+          "name": "Break into Three",
+          "description": "The hero realizes a crucial truth, leading them to a new plan"
+        },
+        "finale": {
+          "name": "The Finale",
+          "description": "The hero confronts the final challenge"
+        },
+        "finalImage": {
+          "name": "Final Image",
+          "description": "A mirror image of the opening image, showing how much the hero has changed"
+        }
+      }
     },
     "tooltips": {
       "newChapter": "New Chapter",

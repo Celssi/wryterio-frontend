@@ -1,17 +1,15 @@
 'use client';
 
-import { Button, Textarea, useThemeValues } from '@/components/ui';
+import { Button, Input, Textarea, useThemeValues } from '@/components/ui';
 import { DialogActionButton, DialogHeader, DialogWrapper } from '@/components/ui/dialog';
 import { ConfirmationDialog } from '@/components/ui/feedback';
 import { useLocalization } from '@/hooks';
 import type { PlotTimelinePoint } from '@/models/content';
 import { useBookMetadataStore, useBookStateStore } from '@/stores';
-import { Badge, Box, Field, Flex, IconButton, Text, VStack } from '@chakra-ui/react';
-import { Edit2, Sparkles, Trash2 } from 'lucide-react';
+import { Badge, Box, Field, Flex, IconButton, Separator, Text, VStack } from '@chakra-ui/react';
+import { Edit2, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { RefObject, useEffect, useRef, useState } from 'react';
-
-const WORDS_PER_PAGE = 250; // Standard estimate
 
 const getActLabel = (act: number) => {
   switch (act) {
@@ -47,12 +45,28 @@ export const BookMetadataPlotTimelineTab = observer(() => {
   const { t } = useLocalization();
   const { colors, elementStyles } = useThemeValues();
   const { currentBook } = useBookStateStore();
-  const { generatePlotTimeline, updatePlotTimelinePoint, deletePlotTimelinePoint } =
-    useBookMetadataStore();
+  const {
+    generatePlotTimeline,
+    updatePlotTimelinePoint,
+    deletePlotTimelinePoint,
+    addPlotTimelinePoint,
+    clearPlotTimeline,
+  } = useBookMetadataStore();
 
   const [selectedPoint, setSelectedPoint] = useState<PlotTimelinePoint | null>(null);
   const [pointToDelete, setPointToDelete] = useState<PlotTimelinePoint | null>(null);
+  const [clearAllConfirm, setClearAllConfirm] = useState(false);
+  const [editName, setEditName] = useState('');
+  const [editDescription, setEditDescription] = useState('');
   const [editNotes, setEditNotes] = useState('');
+
+  // New plot point form
+  const [newPointName, setNewPointName] = useState('');
+  const [newPointDescription, setNewPointDescription] = useState('');
+  const [newPointPercentageStart, setNewPointPercentageStart] = useState('0');
+  const [newPointPercentageEnd, setNewPointPercentageEnd] = useState('0');
+  const [newPointAct, setNewPointAct] = useState<1 | 2 | 3 | 4>(1);
+
   const cancelRef = useRef<HTMLButtonElement>(null) as RefObject<HTMLButtonElement>;
 
   if (!currentBook) return null;
@@ -61,15 +75,10 @@ export const BookMetadataPlotTimelineTab = observer(() => {
   const targetWordCount = currentBook.targetWordCount ? parseInt(currentBook.targetWordCount) : null;
   const hasTimeline = plotTimeline.length > 0;
 
-  // Calculate word count and page count for a percentage
+  // Calculate word count for a percentage
   const getWordCount = (percentage: number) => {
     if (!targetWordCount) return null;
     return Math.round((targetWordCount * percentage) / 100);
-  };
-
-  const getPageCount = (wordCount: number | null) => {
-    if (!wordCount) return null;
-    return Math.round(wordCount / WORDS_PER_PAGE);
   };
 
   // Group timeline points by act
@@ -89,9 +98,11 @@ export const BookMetadataPlotTimelineTab = observer(() => {
     .map(Number)
     .sort((a, b) => a - b);
 
-  // Set edit notes when a point is selected
+  // Set edit fields when a point is selected
   useEffect(() => {
     if (selectedPoint) {
+      setEditName(selectedPoint.name);
+      setEditDescription(selectedPoint.description);
       setEditNotes(selectedPoint.notes || '');
     }
   }, [selectedPoint]);
@@ -100,9 +111,42 @@ export const BookMetadataPlotTimelineTab = observer(() => {
     if (selectedPoint) {
       updatePlotTimelinePoint(selectedPoint.id, {
         ...selectedPoint,
+        name: editName,
+        description: editDescription,
         notes: editNotes,
       });
       setSelectedPoint(null);
+    }
+  };
+
+  const handleAddNewPoint = () => {
+    const percentageStart = parseInt(newPointPercentageStart);
+    const percentageEnd = parseInt(newPointPercentageEnd);
+
+    if (
+      newPointName.trim() &&
+      newPointDescription.trim() &&
+      !isNaN(percentageStart) &&
+      !isNaN(percentageEnd) &&
+      percentageStart >= 0 &&
+      percentageStart <= 100 &&
+      percentageEnd >= 0 &&
+      percentageEnd <= 100
+    ) {
+      addPlotTimelinePoint({
+        name: newPointName,
+        description: newPointDescription,
+        percentageStart,
+        percentageEnd,
+        act: newPointAct,
+      });
+
+      // Reset form
+      setNewPointName('');
+      setNewPointDescription('');
+      setNewPointPercentageStart('0');
+      setNewPointPercentageEnd('0');
+      setNewPointAct(1);
     }
   };
 
@@ -115,13 +159,11 @@ export const BookMetadataPlotTimelineTab = observer(() => {
     if (targetWordCount) {
       const wordStart = getWordCount(point.percentageStart);
       const wordEnd = getWordCount(point.percentageEnd);
-      const pageStart = getPageCount(wordStart);
-      const pageEnd = getPageCount(wordEnd);
 
       if (isRange) {
-        return `${percentageDisplay} (${wordStart?.toLocaleString()} - ${wordEnd?.toLocaleString()} words, pages ${pageStart} - ${pageEnd})`;
+        return `${percentageDisplay} (${wordStart?.toLocaleString()} - ${wordEnd?.toLocaleString()} words)`;
       }
-      return `${percentageDisplay} (${wordStart?.toLocaleString()} words, page ${pageStart})`;
+      return `${percentageDisplay} (${wordStart?.toLocaleString()} words)`;
     }
 
     return percentageDisplay;
@@ -135,7 +177,119 @@ export const BookMetadataPlotTimelineTab = observer(() => {
           <Text mb={4} color={colors.textColor}>
             {t('editor.plotTimeline.description')}
           </Text>
-          <Button onClick={() => generatePlotTimeline()} boxShadow={elementStyles.boxShadowLg}>
+          <Button
+            onClick={() => {
+              const plotPoints = [
+                {
+                  name: t('editor.plotTimeline.points.openingImage.name'),
+                  description: t('editor.plotTimeline.points.openingImage.description'),
+                  percentageStart: 0,
+                  percentageEnd: 1,
+                  act: 1 as const,
+                },
+                {
+                  name: t('editor.plotTimeline.points.themeStated.name'),
+                  description: t('editor.plotTimeline.points.themeStated.description'),
+                  percentageStart: 5,
+                  percentageEnd: 5,
+                  act: 1 as const,
+                },
+                {
+                  name: t('editor.plotTimeline.points.setup.name'),
+                  description: t('editor.plotTimeline.points.setup.description'),
+                  percentageStart: 1,
+                  percentageEnd: 10,
+                  act: 1 as const,
+                },
+                {
+                  name: t('editor.plotTimeline.points.catalyst.name'),
+                  description: t('editor.plotTimeline.points.catalyst.description'),
+                  percentageStart: 10,
+                  percentageEnd: 10,
+                  act: 1 as const,
+                },
+                {
+                  name: t('editor.plotTimeline.points.debate.name'),
+                  description: t('editor.plotTimeline.points.debate.description'),
+                  percentageStart: 10,
+                  percentageEnd: 20,
+                  act: 1 as const,
+                },
+                {
+                  name: t('editor.plotTimeline.points.breakIntoTwo.name'),
+                  description: t('editor.plotTimeline.points.breakIntoTwo.description'),
+                  percentageStart: 20,
+                  percentageEnd: 20,
+                  act: 1 as const,
+                },
+                {
+                  name: t('editor.plotTimeline.points.bStory.name'),
+                  description: t('editor.plotTimeline.points.bStory.description'),
+                  percentageStart: 22,
+                  percentageEnd: 22,
+                  act: 2 as const,
+                },
+                {
+                  name: t('editor.plotTimeline.points.funAndGames.name'),
+                  description: t('editor.plotTimeline.points.funAndGames.description'),
+                  percentageStart: 20,
+                  percentageEnd: 50,
+                  act: 2 as const,
+                },
+                {
+                  name: t('editor.plotTimeline.points.midpoint.name'),
+                  description: t('editor.plotTimeline.points.midpoint.description'),
+                  percentageStart: 50,
+                  percentageEnd: 50,
+                  act: 2 as const,
+                },
+                {
+                  name: t('editor.plotTimeline.points.badGuysCloseIn.name'),
+                  description: t('editor.plotTimeline.points.badGuysCloseIn.description'),
+                  percentageStart: 50,
+                  percentageEnd: 75,
+                  act: 3 as const,
+                },
+                {
+                  name: t('editor.plotTimeline.points.allIsLost.name'),
+                  description: t('editor.plotTimeline.points.allIsLost.description'),
+                  percentageStart: 75,
+                  percentageEnd: 75,
+                  act: 3 as const,
+                },
+                {
+                  name: t('editor.plotTimeline.points.darkNightOfTheSoul.name'),
+                  description: t('editor.plotTimeline.points.darkNightOfTheSoul.description'),
+                  percentageStart: 75,
+                  percentageEnd: 80,
+                  act: 3 as const,
+                },
+                {
+                  name: t('editor.plotTimeline.points.breakIntoThree.name'),
+                  description: t('editor.plotTimeline.points.breakIntoThree.description'),
+                  percentageStart: 80,
+                  percentageEnd: 80,
+                  act: 3 as const,
+                },
+                {
+                  name: t('editor.plotTimeline.points.finale.name'),
+                  description: t('editor.plotTimeline.points.finale.description'),
+                  percentageStart: 80,
+                  percentageEnd: 99,
+                  act: 4 as const,
+                },
+                {
+                  name: t('editor.plotTimeline.points.finalImage.name'),
+                  description: t('editor.plotTimeline.points.finalImage.description'),
+                  percentageStart: 99,
+                  percentageEnd: 100,
+                  act: 4 as const,
+                },
+              ];
+              generatePlotTimeline(plotPoints);
+            }}
+            boxShadow={elementStyles.boxShadowLg}
+          >
             <Flex align="center" gap={2}>
               <Sparkles size={16} />
               <Text>{t('editor.plotTimeline.generateTemplate')}</Text>
@@ -147,6 +301,21 @@ export const BookMetadataPlotTimelineTab = observer(() => {
       {/* Timeline Display */}
       {hasTimeline && (
         <Box w="full" maxW="900px">
+          {/* Actions Bar */}
+          <Flex mb={4} gap={2} wrap="wrap">
+            <Button
+              onClick={() => setClearAllConfirm(true)}
+              variant="outline"
+              colorPalette="red"
+              size="sm"
+            >
+              <Flex align="center" gap={2}>
+                <Trash2 size={14} />
+                <Text>{t('editor.plotTimeline.clearAll')}</Text>
+              </Flex>
+            </Button>
+          </Flex>
+
           {!targetWordCount && (
             <Box
               mb={4}
@@ -161,6 +330,101 @@ export const BookMetadataPlotTimelineTab = observer(() => {
               </Text>
             </Box>
           )}
+
+          {/* Add New Plot Point Form */}
+          <Box
+            mb={6}
+            p={4}
+            borderRadius="md"
+            border="1px solid"
+            borderColor={colors.borderColor}
+            bg={colors.contentBgColor}
+          >
+            <Text fontWeight="bold" mb={3} color={colors.textColor}>
+              {t('editor.plotTimeline.addNewPoint')}
+            </Text>
+            <VStack gap={3} alignItems="start">
+              <Field.Root>
+                <Field.Label>{t('editor.plotTimeline.pointName')}</Field.Label>
+                <Input
+                  value={newPointName}
+                  onChange={e => setNewPointName(e.target.value)}
+                  placeholder={t('editor.plotTimeline.pointNamePlaceholder')}
+                />
+              </Field.Root>
+
+              <Field.Root>
+                <Field.Label>{t('editor.plotTimeline.pointDescription')}</Field.Label>
+                <Textarea
+                  value={newPointDescription}
+                  onChange={e => setNewPointDescription(e.target.value)}
+                  placeholder={t('editor.plotTimeline.pointDescriptionPlaceholder')}
+                  minHeight="80px"
+                />
+              </Field.Root>
+
+              <Flex gap={3} w="full" wrap="wrap">
+                <Field.Root flex="1" minW="120px">
+                  <Field.Label>{t('editor.plotTimeline.percentageStart')}</Field.Label>
+                  <Input
+                    type="number"
+                    min="0"
+                    max="100"
+                    value={newPointPercentageStart}
+                    onChange={e => setNewPointPercentageStart(e.target.value)}
+                  />
+                </Field.Root>
+
+                <Field.Root flex="1" minW="120px">
+                  <Field.Label>{t('editor.plotTimeline.percentageEnd')}</Field.Label>
+                  <Input
+                    type="number"
+                    min="0"
+                    max="100"
+                    value={newPointPercentageEnd}
+                    onChange={e => setNewPointPercentageEnd(e.target.value)}
+                  />
+                </Field.Root>
+
+                <Field.Root flex="1" minW="120px">
+                  <Field.Label>{t('editor.plotTimeline.act')}</Field.Label>
+                  <select
+                    value={newPointAct}
+                    onChange={e => setNewPointAct(parseInt(e.target.value) as 1 | 2 | 3 | 4)}
+                    style={{
+                      padding: '8px',
+                      borderRadius: '4px',
+                      border: `1px solid ${colors.borderColor}`,
+                      backgroundColor: colors.textareaHoverBg,
+                      color: colors.textColor,
+                      width: '100%',
+                    }}
+                  >
+                    <option value={1}>Act 1</option>
+                    <option value={2}>Act 2A</option>
+                    <option value={3}>Act 2B</option>
+                    <option value={4}>Act 3</option>
+                  </select>
+                </Field.Root>
+              </Flex>
+
+              <Button
+                onClick={handleAddNewPoint}
+                disabled={
+                  !newPointName.trim() ||
+                  !newPointDescription.trim() ||
+                  isNaN(parseInt(newPointPercentageStart)) ||
+                  isNaN(parseInt(newPointPercentageEnd))
+                }
+                size="sm"
+              >
+                <Flex align="center" gap={2}>
+                  <Plus size={14} />
+                  <Text>{t('editor.plotTimeline.addPoint')}</Text>
+                </Flex>
+              </Button>
+            </VStack>
+          </Box>
 
           <VStack gap={6} alignItems="start" w="full">
             {sortedActs.map(act => (
@@ -288,7 +552,7 @@ export const BookMetadataPlotTimelineTab = observer(() => {
           size="lg"
         >
           <DialogHeader
-            title={selectedPoint.name}
+            title={t('editor.plotTimeline.editPoint')}
             onClose={() => setSelectedPoint(null)}
             icon={Edit2}
             iconBg="blue.500"
@@ -297,12 +561,31 @@ export const BookMetadataPlotTimelineTab = observer(() => {
             <VStack gap={4} alignItems="start">
               <Box w="full">
                 <Text fontSize="sm" color={colors.mutedTextColor} mb={2}>
-                  {selectedPoint.description}
-                </Text>
-                <Text fontSize="sm" color={colors.mutedTextColor}>
                   {formatRange(selectedPoint)}
                 </Text>
               </Box>
+
+              <Field.Root w="full">
+                <Field.Label>{t('editor.plotTimeline.pointName')}</Field.Label>
+                <Textarea
+                  value={editName}
+                  onChange={e => setEditName(e.target.value)}
+                  placeholder={t('editor.plotTimeline.pointNamePlaceholder')}
+                  minHeight="60px"
+                  resize="vertical"
+                />
+              </Field.Root>
+
+              <Field.Root w="full">
+                <Field.Label>{t('editor.plotTimeline.pointDescription')}</Field.Label>
+                <Textarea
+                  value={editDescription}
+                  onChange={e => setEditDescription(e.target.value)}
+                  placeholder={t('editor.plotTimeline.pointDescriptionPlaceholder')}
+                  minHeight="100px"
+                  resize="vertical"
+                />
+              </Field.Root>
 
               <Field.Root w="full">
                 <Field.Label>{t('editor.plotTimeline.notes')}</Field.Label>
@@ -311,6 +594,7 @@ export const BookMetadataPlotTimelineTab = observer(() => {
                   onChange={e => setEditNotes(e.target.value)}
                   placeholder={t('editor.plotTimeline.notesPlaceholder')}
                   minHeight="150px"
+                  resize="vertical"
                 />
               </Field.Root>
             </VStack>
@@ -319,7 +603,11 @@ export const BookMetadataPlotTimelineTab = observer(() => {
               <DialogActionButton variant="secondary" onClick={() => setSelectedPoint(null)}>
                 {t('editor.dialogs.cancel')}
               </DialogActionButton>
-              <DialogActionButton variant="primary" onClick={handleUpdatePoint}>
+              <DialogActionButton
+                variant="primary"
+                onClick={handleUpdatePoint}
+                disabled={!editName.trim() || !editDescription.trim()}
+              >
                 {t('editor.dialogs.confirm')}
               </DialogActionButton>
             </Flex>
@@ -339,6 +627,22 @@ export const BookMetadataPlotTimelineTab = observer(() => {
         }}
         title={t('editor.plotTimeline.deletePoint')}
         message={t('editor.plotTimeline.deleteConfirmation')}
+        confirmButtonText={t('editor.dialogs.delete')}
+        cancelRef={cancelRef}
+        isDestructive={true}
+        additionalMessage={t('editor.dialogs.noUndo')}
+      />
+
+      {/* Clear All Confirmation Dialog */}
+      <ConfirmationDialog
+        isOpen={clearAllConfirm}
+        onClose={() => setClearAllConfirm(false)}
+        onConfirm={() => {
+          clearPlotTimeline();
+          setClearAllConfirm(false);
+        }}
+        title={t('editor.plotTimeline.clearAll')}
+        message={t('editor.plotTimeline.clearAllConfirmation')}
         confirmButtonText={t('editor.dialogs.delete')}
         cancelRef={cancelRef}
         isDestructive={true}
