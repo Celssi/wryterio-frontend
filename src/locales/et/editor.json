@@ -75,11 +75,85 @@
     "plotTimeline": {
       "description": "Loo süžee ajatelg Save the Cat struktuuri abil, et korraldada oma loo võtmemomendid.",
       "generateTemplate": "Genereeri Save the Cat mall",
-      "noTargetWordCount": "Määra eesmärgiline sõnade arv Põhiinfo vahekaardil, et näha sõnade ja lehtede arvu soovitusi.",
+      "noTargetWordCount": "Määra eesmärgiline sõnade arv Põhiinfo vahekaardil, et näha sõnade arvu soovitusi.",
       "notes": "Sinu märkmed",
       "notesPlaceholder": "Lisa oma märkmed selle süžeepunkti kohta...",
       "deletePoint": "Kustuta süžeepunkt",
-      "deleteConfirmation": "Kas oled kindel, et soovid selle süžeepunkti kustutada?"
+      "deleteConfirmation": "Kas oled kindel, et soovid selle süžeepunkti kustutada?",
+      "editPoint": "Muuda süžeepunkti",
+      "pointName": "Punkti nimi",
+      "pointNamePlaceholder": "Sisesta süžeepunkti nimi...",
+      "pointDescription": "Kirjeldus",
+      "pointDescriptionPlaceholder": "Sisesta süžeepunkti kirjeldus...",
+      "addNewPoint": "Lisa uus süžeepunkt",
+      "percentageStart": "Algus %",
+      "percentageEnd": "Lõpp %",
+      "act": "Vaatus",
+      "addPoint": "Lisa süžeepunkt",
+      "clearAll": "Kustuta kõik",
+      "clearAllConfirmation": "Kas oled kindel, et soovid kogu süžee ajatelje kustutada? See kustutab kõik süžeepunktid.",
+      "points": {
+        "openingImage": {
+          "name": "Avamispilt",
+          "description": "Esimene mulje kangelasest ja tema maailmast"
+        },
+        "themeStated": {
+          "name": "Teema väljendatud",
+          "description": "Tegelane viitab loo kesksele teemale"
+        },
+        "setup": {
+          "name": "Sissejuhatus",
+          "description": "Uurib kangelase vigast status quod"
+        },
+        "catalyst": {
+          "name": "Katalüsaator",
+          "description": "Toimub käivitav juhtum, mis muudab kangelase elu"
+        },
+        "debate": {
+          "name": "Arutelu",
+          "description": "Kangelane reageerib katalüsaatorile ja küsitleb oma järgmist sammu"
+        },
+        "breakIntoTwo": {
+          "name": "Murdepunkt kahte",
+          "description": "Kangelane otsustab tegutseda ja siseneb uude maailma või mõtteviisi"
+        },
+        "bStory": {
+          "name": "B-lugu",
+          "description": "Tutvustatakse teisest süžeeliini, sageli suhe, mis aitab kangelast"
+        },
+        "funAndGames": {
+          "name": "Lõbu ja mängud",
+          "description": "Kangelane uurib oma uut maailma, kohtades väljakutseid ja võite"
+        },
+        "midpoint": {
+          "name": "Keskpunkt",
+          "description": "Toimub oluline sündmus, mis tõstab panuseid või esitab vale võidu"
+        },
+        "badGuysCloseIn": {
+          "name": "Pahad poisid lähenevad",
+          "description": "Asjad hakkavad kangelase jaoks halvemaks minema"
+        },
+        "allIsLost": {
+          "name": "Kõik on kadunud",
+          "description": "Kangelane kogeb suurt lüüasaamist, jõudes põhja"
+        },
+        "darkNightOfTheSoul": {
+          "name": "Hinge tume öö",
+          "description": "Kangelane seisab silmitsi oma meeleheitega ja mõtiskleb selle üle, mis läks valesti"
+        },
+        "breakIntoThree": {
+          "name": "Murdepunkt kolme",
+          "description": "Kangelane mõistab olulist tõde, mis viib ta uue plaani juurde"
+        },
+        "finale": {
+          "name": "Finaal",
+          "description": "Kangelane seisab silmitsi lõpliku väljakutsega"
+        },
+        "finalImage": {
+          "name": "Lõpupilt",
+          "description": "Avamispildi peegelpilt, mis näitab kui palju on kangelane muutunud"
+        }
+      }
     },
     "tooltips": {
       "newChapter": "Uus peatükk",

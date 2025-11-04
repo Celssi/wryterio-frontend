@@ -75,11 +75,85 @@
     "plotTimeline": {
       "description": "Crea una línea de tiempo de la trama usando la estructura Save the Cat para organizar los momentos clave de tu historia.",
       "generateTemplate": "Generar Plantilla Save the Cat",
-      "noTargetWordCount": "Establece un conteo de palabras objetivo en la pestaña Información Básica para ver sugerencias de palabras y páginas.",
+      "noTargetWordCount": "Establece un conteo de palabras objetivo en la pestaña Información Básica para ver sugerencias de conteo de palabras.",
       "notes": "Tus Notas",
       "notesPlaceholder": "Añade tus notas sobre este punto de la trama...",
       "deletePoint": "Eliminar Punto de la Trama",
-      "deleteConfirmation": "¿Estás seguro de que quieres eliminar este punto de la trama?"
+      "deleteConfirmation": "¿Estás seguro de que quieres eliminar este punto de la trama?",
+      "editPoint": "Editar Punto de la Trama",
+      "pointName": "Nombre del Punto",
+      "pointNamePlaceholder": "Ingresa el nombre del punto de la trama...",
+      "pointDescription": "Descripción",
+      "pointDescriptionPlaceholder": "Ingresa la descripción del punto de la trama...",
+      "addNewPoint": "Añadir Nuevo Punto de la Trama",
+      "percentageStart": "Inicio %",
+      "percentageEnd": "Fin %",
+      "act": "Acto",
+      "addPoint": "Añadir Punto de la Trama",
+      "clearAll": "Limpiar Todo",
+      "clearAllConfirmation": "¿Estás seguro de que quieres limpiar toda la línea de tiempo de la trama? Esto eliminará todos los puntos de la trama.",
+      "points": {
+        "openingImage": {
+          "name": "Imagen de Apertura",
+          "description": "La primera impresión del héroe y su mundo"
+        },
+        "themeStated": {
+          "name": "Tema Establecido",
+          "description": "Un personaje insinúa el tema central de la historia"
+        },
+        "setup": {
+          "name": "Configuración",
+          "description": "Explora el statu quo defectuoso del héroe"
+        },
+        "catalyst": {
+          "name": "Catalizador",
+          "description": "Ocurre un incidente incitante que cambia la vida del héroe"
+        },
+        "debate": {
+          "name": "Debate",
+          "description": "El héroe reacciona al catalizador y cuestiona su próximo movimiento"
+        },
+        "breakIntoTwo": {
+          "name": "Ruptura en Dos",
+          "description": "El héroe decide actuar y entra en un nuevo mundo o forma de pensar"
+        },
+        "bStory": {
+          "name": "Historia B",
+          "description": "Se introduce una trama secundaria, a menudo una relación que ayuda al héroe"
+        },
+        "funAndGames": {
+          "name": "Diversión y Juegos",
+          "description": "El héroe explora su nuevo mundo, enfrentando desafíos y triunfos"
+        },
+        "midpoint": {
+          "name": "Punto Medio",
+          "description": "Ocurre un evento significativo que aumenta las apuestas o presenta una victoria falsa"
+        },
+        "badGuysCloseIn": {
+          "name": "Los Malos se Acercan",
+          "description": "Las cosas comienzan a ir cuesta abajo para el héroe"
+        },
+        "allIsLost": {
+          "name": "Todo Está Perdido",
+          "description": "El héroe experimenta una derrota importante, tocando fondo"
+        },
+        "darkNightOfTheSoul": {
+          "name": "Noche Oscura del Alma",
+          "description": "El héroe enfrenta su desesperación y reflexiona sobre lo que salió mal"
+        },
+        "breakIntoThree": {
+          "name": "Ruptura en Tres",
+          "description": "El héroe se da cuenta de una verdad crucial que lo lleva a un nuevo plan"
+        },
+        "finale": {
+          "name": "El Final",
+          "description": "El héroe enfrenta el desafío final"
+        },
+        "finalImage": {
+          "name": "Imagen Final",
+          "description": "Una imagen especular de la imagen de apertura, mostrando cuánto ha cambiado el héroe"
+        }
+      }
     },
     "tooltips": {
       "newChapter": "Nuevo Capítulo",

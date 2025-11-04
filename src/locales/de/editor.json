@@ -75,11 +75,85 @@
     "plotTimeline": {
       "description": "Erstelle einen Handlungszeitstrahl mit der Save the Cat-Struktur, um die Schlüsselmomente deiner Geschichte zu organisieren.",
       "generateTemplate": "Save the Cat-Vorlage generieren",
-      "noTargetWordCount": "Lege eine Ziel-Wortzahl in der Registerkarte Grundinformationen fest, um Wort- und Seitenzahlvorschläge zu sehen.",
+      "noTargetWordCount": "Lege eine Ziel-Wortzahl in der Registerkarte Grundinformationen fest, um Wortzahlvorschläge zu sehen.",
       "notes": "Deine Notizen",
       "notesPlaceholder": "Füge deine Notizen zu diesem Handlungspunkt hinzu...",
       "deletePoint": "Handlungspunkt löschen",
-      "deleteConfirmation": "Bist du sicher, dass du diesen Handlungspunkt löschen möchtest?"
+      "deleteConfirmation": "Bist du sicher, dass du diesen Handlungspunkt löschen möchtest?",
+      "editPoint": "Handlungspunkt bearbeiten",
+      "pointName": "Punktname",
+      "pointNamePlaceholder": "Gib den Namen des Handlungspunkts ein...",
+      "pointDescription": "Beschreibung",
+      "pointDescriptionPlaceholder": "Gib die Beschreibung des Handlungspunkts ein...",
+      "addNewPoint": "Neuen Handlungspunkt hinzufügen",
+      "percentageStart": "Start %",
+      "percentageEnd": "Ende %",
+      "act": "Akt",
+      "addPoint": "Handlungspunkt hinzufügen",
+      "clearAll": "Alle löschen",
+      "clearAllConfirmation": "Bist du sicher, dass du den gesamten Handlungszeitstrahl löschen möchtest? Dies löscht alle Handlungspunkte.",
+      "points": {
+        "openingImage": {
+          "name": "Eröffnungsbild",
+          "description": "Der erste Eindruck des Helden und seiner Welt"
+        },
+        "themeStated": {
+          "name": "Thema genannt",
+          "description": "Eine Figur deutet das zentrale Thema der Geschichte an"
+        },
+        "setup": {
+          "name": "Aufbau",
+          "description": "Erkundet den fehlerhaften Status quo des Helden"
+        },
+        "catalyst": {
+          "name": "Katalysator",
+          "description": "Ein auslösendes Ereignis tritt ein und verändert das Leben des Helden"
+        },
+        "debate": {
+          "name": "Debatte",
+          "description": "Der Held reagiert auf den Katalysator und hinterfragt seinen nächsten Schritt"
+        },
+        "breakIntoTwo": {
+          "name": "Bruch in Zwei",
+          "description": "Der Held beschließt zu handeln und betritt eine neue Welt oder Denkweise"
+        },
+        "bStory": {
+          "name": "B-Geschichte",
+          "description": "Eine sekundäre Handlung wird eingeführt, oft eine Beziehung, die dem Helden hilft"
+        },
+        "funAndGames": {
+          "name": "Spaß und Spiele",
+          "description": "Der Held erkundet seine neue Welt und begegnet Herausforderungen und Triumphen"
+        },
+        "midpoint": {
+          "name": "Mittelpunkt",
+          "description": "Ein bedeutendes Ereignis tritt ein, das den Einsatz erhöht oder einen falschen Sieg darstellt"
+        },
+        "badGuysCloseIn": {
+          "name": "Böse Jungs schließen auf",
+          "description": "Die Dinge beginnen für den Helden bergab zu gehen"
+        },
+        "allIsLost": {
+          "name": "Alles ist verloren",
+          "description": "Der Held erleidet eine schwere Niederlage und erreicht den Tiefpunkt"
+        },
+        "darkNightOfTheSoul": {
+          "name": "Dunkle Nacht der Seele",
+          "description": "Der Held steht seiner Verzweiflung gegenüber und reflektiert, was schief gelaufen ist"
+        },
+        "breakIntoThree": {
+          "name": "Bruch in Drei",
+          "description": "Der Held erkennt eine entscheidende Wahrheit, die ihn zu einem neuen Plan führt"
+        },
+        "finale": {
+          "name": "Das Finale",
+          "description": "Der Held stellt sich der endgültigen Herausforderung"
+        },
+        "finalImage": {
+          "name": "Schlussbild",
+          "description": "Ein Spiegelbild des Eröffnungsbildes, das zeigt, wie sehr sich der Held verändert hat"
+        }
+      }
     },
     "tooltips": {
       "newChapter": "Neues Kapitel",

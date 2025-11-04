@@ -75,11 +75,85 @@
     "plotTimeline": {
       "description": "Crie uma linha do tempo do enredo usando a estrutura Save the Cat para organizar os momentos-chave da sua história.",
       "generateTemplate": "Gerar Modelo Save the Cat",
-      "noTargetWordCount": "Defina uma meta de palavras na aba Informações Básicas para ver sugestões de palavras e páginas.",
+      "noTargetWordCount": "Defina uma meta de palavras na aba Informações Básicas para ver sugestões de contagem de palavras.",
       "notes": "Suas Notas",
       "notesPlaceholder": "Adicione suas notas sobre este ponto do enredo...",
       "deletePoint": "Excluir Ponto do Enredo",
-      "deleteConfirmation": "Tem certeza de que deseja excluir este ponto do enredo?"
+      "deleteConfirmation": "Tem certeza de que deseja excluir este ponto do enredo?",
+      "editPoint": "Editar Ponto do Enredo",
+      "pointName": "Nome do Ponto",
+      "pointNamePlaceholder": "Digite o nome do ponto do enredo...",
+      "pointDescription": "Descrição",
+      "pointDescriptionPlaceholder": "Digite a descrição do ponto do enredo...",
+      "addNewPoint": "Adicionar Novo Ponto do Enredo",
+      "percentageStart": "Início %",
+      "percentageEnd": "Fim %",
+      "act": "Ato",
+      "addPoint": "Adicionar Ponto do Enredo",
+      "clearAll": "Limpar Tudo",
+      "clearAllConfirmation": "Tem certeza de que deseja limpar toda a linha do tempo do enredo? Isso excluirá todos os pontos do enredo.",
+      "points": {
+        "openingImage": {
+          "name": "Imagem de Abertura",
+          "description": "A primeira impressão do herói e seu mundo"
+        },
+        "themeStated": {
+          "name": "Tema Declarado",
+          "description": "Um personagem sugere o tema central da história"
+        },
+        "setup": {
+          "name": "Preparação",
+          "description": "Explora o status quo defeituoso do herói"
+        },
+        "catalyst": {
+          "name": "Catalisador",
+          "description": "Um incidente incitante ocorre, mudando a vida do herói"
+        },
+        "debate": {
+          "name": "Debate",
+          "description": "O herói reage ao catalisador e questiona seu próximo movimento"
+        },
+        "breakIntoTwo": {
+          "name": "Ruptura em Dois",
+          "description": "O herói decide agir e entra em um novo mundo ou forma de pensar"
+        },
+        "bStory": {
+          "name": "História B",
+          "description": "Uma trama secundária é introduzida, geralmente um relacionamento que ajuda o herói"
+        },
+        "funAndGames": {
+          "name": "Diversão e Jogos",
+          "description": "O herói explora seu novo mundo, enfrentando desafios e triunfos"
+        },
+        "midpoint": {
+          "name": "Ponto Médio",
+          "description": "Um evento significativo ocorre, aumentando as apostas ou apresentando uma falsa vitória"
+        },
+        "badGuysCloseIn": {
+          "name": "Os Vilões se Aproximam",
+          "description": "As coisas começam a dar errado para o herói"
+        },
+        "allIsLost": {
+          "name": "Tudo Está Perdido",
+          "description": "O herói experimenta uma grande derrota, chegando ao fundo do poço"
+        },
+        "darkNightOfTheSoul": {
+          "name": "Noite Escura da Alma",
+          "description": "O herói enfrenta seu desespero e reflete sobre o que deu errado"
+        },
+        "breakIntoThree": {
+          "name": "Ruptura em Três",
+          "description": "O herói percebe uma verdade crucial, levando-o a um novo plano"
+        },
+        "finale": {
+          "name": "O Final",
+          "description": "O herói enfrenta o desafio final"
+        },
+        "finalImage": {
+          "name": "Imagem Final",
+          "description": "Uma imagem espelhada da imagem de abertura, mostrando o quanto o herói mudou"
+        }
+      }
     },
     "tooltips": {
       "newChapter": "Novo Capítulo",

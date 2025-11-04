@@ -75,11 +75,85 @@
     "plotTimeline": {
       "description": "Créez une chronologie de l'intrigue en utilisant la structure Save the Cat pour organiser les moments clés de votre histoire.",
       "generateTemplate": "Générer le Modèle Save the Cat",
-      "noTargetWordCount": "Définissez un nombre de mots cible dans l'onglet Informations de Base pour voir les suggestions de mots et de pages.",
+      "noTargetWordCount": "Définissez un nombre de mots cible dans l'onglet Informations de Base pour voir les suggestions de nombre de mots.",
       "notes": "Vos Notes",
       "notesPlaceholder": "Ajoutez vos notes sur ce point de l'intrigue...",
       "deletePoint": "Supprimer le Point de l'Intrigue",
-      "deleteConfirmation": "Êtes-vous sûr de vouloir supprimer ce point de l'intrigue ?"
+      "deleteConfirmation": "Êtes-vous sûr de vouloir supprimer ce point de l'intrigue ?",
+      "editPoint": "Modifier le Point de l'Intrigue",
+      "pointName": "Nom du Point",
+      "pointNamePlaceholder": "Entrez le nom du point de l'intrigue...",
+      "pointDescription": "Description",
+      "pointDescriptionPlaceholder": "Entrez la description du point de l'intrigue...",
+      "addNewPoint": "Ajouter un Nouveau Point de l'Intrigue",
+      "percentageStart": "Début %",
+      "percentageEnd": "Fin %",
+      "act": "Acte",
+      "addPoint": "Ajouter un Point de l'Intrigue",
+      "clearAll": "Tout Effacer",
+      "clearAllConfirmation": "Êtes-vous sûr de vouloir effacer toute la chronologie de l'intrigue ? Cela supprimera tous les points de l'intrigue.",
+      "points": {
+        "openingImage": {
+          "name": "Image d'Ouverture",
+          "description": "La première impression du héros et de son monde"
+        },
+        "themeStated": {
+          "name": "Thème Énoncé",
+          "description": "Un personnage fait allusion au thème central de l'histoire"
+        },
+        "setup": {
+          "name": "Mise en Place",
+          "description": "Explore le statu quo défectueux du héros"
+        },
+        "catalyst": {
+          "name": "Catalyseur",
+          "description": "Un incident déclencheur se produit, changeant la vie du héros"
+        },
+        "debate": {
+          "name": "Débat",
+          "description": "Le héros réagit au catalyseur et remet en question son prochain mouvement"
+        },
+        "breakIntoTwo": {
+          "name": "Rupture en Deux",
+          "description": "Le héros décide d'agir et entre dans un nouveau monde ou une nouvelle façon de penser"
+        },
+        "bStory": {
+          "name": "Histoire B",
+          "description": "Une intrigue secondaire est introduite, souvent une relation qui aide le héros"
+        },
+        "funAndGames": {
+          "name": "Plaisir et Jeux",
+          "description": "Le héros explore son nouveau monde, affrontant des défis et des triomphes"
+        },
+        "midpoint": {
+          "name": "Point Médian",
+          "description": "Un événement important se produit, augmentant les enjeux ou présentant une fausse victoire"
+        },
+        "badGuysCloseIn": {
+          "name": "Les Méchants se Rapprochent",
+          "description": "Les choses commencent à mal tourner pour le héros"
+        },
+        "allIsLost": {
+          "name": "Tout Est Perdu",
+          "description": "Le héros subit une défaite majeure, touchant le fond"
+        },
+        "darkNightOfTheSoul": {
+          "name": "Nuit Noire de l'Âme",
+          "description": "Le héros affronte son désespoir et réfléchit à ce qui a mal tourné"
+        },
+        "breakIntoThree": {
+          "name": "Rupture en Trois",
+          "description": "Le héros réalise une vérité cruciale, le conduisant à un nouveau plan"
+        },
+        "finale": {
+          "name": "Le Final",
+          "description": "Le héros affronte le défi final"
+        },
+        "finalImage": {
+          "name": "Image Finale",
+          "description": "Une image miroir de l'image d'ouverture, montrant à quel point le héros a changé"
+        }
+      }
     },
     "tooltips": {
       "newChapter": "Nouveau Chapitre",

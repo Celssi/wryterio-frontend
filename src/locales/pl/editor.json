@@ -75,11 +75,85 @@
     "plotTimeline": {
       "description": "Utwórz oś czasu fabuły za pomocą struktury Save the Cat, aby uporządkować kluczowe momenty swojej historii.",
       "generateTemplate": "Generuj szablon Save the Cat",
-      "noTargetWordCount": "Ustaw docelową liczbę słów w zakładce Podstawowe informacje, aby zobaczyć sugestie dotyczące słów i stron.",
+      "noTargetWordCount": "Ustaw docelową liczbę słów w zakładce Podstawowe informacje, aby zobaczyć sugestie dotyczące liczby słów.",
       "notes": "Twoje notatki",
       "notesPlaceholder": "Dodaj swoje notatki o tym punkcie fabuły...",
       "deletePoint": "Usuń punkt fabuły",
-      "deleteConfirmation": "Czy na pewno chcesz usunąć ten punkt fabuły?"
+      "deleteConfirmation": "Czy na pewno chcesz usunąć ten punkt fabuły?",
+      "editPoint": "Edytuj punkt fabuły",
+      "pointName": "Nazwa punktu",
+      "pointNamePlaceholder": "Wpisz nazwę punktu fabuły...",
+      "pointDescription": "Opis",
+      "pointDescriptionPlaceholder": "Wpisz opis punktu fabuły...",
+      "addNewPoint": "Dodaj nowy punkt fabuły",
+      "percentageStart": "Początek %",
+      "percentageEnd": "Koniec %",
+      "act": "Akt",
+      "addPoint": "Dodaj punkt fabuły",
+      "clearAll": "Wyczyść wszystko",
+      "clearAllConfirmation": "Czy na pewno chcesz wyczyścić całą oś czasu fabuły? To usunie wszystkie punkty fabuły.",
+      "points": {
+        "openingImage": {
+          "name": "Obraz otwierający",
+          "description": "Pierwsze wrażenie o bohaterze i jego świecie"
+        },
+        "themeStated": {
+          "name": "Temat przedstawiony",
+          "description": "Postać nawiązuje do głównego tematu historii"
+        },
+        "setup": {
+          "name": "Przygotowanie",
+          "description": "Bada wadliwy status quo bohatera"
+        },
+        "catalyst": {
+          "name": "Katalizator",
+          "description": "Następuje zdarzenie inicjujące, które zmienia życie bohatera"
+        },
+        "debate": {
+          "name": "Debata",
+          "description": "Bohater reaguje na katalizator i zastanawia się nad kolejnym krokiem"
+        },
+        "breakIntoTwo": {
+          "name": "Przejście do drugiego aktu",
+          "description": "Bohater decyduje się działać i wkracza w nowy świat lub sposób myślenia"
+        },
+        "bStory": {
+          "name": "Historia B",
+          "description": "Wprowadzany jest poboczny wątek fabularny, często relacja, która pomaga bohaterowi"
+        },
+        "funAndGames": {
+          "name": "Zabawa i gry",
+          "description": "Bohater eksploruje swój nowy świat, stawiając czoła wyzwaniom i triumfom"
+        },
+        "midpoint": {
+          "name": "Punkt środkowy",
+          "description": "Następuje znaczące wydarzenie, które podnosi stawkę lub przedstawia fałszywe zwycięstwo"
+        },
+        "badGuysCloseIn": {
+          "name": "Zło się zbliża",
+          "description": "Sprawy zaczynają iść z górki dla bohatera"
+        },
+        "allIsLost": {
+          "name": "Wszystko stracone",
+          "description": "Bohater doświadcza wielkiej porażki, osiągając dno"
+        },
+        "darkNightOfTheSoul": {
+          "name": "Ciemna noc duszy",
+          "description": "Bohater stawia czoła swojej rozpaczy i zastanawia się, co poszło nie tak"
+        },
+        "breakIntoThree": {
+          "name": "Przejście do trzeciego aktu",
+          "description": "Bohater uświadamia sobie kluczową prawdę, która prowadzi go do nowego planu"
+        },
+        "finale": {
+          "name": "Finał",
+          "description": "Bohater stawia czoła ostatecznemu wyzwaniu"
+        },
+        "finalImage": {
+          "name": "Obraz końcowy",
+          "description": "Lustrzane odbicie obrazu otwierającego, pokazujące jak bardzo bohater się zmienił"
+        }
+      }
     },
     "tooltips": {
       "newChapter": "Nowy rozdział",
