@@ -79,7 +79,7 @@ export async function POST(request: NextRequest) {
 
     const buffer = await htmlToDocx(htmlContent, options);
 
-    return new NextResponse(new Uint8Array(buffer), {
+    return new NextResponse(buffer, {
       headers: {
         'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
         'Content-Disposition': `attachment; filename="${options.fileName}"`,

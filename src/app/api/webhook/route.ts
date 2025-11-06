@@ -5,7 +5,7 @@ import Stripe from 'stripe';
 
 // Initialize Stripe with the secret key
 const stripe = new Stripe(process.env.NEXT_PUBLIC_STRIPE_SECRET_KEY as string, {
-  apiVersion: '2025-10-29.clover',
+  apiVersion: '2025-02-24.acacia',
 });
 
 // This is your Stripe webhook secret for testing your endpoint locally
