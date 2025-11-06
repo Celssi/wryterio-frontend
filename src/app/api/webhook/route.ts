@@ -3,9 +3,15 @@ import { SubscriptionStatus } from '@/models';
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 
+// Extend Stripe.Subscription to include properties that exist in the API but may not be in TypeScript types
+interface SubscriptionWithPeriod extends Stripe.Subscription {
+  current_period_end?: number;
+  current_period_start?: number;
+}
+
 // Initialize Stripe with the secret key
 const stripe = new Stripe(process.env.NEXT_PUBLIC_STRIPE_SECRET_KEY as string, {
-  apiVersion: '2025-02-24.acacia',
+  apiVersion: '2025-10-29.clover',
 });
 
 // This is your Stripe webhook secret for testing your endpoint locally
@@ -68,7 +74,7 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
 
   try {
     // Get subscription details from Stripe
-    const subscription = await stripe.subscriptions.retrieve(subscriptionId);
+    const subscription = (await stripe.subscriptions.retrieve(subscriptionId)) as SubscriptionWithPeriod;
 
     // Create update data with only defined values
     const updateData: Record<string, string | number | boolean | null> = {
@@ -137,6 +143,9 @@ async function handleSubscriptionUpdated(subscription: Stripe.Subscription) {
       return;
     }
 
+    // Cast to extended type to access period properties
+    const subWithPeriod = subscription as SubscriptionWithPeriod;
+
     // Determine subscription status
     let status = SubscriptionStatus.ACTIVE;
 
@@ -161,12 +170,12 @@ async function handleSubscriptionUpdated(subscription: Stripe.Subscription) {
       updateData.subscriptionId = subscription.id;
     }
 
-    if (subscription.current_period_end) {
-      updateData.subscriptionCurrentPeriodEnd = subscription.current_period_end;
+    if (subWithPeriod.current_period_end) {
+      updateData.subscriptionCurrentPeriodEnd = subWithPeriod.current_period_end;
     }
 
-    if (subscription.cancel_at_period_end !== undefined) {
-      updateData.subscriptionCancelAtPeriodEnd = subscription.cancel_at_period_end;
+    if (subWithPeriod.cancel_at_period_end !== undefined) {
+      updateData.subscriptionCancelAtPeriodEnd = subWithPeriod.cancel_at_period_end;
     }
 
     // Update user subscription in Firestore
