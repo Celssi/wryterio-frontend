@@ -149,7 +149,7 @@ export const EditorContent = observer(() => {
         <BookHeader bookTitle={currentBook.title} book={currentBook} />
 
         {openChapters.length > 0 || isBookMetadataVisible ? (
-          <Flex direction="column" h="100%" w="100%">
+          <Flex direction="column" flex="1" w="100%" overflow="hidden">
             {/* Custom Tabs */}
             <EditorTabs
               openChapters={openChapters}
@@ -168,7 +168,7 @@ export const EditorContent = observer(() => {
               {currentChapter && !isBookMetadataVisible && (
                 <Flex
                   direction="column"
-                  h="100%"
+                  h={isFullscreen ? '100vh' : '100%'}
                   position={isFullscreen ? 'fixed' : 'relative'}
                   left={isFullscreen ? 0 : undefined}
                   top={isFullscreen ? 0 : undefined}

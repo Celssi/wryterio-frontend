@@ -68,12 +68,15 @@ export const TiptapEditor = ({
           editor={editor}
           style={{
             height: '100%',
+            width: '100%',
+            maxWidth: '100%',
             padding: '1rem',
             fontFamily: 'Georgia, serif',
             lineHeight: '1.6rem',
             color: colors.editorTextColor,
             fontSize: '1rem',
             letterSpacing: '0.01em',
+            boxSizing: 'border-box',
           }}
         />
       </Box>
@@ -83,6 +86,9 @@ export const TiptapEditor = ({
         .tiptap-editor-content {
           min-height: 100%;
           outline: none;
+          max-width: 100%;
+          word-wrap: break-word;
+          overflow-wrap: break-word;
         }
 
         .tiptap-editor-content p {
