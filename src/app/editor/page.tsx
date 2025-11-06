@@ -107,7 +107,7 @@ const EditorPage = observer(() => {
         {/* Use SidebarHeader component */}
         <SidebarHeader />
 
-        <VStack align="stretch" gap={6} h="calc(100% - 70px)">
+        <VStack align="stretch" gap={6} flexShrink={0}>
           {/* Use CreateBookButton component */}
           <CreateBookButton
             onClick={() =>
@@ -121,7 +121,29 @@ const EditorPage = observer(() => {
 
           {/* Import Book Button */}
           <ImportBookButton onClick={() => setIsImportModalOpen(true)} />
+        </VStack>
 
+        {/* Scrollable BookList section */}
+        <Box
+          flex="1"
+          overflowY="auto"
+          overflowX="hidden"
+          mt={6}
+          css={{
+            '&::-webkit-scrollbar': {
+              width: '4px',
+            },
+            '&::-webkit-scrollbar-track': {
+              width: '6px',
+              background: 'transparent',
+            },
+            '&::-webkit-scrollbar-thumb': {
+              background: colors.scrollbarThumbBg,
+              borderRadius: '24px',
+            },
+          }}
+          pr={1}
+        >
           {/* Use BookList component */}
           {books.length > 0 && (
             <BookList
@@ -131,7 +153,7 @@ const EditorPage = observer(() => {
               expandedBookIds={expandedBookIds}
             />
           )}
-        </VStack>
+        </Box>
       </Sidebar>
 
       {/* Editor content area */}

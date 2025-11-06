@@ -1,5 +1,4 @@
 import { Book, Chapter } from '@/models/content';
-import htmlToDocx from '@turbodocx/html-to-docx';
 import { saveAs } from 'file-saver';
 
 /**
@@ -88,25 +87,25 @@ const chapterToHtml = (chapter: Chapter, level: number = 2): string => {
  */
 export const exportToDocx = async (book: Book): Promise<void> => {
   try {
-    const htmlContent = bookToHtml(book);
-
-    // Configure document options
-    const options = {
-      title: book.title,
-      author: book.author || 'Wryterio User',
-      fileName: `${book.title.replace(/\s+/g, '_')}.docx`,
-    };
-
-    // Convert HTML to DOCX
-    const buffer = await htmlToDocx(htmlContent, options);
-
-    // Create a Blob from the buffer
-    const blob = new Blob([buffer], {
-      type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    // Call the server-side API route to generate DOCX (avoids Node.js dependencies in browser)
+    const response = await fetch('/api/export/docx', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(book),
     });
 
+    if (!response.ok) {
+      throw new Error('Failed to export DOCX');
+    }
+
+    // Get the file blob from the response
+    const blob = await response.blob();
+    const fileName = `${book.title.replace(/\s+/g, '_')}.docx`;
+
     // Save the file
-    saveAs(blob, options.fileName);
+    saveAs(blob, fileName);
   } catch (error) {
     console.error('Error exporting to DOCX:', error);
     throw error;

@@ -18,6 +18,7 @@ interface ChapterEditorProps extends BoxProps {
   content: string;
   targetWordCount?: string;
   isFullscreen: boolean;
+  showSettingsBar?: boolean;
   onContentChange: (content: string, chapterId: string) => void;
 }
 
@@ -27,6 +28,7 @@ export const ChapterEditor = observer(
     content,
     targetWordCount,
     isFullscreen,
+    showSettingsBar = false,
     onContentChange,
     ...props
   }: ChapterEditorProps) => {
@@ -61,7 +63,7 @@ export const ChapterEditor = observer(
     return (
       <Box
         flex={1}
-        overflowY="auto"
+        overflowY={isFullscreen ? 'auto' : 'visible'}
         p={0}
         bg={colors.editorBgColor}
         position={isFullscreen ? 'fixed' : 'relative'}
@@ -69,7 +71,8 @@ export const ChapterEditor = observer(
         flexDirection="column"
         alignItems="center"
         backgroundImage={elementStyles.editorGradient}
-        h={isFullscreen ? '100vh' : '100%'}
+        h={isFullscreen ? '100vh' : undefined}
+        minH={isFullscreen ? '100vh' : undefined}
         w={isFullscreen ? '100vw' : '100%'}
         top={isFullscreen ? 0 : 'auto'}
         left={isFullscreen ? 0 : 'auto'}
@@ -82,16 +85,17 @@ export const ChapterEditor = observer(
         <Box
           maxW="800px"
           w="100%"
-          h="100%"
+          h={isFullscreen ? '100%' : undefined}
+          minH={isFullscreen ? '100%' : undefined}
           mx="auto"
           position="relative"
           display="flex"
           flexDirection="column"
-          pt={isFullscreen ? { base: 4, md: 20 } : { base: 4, md: 4 }}
-          pb={10}
+          pt={isFullscreen ? { base: 4, md: 20 } : { base: 8, md: 4 }}
+          pb={isFullscreen ? 16 : 16}
           px={4}
         >
-          <Flex justifyContent="center" mb={4}>
+          <Flex justifyContent="center" mb={{ base: 6, md: 4 }}>
             <WordCountDisplay currentWordCount={wordCount} targetWordCount={targetWordCount} />
           </Flex>
 
@@ -100,7 +104,21 @@ export const ChapterEditor = observer(
             borderWidth="1px"
             borderColor={colors.inputBorderColor}
             borderRadius="md"
-            h="100%"
+            h={
+              isFullscreen
+                ? '100%'
+                : showSettingsBar
+                  ? 'calc(100vh - 350px)'
+                  : 'calc(100vh - 250px)'
+            }
+            maxH={
+              isFullscreen
+                ? '100%'
+                : showSettingsBar
+                  ? 'calc(100vh - 350px)'
+                  : 'calc(100vh - 250px)'
+            }
+            minH={isFullscreen ? '100%' : '400px'}
             position="relative"
             boxShadow={elementStyles.editorShadow}
             overflow="hidden"

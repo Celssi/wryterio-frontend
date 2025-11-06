@@ -262,37 +262,27 @@ export const EditorTabs = observer(
                 />
 
                 {/* Fullscreen toggle */}
-                <IconButton
-                  icon={editorStateStore.isFullscreen ? Minimize2 : Maximize2}
-                  onClick={() => editorStateStore.setFullscreen(!editorStateStore.isFullscreen)}
-                  size={editorStateStore.isFullscreen ? 'lg' : 'sm'}
-                  position={editorStateStore.isFullscreen ? 'absolute' : undefined}
-                  top={editorStateStore.isFullscreen ? '-10' : undefined}
-                  right={
-                    editorStateStore.isFullscreen
-                      ? { base: 'initial', md: 'calc(10vw)' }
-                      : undefined
-                  }
-                  zIndex={editorStateStore.isFullscreen ? 9999 : 1}
-                  css={{
-                    transition: 'all 0.2s ease',
-                    borderRadius: '8px',
-                    '& svg': {
-                      width: editorStateStore.isFullscreen ? '32px' : '16px',
-                      height: editorStateStore.isFullscreen ? '32px' : '16px',
-                    },
-                    '&:hover': {
-                      transform: 'scale(1.1)',
-                      bg: colors.tabHoverBg,
-                      boxShadow: isDark
-                        ? '0 0 12px rgba(255, 255, 255, 0.1)'
-                        : '0 0 12px rgba(0, 0, 0, 0.1)',
-                    },
-                    '&:active': {
-                      transform: 'scale(0.95)',
-                    },
-                  }}
-                />
+                {!editorStateStore.isFullscreen && (
+                  <IconButton
+                    icon={Maximize2}
+                    onClick={() => editorStateStore.setFullscreen(!editorStateStore.isFullscreen)}
+                    size="sm"
+                    css={{
+                      transition: 'all 0.2s ease',
+                      borderRadius: '8px',
+                      '&:hover': {
+                        transform: 'scale(1.1)',
+                        bg: colors.tabHoverBg,
+                        boxShadow: isDark
+                          ? '0 0 12px rgba(255, 255, 255, 0.1)'
+                          : '0 0 12px rgba(0, 0, 0, 0.1)',
+                      },
+                      '&:active': {
+                        transform: 'scale(0.95)',
+                      },
+                    }}
+                  />
+                )}
               </Flex>
             )}
           </Flex>

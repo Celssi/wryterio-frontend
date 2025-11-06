@@ -7,6 +7,7 @@ import {
   EmptyChapterState,
   EmptyStateContainer,
 } from '@/components';
+import { IconButton } from '@/components/editor/ui';
 import { GradientTitle, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { loggingService } from '@/services';
@@ -15,6 +16,7 @@ import { TranslationFunction } from '@/services/toastService';
 import { useBookStateStore, useChapterOperationsStore, useEditorStateStore } from '@/stores';
 import { countWords } from '@/utils/wordCountUtils';
 import { Box, Flex, Text } from '@chakra-ui/react';
+import { Minimize2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useEffect, useState } from 'react';
 
@@ -168,7 +170,8 @@ export const EditorContent = observer(() => {
               {currentChapter && !isBookMetadataVisible && (
                 <Flex
                   direction="column"
-                  h={isFullscreen ? '100vh' : '100%'}
+                  h={isFullscreen ? '100vh' : undefined}
+                  minH={isFullscreen ? '100vh' : undefined}
                   position={isFullscreen ? 'fixed' : 'relative'}
                   left={isFullscreen ? 0 : undefined}
                   top={isFullscreen ? 0 : undefined}
@@ -177,6 +180,35 @@ export const EditorContent = observer(() => {
                   zIndex={isFullscreen ? 1000 : undefined}
                   bg={colors.bgColor}
                 >
+                  {/* Fullscreen toggle button - only visible in fullscreen */}
+                  {isFullscreen && (
+                    <Box
+                      position="fixed"
+                      top={{ base: 4, md: 8 }}
+                      right={{ base: 4, md: 8 }}
+                      zIndex={10001}
+                    >
+                      <IconButton
+                        icon={Minimize2}
+                        onClick={() => editorStateStore.setFullscreen(false)}
+                        size="lg"
+                        bg={colors.subHeaderBg}
+                        borderColor={colors.borderColor}
+                        _hover={{
+                          bg: colors.tabHoverBg,
+                          transform: 'scale(1.1)',
+                        }}
+                        css={{
+                          '& svg': {
+                            width: '24px',
+                            height: '24px',
+                          },
+                        }}
+                        aria-label="Exit fullscreen"
+                      />
+                    </Box>
+                  )}
+
                   {/* Chapter Metadata */}
                   {showSettingsBar && (
                     <ChapterMetadata
@@ -209,6 +241,7 @@ export const EditorContent = observer(() => {
                     content={currentChapter.content || ''}
                     targetWordCount={currentChapter.targetWordCount}
                     isFullscreen={isFullscreen}
+                    showSettingsBar={showSettingsBar}
                     onContentChange={handleChapterContentUpdate}
                   />
                 </Flex>

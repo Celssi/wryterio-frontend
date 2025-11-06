@@ -58,23 +58,8 @@ export const Sidebar = ({ children, isOpen = true, onClose, ...props }: SidebarP
       <Flex
         direction="column"
         h="100%"
-        css={{
-          '&::-webkit-scrollbar': {
-            width: '4px',
-          },
-          '&::-webkit-scrollbar-track': {
-            width: '6px',
-            background: 'transparent',
-          },
-          '&::-webkit-scrollbar-thumb': {
-            background: colors.scrollbarThumbBg,
-            borderRadius: '24px',
-          },
-        }}
-        overflowY="auto"
-        overflowX="hidden"
+        overflow="hidden"
         width="100%"
-        pr={1}
       >
         {children}
       </Flex>

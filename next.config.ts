@@ -21,8 +21,41 @@ const pwaConfig = {
 const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ['@chakra-ui/react'],
-    turbo: {},
+    serverActions: {
+      allowedOrigins: ['localhost:3000'],
+    },
   },
+  webpack: (config, { isServer }) => {
+    // Only apply these fallbacks on the client side
+    if (!isServer) {
+      config.resolve.fallback = {
+        ...config.resolve.fallback,
+        child_process: false,
+        fs: false,
+        net: false,
+        tls: false,
+        path: false,
+        os: false,
+        crypto: false,
+        stream: false,
+        util: false,
+        zlib: false,
+        buffer: false,
+        assert: false,
+        http: false,
+        https: false,
+        url: false,
+      };
+    }
+
+    config.module.rules.push({
+      test: /\.md$/,
+      type: 'asset/source',
+    });
+
+    return config;
+  },
+  pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
   output: 'standalone' as const,
   async redirects() {
     return [

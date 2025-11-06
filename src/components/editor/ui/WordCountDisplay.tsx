@@ -27,31 +27,30 @@ export const WordCountDisplay = ({
 
   return (
     <Flex
-      direction="column"
+      direction="row"
       fontSize={compact ? 'xs' : 'sm'}
       color={colors.mutedTextColor}
-      alignItems="flex-end"
+      alignItems="center"
+      justifyContent="center"
+      gap={2}
+      flexWrap="wrap"
       {...props}
     >
-      <Flex alignItems="center" justifyContent="center" width="100%">
-        <Text fontWeight="medium" whiteSpace="nowrap">
-          {currentWordCount.toLocaleString()}
-          {hasTarget && <Text as="span"> / {parsedTargetCount.toLocaleString()}</Text>}
-          &nbsp;{t('editor.words') || 'words'}
-        </Text>
-      </Flex>
+      <Text fontWeight="medium" whiteSpace="nowrap">
+        {currentWordCount.toLocaleString()}
+        {hasTarget && <Text as="span"> / {parsedTargetCount.toLocaleString()}</Text>}
+        &nbsp;{t('editor.words') || 'words'}
+      </Text>
 
       {/* Completion percentage */}
       {hasTarget && showPercentage && (
         <Box
           fontSize={compact ? 'xxs' : 'xs'}
-          mt={1}
           bg={getCompletionBgColor(completion, isDark)}
           color={getCompletionTextColor(completion, isDark, colors.mutedTextColor)}
           px={2}
           py={0.5}
           borderRadius="full"
-          alignSelf="center"
           whiteSpace="nowrap"
         >
           {Math.round(completion * 100)}% {t('editor.complete') || 'complete'}

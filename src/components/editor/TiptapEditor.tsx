@@ -89,10 +89,15 @@ export const TiptapEditor = ({
           max-width: 100%;
           word-wrap: break-word;
           overflow-wrap: break-word;
+          padding-bottom: 1rem !important;
         }
 
         .tiptap-editor-content p {
           margin-bottom: 1rem;
+        }
+
+        .tiptap-editor-content p:last-child {
+          margin-bottom: 0.5rem;
         }
 
         /* Fix for italic text */
