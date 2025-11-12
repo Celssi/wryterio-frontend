@@ -3,6 +3,7 @@ import { stripe } from '@/lib/stripe';
 import { SubscriptionStatus } from '@/models';
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
+import Stripe from 'stripe';
 
 // Validation schema for checkout session request
 const checkoutSessionSchema = z.object({
