@@ -12,7 +12,7 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
 // Validation schema for user management request
 const userManagementSchema = z.object({
   action: z.enum(['cancelSubscription', 'deleteUser'], {
-    errorMap: () => ({ message: 'Action must be either cancelSubscription or deleteUser' }),
+    message: 'Action must be either cancelSubscription or deleteUser',
   }),
   userId: z.string().min(1, 'User ID is required'),
 });
