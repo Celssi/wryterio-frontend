@@ -1,4 +1,5 @@
 import { adminDb } from '@/lib/firebase-admin';
+import { stripe } from '@/lib/stripe';
 import { SubscriptionStatus } from '@/models';
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
@@ -8,11 +9,6 @@ interface SubscriptionWithPeriod extends Stripe.Subscription {
   current_period_end?: number;
   current_period_start?: number;
 }
-
-// Initialize Stripe with the secret key
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
-  apiVersion: '2025-10-29.clover',
-});
 
 // This is your Stripe webhook secret for testing your endpoint locally
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;

@@ -1,13 +1,8 @@
+import { stripe } from '@/lib/stripe';
 import { SubscriptionStatus } from '@/models';
 import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
-import Stripe from 'stripe';
-
-// Initialize Stripe with the secret key
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
-  apiVersion: '2025-10-29.clover',
-});
 
 // Load Firebase Admin configuration
 const firebaseAdminConfig = {

@@ -1,15 +1,7 @@
 import { adminAuth } from '@/lib/firebase-admin';
+import { storage, bucketName, environment } from '@/lib/google-cloud-storage';
 import { LogEntry, LogLevel } from '@/services';
-import { Storage } from '@google-cloud/storage';
 import { NextRequest, NextResponse } from 'next/server';
-import path from 'path';
-
-// Configure Google Cloud Storage client with service account credentials
-const storage = new Storage({
-  keyFilename: path.resolve(process.cwd(), 'serviceaccount.json'),
-});
-const bucketName = process.env.LOGS_BUCKET_NAME || 'wryterio-logs';
-const environment = process.env.NODE_ENV || 'development';
 
 /**
  * Handle POST requests to store logs

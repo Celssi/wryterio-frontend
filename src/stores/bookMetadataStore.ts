@@ -1,8 +1,8 @@
 import { Timestamp } from 'firebase/firestore';
-import { makeAutoObservable } from 'mobx';
 
 import type { PlotTimelinePoint } from '@/models/content';
 
+import { BaseStore } from './base/BaseStore';
 import { bookOperationsStore } from './bookOperationsStore';
 import { bookStateStore } from './bookStateStore';
 
@@ -19,10 +19,7 @@ export interface StoryElement {
   type: 'character' | 'place' | 'item';
 }
 
-export class BookMetadataStore {
-  constructor() {
-    makeAutoObservable(this);
-  }
+export class BookMetadataStore extends BaseStore {
 
   /**
    * Add a new note to the current book

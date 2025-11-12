@@ -1,4 +1,4 @@
-import { makeAutoObservable } from 'mobx';
+import { BaseStore } from './base/BaseStore';
 
 export type SupportedLocale =
   | 'en'
@@ -16,13 +16,9 @@ export type SupportedLocale =
   | 'da'
   | 'pt';
 
-export class LanguageStore {
+export class LanguageStore extends BaseStore {
   currentLocale: SupportedLocale = 'en';
   isInitialized = false;
-
-  constructor() {
-    makeAutoObservable(this);
-  }
 
   setLocale(locale: SupportedLocale) {
     this.currentLocale = locale;

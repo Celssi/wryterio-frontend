@@ -7,7 +7,7 @@ import { saveAs } from 'file-saver';
  * @param content The raw content
  * @returns Formatted HTML content
  */
-const formatContent = (content: string): string => {
+export const formatContent = (content: string): string => {
   if (!content) return '';
 
   // Ensure paragraph tags exist
@@ -20,12 +20,35 @@ const formatContent = (content: string): string => {
 };
 
 /**
+ * Converts a chapter to HTML, including any subchapters
+ *
+ * @param chapter The chapter to convert
+ * @param level The heading level (increases for subchapters)
+ * @returns HTML string representation of the chapter
+ */
+export const chapterToHtml = (chapter: Chapter, level: number = 2): string => {
+  let html = `<h${level} style="margin-top: 20px;">${chapter.title}</h${level}>`;
+
+  // Add chapter content
+  html += `<div>${formatContent(chapter.content)}</div>`;
+
+  // Add subchapters if any
+  if (chapter.subchapters && chapter.subchapters.length > 0) {
+    chapter.subchapters.forEach(subchapter => {
+      html += chapterToHtml(subchapter, level + 1);
+    });
+  }
+
+  return html;
+};
+
+/**
  * Converts book content to HTML format
  *
  * @param book The book to convert to HTML
  * @returns HTML string representation of the book
  */
-const bookToHtml = (book: Book): string => {
+export const bookToHtml = (book: Book): string => {
   let html = `
     <html>
     <head>
@@ -53,29 +76,6 @@ const bookToHtml = (book: Book): string => {
     </body>
     </html>
   `;
-
-  return html;
-};
-
-/**
- * Converts a chapter to HTML, including any subchapters
- *
- * @param chapter The chapter to convert
- * @param level The heading level (increases for subchapters)
- * @returns HTML string representation of the chapter
- */
-const chapterToHtml = (chapter: Chapter, level: number = 2): string => {
-  let html = `<h${level} style="margin-top: 20px;">${chapter.title}</h${level}>`;
-
-  // Add chapter content
-  html += `<div>${formatContent(chapter.content)}</div>`;
-
-  // Add subchapters if any
-  if (chapter.subchapters && chapter.subchapters.length > 0) {
-    chapter.subchapters.forEach(subchapter => {
-      html += chapterToHtml(subchapter, level + 1);
-    });
-  }
 
   return html;
 };

@@ -1,7 +1,9 @@
 import { Book, Chapter } from '@/models';
 import { auth, firestoreService } from '@/services';
-import { makeAutoObservable, runInAction } from 'mobx';
+import { findChapterInBook } from '@/utils/chapter-traversal';
+import { runInAction } from 'mobx';
 
+import { BaseStore } from './base/BaseStore';
 import { IBookStateStore } from './types/bookStateTypes';
 import {
   findBookById,
@@ -13,7 +15,7 @@ import {
 /**
  * MobX store for managing book state (selection, navigation)
  */
-export class BookStateStore implements IBookStateStore {
+export class BookStateStore extends BaseStore implements IBookStateStore {
   books: Book[] = [];
   currentBook: Book | null = null;
   currentChapter: Chapter | null = null;
@@ -22,10 +24,6 @@ export class BookStateStore implements IBookStateStore {
   lastActiveChapterByBookId: Record<string, string> = {};
   initialized: boolean = false;
   isLoading: boolean = false;
-
-  constructor() {
-    makeAutoObservable(this);
-  }
 
   /**
    * Reset the store state completely
@@ -313,23 +311,7 @@ export class BookStateStore implements IBookStateStore {
    */
   findChapterOrSubchapterById(chapterId: string): Chapter | null {
     if (!this.currentBook) return null;
-
-    // Helper function to find a chapter by ID in a nested structure
-    const findChapterRecursive = (chapters: Chapter[]): Chapter | null => {
-      for (const chapter of chapters) {
-        if (chapter.id === chapterId) {
-          return chapter;
-        }
-
-        if (chapter.subchapters && chapter.subchapters.length > 0) {
-          const found = findChapterRecursive(chapter.subchapters);
-          if (found) return found;
-        }
-      }
-      return null;
-    };
-
-    return findChapterRecursive(this.currentBook.chapters);
+    return findChapterInBook(this.currentBook, chapterId);
   }
 
   /**
