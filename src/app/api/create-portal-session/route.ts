@@ -1,19 +1,32 @@
 import { adminDb } from '@/lib/firebase-admin';
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
+import { z } from 'zod';
 
 // Initialize Stripe with the secret key
-const stripe = new Stripe(process.env.NEXT_PUBLIC_STRIPE_SECRET_KEY as string, {
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
   apiVersion: '2025-10-29.clover',
+});
+
+// Validation schema for portal session request
+const portalSessionSchema = z.object({
+  userId: z.string().min(1, 'User ID is required'),
 });
 
 export async function POST(req: NextRequest) {
   try {
-    const { userId } = await req.json();
+    const body = await req.json();
 
-    if (!userId) {
-      return NextResponse.json({ error: 'User ID is required' }, { status: 400 });
+    // Validate request body
+    const result = portalSessionSchema.safeParse(body);
+    if (!result.success) {
+      return NextResponse.json(
+        { error: 'Invalid request data', details: result.error.format() },
+        { status: 400 }
+      );
     }
+
+    const { userId } = result.data;
 
     // Get the customer ID from Firestore
     const userRef = adminDb.collection('users').doc(userId);
