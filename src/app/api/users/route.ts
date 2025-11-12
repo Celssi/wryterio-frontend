@@ -1,13 +1,8 @@
 import { adminAuth, adminDb } from '@/lib/firebase-admin';
+import { stripe } from '@/lib/stripe';
 import { SubscriptionStatus } from '@/models';
 import { NextRequest, NextResponse } from 'next/server';
-import Stripe from 'stripe';
 import { z } from 'zod';
-
-// Initialize Stripe with the secret key
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
-  apiVersion: '2025-10-29.clover',
-});
 
 // Validation schema for user management request
 const userManagementSchema = z.object({

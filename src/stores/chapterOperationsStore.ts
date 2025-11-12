@@ -1,7 +1,8 @@
 import { Chapter } from '@/models';
 import { bookService } from '@/services';
-import { makeAutoObservable, runInAction } from 'mobx';
+import { runInAction } from 'mobx';
 
+import { BaseStore } from './base/BaseStore';
 import { bookOperationsStore } from './bookOperationsStore';
 import { bookStateStore } from './bookStateStore';
 import { IChapterOperationsStore } from './types/chapterOperationsTypes';
@@ -9,10 +10,7 @@ import { IChapterOperationsStore } from './types/chapterOperationsTypes';
 /**
  * MobX store for managing chapter operations (CRUD)
  */
-export class ChapterOperationsStore implements IChapterOperationsStore {
-  constructor() {
-    makeAutoObservable(this);
-  }
+export class ChapterOperationsStore extends BaseStore implements IChapterOperationsStore {
 
   /**
    * Helper method to handle chapter updates

@@ -1,16 +1,14 @@
 import { auth, bookService, firestoreService } from '@/services';
-import { makeAutoObservable, runInAction } from 'mobx';
+import { runInAction } from 'mobx';
 
+import { BaseStore } from './base/BaseStore';
 import { bookStateStore } from './bookStateStore';
 import { IBookOperationsStore } from './types/bookOperationsTypes';
 
 /**
  * MobX store for managing book operations (CRUD)
  */
-export class BookOperationsStore implements IBookOperationsStore {
-  constructor() {
-    makeAutoObservable(this);
-  }
+export class BookOperationsStore extends BaseStore implements IBookOperationsStore {
 
   /**
    * Save books to Firestore

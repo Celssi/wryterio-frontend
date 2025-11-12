@@ -1,15 +1,13 @@
-import { makeAutoObservable, runInAction } from 'mobx';
+import { runInAction } from 'mobx';
+
+import { BaseStore } from './base/BaseStore';
 
 /**
  * Store for managing general UI state
  */
-export class UIStateStore {
+export class UIStateStore extends BaseStore {
   // Track expanded book IDs in the sidebar
   expandedBookIds: Record<string, boolean> = {};
-
-  constructor() {
-    makeAutoObservable(this);
-  }
 
   /**
    * Set expanded state for a book

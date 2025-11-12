@@ -1,9 +1,9 @@
-import { makeAutoObservable } from 'mobx';
+import { BaseStore } from './base/BaseStore';
 
 /**
  * Store for managing editor UI state
  */
-export class EditorStateStore {
+export class EditorStateStore extends BaseStore {
   // Whether the editor is in fullscreen mode
   isFullscreen: boolean = false;
 
