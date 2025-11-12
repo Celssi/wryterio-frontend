@@ -74,6 +74,9 @@ export class LoggingService {
   // Minimum time between log batches in ms (5 seconds)
   private readonly MIN_LOG_INTERVAL = 5000;
 
+  // Function to get Firebase auth token (set externally)
+  private getAuthToken: (() => Promise<string | null>) | null = null;
+
   /**
    * Initialize the logging service
    */
@@ -83,6 +86,7 @@ export class LoggingService {
     enabled?: boolean;
     serverLoggingEnabled?: boolean;
     serverEndpoint?: string;
+    getAuthToken?: () => Promise<string | null>;
   }): void {
     if (options?.userId) {
       this.userId = options.userId;
@@ -105,6 +109,10 @@ export class LoggingService {
 
     if (options?.serverEndpoint) {
       this.serverEndpoint = options.serverEndpoint;
+    }
+
+    if (options?.getAuthToken) {
+      this.getAuthToken = options.getAuthToken;
     }
 
     this.info('Logging service initialized', LogCategory.SYSTEM, {
@@ -416,11 +424,26 @@ export class LoggingService {
     this.lastLogSentTime = now;
 
     try {
+      // Get authentication token if available
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+
+      if (this.getAuthToken) {
+        try {
+          const token = await this.getAuthToken();
+          if (token) {
+            headers['Authorization'] = `Bearer ${token}`;
+          }
+        } catch (error) {
+          console.error('Failed to get auth token for logging:', error);
+          // Continue without auth token - logs will be rejected by server
+        }
+      }
+
       const response = await fetch(this.serverEndpoint, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers,
         body: JSON.stringify(logsToSend),
       });
 

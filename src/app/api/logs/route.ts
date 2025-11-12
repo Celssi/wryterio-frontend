@@ -1,3 +1,4 @@
+import { adminAuth } from '@/lib/firebase-admin';
 import { LogEntry, LogLevel } from '@/services';
 import { Storage } from '@google-cloud/storage';
 import { NextRequest, NextResponse } from 'next/server';
@@ -15,8 +16,21 @@ const environment = process.env.NODE_ENV || 'development';
  */
 export async function POST(request: NextRequest) {
   try {
-    // Authentication could be added here if needed
-    // Currently, we're allowing unauthenticated logging
+    // Verify Firebase authentication token
+    const authHeader = request.headers.get('authorization');
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return NextResponse.json({ error: 'Unauthorized - Missing or invalid authorization header' }, { status: 401 });
+    }
+
+    const token = authHeader.substring(7); // Remove 'Bearer ' prefix
+
+    try {
+      // Verify the Firebase ID token
+      await adminAuth.verifyIdToken(token);
+    } catch (authError) {
+      console.error('Authentication failed:', authError);
+      return NextResponse.json({ error: 'Unauthorized - Invalid token' }, { status: 401 });
+    }
 
     // Check request content type
     const contentType = request.headers.get('content-type') || '';

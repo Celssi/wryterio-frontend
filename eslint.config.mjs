@@ -28,8 +28,8 @@ const eslintConfig = [
       //   },
       // ],
 
-      // Allow the use of the 'any' type in TypeScript
-      '@typescript-eslint/no-explicit-any': 'off',
+      // Warn about the use of the 'any' type in TypeScript to encourage proper typing
+      '@typescript-eslint/no-explicit-any': 'warn',
     },
     plugins: {
       import: importPlugin,

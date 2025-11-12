@@ -2,19 +2,32 @@ import { adminDb } from '@/lib/firebase-admin';
 import { SubscriptionStatus } from '@/models';
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
+import { z } from 'zod';
 
 // Initialize Stripe with the secret key
-const stripe = new Stripe(process.env.NEXT_PUBLIC_STRIPE_SECRET_KEY as string, {
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
   apiVersion: '2025-10-29.clover',
+});
+
+// Validation schema for checkout session request
+const checkoutSessionSchema = z.object({
+  userId: z.string().min(1, 'User ID is required'),
 });
 
 export async function POST(req: NextRequest) {
   try {
-    const { userId } = await req.json();
+    const body = await req.json();
 
-    if (!userId) {
-      return NextResponse.json({ error: 'User ID is required' }, { status: 400 });
+    // Validate request body
+    const result = checkoutSessionSchema.safeParse(body);
+    if (!result.success) {
+      return NextResponse.json(
+        { error: 'Invalid request data', details: result.error.format() },
+        { status: 400 }
+      );
     }
+
+    const { userId } = result.data;
 
     // Check if user already has a customer ID
     const userRef = adminDb.collection('users').doc(userId);
@@ -51,7 +64,7 @@ export async function POST(req: NextRequest) {
       payment_method_types: ['card'],
       line_items: [
         {
-          price: process.env.NEXT_PUBLIC_STRIPE_PRICE_ID,
+          price: process.env.STRIPE_PRICE_ID,
           quantity: 1,
         },
       ],
@@ -81,11 +94,11 @@ export async function POST(req: NextRequest) {
     }
 
     // Check if environment variables are set
-    if (!process.env.NEXT_PUBLIC_STRIPE_SECRET_KEY) {
+    if (!process.env.STRIPE_SECRET_KEY) {
       console.error('Missing Stripe secret key environment variable');
     }
 
-    if (!process.env.NEXT_PUBLIC_STRIPE_PRICE_ID) {
+    if (!process.env.STRIPE_PRICE_ID) {
       console.error('Missing Stripe price ID environment variable');
     }
 

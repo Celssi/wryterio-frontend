@@ -2,23 +2,41 @@ import { adminAuth, adminDb } from '@/lib/firebase-admin';
 import { SubscriptionStatus } from '@/models';
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
+import { z } from 'zod';
 
 // Initialize Stripe with the secret key
-const stripe = new Stripe(process.env.NEXT_PUBLIC_STRIPE_SECRET_KEY as string, {
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
   apiVersion: '2025-10-29.clover',
+});
+
+// Validation schema for user management request
+const userManagementSchema = z.object({
+  action: z.enum(['cancelSubscription', 'deleteUser'], {
+    errorMap: () => ({ message: 'Action must be either cancelSubscription or deleteUser' }),
+  }),
+  userId: z.string().min(1, 'User ID is required'),
 });
 
 export async function POST(req: NextRequest) {
   try {
-    const { action, userId } = await req.json();
+    const body = await req.json();
+
+    // Validate request body
+    const result = userManagementSchema.safeParse(body);
+    if (!result.success) {
+      return NextResponse.json(
+        { error: 'Invalid request data', details: result.error.format() },
+        { status: 400 }
+      );
+    }
+
+    const { action, userId } = result.data;
 
     switch (action) {
       case 'cancelSubscription':
         return await handleCancelSubscription(userId);
       case 'deleteUser':
         return await handleDeleteUser(userId);
-      default:
-        return NextResponse.json({ error: 'Invalid action' }, { status: 400 });
     }
   } catch (error) {
     console.error('Error in user management:', error);
