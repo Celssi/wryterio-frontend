@@ -315,27 +315,27 @@ export class BookStateStore implements IBookStateStore {
     if (!this.currentBook) return null;
 
     // Helper function to find a chapter by ID in a nested structure
-    const findChapterById = (chapters: Chapter[]): Chapter | null => {
+    const findChapterRecursive = (chapters: Chapter[]): Chapter | null => {
       for (const chapter of chapters) {
         if (chapter.id === chapterId) {
           return chapter;
         }
 
         if (chapter.subchapters && chapter.subchapters.length > 0) {
-          const found = findChapterById(chapter.subchapters);
+          const found = findChapterRecursive(chapter.subchapters);
           if (found) return found;
         }
       }
       return null;
     };
 
-    return findChapterById(this.currentBook.chapters);
+    return findChapterRecursive(this.currentBook.chapters);
   }
 
   /**
    * Clear the current chapter without affecting open chapters
    */
-  clearCurrentChapter() {
+  async clearCurrentChapter() {
     if (!this.currentBook) return;
 
     runInAction(() => {
@@ -347,7 +347,7 @@ export class BookStateStore implements IBookStateStore {
       }
     });
 
-    this.saveState();
+    await this.saveState();
   }
 }
 

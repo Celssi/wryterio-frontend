@@ -43,16 +43,12 @@ export async function POST(req: NextRequest) {
       });
       customerId = customer.id;
 
-      // Create update data with only defined values
+      // Create update data with customer ID
       const updateData: Record<string, string | number | boolean | null> = {
+        customerId: customerId,
         subscriptionStatus: SubscriptionStatus.FREE,
         subscriptionUpdatedAt: Date.now(),
       };
-
-      // Only add the customer ID if it's defined
-      if (customerId) {
-        updateData.customerId = customerId;
-      }
 
       // Save the customer ID directly to the user document
       await userRef.set(updateData, { merge: true });

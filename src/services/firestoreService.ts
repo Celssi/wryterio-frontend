@@ -1,8 +1,34 @@
-import { Book } from '@/models';
+import { Book, Chapter } from '@/models';
 import { collection, deleteDoc, doc, getDoc, getDocs, setDoc } from 'firebase/firestore';
 
 import { errorService } from './errorService';
 import { db } from './firebase';
+
+/**
+ * Validate that data has the required Book structure
+ */
+function isValidBook(data: any): data is Book {
+  return (
+    data &&
+    typeof data === 'object' &&
+    typeof data.id === 'string' &&
+    typeof data.title === 'string' &&
+    Array.isArray(data.chapters)
+  );
+}
+
+/**
+ * Validate that data has the required BookStoreState structure
+ */
+function isValidBookStoreState(data: any): boolean {
+  return (
+    data &&
+    typeof data === 'object' &&
+    (data.currentBookId === null || typeof data.currentBookId === 'string') &&
+    (data.currentChapterId === null || typeof data.currentChapterId === 'string') &&
+    Array.isArray(data.openChapterIds)
+  );
+}
 
 /**
  * Type definition for book state
@@ -57,8 +83,13 @@ export class FirestoreService {
       const booksSnap = await getDocs(booksRef);
 
       const books: Book[] = [];
-      booksSnap.forEach(doc => {
-        books.push(doc.data() as Book);
+      booksSnap.forEach(docSnapshot => {
+        const data = docSnapshot.data();
+        if (isValidBook(data)) {
+          books.push(data);
+        } else {
+          console.error('Invalid book data structure:', docSnapshot.id);
+        }
       });
 
       return books;
@@ -107,7 +138,13 @@ export class FirestoreService {
       const stateSnap = await getDoc(stateRef);
 
       if (stateSnap.exists()) {
-        return stateSnap.data() as BookStoreState;
+        const data = stateSnap.data();
+        if (isValidBookStoreState(data)) {
+          return data as BookStoreState;
+        } else {
+          console.error('Invalid book state structure');
+          return null;
+        }
       } else {
         return null;
       }

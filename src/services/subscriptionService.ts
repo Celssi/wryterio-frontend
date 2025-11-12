@@ -202,14 +202,8 @@ export class SubscriptionService {
       // Create a portal session to manage/cancel subscription
       const portalUrl = await this.createPortalSession(userId);
 
-      // Update local subscription status to FREE
-      const subscription = await this.getUserSubscription(userId);
-      subscription.status = SubscriptionStatus.FREE;
-
-      // Save the updated subscription
-      await this.saveUserSubscription(subscription);
-
       // Redirect to the Stripe portal for actual cancellation
+      // The subscription status will be updated via webhook when Stripe processes the cancellation
       window.location.href = portalUrl;
     } catch (error) {
       const errorDetails = {
