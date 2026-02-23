@@ -100,7 +100,7 @@ export default function LoginPage() {
             borderLeftWidth="4px"
             borderLeftColor={colors.authDeleteWarningBorder}
           >
-            Your session has expired. Sign in again to complete the account deletion process.
+            {t('sessionExpiredSignIn')}
           </Box>
         )}
 
@@ -127,7 +127,10 @@ export default function LoginPage() {
             <Input
               type="email"
               value={email}
-              onChange={e => setEmail(e.target.value)}
+              onChange={e => {
+                setEmail(e.target.value);
+                setErrorMessage(null);
+              }}
               placeholder={t('emailPlaceholder')}
               required
               label={t('emailLabel')}
@@ -136,7 +139,10 @@ export default function LoginPage() {
             <Input
               type="password"
               value={password}
-              onChange={e => setPassword(e.target.value)}
+              onChange={e => {
+                setPassword(e.target.value);
+                setErrorMessage(null);
+              }}
               placeholder={t('passwordPlaceholder')}
               required
               label={t('passwordLabel')}
@@ -151,7 +157,7 @@ export default function LoginPage() {
               {isSubmitting
                 ? t('loggingInButton')
                 : isAccountDeletion
-                  ? 'Sign in to Continue'
+                  ? t('signInToContinue')
                   : t('loginButton')}
             </Button>
           </VStack>
@@ -192,7 +198,7 @@ export default function LoginPage() {
                 {isSubmitting
                   ? t('googleConnectingButton')
                   : isAccountDeletion
-                    ? 'Continue with Google'
+                    ? t('continueWithGoogle')
                     : t('googleButton')}
               </Text>
             </Flex>

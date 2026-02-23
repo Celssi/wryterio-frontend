@@ -20,7 +20,10 @@
       "errors": {
         "credentialsRequired": "Email and password are required",
         "emailRequired": "Email is required for password reset"
-      }
+      },
+      "sessionExpiredSignIn": "Your session has expired. Sign in again to complete the account deletion process.",
+      "signInToContinue": "Sign in to Continue",
+      "continueWithGoogle": "Continue with Google"
     },
     "register": {
       "title": "Create Account",

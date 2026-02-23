@@ -20,7 +20,7 @@ import {
   useEditorStateStore,
   useUIStateStore,
 } from '@/stores';
-import { Box, Flex, VStack } from '@chakra-ui/react';
+import { Box, Flex, Spinner, Text, VStack } from '@chakra-ui/react';
 import { Menu } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 import React, { RefObject, useEffect, useRef, useState } from 'react';
@@ -30,7 +30,7 @@ const EditorPage = observer(() => {
   const chapterOperationsStore = useChapterOperationsStore();
   const editorStateStore = useEditorStateStore();
   const uiStateStore = useUIStateStore();
-  const { books, currentBook, currentChapter } = bookStateStore;
+  const { books, currentBook, currentChapter, isLoading, initialized } = bookStateStore;
 
   const { colors, elementStyles } = useThemeValues();
   const { t } = useLocalization();
@@ -144,14 +144,21 @@ const EditorPage = observer(() => {
           }}
           pr={1}
         >
-          {/* Use BookList component */}
-          {books.length > 0 && (
-            <BookList
-              books={books}
-              currentBookId={currentBook?.id || null}
-              currentChapterId={currentChapter?.id || null}
-              expandedBookIds={expandedBookIds}
-            />
+          {/* Loading state when books are being fetched */}
+          {isLoading && !initialized ? (
+            <Flex align="center" gap={2} p={4} color={colors.textColor}>
+              <Spinner size="sm" />
+              <Text fontSize="sm">{t('editor.loadingBooks')}</Text>
+            </Flex>
+          ) : (
+            books.length > 0 && (
+              <BookList
+                books={books}
+                currentBookId={currentBook?.id || null}
+                currentChapterId={currentChapter?.id || null}
+                expandedBookIds={expandedBookIds}
+              />
+            )
           )}
         </Box>
       </Sidebar>

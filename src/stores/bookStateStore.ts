@@ -1,5 +1,6 @@
 import { Book, Chapter } from '@/models';
-import { auth, firestoreService } from '@/services';
+import { auth, errorService, firestoreService } from '@/services';
+import { ErrorCategory } from '@/services/errorService';
 import { makeAutoObservable, runInAction } from 'mobx';
 
 import { IBookStateStore } from './types/bookStateTypes';
@@ -73,7 +74,12 @@ export class BookStateStore implements IBookStateStore {
         this.isLoading = false;
       });
     } catch (error) {
-      console.error('Error initializing store:', error);
+      errorService.handleError({
+        message: 'Failed to load your books. Please try again.',
+        category: ErrorCategory.DATABASE,
+        originalError: error,
+        context: { operation: 'initialize' },
+      });
       runInAction(() => {
         this.initialized = true;
         this.isLoading = false;

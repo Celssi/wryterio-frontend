@@ -76,6 +76,8 @@ export async function POST(req: NextRequest) {
     }
 
     // Create a checkout session
+    const baseUrl =
+      req.headers.get('origin') || process.env.NEXT_PUBLIC_APP_URL || 'https://wryterio.com';
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
       payment_method_types: ['card'],
@@ -90,8 +92,8 @@ export async function POST(req: NextRequest) {
       automatic_tax: {
         enabled: true,
       },
-      success_url: `${req.headers.get('origin')}/profile?checkout=success`,
-      cancel_url: `${req.headers.get('origin')}/profile?checkout=canceled`,
+      success_url: `${baseUrl}/profile?checkout=success`,
+      cancel_url: `${baseUrl}/profile?checkout=canceled`,
       metadata: {
         userId,
       },

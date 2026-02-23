@@ -19,7 +19,7 @@ import {
   User,
 } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
-import { createContext, ReactNode, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
 interface AuthContextType {
   user: User | null;
@@ -349,9 +349,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  const clearError = () => {
-    setError(null);
-  };
+  const clearError = useCallback(() => setError(null), []);
 
   return (
     <AuthContext.Provider

@@ -39,14 +39,14 @@ export default function HomeContent() {
           animation={`${fadeInAnimation} 1.6s ease-out`}
           direction={{ base: 'column', md: 'row' }}
         >
-          <Link href="/editor" passHref>
-            <Button variant="primary" size="lg" w="100%">
+          <Link href="/editor">
+            <Button as="span" variant="primary" size="lg" w="100%" display="block" cursor="pointer">
               {t('home.startWriting')}
             </Button>
           </Link>
 
-          <Link href="/about" passHref>
-            <Button variant="outline" size="lg" w="100%">
+          <Link href="/about">
+            <Button as="span" variant="outline" size="lg" w="100%" display="block" cursor="pointer">
               {t('home.learnMore')}
             </Button>
           </Link>
@@ -114,7 +114,6 @@ export default function HomeContent() {
 
               <Link
                 href="/register"
-                passHref
                 style={{
                   display: 'block',
                   width: '100%',
@@ -122,7 +121,7 @@ export default function HomeContent() {
                   minHeight: '48px',
                 }}
               >
-                <Button variant="outline" size="md" width="full" mt={4}>
+                <Button as="span" variant="outline" size="md" width="full" mt={4} display="block" cursor="pointer">
                   {t('pricing.page.signUpFree')}
                 </Button>
               </Link>
@@ -186,7 +185,6 @@ export default function HomeContent() {
 
               <Link
                 href="/pricing"
-                passHref
                 style={{
                   display: 'block',
                   width: '100%',
@@ -194,7 +192,7 @@ export default function HomeContent() {
                   minHeight: '48px',
                 }}
               >
-                <Button variant="primary" size="md" width="full" mt={4}>
+                <Button as="span" variant="primary" size="md" width="full" mt={4} display="block" cursor="pointer">
                   {t('pricing.page.subscribeNow')}
                 </Button>
               </Link>

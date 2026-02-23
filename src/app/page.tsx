@@ -2,6 +2,7 @@
 
 import HomeContent from '@/components/home/HomeContent';
 import { useAuth } from '@/contexts/AuthContext';
+import { Box, Container, Spinner } from '@chakra-ui/react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
@@ -17,9 +18,15 @@ export default function Home() {
     }
   }, [user, loading, router, pathname]);
 
-  // If still loading, don't render the page content yet
+  // If still loading, show loading spinner (consistent with ProtectedRoute)
   if (loading) {
-    return null; // Or a loading spinner if preferred
+    return (
+      <Container centerContent py={20}>
+        <Box textAlign="center">
+          <Spinner size="xl" color="blue.500" mb={4} />
+        </Box>
+      </Container>
+    );
   }
 
   return <HomeContent />;

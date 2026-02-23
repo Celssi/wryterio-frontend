@@ -20,7 +20,10 @@
       "errors": {
         "credentialsRequired": "Sähköposti ja salasana vaaditaan",
         "emailRequired": "Sähköposti vaaditaan salasanan palautusta varten"
-      }
+      },
+      "sessionExpiredSignIn": "Istuntosi on vanhentunut. Kirjaudu sisään uudelleen viimeistelläksesi tilin poistamisen.",
+      "signInToContinue": "Kirjaudu sisään jatkaaksesi",
+      "continueWithGoogle": "Jatka Googlella"
     },
     "register": {
       "title": "Luo tili",

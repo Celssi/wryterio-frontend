@@ -7,6 +7,7 @@
     "yourBooks": "Kirjasi",
     "chapters": "Luvut",
     "noBooks": "Ei vielä kirjoja. Luo ensimmäinen kirjasi aloittaaksesi kirjoittamisen.",
+    "loadingBooks": "Ladataan kirjojasi...",
     "noChapters": "Ei vielä lukuja. Luo ensimmäinen lukusi aloittaaksesi kirjoittamisen.",
     "noBookSelected": "Ei valittua kirjaa",
     "addChapter": "Lisää luku",

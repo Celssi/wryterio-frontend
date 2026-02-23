@@ -64,9 +64,11 @@ export async function POST(req: NextRequest) {
     }
 
     // Create a portal session
+    const baseUrl =
+      req.headers.get('origin') || process.env.NEXT_PUBLIC_APP_URL || 'https://wryterio.com';
     const session = await stripe.billingPortal.sessions.create({
       customer: customerId,
-      return_url: `${req.headers.get('origin')}/profile`,
+      return_url: `${baseUrl}/profile`,
     });
 
     return NextResponse.json({ url: session.url });

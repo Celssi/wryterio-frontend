@@ -7,6 +7,7 @@
     "yourBooks": "Your Books",
     "chapters": "Chapters",
     "noBooks": "No books yet. Create your first book to start writing.",
+    "loadingBooks": "Loading your books...",
     "noChapters": "No chapters yet. Create your first chapter to start writing.",
     "noBookSelected": "No book selected",
     "addChapter": "Add Chapter",
