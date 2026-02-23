@@ -1,0 +1,107 @@
+# Cloud Build for Cloud Run - uses Secret Manager
+# Create WRYTERIO_* secrets and grant Cloud Build + Cloud Run access
+
+steps:
+  - name: gcr.io/cloud-builders/docker
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        docker build --no-cache \
+          --build-arg NEXT_PUBLIC_FIREBASE_API_KEY="$$NEXT_PUBLIC_FIREBASE_API_KEY" \
+          --build-arg NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="$$NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN" \
+          --build-arg NEXT_PUBLIC_FIREBASE_PROJECT_ID="$$NEXT_PUBLIC_FIREBASE_PROJECT_ID" \
+          --build-arg NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="$$NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET" \
+          --build-arg NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="$$NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID" \
+          --build-arg NEXT_PUBLIC_FIREBASE_APP_ID="$$NEXT_PUBLIC_FIREBASE_APP_ID" \
+          --build-arg NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID="$$NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID" \
+          --build-arg NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY="$$NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY" \
+          --build-arg STRIPE_SECRET_KEY="$$STRIPE_SECRET_KEY" \
+          --build-arg STRIPE_WEBHOOK_SECRET="$$STRIPE_WEBHOOK_SECRET" \
+          --build-arg STRIPE_PRICE_ID="$$STRIPE_PRICE_ID" \
+          --build-arg FIREBASE_PRIVATE_KEY="$$FIREBASE_PRIVATE_KEY" \
+          --build-arg FIREBASE_CLIENT_EMAIL="$$FIREBASE_CLIENT_EMAIL" \
+          -t $_AR_HOSTNAME/$_AR_PROJECT_ID/$_AR_REPOSITORY/$_REPO_NAME/$_SERVICE_NAME:$COMMIT_SHA \
+          -f Dockerfile .
+    id: Build
+    secretEnv:
+      - NEXT_PUBLIC_FIREBASE_API_KEY
+      - NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+      - NEXT_PUBLIC_FIREBASE_PROJECT_ID
+      - NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+      - NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+      - NEXT_PUBLIC_FIREBASE_APP_ID
+      - NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
+      - NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+      - STRIPE_SECRET_KEY
+      - STRIPE_WEBHOOK_SECRET
+      - STRIPE_PRICE_ID
+      - FIREBASE_PRIVATE_KEY
+      - FIREBASE_CLIENT_EMAIL
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - push
+      - >-
+        $_AR_HOSTNAME/$_AR_PROJECT_ID/$_AR_REPOSITORY/$_REPO_NAME/$_SERVICE_NAME:$COMMIT_SHA
+    id: Push
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:slim'
+    args:
+      - run
+      - services
+      - update
+      - $_SERVICE_NAME
+      - '--platform=managed'
+      - >-
+        --image=$_AR_HOSTNAME/$_AR_PROJECT_ID/$_AR_REPOSITORY/$_REPO_NAME/$_SERVICE_NAME:$COMMIT_SHA
+      - '--region=$_DEPLOY_REGION'
+      - '--quiet'
+      - '--clear-env-vars'
+      - '--set-secrets=NEXT_PUBLIC_FIREBASE_API_KEY=WRYTERIO_FIREBASE_API_KEY:latest,NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=WRYTERIO_FIREBASE_AUTH_DOMAIN:latest,NEXT_PUBLIC_FIREBASE_PROJECT_ID=WRYTERIO_FIREBASE_PROJECT_ID:latest,NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=WRYTERIO_FIREBASE_STORAGE_BUCKET:latest,NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=WRYTERIO_FIREBASE_MESSAGING_SENDER_ID:latest,NEXT_PUBLIC_FIREBASE_APP_ID=WRYTERIO_FIREBASE_APP_ID:latest,NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID=WRYTERIO_FIREBASE_MEASUREMENT_ID:latest,NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=WRYTERIO_STRIPE_PUBLISHABLE_KEY:latest,STRIPE_SECRET_KEY=WRYTERIO_STRIPE_SECRET_KEY:latest,STRIPE_WEBHOOK_SECRET=WRYTERIO_STRIPE_WEBHOOK_SECRET:latest,STRIPE_PRICE_ID=WRYTERIO_STRIPE_PRICE_ID:latest,FIREBASE_PRIVATE_KEY=WRYTERIO_FIREBASE_PRIVATE_KEY:latest,FIREBASE_CLIENT_EMAIL=WRYTERIO_FIREBASE_CLIENT_EMAIL:latest'
+    id: Deploy
+    entrypoint: gcloud
+images:
+  - >-
+    $_AR_HOSTNAME/$_AR_PROJECT_ID/$_AR_REPOSITORY/$_REPO_NAME/$_SERVICE_NAME:$COMMIT_SHA
+availableSecrets:
+  secretManager:
+    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_FIREBASE_API_KEY/versions/latest
+      env: NEXT_PUBLIC_FIREBASE_API_KEY
+    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_FIREBASE_AUTH_DOMAIN/versions/latest
+      env: NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_FIREBASE_PROJECT_ID/versions/latest
+      env: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_FIREBASE_STORAGE_BUCKET/versions/latest
+      env: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_FIREBASE_MESSAGING_SENDER_ID/versions/latest
+      env: NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_FIREBASE_APP_ID/versions/latest
+      env: NEXT_PUBLIC_FIREBASE_APP_ID
+    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_FIREBASE_MEASUREMENT_ID/versions/latest
+      env: NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
+    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_STRIPE_PUBLISHABLE_KEY/versions/latest
+      env: NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_STRIPE_SECRET_KEY/versions/latest
+      env: STRIPE_SECRET_KEY
+    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_STRIPE_WEBHOOK_SECRET/versions/latest
+      env: STRIPE_WEBHOOK_SECRET
+    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_STRIPE_PRICE_ID/versions/latest
+      env: STRIPE_PRICE_ID
+    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_FIREBASE_PRIVATE_KEY/versions/latest
+      env: FIREBASE_PRIVATE_KEY
+    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_FIREBASE_CLIENT_EMAIL/versions/latest
+      env: FIREBASE_CLIENT_EMAIL
+options:
+  substitutionOption: ALLOW_LOOSE
+  logging: CLOUD_LOGGING_ONLY
+substitutions:
+  _SERVICE_NAME: wryterio-frontend
+  _REPO_NAME: wryterio
+  _DEPLOY_REGION: europe-north1
+  _AR_HOSTNAME: europe-north1-docker.pkg.dev
+  _AR_REPOSITORY: cloud-run-source-deploy
+  _AR_PROJECT_ID: celssi
+  _TRIGGER_ID: d03a2480-642e-4220-b9f6-7665c9729303
+tags:
+  - gcp-cloud-build-deploy-cloud-run
+  - gcp-cloud-build-deploy-cloud-run-managed
+  - wryterio-frontend

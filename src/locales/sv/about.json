@@ -1,0 +1,111 @@
+{
+  "about": {
+    "title": "Om Wryterio",
+    "subtitle": "En modern skrivapplikation designad för författare som vill fokusera på det som betyder mest - deras ord.",
+    "mission": {
+      "title": "Vårt uppdrag",
+      "description": "Wryterio skapades med ett enkelt mål: att ge författare en distriktionsfri miljö där de kan fokusera på det som betyder mest - att skriva sin berättelse. Vi tror att skrivprocessen bör vara enkel, intuitiv och njutbar."
+    },
+    "futurePlans": {
+      "title": "Framtidsplaner",
+      "description": "Wryterio utvecklas ständigt. Vi planerar att lägga till fler funktioner i framtiden, inklusive:",
+      "features": {
+        "cloud": "Molnlagring och synkronisering",
+        "export": "Export till flera format",
+        "formatting": "Avancerade formateringsalternativ",
+        "statistics": "Ordantalsmål och statistik",
+        "collaboration": "Samarbetsfunktioner"
+      }
+    },
+    "startWriting": "Börja skriva",
+    "backToHome": "Tillbaka till startsidan"
+  },
+  "policyPages": {
+    "common": {
+      "returnToHome": "Återgå till startsidan",
+      "lastUpdated": "Senast uppdaterad"
+    },
+    "privacy": {
+      "title": "Integritetspolicy",
+      "introduction": {
+        "heading": "1. Introduktion",
+        "content": "Denna integritetspolicy förklarar hur vi samlar in, använder, lagrar och skyddar din personliga information när du använder vår webbplats. Vi respekterar din integritet och är engagerade i att skydda dina personuppgifter."
+      },
+      "informationWeCollect": {
+        "heading": "2. Information vi samlar in",
+        "content": "Vi samlar in information som du tillhandahåller direkt till oss, såsom när du skapar ett konto, använder våra tjänster eller kontaktar oss för support."
+      },
+      "howWeUseInformation": {
+        "heading": "3. Hur vi använder din information",
+        "content": "Vi använder din information för att tillhandahålla, underhålla och förbättra våra tjänster, för att utveckla nya funktioner och för att skydda våra användare."
+      },
+      "cookies": {
+        "heading": "4. Cookies och spårningsteknologier",
+        "content": "Vi använder cookies och liknande spårningsteknologier för att spåra aktivitet på vår webbplats och för att lagra viss information."
+      },
+      "dataSharing": {
+        "heading": "5. Datadelning och avslöjande",
+        "content": "Vi delar inte din personliga information med tredje parter förutom som beskrivs i denna integritetspolicy."
+      },
+      "dataSecurity": {
+        "heading": "6. Datasäkerhet",
+        "content": "Vi vidtar rimliga åtgärder för att hjälpa till att skydda din personliga information från förlust, stöld, missbruk, obehörig åtkomst, avslöjande, ändring och förstörelse."
+      },
+      "yourRights": {
+        "heading": "7. Dina rättigheter",
+        "content": "Beroende på din plats kan du ha vissa rättigheter gällande din personliga information, såsom rätten att få tillgång till, korrigera eller radera dina data."
+      },
+      "changes": {
+        "heading": "8. Ändringar av denna integritetspolicy",
+        "content": "Vi kan uppdatera denna integritetspolicy från tid till annan. Vi kommer att meddela dig om eventuella ändringar genom att publicera den nya integritetspolicyn på denna sida."
+      },
+      "contact": {
+        "heading": "9. Kontakta oss",
+        "content": "Om du har några frågor om denna integritetspolicy, vänligen kontakta oss."
+      }
+    },
+    "cookie": {
+      "title": "Cookie-policy",
+      "introduction": {
+        "heading": "1. Introduktion",
+        "content": "Denna cookie-policy förklarar hur vi använder cookies och liknande teknologier på vår webbplats, och dina val gällande dessa teknologier."
+      },
+      "whatAreCookies": {
+        "heading": "2. Vad är cookies",
+        "content": "Cookies är små textfiler som placeras på din enhet när du besöker en webbplats. De används i stor utsträckning för att få webbplatser att fungera mer effektivt och för att tillhandahålla information till webbplatsägarna."
+      },
+      "typeOfCookies": {
+        "heading": "3. Typer av cookies vi använder",
+        "content": "Vi använder olika typer av cookies för olika ändamål, inklusive nödvändiga cookies, prestationscookies, funktionalitetscookies och inriktnings-/annonscookies."
+      },
+      "essentialCookies": {
+        "heading": "4. Nödvändiga cookies",
+        "content": "Dessa cookies är nödvändiga för att webbplatsen ska fungera ordentligt och kan inte inaktiveras i våra system."
+      },
+      "performanceCookies": {
+        "heading": "5. Prestationscookies",
+        "content": "Dessa cookies låter oss räkna besök och trafikkällor så att vi kan mäta och förbättra prestandan för vår webbplats."
+      },
+      "functionalityCookies": {
+        "heading": "6. Funktionalitetscookies",
+        "content": "Dessa cookies möjliggör för webbplatsen att tillhandahålla förbättrad funktionalitet och personalisering."
+      },
+      "targetingCookies": {
+        "heading": "7. Inriktnings-/annonscookies",
+        "content": "Dessa cookies kan sättas via vår webbplats av våra annonspartners för att bygga en profil av dina intressen och visa dig relevanta annonser på andra webbplatser."
+      },
+      "managingCookies": {
+        "heading": "8. Hur man hanterar cookies",
+        "content": "Du kan ställa in din webbläsare att neka alla eller vissa webbläsarcookies, eller att varna dig när webbplatser sätter eller använder cookies."
+      },
+      "changes": {
+        "heading": "9. Ändringar av denna cookie-policy",
+        "content": "Vi kan uppdatera denna cookie-policy från tid till annan. Vi kommer att meddela dig om eventuella ändringar genom att publicera den nya cookie-policyn på denna sida."
+      },
+      "contact": {
+        "heading": "10. Kontakta oss",
+        "content": "Om du har några frågor om denna cookie-policy, vänligen kontakta oss."
+      }
+    }
+  }
+}

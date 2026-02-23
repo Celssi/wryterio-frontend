@@ -1,0 +1,111 @@
+{
+  "about": {
+    "title": "Chi Siamo",
+    "subtitle": "Un'applicazione di scrittura moderna progettata per autori che vogliono concentrarsi su ciò che conta di più - le loro parole.",
+    "mission": {
+      "title": "La Nostra Missione",
+      "description": "Wryterio è stato creato con un obiettivo semplice: fornire agli scrittori un ambiente privo di distrazioni dove possono concentrarsi su ciò che conta di più - scrivere la loro storia. Crediamo che il processo di scrittura debba essere semplice, intuitivo e piacevole."
+    },
+    "futurePlans": {
+      "title": "Piani Futuri",
+      "description": "Wryterio è in costante evoluzione. Prevediamo di aggiungere più funzionalità in futuro, tra cui:",
+      "features": {
+        "cloud": "Salvataggio cloud e sincronizzazione",
+        "export": "Esportazione in più formati",
+        "formatting": "Opzioni di formattazione avanzate",
+        "statistics": "Obiettivi di conteggio parole e statistiche",
+        "collaboration": "Funzionalità di collaborazione"
+      }
+    },
+    "startWriting": "Inizia a Scrivere",
+    "backToHome": "Torna alla Home"
+  },
+  "policyPages": {
+    "common": {
+      "returnToHome": "Torna alla Home",
+      "lastUpdated": "Ultimo aggiornamento"
+    },
+    "privacy": {
+      "title": "Politica sulla Privacy",
+      "introduction": {
+        "heading": "1. Introduzione",
+        "content": "Questa Politica sulla Privacy spiega come raccogliamo, utilizziamo, conserviamo e proteggiamo le tue informazioni personali quando utilizzi il nostro sito web. Rispettiamo la tua privacy e ci impegniamo a proteggere i tuoi dati personali."
+      },
+      "informationWeCollect": {
+        "heading": "2. Informazioni che Raccogliamo",
+        "content": "Raccogliamo informazioni che ci fornisci direttamente, come quando crei un account, utilizzi i nostri servizi o ci contatti per supporto."
+      },
+      "howWeUseInformation": {
+        "heading": "3. Come Utilizziamo le Tue Informazioni",
+        "content": "Utilizziamo le tue informazioni per fornire, mantenere e migliorare i nostri servizi, per sviluppare nuove funzionalità e per proteggere i nostri utenti."
+      },
+      "cookies": {
+        "heading": "4. Cookie e Tecnologie di Tracciamento",
+        "content": "Utilizziamo cookie e tecnologie di tracciamento simili per monitorare l'attività sul nostro sito web e per conservare determinate informazioni."
+      },
+      "dataSharing": {
+        "heading": "5. Condivisione e Divulgazione dei Dati",
+        "content": "Non condividiamo le tue informazioni personali con terze parti eccetto come descritto in questa Politica sulla Privacy."
+      },
+      "dataSecurity": {
+        "heading": "6. Sicurezza dei Dati",
+        "content": "Adottiamo misure ragionevoli per aiutare a proteggere le tue informazioni personali da perdita, furto, uso improprio, accesso non autorizzato, divulgazione, alterazione e distruzione."
+      },
+      "yourRights": {
+        "heading": "7. I Tuoi Diritti",
+        "content": "A seconda della tua posizione, potresti avere determinati diritti riguardo alle tue informazioni personali, come il diritto di accedere, correggere o eliminare i tuoi dati."
+      },
+      "changes": {
+        "heading": "8. Modifiche a Questa Politica sulla Privacy",
+        "content": "Potremmo aggiornare questa Politica sulla Privacy di tanto in tanto. Ti informeremo di eventuali modifiche pubblicando la nuova Politica sulla Privacy su questa pagina."
+      },
+      "contact": {
+        "heading": "9. Contattaci",
+        "content": "Se hai domande su questa Politica sulla Privacy, contattaci."
+      }
+    },
+    "cookie": {
+      "title": "Politica dei Cookie",
+      "introduction": {
+        "heading": "1. Introduzione",
+        "content": "Questa Politica dei Cookie spiega come utilizziamo i cookie e tecnologie simili sul nostro sito web e le tue scelte riguardo a queste tecnologie."
+      },
+      "whatAreCookies": {
+        "heading": "2. Cosa Sono i Cookie",
+        "content": "I cookie sono piccoli file di testo che vengono posizionati sul tuo dispositivo quando visiti un sito web. Sono ampiamente utilizzati per far funzionare i siti web in modo più efficiente e fornire informazioni ai proprietari del sito web."
+      },
+      "typeOfCookies": {
+        "heading": "3. Tipi di Cookie che Utilizziamo",
+        "content": "Utilizziamo diversi tipi di cookie per vari scopi, tra cui cookie essenziali, cookie di prestazione, cookie di funzionalità e cookie di targeting/pubblicità."
+      },
+      "essentialCookies": {
+        "heading": "4. Cookie Essenziali",
+        "content": "Questi cookie sono necessari per il corretto funzionamento del sito web e non possono essere disabilitati nei nostri sistemi."
+      },
+      "performanceCookies": {
+        "heading": "5. Cookie di Prestazione",
+        "content": "Questi cookie ci permettono di contare le visite e le fonti di traffico in modo da poter misurare e migliorare le prestazioni del nostro sito."
+      },
+      "functionalityCookies": {
+        "heading": "6. Cookie di Funzionalità",
+        "content": "Questi cookie consentono al sito web di fornire funzionalità e personalizzazione avanzate."
+      },
+      "targetingCookies": {
+        "heading": "7. Cookie di Targeting/Pubblicità",
+        "content": "Questi cookie potrebbero essere impostati attraverso il nostro sito dai nostri partner pubblicitari per costruire un profilo dei tuoi interessi e mostrarti annunci pertinenti su altri siti."
+      },
+      "managingCookies": {
+        "heading": "8. Come Gestire i Cookie",
+        "content": "Puoi impostare il tuo browser per rifiutare tutti o alcuni cookie del browser, o per avvisarti quando i siti web impostano o accedono ai cookie."
+      },
+      "changes": {
+        "heading": "9. Modifiche a Questa Politica dei Cookie",
+        "content": "Potremmo aggiornare questa Politica dei Cookie di tanto in tanto. Ti informeremo di eventuali modifiche pubblicando la nuova Politica dei Cookie su questa pagina."
+      },
+      "contact": {
+        "heading": "10. Contattaci",
+        "content": "Se hai domande su questa Politica dei Cookie, contattaci."
+      }
+    }
+  }
+}

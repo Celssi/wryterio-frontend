@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "home": "Etusivu",
+    "editor": "Editori",
+    "about": "Tietoa",
+    "profile": "Profiili",
+    "pricing": "Hinnoittelu",
+    "blog": "Blogi",
+    "privacyPolicy": "Tietosuojakäytäntö",
+    "cookiePolicy": "Evästekäytäntö",
+    "cookieSettings": "Evästeasetukset",
+    "login": "Kirjaudu sisään",
+    "register": "Rekisteröidy",
+    "logout": "Kirjaudu ulos",
+    "changelog": "Muutosloki",
+    "main": "Päävalikko",
+    "account": "Tili",
+    "legal": "Lakitiedot",
+    "guide": "Käyttöopas",
+    "toggleMenu": "Vaihda valikko",
+    "otherProjects": "Muut projektit"
+  }
+}

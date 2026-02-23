@@ -1,0 +1,25 @@
+{
+  "languages": {
+    "en": "Englanti",
+    "fi": "Suomi",
+    "de": "Saksa",
+    "fr": "Ranska",
+    "es": "Espanja",
+    "sv": "Ruotsi",
+    "no": "Norja",
+    "et": "Viro",
+    "it": "Italia",
+    "pl": "Puola",
+    "ru": "Venäjä",
+    "uk": "Ukraina"
+  },
+  "languageSelector": {
+    "label": "Valitse kieli"
+  },
+  "theme": {
+    "light": "Vaalea",
+    "dark": "Tumma",
+    "lightMode": "Vaalea tila",
+    "darkMode": "Tumma tila"
+  }
+}

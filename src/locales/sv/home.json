@@ -1,0 +1,37 @@
+{
+  "home": {
+    "tagline": "En modern skrivapp för författare som hjälper dig att organisera och skriva dina böcker med lätthet.",
+    "startWriting": "Börja skriva",
+    "learnMore": "Läs mer"
+  },
+  "features": {
+    "sectionTitle": "Nyckelfunktioner",
+    "chapterManagement": {
+      "title": "Kapitelhantering",
+      "description": "Organisera din bok i kapitel och navigera enkelt mellan dem. Wryterio hjälper dig att hålla ditt skrivande strukturerat och organiserat, vilket gör det lättare att hantera stora skrivprojekt."
+    },
+    "distractionFree": {
+      "title": "Distriktionsfritt skrivande",
+      "description": "Vårt rena, minimalistiska gränssnitt hjälper dig att fokusera på ditt skrivande utan onödiga distraktioner. Den enkla designen sätter ditt innehåll i centrum."
+    },
+    "darkMode": {
+      "title": "Mörkt & ljust läge",
+      "description": "Skriv bekvämt dag eller natt med temastöd. Välj det visuella tema som fungerar bäst för din miljö och dina preferenser."
+    }
+  },
+  "cookieConsent": {
+    "message": "Vi använder cookies för att förbättra din upplevelse på vår webbplats. Genom att klicka på \"Acceptera alla\", samtycker du till användningen av cookies för analys och personligt innehåll. Besök vår",
+    "privacyPolicy": "Integritetspolicy",
+    "and": "och",
+    "cookiePolicy": "Cookiepolicy",
+    "learnMore": "för att lära dig mer.",
+    "acceptAll": "Acceptera alla",
+    "rejectAll": "Avvisa alla"
+  },
+  "footer": {
+    "allRightsReserved": "Alla rättigheter förbehållna.",
+    "privacyPolicy": "Integritetspolicy",
+    "cookiePolicy": "Cookiepolicy",
+    "cookieSettings": "Cookieinställningar"
+  }
+}

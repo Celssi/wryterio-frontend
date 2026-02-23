@@ -1,0 +1,40 @@
+import { Book, Chapter } from '@/models';
+
+/**
+ * Interface for the BookStateStore
+ * This store manages the selection and state of books and chapters
+ */
+export interface IBookStateStore {
+  // State properties
+  books: Book[];
+  currentBook: Book | null;
+  currentChapter: Chapter | null;
+  openChapters: Chapter[];
+  initialized: boolean;
+  isLoading: boolean;
+  lastOpenChapterByBookId: Record<string, string[]>;
+  lastActiveChapterByBookId: Record<string, string>;
+
+  // Core methods
+  initialize(): Promise<void>;
+  resetState(): void;
+
+  // State operations
+  selectBook(bookId: string): Promise<void>;
+  selectChapter(chapterId: string): Promise<void>;
+  selectSubchapter(subchapterId: string): Promise<void>;
+  closeChapter(chapterId: string): Promise<void>;
+  clearCurrentChapter(): void;
+  isChapterOpen(chapterId: string): boolean;
+
+  // State persistence
+  saveState(): Promise<void>;
+  loadState(): Promise<void>;
+
+  // Utility methods
+  findBookById(bookId: string): Book | undefined;
+  findChapterById(chapterId: string): { book: Book; chapter: Chapter } | undefined;
+  findChapterOrSubchapterById(chapterId: string): Chapter | null;
+  updateOpenChapter(updatedChapter: Chapter | null): void;
+  updateBookInState(updatedBook: Book): void;
+}

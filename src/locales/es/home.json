@@ -1,0 +1,37 @@
+{
+  "home": {
+    "tagline": "Una aplicación de escritura moderna para autores que te ayuda a organizar y escribir tus libros con facilidad.",
+    "startWriting": "Comenzar a Escribir",
+    "learnMore": "Saber Más"
+  },
+  "features": {
+    "sectionTitle": "Características Principales",
+    "chapterManagement": {
+      "title": "Gestión de Capítulos",
+      "description": "Organiza tu libro en capítulos y navega fácilmente entre ellos. Wryterio te ayuda a mantener tu escritura estructurada y organizada, facilitando la gestión de grandes proyectos de escritura."
+    },
+    "distractionFree": {
+      "title": "Escritura Sin Distracciones",
+      "description": "Nuestra interfaz limpia y minimalista te ayuda a concentrarte en tu escritura sin distracciones innecesarias. El diseño simple pone tu contenido en primer plano."
+    },
+    "darkMode": {
+      "title": "Modo Oscuro y Claro",
+      "description": "Escribe cómodamente de día o de noche con soporte de temas. Elige el tema visual que mejor funcione para tu entorno y preferencias."
+    }
+  },
+  "cookieConsent": {
+    "message": "Utilizamos cookies para mejorar tu experiencia en nuestro sitio web. Al hacer clic en \"Aceptar Todo\", consientes el uso de cookies para análisis y contenido personalizado. Visita nuestra",
+    "privacyPolicy": "Política de Privacidad",
+    "and": "y",
+    "cookiePolicy": "Política de Cookies",
+    "learnMore": "para saber más.",
+    "acceptAll": "Aceptar Todo",
+    "rejectAll": "Rechazar Todo"
+  },
+  "footer": {
+    "allRightsReserved": "Todos los derechos reservados.",
+    "privacyPolicy": "Política de Privacidad",
+    "cookiePolicy": "Política de Cookies",
+    "cookieSettings": "Configuración de Cookies"
+  }
+}

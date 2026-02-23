@@ -1,0 +1,53 @@
+{
+  "changelog": {
+    "title": "Notes de version",
+    "lastUpdated": "Dernière mise à jour",
+    "version": "Version",
+    "date": "Date",
+    "added": "Ajouté",
+    "changed": "Modifié",
+    "fixed": "Corrigé",
+    "removed": "Supprimé",
+    "improved": "Amélioré",
+    "stayTuned": "Restez à l'écoute pour plus de mises à jour et nouvelles fonctionnalités à venir bientôt !",
+    "v040": {
+      "added": {
+        "notes": "Fonctionnalité de notes pour capturer des idées, des recherches et des rappels liés à votre écriture",
+        "storyElements": "Système d'éléments d'histoire pour suivre les personnages, les lieux et autres composants narratifs"
+      },
+      "improved": {
+        "metadata": "Gestion améliorée des métadonnées de livre avec une meilleure organisation et plus d'options"
+      }
+    },
+    "v030": {
+      "added": {
+        "bookMetadataTab": "Nouvel onglet non fermable de métadonnées de livre pour un accès plus facile aux détails du livre",
+        "pomodoroTimer": "Fonctionnalité de minuteur Pomodoro pour des sessions d'écriture productives avec des durées de travail et de pause personnalisables"
+      },
+      "improved": {
+        "bookManagement": "Gestion améliorée des livres avec un onglet dédié aux détails du livre"
+      }
+    },
+    "v020": {
+      "added": {
+        "subchapters": "Fonctionnalité de sous-chapitres pour une meilleure organisation du contenu",
+        "richText": "Éditeur de texte enrichi avec options de formatage",
+        "dragDrop": "Organisation par glisser-déposer pour les chapitres et sous-chapitres"
+      },
+      "changed": {
+        "ui": "Interface utilisateur améliorée pour l'expérience d'édition",
+        "performance": "Performance améliorée pour les documents plus volumineux"
+      }
+    },
+    "v010": {
+      "added": {
+        "initialRelease": "Première version de Wryterio",
+        "bookChapter": "Gestion des livres et des chapitres",
+        "darkMode": "Mode sombre et clair",
+        "textEditor": "Éditeur de texte de base",
+        "authentication": "Comptes utilisateurs et authentification",
+        "languages": "Support multi-langues"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "home": {
+    "tagline": "En moderne skriveapp til forfattere, der hjælper dig med at organisere og skrive dine bøger med lethed.",
+    "startWriting": "Begynd at Skrive",
+    "learnMore": "Lær Mere"
+  },
+  "features": {
+    "sectionTitle": "Nøglefunktioner",
+    "chapterManagement": {
+      "title": "Kapitelstyring",
+      "description": "Organiser din bog i kapitler og naviger nemt mellem dem. Wryterio hjælper dig med at holde din skrivning struktureret og organiseret, hvilket gør det lettere at håndtere store skriveprojekter."
+    },
+    "distractionFree": {
+      "title": "Skriv Uden Forstyrrelser",
+      "description": "Vores rene, minimalistiske interface hjælper dig med at fokusere på din skrivning uden unødvendige distraktioner. Det enkle design sætter dit indhold i centrum."
+    },
+    "darkMode": {
+      "title": "Mørk & Lys Tilstand",
+      "description": "Skriv behageligt dag og nat med temastøtte. Vælg det visuelle tema, der fungerer bedst for dit miljø og dine præferencer."
+    }
+  },
+  "cookieConsent": {
+    "message": "Vi bruger cookies til at forbedre din oplevelse på vores hjemmeside. Ved at klikke på \"Acceptér Alle\", giver du samtykke til brugen af cookies til analyse og personligt indhold. Besøg vores",
+    "privacyPolicy": "Privatlivspolitik",
+    "and": "og",
+    "cookiePolicy": "Cookiepolitik",
+    "learnMore": "for at lære mere.",
+    "acceptAll": "Acceptér Alle",
+    "rejectAll": "Afvis Alle"
+  },
+  "footer": {
+    "allRightsReserved": "Alle rettigheder forbeholdes.",
+    "privacyPolicy": "Privatlivspolitik",
+    "cookiePolicy": "Cookiepolitik",
+    "cookieSettings": "Cookie-indstillinger"
+  }
+}

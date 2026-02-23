@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "home": "Hjem",
+    "editor": "Redaktør",
+    "about": "Om",
+    "profile": "Profil",
+    "pricing": "Priser",
+    "blog": "Blogg",
+    "privacyPolicy": "Personvernerklæring",
+    "cookiePolicy": "Cookiepolicy",
+    "cookieSettings": "Cookieinnstillinger",
+    "login": "Logg inn",
+    "register": "Registrer",
+    "logout": "Logg ut",
+    "changelog": "Endringslogg",
+    "main": "Hovedmeny",
+    "account": "Konto",
+    "legal": "Juridisk",
+    "guide": "Brukerveiledning",
+    "toggleMenu": "Bytt meny",
+    "otherProjects": "Andre prosjekter"
+  }
+}

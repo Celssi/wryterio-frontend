@@ -1,0 +1,37 @@
+{
+  "home": {
+    "tagline": "Une application d'écriture moderne pour les auteurs qui vous aide à organiser et écrire vos livres facilement.",
+    "startWriting": "Commencer à Écrire",
+    "learnMore": "En Savoir Plus"
+  },
+  "features": {
+    "sectionTitle": "Fonctionnalités Clés",
+    "chapterManagement": {
+      "title": "Gestion des Chapitres",
+      "description": "Organisez votre livre en chapitres et naviguez facilement entre eux. Wryterio vous aide à garder votre écriture structurée et organisée, facilitant la gestion de grands projets d'écriture."
+    },
+    "distractionFree": {
+      "title": "Écriture Sans Distraction",
+      "description": "Notre interface épurée et minimaliste vous aide à vous concentrer sur votre écriture sans distractions inutiles. Le design simple met votre contenu au premier plan."
+    },
+    "darkMode": {
+      "title": "Mode Sombre et Clair",
+      "description": "Écrivez confortablement jour et nuit avec le support des thèmes. Choisissez le thème visuel qui convient le mieux à votre environnement et vos préférences."
+    }
+  },
+  "cookieConsent": {
+    "message": "Nous utilisons des cookies pour améliorer votre expérience sur notre site. En cliquant sur \"Accepter Tout\", vous consentez à l'utilisation de cookies pour l'analyse et le contenu personnalisé. Visitez notre",
+    "privacyPolicy": "Politique de Confidentialité",
+    "and": "et",
+    "cookiePolicy": "Politique des Cookies",
+    "learnMore": "pour en savoir plus.",
+    "acceptAll": "Accepter Tout",
+    "rejectAll": "Tout Refuser"
+  },
+  "footer": {
+    "allRightsReserved": "Tous droits réservés.",
+    "privacyPolicy": "Politique de Confidentialité",
+    "cookiePolicy": "Politique des Cookies",
+    "cookieSettings": "Paramètres des Cookies"
+  }
+}

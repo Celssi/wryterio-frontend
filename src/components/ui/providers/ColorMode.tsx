@@ -1,0 +1,105 @@
+'use client';
+
+import { useLocalization } from '@/hooks';
+import theme from '@/theme/colors';
+import { Box, Button, ButtonProps, Text } from '@chakra-ui/react';
+import { Moon, Sun } from 'lucide-react';
+import { useTheme } from 'next-themes';
+import React, { useEffect, useState } from 'react';
+
+export function useColorMode() {
+  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme, theme: nextTheme, setTheme } = useTheme();
+
+  // Only access the theme on the client side after mounting
+  const colorMode = mounted ? resolvedTheme || nextTheme || 'light' : 'light';
+
+  // Set mounted state once component is mounted on client
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const toggleColorMode = () => {
+    if (mounted) {
+      setTheme(colorMode === 'dark' ? 'light' : 'dark');
+    }
+  };
+
+  return { colorMode, toggleColorMode, mounted };
+}
+
+export function useThemeValues() {
+  const { colorMode, mounted } = useColorMode();
+
+  const themeValues = colorMode === 'dark' ? theme.dark : theme.light;
+
+  return {
+    colors: mounted ? themeValues.colors : theme.colors,
+    elementStyles: mounted ? themeValues.elementStyles : theme.elementStyles,
+    animations: theme.animations,
+  };
+}
+
+export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
+  const { colorMode, toggleColorMode, mounted } = useColorMode();
+  const { colors } = useThemeValues();
+  const isDark = colorMode === 'dark';
+  const { t } = useLocalization();
+
+  // Use a simpler button during SSR to prevent hydration mismatches
+  if (!mounted) {
+    return (
+      <Button ref={ref} {...props}>
+        Theme
+      </Button>
+    );
+  }
+
+  return (
+    <Button
+      ref={ref}
+      onClick={toggleColorMode}
+      title={isDark ? t('theme.lightMode') : t('theme.darkMode')}
+      variant="outline"
+      size="sm"
+      minWidth={{ base: '40px', md: '100px' }}
+      height="48px"
+      px={{ base: 3, md: 4 }}
+      py={3}
+      borderRadius="md"
+      transition="all 0.2s ease"
+      position="relative"
+      overflow="hidden"
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
+      _hover={{
+        borderColor: colors.colorModeButtonHoverBorderColor,
+        bg: colors.colorModeButtonHoverBg,
+      }}
+      _active={{
+        transform: 'scale(0.98)',
+      }}
+      {...props}
+    >
+      <Box
+        display="inline-flex"
+        mr={{ base: 1, md: 2 }}
+        alignItems="center"
+        color={colors.colorModeButtonIconColor}
+      >
+        {isDark ? <Sun size={16} /> : <Moon size={16} />}
+      </Box>
+      <Text
+        fontSize="sm"
+        fontWeight="medium"
+        whiteSpace="nowrap"
+        color={colors.colorModeButtonTextColor}
+      >
+        {isDark ? t('theme.light') : t('theme.dark')}
+      </Text>
+    </Button>
+  );
+});
+
+ColorModeButton.displayName = 'ColorModeButton';

@@ -1,0 +1,63 @@
+import { useColorMode, useThemeValues } from '@/components/ui';
+import { Box, BoxProps, Flex } from '@chakra-ui/react';
+import { X } from 'lucide-react';
+import { ReactNode } from 'react';
+
+export interface SidebarProps extends BoxProps {
+  children: ReactNode;
+  isOpen?: boolean;
+  onClose?: () => void;
+}
+
+export const Sidebar = ({ children, isOpen = true, onClose, ...props }: SidebarProps) => {
+  const { colors, elementStyles } = useThemeValues();
+  const { colorMode } = useColorMode();
+  const isDark = colorMode === 'dark';
+
+  return (
+    <Box
+      w={{ base: '100%', md: '300px', lg: '400px' }}
+      h={props.h || '100%'}
+      p={5}
+      borderRight="1px"
+      borderColor={colors.borderColor}
+      bg={colors.sidebarBg}
+      backdropFilter="blur(10px)"
+      boxShadow={elementStyles.boxShadowLg}
+      position={{ base: 'fixed', md: 'relative' }}
+      left={{ base: isOpen ? '0' : '-100%', md: '0' }}
+      zIndex="10"
+      backgroundImage={elementStyles.sidebarGradient}
+      transition="all 0.3s cubic-bezier(0.4, 0, 0.2, 1)"
+      overflow="hidden"
+      {...props}
+    >
+      {onClose && (
+        <Flex
+          display={{ base: 'flex', md: 'none' }}
+          position="absolute"
+          top="1rem"
+          right="1rem"
+          zIndex="11"
+          onClick={onClose}
+          p={2}
+          borderRadius="md"
+          cursor="pointer"
+          transition="all 0.2s"
+          bg={colors.overlayBg}
+          _hover={{
+            bg: colors.overlayHoverBg,
+            transform: 'none',
+          }}
+          backdropFilter="blur(5px)"
+        >
+          <X size={24} color={isDark ? 'white' : 'black'} />
+        </Flex>
+      )}
+
+      <Flex direction="column" h="100%" overflow="hidden" width="100%">
+        {children}
+      </Flex>
+    </Box>
+  );
+};

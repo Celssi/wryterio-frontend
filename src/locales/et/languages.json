@@ -1,0 +1,25 @@
+{
+  "languages": {
+    "en": "Inglise",
+    "fi": "Soome",
+    "de": "Saksa",
+    "fr": "Prantsuse",
+    "es": "Hispaania",
+    "sv": "Rootsi",
+    "no": "Norra",
+    "et": "Eesti",
+    "it": "Itaalia",
+    "pl": "Poola",
+    "ru": "Vene",
+    "uk": "Ukraina"
+  },
+  "languageSelector": {
+    "label": "Vali keel"
+  },
+  "theme": {
+    "light": "Hele",
+    "dark": "Tume",
+    "lightMode": "Hele režiim",
+    "darkMode": "Tume režiim"
+  }
+}

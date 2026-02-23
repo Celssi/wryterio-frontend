@@ -1,0 +1,37 @@
+{
+  "home": {
+    "tagline": "Moderni kirjoitussovellus kirjailijoille, joka auttaa sinua järjestämään ja kirjoittamaan kirjojasi helposti.",
+    "startWriting": "Aloita kirjoittaminen",
+    "learnMore": "Lue lisää"
+  },
+  "features": {
+    "sectionTitle": "Tärkeimmät ominaisuudet",
+    "chapterManagement": {
+      "title": "Lukujen hallinta",
+      "description": "Järjestä kirjasi lukuihin ja navigoi niiden välillä helposti. Wryterio auttaa sinua pitämään kirjoituksesi jäsenneltynä ja järjestettynä, mikä helpottaa laajojen kirjoitusprojektien hallintaa."
+    },
+    "distractionFree": {
+      "title": "Häiriötön kirjoittaminen",
+      "description": "Puhdas, minimalistinen käyttöliittymämme auttaa sinua keskittymään kirjoittamiseen ilman tarpeettomia häiriötekijöitä. Yksinkertainen muotoilu asettaa sisältösi etusijalle."
+    },
+    "darkMode": {
+      "title": "Tumma ja vaalea tila",
+      "description": "Kirjoita mukavasti päivällä tai yöllä teematuen avulla. Valitse visuaalinen teema, joka toimii parhaiten ympäristössäsi ja mieltymyksissäsi."
+    }
+  },
+  "cookieConsent": {
+    "message": "Käytämme evästeitä parantaaksemme kokemustasi verkkosivustollamme. Klikkaamalla \"Hyväksy kaikki\" annat suostumuksesi evästeiden käyttöön analytiikkaa ja personoitua sisältöä varten. Tutustu",
+    "privacyPolicy": "Tietosuojakäytäntöömme",
+    "and": "ja",
+    "cookiePolicy": "Evästekäytäntöömme",
+    "learnMore": "saadaksesi lisätietoja.",
+    "acceptAll": "Hyväksy kaikki",
+    "rejectAll": "Hylkää kaikki"
+  },
+  "footer": {
+    "allRightsReserved": "Kaikki oikeudet pidätetään.",
+    "privacyPolicy": "Tietosuojakäytäntö",
+    "cookiePolicy": "Evästekäytäntö",
+    "cookieSettings": "Evästeasetukset"
+  }
+}

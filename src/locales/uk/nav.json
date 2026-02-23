@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "home": "Головна",
+    "editor": "Редактор",
+    "about": "Про нас",
+    "profile": "Профіль",
+    "pricing": "Ціни",
+    "blog": "Блог",
+    "privacyPolicy": "Політика конфіденційності",
+    "cookiePolicy": "Політика файлів cookie",
+    "cookieSettings": "Налаштування cookie",
+    "login": "Увійти",
+    "register": "Зареєструватися",
+    "logout": "Вийти",
+    "changelog": "Історія змін",
+    "main": "Головна",
+    "account": "Обліковий запис",
+    "legal": "Юридична інформація",
+    "guide": "Посібник користувача",
+    "toggleMenu": "Перемкнути меню",
+    "otherProjects": "Інші проекти"
+  }
+}

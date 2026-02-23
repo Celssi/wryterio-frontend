@@ -1,0 +1,53 @@
+{
+  "changelog": {
+    "title": "Registro de Cambios",
+    "lastUpdated": "Última actualización",
+    "version": "Versión",
+    "date": "Fecha",
+    "added": "Añadido",
+    "changed": "Cambiado",
+    "fixed": "Corregido",
+    "removed": "Eliminado",
+    "improved": "Mejorado",
+    "stayTuned": "¡Mantente atento para más actualizaciones y nuevas funciones próximamente!",
+    "v040": {
+      "added": {
+        "notes": "Función de notas para capturar ideas, investigaciones y recordatorios relacionados con tu escritura",
+        "storyElements": "Sistema de Elementos de Historia para seguimiento de personajes, ubicaciones y otros componentes narrativos"
+      },
+      "improved": {
+        "metadata": "Gestión mejorada de metadatos de libros con mejor organización y más opciones"
+      }
+    },
+    "v030": {
+      "added": {
+        "bookMetadataTab": "Nueva pestaña no cerrable de Metadatos del Libro para un acceso más fácil a los detalles del libro",
+        "pomodoroTimer": "Función de temporizador Pomodoro para sesiones de escritura productivas con duraciones de trabajo y descanso personalizables"
+      },
+      "improved": {
+        "bookManagement": "Gestión mejorada de libros con pestaña dedicada a detalles del libro"
+      }
+    },
+    "v020": {
+      "added": {
+        "subchapters": "Función de subcapítulos para una mejor organización del contenido",
+        "richText": "Editor de texto enriquecido con opciones de formato",
+        "dragDrop": "Organización de arrastrar y soltar para capítulos y subcapítulos"
+      },
+      "changed": {
+        "ui": "Interfaz de usuario mejorada para la experiencia del editor",
+        "performance": "Rendimiento mejorado para documentos más grandes"
+      }
+    },
+    "v010": {
+      "added": {
+        "initialRelease": "Lanzamiento inicial de Wryterio",
+        "bookChapter": "Gestión de libros y capítulos",
+        "darkMode": "Modo oscuro y claro",
+        "textEditor": "Editor de texto básico",
+        "authentication": "Cuentas de usuario y autenticación",
+        "languages": "Soporte multilingüe"
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "pricing": {
+    "dialog": {
+      "titleBooks": "Upgrade to Premium",
+      "titleChapters": "Upgrade to Premium",
+      "titleProfile": "Upgrade to Premium",
+      "messageBooks": "You have reached the maximum number of books allowed on the free plan.",
+      "messageChapters": "You have reached the maximum number of chapters allowed on the free plan.",
+      "messageProfile": "Upgrade to our Premium plan to enjoy unlimited books and chapters.",
+      "maybeLater": "Maybe Later",
+      "upgradeNow": "Upgrade Now",
+      "loading": "Loading...",
+      "close": "Close"
+    },
+    "plans": {
+      "free": {
+        "title": "Free Plan",
+        "oneBook": "1 book",
+        "threeChapters": "3 chapters per book"
+      },
+      "premium": {
+        "title": "Premium Plan",
+        "unlimitedBooks": "Unlimited books",
+        "unlimitedChapters": "Unlimited chapters"
+      },
+      "perMonth": "/month",
+      "recommended": "RECOMMENDED"
+    },
+    "errors": {
+      "checkoutFailed": "Failed to create checkout session",
+      "portalFailed": "Failed to open subscription management"
+    },
+    "loginRequired": "Please log in to subscribe",
+    "taxDisclaimer": "Price shown excludes applicable taxes, which may be added at checkout.",
+    "page": {
+      "title": "Choose Your Plan",
+      "subtitle": "Unlock the full potential of Wryterio with our Premium subscription",
+      "currentPlan": "Current Plan",
+      "signUpFree": "Sign Up Free",
+      "subscribeNow": "Subscribe Now",
+      "manageSubscription": "Manage Subscription",
+      "viewDetails": "View Details",
+      "plans": {
+        "free": {
+          "basicTools": "Basic writing tools"
+        },
+        "premium": {
+          "prioritySupport": "Priority support"
+        }
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "cancel": {
+          "question": "Can I cancel my subscription anytime?",
+          "answer": "Yes, you can cancel your subscription at any time. You'll continue to have access to Premium features until the end of your billing period."
+        },
+        "content": {
+          "question": "What happens to my content if I cancel?",
+          "answer": "Your content remains intact even after cancellation. However, you won't be able to add new books or chapters beyond the free plan limits until you resubscribe."
+        },
+        "trial": {
+          "question": "Is there a free trial?",
+          "answer": "We don't currently offer a free trial, but our free plan allows you to experience the core features before deciding to upgrade."
+        },
+        "security": {
+          "question": "How secure is my payment information?",
+          "answer": "All payments are processed securely through Stripe, a PCI-compliant payment processor. We never store your credit card information on our servers."
+        }
+      }
+    }
+  }
+}

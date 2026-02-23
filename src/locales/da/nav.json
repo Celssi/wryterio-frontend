@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "home": "Forside",
+    "editor": "Editor",
+    "about": "Om",
+    "profile": "Profil",
+    "pricing": "Priser",
+    "blog": "Blog",
+    "privacyPolicy": "Privatlivspolitik",
+    "cookiePolicy": "Cookiepolitik",
+    "cookieSettings": "Cookie-indstillinger",
+    "login": "Log Ind",
+    "register": "Tilmeld",
+    "logout": "Log Ud",
+    "changelog": "Ændringslog",
+    "main": "Hoved",
+    "account": "Konto",
+    "legal": "Juridisk",
+    "guide": "Brugervejledning",
+    "toggleMenu": "Skift menu",
+    "otherProjects": "Andre projekter"
+  }
+}

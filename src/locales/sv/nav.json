@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "home": "Hem",
+    "editor": "Redigerare",
+    "about": "Om",
+    "profile": "Profil",
+    "pricing": "Priser",
+    "blog": "Blogg",
+    "privacyPolicy": "Integritetspolicy",
+    "cookiePolicy": "Cookiepolicy",
+    "cookieSettings": "Cookieinställningar",
+    "login": "Logga in",
+    "register": "Registrera",
+    "logout": "Logga ut",
+    "changelog": "Ändringslogg",
+    "main": "Huvudmeny",
+    "account": "Konto",
+    "legal": "Juridiskt",
+    "guide": "Användarguide",
+    "toggleMenu": "Växla meny",
+    "otherProjects": "Andra projekt"
+  }
+}

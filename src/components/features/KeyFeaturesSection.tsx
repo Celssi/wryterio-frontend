@@ -1,0 +1,68 @@
+'use client';
+
+import { FeatureBox } from '@/components/features/FeatureBox';
+import { SectionHeading, useThemeValues } from '@/components/ui';
+import { useLocalization } from '@/hooks';
+import { Box, Flex, Grid, useBreakpointValue } from '@chakra-ui/react';
+import React from 'react';
+
+export function KeyFeaturesSection() {
+  const columnCount = useBreakpointValue({ base: 1, md: 1, lg: 3 });
+  const { colors } = useThemeValues();
+  const { t } = useLocalization();
+
+  // Feature data with translations
+  const features = [
+    {
+      title: t('features.chapterManagement.title'),
+      description: t('features.chapterManagement.description'),
+      iconName: 'BookIcon',
+      index: 0,
+    },
+    {
+      title: t('features.distractionFree.title'),
+      description: t('features.distractionFree.description'),
+      iconName: 'EditorIcon',
+      index: 1,
+    },
+    {
+      title: t('features.darkMode.title'),
+      description: t('features.darkMode.description'),
+      iconName: 'MoonIcon',
+      index: 2,
+    },
+  ];
+
+  return (
+    <Box width="100%" position="relative" py={12}>
+      <Flex direction="column" align="center" position="relative" zIndex={1}>
+        <SectionHeading
+          color={colors.secondaryAccent}
+          textAlign="center"
+          withDecoration={false}
+          fontSize={{ base: '2xl', md: '2xl' }}
+          fontWeight="bold"
+          mb={8}
+        >
+          {t('features.sectionTitle')}
+        </SectionHeading>
+
+        <Grid
+          templateColumns={`repeat(${columnCount}, 1fr)`}
+          gap={{ base: 6, md: 10 }}
+          maxW="960px"
+          width="100%"
+        >
+          {features.map((feature, index) => (
+            <FeatureBox
+              key={index}
+              title={feature.title}
+              description={feature.description}
+              iconName={feature.iconName}
+            />
+          ))}
+        </Grid>
+      </Flex>
+    </Box>
+  );
+}

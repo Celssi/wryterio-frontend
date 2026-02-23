@@ -1,0 +1,325 @@
+{
+  "editor": {
+    "newBook": "Ny Bog",
+    "newChapter": "Nyt Kapitel",
+    "books": "Bøger",
+    "myBooks": "Mine Bøger",
+    "yourBooks": "Dine Bøger",
+    "chapters": "Kapitler",
+    "noBooks": "Ingen bøger endnu. Opret din første bog for at begynde at skrive.",
+    "noChapters": "Ingen kapitler endnu. Opret dit første kapitel for at begynde at skrive.",
+    "noBookSelected": "Ingen bog valgt",
+    "addChapter": "Tilføj Kapitel",
+    "bookDetails": "Bogdetaljer",
+    "bookMetadata": "Bogmetadata",
+    "bookWordCount": "Nuværende Ordtælling",
+    "complete": "færdig",
+    "words": "ord",
+    "by": "af",
+    "welcome": {
+      "title": "Velkommen til Wryterio",
+      "description": "Opret en ny bog for at komme i gang med din skriverejse."
+    },
+    "noChapter": {
+      "title": "Intet kapitel valgt.",
+      "description": "Opret et nyt kapitel for at komme i gang med din skrivning."
+    },
+    "placeholders": {
+      "bookTitle": "Bogtitel",
+      "bookAuthor": "Forfatter",
+      "bookDescription": "Beskrivelse",
+      "chapterTitle": "Kapiteltitel",
+      "chapterDescription": "Beskrivelse",
+      "chapterContent": "Begynd at skrive din historie...",
+      "targetWordCount": "Mål for Ordtælling"
+    },
+    "tabs": {
+      "basicInfo": "Grundlæggende Info",
+      "notes": "Noter",
+      "storyElements": "Historie-elementer",
+      "plotTimeline": "Plot-tidslinje"
+    },
+    "notes": {
+      "addNew": "Tilføj en ny note",
+      "placeholder": "Skriv din note her...",
+      "addButton": "Tilføj Note",
+      "empty": "Ingen noter endnu. Tilføj din første note ovenfor.",
+      "editNote": "Rediger Note",
+      "deleteNote": "Slet Note",
+      "deleteConfirmation": "Er du sikker på, at du vil slette denne note? Denne handling kan ikke fortrydes."
+    },
+    "storyElements": {
+      "addNew": "Tilføj et nyt historie-element",
+      "type": "Type",
+      "name": "Navn",
+      "description": "Beskrivelse",
+      "namePlaceholder": "Indtast elementnavn...",
+      "descriptionPlaceholder": "Indtast elementbeskrivelse...",
+      "addCharacter": "Tilføj Karakter",
+      "addPlace": "Tilføj Sted",
+      "addItem": "Tilføj Genstand",
+      "empty": "Ingen historie-elementer endnu. Tilføj dit første element ovenfor.",
+      "filterBy": "Filtrer efter",
+      "all": "Alle Elementer",
+      "character": "Karakter",
+      "place": "Sted",
+      "item": "Genstand",
+      "editElement": "Rediger Historie-element",
+      "deleteElement": "Slet Historie-element",
+      "deleteConfirmation": "Er du sikker på, at du vil slette dette historie-element? Denne handling kan ikke fortrydes.",
+      "badge": {
+        "character": "Karakter",
+        "place": "Sted",
+        "item": "Genstand"
+      }
+    },
+    "plotTimeline": {
+      "description": "Opret en plot-tidslinje ved hjælp af Save the Cat-strukturen for at organisere din histories nøglemoments.",
+      "generateTemplate": "Generer Save the Cat-skabelon",
+      "noTargetWordCount": "Indstil et mål for ordtælling i fanen Grundlæggende Info for at se ordtællingsforslag.",
+      "notes": "Dine Noter",
+      "notesPlaceholder": "Tilføj dine noter om dette plotpunkt...",
+      "deletePoint": "Slet Plotpunkt",
+      "deleteConfirmation": "Er du sikker på, at du vil slette dette plotpunkt?",
+      "editPoint": "Rediger Plotpunkt",
+      "pointName": "Punktnavn",
+      "pointNamePlaceholder": "Indtast plotpunktets navn...",
+      "pointDescription": "Beskrivelse",
+      "pointDescriptionPlaceholder": "Indtast plotpunktets beskrivelse...",
+      "addNewPoint": "Tilføj Nyt Plotpunkt",
+      "percentageStart": "Start %",
+      "percentageEnd": "Slut %",
+      "act": "Akt",
+      "addPoint": "Tilføj Plotpunkt",
+      "clearAll": "Ryd Alle",
+      "clearAllConfirmation": "Er du sikker på, at du vil rydde hele plot-tidslinjen? Dette vil slette alle plotpunkter.",
+      "points": {
+        "openingImage": {
+          "name": "Åbningsbillede",
+          "description": "Det første indtryk af helten og deres verden"
+        },
+        "themeStated": {
+          "name": "Tema Angivet",
+          "description": "En karakter antyder historiens centrale tema"
+        },
+        "setup": {
+          "name": "Opsætning",
+          "description": "Udforsker heltens fejlbehæftede status quo"
+        },
+        "catalyst": {
+          "name": "Katalysator",
+          "description": "En udløsende hændelse opstår, der ændrer heltens liv"
+        },
+        "debate": {
+          "name": "Debat",
+          "description": "Helten reagerer på katalysatoren og stiller spørgsmålstegn ved deres næste skridt"
+        },
+        "breakIntoTwo": {
+          "name": "Brud ind i To",
+          "description": "Helten beslutter at handle og træder ind i en ny verden eller måde at tænke på"
+        },
+        "bStory": {
+          "name": "B-Historie",
+          "description": "En sekundær historielinje introduceres, ofte et forhold der hjælper helten"
+        },
+        "funAndGames": {
+          "name": "Sjov og Spil",
+          "description": "Helten udforsker deres nye verden og møder udfordringer og sejre"
+        },
+        "midpoint": {
+          "name": "Midtpunkt",
+          "description": "En betydelig begivenhed opstår, der hæver indsatsen eller præsenterer en falsk sejr"
+        },
+        "badGuysCloseIn": {
+          "name": "Skurkene Nærmer Sig",
+          "description": "Tingene begynder at gå ned ad bakke for helten"
+        },
+        "allIsLost": {
+          "name": "Alt Er Tabt",
+          "description": "Helten oplever et stort nederlag og rammer bunden"
+        },
+        "darkNightOfTheSoul": {
+          "name": "Mørk Nat for Sjælen",
+          "description": "Helten står over for deres fortvivlelse og reflekterer over, hvad der gik galt"
+        },
+        "breakIntoThree": {
+          "name": "Brud ind i Tre",
+          "description": "Helten indser en afgørende sandhed, der fører dem til en ny plan"
+        },
+        "finale": {
+          "name": "Finalen",
+          "description": "Helten konfronterer den endelige udfordring"
+        },
+        "finalImage": {
+          "name": "Slutbillede",
+          "description": "Et spejlbillede af åbningsbilledet, der viser hvor meget helten har ændret sig"
+        }
+      }
+    },
+    "tooltips": {
+      "newChapter": "Nyt Kapitel",
+      "addChapter": "Tilføj Kapitel",
+      "fullscreen": "Gå til fuldskærmstilstand",
+      "exitFullscreen": "Afslut fuldskærmstilstand",
+      "settings": "Kapitelindstillinger"
+    },
+    "wordCount": {
+      "goodProgress": "God fremgang! Din ordtælling er inden for 10% af målet.",
+      "underTarget": "Du kommer tættere på! Du er mellem 10-20% under dit mål for ordtælling.",
+      "overTarget": "Du har overskredet dit mål med 10-20%. Godt arbejde!",
+      "farUnderTarget": "Du er mere end 20% under dit mål for ordtælling.",
+      "farOverTarget": "Du har overskredet dit mål med mere end 20%. Fremragende!",
+      "includesSubchapters": "Inkluderer underkapitler"
+    },
+    "actions": {
+      "createBook": "Opret Bog",
+      "createChapter": "Opret Kapitel",
+      "addChapter": "Tilføj Kapitel",
+      "delete": "Slet",
+      "save": "Gem",
+      "edit": "Rediger"
+    },
+    "confirmDelete": {
+      "book": "Er du sikker på, at du vil slette denne bog? Denne handling kan ikke fortrydes.",
+      "chapter": "Er du sikker på, at du vil slette dette kapitel? Denne handling kan ikke fortrydes."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Slet Bog",
+        "message": "Er du sikker på, at du vil slette \"{title}\"? Denne handling kan ikke fortrydes.",
+        "additionalMessage": "Alle kapitler i denne bog vil blive permanent slettet.",
+        "confirmButton": "Slet"
+      },
+      "deleteChapter": {
+        "title": "Slet Kapitel",
+        "message": "Er du sikker på, at du vil slette {title}? Denne handling kan ikke fortrydes.",
+        "confirmButton": "Slet Kapitel"
+      },
+      "deleteSubchapter": {
+        "title": "Slet Underkapitel",
+        "message": "Er du sikker på, at du vil slette {title}? Denne handling kan ikke fortrydes.",
+        "confirmButton": "Slet Underkapitel"
+      },
+      "confirm": "Bekræft",
+      "cancel": "Annuller",
+      "delete": "Slet",
+      "noUndo": "Denne handling kan ikke fortrydes."
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "Succes!",
+        "message": "Bog oprettet med succes"
+      },
+      "chapterCreated": {
+        "title": "Succes!",
+        "message": "Kapitel oprettet med succes"
+      },
+      "chapterDeleted": {
+        "title": "Succes!",
+        "message": "Kapitel slettet med succes"
+      },
+      "bookDeleted": {
+        "title": "Succes!",
+        "message": "Bog slettet med succes"
+      },
+      "subchapterCreated": {
+        "title": "Succes!",
+        "message": "Underkapitel oprettet med succes"
+      },
+      "subchapterDeleted": {
+        "title": "Succes!",
+        "message": "Underkapitel slettet med succes"
+      }
+    },
+    "dangerMode": {
+      "title": "FARE-TILSTAND",
+      "description": "I fare-tilstand skal du skrive kontinuerligt, indtil du når dit mål. Hvis du stopper med at skrive i 10 sekunder, vil editoren pulsere rødt for at minde dig om det.",
+      "setGoal": "Sæt dit mål:",
+      "timeBased": "Tidsbaseret",
+      "wordCountBased": "Ordtællingsbaseret",
+      "minutesToWrite": "Minutter at skrive:",
+      "wordsToWrite": "Ord at skrive:",
+      "extremeMode": "EKSTREM TILSTAND",
+      "warning": "ADVARSEL",
+      "extremeModeWarning": "I ekstrem tilstand, hvis du stopper med at skrive i 20 sekunder, vil hele kapitlet blive SLETTET. Denne handling kan ikke fortrydes.",
+      "startButton": "Start fare-tilstand",
+      "goalReachedTitle": "Mål Nået!",
+      "goalReachedMessage": "Du har med succes fuldført dit fare-tilstand skrivemål på {goal} {type}!",
+      "deletedTitle": "Kapitelsletning!",
+      "deletedMessage": "Du var inaktiv for længe i ekstrem fare-tilstand. Dit kapitel er blevet slettet.",
+      "countdownMessage": "Kapitelsletning om: {seconds}s",
+      "minutes": "minutter",
+      "words": "ord",
+      "dangerModeActive": "Fare-tilstand Aktiv"
+    },
+    "pomodoro": {
+      "title": "POMODORO TIMER",
+      "description": "Pomodoro-teknikken er en tidsstyringsmetode, der bruger en timer til at opdele arbejdet i intervaller, traditionelt 25 minutter lange, adskilt af korte pauser.",
+      "workDuration": "Arbejdsvarighed (minutter):",
+      "shortBreakDuration": "Kort pausevarighed (minutter):",
+      "longBreakDuration": "Lang pausevarighed (minutter):",
+      "totalCycles": "Antal cyklusser før lang pause:",
+      "technique": "POMODORO-TEKNIK",
+      "techniqueDescription": "1. Arbejd i en fastsat tidsperiode. 2. Tag en kort pause. 3. Gentag 4 gange. 4. Tag en længere pause. 5. Gentag hele cyklussen.",
+      "startButton": "Start Pomodoro",
+      "pauseButton": "Pause",
+      "resumeButton": "Genoptag",
+      "stopButton": "Stop",
+      "workPhase": "Arbejder",
+      "shortBreakPhase": "Kort Pause",
+      "longBreakPhase": "Lang Pause",
+      "workTitle": "Tilbage til Arbejdet!",
+      "workMessage": "Pausen er forbi. Tid til at fokusere på din skrivning igen.",
+      "shortBreakTitle": "Tid til en Kort Pause",
+      "shortBreakMessage": "Tag en kort pause og frisk dit sind op.",
+      "longBreakTitle": "Tid til en Lang Pause",
+      "longBreakMessage": "Godt klaret! Tag en længere pause for at genoplade.",
+      "pomodoroActive": "Pomodoro Aktiv"
+    },
+    "export": {
+      "title": "EKSPORTER BOG",
+      "description": "Eksporter dit bogindhold i forskellige formater til brug i andre applikationer eller til udgivelse.",
+      "formatLabel": "Vælg format:",
+      "formatDocx": "Word-dokument (.docx)",
+      "formatMarkdown": "Markdown-dokument (.md)",
+      "exportButton": "Eksporter Bog",
+      "downloadReady": "Din eksport er klar til download"
+    },
+    "import": {
+      "title": "Importer Bog fra Markdown",
+      "button": "Importer Bog",
+      "description": "Vælg en Markdown-fil for at importere som en bog. Filen vil blive analyseret, og kapitler vil blive oprettet baseret på overskrifter.",
+      "selectFile": "Vælg Fil",
+      "browseFile": "Klik for at browse efter en fil",
+      "importButton": "Importer Bog",
+      "tip": "Tip:",
+      "tipDescription": "Brug ## til kapitler og ### til underkapitler. Tilføj front-matter i toppen med titel, forfatter og beskrivelse.",
+      "errors": {
+        "invalidFileType": "Ugyldig filtype",
+        "invalidFileTypeMessage": "Vælg venligst en Markdown-fil (.md eller .markdown)",
+        "importFailed": "Import mislykkedes",
+        "importFailedMessage": "Der opstod en fejl ved import af din markdown-fil"
+      },
+      "success": {
+        "title": "Import lykkedes",
+        "message": "\"{title}\" er blevet importeret med succes"
+      }
+    },
+    "addBook": "Tilføj Bog",
+    "subchapter": "Underkapitel",
+    "addSubchapter": "Tilføj Underkapitel",
+    "saveStatus": {
+      "saving": "Gemmer...",
+      "saved": "Gemt",
+      "unsaved": "Ugemte ændringer",
+      "error": "Fejl ved gemning",
+      "save": "Gem",
+      "saveNow": "Gem nu",
+      "justNow": "Lige nu",
+      "minutesAgo": "{count} minut(ter) siden",
+      "hoursAgo": "{count} time(r) siden",
+      "unsavedTooltip": "Du har ugemte ændringer",
+      "errorTooltip": "Klik for at prøve at gemme igen"
+    }
+  }
+}

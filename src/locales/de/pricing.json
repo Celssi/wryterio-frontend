@@ -1,0 +1,72 @@
+{
+  "pricing": {
+    "dialog": {
+      "titleBooks": "Auf Premium upgraden",
+      "titleChapters": "Auf Premium upgraden",
+      "titleProfile": "Auf Premium upgraden",
+      "messageBooks": "Sie haben die maximale Anzahl an Büchern erreicht, die im kostenlosen Plan erlaubt sind.",
+      "messageChapters": "Sie haben die maximale Anzahl an Kapiteln erreicht, die im kostenlosen Plan erlaubt sind.",
+      "messageProfile": "Upgraden Sie auf unseren Premium-Plan, um unbegrenzte Bücher und Kapitel zu genießen.",
+      "maybeLater": "Vielleicht später",
+      "upgradeNow": "Jetzt upgraden",
+      "loading": "Wird geladen...",
+      "close": "Schließen"
+    },
+    "plans": {
+      "free": {
+        "title": "Kostenloser Plan",
+        "oneBook": "1 Buch",
+        "threeChapters": "3 Kapitel pro Buch"
+      },
+      "premium": {
+        "title": "Premium-Plan",
+        "unlimitedBooks": "Unbegrenzte Bücher",
+        "unlimitedChapters": "Unbegrenzte Kapitel"
+      },
+      "perMonth": "/Monat",
+      "recommended": "EMPFOHLEN"
+    },
+    "errors": {
+      "checkoutFailed": "Checkout-Sitzung konnte nicht erstellt werden",
+      "portalFailed": "Abo-Verwaltung konnte nicht geöffnet werden"
+    },
+    "loginRequired": "Bitte melden Sie sich an, um zu abonnieren",
+    "taxDisclaimer": "Der angezeigte Preis beinhaltet keine Steuern, die möglicherweise beim Checkout hinzugefügt werden.",
+    "page": {
+      "title": "Wählen Sie Ihren Plan",
+      "subtitle": "Entfesseln Sie das volle Potenzial von Wryterio mit unserem Premium-Abonnement",
+      "currentPlan": "Aktueller Plan",
+      "signUpFree": "Kostenlos registrieren",
+      "subscribeNow": "Jetzt abonnieren",
+      "manageSubscription": "Abo verwalten",
+      "viewDetails": "Details anzeigen",
+      "plans": {
+        "free": {
+          "basicTools": "Grundlegende Schreibwerkzeuge"
+        },
+        "premium": {
+          "prioritySupport": "Prioritäts-Support"
+        }
+      },
+      "faq": {
+        "title": "Häufig gestellte Fragen",
+        "cancel": {
+          "question": "Kann ich mein Abonnement jederzeit kündigen?",
+          "answer": "Ja, Sie können Ihr Abonnement jederzeit kündigen. Sie haben weiterhin Zugriff auf Premium-Funktionen bis zum Ende Ihres Abrechnungszeitraums."
+        },
+        "content": {
+          "question": "Was passiert mit meinen Inhalten, wenn ich kündige?",
+          "answer": "Ihre Inhalte bleiben auch nach der Kündigung erhalten. Sie können jedoch keine neuen Bücher oder Kapitel über die Limits des kostenlosen Plans hinaus hinzufügen, bis Sie erneut abonnieren."
+        },
+        "trial": {
+          "question": "Gibt es eine kostenlose Testversion?",
+          "answer": "Wir bieten derzeit keine kostenlose Testversion an, aber unser kostenloser Plan ermöglicht es Ihnen, die Kernfunktionen zu erleben, bevor Sie sich für ein Upgrade entscheiden."
+        },
+        "security": {
+          "question": "Wie sicher sind meine Zahlungsinformationen?",
+          "answer": "Alle Zahlungen werden sicher über Stripe abgewickelt, einen PCI-konformen Zahlungsabwickler. Wir speichern Ihre Kreditkarteninformationen niemals auf unseren Servern."
+        }
+      }
+    }
+  }
+}

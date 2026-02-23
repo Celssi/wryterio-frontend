@@ -1,0 +1,53 @@
+{
+  "changelog": {
+    "title": "Note di Rilascio",
+    "lastUpdated": "Ultimo aggiornamento",
+    "version": "Versione",
+    "date": "Data",
+    "added": "Aggiunto",
+    "changed": "Modificato",
+    "fixed": "Corretto",
+    "removed": "Rimosso",
+    "improved": "Migliorato",
+    "stayTuned": "Resta sintonizzato per ulteriori aggiornamenti e nuove funzionalità in arrivo!",
+    "v040": {
+      "added": {
+        "notes": "Funzionalità Note per catturare idee, ricerche e promemoria relativi alla tua scrittura",
+        "storyElements": "Sistema di Elementi della Storia per tenere traccia di personaggi, luoghi e altri componenti narrativi"
+      },
+      "improved": {
+        "metadata": "Gestione migliorata dei metadati del libro con una migliore organizzazione e più opzioni"
+      }
+    },
+    "v030": {
+      "added": {
+        "bookMetadataTab": "Nuova scheda non chiudibile dei Metadati del Libro per un accesso più facile ai dettagli del libro",
+        "pomodoroTimer": "Funzionalità timer Pomodoro per sessioni di scrittura produttive con durate di lavoro e pausa personalizzabili"
+      },
+      "improved": {
+        "bookManagement": "Gestione migliorata dei libri con scheda dedicata ai dettagli del libro"
+      }
+    },
+    "v020": {
+      "added": {
+        "subchapters": "Funzionalità sottocapitoli per una migliore organizzazione dei contenuti",
+        "richText": "Editor di testo ricco con opzioni di formattazione",
+        "dragDrop": "Organizzazione drag and drop per capitoli e sottocapitoli"
+      },
+      "changed": {
+        "ui": "Interfaccia utente migliorata per l'esperienza dell'editor",
+        "performance": "Prestazioni migliorate per documenti più grandi"
+      }
+    },
+    "v010": {
+      "added": {
+        "initialRelease": "Rilascio iniziale di Wryterio",
+        "bookChapter": "Gestione di libri e capitoli",
+        "darkMode": "Modalità chiara e scura",
+        "textEditor": "Editor di testo base",
+        "authentication": "Account utente e autenticazione",
+        "languages": "Supporto multilingua"
+      }
+    }
+  }
+}

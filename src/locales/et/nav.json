@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "home": "Avaleht",
+    "editor": "Redaktor",
+    "about": "Meist",
+    "profile": "Profiil",
+    "pricing": "Hinnad",
+    "blog": "Blogi",
+    "privacyPolicy": "Privaatsuspoliitika",
+    "cookiePolicy": "Küpsiste poliitika",
+    "cookieSettings": "Küpsiste seaded",
+    "login": "Logi sisse",
+    "register": "Registreeru",
+    "logout": "Logi välja",
+    "changelog": "Muudatuste logi",
+    "main": "Pealeht",
+    "account": "Konto",
+    "legal": "Juriidiline teave",
+    "guide": "Kasutusjuhend",
+    "toggleMenu": "Lülita menüü",
+    "otherProjects": "Teised projektid"
+  }
+}

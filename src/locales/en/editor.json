@@ -1,0 +1,325 @@
+{
+  "editor": {
+    "newBook": "New Book",
+    "newChapter": "New Chapter",
+    "books": "Books",
+    "myBooks": "My Books",
+    "yourBooks": "Your Books",
+    "chapters": "Chapters",
+    "noBooks": "No books yet. Create your first book to start writing.",
+    "noChapters": "No chapters yet. Create your first chapter to start writing.",
+    "noBookSelected": "No book selected",
+    "addChapter": "Add Chapter",
+    "bookDetails": "Book Details",
+    "bookMetadata": "Book Metadata",
+    "bookWordCount": "Current Word Count",
+    "complete": "complete",
+    "words": "words",
+    "by": "by",
+    "welcome": {
+      "title": "Welcome to Wryterio",
+      "description": "Create a new book to get started with your writing journey."
+    },
+    "noChapter": {
+      "title": "No chapter selected.",
+      "description": "Create a new chapter to get started with your writing."
+    },
+    "placeholders": {
+      "bookTitle": "Book Title",
+      "bookAuthor": "Author",
+      "bookDescription": "Description",
+      "chapterTitle": "Chapter Title",
+      "chapterDescription": "Description",
+      "chapterContent": "Start writing your story...",
+      "targetWordCount": "Target Word Count"
+    },
+    "tabs": {
+      "basicInfo": "Basic Info",
+      "notes": "Notes",
+      "storyElements": "Story Elements",
+      "plotTimeline": "Plot Timeline"
+    },
+    "notes": {
+      "addNew": "Add a new note",
+      "placeholder": "Enter your note here...",
+      "addButton": "Add Note",
+      "empty": "No notes yet. Add your first note above.",
+      "editNote": "Edit Note",
+      "deleteNote": "Delete Note",
+      "deleteConfirmation": "Are you sure you want to delete this note? This action cannot be undone."
+    },
+    "storyElements": {
+      "addNew": "Add a new story element",
+      "type": "Type",
+      "name": "Name",
+      "description": "Description",
+      "namePlaceholder": "Enter element name...",
+      "descriptionPlaceholder": "Enter element description...",
+      "addCharacter": "Add Character",
+      "addPlace": "Add Place",
+      "addItem": "Add Item",
+      "empty": "No story elements yet. Add your first element above.",
+      "filterBy": "Filter by",
+      "all": "All Elements",
+      "character": "Character",
+      "place": "Place",
+      "item": "Item",
+      "editElement": "Edit Story Element",
+      "deleteElement": "Delete Story Element",
+      "deleteConfirmation": "Are you sure you want to delete this story element? This action cannot be undone.",
+      "badge": {
+        "character": "Character",
+        "place": "Place",
+        "item": "Item"
+      }
+    },
+    "plotTimeline": {
+      "description": "Create a plot timeline using the Save the Cat structure to organize your story's key moments.",
+      "generateTemplate": "Generate Save the Cat Template",
+      "noTargetWordCount": "Set a target word count in the Basic Info tab to see word count suggestions.",
+      "notes": "Your Notes",
+      "notesPlaceholder": "Add your notes about this plot point...",
+      "deletePoint": "Delete Plot Point",
+      "deleteConfirmation": "Are you sure you want to delete this plot point?",
+      "editPoint": "Edit Plot Point",
+      "pointName": "Point Name",
+      "pointNamePlaceholder": "Enter the plot point name...",
+      "pointDescription": "Description",
+      "pointDescriptionPlaceholder": "Enter the plot point description...",
+      "addNewPoint": "Add New Plot Point",
+      "percentageStart": "Start %",
+      "percentageEnd": "End %",
+      "act": "Act",
+      "addPoint": "Add Plot Point",
+      "clearAll": "Clear All",
+      "clearAllConfirmation": "Are you sure you want to clear the entire plot timeline? This will delete all plot points.",
+      "points": {
+        "openingImage": {
+          "name": "Opening Image",
+          "description": "The first impression of the hero and their world"
+        },
+        "themeStated": {
+          "name": "Theme Stated",
+          "description": "A character hints at the story's central theme"
+        },
+        "setup": {
+          "name": "Setup",
+          "description": "Explores the hero's flawed status quo"
+        },
+        "catalyst": {
+          "name": "Catalyst",
+          "description": "An inciting incident occurs, changing the hero's life"
+        },
+        "debate": {
+          "name": "Debate",
+          "description": "The hero reacts to the catalyst and questions their next move"
+        },
+        "breakIntoTwo": {
+          "name": "Break into Two",
+          "description": "The hero decides to act and enters a new world or way of thinking"
+        },
+        "bStory": {
+          "name": "B Story",
+          "description": "A secondary storyline is introduced, often a relationship that helps the hero"
+        },
+        "funAndGames": {
+          "name": "Fun and Games",
+          "description": "The hero explores their new world, facing challenges and triumphs"
+        },
+        "midpoint": {
+          "name": "Midpoint",
+          "description": "A significant event occurs, raising the stakes or presenting a false victory"
+        },
+        "badGuysCloseIn": {
+          "name": "Bad Guys Close In",
+          "description": "Things start to go downhill for the hero"
+        },
+        "allIsLost": {
+          "name": "All Is Lost",
+          "description": "The hero experiences a major defeat, hitting rock bottom"
+        },
+        "darkNightOfTheSoul": {
+          "name": "Dark Night of the Soul",
+          "description": "The hero faces their despair and reflects on what went wrong"
+        },
+        "breakIntoThree": {
+          "name": "Break into Three",
+          "description": "The hero realizes a crucial truth, leading them to a new plan"
+        },
+        "finale": {
+          "name": "The Finale",
+          "description": "The hero confronts the final challenge"
+        },
+        "finalImage": {
+          "name": "Final Image",
+          "description": "A mirror image of the opening image, showing how much the hero has changed"
+        }
+      }
+    },
+    "tooltips": {
+      "newChapter": "New Chapter",
+      "addChapter": "Add Chapter",
+      "fullscreen": "Enter fullscreen mode",
+      "exitFullscreen": "Exit fullscreen mode",
+      "settings": "Chapter settings"
+    },
+    "wordCount": {
+      "goodProgress": "Good progress! Your word count is within 10% of the target.",
+      "underTarget": "Getting closer! You're between 10-20% under your target word count.",
+      "overTarget": "You've exceeded your target by 10-20%. Great work!",
+      "farUnderTarget": "You're more than 20% below your target word count.",
+      "farOverTarget": "You've exceeded your target by more than 20%. Excellent!",
+      "includesSubchapters": "Includes subchapters"
+    },
+    "actions": {
+      "createBook": "Create Book",
+      "createChapter": "Create Chapter",
+      "addChapter": "Add Chapter",
+      "delete": "Delete",
+      "save": "Save",
+      "edit": "Edit"
+    },
+    "confirmDelete": {
+      "book": "Are you sure you want to delete this book? This action cannot be undone.",
+      "chapter": "Are you sure you want to delete this chapter? This action cannot be undone."
+    },
+    "dialogs": {
+      "deleteBook": {
+        "title": "Delete Book",
+        "message": "Are you sure you want to delete \"{title}\"? This action cannot be undone.",
+        "additionalMessage": "All chapters within this book will be permanently deleted.",
+        "confirmButton": "Delete"
+      },
+      "deleteChapter": {
+        "title": "Delete Chapter",
+        "message": "Are you sure you want to delete {title}? This action cannot be undone.",
+        "confirmButton": "Delete Chapter"
+      },
+      "deleteSubchapter": {
+        "title": "Delete Subchapter",
+        "message": "Are you sure you want to delete {title}? This action cannot be undone.",
+        "confirmButton": "Delete Subchapter"
+      },
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "noUndo": "This action cannot be undone."
+    },
+    "toasts": {
+      "bookCreated": {
+        "title": "Success!",
+        "message": "Book created successfully"
+      },
+      "chapterCreated": {
+        "title": "Success!",
+        "message": "Chapter created successfully"
+      },
+      "chapterDeleted": {
+        "title": "Success!",
+        "message": "Chapter deleted successfully"
+      },
+      "bookDeleted": {
+        "title": "Success!",
+        "message": "Book deleted successfully"
+      },
+      "subchapterCreated": {
+        "title": "Success!",
+        "message": "Subchapter created successfully"
+      },
+      "subchapterDeleted": {
+        "title": "Success!",
+        "message": "Subchapter deleted successfully"
+      }
+    },
+    "dangerMode": {
+      "title": "DANGER MODE",
+      "description": "In danger mode, you must write continuously until you reach your goal. If you stop typing for 10 seconds, the editor will pulse red to remind you.",
+      "setGoal": "Set your goal:",
+      "timeBased": "Time based",
+      "wordCountBased": "Word count based",
+      "minutesToWrite": "Minutes to write:",
+      "wordsToWrite": "Words to write:",
+      "extremeMode": "EXTREME MODE",
+      "warning": "WARNING",
+      "extremeModeWarning": "In extreme mode, if you stop typing for 20 seconds, the entire chapter will be DELETED. This action cannot be undone.",
+      "startButton": "Start danger mode",
+      "goalReachedTitle": "Goal Reached!",
+      "goalReachedMessage": "You have successfully completed your danger mode writing goal of {goal} {type}!",
+      "deletedTitle": "Chapter Deletion!",
+      "deletedMessage": "You were inactive for too long in extreme danger mode. Your chapter has been deleted.",
+      "countdownMessage": "Chapter deletion in: {seconds}s",
+      "minutes": "minutes",
+      "words": "words",
+      "dangerModeActive": "Danger Mode Active"
+    },
+    "pomodoro": {
+      "title": "POMODORO TIMER",
+      "description": "The Pomodoro Technique is a time management method that uses a timer to break work into intervals, traditionally 25 minutes in length, separated by short breaks.",
+      "workDuration": "Work duration (minutes):",
+      "shortBreakDuration": "Short break duration (minutes):",
+      "longBreakDuration": "Long break duration (minutes):",
+      "totalCycles": "Number of cycles before long break:",
+      "technique": "POMODORO TECHNIQUE",
+      "techniqueDescription": "1. Work for a set time period. 2. Take a short break. 3. Repeat 4 times. 4. Take a longer break. 5. Repeat the entire cycle.",
+      "startButton": "Start Pomodoro",
+      "pauseButton": "Pause",
+      "resumeButton": "Resume",
+      "stopButton": "Stop",
+      "workPhase": "Working",
+      "shortBreakPhase": "Short Break",
+      "longBreakPhase": "Long Break",
+      "workTitle": "Back to Work!",
+      "workMessage": "Break is over. Time to focus on your writing again.",
+      "shortBreakTitle": "Time for a Short Break",
+      "shortBreakMessage": "Take a short break and refresh your mind.",
+      "longBreakTitle": "Time for a Long Break",
+      "longBreakMessage": "Well done! Take a longer break to recharge.",
+      "pomodoroActive": "Pomodoro Active"
+    },
+    "export": {
+      "title": "EXPORT BOOK",
+      "description": "Export your book content in different formats to use in other applications or for publishing.",
+      "formatLabel": "Select format:",
+      "formatDocx": "Word Document (.docx)",
+      "formatMarkdown": "Markdown Document (.md)",
+      "exportButton": "Export Book",
+      "downloadReady": "Your export is ready for download"
+    },
+    "import": {
+      "title": "Import Book from Markdown",
+      "button": "Import Book",
+      "description": "Select a Markdown file to import as a book. The file will be parsed and chapters will be created based on headings.",
+      "selectFile": "Select File",
+      "browseFile": "Click to browse for a file",
+      "importButton": "Import Book",
+      "tip": "Tip:",
+      "tipDescription": "Use ## for chapters and ### for subchapters. Add front-matter at the top with title, author, and description.",
+      "errors": {
+        "invalidFileType": "Invalid file type",
+        "invalidFileTypeMessage": "Please select a Markdown file (.md or .markdown)",
+        "importFailed": "Import failed",
+        "importFailedMessage": "There was an error importing your markdown file"
+      },
+      "success": {
+        "title": "Import successful",
+        "message": "\"{title}\" has been imported successfully"
+      }
+    },
+    "addBook": "Add Book",
+    "subchapter": "Subchapter",
+    "addSubchapter": "Add Subchapter",
+    "saveStatus": {
+      "saving": "Saving...",
+      "saved": "Saved",
+      "unsaved": "Unsaved changes",
+      "error": "Error saving",
+      "save": "Save",
+      "saveNow": "Save now",
+      "justNow": "Just now",
+      "minutesAgo": "{count} minute(s) ago",
+      "hoursAgo": "{count} hour(s) ago",
+      "unsavedTooltip": "You have unsaved changes",
+      "errorTooltip": "Click to retry saving"
+    }
+  }
+}
