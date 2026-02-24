@@ -32,7 +32,7 @@ export async function createAndStoreApiToken(userId: string): Promise<string> {
 
   if (!existingSnapshot.empty) {
     const batch = adminDb.batch();
-    existingSnapshot.docs.forEach((doc) => batch.delete(doc.ref));
+    existingSnapshot.docs.forEach(doc => batch.delete(doc.ref));
     await batch.commit();
   }
 

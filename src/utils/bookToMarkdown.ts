@@ -6,7 +6,7 @@ const turndown = new TurndownService({ headingStyle: 'atx' });
 /**
  * Convert a chapter (and its subchapters) to markdown
  */
-function chapterToMarkdown(chapter: Chapter, level: number = 2): string {
+export function chapterToMarkdown(chapter: Chapter, level: number = 2): string {
   const headingPrefix = '#'.repeat(level);
   let md = `${headingPrefix} ${chapter.title}\n\n`;
 
@@ -41,4 +41,15 @@ export function bookToMarkdown(book: Book): string {
   });
 
   return md.trim();
+}
+
+/**
+ * Get markdown for a single chapter by 1-based index (top-level chapters only)
+ */
+export function chapterToMarkdownByIndex(book: Book, chapterIndex: number): string | null {
+  if (!book.chapters || chapterIndex < 1 || chapterIndex > book.chapters.length) {
+    return null;
+  }
+  const chapter = book.chapters[chapterIndex - 1];
+  return chapterToMarkdown(chapter);
 }
