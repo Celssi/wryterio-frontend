@@ -19,8 +19,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const body = await request.json();
     const title = typeof body?.title === 'string' ? body.title.trim() : '';
     const contentMd = typeof body?.content === 'string' ? body.content : '';
-    const description =
-      typeof body?.description === 'string' ? body.description.trim() : undefined;
+    const description = typeof body?.description === 'string' ? body.description.trim() : undefined;
     const targetWordCount =
       typeof body?.targetWordCount === 'string' ? body.targetWordCount.trim() : undefined;
 

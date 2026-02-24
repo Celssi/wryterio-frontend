@@ -273,88 +273,88 @@ export const BookMetadataStoryElementsTab = observer(() => {
       ) : (
         <VStack gap={4} w="full" maxW="800px" alignItems="flex-start">
           {filteredElements.map(element => (
-              <Box
-                key={element.id}
-                p={4}
-                border="1px"
-                borderColor={colors.borderColor}
-                borderRadius="md"
-                bg={colors.textareaHoverBg}
-                boxShadow={elementStyles.boxShadowSm}
-                _hover={{
-                  borderColor: colors.accentColor,
-                  boxShadow: elementStyles.boxShadowMd,
-                }}
-                transition="all 0.2s"
-                w="full"
-              >
-                <Flex justify="space-between" align="start" gap={4}>
-                  <Box flex="1">
-                    <Badge
-                      colorScheme={
-                        element.type === 'character'
-                          ? colors.alertInfoIconColor
-                          : element.type === 'place'
-                            ? colors.alertSuccessIconColor
-                            : colors.alertWarningIconColor
-                      }
-                      borderRadius="md"
-                      px={2}
-                      py={1}
-                      fontWeight="medium"
-                      textTransform="capitalize"
-                      border="1px solid"
-                      borderColor={
-                        element.type === 'character'
-                          ? colors.alertInfoBorderColor
-                          : element.type === 'place'
-                            ? colors.alertSuccessBorderColor
-                            : colors.alertWarningBorderColor
-                      }
-                    >
-                      {t(`editor.storyElements.badge.${element.type}`) || element.type}
-                    </Badge>
-                    <VStack gap={2} mt={4} alignItems="flex-start" w="full">
-                      <Text fontWeight="bolder" color={colors.headingColor}>
-                        {element.name}
-                      </Text>
-                      <MarkdownRenderer content={element.description} compact />
-                    </VStack>
-                  </Box>
-                  <Flex gap={2}>
-                    <IconButton
-                      size="sm"
-                      bg={colors.dialogPrimaryBg}
-                      color="white"
-                      _hover={{ bg: colors.dialogPrimaryHoverBg }}
-                      _active={{ bg: colors.dialogPrimaryActiveBg }}
-                      boxShadow={colors.dialogPrimaryBoxShadow}
-                      onClick={() => setSelectedElement(element)}
-                      p={2}
-                      minW="32px"
-                      h="32px"
-                    >
-                      <Edit2 size={16} />
-                    </IconButton>
-                    <IconButton
-                      size="sm"
-                      bg={colors.dialogDangerBg}
-                      color="white"
-                      _hover={{ bg: colors.dialogDangerHoverBg }}
-                      _active={{ bg: colors.dialogDangerActiveBg }}
-                      boxShadow={colors.dialogDangerBoxShadow}
-                      onClick={() => setElementToDelete(element)}
-                      p={2}
-                      minW="32px"
-                      h="32px"
-                    >
-                      <Trash2 size={16} />
-                    </IconButton>
-                  </Flex>
+            <Box
+              key={element.id}
+              p={4}
+              border="1px"
+              borderColor={colors.borderColor}
+              borderRadius="md"
+              bg={colors.textareaHoverBg}
+              boxShadow={elementStyles.boxShadowSm}
+              _hover={{
+                borderColor: colors.accentColor,
+                boxShadow: elementStyles.boxShadowMd,
+              }}
+              transition="all 0.2s"
+              w="full"
+            >
+              <Flex justify="space-between" align="start" gap={4}>
+                <Box flex="1">
+                  <Badge
+                    colorScheme={
+                      element.type === 'character'
+                        ? colors.alertInfoIconColor
+                        : element.type === 'place'
+                          ? colors.alertSuccessIconColor
+                          : colors.alertWarningIconColor
+                    }
+                    borderRadius="md"
+                    px={2}
+                    py={1}
+                    fontWeight="medium"
+                    textTransform="capitalize"
+                    border="1px solid"
+                    borderColor={
+                      element.type === 'character'
+                        ? colors.alertInfoBorderColor
+                        : element.type === 'place'
+                          ? colors.alertSuccessBorderColor
+                          : colors.alertWarningBorderColor
+                    }
+                  >
+                    {t(`editor.storyElements.badge.${element.type}`) || element.type}
+                  </Badge>
+                  <VStack gap={2} mt={4} alignItems="flex-start" w="full">
+                    <Text fontWeight="bolder" color={colors.headingColor}>
+                      {element.name}
+                    </Text>
+                    <MarkdownRenderer content={element.description} compact />
+                  </VStack>
+                </Box>
+                <Flex gap={2}>
+                  <IconButton
+                    size="sm"
+                    bg={colors.dialogPrimaryBg}
+                    color="white"
+                    _hover={{ bg: colors.dialogPrimaryHoverBg }}
+                    _active={{ bg: colors.dialogPrimaryActiveBg }}
+                    boxShadow={colors.dialogPrimaryBoxShadow}
+                    onClick={() => setSelectedElement(element)}
+                    p={2}
+                    minW="32px"
+                    h="32px"
+                  >
+                    <Edit2 size={16} />
+                  </IconButton>
+                  <IconButton
+                    size="sm"
+                    bg={colors.dialogDangerBg}
+                    color="white"
+                    _hover={{ bg: colors.dialogDangerHoverBg }}
+                    _active={{ bg: colors.dialogDangerActiveBg }}
+                    boxShadow={colors.dialogDangerBoxShadow}
+                    onClick={() => setElementToDelete(element)}
+                    p={2}
+                    minW="32px"
+                    h="32px"
+                  >
+                    <Trash2 size={16} />
+                  </IconButton>
                 </Flex>
-              </Box>
-            ))}
-          </VStack>
+              </Flex>
+            </Box>
+          ))}
+        </VStack>
       )}
 
       {/* Edit Element Dialog */}

@@ -26,12 +26,16 @@ export async function PUT(
     const body = await request.json();
     const title = typeof body?.title === 'string' ? body.title.trim() : undefined;
     const contentMd = typeof body?.content === 'string' ? body.content : undefined;
-    const description =
-      typeof body?.description === 'string' ? body.description.trim() : undefined;
+    const description = typeof body?.description === 'string' ? body.description.trim() : undefined;
     const targetWordCount =
       typeof body?.targetWordCount === 'string' ? body.targetWordCount.trim() : undefined;
 
-    if (!title && contentMd === undefined && description === undefined && targetWordCount === undefined) {
+    if (
+      !title &&
+      contentMd === undefined &&
+      description === undefined &&
+      targetWordCount === undefined
+    ) {
       return NextResponse.json(
         { error: 'At least one of title, content, description, or targetWordCount is required' },
         {
@@ -57,7 +61,12 @@ export async function PUT(
     }
 
     const chapter = chapters[chapterIndex - 1];
-    const updates: { title?: string; content?: string; description?: string; targetWordCount?: string } = {};
+    const updates: {
+      title?: string;
+      content?: string;
+      description?: string;
+      targetWordCount?: string;
+    } = {};
     if (title !== undefined) updates.title = title;
     if (contentMd !== undefined) {
       updates.content = await markdownToHtml(contentMd);
