@@ -205,6 +205,55 @@ export const BookMetadataStoryElementsTab = observer(() => {
         </Button>
       </VStack>
 
+      {storyElements.length > 0 && (
+        <Flex my={4} gap={4} alignItems="center" w="full">
+          <Text fontWeight="medium">{t('editor.storyElements.filterBy')}:</Text>
+          <Select.Root
+            collection={filterTypes}
+            value={[filterType]}
+            onValueChange={e => setFilterType(e.value[0])}
+            size="sm"
+          >
+            <Select.HiddenSelect />
+            <Select.Control
+              w={{ base: 'full', md: '200px' }}
+              border="1px"
+              borderColor={colors.inputBorderColor}
+              boxShadow={colors.inputBoxShadow}
+              _hover={{ bg: colors.textareaHoverBg }}
+              borderRadius="md"
+              fontSize="sm"
+              fontWeight="medium"
+            >
+              <Select.Trigger>
+                <Select.ValueText p="2" color={colors.textColor}>
+                  {filterType === 'all'
+                    ? t('editor.storyElements.all')
+                    : t(`editor.storyElements.${filterType}`) || filterType}
+                </Select.ValueText>
+              </Select.Trigger>
+              <Select.IndicatorGroup p="2">
+                <Select.Indicator />
+              </Select.IndicatorGroup>
+            </Select.Control>
+            <Portal>
+              <Select.Positioner style={{ zIndex: 2000 }}>
+                <Select.Content>
+                  {filterTypes.items.map(item => (
+                    <Select.Item item={item} key={item.value} p="2">
+                      {item.value === 'all'
+                        ? t('editor.storyElements.all')
+                        : t(`editor.storyElements.${item.value}`) || item.label}
+                      <Select.ItemIndicator />
+                    </Select.Item>
+                  ))}
+                </Select.Content>
+              </Select.Positioner>
+            </Portal>
+          </Select.Root>
+        </Flex>
+      )}
+
       {filteredElements.length === 0 ? (
         <Box
           color={colors.mutedTextColor}
@@ -215,59 +264,15 @@ export const BookMetadataStoryElementsTab = observer(() => {
           borderColor={colors.borderColor}
           w="full"
         >
-          <Text>{t('editor.storyElements.empty')}</Text>
+          <Text>
+            {storyElements.length === 0
+              ? t('editor.storyElements.empty')
+              : t('editor.storyElements.noMatches')}
+          </Text>
         </Box>
       ) : (
-        <>
-          <Flex my={4} gap={4} alignItems="center" w="full">
-            <Text fontWeight="medium">{t('editor.storyElements.filterBy')}:</Text>
-            <Select.Root
-              collection={filterTypes}
-              value={[filterType]}
-              onValueChange={e => setFilterType(e.value[0])}
-              size="sm"
-            >
-              <Select.HiddenSelect />
-              <Select.Control
-                w={{ base: 'full', md: '200px' }}
-                border="1px"
-                borderColor={colors.inputBorderColor}
-                boxShadow={colors.inputBoxShadow}
-                _hover={{ bg: colors.textareaHoverBg }}
-                borderRadius="md"
-                fontSize="sm"
-                fontWeight="medium"
-              >
-                <Select.Trigger>
-                  <Select.ValueText p="2" color={colors.textColor}>
-                    {filterType === 'all'
-                      ? t('editor.storyElements.all')
-                      : t(`editor.storyElements.${filterType}`) || filterType}
-                  </Select.ValueText>
-                </Select.Trigger>
-                <Select.IndicatorGroup p="2">
-                  <Select.Indicator />
-                </Select.IndicatorGroup>
-              </Select.Control>
-              <Portal>
-                <Select.Positioner style={{ zIndex: 2000 }}>
-                  <Select.Content>
-                    {filterTypes.items.map(item => (
-                      <Select.Item item={item} key={item.value} p="2">
-                        {item.value === 'all'
-                          ? t('editor.storyElements.all')
-                          : t(`editor.storyElements.${item.value}`) || item.label}
-                        <Select.ItemIndicator />
-                      </Select.Item>
-                    ))}
-                  </Select.Content>
-                </Select.Positioner>
-              </Portal>
-            </Select.Root>
-          </Flex>
-
-          <VStack gap={4} w="full" maxW="800px" alignItems="flex-start">
-            {filteredElements.map(element => (
+        <VStack gap={4} w="full" maxW="800px" alignItems="flex-start">
+          {filteredElements.map(element => (
               <Box
                 key={element.id}
                 p={4}
@@ -350,7 +355,6 @@ export const BookMetadataStoryElementsTab = observer(() => {
               </Box>
             ))}
           </VStack>
-        </>
       )}
 
       {/* Edit Element Dialog */}

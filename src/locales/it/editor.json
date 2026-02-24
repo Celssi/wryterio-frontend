@@ -59,6 +59,7 @@
       "addPlace": "Aggiungi Luogo",
       "addItem": "Aggiungi Oggetto",
       "empty": "Ancora nessun elemento della storia. Aggiungi il tuo primo elemento qui sopra.",
+      "noMatches": "Nessun elemento corrisponde a questo filtro. Prova a selezionare un filtro diverso.",
       "filterBy": "Filtra per",
       "all": "Tutti gli Elementi",
       "character": "Personaggio",

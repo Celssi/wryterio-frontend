@@ -60,6 +60,7 @@
       "addPlace": "Add Place",
       "addItem": "Add Item",
       "empty": "No story elements yet. Add your first element above.",
+      "noMatches": "No elements match this filter. Try selecting a different filter.",
       "filterBy": "Filter by",
       "all": "All Elements",
       "character": "Character",

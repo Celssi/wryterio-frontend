@@ -59,6 +59,7 @@
       "addPlace": "Lägg till plats",
       "addItem": "Lägg till föremål",
       "empty": "Inga berättelseelement än. Lägg till ditt första element ovan.",
+      "noMatches": "Inga element matchar denna filter. Prova att välja ett annat filter.",
       "filterBy": "Filtrera efter",
       "all": "Alla element",
       "character": "Karaktär",

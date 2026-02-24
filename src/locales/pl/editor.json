@@ -59,6 +59,7 @@
       "addPlace": "Dodaj miejsce",
       "addItem": "Dodaj przedmiot",
       "empty": "Brak elementów historii. Dodaj swój pierwszy element powyżej.",
+      "noMatches": "Żaden element nie pasuje do tego filtra. Wybierz inny filtr.",
       "filterBy": "Filtruj według",
       "all": "Wszystkie elementy",
       "character": "Postać",

@@ -59,6 +59,7 @@
       "addPlace": "Lisa koht",
       "addItem": "Lisa ese",
       "empty": "Loo elemente pole veel. Lisa oma esimene element ülal.",
+      "noMatches": "Ühtegi elementi ei vasta sellele filtrile. Vali teine filter.",
       "filterBy": "Filtreeri",
       "all": "Kõik elemendid",
       "character": "Tegelane",

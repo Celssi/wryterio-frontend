@@ -59,6 +59,7 @@
       "addPlace": "Ort hinzufügen",
       "addItem": "Gegenstand hinzufügen",
       "empty": "Noch keine Geschichtselemente. Füge dein erstes Element oben hinzu.",
+      "noMatches": "Keine Elemente entsprechen diesem Filter. Wähle einen anderen Filter.",
       "filterBy": "Filtern nach",
       "all": "Alle Elemente",
       "character": "Charakter",

@@ -59,6 +59,7 @@
       "addPlace": "Legg til sted",
       "addItem": "Legg til gjenstand",
       "empty": "Ingen historielementer ennå. Legg til ditt første element ovenfor.",
+      "noMatches": "Ingen elementer matcher dette filteret. Prøv å velge et annet filter.",
       "filterBy": "Filtrer etter",
       "all": "Alle elementer",
       "character": "Karakter",

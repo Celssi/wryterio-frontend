@@ -60,6 +60,7 @@
       "addPlace": "Lisää paikka",
       "addItem": "Lisää esine",
       "empty": "Ei vielä tarinaelementtejä. Lisää ensimmäinen elementtisi yllä.",
+      "noMatches": "Ei elementtejä tällä suodattimella. Valitse toinen suodatin.",
       "filterBy": "Suodata",
       "all": "Kaikki elementit",
       "character": "Hahmo",
