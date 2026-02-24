@@ -1,7 +1,7 @@
 import { getApiUserId } from '@/lib/apiTokenAuth';
 import { adminDb } from '@/lib/firebase-admin';
 import { Book } from '@/models/content';
-import { chapterToMarkdownByIndex } from '@/utils/bookToMarkdown';
+import { chapterToMarkdownByIndex, htmlContentToMarkdown } from '@/utils/bookToMarkdown';
 import { markdownToHtml } from '@/utils/markdownToHtml';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -26,10 +26,14 @@ export async function PUT(
     const body = await request.json();
     const title = typeof body?.title === 'string' ? body.title.trim() : undefined;
     const contentMd = typeof body?.content === 'string' ? body.content : undefined;
+    const description =
+      typeof body?.description === 'string' ? body.description.trim() : undefined;
+    const targetWordCount =
+      typeof body?.targetWordCount === 'string' ? body.targetWordCount.trim() : undefined;
 
-    if (!title && contentMd === undefined) {
+    if (!title && contentMd === undefined && description === undefined && targetWordCount === undefined) {
       return NextResponse.json(
-        { error: 'At least one of title or content is required' },
+        { error: 'At least one of title, content, description, or targetWordCount is required' },
         {
           status: 400,
         }
@@ -53,11 +57,13 @@ export async function PUT(
     }
 
     const chapter = chapters[chapterIndex - 1];
-    const updates: { title?: string; content?: string } = {};
+    const updates: { title?: string; content?: string; description?: string; targetWordCount?: string } = {};
     if (title !== undefined) updates.title = title;
     if (contentMd !== undefined) {
       updates.content = await markdownToHtml(contentMd);
     }
+    if (description !== undefined) updates.description = description;
+    if (targetWordCount !== undefined) updates.targetWordCount = targetWordCount;
 
     chapters[chapterIndex - 1] = { ...chapter, ...updates };
     await bookRef.update({ chapters });
@@ -74,7 +80,7 @@ export async function PUT(
 
 /**
  * GET /api/books/[id]/chapters/[index]
- * Export a single chapter as markdown (1-based index).
+ * Export a single chapter. Default: markdown. Use ?format=json for full metadata (title, description, targetWordCount, content).
  * Auth: Bearer token (Wryterio API token or Firebase ID token)
  */
 export async function GET(
@@ -84,6 +90,7 @@ export async function GET(
   try {
     const userId = await getApiUserId(request);
     const { id, index } = await params;
+    const format = request.nextUrl.searchParams.get('format');
 
     const chapterIndex = parseInt(index, 10);
     if (isNaN(chapterIndex) || chapterIndex < 1) {
@@ -110,6 +117,27 @@ export async function GET(
       description: data.description,
       storyElements: data.storyElements,
     };
+
+    if (chapterIndex > book.chapters.length) {
+      return NextResponse.json(
+        { error: `Chapter ${chapterIndex} not found (book has ${book.chapters.length} chapters)` },
+        { status: 404 }
+      );
+    }
+
+    const chapter = book.chapters[chapterIndex - 1];
+
+    if (format === 'json') {
+      const contentMd = chapter.content ? htmlContentToMarkdown(chapter.content) : '';
+      return NextResponse.json({
+        index: chapterIndex,
+        id: chapter.id,
+        title: chapter.title || `Chapter ${chapterIndex}`,
+        description: chapter.description ?? null,
+        targetWordCount: chapter.targetWordCount ?? null,
+        content: contentMd,
+      });
+    }
 
     const markdown = chapterToMarkdownByIndex(book, chapterIndex);
     if (!markdown) {

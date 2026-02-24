@@ -4,6 +4,14 @@ import TurndownService from 'turndown';
 const turndown = new TurndownService({ headingStyle: 'atx' });
 
 /**
+ * Convert HTML content to markdown
+ */
+export function htmlContentToMarkdown(html: string): string {
+  if (!html) return '';
+  return turndown.turndown(html).trim();
+}
+
+/**
  * Convert a chapter (and its subchapters) to markdown
  */
 export function chapterToMarkdown(chapter: Chapter, level: number = 2): string {

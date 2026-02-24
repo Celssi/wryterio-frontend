@@ -19,6 +19,10 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const body = await request.json();
     const title = typeof body?.title === 'string' ? body.title.trim() : '';
     const contentMd = typeof body?.content === 'string' ? body.content : '';
+    const description =
+      typeof body?.description === 'string' ? body.description.trim() : undefined;
+    const targetWordCount =
+      typeof body?.targetWordCount === 'string' ? body.targetWordCount.trim() : undefined;
 
     if (!title) {
       return NextResponse.json({ error: 'Title is required' }, { status: 400 });
@@ -40,6 +44,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       title,
       content: htmlContent,
       subchapters: [],
+      ...(description !== undefined && { description }),
+      ...(targetWordCount !== undefined && { targetWordCount }),
     };
     chapters.push(newChapter);
 
@@ -88,6 +94,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       index: i + 1,
       id: ch.id,
       title: ch.title || `Chapter ${i + 1}`,
+      description: ch.description ?? null,
+      targetWordCount: ch.targetWordCount ?? null,
     }));
 
     return NextResponse.json(list);
