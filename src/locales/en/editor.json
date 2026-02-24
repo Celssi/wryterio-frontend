@@ -185,6 +185,10 @@
       "book": "Are you sure you want to delete this book? This action cannot be undone.",
       "chapter": "Are you sure you want to delete this chapter? This action cannot be undone."
     },
+    "markdownField": {
+      "edit": "Edit",
+      "preview": "Preview"
+    },
     "dialogs": {
       "deleteBook": {
         "title": "Delete Book",

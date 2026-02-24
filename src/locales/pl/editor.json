@@ -184,6 +184,10 @@
       "book": "Czy na pewno chcesz usunąć tę książkę? Tej akcji nie można cofnąć.",
       "chapter": "Czy na pewno chcesz usunąć ten rozdział? Tej akcji nie można cofnąć."
     },
+    "markdownField": {
+      "edit": "Edytuj",
+      "preview": "Podgląd"
+    },
     "dialogs": {
       "deleteBook": {
         "title": "Usuń książkę",

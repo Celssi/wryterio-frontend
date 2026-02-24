@@ -184,6 +184,10 @@
       "book": "Kas oled kindel, et soovid selle raamatu kustutada? Seda toimingut ei saa tagasi võtta.",
       "chapter": "Kas oled kindel, et soovid selle peatüki kustutada? Seda toimingut ei saa tagasi võtta."
     },
+    "markdownField": {
+      "edit": "Muuda",
+      "preview": "Eelvaade"
+    },
     "dialogs": {
       "deleteBook": {
         "title": "Kustuta raamat",

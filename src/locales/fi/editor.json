@@ -185,6 +185,10 @@
       "book": "Haluatko varmasti poistaa tämän kirjan? Tätä toimintoa ei voi kumota.",
       "chapter": "Haluatko varmasti poistaa tämän luvun? Tätä toimintoa ei voi kumota."
     },
+    "markdownField": {
+      "edit": "Muokkaa",
+      "preview": "Esikatselu"
+    },
     "dialogs": {
       "deleteBook": {
         "title": "Poista kirja",

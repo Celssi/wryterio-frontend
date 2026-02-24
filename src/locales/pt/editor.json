@@ -184,6 +184,10 @@
       "book": "Tem certeza de que deseja excluir este livro? Esta ação não pode ser desfeita.",
       "chapter": "Tem certeza de que deseja excluir este capítulo? Esta ação não pode ser desfeita."
     },
+    "markdownField": {
+      "edit": "Editar",
+      "preview": "Pré-visualizar"
+    },
     "dialogs": {
       "deleteBook": {
         "title": "Excluir Livro",

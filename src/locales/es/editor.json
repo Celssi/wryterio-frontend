@@ -184,6 +184,10 @@
       "book": "¿Estás seguro de que quieres eliminar este libro? Esta acción no se puede deshacer.",
       "chapter": "¿Estás seguro de que quieres eliminar este capítulo? Esta acción no se puede deshacer."
     },
+    "markdownField": {
+      "edit": "Editar",
+      "preview": "Vista previa"
+    },
     "dialogs": {
       "deleteBook": {
         "title": "Eliminar Libro",

@@ -184,6 +184,10 @@
       "book": "Er du sikker på, at du vil slette denne bog? Denne handling kan ikke fortrydes.",
       "chapter": "Er du sikker på, at du vil slette dette kapitel? Denne handling kan ikke fortrydes."
     },
+    "markdownField": {
+      "edit": "Rediger",
+      "preview": "Forhåndsvisning"
+    },
     "dialogs": {
       "deleteBook": {
         "title": "Slet Bog",

@@ -184,6 +184,10 @@
       "book": "Bist du sicher, dass du dieses Buch löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden.",
       "chapter": "Bist du sicher, dass du dieses Kapitel löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden."
     },
+    "markdownField": {
+      "edit": "Bearbeiten",
+      "preview": "Vorschau"
+    },
     "dialogs": {
       "deleteBook": {
         "title": "Buch löschen",

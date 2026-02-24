@@ -184,6 +184,10 @@
       "book": "Êtes-vous sûr de vouloir supprimer ce livre ? Cette action ne peut pas être annulée.",
       "chapter": "Êtes-vous sûr de vouloir supprimer ce chapitre ? Cette action ne peut pas être annulée."
     },
+    "markdownField": {
+      "edit": "Modifier",
+      "preview": "Aperçu"
+    },
     "dialogs": {
       "deleteBook": {
         "title": "Supprimer le Livre",

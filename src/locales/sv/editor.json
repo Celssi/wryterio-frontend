@@ -184,6 +184,10 @@
       "book": "Är du säker på att du vill ta bort denna bok? Denna åtgärd kan inte ångras.",
       "chapter": "Är du säker på att du vill ta bort detta kapitel? Denna åtgärd kan inte ångras."
     },
+    "markdownField": {
+      "edit": "Redigera",
+      "preview": "Förhandsgranska"
+    },
     "dialogs": {
       "deleteBook": {
         "title": "Ta bort bok",

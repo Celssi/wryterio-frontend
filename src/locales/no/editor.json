@@ -184,6 +184,10 @@
       "book": "Er du sikker på at du vil slette denne boken? Denne handlingen kan ikke angres.",
       "chapter": "Er du sikker på at du vil slette dette kapittelet? Denne handlingen kan ikke angres."
     },
+    "markdownField": {
+      "edit": "Rediger",
+      "preview": "Forhåndsvis"
+    },
     "dialogs": {
       "deleteBook": {
         "title": "Slett bok",
