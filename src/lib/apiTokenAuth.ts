@@ -20,9 +20,22 @@ export function generateApiToken(): string {
 }
 
 /**
- * Store a new API token and return the raw token (to show user once)
+ * Store a new API token and return the raw token (to show user once).
+ * Replaces any existing token for this user (single token per user).
  */
 export async function createAndStoreApiToken(userId: string): Promise<string> {
+  // Delete any existing tokens for this user (single token per user)
+  const existingSnapshot = await adminDb
+    .collection('apiTokens')
+    .where('userId', '==', userId)
+    .get();
+
+  if (!existingSnapshot.empty) {
+    const batch = adminDb.batch();
+    existingSnapshot.docs.forEach((doc) => batch.delete(doc.ref));
+    await batch.commit();
+  }
+
   const token = generateApiToken();
   const tokenHash = hashToken(token);
   const docRef = adminDb.collection('apiTokens').doc(tokenHash);
