@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Textarea, useThemeValues } from '@/components/ui';
+import { Button, MarkdownTextarea, useThemeValues } from '@/components/ui';
 import { DialogActionButton, DialogHeader, DialogWrapper } from '@/components/ui/dialog';
 import { ConfirmationDialog } from '@/components/ui/feedback';
 import { MarkdownRenderer } from '@/components/ui/typography/MarkdownRenderer';
@@ -61,7 +61,7 @@ export const BookMetadataNotesTab = observer(() => {
       <Box w="full" maxW="800px" borderBottom={`1px solid ${colors.borderColor}`} pb={8}>
         <Field.Root>
           <Field.Label>{t('editor.notes.addNew')}</Field.Label>
-          <Textarea
+          <MarkdownTextarea
             value={newNoteContent}
             onChange={e => setNewNoteContent(e.target.value)}
             placeholder={t('editor.notes.placeholder')}
@@ -176,7 +176,7 @@ export const BookMetadataNotesTab = observer(() => {
           />
           <Box p={4}>
             <Field.Root mb={4}>
-              <Textarea
+              <MarkdownTextarea
                 value={editNoteContent}
                 onChange={e => setEditNoteContent(e.target.value)}
                 placeholder={t('editor.notes.placeholder')}

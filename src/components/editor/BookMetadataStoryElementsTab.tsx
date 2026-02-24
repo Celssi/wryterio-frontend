@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Input, Textarea, useThemeValues } from '@/components/ui';
+import { Button, Input, MarkdownTextarea, useThemeValues } from '@/components/ui';
 import { DialogActionButton, DialogHeader, DialogWrapper } from '@/components/ui/dialog';
 import { ConfirmationDialog } from '@/components/ui/feedback';
 import { MarkdownRenderer } from '@/components/ui/typography/MarkdownRenderer';
@@ -184,7 +184,7 @@ export const BookMetadataStoryElementsTab = observer(() => {
         </Flex>
         <Field.Root>
           <Field.Label>{t('editor.storyElements.description')}</Field.Label>
-          <Textarea
+          <MarkdownTextarea
             value={newElement.description}
             onChange={e => setNewElement({ ...newElement, description: e.target.value })}
             placeholder={t('editor.storyElements.descriptionPlaceholder')}
@@ -438,7 +438,7 @@ export const BookMetadataStoryElementsTab = observer(() => {
 
             <Field.Root mb={4}>
               <Field.Label>{t('editor.storyElements.description')}</Field.Label>
-              <Textarea
+              <MarkdownTextarea
                 value={editElement.description}
                 onChange={e => setEditElement({ ...editElement, description: e.target.value })}
                 placeholder={t('editor.storyElements.descriptionPlaceholder')}

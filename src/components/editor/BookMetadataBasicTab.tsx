@@ -1,6 +1,6 @@
 'use client';
 
-import { Input, Textarea, useThemeValues } from '@/components/ui';
+import { Input, MarkdownTextarea, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useBookOperationsStore, useBookStateStore } from '@/stores';
 import { getWordCountStatusColor } from '@/utils/statusColorUtils';
@@ -54,7 +54,7 @@ export const BookMetadataBasicTab = observer(() => {
 
       <Field.Root>
         <Field.Label>{t('editor.placeholders.bookDescription')}</Field.Label>
-        <Textarea
+        <MarkdownTextarea
           value={currentBook.description || ''}
           onChange={e => bookOperationsStore.updateBookDescription(e.target.value)}
           placeholder={t('editor.placeholders.bookDescription')}

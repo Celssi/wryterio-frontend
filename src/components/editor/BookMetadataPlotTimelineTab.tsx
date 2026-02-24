@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Input, Textarea, useThemeValues } from '@/components/ui';
+import { Button, Input, MarkdownTextarea, Textarea, useThemeValues } from '@/components/ui';
 import { DialogActionButton, DialogHeader, DialogWrapper } from '@/components/ui/dialog';
 import { ConfirmationDialog } from '@/components/ui/feedback';
 import { MarkdownRenderer } from '@/components/ui/typography/MarkdownRenderer';
@@ -358,7 +358,7 @@ export const BookMetadataPlotTimelineTab = observer(() => {
 
               <Field.Root>
                 <Field.Label>{t('editor.plotTimeline.pointDescription')}</Field.Label>
-                <Textarea
+                <MarkdownTextarea
                   value={newPointDescription}
                   onChange={e => setNewPointDescription(e.target.value)}
                   placeholder={t('editor.plotTimeline.pointDescriptionPlaceholder')}
@@ -581,23 +581,21 @@ export const BookMetadataPlotTimelineTab = observer(() => {
 
               <Field.Root w="full">
                 <Field.Label>{t('editor.plotTimeline.pointDescription')}</Field.Label>
-                <Textarea
+                <MarkdownTextarea
                   value={editDescription}
                   onChange={e => setEditDescription(e.target.value)}
                   placeholder={t('editor.plotTimeline.pointDescriptionPlaceholder')}
                   minHeight="100px"
-                  resize="vertical"
                 />
               </Field.Root>
 
               <Field.Root w="full">
                 <Field.Label>{t('editor.plotTimeline.notes')}</Field.Label>
-                <Textarea
+                <MarkdownTextarea
                   value={editNotes}
                   onChange={e => setEditNotes(e.target.value)}
                   placeholder={t('editor.plotTimeline.notesPlaceholder')}
                   minHeight="150px"
-                  resize="vertical"
                 />
               </Field.Root>
             </VStack>

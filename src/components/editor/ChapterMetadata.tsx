@@ -1,6 +1,6 @@
 'use client';
 
-import { Input, Textarea, useThemeValues } from '@/components/ui';
+import { Input, MarkdownTextarea, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { Box, BoxProps, Field, Flex, VStack } from '@chakra-ui/react';
 
@@ -57,7 +57,7 @@ export const ChapterMetadata = ({
 
         <Field.Root>
           <Field.Label>{t('editor.placeholders.chapterDescription')}</Field.Label>
-          <Textarea
+          <MarkdownTextarea
             value={description || ''}
             onChange={e => onDescriptionChangeAction(e.target.value)}
             placeholder={t('editor.placeholders.chapterDescription')}
