@@ -4,7 +4,7 @@ import { Textarea } from '@/components/ui/elements';
 import { useThemeValues } from '@/components/ui/providers';
 import { MarkdownRenderer } from '@/components/ui/typography/MarkdownRenderer';
 import { useLocalization } from '@/hooks';
-import { Box, Flex, VStack } from '@chakra-ui/react';
+import { Box, Button, Flex, VStack } from '@chakra-ui/react';
 import { Edit2, Eye } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 
@@ -42,9 +42,9 @@ export const MarkdownTextarea: React.FC<MarkdownTextareaProps> = ({
         <Box w="full">
           {hasContent && (
             <Flex justify="flex-end" mb={2}>
-              <Box
-                as="button"
-                type="button"
+              <Button
+                variant="ghost"
+                size="sm"
                 onClick={() => setIsEditing(false)}
                 display="flex"
                 alignItems="center"
@@ -52,14 +52,12 @@ export const MarkdownTextarea: React.FC<MarkdownTextareaProps> = ({
                 fontSize="sm"
                 color={colors.accentColor}
                 _hover={{ opacity: 0.8 }}
-                cursor="pointer"
                 bg="transparent"
-                border="none"
                 p={1}
               >
                 <Eye size={14} />
                 {t('editor.markdownField.preview')}
-              </Box>
+              </Button>
             </Flex>
           )}
           <Textarea
@@ -82,9 +80,9 @@ export const MarkdownTextarea: React.FC<MarkdownTextareaProps> = ({
           position="relative"
         >
           <Flex justify="flex-end" mb={2}>
-            <Box
-              as="button"
-              type="button"
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={() => setIsEditing(true)}
               display="flex"
               alignItems="center"
@@ -92,34 +90,32 @@ export const MarkdownTextarea: React.FC<MarkdownTextareaProps> = ({
               fontSize="sm"
               color={colors.accentColor}
               _hover={{ opacity: 0.8 }}
-              cursor="pointer"
               bg="transparent"
-              border="none"
               p={1}
             >
               <Edit2 size={14} />
               {t('editor.markdownField.edit')}
-            </Box>
+            </Button>
           </Flex>
           {hasContent ? (
             <MarkdownRenderer content={value} compact={compactPreview} />
           ) : (
-            <Box
-              as="button"
-              type="button"
+            <Button
+              variant="ghost"
+              size="sm"
               onClick={() => setIsEditing(true)}
               color={colors.inputPlaceholderColor}
               fontSize="sm"
               textAlign="left"
               w="full"
+              justifyContent="flex-start"
               p={2}
-              cursor="pointer"
-              bg="transparent"
-              border="none"
+              h="auto"
+              minH="auto"
               _hover={{ color: colors.accentColor }}
             >
               {placeholder || t('editor.placeholders.chapterDescription')}
-            </Box>
+            </Button>
           )}
         </Box>
       )}
