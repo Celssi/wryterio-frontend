@@ -61,6 +61,18 @@
         "invalidToken": "Le lien de réinitialisation est invalide ou a expiré",
         "serverError": "Erreur du serveur, veuillez réessayer plus tard"
       }
+    },
+    "profile": {
+      "apiToken": {
+        "title": "Token API",
+        "description": "Générez un token API pour connecter Wryterio à ChatDM ou d'autres outils. Utilisez le token dans votre configuration MCP (en-tête X-Wryterio-Token). Le token n'est affiché qu'une seule fois—copiez-le maintenant.",
+        "generateButton": "Générer un token API",
+        "generatingButton": "Génération...",
+        "tokenLabel": "Votre nouveau token (copiez maintenant—il ne sera plus affiché):",
+        "copyButton": "Copier dans le presse-papiers",
+        "copied": "Copié !",
+        "closeButton": "Fermer"
+      }
     }
   },
   "profile": {
