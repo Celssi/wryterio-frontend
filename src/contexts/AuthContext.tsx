@@ -19,7 +19,15 @@ import {
   User,
 } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
-import { createContext, ReactNode, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import {
+  createContext,
+  ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 interface AuthContextType {
   user: User | null;

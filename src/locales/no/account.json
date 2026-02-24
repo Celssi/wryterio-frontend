@@ -77,6 +77,16 @@
       "cancel": "Avbryt",
       "confirmDelete": "Slett konto",
       "accountDeleted": "Kontoen din har blitt slettet",
+      "apiToken": {
+        "title": "API-nøkkel",
+        "description": "Generer en API-nøkkel for å koble Wryterio til ChatDM eller andre verktøy. Bruk nøkkelen i MCP-konfigurasjonen din (X-Wryterio-Token header). Nøkkelen vises bare én gang—kopier den nå.",
+        "generateButton": "Generer API-nøkkel",
+        "generatingButton": "Genererer...",
+        "tokenLabel": "Din nye nøkkel (kopier nå—den vises ikke igjen):",
+        "copyButton": "Kopier til utklippstavle",
+        "copied": "Kopiert!",
+        "closeButton": "Lukk"
+      },
       "subscription": {
         "title": "Abonnement",
         "status": "Status:",

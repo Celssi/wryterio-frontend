@@ -77,6 +77,16 @@
       "cancel": "Tühista",
       "confirmDelete": "Kustuta konto",
       "accountDeleted": "Teie konto on edukalt kustutatud",
+      "apiToken": {
+        "title": "API-võti",
+        "description": "Looge API-võti Wryterio ühendamiseks ChatDMiga või teiste tööriistadega. Kasutage võtit oma MCP-konfiguratsioonis (X-Wryterio-Token päis). Võti kuvatakse ainult üks kord—kopeerige see kohe.",
+        "generateButton": "Loo API-võti",
+        "generatingButton": "Loon...",
+        "tokenLabel": "Teie uus võti (kopeerige nüüd—seda ei näidata uuesti):",
+        "copyButton": "Kopeeri lõikelauale",
+        "copied": "Kopeeritud!",
+        "closeButton": "Sulge"
+      },
       "subscription": {
         "title": "Tellimus",
         "status": "Olek:",

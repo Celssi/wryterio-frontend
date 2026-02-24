@@ -77,6 +77,16 @@
       "cancel": "Annuller",
       "confirmDelete": "Slet Konto",
       "accountDeleted": "Din konto er blevet slettet med succes",
+      "apiToken": {
+        "title": "API-nøgle",
+        "description": "Generer en API-nøgle for at forbinde Wryterio med ChatDM eller andre værktøjer. Brug nøglen i din MCP-konfiguration (X-Wryterio-Token header). Nøglen vises kun én gang—kopier den nu.",
+        "generateButton": "Generer API-nøgle",
+        "generatingButton": "Genererer...",
+        "tokenLabel": "Din nye nøgle (kopier nu—den vises ikke igen):",
+        "copyButton": "Kopier til udklipsholder",
+        "copied": "Kopieret!",
+        "closeButton": "Luk"
+      },
       "subscription": {
         "title": "Abonnement",
         "status": "Status:",

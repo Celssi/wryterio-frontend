@@ -59,11 +59,7 @@ export class LoggingService {
   /**
    * Initialize the logging service
    */
-  init(options?: {
-    userId?: string;
-    sessionId?: string;
-    enabled?: boolean;
-  }): void {
+  init(options?: { userId?: string; sessionId?: string; enabled?: boolean }): void {
     if (options?.userId) {
       this.userId = options.userId;
     }
@@ -245,7 +241,6 @@ export class LoggingService {
       timestamp: new Date().toISOString(),
     };
   }
-
 
   /**
    * Get summary of user actions and errors for the current session

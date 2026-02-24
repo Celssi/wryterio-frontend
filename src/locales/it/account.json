@@ -77,6 +77,16 @@
       "cancel": "Annulla",
       "confirmDelete": "Elimina Account",
       "accountDeleted": "Il tuo account è stato eliminato con successo",
+      "apiToken": {
+        "title": "Token API",
+        "description": "Genera un token API per collegare Wryterio a ChatDM o altri strumenti. Usa il token nella tua configurazione MCP (header X-Wryterio-Token). Il token viene mostrato una sola volta—copialo ora.",
+        "generateButton": "Genera token API",
+        "generatingButton": "Generazione...",
+        "tokenLabel": "Il tuo nuovo token (copialo ora—non verrà più mostrato):",
+        "copyButton": "Copia negli appunti",
+        "copied": "Copiato!",
+        "closeButton": "Chiudi"
+      },
       "subscription": {
         "title": "Abbonamento",
         "status": "Stato:",

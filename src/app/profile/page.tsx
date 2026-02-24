@@ -5,9 +5,9 @@ import { PageContainer, Section } from '@/components/ui/base';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/useToast';
 import { SubscriptionStatus, UserSubscription } from '@/models';
-import { subscriptionService } from '@/services';
+import { generateApiToken, subscriptionService } from '@/services';
 import { Box, Field, Flex, Heading, Text, VStack } from '@chakra-ui/react';
-import { Trash2 } from 'lucide-react';
+import { Copy, Key, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { FormEvent, useEffect, useRef, useState } from 'react';
@@ -23,6 +23,8 @@ export default function ProfilePage() {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [subscription, setSubscription] = useState<UserSubscription | null>(null);
   const [isLoadingSubscription, setIsLoadingSubscription] = useState(false);
+  const [apiToken, setApiToken] = useState<string | null>(null);
+  const [isGeneratingToken, setIsGeneratingToken] = useState(false);
   const { user, updatePassword, logout, deleteAccount, error, clearError, loading } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -427,6 +429,75 @@ export default function ProfilePage() {
                   </Button>
                 )}
               </>
+            )}
+          </VStack>
+        </Section>
+
+        <Section>
+          <VStack gap={4} align="stretch">
+            <Heading size="md" color={colors.headingColor} mb={2}>
+              {t('apiToken.title')}
+            </Heading>
+            <Text color={colors.mutedTextColor}>{t('apiToken.description')}</Text>
+            {apiToken ? (
+              <VStack gap={2} align="stretch" width="100%">
+                <Text color={colors.textColor} fontWeight="medium" fontSize="sm">
+                  {t('apiToken.tokenLabel')}
+                </Text>
+                <Flex gap={2} align="center">
+                  <Box
+                    flex={1}
+                    p={3}
+                    bg={colors.inputBg}
+                    borderRadius="md"
+                    fontFamily="mono"
+                    fontSize="sm"
+                    overflow="hidden"
+                    textOverflow="ellipsis"
+                  >
+                    {apiToken}
+                  </Box>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={async () => {
+                      await navigator.clipboard.writeText(apiToken);
+                      toast.success(t('apiToken.copied'), '');
+                    }}
+                  >
+                    <Copy size={16} />
+                  </Button>
+                </Flex>
+                <Button variant="outline" width="fit-content" onClick={() => setApiToken(null)}>
+                  {t('apiToken.closeButton')}
+                </Button>
+              </VStack>
+            ) : (
+              <Button
+                variant="outline"
+                width="fit-content"
+                onClick={async () => {
+                  setIsGeneratingToken(true);
+                  try {
+                    const token = await generateApiToken();
+                    setApiToken(token);
+                  } catch (err: any) {
+                    toast.error('Error', err?.message || 'Failed to generate token');
+                  } finally {
+                    setIsGeneratingToken(false);
+                  }
+                }}
+                disabled={isGeneratingToken}
+              >
+                <Flex align="center" gap={2}>
+                  <Key size={16} />
+                  <Text>
+                    {isGeneratingToken
+                      ? t('apiToken.generatingButton')
+                      : t('apiToken.generateButton')}
+                  </Text>
+                </Flex>
+              </Button>
             )}
           </VStack>
         </Section>

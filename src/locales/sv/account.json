@@ -77,6 +77,16 @@
       "cancel": "Avbryt",
       "confirmDelete": "Ta bort konto",
       "accountDeleted": "Ditt konto har tagits bort",
+      "apiToken": {
+        "title": "API-nyckel",
+        "description": "Skapa en API-nyckel för att ansluta Wryterio till ChatDM eller andra verktyg. Använd nyckeln i din MCP-konfiguration (X-Wryterio-Token-header). Nyckeln visas endast en gång—kopiera den nu.",
+        "generateButton": "Skapa API-nyckel",
+        "generatingButton": "Skapar...",
+        "tokenLabel": "Din nya nyckel (kopiera nu—den visas inte igen):",
+        "copyButton": "Kopiera till urklipp",
+        "copied": "Kopierat!",
+        "closeButton": "Stäng"
+      },
       "subscription": {
         "title": "Prenumeration",
         "status": "Status:",
