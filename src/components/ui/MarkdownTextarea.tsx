@@ -69,16 +69,7 @@ export const MarkdownTextarea: React.FC<MarkdownTextareaProps> = ({
           />
         </Box>
       ) : (
-        <Box
-          p={3}
-          borderRadius="md"
-          bg={colors.contentBgColor}
-          border="1px solid"
-          borderColor={colors.borderColor}
-          fontSize="sm"
-          minHeight={minHeight}
-          position="relative"
-        >
+        <Box w="full">
           <Flex justify="flex-end" mb={2}>
             <Button
               variant="ghost"
@@ -97,7 +88,16 @@ export const MarkdownTextarea: React.FC<MarkdownTextareaProps> = ({
               {t('editor.markdownField.edit')}
             </Button>
           </Flex>
-          {hasContent ? (
+          <Box
+            p={3}
+            borderRadius="md"
+            bg={colors.contentBgColor}
+            border="1px solid"
+            borderColor={colors.borderColor}
+            fontSize="sm"
+            minHeight={minHeight}
+          >
+            {hasContent ? (
             <MarkdownRenderer content={value} compact={compactPreview} />
           ) : (
             <Button
@@ -117,6 +117,7 @@ export const MarkdownTextarea: React.FC<MarkdownTextareaProps> = ({
               {placeholder || t('editor.placeholders.chapterDescription')}
             </Button>
           )}
+          </Box>
         </Box>
       )}
     </VStack>
