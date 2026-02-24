@@ -68,7 +68,7 @@ export async function PUT(
       targetWordCount?: string;
     } = {};
     if (title !== undefined) updates.title = title;
-    if (contentMd !== undefined) {
+    if (contentMd !== undefined && contentMd.trim().length > 0) {
       updates.content = await markdownToHtml(contentMd);
     }
     if (description !== undefined) updates.description = description;
