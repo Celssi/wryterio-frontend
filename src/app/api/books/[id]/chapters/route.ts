@@ -1,7 +1,64 @@
 import { getApiUserId } from '@/lib/apiTokenAuth';
 import { adminDb } from '@/lib/firebase-admin';
 import { Chapter } from '@/models/content';
+import { markdownToHtml } from '@/utils/markdownToHtml';
 import { NextRequest, NextResponse } from 'next/server';
+import { v4 as uuidv4 } from 'uuid';
+
+/**
+ * POST /api/books/[id]/chapters
+ * Add a new chapter.
+ * Body: { title, content? } (content as markdown)
+ * Auth: Bearer token (Wryterio API token or Firebase ID token)
+ */
+export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  try {
+    const userId = await getApiUserId(request);
+    const { id } = await params;
+
+    const body = await request.json();
+    const title = typeof body?.title === 'string' ? body.title.trim() : '';
+    const contentMd = typeof body?.content === 'string' ? body.content : '';
+
+    if (!title) {
+      return NextResponse.json({ error: 'Title is required' }, { status: 400 });
+    }
+
+    const bookRef = adminDb.collection('users').doc(userId).collection('books').doc(id);
+    const bookDoc = await bookRef.get();
+
+    if (!bookDoc.exists) {
+      return NextResponse.json({ error: 'Book not found' }, { status: 404 });
+    }
+
+    const data = bookDoc.data();
+    const chapters: Chapter[] = Array.isArray(data?.chapters) ? [...data.chapters] : [];
+
+    const htmlContent = contentMd ? await markdownToHtml(contentMd) : '';
+    const newChapter: Chapter = {
+      id: uuidv4(),
+      title,
+      content: htmlContent,
+      subchapters: [],
+    };
+    chapters.push(newChapter);
+
+    await bookRef.update({ chapters });
+
+    return NextResponse.json({
+      ok: true,
+      index: chapters.length,
+      id: newChapter.id,
+      title: newChapter.title,
+    });
+  } catch (error: any) {
+    if (error.message === 'Unauthorized') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    console.error('Error adding chapter:', error);
+    return NextResponse.json({ error: 'Failed to add chapter' }, { status: 500 });
+  }
+}
 
 /**
  * GET /api/books/[id]/chapters

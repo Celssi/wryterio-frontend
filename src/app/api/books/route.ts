@@ -1,6 +1,41 @@
 import { getApiUserId } from '@/lib/apiTokenAuth';
 import { adminDb } from '@/lib/firebase-admin';
 import { NextRequest, NextResponse } from 'next/server';
+import { v4 as uuidv4 } from 'uuid';
+
+/**
+ * POST /api/books
+ * Create a new book.
+ * Body: { title }
+ * Auth: Bearer token (Wryterio API token or Firebase ID token)
+ */
+export async function POST(request: NextRequest) {
+  try {
+    const userId = await getApiUserId(request);
+    const body = await request.json();
+    const title = typeof body?.title === 'string' ? body.title.trim() : '';
+
+    if (!title) {
+      return NextResponse.json({ error: 'Title is required' }, { status: 400 });
+    }
+
+    const id = uuidv4();
+    const bookRef = adminDb.collection('users').doc(userId).collection('books').doc(id);
+    await bookRef.set({
+      id,
+      title,
+      chapters: [],
+    });
+
+    return NextResponse.json({ id, title });
+  } catch (error: any) {
+    if (error.message === 'Unauthorized') {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+    console.error('Error creating book:', error);
+    return NextResponse.json({ error: 'Failed to create book' }, { status: 500 });
+  }
+}
 
 /**
  * GET /api/books
