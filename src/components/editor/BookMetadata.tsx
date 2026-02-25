@@ -24,7 +24,8 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
 
   return (
     <Box
-      p={{ base: 2, md: 5 }}
+      px={{ base: 0, md: 5 }}
+      py={{ base: 2, md: 5 }}
       borderBottom="1px"
       borderColor={colors.borderColor}
       borderRadius="sm"
@@ -41,7 +42,13 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
         borderBottom="1px"
         borderColor={colors.borderColor}
       >
-        <Box overflowX="auto" overflowY="hidden" w="full" css={{ WebkitOverflowScrolling: 'touch' }}>
+        <Box
+          overflowX="auto"
+          overflowY="hidden"
+          w="full"
+          px={{ base: 2, md: 0 }}
+          css={{ WebkitOverflowScrolling: 'touch' }}
+        >
           <Tabs.List
             display="flex"
             justifyContent={{ base: 'flex-start', md: 'start' }}

@@ -37,7 +37,7 @@ const getVariantStyles = (variant: ButtonVariant, themeProps: ThemeStyleProps) =
         bg: colors.primaryButtonHoverBg,
         borderColor: colors.primaryButtonHoverBorder,
       },
-      boxShadow: elementStyles.boxShadowLg,
+      boxShadow: elementStyles.boxShadowSm,
     },
     secondary: {
       borderWidth: '2px',
@@ -49,7 +49,7 @@ const getVariantStyles = (variant: ButtonVariant, themeProps: ThemeStyleProps) =
         borderColor: colors.secondaryAccentHover,
         color: colors.secondaryAccentHover,
       },
-      boxShadow: elementStyles.boxShadowMd,
+      boxShadow: elementStyles.boxShadowSm,
       backdropFilter: 'blur(5px)',
       bg: isDark ? 'rgba(255, 255, 255, 0.3)' : 'transparent',
     },
@@ -76,7 +76,7 @@ const getVariantStyles = (variant: ButtonVariant, themeProps: ThemeStyleProps) =
         bg: colors.dangerButtonHoverBg,
         borderColor: colors.dangerBorderColor,
       },
-      boxShadow: elementStyles.boxShadowLg,
+      boxShadow: elementStyles.boxShadowSm,
     },
   };
 

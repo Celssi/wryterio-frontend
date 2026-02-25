@@ -108,7 +108,7 @@ export const BookMetadataBasicTab = observer(() => {
   };
 
   return (
-    <VStack gap={4} p={{ base: 2, md: 4 }} maxW="800px" w="full">
+    <VStack gap={4} p={{ base: 2, md: 4 }} maxW="800px" w="full" alignSelf="stretch">
       <Input
         value={currentBook.title}
         onChange={e => bookOperationsStore.updateBookTitle(e.target.value)}

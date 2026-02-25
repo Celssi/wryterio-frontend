@@ -427,10 +427,10 @@ const sharedComponentTokens: SharedComponentTokens = {
   dialog: {
     action: {
       primary: {
-        boxShadow: '0 2px 10px rgba(74, 144, 226, 0.2)',
+        boxShadow: '0 1px 3px rgba(74, 144, 226, 0.15)',
       },
       danger: {
-        boxShadow: '0 2px 10px rgba(254, 178, 178, 0.2)',
+        boxShadow: '0 1px 3px rgba(254, 178, 178, 0.15)',
       },
     },
     header: {
@@ -477,7 +477,7 @@ const sharedComponentTokens: SharedComponentTokens = {
     },
     iconBg: palette.status.error.main,
     iconColor: palette.pure.white,
-    buttonShadow: '0 2px 10px rgba(254, 178, 178, 0.2)',
+    buttonShadow: '0 1px 3px rgba(254, 178, 178, 0.15)',
     toggleBg: '#4A5568',
   },
   primaryButton: {
