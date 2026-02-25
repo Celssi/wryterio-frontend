@@ -22,6 +22,7 @@ export function initAdmin() {
   if (getApps().length === 0) {
     initializeApp({
       credential: cert(firebaseAdminConfig),
+      storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
     });
   }
   return {

@@ -37,7 +37,35 @@
       "basicInfo": "Información Básica",
       "notes": "Notas",
       "storyElements": "Elementos de Historia",
-      "plotTimeline": "Línea de Tiempo de la Trama"
+      "plotTimeline": "Línea de Tiempo de la Trama",
+      "bookPlan": "Plan del Libro"
+    },
+    "bookPlan": {
+      "label": "Plan del Libro / Esquema",
+      "description": "Tu plan completo. Incluye logline, personajes, estructura Save the Cat, esquemas de capítulos. Soporta Markdown.",
+      "placeholder": "Pega o escribe tu plan aquí..."
+    },
+    "cover": {
+      "label": "Portada",
+      "alt": "Portada del libro",
+      "upload": "Subir portada",
+      "replace": "Reemplazar",
+      "remove": "Quitar portada",
+      "hint": "JPEG, PNG o WebP. Máx. 5 MB.",
+      "uploadSuccess": "Portada subida",
+      "uploadSuccessMessage": "Tu portada ha sido actualizada.",
+      "uploadFailed": "Error al subir",
+      "removeSuccess": "Portada quitada",
+      "removeSuccessMessage": "La portada ha sido eliminada.",
+      "removeFailed": "Error al quitar",
+      "errors": {
+        "invalidType": "Tipo de archivo inválido",
+        "invalidTypeMessage": "Usa JPEG, PNG o WebP.",
+        "tooLarge": "Archivo demasiado grande",
+        "tooLargeMessage": "Tamaño máximo 5 MB.",
+        "uploadFailedMessage": "No se pudo subir la portada.",
+        "removeFailedMessage": "No se pudo quitar la portada."
+      }
     },
     "notes": {
       "addNew": "Añadir una nueva nota",

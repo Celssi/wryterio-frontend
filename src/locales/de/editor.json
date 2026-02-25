@@ -37,7 +37,35 @@
       "basicInfo": "Grundinformationen",
       "notes": "Notizen",
       "storyElements": "Geschichtselemente",
-      "plotTimeline": "Handlungszeitstrahl"
+      "plotTimeline": "Handlungszeitstrahl",
+      "bookPlan": "Buchplan"
+    },
+    "bookPlan": {
+      "label": "Buchplan / Gliederung",
+      "description": "Dein vollständiger Buchplan. Enthält Logline, Charaktere, Save the Cat-Struktur, Kapitelübersichten. Markdown unterstützt.",
+      "placeholder": "Füge deinen Buchplan hier ein oder schreibe ihn..."
+    },
+    "cover": {
+      "label": "Buchcover",
+      "alt": "Buchcover",
+      "upload": "Cover hochladen",
+      "replace": "Ersetzen",
+      "remove": "Cover entfernen",
+      "hint": "JPEG, PNG oder WebP. Max. 5 MB.",
+      "uploadSuccess": "Cover hochgeladen",
+      "uploadSuccessMessage": "Dein Buchcover wurde aktualisiert.",
+      "uploadFailed": "Upload fehlgeschlagen",
+      "removeSuccess": "Cover entfernt",
+      "removeSuccessMessage": "Das Buchcover wurde entfernt.",
+      "removeFailed": "Entfernen fehlgeschlagen",
+      "errors": {
+        "invalidType": "Ungültiger Dateityp",
+        "invalidTypeMessage": "Bitte JPEG, PNG oder WebP verwenden.",
+        "tooLarge": "Datei zu groß",
+        "tooLargeMessage": "Maximale Größe ist 5 MB.",
+        "uploadFailedMessage": "Cover konnte nicht hochgeladen werden.",
+        "removeFailedMessage": "Cover konnte nicht entfernt werden."
+      }
     },
     "notes": {
       "addNew": "Eine neue Notiz hinzufügen",

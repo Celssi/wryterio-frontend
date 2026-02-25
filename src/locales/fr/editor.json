@@ -37,7 +37,35 @@
       "basicInfo": "Informations de Base",
       "notes": "Notes",
       "storyElements": "Éléments d'Histoire",
-      "plotTimeline": "Chronologie de l'Intrigue"
+      "plotTimeline": "Chronologie de l'Intrigue",
+      "bookPlan": "Plan du Livre"
+    },
+    "bookPlan": {
+      "label": "Plan du livre / Aperçu",
+      "description": "Votre plan complet. Inclut logline, personnages, structure Save the Cat, aperçus des chapitres. Prise en charge Markdown.",
+      "placeholder": "Collez ou écrivez votre plan ici..."
+    },
+    "cover": {
+      "label": "Couverture",
+      "alt": "Couverture du livre",
+      "upload": "Télécharger la couverture",
+      "replace": "Remplacer",
+      "remove": "Supprimer la couverture",
+      "hint": "JPEG, PNG ou WebP. Max 5 Mo.",
+      "uploadSuccess": "Couverture téléchargée",
+      "uploadSuccessMessage": "Votre couverture a été mise à jour.",
+      "uploadFailed": "Échec du téléchargement",
+      "removeSuccess": "Couverture supprimée",
+      "removeSuccessMessage": "La couverture a été supprimée.",
+      "removeFailed": "Échec de la suppression",
+      "errors": {
+        "invalidType": "Type de fichier invalide",
+        "invalidTypeMessage": "Utilisez JPEG, PNG ou WebP.",
+        "tooLarge": "Fichier trop volumineux",
+        "tooLargeMessage": "Taille maximale 5 Mo.",
+        "uploadFailedMessage": "Impossible de télécharger la couverture.",
+        "removeFailedMessage": "Impossible de supprimer la couverture."
+      }
     },
     "notes": {
       "addNew": "Ajouter une nouvelle note",

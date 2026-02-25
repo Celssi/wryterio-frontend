@@ -37,7 +37,35 @@
       "basicInfo": "Põhiinfo",
       "notes": "Märkmed",
       "storyElements": "Loo elemendid",
-      "plotTimeline": "Süžee ajatelg"
+      "plotTimeline": "Süžee ajatelg",
+      "bookPlan": "Raamatu plaan"
+    },
+    "bookPlan": {
+      "label": "Raamatu plaan / Ülevaade",
+      "description": "Sinu täielik raamatu plaan. Sisaldab logline'i, tegelasi, Save the Cat struktuuri, peatükkide ülevaateid. Markdown toetatud.",
+      "placeholder": "Kleebi või kirjuta oma plaan siia..."
+    },
+    "cover": {
+      "label": "Kaanepilt",
+      "alt": "Raamatu kaanepilt",
+      "upload": "Laadi kaanepilt üles",
+      "replace": "Asenda",
+      "remove": "Eemalda kaanepilt",
+      "hint": "JPEG, PNG või WebP. Maks 5 MB.",
+      "uploadSuccess": "Kaanepilt laaditud üles",
+      "uploadSuccessMessage": "Sinu kaanepilt on uuendatud.",
+      "uploadFailed": "Üleslaadimine ebaõnnestus",
+      "removeSuccess": "Kaanepilt eemaldatud",
+      "removeSuccessMessage": "Kaanepilt on eemaldatud.",
+      "removeFailed": "Eemaldamine ebaõnnestus",
+      "errors": {
+        "invalidType": "Vigane failitüüp",
+        "invalidTypeMessage": "Kasuta JPEG, PNG või WebP.",
+        "tooLarge": "Fail on liiga suur",
+        "tooLargeMessage": "Maksimaalne suurus 5 MB.",
+        "uploadFailedMessage": "Kaanepildi üleslaadimine ebaõnnestus.",
+        "removeFailedMessage": "Kaanepildi eemaldamine ebaõnnestus."
+      }
     },
     "notes": {
       "addNew": "Lisa uus märge",

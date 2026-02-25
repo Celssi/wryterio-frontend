@@ -3,7 +3,7 @@
 import { useThemeValues } from '@/components/ui';
 import { getStatusHexColor } from '@/utils/statusColorUtils';
 import { countWords } from '@/utils/wordCountUtils';
-import { Box, Button, Flex, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Image, Text } from '@chakra-ui/react';
 import { BookMarked, ChevronRight, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 import { ReactNode, useState } from 'react';
@@ -19,6 +19,7 @@ export interface BookItemProps {
   children?: ReactNode;
   chapters?: any[];
   targetWordCount?: string | number;
+  coverImageUrl?: string;
 }
 
 export const BookItem = observer(
@@ -33,6 +34,7 @@ export const BookItem = observer(
     children,
     chapters = [],
     targetWordCount,
+    coverImageUrl,
   }: BookItemProps) => {
     const { colors } = useThemeValues();
     const [isSelecting, setIsSelecting] = useState(false);
@@ -105,8 +107,19 @@ export const BookItem = observer(
           disabled={isSelecting}
         >
           <Flex flex="1" align="center" overflow="hidden">
-            <Box display="inline-flex" alignItems="center" mr={2}>
-              <BookMarked size={16} color={getIconColor()} />
+            <Box display="inline-flex" alignItems="center" mr={2} flexShrink={0}>
+              {coverImageUrl ? (
+                <Image
+                  src={coverImageUrl}
+                  alt=""
+                  w="32px"
+                  h="40px"
+                  objectFit="cover"
+                  borderRadius="sm"
+                />
+              ) : (
+                <BookMarked size={16} color={getIconColor()} />
+              )}
             </Box>
             <Text overflow="hidden" textOverflow="ellipsis">
               {title}

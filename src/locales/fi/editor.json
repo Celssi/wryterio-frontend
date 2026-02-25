@@ -38,7 +38,35 @@
       "basicInfo": "Perustiedot",
       "notes": "Muistiinpanot",
       "storyElements": "Tarinaelementit",
-      "plotTimeline": "Juonen aikajana"
+      "plotTimeline": "Juonen aikajana",
+      "bookPlan": "Kirjan suunnitelma"
+    },
+    "bookPlan": {
+      "label": "Kirjan suunnitelma / hahmotelma",
+      "description": "Koko kirjan suunnitelmasi. Sisällytä logline, hahmot, Save the Cat -rakenne, luvun hahmotelmat ja muistiinpanot. Markdown-tuki.",
+      "placeholder": "Liitä tai kirjoita kirjan suunnitelmasi tähän...\n\nEsim. rakenne:\n## LOGLINE\n...\n## HAHMOT\n...\n## SAVE THE CAT -RAKENNE\n..."
+    },
+    "cover": {
+      "label": "Kansikuva",
+      "alt": "Kansikuva",
+      "upload": "Lataa kansikuva",
+      "replace": "Vaihda",
+      "remove": "Poista kansikuva",
+      "hint": "JPEG, PNG tai WebP. Max 5 MB.",
+      "uploadSuccess": "Kansikuva ladattu",
+      "uploadSuccessMessage": "Kansikuvasi on päivitetty.",
+      "uploadFailed": "Lataus epäonnistui",
+      "removeSuccess": "Kansikuva poistettu",
+      "removeSuccessMessage": "Kansikuva on poistettu.",
+      "removeFailed": "Poisto epäonnistui",
+      "errors": {
+        "invalidType": "Virheellinen tiedostotyyppi",
+        "invalidTypeMessage": "Käytä JPEG-, PNG- tai WebP-muotoa.",
+        "tooLarge": "Tiedosto liian suuri",
+        "tooLargeMessage": "Maksimikoko on 5 MB.",
+        "uploadFailedMessage": "Kansikuvan lataus epäonnistui.",
+        "removeFailedMessage": "Kansikuvan poisto epäonnistui."
+      }
     },
     "notes": {
       "addNew": "Lisää uusi muistiinpano",

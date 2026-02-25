@@ -37,7 +37,35 @@
       "basicInfo": "Podstawowe informacje",
       "notes": "Notatki",
       "storyElements": "Elementy historii",
-      "plotTimeline": "Oś czasu fabuły"
+      "plotTimeline": "Oś czasu fabuły",
+      "bookPlan": "Plan Książki"
+    },
+    "bookPlan": {
+      "label": "Plan książki / Konspekt",
+      "description": "Twój pełny plan. Zawiera logline, postacie, strukturę Save the Cat, konspekty rozdziałów. Obsługa Markdown.",
+      "placeholder": "Wklej lub napisz swój plan tutaj..."
+    },
+    "cover": {
+      "label": "Okładka",
+      "alt": "Okładka książki",
+      "upload": "Prześlij okładkę",
+      "replace": "Zamień",
+      "remove": "Usuń okładkę",
+      "hint": "JPEG, PNG lub WebP. Maks. 5 MB.",
+      "uploadSuccess": "Okładka przesłana",
+      "uploadSuccessMessage": "Twoja okładka została zaktualizowana.",
+      "uploadFailed": "Przesyłanie nie powiodło się",
+      "removeSuccess": "Okładka usunięta",
+      "removeSuccessMessage": "Okładka została usunięta.",
+      "removeFailed": "Usuwanie nie powiodło się",
+      "errors": {
+        "invalidType": "Nieprawidłowy typ pliku",
+        "invalidTypeMessage": "Użyj JPEG, PNG lub WebP.",
+        "tooLarge": "Plik za duży",
+        "tooLargeMessage": "Maksymalny rozmiar 5 MB.",
+        "uploadFailedMessage": "Nie udało się przesłać okładki.",
+        "removeFailedMessage": "Nie udało się usunąć okładki."
+      }
     },
     "notes": {
       "addNew": "Dodaj nową notatkę",

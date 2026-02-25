@@ -30,6 +30,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       author: data.author ?? null,
       description: data.description ?? null,
       chapterCount: data.chapters?.length ?? 0,
+      bookPlan: data.bookPlan ?? null,
+      coverImageUrl: data.coverImageUrl ?? null,
     });
   } catch (error: any) {
     if (error.message === 'Unauthorized') {
@@ -70,6 +72,16 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     if (body.description !== undefined) {
       updates.description =
         body.description === null || body.description === '' ? null : String(body.description);
+    }
+    if (body.bookPlan !== undefined) {
+      updates.bookPlan =
+        body.bookPlan === null || body.bookPlan === '' ? null : String(body.bookPlan);
+    }
+    if (body.coverImageUrl !== undefined) {
+      updates.coverImageUrl =
+        body.coverImageUrl === null || body.coverImageUrl === ''
+          ? null
+          : String(body.coverImageUrl);
     }
 
     if (Object.keys(updates).length === 0) {

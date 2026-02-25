@@ -37,7 +37,35 @@
       "basicInfo": "Informazioni di Base",
       "notes": "Note",
       "storyElements": "Elementi della Storia",
-      "plotTimeline": "Cronologia della Trama"
+      "plotTimeline": "Cronologia della Trama",
+      "bookPlan": "Piano del Libro"
+    },
+    "bookPlan": {
+      "label": "Piano del libro / Schema",
+      "description": "Il tuo piano completo. Include logline, personaggi, struttura Save the Cat, schemi dei capitoli. Supporto Markdown.",
+      "placeholder": "Incolla o scrivi il tuo piano qui..."
+    },
+    "cover": {
+      "label": "Copertina",
+      "alt": "Copertina del libro",
+      "upload": "Carica copertina",
+      "replace": "Sostituisci",
+      "remove": "Rimuovi copertina",
+      "hint": "JPEG, PNG o WebP. Max 5 MB.",
+      "uploadSuccess": "Copertina caricata",
+      "uploadSuccessMessage": "La tua copertina è stata aggiornata.",
+      "uploadFailed": "Caricamento fallito",
+      "removeSuccess": "Copertina rimossa",
+      "removeSuccessMessage": "La copertina è stata rimossa.",
+      "removeFailed": "Rimozione fallita",
+      "errors": {
+        "invalidType": "Tipo di file non valido",
+        "invalidTypeMessage": "Usa JPEG, PNG o WebP.",
+        "tooLarge": "File troppo grande",
+        "tooLargeMessage": "Dimensione massima 5 MB.",
+        "uploadFailedMessage": "Impossibile caricare la copertina.",
+        "removeFailedMessage": "Impossibile rimuovere la copertina."
+      }
     },
     "notes": {
       "addNew": "Aggiungi una nuova nota",

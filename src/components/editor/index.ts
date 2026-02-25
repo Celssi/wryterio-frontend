@@ -12,6 +12,7 @@ export * from './BookHeader';
 export * from './BookList';
 export * from './BookMetadata';
 export * from './BookMetadataBasicTab';
+export * from './BookMetadataBookPlanTab';
 export * from './BookMetadataNotesTab';
 export * from './BookMetadataPlotTimelineTab';
 export * from './BookMetadataStoryElementsTab';

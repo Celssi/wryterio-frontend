@@ -74,6 +74,7 @@ export const BookList = observer(
                 onDelete={() => dialogService.openDialog('deleteBook', book)}
                 chapters={book.chapters}
                 targetWordCount={book.targetWordCount}
+                coverImageUrl={book.coverImageUrl}
               >
                 <SortableChapterList
                   chapters={book.chapters}

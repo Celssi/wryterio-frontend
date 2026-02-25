@@ -37,7 +37,35 @@
       "basicInfo": "Informações Básicas",
       "notes": "Notas",
       "storyElements": "Elementos da História",
-      "plotTimeline": "Linha do Tempo do Enredo"
+      "plotTimeline": "Linha do Tempo do Enredo",
+      "bookPlan": "Plano do Livro"
+    },
+    "bookPlan": {
+      "label": "Plano do livro / Esboço",
+      "description": "Seu plano completo. Inclui logline, personagens, estrutura Save the Cat, esboços dos capítulos. Suporte a Markdown.",
+      "placeholder": "Cole ou escreva seu plano aqui..."
+    },
+    "cover": {
+      "label": "Capa",
+      "alt": "Capa do livro",
+      "upload": "Enviar capa",
+      "replace": "Substituir",
+      "remove": "Remover capa",
+      "hint": "JPEG, PNG ou WebP. Máx. 5 MB.",
+      "uploadSuccess": "Capa enviada",
+      "uploadSuccessMessage": "Sua capa foi atualizada.",
+      "uploadFailed": "Falha no envio",
+      "removeSuccess": "Capa removida",
+      "removeSuccessMessage": "A capa foi removida.",
+      "removeFailed": "Falha na remoção",
+      "errors": {
+        "invalidType": "Tipo de arquivo inválido",
+        "invalidTypeMessage": "Use JPEG, PNG ou WebP.",
+        "tooLarge": "Arquivo muito grande",
+        "tooLargeMessage": "Tamanho máximo 5 MB.",
+        "uploadFailedMessage": "Não foi possível enviar a capa.",
+        "removeFailedMessage": "Não foi possível remover a capa."
+      }
     },
     "notes": {
       "addNew": "Adicionar uma nova nota",

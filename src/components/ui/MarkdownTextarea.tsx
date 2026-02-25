@@ -98,25 +98,25 @@ export const MarkdownTextarea: React.FC<MarkdownTextareaProps> = ({
             minHeight={minHeight}
           >
             {hasContent ? (
-            <MarkdownRenderer content={value} compact={compactPreview} />
-          ) : (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsEditing(true)}
-              color={colors.inputPlaceholderColor}
-              fontSize="sm"
-              textAlign="left"
-              w="full"
-              justifyContent="flex-start"
-              p={2}
-              h="auto"
-              minH="auto"
-              _hover={{ color: colors.accentColor }}
-            >
-              {placeholder || t('editor.placeholders.chapterDescription')}
-            </Button>
-          )}
+              <MarkdownRenderer content={value} compact={compactPreview} />
+            ) : (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setIsEditing(true)}
+                color={colors.inputPlaceholderColor}
+                fontSize="sm"
+                textAlign="left"
+                w="full"
+                justifyContent="flex-start"
+                p={2}
+                h="auto"
+                minH="auto"
+                _hover={{ color: colors.accentColor }}
+              >
+                {placeholder || t('editor.placeholders.chapterDescription')}
+              </Button>
+            )}
           </Box>
         </Box>
       )}

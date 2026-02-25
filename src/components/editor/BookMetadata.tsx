@@ -2,6 +2,7 @@
 
 import {
   BookMetadataBasicTab,
+  BookMetadataBookPlanTab,
   BookMetadataNotesTab,
   BookMetadataPlotTimelineTab,
   BookMetadataStoryElementsTab,
@@ -93,6 +94,19 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
           >
             {t('editor.tabs.plotTimeline')}
           </Tabs.Trigger>
+          <Tabs.Trigger
+            value="4"
+            py={2.5}
+            px={{ base: 3, sm: 4 }}
+            _selected={{
+              color: colors.activeTabColor,
+              fontWeight: 'semibold',
+              borderColor: colors.activeTabColor,
+            }}
+            _hover={{ color: colors.headingColor }}
+          >
+            {t('editor.tabs.bookPlan')}
+          </Tabs.Trigger>
         </Tabs.List>
 
         <Tabs.Content value="0">
@@ -109,6 +123,10 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
 
         <Tabs.Content value="3">
           <BookMetadataPlotTimelineTab />
+        </Tabs.Content>
+
+        <Tabs.Content value="4">
+          <BookMetadataBookPlanTab />
         </Tabs.Content>
       </Tabs.Root>
     </Box>

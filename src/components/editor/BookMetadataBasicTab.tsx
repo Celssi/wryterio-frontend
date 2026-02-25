@@ -1,18 +1,26 @@
 'use client';
 
-import { Input, MarkdownTextarea, useThemeValues } from '@/components/ui';
+import { Button, Input, MarkdownTextarea, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
+import { useToast } from '@/hooks/useToast';
+import { auth } from '@/services';
 import { useBookOperationsStore, useBookStateStore } from '@/stores';
 import { getWordCountStatusColor } from '@/utils/statusColorUtils';
 import { countBookWords } from '@/utils/wordCountUtils';
-import { Box, Field, Flex, Separator, Text, VStack } from '@chakra-ui/react';
+import { Box, Field, Flex, Image, Separator, Text, VStack } from '@chakra-ui/react';
+import { ImagePlus, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react';
+import { useRef, useState } from 'react';
 
 export const BookMetadataBasicTab = observer(() => {
   const { t } = useLocalization();
-  const { colors } = useThemeValues();
+  const { colors, elementStyles } = useThemeValues();
   const { currentBook } = useBookStateStore();
   const bookOperationsStore = useBookOperationsStore();
+  const toast = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const [isRemoving, setIsRemoving] = useState(false);
 
   if (!currentBook) return null;
 
@@ -32,6 +40,72 @@ export const BookMetadataBasicTab = observer(() => {
     currentBook.targetWordCount || '',
     colors.activeTabColor
   );
+
+  const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !currentBook) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      toast.error(
+        t('editor.cover.errors.invalidType'),
+        t('editor.cover.errors.invalidTypeMessage')
+      );
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error(t('editor.cover.errors.tooLarge'), t('editor.cover.errors.tooLargeMessage'));
+      return;
+    }
+    setIsUploading(true);
+    try {
+      const token = await auth.currentUser?.getIdToken();
+      if (!token) throw new Error('Not authenticated');
+      const formData = new FormData();
+      formData.append('file', file);
+      const res = await fetch(`/api/books/${currentBook.id}/cover`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+        body: formData,
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || 'Upload failed');
+      }
+      const { coverImageUrl } = await res.json();
+      await bookOperationsStore.updateBookCoverImageUrl(coverImageUrl);
+      toast.success(t('editor.cover.uploadSuccess'), t('editor.cover.uploadSuccessMessage'));
+    } catch (err) {
+      toast.error(
+        t('editor.cover.uploadFailed'),
+        err instanceof Error ? err.message : t('editor.cover.errors.uploadFailedMessage')
+      );
+    } finally {
+      setIsUploading(false);
+      e.target.value = '';
+    }
+  };
+
+  const handleRemoveCover = async () => {
+    if (!currentBook?.coverImageUrl) return;
+    setIsRemoving(true);
+    try {
+      const token = await auth.currentUser?.getIdToken();
+      if (!token) throw new Error('Not authenticated');
+      const res = await fetch(`/api/books/${currentBook.id}/cover`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!res.ok) throw new Error('Remove failed');
+      await bookOperationsStore.updateBookCoverImageUrl(null);
+      toast.success(t('editor.cover.removeSuccess'), t('editor.cover.removeSuccessMessage'));
+    } catch (err) {
+      toast.error(
+        t('editor.cover.removeFailed'),
+        err instanceof Error ? err.message : t('editor.cover.errors.removeFailedMessage')
+      );
+    } finally {
+      setIsRemoving(false);
+    }
+  };
 
   return (
     <VStack gap={4} p={4} maxW="800px">
@@ -60,6 +134,82 @@ export const BookMetadataBasicTab = observer(() => {
           placeholder={t('editor.placeholders.bookDescription')}
           minHeight="120px"
         />
+      </Field.Root>
+
+      <Separator w="full" mb="2" />
+
+      <Field.Root w="full">
+        <Field.Label>{t('editor.cover.label')}</Field.Label>
+        <Box
+          mt={2}
+          p={4}
+          border="1px dashed"
+          borderColor={colors.borderColor}
+          borderRadius="md"
+          bg={colors.contentBgColor}
+        >
+          {currentBook.coverImageUrl ? (
+            <VStack gap={3} align="start">
+              <Image
+                src={currentBook.coverImageUrl}
+                alt={t('editor.cover.alt')}
+                maxH="120px"
+                maxW="80px"
+                objectFit="cover"
+                borderRadius="sm"
+              />
+              <Flex gap={2} wrap="wrap">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isUploading}
+                >
+                  <Flex align="center" gap={2}>
+                    <ImagePlus size={16} />
+                    <Text>{t('editor.cover.replace')}</Text>
+                  </Flex>
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  colorPalette="red"
+                  onClick={handleRemoveCover}
+                  disabled={isRemoving}
+                >
+                  <Flex align="center" gap={2}>
+                    <Trash2 size={16} />
+                    <Text>{t('editor.cover.remove')}</Text>
+                  </Flex>
+                </Button>
+              </Flex>
+            </VStack>
+          ) : (
+            <VStack gap={2} align="start">
+              <Button
+                size="sm"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isUploading}
+                boxShadow={elementStyles.boxShadowSm}
+              >
+                <Flex align="center" gap={2}>
+                  <ImagePlus size={16} />
+                  <Text>{t('editor.cover.upload')}</Text>
+                </Flex>
+              </Button>
+              <Text fontSize="sm" color={colors.mutedTextColor}>
+                {t('editor.cover.hint')}
+              </Text>
+            </VStack>
+          )}
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={handleCoverUpload}
+            style={{ display: 'none' }}
+          />
+        </Box>
       </Field.Root>
 
       <Separator w="full" mb="2" />

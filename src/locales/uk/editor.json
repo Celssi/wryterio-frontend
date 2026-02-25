@@ -37,7 +37,35 @@
       "basicInfo": "Основна інформація",
       "notes": "Нотатки",
       "storyElements": "Елементи історії",
-      "plotTimeline": "Хронологія сюжету"
+      "plotTimeline": "Хронологія сюжету",
+      "bookPlan": "План книги"
+    },
+    "bookPlan": {
+      "label": "План книги / Структура",
+      "description": "Ваш повний план. Включає логлайн, персонажів, структуру Save the Cat, плани глав. Підтримка Markdown.",
+      "placeholder": "Вставте або напишіть план тут..."
+    },
+    "cover": {
+      "label": "Обкладинка",
+      "alt": "Обкладинка книги",
+      "upload": "Завантажити обкладинку",
+      "replace": "Замінити",
+      "remove": "Видалити обкладинку",
+      "hint": "JPEG, PNG або WebP. Макс. 5 МБ.",
+      "uploadSuccess": "Обкладинку завантажено",
+      "uploadSuccessMessage": "Вашу обкладинку оновлено.",
+      "uploadFailed": "Помилка завантаження",
+      "removeSuccess": "Обкладинку видалено",
+      "removeSuccessMessage": "Обкладинку було видалено.",
+      "removeFailed": "Помилка видалення",
+      "errors": {
+        "invalidType": "Недопустимий тип файлу",
+        "invalidTypeMessage": "Використовуйте JPEG, PNG або WebP.",
+        "tooLarge": "Файл занадто великий",
+        "tooLargeMessage": "Максимальний розмір 5 МБ.",
+        "uploadFailedMessage": "Не вдалося завантажити обкладинку.",
+        "removeFailedMessage": "Не вдалося видалити обкладинку."
+      }
     },
     "notes": {
       "addNew": "Додати нову нотатку",

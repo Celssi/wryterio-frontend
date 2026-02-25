@@ -63,4 +63,6 @@ export interface Book {
   notes?: Note[];
   storyElements?: StoryElement[];
   plotTimeline?: PlotTimelinePoint[];
+  bookPlan?: string;
+  coverImageUrl?: string;
 }

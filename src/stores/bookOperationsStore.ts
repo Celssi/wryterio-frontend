@@ -156,6 +156,22 @@ export class BookOperationsStore implements IBookOperationsStore {
 
     await this.saveToStorage();
   }
+
+  /**
+   * Update the cover image URL of the current book
+   */
+  async updateBookCoverImageUrl(coverImageUrl: string | null) {
+    if (!bookStateStore.currentBook) return;
+
+    const updatedBook = {
+      ...bookStateStore.currentBook,
+      coverImageUrl: coverImageUrl ?? undefined,
+    };
+    bookStateStore.updateBookInState(updatedBook);
+    bookStateStore.currentBook = updatedBook;
+
+    await this.saveToStorage();
+  }
 }
 
 // Create a singleton instance

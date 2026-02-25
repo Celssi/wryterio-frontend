@@ -237,6 +237,23 @@ export class BookMetadataStore {
 
     await bookOperationsStore.saveToStorage();
   }
+
+  /**
+   * Update the book plan (outline document)
+   */
+  async updateBookPlan(bookPlan: string) {
+    if (!bookStateStore.currentBook) return;
+
+    const updatedBook = {
+      ...bookStateStore.currentBook,
+      bookPlan,
+    };
+
+    bookStateStore.updateBookInState(updatedBook);
+    bookStateStore.currentBook = updatedBook;
+
+    await bookOperationsStore.saveToStorage();
+  }
 }
 
 // Create a singleton instance

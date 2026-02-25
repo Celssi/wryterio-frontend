@@ -38,7 +38,35 @@
       "basicInfo": "Basic Info",
       "notes": "Notes",
       "storyElements": "Story Elements",
-      "plotTimeline": "Plot Timeline"
+      "plotTimeline": "Plot Timeline",
+      "bookPlan": "Book Plan"
+    },
+    "bookPlan": {
+      "label": "Book Plan / Outline",
+      "description": "Your full book plan or outline. Include logline, characters, Save the Cat structure, chapter outlines, and any notes. Markdown supported.",
+      "placeholder": "Paste or write your book plan here...\n\nExample structure:\n## LOGLINE\n...\n## CHARACTERS\n...\n## SAVE THE CAT STRUCTURE\n..."
+    },
+    "cover": {
+      "label": "Book Cover",
+      "alt": "Book cover",
+      "upload": "Upload Cover",
+      "replace": "Replace",
+      "remove": "Remove Cover",
+      "hint": "JPEG, PNG or WebP. Max 5 MB.",
+      "uploadSuccess": "Cover uploaded",
+      "uploadSuccessMessage": "Your book cover has been updated.",
+      "uploadFailed": "Upload failed",
+      "removeSuccess": "Cover removed",
+      "removeSuccessMessage": "The book cover has been removed.",
+      "removeFailed": "Remove failed",
+      "errors": {
+        "invalidType": "Invalid file type",
+        "invalidTypeMessage": "Please use JPEG, PNG or WebP.",
+        "tooLarge": "File too large",
+        "tooLargeMessage": "Maximum size is 5 MB.",
+        "uploadFailedMessage": "Could not upload the cover image.",
+        "removeFailedMessage": "Could not remove the cover."
+      }
     },
     "notes": {
       "addNew": "Add a new note",

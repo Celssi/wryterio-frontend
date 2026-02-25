@@ -37,7 +37,35 @@
       "basicInfo": "Grunnleggende info",
       "notes": "Notater",
       "storyElements": "Historielementer",
-      "plotTimeline": "Handlingstidslinje"
+      "plotTimeline": "Handlingstidslinje",
+      "bookPlan": "Bokplan"
+    },
+    "bookPlan": {
+      "label": "Bokplan / Oversikt",
+      "description": "Din fulle bokplan. Inkluder logline, karakterer, Save the Cat-struktur, kapitteloversikter. Markdown støttes.",
+      "placeholder": "Lim inn eller skriv planen din her..."
+    },
+    "cover": {
+      "label": "Omslag",
+      "alt": "Bokomslag",
+      "upload": "Last opp omslag",
+      "replace": "Erstatt",
+      "remove": "Fjern omslag",
+      "hint": "JPEG, PNG eller WebP. Maks 5 MB.",
+      "uploadSuccess": "Omslag lastet opp",
+      "uploadSuccessMessage": "Omslaget ditt er oppdatert.",
+      "uploadFailed": "Opplasting feilet",
+      "removeSuccess": "Omslag fjernet",
+      "removeSuccessMessage": "Omslaget er fjernet.",
+      "removeFailed": "Fjerning feilet",
+      "errors": {
+        "invalidType": "Ugyldig filtype",
+        "invalidTypeMessage": "Bruk JPEG, PNG eller WebP.",
+        "tooLarge": "Filen er for stor",
+        "tooLargeMessage": "Maksimal størrelse 5 MB.",
+        "uploadFailedMessage": "Kunne ikke laste opp omslaget.",
+        "removeFailedMessage": "Kunne ikke fjerne omslaget."
+      }
     },
     "notes": {
       "addNew": "Legg til et nytt notat",
