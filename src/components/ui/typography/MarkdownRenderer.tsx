@@ -2,6 +2,7 @@ import { useThemeValues } from '@/components/ui/providers';
 import { Box, Heading, Text } from '@chakra-ui/react';
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 interface MarkdownRendererProps {
   content: string;
@@ -11,6 +12,57 @@ interface MarkdownRendererProps {
 
 export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, compact = false }) => {
   const { colors } = useThemeValues();
+
+  const tableStyles = {
+    table: (props: any) => (
+      <Box overflowX="auto" mb={compact ? 2 : 4} w="full">
+        <Box
+          as="table"
+          w="full"
+          minW="max-content"
+          borderWidth="1px"
+          borderColor={colors.borderColor}
+          borderRadius="md"
+          borderCollapse="collapse"
+          {...props}
+        />
+      </Box>
+    ),
+    thead: (props: any) => <Box as="thead" bg={colors.contentBgColor} {...props} />,
+    tbody: (props: any) => <Box as="tbody" {...props} />,
+    tr: (props: any) => (
+      <Box
+        as="tr"
+        borderBottomWidth="1px"
+        borderColor={colors.borderColor}
+        _last={{ borderBottom: 'none' }}
+        {...props}
+      />
+    ),
+    th: (props: any) => (
+      <Box
+        as="th"
+        px={compact ? 2 : 4}
+        py={compact ? 1 : 2}
+        textAlign="left"
+        fontWeight="semibold"
+        color={colors.headingColor}
+        borderBottomWidth="1px"
+        borderColor={colors.borderColor}
+        {...props}
+      />
+    ),
+    td: (props: any) => (
+      <Box
+        as="td"
+        px={compact ? 2 : 4}
+        py={compact ? 1 : 2}
+        color={colors.textColor}
+        fontSize={compact ? 'sm' : 'md'}
+        {...props}
+      />
+    ),
+  };
 
   const components = compact
     ? {
@@ -97,6 +149,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, com
             {...props}
           />
         ),
+        ...tableStyles,
       }
     : {
         h1: (props: any) => (
@@ -162,7 +215,12 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, com
         strong: (props: any) => (
           <Box as="strong" color={colors.accentColor} fontWeight="600" {...props} />
         ),
+        ...tableStyles,
       };
 
-  return <ReactMarkdown components={components}>{content}</ReactMarkdown>;
+  return (
+    <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+      {content}
+    </ReactMarkdown>
+  );
 };

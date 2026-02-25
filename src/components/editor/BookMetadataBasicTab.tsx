@@ -143,10 +143,11 @@ export const BookMetadataBasicTab = observer(() => {
         <Box
           mt={2}
           p={4}
-          border="1px dashed"
+          border={currentBook.coverImageUrl ? '1px solid' : '1px dashed'}
           borderColor={colors.borderColor}
           borderRadius="md"
-          bg={colors.contentBgColor}
+          bg={currentBook.coverImageUrl ? colors.textareaHoverBg : colors.contentBgColor}
+          boxShadow={currentBook.coverImageUrl ? elementStyles.boxShadowSm : undefined}
         >
           {currentBook.coverImageUrl ? (
             <VStack gap={3} align="start">
@@ -161,7 +162,11 @@ export const BookMetadataBasicTab = observer(() => {
               <Flex gap={2} wrap="wrap">
                 <Button
                   size="sm"
-                  variant="outline"
+                  bg={colors.dialogPrimaryBg}
+                  color="white"
+                  _hover={{ bg: colors.dialogPrimaryHoverBg }}
+                  _active={{ bg: colors.dialogPrimaryActiveBg }}
+                  boxShadow={colors.dialogPrimaryBoxShadow}
                   onClick={() => fileInputRef.current?.click()}
                   disabled={isUploading}
                 >
@@ -172,8 +177,11 @@ export const BookMetadataBasicTab = observer(() => {
                 </Button>
                 <Button
                   size="sm"
-                  variant="outline"
-                  colorPalette="red"
+                  bg={colors.dialogDangerBg}
+                  color="white"
+                  _hover={{ bg: colors.dialogDangerHoverBg }}
+                  _active={{ bg: colors.dialogDangerActiveBg }}
+                  boxShadow={colors.dialogDangerBoxShadow}
                   onClick={handleRemoveCover}
                   disabled={isRemoving}
                 >
