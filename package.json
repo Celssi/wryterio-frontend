@@ -20,7 +20,6 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "@google-cloud/storage": "^7.18.0",
     "@next/third-parties": "^16.1.6",
     "@stripe/stripe-js": "^8.7.0",
     "@tiptap/core": "^3.18.0",
