@@ -2,6 +2,7 @@ import { useThemeValues } from '@/components/ui/providers';
 import { Box, Heading, Text } from '@chakra-ui/react';
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
+import remarkBreaks from 'remark-breaks';
 import remarkGfm from 'remark-gfm';
 
 interface MarkdownRendererProps {
@@ -219,7 +220,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, com
       };
 
   return (
-    <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+    <ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]} components={components}>
       {content}
     </ReactMarkdown>
   );
