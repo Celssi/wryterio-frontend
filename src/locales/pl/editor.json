@@ -42,7 +42,6 @@
     },
     "bookPlan": {
       "label": "Plan książki / Konspekt",
-      "description": "Twój pełny plan. Zawiera logline, postacie, strukturę Save the Cat, konspekty rozdziałów. Obsługa Markdown.",
       "placeholder": "Wklej lub napisz swój plan tutaj..."
     },
     "cover": {

@@ -42,7 +42,6 @@
     },
     "bookPlan": {
       "label": "Bokplan / Översikt",
-      "description": "Din fullständiga bokplan. Inkludera logline, karaktärer, Save the Cat-struktur, kapitelöversikter. Markdown stöds.",
       "placeholder": "Klistra in eller skriv din plan här..."
     },
     "cover": {

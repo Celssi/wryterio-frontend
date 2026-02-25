@@ -3,7 +3,7 @@
 import { MarkdownTextarea, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useBookMetadataStore, useBookStateStore } from '@/stores';
-import { Box, Field, Text, VStack } from '@chakra-ui/react';
+import { Box, Field, VStack } from '@chakra-ui/react';
 import { observer } from 'mobx-react';
 
 export const BookMetadataBookPlanTab = observer(() => {
@@ -23,9 +23,6 @@ export const BookMetadataBookPlanTab = observer(() => {
   return (
     <VStack gap={4} p={4} alignItems="start" w="full">
       <Box w="full" maxW="900px">
-        <Text fontSize="sm" color={colors.mutedTextColor} mb={2}>
-          {t('editor.bookPlan.description')}
-        </Text>
         <Field.Root>
           <Field.Label>{t('editor.bookPlan.label')}</Field.Label>
           <MarkdownTextarea

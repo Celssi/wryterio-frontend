@@ -51,8 +51,15 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const storagePath = `users/${userId}/books/${bookId}/cover.${safeExt}`;
 
     const bucket = getStorage().bucket(process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET);
-    const fileRef = bucket.file(storagePath);
 
+    // Delete existing cover files before uploading new one
+    const coverPrefix = `users/${userId}/books/${bookId}/cover`;
+    const [existingFiles] = await bucket.getFiles({ prefix: coverPrefix });
+    for (const f of existingFiles) {
+      await f.delete();
+    }
+
+    const fileRef = bucket.file(storagePath);
     await fileRef.save(buffer, {
       metadata: {
         contentType: file.type,

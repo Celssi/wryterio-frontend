@@ -42,7 +42,6 @@
     },
     "bookPlan": {
       "label": "Piano del libro / Schema",
-      "description": "Il tuo piano completo. Include logline, personaggi, struttura Save the Cat, schemi dei capitoli. Supporto Markdown.",
       "placeholder": "Incolla o scrivi il tuo piano qui..."
     },
     "cover": {

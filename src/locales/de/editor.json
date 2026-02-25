@@ -42,7 +42,6 @@
     },
     "bookPlan": {
       "label": "Buchplan / Gliederung",
-      "description": "Dein vollständiger Buchplan. Enthält Logline, Charaktere, Save the Cat-Struktur, Kapitelübersichten. Markdown unterstützt.",
       "placeholder": "Füge deinen Buchplan hier ein oder schreibe ihn..."
     },
     "cover": {

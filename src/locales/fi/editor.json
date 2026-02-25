@@ -43,7 +43,6 @@
     },
     "bookPlan": {
       "label": "Kirjan suunnitelma / hahmotelma",
-      "description": "Koko kirjan suunnitelmasi. Sisällytä logline, hahmot, Save the Cat -rakenne, luvun hahmotelmat ja muistiinpanot. Markdown-tuki.",
       "placeholder": "Liitä tai kirjoita kirjan suunnitelmasi tähän...\n\nEsim. rakenne:\n## LOGLINE\n...\n## HAHMOT\n...\n## SAVE THE CAT -RAKENNE\n..."
     },
     "cover": {

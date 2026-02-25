@@ -43,7 +43,6 @@
     },
     "bookPlan": {
       "label": "Book Plan / Outline",
-      "description": "Your full book plan or outline. Include logline, characters, Save the Cat structure, chapter outlines, and any notes. Markdown supported.",
       "placeholder": "Paste or write your book plan here...\n\nExample structure:\n## LOGLINE\n...\n## CHARACTERS\n...\n## SAVE THE CAT STRUCTURE\n..."
     },
     "cover": {

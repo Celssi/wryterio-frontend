@@ -42,7 +42,6 @@
     },
     "bookPlan": {
       "label": "Raamatu plaan / Ülevaade",
-      "description": "Sinu täielik raamatu plaan. Sisaldab logline'i, tegelasi, Save the Cat struktuuri, peatükkide ülevaateid. Markdown toetatud.",
       "placeholder": "Kleebi või kirjuta oma plaan siia..."
     },
     "cover": {
