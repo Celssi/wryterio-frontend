@@ -18,6 +18,12 @@ export function chapterToMarkdown(chapter: Chapter, level: number = 2): string {
   const headingPrefix = '#'.repeat(level);
   let md = `${headingPrefix} ${chapter.title}\n\n`;
 
+  if (chapter.description) {
+    md += `*${chapter.description}*\n\n`;
+  }
+  if (chapter.targetWordCount) {
+    md += `Target: ${chapter.targetWordCount} words\n\n`;
+  }
   if (chapter.content) {
     const contentMd = turndown.turndown(chapter.content);
     md += contentMd.trim() + '\n\n';
@@ -40,6 +46,37 @@ export function bookToMarkdown(book: Book): string {
 
   if (book.author) {
     md += `*By ${book.author}*\n\n`;
+  }
+  if (book.description) {
+    md += `### Description\n${book.description}\n\n`;
+  }
+  if (book.targetWordCount) {
+    md += `### Target word count\n${book.targetWordCount}\n\n`;
+  }
+  if (book.bookPlan) {
+    md += `### Book plan\n${book.bookPlan}\n\n`;
+  }
+  if (book.notes && book.notes.length > 0) {
+    md += `### Notes\n`;
+    book.notes.forEach(n => {
+      md += `- ${(n.content || '').replace(/\n/g, ' ').trim()}\n`;
+    });
+    md += '\n';
+  }
+  if (book.storyElements && book.storyElements.length > 0) {
+    md += `### Story elements\n`;
+    book.storyElements.forEach(el => {
+      md += `**${el.type}: ${el.name}**\n${el.description || ''}\n\n`;
+    });
+  }
+  if (book.plotTimeline && book.plotTimeline.length > 0) {
+    md += `### Plot timeline\n`;
+    book.plotTimeline.forEach(p => {
+      md += `- **${p.name}** (${p.percentageStart}-${p.percentageEnd}%, Act ${p.act})\n`;
+      if (p.description) md += `  ${p.description}\n`;
+      if (p.notes) md += `  Notes: ${p.notes}\n`;
+    });
+    md += '\n';
   }
 
   md += '---\n\n';

@@ -32,7 +32,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       chapters: data.chapters,
       author: data.author,
       description: data.description,
+      targetWordCount: data.targetWordCount,
+      notes: data.notes,
       storyElements: data.storyElements,
+      plotTimeline: data.plotTimeline,
+      bookPlan: data.bookPlan,
     };
 
     const markdown = bookToMarkdown(book);
