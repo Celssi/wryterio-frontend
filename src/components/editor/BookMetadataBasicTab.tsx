@@ -143,7 +143,7 @@ export const BookMetadataBasicTab = observer(() => {
         <Box
           mt={1}
           p={{ base: 3, md: 4 }}
-          mx={{ base: -2, md: 0 }}
+          w="full"
           border={currentBook.coverImageUrl ? '1px solid' : '1px dashed'}
           borderColor={colors.borderColor}
           borderRadius="md"
