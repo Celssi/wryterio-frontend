@@ -108,7 +108,7 @@ export const BookMetadataBasicTab = observer(() => {
   };
 
   return (
-    <VStack gap={4} p={4} maxW="800px">
+    <VStack gap={4} p={{ base: 2, md: 4 }} maxW="800px" w="full">
       <Input
         value={currentBook.title}
         onChange={e => bookOperationsStore.updateBookTitle(e.target.value)}
@@ -136,13 +136,14 @@ export const BookMetadataBasicTab = observer(() => {
         />
       </Field.Root>
 
-      <Separator w="full" mb="2" />
+      <Separator w="full" my={1} />
 
       <Field.Root w="full">
         <Field.Label>{t('editor.cover.label')}</Field.Label>
         <Box
-          mt={2}
-          p={4}
+          mt={1}
+          p={{ base: 3, md: 4 }}
+          mx={{ base: -2, md: 0 }}
           border={currentBook.coverImageUrl ? '1px solid' : '1px dashed'}
           borderColor={colors.borderColor}
           borderRadius="md"
@@ -220,7 +221,7 @@ export const BookMetadataBasicTab = observer(() => {
         </Box>
       </Field.Root>
 
-      <Separator w="full" mb="2" />
+      <Separator w="full" my={1} />
 
       <Flex gap={4} direction={{ base: 'column', md: 'row' }} w="full">
         <Input

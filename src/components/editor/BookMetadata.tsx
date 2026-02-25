@@ -41,73 +41,91 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
         borderBottom="1px"
         borderColor={colors.borderColor}
       >
-        <Tabs.List display="flex" justifyContent={{ base: 'center', md: 'start' }}>
-          <Tabs.Trigger
-            value="0"
-            py={2.5}
-            px={{ base: 3, sm: 4 }}
-            _selected={{
+        <Box overflowX="auto" overflowY="hidden" w="full" css={{ WebkitOverflowScrolling: 'touch' }}>
+          <Tabs.List
+            display="flex"
+            justifyContent={{ base: 'flex-start', md: 'start' }}
+            flexWrap="nowrap"
+            minW="max-content"
+            gap={0}
+            >
+            <Tabs.Trigger
+              value="0"
+              py={2.5}
+              px={{ base: 3, sm: 4 }}
+              flexShrink={0}
+              whiteSpace="nowrap"
+              _selected={{
               color: colors.activeTabColor,
               fontWeight: 'semibold',
               borderColor: colors.activeTabColor,
             }}
-            _hover={{ color: colors.headingColor }}
-          >
-            {t('editor.tabs.basicInfo')}
-          </Tabs.Trigger>
-          <Tabs.Trigger
-            value="1"
-            py={2.5}
-            px={{ base: 3, sm: 4 }}
-            _selected={{
+              _hover={{ color: colors.headingColor }}
+            >
+              {t('editor.tabs.basicInfo')}
+            </Tabs.Trigger>
+            <Tabs.Trigger
+              value="1"
+              py={2.5}
+              px={{ base: 3, sm: 4 }}
+              flexShrink={0}
+              whiteSpace="nowrap"
+              _selected={{
               color: colors.activeTabColor,
               fontWeight: 'semibold',
               borderColor: colors.activeTabColor,
             }}
-            _hover={{ color: colors.headingColor }}
-          >
-            {t('editor.tabs.notes')}
-          </Tabs.Trigger>
-          <Tabs.Trigger
-            value="2"
-            py={2.5}
-            px={{ base: 3, sm: 4 }}
-            _selected={{
+              _hover={{ color: colors.headingColor }}
+            >
+              {t('editor.tabs.notes')}
+            </Tabs.Trigger>
+            <Tabs.Trigger
+              value="2"
+              py={2.5}
+              px={{ base: 3, sm: 4 }}
+              flexShrink={0}
+              whiteSpace="nowrap"
+              _selected={{
               color: colors.activeTabColor,
               fontWeight: 'semibold',
               borderColor: colors.activeTabColor,
             }}
-            _hover={{ color: colors.headingColor }}
-          >
-            {t('editor.tabs.storyElements')}
-          </Tabs.Trigger>
-          <Tabs.Trigger
-            value="3"
-            py={2.5}
-            px={{ base: 3, sm: 4 }}
-            _selected={{
+              _hover={{ color: colors.headingColor }}
+            >
+              {t('editor.tabs.storyElements')}
+            </Tabs.Trigger>
+            <Tabs.Trigger
+              value="3"
+              py={2.5}
+              px={{ base: 3, sm: 4 }}
+              flexShrink={0}
+              whiteSpace="nowrap"
+              _selected={{
               color: colors.activeTabColor,
               fontWeight: 'semibold',
               borderColor: colors.activeTabColor,
             }}
-            _hover={{ color: colors.headingColor }}
-          >
-            {t('editor.tabs.plotTimeline')}
-          </Tabs.Trigger>
-          <Tabs.Trigger
-            value="4"
-            py={2.5}
-            px={{ base: 3, sm: 4 }}
-            _selected={{
+              _hover={{ color: colors.headingColor }}
+            >
+              {t('editor.tabs.plotTimeline')}
+            </Tabs.Trigger>
+            <Tabs.Trigger
+              value="4"
+              py={2.5}
+              px={{ base: 3, sm: 4 }}
+              flexShrink={0}
+              whiteSpace="nowrap"
+              _selected={{
               color: colors.activeTabColor,
               fontWeight: 'semibold',
               borderColor: colors.activeTabColor,
             }}
-            _hover={{ color: colors.headingColor }}
-          >
-            {t('editor.tabs.bookPlan')}
-          </Tabs.Trigger>
-        </Tabs.List>
+              _hover={{ color: colors.headingColor }}
+            >
+              {t('editor.tabs.bookPlan')}
+            </Tabs.Trigger>
+          </Tabs.List>
+        </Box>
 
         <Tabs.Content value="0">
           <BookMetadataBasicTab />
