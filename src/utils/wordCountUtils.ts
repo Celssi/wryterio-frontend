@@ -4,7 +4,9 @@
 
 /**
  * Counts the number of words in a given text
- * Strips HTML tags before counting
+ * Strips HTML tags before counting.
+ * Only counts actual words: tokens that contain at least one letter.
+ * Excludes punctuation-only (e.g. "...", "---"), numbers-only, and emoji.
  *
  * @param text The text to count words in
  * @returns The number of words in the text
@@ -18,7 +20,7 @@ export function countWords(text: string): number {
   return strippedText
     .trim()
     .split(/\s+/)
-    .filter(word => word.length > 0).length;
+    .filter(word => word.length > 0 && /\p{L}/u.test(word)).length;
 }
 
 /**
