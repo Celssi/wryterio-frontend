@@ -32,6 +32,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       chapterCount: data.chapters?.length ?? 0,
       bookPlan: data.bookPlan ?? null,
       coverImageUrl: data.coverImageUrl ?? null,
+      plotTimelineCustomActs: data.plotTimelineCustomActs ?? [],
     });
   } catch (error: any) {
     if (error.message === 'Unauthorized') {
@@ -82,6 +83,11 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
         body.coverImageUrl === null || body.coverImageUrl === ''
           ? null
           : String(body.coverImageUrl);
+    }
+    if (body.plotTimelineCustomActs !== undefined) {
+      updates.plotTimelineCustomActs = Array.isArray(body.plotTimelineCustomActs)
+        ? body.plotTimelineCustomActs.filter((a: unknown) => typeof a === 'string')
+        : [];
     }
 
     if (Object.keys(updates).length === 0) {

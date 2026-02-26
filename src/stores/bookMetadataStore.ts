@@ -239,6 +239,46 @@ export class BookMetadataStore {
   }
 
   /**
+   * Add a custom act name for the plot timeline
+   */
+  async addPlotTimelineCustomAct(name: string) {
+    if (!bookStateStore.currentBook) return;
+    const trimmed = name.trim();
+    if (!trimmed) return;
+
+    const customActs = bookStateStore.currentBook.plotTimelineCustomActs || [];
+    if (customActs.includes(trimmed)) return;
+
+    const updatedBook = {
+      ...bookStateStore.currentBook,
+      plotTimelineCustomActs: [...customActs, trimmed],
+    };
+
+    bookStateStore.updateBookInState(updatedBook);
+    bookStateStore.currentBook = updatedBook;
+
+    await bookOperationsStore.saveToStorage();
+  }
+
+  /**
+   * Remove a custom act name from the plot timeline
+   */
+  async removePlotTimelineCustomAct(name: string) {
+    if (!bookStateStore.currentBook) return;
+
+    const customActs = bookStateStore.currentBook.plotTimelineCustomActs || [];
+    const updatedBook = {
+      ...bookStateStore.currentBook,
+      plotTimelineCustomActs: customActs.filter(a => a !== name),
+    };
+
+    bookStateStore.updateBookInState(updatedBook);
+    bookStateStore.currentBook = updatedBook;
+
+    await bookOperationsStore.saveToStorage();
+  }
+
+  /**
    * Update the book plan (outline document)
    */
   async updateBookPlan(bookPlan: string) {

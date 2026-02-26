@@ -26,7 +26,7 @@ export interface StoryElement {
 
 /**
  * Represents a point in the plot timeline.
- * act: 0 = Custom/Other (ungrouped), 1-4 = Save the Cat structure (Act 1, 2A, 2B, 3)
+ * act: 0 = Custom (ungrouped), 1-4 = Save the Cat (Act 1, 2A, 2B, 3), string = custom act name
  */
 export interface PlotTimelinePoint {
   id: string;
@@ -34,7 +34,7 @@ export interface PlotTimelinePoint {
   description: string;
   percentageStart: number;
   percentageEnd: number;
-  act: 0 | 1 | 2 | 3 | 4;
+  act: number | string;
   notes?: string;
 }
 
@@ -64,6 +64,7 @@ export interface Book {
   notes?: Note[];
   storyElements?: StoryElement[];
   plotTimeline?: PlotTimelinePoint[];
+  plotTimelineCustomActs?: string[];
   bookPlan?: string;
   coverImageUrl?: string;
 }

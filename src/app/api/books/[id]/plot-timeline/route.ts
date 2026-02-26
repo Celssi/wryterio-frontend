@@ -16,10 +16,16 @@ function parsePlotPoint(raw: unknown): PlotTimelinePoint | null {
     typeof obj.percentageStart === 'number' ? obj.percentageStart : Number(obj.percentageStart);
   const percentageEnd =
     typeof obj.percentageEnd === 'number' ? obj.percentageEnd : Number(obj.percentageEnd);
-  const actNum = typeof obj.act === 'number' ? obj.act : Number(obj.act);
-  const act = VALID_ACTS.includes(actNum as (typeof VALID_ACTS)[number])
-    ? (actNum as (typeof VALID_ACTS)[number])
-    : 0;
+
+  let act: number | string;
+  if (typeof obj.act === 'string' && obj.act.trim().length > 0) {
+    act = obj.act.trim();
+  } else {
+    const actNum = typeof obj.act === 'number' ? obj.act : Number(obj.act);
+    act = VALID_ACTS.includes(actNum as (typeof VALID_ACTS)[number])
+      ? (actNum as (typeof VALID_ACTS)[number])
+      : 0;
+  }
 
   return {
     id: typeof obj.id === 'string' ? obj.id : uuidv4(),

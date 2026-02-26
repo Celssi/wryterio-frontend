@@ -8,11 +8,12 @@ import { useLocalization } from '@/hooks';
 import type { PlotTimelinePoint } from '@/models/content';
 import { useBookMetadataStore, useBookStateStore } from '@/stores';
 import { Badge, Box, Field, Flex, IconButton, Text, VStack } from '@chakra-ui/react';
-import { Edit2, Plus, Sparkles, Trash2 } from 'lucide-react';
+import { Edit2, Plus, Sparkles, Trash2, X } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { RefObject, useEffect, useRef, useState } from 'react';
 
-const getActLabel = (act: number) => {
+const getActLabel = (act: number | string): string => {
+  if (typeof act === 'string') return act;
   switch (act) {
     case 0:
       return 'Custom';
@@ -29,7 +30,8 @@ const getActLabel = (act: number) => {
   }
 };
 
-const getActColor = (act: number) => {
+const getActColor = (act: number | string): string => {
+  if (typeof act === 'string') return 'gray';
   switch (act) {
     case 0:
       return 'gray';
@@ -56,6 +58,8 @@ export const BookMetadataPlotTimelineTab = observer(() => {
     deletePlotTimelinePoint,
     addPlotTimelinePoint,
     clearPlotTimeline,
+    addPlotTimelineCustomAct,
+    removePlotTimelineCustomAct,
   } = useBookMetadataStore();
 
   const [selectedPoint, setSelectedPoint] = useState<PlotTimelinePoint | null>(null);
@@ -64,13 +68,17 @@ export const BookMetadataPlotTimelineTab = observer(() => {
   const [editName, setEditName] = useState('');
   const [editDescription, setEditDescription] = useState('');
   const [editNotes, setEditNotes] = useState('');
+  const [editAct, setEditAct] = useState<number | string>(0);
 
   // New plot point form
   const [newPointName, setNewPointName] = useState('');
   const [newPointDescription, setNewPointDescription] = useState('');
   const [newPointPercentageStart, setNewPointPercentageStart] = useState('0');
   const [newPointPercentageEnd, setNewPointPercentageEnd] = useState('0');
-  const [newPointAct, setNewPointAct] = useState<0 | 1 | 2 | 3 | 4>(0);
+  const [newPointAct, setNewPointAct] = useState<number | string>(0);
+
+  // Custom act management
+  const [newActName, setNewActName] = useState('');
 
   const cancelRef = useRef<HTMLButtonElement>(null) as RefObject<HTMLButtonElement>;
 
@@ -88,22 +96,31 @@ export const BookMetadataPlotTimelineTab = observer(() => {
     return Math.round((targetWordCount * percentage) / 100);
   };
 
+  const customActs = currentBook.plotTimelineCustomActs || [];
+
   // Group timeline points by act
   const pointsByAct = plotTimeline.reduce(
     (acc, point) => {
-      if (!acc[point.act]) {
-        acc[point.act] = [];
+      const key = point.act;
+      if (!acc[key]) {
+        acc[key] = [];
       }
-      acc[point.act].push(point);
+      acc[key].push(point);
       return acc;
     },
-    {} as Record<number, PlotTimelinePoint[]>
+    {} as Record<number | string, PlotTimelinePoint[]>
   );
 
-  // Sort acts: 1, 2, 3, 4 first (Save the Cat), then 0 (Custom)
-  const sortedActs = Object.keys(pointsByAct)
-    .map(Number)
-    .sort((a, b) => (a === 0 ? 1 : b === 0 ? -1 : a - b));
+  // Sort acts: 1, 2, 3, 4 first (Save the Cat), then 0 (Custom), then custom acts alphabetically
+  const PREDEFINED_ACTS = ['1', '2', '3', '4', '0'];
+  const sortedActs = Object.keys(pointsByAct).sort((a, b) => {
+    const aIdx = PREDEFINED_ACTS.indexOf(a);
+    const bIdx = PREDEFINED_ACTS.indexOf(b);
+    if (aIdx >= 0 && bIdx >= 0) return aIdx - bIdx;
+    if (aIdx >= 0) return -1;
+    if (bIdx >= 0) return 1;
+    return a.localeCompare(b);
+  });
 
   // Set edit fields when a point is selected
   useEffect(() => {
@@ -111,6 +128,7 @@ export const BookMetadataPlotTimelineTab = observer(() => {
       setEditName(selectedPoint.name);
       setEditDescription(selectedPoint.description);
       setEditNotes(selectedPoint.notes || '');
+      setEditAct(selectedPoint.act);
     }
   }, [selectedPoint]);
 
@@ -121,8 +139,17 @@ export const BookMetadataPlotTimelineTab = observer(() => {
         name: editName,
         description: editDescription,
         notes: editNotes,
+        act: editAct,
       });
       setSelectedPoint(null);
+    }
+  };
+
+  const handleAddCustomAct = () => {
+    const trimmed = newActName.trim();
+    if (trimmed && !customActs.includes(trimmed)) {
+      addPlotTimelineCustomAct(trimmed);
+      setNewActName('');
     }
   };
 
@@ -140,12 +167,17 @@ export const BookMetadataPlotTimelineTab = observer(() => {
       percentageEnd >= 0 &&
       percentageEnd <= 100
     ) {
+      const actValue =
+        typeof newPointAct === 'string' && ['0', '1', '2', '3', '4'].includes(newPointAct)
+          ? parseInt(newPointAct, 10)
+          : newPointAct;
+
       addPlotTimelinePoint({
         name: newPointName,
         description: newPointDescription,
         percentageStart,
         percentageEnd,
-        act: newPointAct,
+        act: actValue,
       });
 
       // Reset form
@@ -303,6 +335,48 @@ export const BookMetadataPlotTimelineTab = observer(() => {
           </Button>
         </Box>
 
+      {/* Custom Acts Management */}
+      <Box
+        w="full"
+        maxW="900px"
+        p={4}
+        borderRadius="md"
+        border="1px solid"
+        borderColor={colors.borderColor}
+        bg={colors.contentBgColor}
+      >
+        <Text fontWeight="bold" mb={3} color={colors.textColor}>
+          {t('editor.plotTimeline.customActs')}
+        </Text>
+        <VStack gap={2} alignItems="start" w="full">
+          {customActs.map(actName => (
+            <Flex key={actName} align="center" gap={2} w="full">
+              <Text color={colors.textColor}>{actName}</Text>
+              <IconButton
+                size="xs"
+                variant="ghost"
+                colorPalette="red"
+                onClick={() => removePlotTimelineCustomAct(actName)}
+                aria-label={t('editor.plotTimeline.removeAct')}
+              >
+                <X size={14} />
+              </IconButton>
+            </Flex>
+          ))}
+          <Flex gap={2} w="full" maxW="300px">
+            <Input
+              value={newActName}
+              onChange={e => setNewActName(e.target.value)}
+              placeholder={t('editor.plotTimeline.addActPlaceholder')}
+              onKeyDown={e => e.key === 'Enter' && handleAddCustomAct()}
+            />
+            <Button size="sm" onClick={handleAddCustomAct} disabled={!newActName.trim()}>
+              {t('editor.plotTimeline.addCustomAct')}
+            </Button>
+          </Flex>
+        </VStack>
+      </Box>
+
       {/* Add New Plot Point Form - always visible so user can start manually or add to existing */}
       <Box
         w="full"
@@ -362,8 +436,15 @@ export const BookMetadataPlotTimelineTab = observer(() => {
             <Field.Root flex="1" minW="120px">
               <Field.Label>{t('editor.plotTimeline.act')}</Field.Label>
               <select
-                value={newPointAct}
-                onChange={e => setNewPointAct(parseInt(e.target.value) as 0 | 1 | 2 | 3 | 4)}
+                value={typeof newPointAct === 'number' ? String(newPointAct) : newPointAct}
+                onChange={e => {
+                  const v = e.target.value;
+                  if (['0', '1', '2', '3', '4'].includes(v)) {
+                    setNewPointAct(parseInt(v, 10));
+                  } else {
+                    setNewPointAct(v);
+                  }
+                }}
                 style={{
                   padding: '8px',
                   borderRadius: '4px',
@@ -373,11 +454,16 @@ export const BookMetadataPlotTimelineTab = observer(() => {
                   width: '100%',
                 }}
               >
-                <option value={0}>{t('editor.plotTimeline.actCustom')}</option>
-                <option value={1}>Act 1</option>
-                <option value={2}>Act 2A</option>
-                <option value={3}>Act 2B</option>
-                <option value={4}>Act 3</option>
+                <option value="0">{t('editor.plotTimeline.actCustom')}</option>
+                <option value="1">Act 1</option>
+                <option value="2">Act 2A</option>
+                <option value="3">Act 2B</option>
+                <option value="4">Act 3</option>
+                {customActs.map(name => (
+                  <option key={name} value={name}>
+                    {name}
+                  </option>
+                ))}
               </select>
             </Field.Root>
           </Flex>
@@ -601,6 +687,40 @@ export const BookMetadataPlotTimelineTab = observer(() => {
                   placeholder={t('editor.plotTimeline.notesPlaceholder')}
                   minHeight="150px"
                 />
+              </Field.Root>
+
+              <Field.Root w="full">
+                <Field.Label>{t('editor.plotTimeline.act')}</Field.Label>
+                <select
+                  value={typeof editAct === 'number' ? String(editAct) : editAct}
+                  onChange={e => {
+                    const v = e.target.value;
+                    if (['0', '1', '2', '3', '4'].includes(v)) {
+                      setEditAct(parseInt(v, 10));
+                    } else {
+                      setEditAct(v);
+                    }
+                  }}
+                  style={{
+                    padding: '8px',
+                    borderRadius: '4px',
+                    border: `1px solid ${colors.borderColor}`,
+                    backgroundColor: colors.textareaHoverBg,
+                    color: colors.textColor,
+                    width: '100%',
+                  }}
+                >
+                  <option value="0">{t('editor.plotTimeline.actCustom')}</option>
+                  <option value="1">Act 1</option>
+                  <option value="2">Act 2A</option>
+                  <option value="3">Act 2B</option>
+                  <option value="4">Act 3</option>
+                  {customActs.map(name => (
+                    <option key={name} value={name}>
+                      {name}
+                    </option>
+                  ))}
+                </select>
               </Field.Root>
             </VStack>
 
