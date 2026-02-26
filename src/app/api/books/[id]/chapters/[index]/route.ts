@@ -1,4 +1,5 @@
 import { getApiUserId } from '@/lib/apiTokenAuth';
+import { isMeaningfulContent } from '@/lib/apiValidation';
 import { adminDb } from '@/lib/firebase-admin';
 import { Book } from '@/models/content';
 import { chapterToMarkdownByIndex, htmlContentToMarkdown } from '@/utils/bookToMarkdown';
@@ -67,12 +68,22 @@ export async function PUT(
       description?: string;
       targetWordCount?: string;
     } = {};
-    if (title !== undefined) updates.title = title;
-    if (contentMd !== undefined && contentMd.trim().length > 0) {
-      updates.content = await markdownToHtml(contentMd);
+    if (isMeaningfulContent(title)) updates.title = title;
+    if (isMeaningfulContent(contentMd)) {
+      updates.content = await markdownToHtml(contentMd!);
     }
-    if (description !== undefined) updates.description = description;
-    if (targetWordCount !== undefined) updates.targetWordCount = targetWordCount;
+    if (isMeaningfulContent(description)) updates.description = description;
+    if (isMeaningfulContent(targetWordCount)) updates.targetWordCount = targetWordCount;
+
+    if (Object.keys(updates).length === 0) {
+      return NextResponse.json(
+        {
+          error:
+            'No valid updates. Rejecting placeholder values (e.g. "null"). Pass real content or omit content when updating only metadata.',
+        },
+        { status: 400 }
+      );
+    }
 
     chapters[chapterIndex - 1] = { ...chapter, ...updates };
     await bookRef.update({ chapters });

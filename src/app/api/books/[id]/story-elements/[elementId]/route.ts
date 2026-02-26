@@ -1,4 +1,5 @@
 import { getApiUserId } from '@/lib/apiTokenAuth';
+import { isMeaningfulContent } from '@/lib/apiValidation';
 import { adminDb } from '@/lib/firebase-admin';
 import { StoryElement } from '@/models/content';
 import { NextRequest, NextResponse } from 'next/server';
@@ -55,9 +56,19 @@ export async function PUT(
     }
 
     const updates: Partial<StoryElement> = {};
-    if (name !== undefined) updates.name = name;
-    if (description !== undefined) updates.description = description;
+    if (isMeaningfulContent(name)) updates.name = name!;
+    if (isMeaningfulContent(description)) updates.description = description!;
     if (type !== undefined) updates.type = type;
+
+    if (Object.keys(updates).length === 0) {
+      return NextResponse.json(
+        {
+          error:
+            'No valid updates. Rejecting placeholder values (e.g. "null"). Pass real content or omit fields.',
+        },
+        { status: 400 }
+      );
+    }
 
     storyElements[idx] = { ...storyElements[idx], ...updates };
     await bookRef.update({ storyElements });

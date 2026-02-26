@@ -1,4 +1,5 @@
 import { getApiUserId } from '@/lib/apiTokenAuth';
+import { isMeaningfulContent } from '@/lib/apiValidation';
 import { adminDb } from '@/lib/firebase-admin';
 import { Chapter } from '@/models/content';
 import { markdownToHtml } from '@/utils/markdownToHtml';
@@ -23,8 +24,11 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const targetWordCount =
       typeof body?.targetWordCount === 'string' ? body.targetWordCount.trim() : undefined;
 
-    if (!title) {
-      return NextResponse.json({ error: 'Title is required' }, { status: 400 });
+    if (!isMeaningfulContent(title)) {
+      return NextResponse.json(
+        { error: 'Title is required and must not be a placeholder (e.g. "null")' },
+        { status: 400 }
+      );
     }
 
     const bookRef = adminDb.collection('users').doc(userId).collection('books').doc(id);
@@ -37,14 +41,14 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const data = bookDoc.data();
     const chapters: Chapter[] = Array.isArray(data?.chapters) ? [...data.chapters] : [];
 
-    const htmlContent = contentMd ? await markdownToHtml(contentMd) : '';
+    const htmlContent = isMeaningfulContent(contentMd) ? await markdownToHtml(contentMd!) : '';
     const newChapter: Chapter = {
       id: uuidv4(),
       title,
       content: htmlContent,
       subchapters: [],
-      ...(description !== undefined && { description }),
-      ...(targetWordCount !== undefined && { targetWordCount }),
+      ...(isMeaningfulContent(description) && { description: description! }),
+      ...(isMeaningfulContent(targetWordCount) && { targetWordCount: targetWordCount! }),
     };
     chapters.push(newChapter);
 

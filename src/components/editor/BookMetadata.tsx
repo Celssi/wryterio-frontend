@@ -41,14 +41,19 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
         borderBottom="1px"
         borderColor={colors.borderColor}
       >
-        <Box overflowX="auto" overflowY="hidden" w="full" css={{ WebkitOverflowScrolling: 'touch' }}>
+        <Box
+          overflowX="auto"
+          overflowY="hidden"
+          w="full"
+          css={{ WebkitOverflowScrolling: 'touch' }}
+        >
           <Tabs.List
             display="flex"
             justifyContent={{ base: 'flex-start', md: 'start' }}
             flexWrap="nowrap"
             minW="max-content"
             gap={0}
-            >
+          >
             <Tabs.Trigger
               value="0"
               py={2.5}
@@ -56,10 +61,10 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
               flexShrink={0}
               whiteSpace="nowrap"
               _selected={{
-              color: colors.activeTabColor,
-              fontWeight: 'semibold',
-              borderColor: colors.activeTabColor,
-            }}
+                color: colors.activeTabColor,
+                fontWeight: 'semibold',
+                borderColor: colors.activeTabColor,
+              }}
               _hover={{ color: colors.headingColor }}
             >
               {t('editor.tabs.basicInfo')}
@@ -71,10 +76,10 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
               flexShrink={0}
               whiteSpace="nowrap"
               _selected={{
-              color: colors.activeTabColor,
-              fontWeight: 'semibold',
-              borderColor: colors.activeTabColor,
-            }}
+                color: colors.activeTabColor,
+                fontWeight: 'semibold',
+                borderColor: colors.activeTabColor,
+              }}
               _hover={{ color: colors.headingColor }}
             >
               {t('editor.tabs.notes')}
@@ -86,10 +91,10 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
               flexShrink={0}
               whiteSpace="nowrap"
               _selected={{
-              color: colors.activeTabColor,
-              fontWeight: 'semibold',
-              borderColor: colors.activeTabColor,
-            }}
+                color: colors.activeTabColor,
+                fontWeight: 'semibold',
+                borderColor: colors.activeTabColor,
+              }}
               _hover={{ color: colors.headingColor }}
             >
               {t('editor.tabs.storyElements')}
@@ -101,10 +106,10 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
               flexShrink={0}
               whiteSpace="nowrap"
               _selected={{
-              color: colors.activeTabColor,
-              fontWeight: 'semibold',
-              borderColor: colors.activeTabColor,
-            }}
+                color: colors.activeTabColor,
+                fontWeight: 'semibold',
+                borderColor: colors.activeTabColor,
+              }}
               _hover={{ color: colors.headingColor }}
             >
               {t('editor.tabs.plotTimeline')}
@@ -116,10 +121,10 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
               flexShrink={0}
               whiteSpace="nowrap"
               _selected={{
-              color: colors.activeTabColor,
-              fontWeight: 'semibold',
-              borderColor: colors.activeTabColor,
-            }}
+                color: colors.activeTabColor,
+                fontWeight: 'semibold',
+                borderColor: colors.activeTabColor,
+              }}
               _hover={{ color: colors.headingColor }}
             >
               {t('editor.tabs.bookPlan')}
