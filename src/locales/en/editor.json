@@ -103,8 +103,9 @@
       }
     },
     "plotTimeline": {
-      "description": "Create a plot timeline using the Save the Cat structure to organize your story's key moments.",
+      "description": "Create a plot timeline to organize your story's key moments. Add your own points manually or use the Save the Cat template.",
       "generateTemplate": "Generate Save the Cat Template",
+      "actCustom": "Custom",
       "noTargetWordCount": "Set a target word count in the Basic Info tab to see word count suggestions.",
       "notes": "Your Notes",
       "notesPlaceholder": "Add your notes about this plot point...",

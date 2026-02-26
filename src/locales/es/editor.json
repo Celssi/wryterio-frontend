@@ -102,8 +102,9 @@
       }
     },
     "plotTimeline": {
-      "description": "Crea una línea de tiempo de la trama usando la estructura Save the Cat para organizar los momentos clave de tu historia.",
+      "description": "Crea una línea de tiempo de la trama para organizar los momentos clave de tu historia. Añade tus propios puntos manualmente o usa la plantilla Save the Cat.",
       "generateTemplate": "Generar Plantilla Save the Cat",
+      "actCustom": "Personalizado",
       "noTargetWordCount": "Establece un conteo de palabras objetivo en la pestaña Información Básica para ver sugerencias de conteo de palabras.",
       "notes": "Tus Notas",
       "notesPlaceholder": "Añade tus notas sobre este punto de la trama...",

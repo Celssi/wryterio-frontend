@@ -102,8 +102,9 @@
       }
     },
     "plotTimeline": {
-      "description": "Créez une chronologie de l'intrigue en utilisant la structure Save the Cat pour organiser les moments clés de votre histoire.",
+      "description": "Créez une chronologie de l'intrigue pour organiser les moments clés de votre histoire. Ajoutez vos propres points manuellement ou utilisez le modèle Save the Cat.",
       "generateTemplate": "Générer le Modèle Save the Cat",
+      "actCustom": "Personnalisé",
       "noTargetWordCount": "Définissez un nombre de mots cible dans l'onglet Informations de Base pour voir les suggestions de nombre de mots.",
       "notes": "Vos Notes",
       "notesPlaceholder": "Ajoutez vos notes sur ce point de l'intrigue...",

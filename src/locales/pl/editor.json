@@ -102,8 +102,9 @@
       }
     },
     "plotTimeline": {
-      "description": "Utwórz oś czasu fabuły za pomocą struktury Save the Cat, aby uporządkować kluczowe momenty swojej historii.",
+      "description": "Utwórz oś czasu fabuły, aby uporządkować kluczowe momenty swojej historii. Dodaj własne punkty ręcznie lub użyj szablonu Save the Cat.",
       "generateTemplate": "Generuj szablon Save the Cat",
+      "actCustom": "Własny",
       "noTargetWordCount": "Ustaw docelową liczbę słów w zakładce Podstawowe informacje, aby zobaczyć sugestie dotyczące liczby słów.",
       "notes": "Twoje notatki",
       "notesPlaceholder": "Dodaj swoje notatki o tym punkcie fabuły...",

@@ -102,8 +102,9 @@
       }
     },
     "plotTimeline": {
-      "description": "Loo süžee ajatelg Save the Cat struktuuri abil, et korraldada oma loo võtmemomendid.",
+      "description": "Loo süžee ajatelg, et korraldada oma loo võtmemomendid. Lisa oma punktid käsitsi või kasuta Save the Cat malli.",
       "generateTemplate": "Genereeri Save the Cat mall",
+      "actCustom": "Kohandatud",
       "noTargetWordCount": "Määra eesmärgiline sõnade arv Põhiinfo vahekaardil, et näha sõnade arvu soovitusi.",
       "notes": "Sinu märkmed",
       "notesPlaceholder": "Lisa oma märkmed selle süžeepunkti kohta...",

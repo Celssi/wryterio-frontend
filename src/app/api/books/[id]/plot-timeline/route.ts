@@ -4,7 +4,7 @@ import { PlotTimelinePoint } from '@/models/content';
 import { NextRequest, NextResponse } from 'next/server';
 import { v4 as uuidv4 } from 'uuid';
 
-const VALID_ACTS = [1, 2, 3, 4] as const;
+const VALID_ACTS = [0, 1, 2, 3, 4] as const;
 
 function parsePlotPoint(raw: unknown): PlotTimelinePoint | null {
   if (!raw || typeof raw !== 'object') return null;
@@ -19,7 +19,7 @@ function parsePlotPoint(raw: unknown): PlotTimelinePoint | null {
   const actNum = typeof obj.act === 'number' ? obj.act : Number(obj.act);
   const act = VALID_ACTS.includes(actNum as (typeof VALID_ACTS)[number])
     ? (actNum as (typeof VALID_ACTS)[number])
-    : 1;
+    : 0;
 
   return {
     id: typeof obj.id === 'string' ? obj.id : uuidv4(),

@@ -14,6 +14,8 @@ import { RefObject, useEffect, useRef, useState } from 'react';
 
 const getActLabel = (act: number) => {
   switch (act) {
+    case 0:
+      return 'Custom';
     case 1:
       return 'Act 1';
     case 2:
@@ -23,12 +25,14 @@ const getActLabel = (act: number) => {
     case 4:
       return 'Act 3';
     default:
-      return 'Act 1';
+      return 'Custom';
   }
 };
 
 const getActColor = (act: number) => {
   switch (act) {
+    case 0:
+      return 'gray';
     case 1:
       return 'blue';
     case 2:
@@ -66,7 +70,7 @@ export const BookMetadataPlotTimelineTab = observer(() => {
   const [newPointDescription, setNewPointDescription] = useState('');
   const [newPointPercentageStart, setNewPointPercentageStart] = useState('0');
   const [newPointPercentageEnd, setNewPointPercentageEnd] = useState('0');
-  const [newPointAct, setNewPointAct] = useState<1 | 2 | 3 | 4>(1);
+  const [newPointAct, setNewPointAct] = useState<0 | 1 | 2 | 3 | 4>(0);
 
   const cancelRef = useRef<HTMLButtonElement>(null) as RefObject<HTMLButtonElement>;
 
@@ -96,10 +100,10 @@ export const BookMetadataPlotTimelineTab = observer(() => {
     {} as Record<number, PlotTimelinePoint[]>
   );
 
-  // Sort acts
+  // Sort acts: 1, 2, 3, 4 first (Save the Cat), then 0 (Custom)
   const sortedActs = Object.keys(pointsByAct)
     .map(Number)
-    .sort((a, b) => a - b);
+    .sort((a, b) => (a === 0 ? 1 : b === 0 ? -1 : a - b));
 
   // Set edit fields when a point is selected
   useEffect(() => {
@@ -149,7 +153,7 @@ export const BookMetadataPlotTimelineTab = observer(() => {
       setNewPointDescription('');
       setNewPointPercentageStart('0');
       setNewPointPercentageEnd('0');
-      setNewPointAct(1);
+      setNewPointAct(0);
     }
   };
 
@@ -174,14 +178,13 @@ export const BookMetadataPlotTimelineTab = observer(() => {
 
   return (
     <VStack gap={4} p={4} alignItems="start" w="full">
-      {/* Generate Template Button */}
-      {!hasTimeline && (
-        <Box w="full" maxW="800px" borderBottom={`1px solid ${colors.borderColor}`} pb={8}>
-          <Text mb={4} color={colors.textColor}>
-            {t('editor.plotTimeline.description')}
-          </Text>
-          <Button
-            onClick={() => {
+      {/* Description and Generate Template - shown when empty or as option when has timeline */}
+      <Box w="full" maxW="900px" borderBottom={`1px solid ${colors.borderColor}`} pb={6}>
+        <Text mb={4} color={colors.textColor}>
+          {t('editor.plotTimeline.description')}
+        </Text>
+        <Button
+          onClick={() => {
               const plotPoints = [
                 {
                   name: t('editor.plotTimeline.points.openingImage.name'),
@@ -299,7 +302,103 @@ export const BookMetadataPlotTimelineTab = observer(() => {
             </Flex>
           </Button>
         </Box>
-      )}
+
+      {/* Add New Plot Point Form - always visible so user can start manually or add to existing */}
+      <Box
+        w="full"
+        maxW="900px"
+        p={4}
+        borderRadius="md"
+        border="1px solid"
+        borderColor={colors.borderColor}
+        bg={colors.contentBgColor}
+      >
+        <Text fontWeight="bold" mb={3} color={colors.textColor}>
+          {t('editor.plotTimeline.addNewPoint')}
+        </Text>
+        <VStack gap={3} alignItems="start">
+          <Field.Root>
+            <Field.Label>{t('editor.plotTimeline.pointName')}</Field.Label>
+            <Input
+              value={newPointName}
+              onChange={e => setNewPointName(e.target.value)}
+              placeholder={t('editor.plotTimeline.pointNamePlaceholder')}
+            />
+          </Field.Root>
+
+          <Field.Root>
+            <Field.Label>{t('editor.plotTimeline.pointDescription')}</Field.Label>
+            <MarkdownTextarea
+              value={newPointDescription}
+              onChange={e => setNewPointDescription(e.target.value)}
+              placeholder={t('editor.plotTimeline.pointDescriptionPlaceholder')}
+              minHeight="80px"
+            />
+          </Field.Root>
+
+          <Flex gap={3} w="full" wrap="wrap">
+            <Field.Root flex="1" minW="120px">
+              <Field.Label>{t('editor.plotTimeline.percentageStart')}</Field.Label>
+              <Input
+                type="number"
+                min="0"
+                max="100"
+                value={newPointPercentageStart}
+                onChange={e => setNewPointPercentageStart(e.target.value)}
+              />
+            </Field.Root>
+
+            <Field.Root flex="1" minW="120px">
+              <Field.Label>{t('editor.plotTimeline.percentageEnd')}</Field.Label>
+              <Input
+                type="number"
+                min="0"
+                max="100"
+                value={newPointPercentageEnd}
+                onChange={e => setNewPointPercentageEnd(e.target.value)}
+              />
+            </Field.Root>
+
+            <Field.Root flex="1" minW="120px">
+              <Field.Label>{t('editor.plotTimeline.act')}</Field.Label>
+              <select
+                value={newPointAct}
+                onChange={e => setNewPointAct(parseInt(e.target.value) as 0 | 1 | 2 | 3 | 4)}
+                style={{
+                  padding: '8px',
+                  borderRadius: '4px',
+                  border: `1px solid ${colors.borderColor}`,
+                  backgroundColor: colors.textareaHoverBg,
+                  color: colors.textColor,
+                  width: '100%',
+                }}
+              >
+                <option value={0}>{t('editor.plotTimeline.actCustom')}</option>
+                <option value={1}>Act 1</option>
+                <option value={2}>Act 2A</option>
+                <option value={3}>Act 2B</option>
+                <option value={4}>Act 3</option>
+              </select>
+            </Field.Root>
+          </Flex>
+
+          <Button
+            onClick={handleAddNewPoint}
+            disabled={
+              !newPointName.trim() ||
+              !newPointDescription.trim() ||
+              isNaN(parseInt(newPointPercentageStart)) ||
+              isNaN(parseInt(newPointPercentageEnd))
+            }
+            size="sm"
+          >
+            <Flex align="center" gap={2}>
+              <Plus size={14} />
+              <Text>{t('editor.plotTimeline.addPoint')}</Text>
+            </Flex>
+          </Button>
+        </VStack>
+      </Box>
 
       {/* Timeline Display */}
       {hasTimeline && (
@@ -333,101 +432,6 @@ export const BookMetadataPlotTimelineTab = observer(() => {
               </Text>
             </Box>
           )}
-
-          {/* Add New Plot Point Form */}
-          <Box
-            mb={6}
-            p={4}
-            borderRadius="md"
-            border="1px solid"
-            borderColor={colors.borderColor}
-            bg={colors.contentBgColor}
-          >
-            <Text fontWeight="bold" mb={3} color={colors.textColor}>
-              {t('editor.plotTimeline.addNewPoint')}
-            </Text>
-            <VStack gap={3} alignItems="start">
-              <Field.Root>
-                <Field.Label>{t('editor.plotTimeline.pointName')}</Field.Label>
-                <Input
-                  value={newPointName}
-                  onChange={e => setNewPointName(e.target.value)}
-                  placeholder={t('editor.plotTimeline.pointNamePlaceholder')}
-                />
-              </Field.Root>
-
-              <Field.Root>
-                <Field.Label>{t('editor.plotTimeline.pointDescription')}</Field.Label>
-                <MarkdownTextarea
-                  value={newPointDescription}
-                  onChange={e => setNewPointDescription(e.target.value)}
-                  placeholder={t('editor.plotTimeline.pointDescriptionPlaceholder')}
-                  minHeight="80px"
-                />
-              </Field.Root>
-
-              <Flex gap={3} w="full" wrap="wrap">
-                <Field.Root flex="1" minW="120px">
-                  <Field.Label>{t('editor.plotTimeline.percentageStart')}</Field.Label>
-                  <Input
-                    type="number"
-                    min="0"
-                    max="100"
-                    value={newPointPercentageStart}
-                    onChange={e => setNewPointPercentageStart(e.target.value)}
-                  />
-                </Field.Root>
-
-                <Field.Root flex="1" minW="120px">
-                  <Field.Label>{t('editor.plotTimeline.percentageEnd')}</Field.Label>
-                  <Input
-                    type="number"
-                    min="0"
-                    max="100"
-                    value={newPointPercentageEnd}
-                    onChange={e => setNewPointPercentageEnd(e.target.value)}
-                  />
-                </Field.Root>
-
-                <Field.Root flex="1" minW="120px">
-                  <Field.Label>{t('editor.plotTimeline.act')}</Field.Label>
-                  <select
-                    value={newPointAct}
-                    onChange={e => setNewPointAct(parseInt(e.target.value) as 1 | 2 | 3 | 4)}
-                    style={{
-                      padding: '8px',
-                      borderRadius: '4px',
-                      border: `1px solid ${colors.borderColor}`,
-                      backgroundColor: colors.textareaHoverBg,
-                      color: colors.textColor,
-                      width: '100%',
-                    }}
-                  >
-                    <option value={1}>Act 1</option>
-                    <option value={2}>Act 2A</option>
-                    <option value={3}>Act 2B</option>
-                    <option value={4}>Act 3</option>
-                  </select>
-                </Field.Root>
-              </Flex>
-
-              <Button
-                onClick={handleAddNewPoint}
-                disabled={
-                  !newPointName.trim() ||
-                  !newPointDescription.trim() ||
-                  isNaN(parseInt(newPointPercentageStart)) ||
-                  isNaN(parseInt(newPointPercentageEnd))
-                }
-                size="sm"
-              >
-                <Flex align="center" gap={2}>
-                  <Plus size={14} />
-                  <Text>{t('editor.plotTimeline.addPoint')}</Text>
-                </Flex>
-              </Button>
-            </VStack>
-          </Box>
 
           <VStack gap={6} alignItems="start" w="full">
             {sortedActs.map(act => (

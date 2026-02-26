@@ -102,8 +102,9 @@
       }
     },
     "plotTimeline": {
-      "description": "Opprett en handlingstidslinje ved hjelp av Save the Cat-strukturen for å organisere historiens nøkkelmomenter.",
+      "description": "Opprett en handlingstidslinje for å organisere historiens nøkkelmomenter. Legg til egne punkter manuelt eller bruk Save the Cat-malen.",
       "generateTemplate": "Generer Save the Cat-mal",
+      "actCustom": "Egendefinert",
       "noTargetWordCount": "Angi et mål for antall ord i fanen Grunnleggende info for å se forslag til ordtelling.",
       "notes": "Dine notater",
       "notesPlaceholder": "Legg til dine notater om dette handlingspunktet...",

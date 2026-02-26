@@ -102,8 +102,9 @@
       }
     },
     "plotTimeline": {
-      "description": "Opret en plot-tidslinje ved hjælp af Save the Cat-strukturen for at organisere din histories nøglemoments.",
+      "description": "Opret en plot-tidslinje for at organisere din histories nøglemomenter. Tilføj egne punkter manuelt eller brug Save the Cat-skabelonen.",
       "generateTemplate": "Generer Save the Cat-skabelon",
+      "actCustom": "Brugerdefineret",
       "noTargetWordCount": "Indstil et mål for ordtælling i fanen Grundlæggende Info for at se ordtællingsforslag.",
       "notes": "Dine Noter",
       "notesPlaceholder": "Tilføj dine noter om dette plotpunkt...",

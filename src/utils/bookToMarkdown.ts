@@ -72,7 +72,8 @@ export function bookToMarkdown(book: Book): string {
   if (book.plotTimeline && book.plotTimeline.length > 0) {
     md += `### Plot timeline\n`;
     book.plotTimeline.forEach(p => {
-      md += `- **${p.name}** (${p.percentageStart}-${p.percentageEnd}%, Act ${p.act})\n`;
+      const actLabel = p.act === 0 ? 'Custom' : `Act ${p.act}`;
+      md += `- **${p.name}** (${p.percentageStart}-${p.percentageEnd}%, ${actLabel})\n`;
       if (p.description) md += `  ${p.description}\n`;
       if (p.notes) md += `  Notes: ${p.notes}\n`;
     });

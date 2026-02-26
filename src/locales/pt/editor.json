@@ -102,8 +102,9 @@
       }
     },
     "plotTimeline": {
-      "description": "Crie uma linha do tempo do enredo usando a estrutura Save the Cat para organizar os momentos-chave da sua história.",
+      "description": "Crie uma linha do tempo do enredo para organizar os momentos-chave da sua história. Adicione seus próprios pontos manualmente ou use o modelo Save the Cat.",
       "generateTemplate": "Gerar Modelo Save the Cat",
+      "actCustom": "Personalizado",
       "noTargetWordCount": "Defina uma meta de palavras na aba Informações Básicas para ver sugestões de contagem de palavras.",
       "notes": "Suas Notas",
       "notesPlaceholder": "Adicione suas notas sobre este ponto do enredo...",

@@ -102,8 +102,9 @@
       }
     },
     "plotTimeline": {
-      "description": "Erstelle einen Handlungszeitstrahl mit der Save the Cat-Struktur, um die Schlüsselmomente deiner Geschichte zu organisieren.",
+      "description": "Erstelle einen Handlungszeitstrahl, um die Schlüsselmomente deiner Geschichte zu organisieren. Füge eigene Punkte manuell hinzu oder nutze die Save the Cat-Vorlage.",
       "generateTemplate": "Save the Cat-Vorlage generieren",
+      "actCustom": "Benutzerdefiniert",
       "noTargetWordCount": "Lege eine Ziel-Wortzahl in der Registerkarte Grundinformationen fest, um Wortzahlvorschläge zu sehen.",
       "notes": "Deine Notizen",
       "notesPlaceholder": "Füge deine Notizen zu diesem Handlungspunkt hinzu...",

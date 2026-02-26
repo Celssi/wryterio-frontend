@@ -103,8 +103,9 @@
       }
     },
     "plotTimeline": {
-      "description": "Luo juonen aikajana käyttäen Save the Cat -rakennetta järjestääksesi tarinasi avainhetket.",
+      "description": "Luo juonen aikajana järjestääksesi tarinasi avainhetket. Lisää omat pisteet manuaalisesti tai käytä Save the Cat -pohjaa.",
       "generateTemplate": "Luo Save the Cat -pohja",
+      "actCustom": "Oma",
       "noTargetWordCount": "Aseta tavoitesanamäärä Perustiedot-välilehdellä nähdäksesi sanamääräehdotukset.",
       "notes": "Muistiinpanosi",
       "notesPlaceholder": "Lisää muistiinpanosi tästä juonipisteestä...",

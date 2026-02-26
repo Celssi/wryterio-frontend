@@ -102,8 +102,9 @@
       }
     },
     "plotTimeline": {
-      "description": "Skapa en handlingstidslinje med Save the Cat-strukturen för att organisera din berättelses nyckelmoment.",
+      "description": "Skapa en handlingstidslinje för att organisera din berättelses nyckelmoment. Lägg till egna punkter manuellt eller använd Save the Cat-mallen.",
       "generateTemplate": "Generera Save the Cat-mall",
+      "actCustom": "Anpassad",
       "noTargetWordCount": "Ange ett målordantal på fliken Grundläggande info för att se ordantalförslag.",
       "notes": "Dina anteckningar",
       "notesPlaceholder": "Lägg till dina anteckningar om denna handlingspunkt...",
