@@ -80,8 +80,28 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     const userId = await getApiUserId(request);
     const { id } = await params;
 
-    const body = await request.json();
-    const rawPoints = Array.isArray(body?.plotTimeline) ? body.plotTimeline : [];
+    let rawPoints: unknown[] = [];
+    try {
+      const body = await request.json();
+      if (Array.isArray(body?.plotTimeline)) {
+        rawPoints = body.plotTimeline;
+      } else if (typeof body?.plotTimelineJson === 'string') {
+        try {
+          const parsed = JSON.parse(body.plotTimelineJson);
+          rawPoints = Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return NextResponse.json(
+            { error: 'plotTimelineJson must be valid JSON array' },
+            { status: 400 }
+          );
+        }
+      }
+    } catch (parseError: any) {
+      return NextResponse.json(
+        { error: 'Invalid JSON body', detail: parseError?.message },
+        { status: 400 }
+      );
+    }
 
     const plotTimeline: PlotTimelinePoint[] = [];
     for (const raw of rawPoints) {
@@ -104,6 +124,9 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error updating plot timeline:', error);
-    return NextResponse.json({ error: 'Failed to update plot timeline' }, { status: 500 });
+    return NextResponse.json(
+      { error: 'Failed to update plot timeline', detail: error?.message },
+      { status: 500 }
+    );
   }
 }
