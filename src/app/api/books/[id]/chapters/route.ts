@@ -1,10 +1,12 @@
 import { getApiUserId } from '@/lib/apiTokenAuth';
-import { isMeaningfulContent } from '@/lib/apiValidation';
+import { isMeaningfulContent, validateContentSize } from '@/lib/apiValidation';
 import { adminDb } from '@/lib/firebase-admin';
 import { Chapter } from '@/models/content';
 import { markdownToHtml } from '@/utils/markdownToHtml';
 import { NextRequest, NextResponse } from 'next/server';
 import { v4 as uuidv4 } from 'uuid';
+
+export const maxDuration = 60;
 
 /**
  * POST /api/books/[id]/chapters
@@ -29,6 +31,11 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         { error: 'Title is required and must not be a placeholder (e.g. "null")' },
         { status: 400 }
       );
+    }
+
+    const contentSizeError = validateContentSize(contentMd, 'Chapter content');
+    if (contentSizeError) {
+      return NextResponse.json({ error: contentSizeError }, { status: 413 });
     }
 
     const bookRef = adminDb.collection('users').doc(userId).collection('books').doc(id);

@@ -4,6 +4,8 @@ import { Book } from '@/models/content';
 import { bookToMarkdown } from '@/utils/bookToMarkdown';
 import { NextRequest, NextResponse } from 'next/server';
 
+export const maxDuration = 60;
+
 /**
  * GET /api/books/[id]/export
  * Export a book as markdown.

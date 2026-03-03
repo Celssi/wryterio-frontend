@@ -23,7 +23,9 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['@chakra-ui/react'],
     serverActions: {
       allowedOrigins: ['localhost:3000', 'wryterio.com', 'www.wryterio.com'],
+      bodySizeLimit: '8mb',
     },
+    proxyClientMaxBodySize: '8mb',
   },
   webpack: (config, { isServer }) => {
     // Only apply these fallbacks on the client side

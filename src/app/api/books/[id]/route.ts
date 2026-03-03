@@ -1,6 +1,9 @@
 import { getApiUserId } from '@/lib/apiTokenAuth';
+import { validateContentSize } from '@/lib/apiValidation';
 import { adminDb } from '@/lib/firebase-admin';
 import { NextRequest, NextResponse } from 'next/server';
+
+export const maxDuration = 60;
 
 /**
  * GET /api/books/[id]
@@ -63,6 +66,16 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
 
     const body = await request.json();
     const updates: Record<string, unknown> = {};
+
+    if (body.bookPlan !== undefined) {
+      const bookPlanSizeError = validateContentSize(
+        typeof body.bookPlan === 'string' ? body.bookPlan : String(body.bookPlan),
+        'Book plan'
+      );
+      if (bookPlanSizeError) {
+        return NextResponse.json({ error: bookPlanSizeError }, { status: 413 });
+      }
+    }
 
     if (typeof body.title === 'string') {
       updates.title = body.title.trim();

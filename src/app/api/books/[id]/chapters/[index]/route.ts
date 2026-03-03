@@ -1,10 +1,12 @@
 import { getApiUserId } from '@/lib/apiTokenAuth';
-import { isMeaningfulContent } from '@/lib/apiValidation';
+import { isMeaningfulContent, validateContentSize } from '@/lib/apiValidation';
 import { adminDb } from '@/lib/firebase-admin';
 import { Book } from '@/models/content';
 import { chapterToMarkdownByIndex, htmlContentToMarkdown } from '@/utils/bookToMarkdown';
 import { markdownToHtml } from '@/utils/markdownToHtml';
 import { NextRequest, NextResponse } from 'next/server';
+
+export const maxDuration = 60;
 
 /**
  * PUT /api/books/[id]/chapters/[index]
@@ -43,6 +45,11 @@ export async function PUT(
           status: 400,
         }
       );
+    }
+
+    const contentSizeError = validateContentSize(contentMd, 'Chapter content');
+    if (contentSizeError) {
+      return NextResponse.json({ error: contentSizeError }, { status: 413 });
     }
 
     const bookRef = adminDb.collection('users').doc(userId).collection('books').doc(id);

@@ -124,9 +124,6 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error updating plot timeline:', error);
-    return NextResponse.json(
-      { error: 'Failed to update plot timeline', detail: error?.message },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Failed to update plot timeline' }, { status: 500 });
   }
 }
