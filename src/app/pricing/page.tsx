@@ -160,7 +160,7 @@ export default function PricingPage() {
                 mt={2}
                 color={colors.textColor}
               >
-                €3
+                €5
                 <Text as="span" fontSize="md" fontWeight="normal">
                   {t('plans.perMonth')}
                 </Text>

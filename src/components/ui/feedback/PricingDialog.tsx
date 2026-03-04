@@ -207,7 +207,7 @@ export const PricingDialog = ({
                   {t('plans.premium.title')}
                 </Heading>
                 <Text fontSize="2xl" fontWeight="bold" mb={4} color={colors.premiumPlanPriceColor}>
-                  €3
+                  €5
                   <Text
                     as="span"
                     fontSize="sm"

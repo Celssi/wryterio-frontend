@@ -27,14 +27,14 @@
       "recommended": "RECOMMENDED"
     },
     "errors": {
-      "checkoutFailed": "Failed to create checkout session",
-      "portalFailed": "Failed to open subscription management"
+      "checkoutFailed": "Failed to start Patreon subscription flow",
+      "portalFailed": "Failed to open Patreon membership page"
     },
     "loginRequired": "Please log in to subscribe",
     "taxDisclaimer": "Price shown excludes applicable taxes, which may be added at checkout.",
     "page": {
       "title": "Choose Your Plan",
-      "subtitle": "Unlock the full potential of Wryterio with our Premium subscription",
+      "subtitle": "Unlock Wryterio, Journario, and my fantasy stories at laurimukkala.com with one Patreon membership",
       "currentPlan": "Current Plan",
       "signUpFree": "Sign Up Free",
       "subscribeNow": "Subscribe Now",
@@ -64,7 +64,7 @@
         },
         "security": {
           "question": "How secure is my payment information?",
-          "answer": "All payments are processed securely through Stripe, a PCI-compliant payment processor. We never store your credit card information on our servers."
+          "answer": "All payments are handled securely through Patreon. We never store your payment details on our servers."
         }
       }
     }

@@ -171,7 +171,7 @@ export default function HomeContent() {
                 {t('pricing.plans.premium.title')}
               </Text>
               <Text fontSize="3xl" fontWeight="bold" color={colors.accentColor} mb={1}>
-                €3
+                €5
               </Text>
               <Text fontSize="sm" color={colors.textColor} mb={1} fontWeight="medium">
                 {t('pricing.plans.perMonth')}

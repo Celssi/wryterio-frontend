@@ -257,6 +257,15 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
                   Journario — a mindful journal & task app included in your Premium plan.
                 </NavLink>
                 <NavLink
+                  href="https://laurimukkala.com"
+                  variant="secondary"
+                  fontSize="sm"
+                  textTransform="none"
+                  isExternal
+                >
+                  LauriMukkala.com — fantasy stories & webbooks included in the same Patreon membership.
+                </NavLink>
+                <NavLink
                   href="https://esotericwitch.com"
                   variant="secondary"
                   fontSize="sm"

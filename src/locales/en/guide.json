@@ -140,19 +140,19 @@
       },
       "premium": {
         "title": "Premium Subscription",
-        "description": "Wryterio offers a premium subscription that unlocks additional features and benefits to enhance your writing experience. The same subscription also unlocks Journario, our companion journal and task app.",
+        "description": "Wryterio offers a premium subscription that unlocks additional features and benefits to enhance your writing experience. The same Patreon membership also unlocks Journario, our companion journal and task app, and my fantasy stories at laurimukkala.com.",
         "questions": {
           "benefits": {
             "question": "What benefits do I get with Premium?",
-            "answer": "A Wryterio Premium subscription unlocks several powerful features to enhance your writing experience. Premium members gain access to advanced editing tools, expanded storage capacity for more books and chapters (free plan is limited to one book and three chapters), priority customer support, and early access to new features before they're released to the general public. You'll also be able to use Wryterio without any advertisements, enjoy additional theme options for customizing your writing environment, and access exclusive writing templates designed for different genres and writing styles. On top of that, the same Premium subscription unlocks Journario, a mindful journal and task app, at no extra cost."
+            "answer": "A Wryterio Premium subscription unlocks several powerful features to enhance your writing experience. Premium members gain access to advanced editing tools, expanded storage capacity for more books and chapters (free plan is limited to one book and three chapters), priority customer support, and early access to new features before they're released to the general public. You'll also be able to use Wryterio without any advertisements, enjoy additional theme options for customizing your writing environment, and access exclusive writing templates designed for different genres and writing styles. On top of that, the same Patreon membership unlocks Journario, a mindful journal and task app, and gives you access to my fantasy stories at laurimukkala.com at no extra cost."
           },
           "upgrade": {
             "question": "How do I upgrade to Premium?",
-            "answer": "To upgrade to Wryterio Premium, click on your profile avatar in the top right corner and select 'Profile' from the dropdown menu. In the Subscription section, you'll find an 'Upgrade to Premium' button. Clicking this button will take you to the pricing page where you can connect your account with Patreon. Once your Patreon membership is active, you'll have Premium access in both Wryterio and Journario."
+            "answer": "To upgrade to Wryterio Premium, click on your profile avatar in the top right corner and select 'Profile' from the dropdown menu. In the Subscription section, you'll find an 'Upgrade to Premium' button. Clicking this button will take you to the pricing page where you can connect your account with Patreon. Once your Patreon membership is active, you'll have Premium access in Wryterio, Journario, and my fantasy stories at laurimukkala.com."
           },
           "cancel": {
             "question": "How do I cancel my Premium subscription?",
-            "answer": "If you need to cancel your Premium subscription, sign in to your Patreon account and manage your membership from your creator page's membership settings. When you cancel or change your membership there, Wryterio and Journario will automatically reflect your updated access the next time your Patreon status is checked."
+            "answer": "If you need to cancel your Premium subscription, sign in to your Patreon account and manage your membership from your creator page's membership settings. When you cancel or change your membership there, Wryterio, Journario, and access to laurimukkala.com will automatically reflect your updated access the next time your Patreon status is checked."
           }
         }
       }
