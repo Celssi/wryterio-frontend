@@ -1,5 +1,6 @@
 import { useThemeValues } from '@/components/ui/providers';
 import { Box, Heading, Text } from '@chakra-ui/react';
+import Image from 'next/image';
 import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkBreaks from 'remark-breaks';
@@ -150,6 +151,63 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, com
             {...props}
           />
         ),
+        img: (props: any) => {
+          const src = props.src || '';
+          const alt = props.alt || '';
+
+          if (!src) {
+            return null;
+          }
+
+          const isLocal = src.startsWith('/');
+
+          if (isLocal) {
+            return (
+              <Box my={2}>
+                <Box
+                  borderRadius="md"
+                  overflow="hidden"
+                  borderWidth="1px"
+                  borderColor={colors.borderColor}
+                >
+                  <Image
+                    src={src}
+                    alt={alt}
+                    width={800}
+                    height={450}
+                    style={{ width: '100%', height: 'auto', display: 'block' }}
+                    loading="lazy"
+                  />
+                </Box>
+                {alt && (
+                  <Text
+                    mt={1}
+                    fontSize="xs"
+                    color={colors.textColor}
+                    opacity={0.8}
+                    textAlign="center"
+                  >
+                    {alt}
+                  </Text>
+                )}
+              </Box>
+            );
+          }
+
+          return (
+            <Box
+              as="img"
+              src={src}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+              maxW="100%"
+              height="auto"
+              my={2}
+              {...props}
+            />
+          );
+        },
         ...tableStyles,
       }
     : {
@@ -216,6 +274,63 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content, com
         strong: (props: any) => (
           <Box as="strong" color={colors.accentColor} fontWeight="600" {...props} />
         ),
+        img: (props: any) => {
+          const src = props.src || '';
+          const alt = props.alt || '';
+
+          if (!src) {
+            return null;
+          }
+
+          const isLocal = src.startsWith('/');
+
+          if (isLocal) {
+            return (
+              <Box my={6}>
+                <Box
+                  borderRadius="lg"
+                  overflow="hidden"
+                  borderWidth="1px"
+                  borderColor={colors.borderColor}
+                >
+                  <Image
+                    src={src}
+                    alt={alt}
+                    width={800}
+                    height={450}
+                    style={{ width: '100%', height: 'auto', display: 'block' }}
+                    loading="lazy"
+                  />
+                </Box>
+                {alt && (
+                  <Text
+                    mt={2}
+                    fontSize="sm"
+                    color={colors.textColor}
+                    opacity={0.8}
+                    textAlign="center"
+                  >
+                    {alt}
+                  </Text>
+                )}
+              </Box>
+            );
+          }
+
+          return (
+            <Box
+              as="img"
+              src={src}
+              alt={alt}
+              loading="lazy"
+              decoding="async"
+              maxW="100%"
+              height="auto"
+              my={4}
+              {...props}
+            />
+          );
+        },
         ...tableStyles,
       };
 

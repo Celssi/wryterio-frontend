@@ -1,5 +1,6 @@
 import { Provider } from '@/components';
 import { WithChildren } from '@/models';
+import Script from 'next/script';
 
 import ClientLayout from './ClientLayout';
 import './globals.css';
@@ -54,16 +55,12 @@ export default function RootLayout({ children }: WithChildren) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Script to prevent theme flickering - suppressHydrationWarning to avoid hydration mismatch */}
-        <script
-          dangerouslySetInnerHTML={{ __html: themeDetectionScript }}
-          suppressHydrationWarning
-        />
-        {/* Script to set language attribute dynamically */}
-        <script
-          dangerouslySetInnerHTML={{ __html: languageAttributeScript }}
-          suppressHydrationWarning
-        />
+        <Script id="theme-detection" strategy="beforeInteractive">
+          {themeDetectionScript}
+        </Script>
+        <Script id="language-attribute" strategy="beforeInteractive">
+          {languageAttributeScript}
+        </Script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Wryterio.com | Writing App for Authors</title>
       </head>

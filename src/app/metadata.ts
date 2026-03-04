@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     'manuscript editor',
   ],
   manifest: '/manifest.json',
-  metadataBase: new URL('https://www.wryterio.com'),
+  metadataBase: new URL('https://wryterio.com'),
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
@@ -29,25 +29,25 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    url: 'https://www.wryterio.com/',
+    url: 'https://wryterio.com/',
     title: 'Wryterio - A Writing App for Authors',
     description:
       'Empower your writing process with Wryterio, a modern app that helps authors organize and write books with multiple chapters.',
     siteName: 'Wryterio',
     locale: 'en_US',
-    images: [{ url: '/logo.png', alt: 'Wryterio' }],
+    images: [{ url: '/icons/icon-512x512.png', alt: 'Wryterio' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Wryterio - A Writing App for Authors',
     description:
       'Empower your writing process with Wryterio, a modern app that helps authors organize and write books with multiple chapters.',
-    images: [{ url: '/logo.png', alt: 'Wryterio' }],
+    images: [{ url: '/icons/icon-512x512.png', alt: 'Wryterio' }],
   },
   alternates: {
-    canonical: 'https://www.wryterio.com',
+    canonical: 'https://wryterio.com',
     languages: {
-      'en-US': 'https://www.wryterio.com',
+      'en-US': 'https://wryterio.com',
     },
   },
   robots: {

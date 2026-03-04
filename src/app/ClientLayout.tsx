@@ -2,7 +2,7 @@
 
 import { CookieConsentRef } from '@/components/cookies';
 import { Footer } from '@/components/layout';
-import { Navbar, PricingDialogManager } from '@/components/ui';
+import { Navbar } from '@/components/ui';
 import { useApplicationTracking } from '@/hooks';
 import { WithChildren } from '@/models';
 import { LogCategory } from '@/services';
@@ -13,6 +13,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 // Dynamically import CookieConsent to avoid SSR issues with localStorage
 const CookieConsent = dynamic(() => import('@/components/cookies/CookieConsent'), { ssr: false });
+
+// Lazily load PricingDialogManager to reduce initial JS on all routes (including blog)
+const PricingDialogManager = dynamic(
+  () => import('@/components/ui').then(mod => mod.PricingDialogManager),
+  {
+    ssr: false,
+  }
+);
 
 export default function ClientLayout({ children }: WithChildren) {
   const cookieConsentRef = useRef<CookieConsentRef>(null);

@@ -9,13 +9,13 @@ export const metadata: Metadata = {
     title: 'Blog | Wryterio',
     description:
       'Explore articles and guides about writing, productivity, and using Wryterio to enhance your writing journey.',
-    images: [{ url: '/logo.png', alt: 'Wryterio' }],
+    images: [{ url: '/icons/icon-512x512.png', alt: 'Wryterio' }],
   },
   twitter: {
     title: 'Blog | Wryterio',
     description:
       'Explore articles and guides about writing, productivity, and using Wryterio to enhance your writing journey.',
-    images: [{ url: '/logo.png', alt: 'Wryterio' }],
+    images: [{ url: '/icons/icon-512x512.png', alt: 'Wryterio' }],
   },
 };
 

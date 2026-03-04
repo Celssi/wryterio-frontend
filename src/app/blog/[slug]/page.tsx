@@ -39,12 +39,26 @@ export async function generateMetadata(props: {
     openGraph: {
       title: `${post.title} | ${post.readingTime} | Wryterio.com`,
       description: enhancedDescription,
-      images: [{ url: '/logo.png', alt: 'Wryterio' }],
+      images: [
+        {
+          url: '/icons/icon-512x512.png',
+          alt: 'Wryterio',
+          width: 512,
+          height: 512,
+        },
+      ],
     },
     twitter: {
       title: `${post.title} | ${post.readingTime} | Wryterio.com`,
       description: enhancedDescription,
-      images: [{ url: '/logo.png', alt: 'Wryterio' }],
+      images: [
+        {
+          url: '/icons/icon-512x512.png',
+          alt: 'Wryterio',
+          width: 512,
+          height: 512,
+        },
+      ],
     },
   };
 }

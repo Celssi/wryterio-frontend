@@ -27,6 +27,14 @@ const nextConfig: NextConfig = {
     },
     proxyClientMaxBodySize: '8mb',
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'storage.googleapis.com',
+      },
+    ],
+  },
   webpack: (config, { isServer }) => {
     // Only apply these fallbacks on the client side
     if (!isServer) {
