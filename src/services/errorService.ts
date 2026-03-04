@@ -76,6 +76,15 @@ export class ErrorService {
   // Maximum number of recent errors to track
   private readonly MAX_RECENT_ERRORS = 10;
 
+  // Track last shown toast to avoid rapid duplicates
+  private lastToast:
+    | {
+        message: string;
+        category: ErrorCategory;
+        timestamp: number;
+      }
+    | null = null;
+
   /**
    * Handle an error with appropriate actions based on category
    */
@@ -204,6 +213,25 @@ export class ErrorService {
    * Show an error toast notification
    */
   private showErrorToast(details: ErrorDetails): void {
+    const now = Date.now();
+
+    // Avoid showing duplicate toasts with the same message & category
+    // within a short time window (e.g. 2 seconds)
+    if (
+      this.lastToast &&
+      this.lastToast.message === details.message &&
+      this.lastToast.category === details.category &&
+      now - this.lastToast.timestamp < 2000
+    ) {
+      return;
+    }
+
+    this.lastToast = {
+      message: details.message,
+      category: details.category,
+      timestamp: now,
+    };
+
     toastService.error('Error', details.message);
   }
 
