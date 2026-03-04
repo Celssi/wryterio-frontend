@@ -74,14 +74,6 @@ availableSecrets:
       env: FIREBASE_PRIVATE_KEY
     - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_FIREBASE_CLIENT_EMAIL/versions/latest
       env: FIREBASE_CLIENT_EMAIL
-    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_PATREON_CLIENT_ID/versions/latest
-      env: PATREON_CLIENT_ID
-    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_PATREON_CLIENT_SECRET/versions/latest
-      env: PATREON_CLIENT_SECRET
-    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_PATREON_CAMPAIGN_ID/versions/latest
-      env: PATREON_CAMPAIGN_ID
-    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_SESSION_SECRET/versions/latest
-      env: SESSION_SECRET
 options:
   substitutionOption: ALLOW_LOOSE
   logging: CLOUD_LOGGING_ONLY
