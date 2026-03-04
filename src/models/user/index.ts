@@ -23,7 +23,7 @@ export interface UserSubscription {
  */
 export enum SubscriptionStatus {
   FREE = 'free',
-  ACTIVE = 'active',
+  ACTIVE = 'premium',
   CANCELED = 'canceled',
   PAST_DUE = 'past_due',
   UNPAID = 'unpaid',

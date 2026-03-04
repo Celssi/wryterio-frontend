@@ -19,11 +19,17 @@ export class SubscriptionService {
       if (userDoc.exists() && userDoc.data().subscriptionStatus) {
         // Map the user document fields to UserSubscription interface
         const userData = userDoc.data();
+        const rawStatus = userData.subscriptionStatus as string;
+
+        // Backwards compatibility: treat both 'active' and 'premium' as ACTIVE
+        const normalizedStatus =
+          rawStatus === 'active' ? SubscriptionStatus.ACTIVE : (rawStatus as SubscriptionStatus);
+
         return {
           userId,
           subscriptionId: userData.subscriptionId,
           customerId: userData.customerId,
-          status: userData.subscriptionStatus,
+          status: normalizedStatus,
           currentPeriodEnd: userData.subscriptionCurrentPeriodEnd,
           cancelAtPeriodEnd: userData.subscriptionCancelAtPeriodEnd,
           createdAt: userData.createdAt || Date.now(),

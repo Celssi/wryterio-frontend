@@ -87,6 +87,7 @@ async function handleCheckoutSessionCompleted(session: Stripe.Checkout.Session) 
     const updateData: Record<string, string | number | boolean | null> = {
       subscriptionStatus: SubscriptionStatus.ACTIVE,
       subscriptionUpdatedAt: Date.now(),
+      isPremium: true,
     };
 
     // Only add fields that are defined
@@ -153,23 +154,29 @@ async function handleSubscriptionUpdated(subscription: Stripe.Subscription) {
     // Cast to extended type to access period properties
     const subWithPeriod = subscription as SubscriptionWithPeriod;
 
-    // Determine subscription status
+    // Determine subscription status and premium flag
     let status = SubscriptionStatus.ACTIVE;
+    let isPremium = true;
 
     if (subscription.status === 'active') {
       status = SubscriptionStatus.ACTIVE;
+      isPremium = true;
     } else if (subscription.status === 'canceled') {
       status = SubscriptionStatus.CANCELED;
+      isPremium = false;
     } else if (subscription.status === 'past_due') {
       status = SubscriptionStatus.PAST_DUE;
+      isPremium = false;
     } else if (subscription.status === 'unpaid') {
       status = SubscriptionStatus.UNPAID;
+      isPremium = false;
     }
 
     // Create update data with only defined values
     const updateData: Record<string, string | number | boolean | null> = {
       subscriptionStatus: status,
       subscriptionUpdatedAt: Date.now(),
+      isPremium,
     };
 
     // Only add fields that are defined
@@ -209,6 +216,7 @@ async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
     const updateData: Record<string, string | number | boolean | null> = {
       subscriptionStatus: SubscriptionStatus.FREE,
       subscriptionUpdatedAt: Date.now(),
+      isPremium: false,
     };
 
     // Include these fields with explicit null/false values
