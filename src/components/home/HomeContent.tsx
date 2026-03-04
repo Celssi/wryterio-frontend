@@ -40,13 +40,13 @@ export default function HomeContent() {
           direction={{ base: 'column', md: 'row' }}
         >
           <Link href="/editor">
-            <Button as="span" variant="primary" size="lg" w="100%" display="block" cursor="pointer">
+            <Button as="span" variant="primary" size="lg" w="100%" cursor="pointer">
               {t('home.startWriting')}
             </Button>
           </Link>
 
           <Link href="/about">
-            <Button as="span" variant="outline" size="lg" w="100%" display="block" cursor="pointer">
+            <Button as="span" variant="outline" size="lg" w="100%" cursor="pointer">
               {t('home.learnMore')}
             </Button>
           </Link>
@@ -127,7 +127,6 @@ export default function HomeContent() {
                   size="md"
                   width="full"
                   mt={4}
-                  display="block"
                   cursor="pointer"
                 >
                   {t('pricing.page.signUpFree')}
@@ -206,7 +205,6 @@ export default function HomeContent() {
                   size="md"
                   width="full"
                   mt={4}
-                  display="block"
                   cursor="pointer"
                 >
                   {t('pricing.page.subscribeNow')}

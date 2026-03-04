@@ -99,15 +99,15 @@ const getSizeProps = (size: ChakraButtonProps['size']) => {
 
   switch (sizeStr) {
     case 'xs':
-      return { height: '40px', minWidth: '40px', fontSize: 'xs', px: 3, py: 2 };
+      return { height: '40px', minWidth: '40px', fontSize: 'xs', px: 3 };
     case 'sm':
-      return { height: '44px', minWidth: '44px', fontSize: 'sm', px: 4, py: 3 };
+      return { height: '44px', minWidth: '44px', fontSize: 'sm', px: 4 };
     case 'md':
-      return { height: '48px', minWidth: '80px', fontSize: 'md', px: 6, py: 4 };
+      return { height: '48px', minWidth: '80px', fontSize: 'md', px: 6 };
     case 'lg':
-      return { height: '56px', minWidth: '100px', fontSize: 'lg', px: 8, py: 5 };
+      return { height: '56px', minWidth: '100px', fontSize: 'lg', px: 8 };
     default:
-      return { height: '48px', minWidth: '80px', fontSize: 'md', px: 6, py: 4 };
+      return { height: '48px', minWidth: '80px', fontSize: 'md', px: 6 };
   }
 };
 
@@ -121,6 +121,10 @@ export const Button = ({ variant = 'primary', children, ...props }: ButtonProps)
   const baseProps = {
     ...sizeProps,
     fontWeight: 'medium',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    lineHeight: 1.2,
     borderRadius: 'md',
     transition: 'all 0.2s',
     _active: {

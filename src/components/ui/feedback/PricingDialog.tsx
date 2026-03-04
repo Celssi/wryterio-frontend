@@ -61,11 +61,10 @@ export const PricingDialog = ({
 
     setIsLoading(true);
     try {
-      window.location.href = await subscriptionService.createCheckoutSession(user.uid);
+      window.location.href = '/api/auth/patreon';
     } catch (error) {
-      console.error('Error creating checkout session:', error);
+      console.error('Error redirecting to Patreon:', error);
       toastService.error(t('errors.title'), t('errors.checkoutFailed'));
-    } finally {
       setIsLoading(false);
     }
   };
@@ -78,10 +77,11 @@ export const PricingDialog = ({
 
     setIsLoading(true);
     try {
-      await subscriptionService.cancelSubscription(user.uid);
+      window.open('https://www.patreon.com/StoriesbyLauri', '_blank');
     } catch (error) {
-      console.error('Error cancelling subscription:', error);
+      console.error('Error opening Patreon manage page:', error);
       toastService.error(t('errors.title'), t('errors.cancellationFailed'));
+    } finally {
       setIsLoading(false);
     }
   };
