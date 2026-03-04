@@ -21,10 +21,7 @@ export function isMeaningfulContent(s: string | undefined): boolean {
 /**
  * Validates content size. Returns error message if over limit, null if ok.
  */
-export function validateContentSize(
-  content: string | undefined,
-  fieldName: string
-): string | null {
+export function validateContentSize(content: string | undefined, fieldName: string): string | null {
   if (!content) return null;
   const bytes = new TextEncoder().encode(content).length;
   if (bytes > MAX_CONTENT_BYTES) {

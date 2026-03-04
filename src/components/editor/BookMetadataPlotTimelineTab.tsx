@@ -217,123 +217,123 @@ export const BookMetadataPlotTimelineTab = observer(() => {
         </Text>
         <Button
           onClick={() => {
-              const plotPoints = [
-                {
-                  name: t('editor.plotTimeline.points.openingImage.name'),
-                  description: t('editor.plotTimeline.points.openingImage.description'),
-                  percentageStart: 0,
-                  percentageEnd: 1,
-                  act: 1 as const,
-                },
-                {
-                  name: t('editor.plotTimeline.points.themeStated.name'),
-                  description: t('editor.plotTimeline.points.themeStated.description'),
-                  percentageStart: 5,
-                  percentageEnd: 5,
-                  act: 1 as const,
-                },
-                {
-                  name: t('editor.plotTimeline.points.setup.name'),
-                  description: t('editor.plotTimeline.points.setup.description'),
-                  percentageStart: 1,
-                  percentageEnd: 10,
-                  act: 1 as const,
-                },
-                {
-                  name: t('editor.plotTimeline.points.catalyst.name'),
-                  description: t('editor.plotTimeline.points.catalyst.description'),
-                  percentageStart: 10,
-                  percentageEnd: 10,
-                  act: 1 as const,
-                },
-                {
-                  name: t('editor.plotTimeline.points.debate.name'),
-                  description: t('editor.plotTimeline.points.debate.description'),
-                  percentageStart: 10,
-                  percentageEnd: 20,
-                  act: 1 as const,
-                },
-                {
-                  name: t('editor.plotTimeline.points.breakIntoTwo.name'),
-                  description: t('editor.plotTimeline.points.breakIntoTwo.description'),
-                  percentageStart: 20,
-                  percentageEnd: 20,
-                  act: 1 as const,
-                },
-                {
-                  name: t('editor.plotTimeline.points.bStory.name'),
-                  description: t('editor.plotTimeline.points.bStory.description'),
-                  percentageStart: 22,
-                  percentageEnd: 22,
-                  act: 2 as const,
-                },
-                {
-                  name: t('editor.plotTimeline.points.funAndGames.name'),
-                  description: t('editor.plotTimeline.points.funAndGames.description'),
-                  percentageStart: 20,
-                  percentageEnd: 50,
-                  act: 2 as const,
-                },
-                {
-                  name: t('editor.plotTimeline.points.midpoint.name'),
-                  description: t('editor.plotTimeline.points.midpoint.description'),
-                  percentageStart: 50,
-                  percentageEnd: 50,
-                  act: 2 as const,
-                },
-                {
-                  name: t('editor.plotTimeline.points.badGuysCloseIn.name'),
-                  description: t('editor.plotTimeline.points.badGuysCloseIn.description'),
-                  percentageStart: 50,
-                  percentageEnd: 75,
-                  act: 3 as const,
-                },
-                {
-                  name: t('editor.plotTimeline.points.allIsLost.name'),
-                  description: t('editor.plotTimeline.points.allIsLost.description'),
-                  percentageStart: 75,
-                  percentageEnd: 75,
-                  act: 3 as const,
-                },
-                {
-                  name: t('editor.plotTimeline.points.darkNightOfTheSoul.name'),
-                  description: t('editor.plotTimeline.points.darkNightOfTheSoul.description'),
-                  percentageStart: 75,
-                  percentageEnd: 80,
-                  act: 3 as const,
-                },
-                {
-                  name: t('editor.plotTimeline.points.breakIntoThree.name'),
-                  description: t('editor.plotTimeline.points.breakIntoThree.description'),
-                  percentageStart: 80,
-                  percentageEnd: 80,
-                  act: 3 as const,
-                },
-                {
-                  name: t('editor.plotTimeline.points.finale.name'),
-                  description: t('editor.plotTimeline.points.finale.description'),
-                  percentageStart: 80,
-                  percentageEnd: 99,
-                  act: 4 as const,
-                },
-                {
-                  name: t('editor.plotTimeline.points.finalImage.name'),
-                  description: t('editor.plotTimeline.points.finalImage.description'),
-                  percentageStart: 99,
-                  percentageEnd: 100,
-                  act: 4 as const,
-                },
-              ];
-              generatePlotTimeline(plotPoints);
-            }}
-            boxShadow={elementStyles.boxShadowLg}
-          >
-            <Flex align="center" gap={2}>
-              <Sparkles size={16} />
-              <Text>{t('editor.plotTimeline.generateTemplate')}</Text>
-            </Flex>
-          </Button>
-        </Box>
+            const plotPoints = [
+              {
+                name: t('editor.plotTimeline.points.openingImage.name'),
+                description: t('editor.plotTimeline.points.openingImage.description'),
+                percentageStart: 0,
+                percentageEnd: 1,
+                act: 1 as const,
+              },
+              {
+                name: t('editor.plotTimeline.points.themeStated.name'),
+                description: t('editor.plotTimeline.points.themeStated.description'),
+                percentageStart: 5,
+                percentageEnd: 5,
+                act: 1 as const,
+              },
+              {
+                name: t('editor.plotTimeline.points.setup.name'),
+                description: t('editor.plotTimeline.points.setup.description'),
+                percentageStart: 1,
+                percentageEnd: 10,
+                act: 1 as const,
+              },
+              {
+                name: t('editor.plotTimeline.points.catalyst.name'),
+                description: t('editor.plotTimeline.points.catalyst.description'),
+                percentageStart: 10,
+                percentageEnd: 10,
+                act: 1 as const,
+              },
+              {
+                name: t('editor.plotTimeline.points.debate.name'),
+                description: t('editor.plotTimeline.points.debate.description'),
+                percentageStart: 10,
+                percentageEnd: 20,
+                act: 1 as const,
+              },
+              {
+                name: t('editor.plotTimeline.points.breakIntoTwo.name'),
+                description: t('editor.plotTimeline.points.breakIntoTwo.description'),
+                percentageStart: 20,
+                percentageEnd: 20,
+                act: 1 as const,
+              },
+              {
+                name: t('editor.plotTimeline.points.bStory.name'),
+                description: t('editor.plotTimeline.points.bStory.description'),
+                percentageStart: 22,
+                percentageEnd: 22,
+                act: 2 as const,
+              },
+              {
+                name: t('editor.plotTimeline.points.funAndGames.name'),
+                description: t('editor.plotTimeline.points.funAndGames.description'),
+                percentageStart: 20,
+                percentageEnd: 50,
+                act: 2 as const,
+              },
+              {
+                name: t('editor.plotTimeline.points.midpoint.name'),
+                description: t('editor.plotTimeline.points.midpoint.description'),
+                percentageStart: 50,
+                percentageEnd: 50,
+                act: 2 as const,
+              },
+              {
+                name: t('editor.plotTimeline.points.badGuysCloseIn.name'),
+                description: t('editor.plotTimeline.points.badGuysCloseIn.description'),
+                percentageStart: 50,
+                percentageEnd: 75,
+                act: 3 as const,
+              },
+              {
+                name: t('editor.plotTimeline.points.allIsLost.name'),
+                description: t('editor.plotTimeline.points.allIsLost.description'),
+                percentageStart: 75,
+                percentageEnd: 75,
+                act: 3 as const,
+              },
+              {
+                name: t('editor.plotTimeline.points.darkNightOfTheSoul.name'),
+                description: t('editor.plotTimeline.points.darkNightOfTheSoul.description'),
+                percentageStart: 75,
+                percentageEnd: 80,
+                act: 3 as const,
+              },
+              {
+                name: t('editor.plotTimeline.points.breakIntoThree.name'),
+                description: t('editor.plotTimeline.points.breakIntoThree.description'),
+                percentageStart: 80,
+                percentageEnd: 80,
+                act: 3 as const,
+              },
+              {
+                name: t('editor.plotTimeline.points.finale.name'),
+                description: t('editor.plotTimeline.points.finale.description'),
+                percentageStart: 80,
+                percentageEnd: 99,
+                act: 4 as const,
+              },
+              {
+                name: t('editor.plotTimeline.points.finalImage.name'),
+                description: t('editor.plotTimeline.points.finalImage.description'),
+                percentageStart: 99,
+                percentageEnd: 100,
+                act: 4 as const,
+              },
+            ];
+            generatePlotTimeline(plotPoints);
+          }}
+          boxShadow={elementStyles.boxShadowLg}
+        >
+          <Flex align="center" gap={2}>
+            <Sparkles size={16} />
+            <Text>{t('editor.plotTimeline.generateTemplate')}</Text>
+          </Flex>
+        </Button>
+      </Box>
 
       {/* Custom Acts Management */}
       <Box
