@@ -85,7 +85,7 @@ export default function PricingPage() {
         <Section accentColor="gray.500">
           <Box position="relative">
             {isUsingFreePlan && (
-              <Box bg="gray.500" px={4} py={1} width="100%" textAlign="center">
+              <Box bg="gray.500" px={4} py={1} width="100%" textAlign="center" borderRadius="md">
                 <Text fontSize="sm" fontWeight="bold" color="white">
                   {t('page.currentPlan')}
                 </Text>
