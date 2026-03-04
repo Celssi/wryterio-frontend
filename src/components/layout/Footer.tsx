@@ -254,7 +254,7 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
                   textTransform="none"
                   isExternal
                 >
-                  Journario
+                  Journario — a mindful journal & task app included in your Premium plan.
                 </NavLink>
                 <NavLink
                   href="https://esotericwitch.com"

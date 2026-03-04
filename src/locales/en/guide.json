@@ -140,19 +140,19 @@
       },
       "premium": {
         "title": "Premium Subscription",
-        "description": "Wryterio offers a premium subscription that unlocks additional features and benefits to enhance your writing experience.",
+        "description": "Wryterio offers a premium subscription that unlocks additional features and benefits to enhance your writing experience. The same subscription also unlocks Journario, our companion journal and task app.",
         "questions": {
           "benefits": {
             "question": "What benefits do I get with Premium?",
-            "answer": "A Wryterio Premium subscription unlocks several powerful features to enhance your writing experience. Premium members gain access to advanced editing tools, expanded storage capacity for more books and chapters (free plan is limited to one book and three chapters), priority customer support, and early access to new features before they're released to the general public. You'll also be able to use Wryterio without any advertisements, enjoy additional theme options for customizing your writing environment, and access exclusive writing templates designed for different genres and writing styles."
+            "answer": "A Wryterio Premium subscription unlocks several powerful features to enhance your writing experience. Premium members gain access to advanced editing tools, expanded storage capacity for more books and chapters (free plan is limited to one book and three chapters), priority customer support, and early access to new features before they're released to the general public. You'll also be able to use Wryterio without any advertisements, enjoy additional theme options for customizing your writing environment, and access exclusive writing templates designed for different genres and writing styles. On top of that, the same Premium subscription unlocks Journario, a mindful journal and task app, at no extra cost."
           },
           "upgrade": {
             "question": "How do I upgrade to Premium?",
-            "answer": "To upgrade to Wryterio Premium, click on your profile avatar in the top right corner and select 'Profile' from the dropdown menu. In the Subscription section, you'll find an 'Upgrade to Premium' button. Clicking this button will take you to the pricing page where you can see the available subscription options. Choose your preferred plan (monthly, annual, or lifetime), then follow the checkout process powered by Stripe, a secure payment processor. Wryterio accepts credit cards and sometimes other payment methods depending on your location. Your Premium benefits will be activated immediately after successful payment."
+            "answer": "To upgrade to Wryterio Premium, click on your profile avatar in the top right corner and select 'Profile' from the dropdown menu. In the Subscription section, you'll find an 'Upgrade to Premium' button. Clicking this button will take you to the pricing page where you can see the available subscription options. Choose your preferred plan, then follow the checkout process powered by Stripe, a secure payment processor. Once your payment is complete, you'll have Premium access in both Wryterio and Journario."
           },
           "cancel": {
             "question": "How do I cancel my Premium subscription?",
-            "answer": "If you need to cancel your Premium subscription, go to your Profile page by clicking on your user avatar and selecting 'Profile'. In the Subscription section, click the 'Manage Subscription' button, which will take you to the Stripe Customer Portal. From there, select 'Cancel Subscription' and follow the prompts to confirm cancellation. Your subscription will remain active until the end of your current billing period, so you won't lose access to Premium features immediately. There are no cancellation fees, and you can always resubscribe in the future. If you wish to reactivate before your current period ends, you'll see a 'Reactivate Subscription' option in your Profile."
+            "answer": "If you need to cancel your Premium subscription, go to your Profile page by clicking on your user avatar and selecting 'Profile'. In the Subscription section, click the 'Manage Subscription' button, which will take you to the Stripe Customer Portal. From there, select 'Cancel Subscription' and follow the prompts to confirm cancellation. Your subscription will remain active until the end of your current billing period, so you won't lose access to Premium features in either Wryterio or Journario immediately. There are no cancellation fees, and you can always resubscribe in the future."
           }
         }
       }
