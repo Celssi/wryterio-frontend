@@ -61,15 +61,6 @@ export async function POST(req: NextRequest) {
 
 async function handleDeleteUser(userId: string) {
   try {
-    // First cancel any active subscription
-    const cancelResponse = await handleCancelSubscription(userId);
-
-    // Check if subscription cancellation failed
-    if (!cancelResponse.ok) {
-      console.error('Failed to cancel subscription during user deletion');
-      return cancelResponse;
-    }
-
     // Delete user data from Firestore
     const userRef = adminDb.collection('users').doc(userId);
     await userRef.delete();
