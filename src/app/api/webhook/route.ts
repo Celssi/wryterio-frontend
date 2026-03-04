@@ -18,6 +18,11 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
 const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
 export async function POST(req: NextRequest) {
+  if (!webhookSecret) {
+    console.error('Stripe webhook secret not configured');
+    return NextResponse.json({ error: 'Webhook secret not configured' }, { status: 500 });
+  }
+
   try {
     const body = await req.text();
     const signature = req.headers.get('stripe-signature') as string;

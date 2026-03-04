@@ -80,7 +80,6 @@ export async function POST(req: NextRequest) {
       req.headers.get('origin') || process.env.NEXT_PUBLIC_APP_URL || 'https://wryterio.com';
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
-      payment_method_types: ['card'],
       line_items: [
         {
           price: process.env.STRIPE_PRICE_ID,
