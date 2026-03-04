@@ -110,36 +110,6 @@ export default function ProfilePage() {
     fetchSubscription();
   }, [user, toast]);
 
-  // Handle subscription management
-  const handleManageSubscription = async () => {
-    if (!user) return;
-
-    try {
-      setIsLoadingSubscription(true);
-      window.location.href = await subscriptionService.createPortalSession(user.uid);
-    } catch (error) {
-      console.error('Error creating portal session:', error);
-      toast.error('Error', 'Failed to open subscription management');
-    } finally {
-      setIsLoadingSubscription(false);
-    }
-  };
-
-  // Handle subscription upgrade
-  const handleUpgradeSubscription = async () => {
-    if (!user) return;
-
-    try {
-      setIsLoadingSubscription(true);
-      window.location.href = await subscriptionService.createCheckoutSession(user.uid);
-    } catch (error) {
-      console.error('Error creating checkout session:', error);
-      toast.error('Error', 'Failed to create checkout session');
-    } finally {
-      setIsLoadingSubscription(false);
-    }
-  };
-
   // Format subscription end date
   const formatDate = (timestamp?: number) => {
     if (!timestamp) return 'N/A';
@@ -274,26 +244,6 @@ export default function ProfilePage() {
         localStorage.setItem('cookie-consent', cookieConsent);
       }
 
-      // Even if account deletion fails, we try to cancel subscription via the API directly
-      try {
-        if (user) {
-          // Make a direct call to the cancel-subscription API as a fallback
-          const response = await fetch('/api/cancel-subscription', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ userId: user.uid }),
-          });
-
-          if (!response.ok) {
-            console.error('Failed to cancel subscription:', await response.text());
-          }
-        }
-      } catch (error) {
-        console.error('Error directly cancelling subscription:', error);
-      }
-
       try {
         const deleted = await deleteAccount(isGoogleUser ? undefined : deletePassword);
 
@@ -392,28 +342,23 @@ export default function ProfilePage() {
                   <Text color={colors.mutedTextColor}>
                     {getSubscriptionStatusText(subscription)}
                   </Text>
+                  <Text mt={2} fontSize="sm" color={colors.mutedTextColor}>
+                    Subscriptions are handled via Patreon. You can upgrade or manage your
+                    membership on Patreon.
+                  </Text>
                 </Box>
 
                 {subscription && subscription.status === SubscriptionStatus.ACTIVE && (
-                  <>
-                    <Box>
-                      <Text color={colors.textColor} fontWeight="medium">
-                        {t('subscription.accessUntil')}
-                      </Text>
-                      <Text color={colors.mutedTextColor}>
-                        {formatDate(subscription.currentPeriodEnd)}
-                      </Text>
-                    </Box>
-
-                    <Button
-                      variant="outline"
-                      width="fit-content"
-                      onClick={handleManageSubscription}
-                      disabled={isLoadingSubscription}
-                    >
-                      {t('subscription.manageButton')}
-                    </Button>
-                  </>
+                  <Button
+                    variant="outline"
+                    width="fit-content"
+                    onClick={() =>
+                      window.open('https://www.patreon.com/StoriesbyLauri', '_blank')
+                    }
+                    disabled={isLoadingSubscription}
+                  >
+                    {t('subscription.manageButton')}
+                  </Button>
                 )}
 
                 {(!subscription ||
@@ -422,7 +367,9 @@ export default function ProfilePage() {
                   <Button
                     variant="primary"
                     width="fit-content"
-                    onClick={handleUpgradeSubscription}
+                    onClick={() => {
+                      window.location.href = '/api/auth/patreon';
+                    }}
                     disabled={isLoadingSubscription}
                   >
                     {t('subscription.upgradeButton')}

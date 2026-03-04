@@ -43,14 +43,9 @@ export default function PricingPage() {
 
     setIsLoading(true);
     try {
-      const checkoutUrl = await subscriptionService.createCheckoutSession(user.uid);
-      // Using window.location in a safe way for client components
       if (typeof window !== 'undefined') {
-        window.location.href = checkoutUrl;
+        window.location.href = '/api/auth/patreon';
       }
-    } catch (error) {
-      console.error('Error creating checkout session:', error);
-      toastService.error(t('errors.title'), t('errors.checkoutFailed'));
     } finally {
       setIsLoading(false);
     }
@@ -61,14 +56,9 @@ export default function PricingPage() {
 
     setIsLoading(true);
     try {
-      const portalUrl = await subscriptionService.createPortalSession(user.uid);
-      // Using window.location in a safe way for client components
       if (typeof window !== 'undefined') {
-        window.location.href = portalUrl;
+        window.open('https://www.patreon.com/StoriesbyLauri', '_blank');
       }
-    } catch (error) {
-      console.error('Error creating portal session:', error);
-      toastService.error(t('errors.title'), t('errors.portalFailed'));
     } finally {
       setIsLoading(false);
     }

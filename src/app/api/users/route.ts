@@ -1,15 +1,8 @@
 import { adminAuth, adminDb } from '@/lib/firebase-admin';
-import { SubscriptionStatus } from '@/models';
 import { verifyUserAccess } from '@/utils/apiAuth';
 import { apiRateLimiter, applyRateLimit } from '@/utils/rateLimiter';
 import { NextRequest, NextResponse } from 'next/server';
-import Stripe from 'stripe';
 import { z } from 'zod';
-
-// Initialize Stripe with the secret key
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
-  apiVersion: '2026-01-28.clover',
-});
 
 // Enhanced validation schema for user ID
 const userIdSchema = z
@@ -55,49 +48,14 @@ export async function POST(req: NextRequest) {
 
     switch (action) {
       case 'cancelSubscription':
-        return await handleCancelSubscription(userId);
+        // Subscription cancellation via Stripe is no longer supported; respond success
+        return NextResponse.json({ success: true });
       case 'deleteUser':
         return await handleDeleteUser(userId);
     }
   } catch (error) {
     console.error('Error in user management:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
-  }
-}
-
-async function handleCancelSubscription(userId: string) {
-  try {
-    const userRef = adminDb.collection('users').doc(userId);
-    const userDoc = await userRef.get();
-
-    if (!userDoc.exists) {
-      return NextResponse.json({ error: 'User not found' }, { status: 404 });
-    }
-
-    const userData = userDoc.data();
-    const subscriptionId = userData?.subscriptionId;
-
-    if (subscriptionId && userData?.subscriptionStatus === SubscriptionStatus.ACTIVE) {
-      await stripe.subscriptions.cancel(subscriptionId, {
-        invoice_now: false,
-        prorate: true,
-      });
-
-      await userRef.set(
-        {
-          subscriptionStatus: SubscriptionStatus.FREE,
-          subscriptionUpdatedAt: Date.now(),
-          subscriptionCancelAtPeriodEnd: false,
-          subscriptionCurrentPeriodEnd: null,
-        },
-        { merge: true }
-      );
-    }
-
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error('Error cancelling subscription:', error);
-    return NextResponse.json({ error: 'Failed to cancel subscription' }, { status: 500 });
   }
 }
 
