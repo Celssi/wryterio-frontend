@@ -175,6 +175,12 @@
   "blog": {
     "title": "Blogi",
     "subtitle": "Oivalluksia ja vinkkejä kirjoittamisesta, tuottavuudesta ja henkilökohtaisesta kasvusta",
-    "backToBlog": "Takaisin blogiin"
+    "backToBlog": "Takaisin blogiin",
+    "ctaTitle": "Valmis kirjoittamaan?",
+    "ctaSubtitle": "Aloita kirjoittaminen Wryteriolla — kirjailijoille tehty kirjoitussovellus.",
+    "ctaButton": "Aloita kirjoittaminen Wryteriolla",
+    "listCtaTitle": "Opettele, sitten luo",
+    "listCtaSubtitle": "Tutustu kirjoitustekniikoihin — ja toteuta ne käytäntöön Wryteriossa.",
+    "listCtaButton": "Aloita kirjoittaminen Wryteriolla"
   }
 }

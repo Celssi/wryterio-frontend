@@ -103,3 +103,5 @@ The Pomodoro Technique offers a powerful framework for writers seeking to balanc
 As with any technique, the key is consistent application modified by personal experience. Start with the standard 25-5 pomodoro structure, but remain flexible enough to adapt the system to your unique writing needs. Over time, you'll develop a personalized approach that maximizes your creative output while minimizing the mental fatigue that often accompanies intensive writing work.
 
 Remember that the ultimate goal isn't to become a perfect pomodoro practitioner but to produce your best writing sustainably over time. Let the technique serve your writing goals rather than becoming an end in itself. With consistent practice, the rhythmic alternation between focused work and restorative breaks will become second nature, allowing you to direct your mental energy where it matters most: onto the page.
+
+**Built-in Pomodoro support**: Wryterio's editor includes an integrated Pomodoro timer that you can customize and use without leaving your writing. [Start writing with Wryterio](/editor) and keep your focus where it belongs.

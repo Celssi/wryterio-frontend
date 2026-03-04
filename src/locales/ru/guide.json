@@ -250,6 +250,12 @@
   "blog": {
     "title": "Блог",
     "subtitle": "Идеи и советы о письме, продуктивности и личностном росте",
-    "backToBlog": "Вернуться к блогу"
+    "backToBlog": "Вернуться к блогу",
+    "ctaTitle": "Готовы писать?",
+    "ctaSubtitle": "Начните писать с Wryterio — приложением для авторов.",
+    "ctaButton": "Начать писать с Wryterio",
+    "listCtaTitle": "Учитесь, затем создавайте",
+    "listCtaSubtitle": "Изучайте техники письма — и применяйте их в Wryterio.",
+    "listCtaButton": "Начать писать с Wryterio"
   }
 }

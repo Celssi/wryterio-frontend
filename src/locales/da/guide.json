@@ -175,6 +175,12 @@
   "blog": {
     "title": "Blog",
     "subtitle": "Indsigt og tips om skrivning, produktivitet og personlig vækst",
-    "backToBlog": "Tilbage til Blog"
+    "backToBlog": "Tilbage til Blog",
+    "ctaTitle": "Klar til at skrive?",
+    "ctaSubtitle": "Start med at skrive med Wryterio — skriveappen til forfattere.",
+    "ctaButton": "Start med at skrive med Wryterio",
+    "listCtaTitle": "Lær, så skab",
+    "listCtaSubtitle": "Udforsk skriveteknikker — og sæt dem i praksis i Wryterio.",
+    "listCtaButton": "Start med at skrive med Wryterio"
   }
 }

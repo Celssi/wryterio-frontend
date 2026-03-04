@@ -5,7 +5,7 @@ import { Button, useThemeValues } from '@/components/ui';
 import { PageContainer, Section } from '@/components/ui/base';
 import { useLocalization } from '@/hooks';
 import { BlogPost } from '@/types/blog';
-import { Flex } from '@chakra-ui/react';
+import { Box, Flex, Heading, Text } from '@chakra-ui/react';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 
@@ -30,6 +30,29 @@ export function ClientBlogPostPage({ post }: ClientBlogPostPageProps) {
 
       <Section accentColor={colors.accentColor}>
         <BlogPostComponent post={post} />
+
+        {/* End-of-post CTA */}
+        <Box
+          mt={12}
+          p={6}
+          borderRadius="xl"
+          bg={colors.contentBgColor}
+          borderWidth="1px"
+          borderColor={colors.accentColor}
+          borderStyle="solid"
+        >
+          <Heading as="h3" size="lg" color={colors.headingColor} mb={2}>
+            {t('blog.ctaTitle')}
+          </Heading>
+          <Text color={colors.textColor} mb={4}>
+            {t('blog.ctaSubtitle')}
+          </Text>
+          <Link href="/editor">
+            <Button variant="primary" size="md">
+              {t('blog.ctaButton')}
+            </Button>
+          </Link>
+        </Box>
       </Section>
     </PageContainer>
   );

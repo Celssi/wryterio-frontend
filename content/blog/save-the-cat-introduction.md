@@ -168,6 +168,8 @@ When putting the Save the Cat! beat sheet into practice, remember these key prin
 
 The beat sheet provides a powerful tool for organizing your narrative, but it serves your story: not the other way around. Use it as a supportive guide rather than a rigid template, allowing yourself the freedom to explore the unique needs of your specific story.
 
+**Put the beat sheet into practice**: Wryterio includes a built-in plot timeline based on the Save the Cat! structure, so you can map your beats directly onto your manuscript as you write. [Try Wryterio free](/editor) and see how structure supports your creativity.
+
 In the next part of our series on the Save the Cat! method, we'll explore the three-act structure and key story moments in greater detail, examining how these elements work together to create compelling narratives that connect with audiences.
 
 ---

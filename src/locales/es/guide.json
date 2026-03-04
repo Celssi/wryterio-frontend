@@ -175,6 +175,12 @@
   "blog": {
     "title": "Blog",
     "subtitle": "Perspectivas y consejos sobre escritura, productividad y crecimiento personal",
-    "backToBlog": "Volver al Blog"
+    "backToBlog": "Volver al Blog",
+    "ctaTitle": "¿Listo para escribir?",
+    "ctaSubtitle": "Empieza a escribir con Wryterio — la aplicación de escritura hecha para autores.",
+    "ctaButton": "Empezar a escribir con Wryterio",
+    "listCtaTitle": "Aprende, luego crea",
+    "listCtaSubtitle": "Explora técnicas de escritura — y ponlas en práctica en Wryterio.",
+    "listCtaButton": "Empezar a escribir con Wryterio"
   }
 }

@@ -175,6 +175,12 @@
   "blog": {
     "title": "Blogg",
     "subtitle": "Insikter och tips om skrivande, produktivitet och personlig utveckling",
-    "backToBlog": "Tillbaka till bloggen"
+    "backToBlog": "Tillbaka till bloggen",
+    "ctaTitle": "Redo att skriva?",
+    "ctaSubtitle": "Börja skriva med Wryterio — skrivappen för författare.",
+    "ctaButton": "Börja skriva med Wryterio",
+    "listCtaTitle": "Lär dig, skapa sedan",
+    "listCtaSubtitle": "Utforska skrivtekniker — och sätt dem i praktiken i Wryterio.",
+    "listCtaButton": "Börja skriva med Wryterio"
   }
 }

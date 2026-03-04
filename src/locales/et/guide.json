@@ -175,6 +175,12 @@
   "blog": {
     "title": "Blogi",
     "subtitle": "Teadmised ja näpunäited kirjutamise, produktiivsuse ja isikliku arengu kohta",
-    "backToBlog": "Tagasi blogisse"
+    "backToBlog": "Tagasi blogisse",
+    "ctaTitle": "Valmis kirjutama?",
+    "ctaSubtitle": "Alusta kirjutamist Wryterioga — kirjanike kirjutamisrakendus.",
+    "ctaButton": "Alusta kirjutamist Wryterioga",
+    "listCtaTitle": "Õpi, seejärel loo",
+    "listCtaSubtitle": "Uuri kirjutamise tehnikaid — ja rakenda neid Wryterios.",
+    "listCtaButton": "Alusta kirjutamist Wryterioga"
   }
 }
