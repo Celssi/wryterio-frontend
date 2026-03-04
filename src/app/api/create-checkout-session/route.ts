@@ -91,6 +91,9 @@ export async function POST(req: NextRequest) {
       automatic_tax: {
         enabled: true,
       },
+      customer_update: {
+        address: 'auto',
+      },
       success_url: `${baseUrl}/profile?checkout=success`,
       cancel_url: `${baseUrl}/profile?checkout=canceled`,
       metadata: {
