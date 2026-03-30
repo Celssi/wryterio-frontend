@@ -135,10 +135,17 @@ export const BookMetadataStoryElementsTab = observer(() => {
                 <Select.HiddenSelect />
                 <Select.Control
                   w="full"
+                  bg={colors.inputBg}
                   border="1px"
                   borderColor={colors.inputBorderColor}
                   boxShadow={colors.inputBoxShadow}
                   _hover={{ bg: colors.textareaHoverBg }}
+                  _focusWithin={{
+                    boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
+                    bg: colors.textareaHoverBg,
+                    borderColor: colors.inputFocusBorderColor,
+                    outline: 'none',
+                  }}
                   borderRadius="md"
                   fontSize="md"
                   fontWeight="medium"
@@ -161,9 +168,22 @@ export const BookMetadataStoryElementsTab = observer(() => {
                 </Select.Control>
                 <Portal>
                   <Select.Positioner style={{ zIndex: 2000 }}>
-                    <Select.Content w="200px">
+                    <Select.Content
+                      w="200px"
+                      bg={colors.contentBgColor}
+                      border="1px"
+                      borderColor={colors.borderColor}
+                      borderRadius="md"
+                      boxShadow={elementStyles.boxShadowMd}
+                      overflow="hidden"
+                    >
                       {elementTypes.items.map(type => (
-                        <Select.Item item={type} key={type.value} p="2">
+                        <Select.Item
+                          item={type}
+                          key={type.value}
+                          p="2"
+                          _hover={{ bg: colors.textareaHoverBg }}
+                        >
                           {t(`editor.storyElements.${type.value}`) || type.label}
                           <Select.ItemIndicator />
                         </Select.Item>
@@ -217,10 +237,17 @@ export const BookMetadataStoryElementsTab = observer(() => {
             <Select.HiddenSelect />
             <Select.Control
               w={{ base: 'full', md: '200px' }}
+              bg={colors.inputBg}
               border="1px"
               borderColor={colors.inputBorderColor}
               boxShadow={colors.inputBoxShadow}
               _hover={{ bg: colors.textareaHoverBg }}
+              _focusWithin={{
+                boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
+                bg: colors.textareaHoverBg,
+                borderColor: colors.inputFocusBorderColor,
+                outline: 'none',
+              }}
               borderRadius="md"
               fontSize="sm"
               fontWeight="medium"
@@ -238,9 +265,21 @@ export const BookMetadataStoryElementsTab = observer(() => {
             </Select.Control>
             <Portal>
               <Select.Positioner style={{ zIndex: 2000 }}>
-                <Select.Content>
+                <Select.Content
+                  bg={colors.contentBgColor}
+                  border="1px"
+                  borderColor={colors.borderColor}
+                  borderRadius="md"
+                  boxShadow={elementStyles.boxShadowMd}
+                  overflow="hidden"
+                >
                   {filterTypes.items.map(item => (
-                    <Select.Item item={item} key={item.value} p="2">
+                    <Select.Item
+                      item={item}
+                      key={item.value}
+                      p="2"
+                      _hover={{ bg: colors.textareaHoverBg }}
+                    >
                       {item.value === 'all'
                         ? t('editor.storyElements.all')
                         : t(`editor.storyElements.${item.value}`) || item.label}
@@ -388,10 +427,17 @@ export const BookMetadataStoryElementsTab = observer(() => {
                 <Select.HiddenSelect />
                 <Select.Control
                   w="full"
+                  bg={colors.inputBg}
                   border="1px"
                   borderColor={colors.inputBorderColor}
                   boxShadow={colors.inputBoxShadow}
                   _hover={{ bg: colors.textareaHoverBg }}
+                  _focusWithin={{
+                    boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
+                    bg: colors.textareaHoverBg,
+                    borderColor: colors.inputFocusBorderColor,
+                    outline: 'none',
+                  }}
                   borderRadius="md"
                   fontSize="md"
                   fontWeight="medium"
@@ -414,9 +460,22 @@ export const BookMetadataStoryElementsTab = observer(() => {
                 </Select.Control>
                 <Portal>
                   <Select.Positioner style={{ zIndex: 2000 }}>
-                    <Select.Content w="200px">
+                    <Select.Content
+                      w="200px"
+                      bg={colors.contentBgColor}
+                      border="1px"
+                      borderColor={colors.borderColor}
+                      borderRadius="md"
+                      boxShadow={elementStyles.boxShadowMd}
+                      overflow="hidden"
+                    >
                       {elementTypes.items.map(type => (
-                        <Select.Item item={type} key={type.value} p="2">
+                        <Select.Item
+                          item={type}
+                          key={type.value}
+                          p="2"
+                          _hover={{ bg: colors.textareaHoverBg }}
+                        >
                           {t(`editor.storyElements.${type.value}`) || type.label}
                           <Select.ItemIndicator />
                         </Select.Item>
