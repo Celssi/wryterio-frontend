@@ -84,10 +84,10 @@ export const BookItem = observer(
           justifyContent="space-between"
           onClick={handleSelect}
           size="md"
-          py={{ base: 3, md: 4 }}
+          py={{ base: 3, md: 2 }}
           px="3"
-          height="56px"
-          minHeight="56px"
+          height={{ base: '56px', md: '48px' }}
+          minHeight={{ base: '56px', md: '48px' }}
           width="100%"
           borderRadius="md"
           fontWeight={isActive ? 'semibold' : 'normal'}
@@ -112,13 +112,13 @@ export const BookItem = observer(
                 <Image
                   src={coverImageUrl}
                   alt=""
-                  w="32px"
-                  h="40px"
+                  w={{ base: '32px', md: '28px' }}
+                  h={{ base: '40px', md: '36px' }}
                   objectFit="cover"
                   borderRadius="sm"
                 />
               ) : (
-                <BookMarked size={16} color={getIconColor()} />
+                <BookMarked size={14} color={getIconColor()} />
               )}
             </Box>
             <Text overflow="hidden" textOverflow="ellipsis">
@@ -133,9 +133,9 @@ export const BookItem = observer(
                   e.stopPropagation();
                   onDelete(id);
                 }}
-                p={2.5}
-                minWidth="40px"
-                minHeight="40px"
+                p={{ base: 2.5, md: 2 }}
+                minWidth={{ base: '40px', md: '36px' }}
+                minHeight={{ base: '40px', md: '36px' }}
                 borderRadius="md"
                 _hover={{
                   bg: colors.deleteButtonHoverBg,
@@ -151,7 +151,7 @@ export const BookItem = observer(
                 color={colors.deleteButtonColor}
                 role="button"
               >
-                <Trash2 size={16} />
+                <Trash2 size={15} />
               </Box>
             )}
             <Box
@@ -169,10 +169,10 @@ export const BookItem = observer(
                   }
                 }
               }}
-              p={2.5}
+              p={{ base: 2.5, md: 2 }}
               ml={0.5}
-              minWidth="40px"
-              minHeight="40px"
+              minWidth={{ base: '40px', md: '36px' }}
+              minHeight={{ base: '40px', md: '36px' }}
               flexShrink={0}
               display="inline-flex"
               alignItems="center"
@@ -184,7 +184,7 @@ export const BookItem = observer(
               }}
               role="button"
             >
-              <ChevronRight size={16} />
+              <ChevronRight size={15} />
             </Box>
           </Flex>
         </Button>

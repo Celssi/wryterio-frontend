@@ -14,9 +14,9 @@ export const CreateBookButton = ({ onClick }: CreateBookButtonProps) => {
   const { t } = useLocalization();
 
   return (
-    <Button onClick={onClick} w="full">
+    <Button onClick={onClick} w="full" size="sm">
       <Flex align="center">
-        <BookOpen size={15} style={{ marginRight: '8px' }} />
+        <BookOpen size={14} style={{ marginRight: '8px' }} />
         <Text fontSize="sm" fontWeight="medium">
           {t('editor.newBook')}
         </Text>

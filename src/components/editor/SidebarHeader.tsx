@@ -9,11 +9,17 @@ import { Box } from '@chakra-ui/react';
 export const SidebarHeader = () => {
   return (
     <>
-      <Box pb={4} display="flex" flexDirection="row" gap={2} justifyContent="center">
+      <Box
+        pb={{ base: 4, md: 2 }}
+        display="flex"
+        flexDirection="row"
+        gap={2}
+        justifyContent="center"
+      >
         <LanguageSelector />
         <ColorModeButton variant="outline" borderRadius="md" />
       </Box>
-      <Header variant="compact" mb={8} mt={{ base: 2, md: 0 }} layout="split" />
+      <Header variant="compact" mb={{ base: 8, md: 4 }} mt={{ base: 2, md: 0 }} layout="split" />
     </>
   );
 };

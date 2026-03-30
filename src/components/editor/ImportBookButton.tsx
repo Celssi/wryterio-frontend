@@ -14,9 +14,9 @@ export const ImportBookButton = ({ onClick }: ImportBookButtonProps) => {
   const { t } = useLocalization();
 
   return (
-    <Button onClick={onClick} w="full" variant="outline">
+    <Button onClick={onClick} w="full" variant="outline" size="sm">
       <Flex align="center">
-        <FileUp size={15} style={{ marginRight: '8px' }} />
+        <FileUp size={14} style={{ marginRight: '8px' }} />
         <Text fontSize="sm" fontWeight="medium">
           {t('editor.import.button')}
         </Text>

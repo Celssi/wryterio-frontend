@@ -646,8 +646,8 @@ const sharedComponentTokens: SharedComponentTokens = {
   input: {
     boxShadow: '0 0 0 1px rgba(49, 151, 149, 0.15)',
     light: {
-      bg: 'rgba(240, 249, 255, 0.7)',
-      hoverBg: 'rgba(236, 252, 255, 0.9)',
+      bg: 'rgba(255, 255, 255, 0.92)',
+      hoverBg: 'rgba(255, 255, 255, 1)',
       outlineColor: 'rgba(49, 151, 149, 0.4)',
     },
     dark: {
