@@ -77,13 +77,11 @@ export class ErrorService {
   private readonly MAX_RECENT_ERRORS = 10;
 
   // Track last shown toast to avoid rapid duplicates
-  private lastToast:
-    | {
-        message: string;
-        category: ErrorCategory;
-        timestamp: number;
-      }
-    | null = null;
+  private lastToast: {
+    message: string;
+    category: ErrorCategory;
+    timestamp: number;
+  } | null = null;
 
   /**
    * Handle an error with appropriate actions based on category

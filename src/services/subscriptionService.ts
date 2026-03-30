@@ -1,4 +1,7 @@
+import { hasFullAccessEmail } from '@/lib/fullAccessAllowlist';
 import { SubscriptionStatus, UserSubscription } from '@/models';
+import { auth } from '@/services/firebase';
+
 import { ErrorCategory, errorService } from './errorService';
 
 /**
@@ -10,6 +13,16 @@ export class SubscriptionService {
    */
   async getUserSubscription(userId: string): Promise<UserSubscription> {
     try {
+      // Allowlisted users get full access without Patreon.
+      if (hasFullAccessEmail(auth.currentUser?.email)) {
+        return {
+          userId,
+          status: SubscriptionStatus.ACTIVE,
+          createdAt: Date.now(),
+          updatedAt: Date.now(),
+        };
+      }
+
       const response = await fetch('/api/auth/status', {
         method: 'GET',
         headers: { 'Content-Type': 'application/json' },
@@ -91,7 +104,6 @@ export class SubscriptionService {
       return false; // Default to not allowing more chapters if there's an error
     }
   }
-
 }
 
 // Create a singleton instance

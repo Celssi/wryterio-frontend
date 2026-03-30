@@ -121,14 +121,7 @@ export default function HomeContent() {
                   minHeight: '48px',
                 }}
               >
-                <Button
-                  as="span"
-                  variant="outline"
-                  size="md"
-                  width="full"
-                  mt={4}
-                  cursor="pointer"
-                >
+                <Button as="span" variant="outline" size="md" width="full" mt={4} cursor="pointer">
                   {t('pricing.page.signUpFree')}
                 </Button>
               </Link>
@@ -199,14 +192,7 @@ export default function HomeContent() {
                   minHeight: '48px',
                 }}
               >
-                <Button
-                  as="span"
-                  variant="primary"
-                  size="md"
-                  width="full"
-                  mt={4}
-                  cursor="pointer"
-                >
+                <Button as="span" variant="primary" size="md" width="full" mt={4} cursor="pointer">
                   {t('pricing.page.subscribeNow')}
                 </Button>
               </Link>

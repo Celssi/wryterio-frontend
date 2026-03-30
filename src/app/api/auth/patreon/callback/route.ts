@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
-import { getSession } from "@/lib/session";
-import { exchangeCodeForTokens, getPatreonUser } from "@/lib/patreon";
+import { exchangeCodeForTokens, getPatreonUser } from '@/lib/patreon';
+import { getSession } from '@/lib/session';
+import { NextRequest, NextResponse } from 'next/server';
 
 function getBaseUrl(request: NextRequest): string {
   // Use NEXT_PUBLIC_BASE_URL if set, otherwise try to construct from headers
@@ -9,8 +9,8 @@ function getBaseUrl(request: NextRequest): string {
   }
 
   // Try to get from x-forwarded headers (common in reverse proxies/Cloud Run)
-  const forwardedHost = request.headers.get("x-forwarded-host");
-  const forwardedProto = request.headers.get("x-forwarded-proto") || "https";
+  const forwardedHost = request.headers.get('x-forwarded-host');
+  const forwardedProto = request.headers.get('x-forwarded-proto') || 'https';
 
   if (forwardedHost) {
     return `${forwardedProto}://${forwardedHost}`;
@@ -22,20 +22,18 @@ function getBaseUrl(request: NextRequest): string {
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
-  const code = searchParams.get("code");
-  const error = searchParams.get("error");
+  const code = searchParams.get('code');
+  const error = searchParams.get('error');
   const baseUrl = getBaseUrl(request);
 
   // Handle OAuth errors
   if (error) {
-    console.error("Patreon OAuth error:", error);
-    return NextResponse.redirect(
-      new URL("/profile?error=auth_failed", baseUrl)
-    );
+    console.error('Patreon OAuth error:', error);
+    return NextResponse.redirect(new URL('/profile?error=auth_failed', baseUrl));
   }
 
   if (!code) {
-    return NextResponse.redirect(new URL("/profile?error=no_code", baseUrl));
+    return NextResponse.redirect(new URL('/profile?error=no_code', baseUrl));
   }
 
   try {
@@ -57,12 +55,9 @@ export async function GET(request: NextRequest) {
     await session.save();
 
     // Redirect back to profile
-    return NextResponse.redirect(new URL("/profile", baseUrl));
+    return NextResponse.redirect(new URL('/profile', baseUrl));
   } catch (err) {
-    console.error("Patreon callback error:", err);
-    return NextResponse.redirect(
-      new URL("/profile?error=callback_failed", baseUrl)
-    );
+    console.error('Patreon callback error:', err);
+    return NextResponse.redirect(new URL('/profile?error=callback_failed', baseUrl));
   }
 }
-

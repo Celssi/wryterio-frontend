@@ -263,7 +263,8 @@ export const Footer = ({ onOpenCookieSettings }: FooterProps) => {
                   textTransform="none"
                   isExternal
                 >
-                  LauriMukkala.com — fantasy stories & webbooks included in the same Patreon membership.
+                  LauriMukkala.com — fantasy stories & webbooks included in the same Patreon
+                  membership.
                 </NavLink>
                 <NavLink
                   href="https://esotericwitch.com"

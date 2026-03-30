@@ -1,12 +1,12 @@
-import { NextRequest, NextResponse } from "next/server";
-import { getSession } from "@/lib/session";
+import { getSession } from '@/lib/session';
+import { NextRequest, NextResponse } from 'next/server';
 
 function getBaseUrl(request: NextRequest): string {
   if (process.env.NEXT_PUBLIC_BASE_URL) {
     return process.env.NEXT_PUBLIC_BASE_URL;
   }
-  const forwardedHost = request.headers.get("x-forwarded-host");
-  const forwardedProto = request.headers.get("x-forwarded-proto") || "https";
+  const forwardedHost = request.headers.get('x-forwarded-host');
+  const forwardedProto = request.headers.get('x-forwarded-proto') || 'https';
   if (forwardedHost) {
     return `${forwardedProto}://${forwardedHost}`;
   }
@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
   const session = await getSession();
   session.destroy();
 
-  return NextResponse.redirect(new URL("/profile", getBaseUrl(request)));
+  return NextResponse.redirect(new URL('/profile', getBaseUrl(request)));
 }
 
 export async function POST(request: NextRequest) {
@@ -26,4 +26,3 @@ export async function POST(request: NextRequest) {
 
   return NextResponse.json({ success: true });
 }
-

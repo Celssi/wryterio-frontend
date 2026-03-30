@@ -343,8 +343,8 @@ export default function ProfilePage() {
                     {getSubscriptionStatusText(subscription)}
                   </Text>
                   <Text mt={2} fontSize="sm" color={colors.mutedTextColor}>
-                    Subscriptions are handled via Patreon. You can upgrade or manage your
-                    membership on Patreon.
+                    Subscriptions are handled via Patreon. You can upgrade or manage your membership
+                    on Patreon.
                   </Text>
                 </Box>
 
@@ -352,9 +352,7 @@ export default function ProfilePage() {
                   <Button
                     variant="outline"
                     width="fit-content"
-                    onClick={() =>
-                      window.open('https://www.patreon.com/StoriesbyLauri', '_blank')
-                    }
+                    onClick={() => window.open('https://www.patreon.com/StoriesbyLauri', '_blank')}
                     disabled={isLoadingSubscription}
                   >
                     {t('subscription.manageButton')}
