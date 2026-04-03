@@ -268,6 +268,8 @@ export const darkColors: ThemeColors = {
   editorToolbarBg: tokens.dark.component.editorToolbar.bg,
   editorToolbarBorderColor: tokens.dark.component.editorToolbar.borderColor,
   editorToolbarDividerColor: tokens.dark.component.editorToolbar.dividerColor,
+  editorToolbarActiveBg: tokens.dark.component.editorToolbar.activeBg,
+  editorToolbarActiveColor: tokens.dark.component.editorToolbar.activeColor,
 
   // Dialog Header
   dialogHeaderBg: tokens.dark.component.dialog.header.bg,
@@ -527,6 +529,8 @@ export const lightColors: ThemeColors = {
   editorToolbarBg: tokens.light.component.editorToolbar.bg,
   editorToolbarBorderColor: tokens.light.component.editorToolbar.borderColor,
   editorToolbarDividerColor: tokens.light.component.editorToolbar.dividerColor,
+  editorToolbarActiveBg: tokens.light.component.editorToolbar.activeBg,
+  editorToolbarActiveColor: tokens.light.component.editorToolbar.activeColor,
 
   // Dialog Header
   dialogHeaderBg: tokens.light.component.dialog.header.bg,

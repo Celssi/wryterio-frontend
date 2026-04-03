@@ -127,9 +127,11 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
         justifyContent="center"
         p={1}
         cursor="grab"
+        borderRadius="md"
         _active={{ cursor: 'grabbing' }}
-        opacity={0.6}
-        _hover={{ opacity: 0.9 }}
+        opacity={0.5}
+        _hover={{ opacity: 0.9, bg: colors.tabHoverBg }}
+        transition="all 0.15s ease"
         mr={leftMargin}
         touchAction="none"
         userSelect="none"
@@ -163,9 +165,23 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
         _hover={{
           bg: isActive ? colors.sortableItemActiveHoverBg : colors.sortableItemInactiveHoverBg,
         }}
+        _before={
+          isActive
+            ? {
+                content: '""',
+                position: 'absolute',
+                left: 0,
+                top: '20%',
+                bottom: '20%',
+                width: '2px',
+                borderRadius: '0 3px 3px 0',
+                bg: colors.accentColor,
+              }
+            : undefined
+        }
         position="relative"
         overflow="hidden"
-        transition="all 0.2s"
+        transition="all 0.2s cubic-bezier(0.4, 0, 0.2, 1)"
         textAlign="left"
         disabled={isSelecting}
       >

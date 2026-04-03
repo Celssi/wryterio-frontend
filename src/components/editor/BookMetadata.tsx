@@ -54,82 +54,41 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
             minW="max-content"
             gap={0}
           >
-            <Tabs.Trigger
-              value="0"
-              py={2.5}
-              px={{ base: 3, sm: 4 }}
-              flexShrink={0}
-              whiteSpace="nowrap"
-              _selected={{
-                color: colors.activeTabColor,
-                fontWeight: 'semibold',
-                borderColor: colors.activeTabColor,
-              }}
-              _hover={{ color: colors.headingColor }}
-            >
-              {t('editor.tabs.basicInfo')}
-            </Tabs.Trigger>
-            <Tabs.Trigger
-              value="1"
-              py={2.5}
-              px={{ base: 3, sm: 4 }}
-              flexShrink={0}
-              whiteSpace="nowrap"
-              _selected={{
-                color: colors.activeTabColor,
-                fontWeight: 'semibold',
-                borderColor: colors.activeTabColor,
-              }}
-              _hover={{ color: colors.headingColor }}
-            >
-              {t('editor.tabs.notes')}
-            </Tabs.Trigger>
-            <Tabs.Trigger
-              value="2"
-              py={2.5}
-              px={{ base: 3, sm: 4 }}
-              flexShrink={0}
-              whiteSpace="nowrap"
-              _selected={{
-                color: colors.activeTabColor,
-                fontWeight: 'semibold',
-                borderColor: colors.activeTabColor,
-              }}
-              _hover={{ color: colors.headingColor }}
-            >
-              {t('editor.tabs.storyElements')}
-            </Tabs.Trigger>
-            <Tabs.Trigger
-              value="3"
-              py={2.5}
-              px={{ base: 3, sm: 4 }}
-              flexShrink={0}
-              whiteSpace="nowrap"
-              _selected={{
-                color: colors.activeTabColor,
-                fontWeight: 'semibold',
-                borderColor: colors.activeTabColor,
-              }}
-              _hover={{ color: colors.headingColor }}
-            >
-              {t('editor.tabs.plotTimeline')}
-            </Tabs.Trigger>
-            <Tabs.Trigger
-              value="4"
-              py={2.5}
-              px={{ base: 3, sm: 4 }}
-              flexShrink={0}
-              whiteSpace="nowrap"
-              _selected={{
-                color: colors.activeTabColor,
-                fontWeight: 'semibold',
-                borderColor: colors.activeTabColor,
-              }}
-              _hover={{ color: colors.headingColor }}
-            >
-              {t('editor.tabs.bookPlan')}
-            </Tabs.Trigger>
+            {[
+              { value: '0', label: t('editor.tabs.basicInfo') },
+              { value: '1', label: t('editor.tabs.notes') },
+              { value: '2', label: t('editor.tabs.storyElements') },
+              { value: '3', label: t('editor.tabs.plotTimeline') },
+              { value: '4', label: t('editor.tabs.bookPlan') },
+            ].map(tab => (
+              <Tabs.Trigger
+                key={tab.value}
+                value={tab.value}
+                py={2.5}
+                px={{ base: 3, sm: 4 }}
+                fontSize="sm"
+                flexShrink={0}
+                whiteSpace="nowrap"
+                transition="all 0.15s ease"
+                _selected={{
+                  color: colors.activeTabColor,
+                  fontWeight: 'semibold',
+                  borderColor: colors.activeTabColor,
+                }}
+                _hover={{ color: colors.headingColor }}
+              >
+                {tab.label}
+              </Tabs.Trigger>
+            ))}
           </Tabs.List>
+          <Tabs.Indicator
+            mt="-1.5px"
+            height="2.5px"
+            bg={colors.tabIndicatorColor}
+            borderRadius="1px"
+            boxShadow={`0 0 6px ${colors.tabIndicatorColor}40`}
+            transition="all 0.25s cubic-bezier(0.4, 0, 0.2, 1)"
+          />
         </Box>
 
         <Tabs.Content value="0">

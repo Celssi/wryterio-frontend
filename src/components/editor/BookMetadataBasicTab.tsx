@@ -108,7 +108,7 @@ export const BookMetadataBasicTab = observer(() => {
   };
 
   return (
-    <VStack gap={4} p={{ base: 2, md: 4 }} maxW="800px" w="full" alignSelf="stretch">
+    <VStack gap={5} p={{ base: 2, md: 4 }} maxW="800px" w="full" alignSelf="stretch">
       <Input
         value={currentBook.title}
         onChange={e => bookOperationsStore.updateBookTitle(e.target.value)}
@@ -245,7 +245,7 @@ export const BookMetadataBasicTab = observer(() => {
         <Box mt={1} mb={3} w="full">
           <Box
             width="full"
-            height="8px"
+            height="6px"
             bg={colors.wordCountBg}
             borderRadius="full"
             overflow="hidden"
@@ -253,6 +253,7 @@ export const BookMetadataBasicTab = observer(() => {
             <Box
               width={`${progressPercentage}%`}
               height="100%"
+              borderRadius="full"
               bg={
                 progressPercentage >= 100
                   ? 'green.500'
@@ -264,7 +265,12 @@ export const BookMetadataBasicTab = observer(() => {
                         ? 'yellow.500'
                         : 'red.500'
               }
-              transition="width 0.5s ease-in-out"
+              boxShadow={
+                progressPercentage >= 75
+                  ? `0 0 8px ${progressPercentage >= 100 ? 'rgba(72, 187, 120, 0.3)' : 'rgba(56, 178, 172, 0.3)'}`
+                  : undefined
+              }
+              transition="width 0.5s ease-in-out, box-shadow 0.3s ease"
             />
           </Box>
 

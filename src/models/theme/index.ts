@@ -254,6 +254,8 @@ export interface ThemeColors {
   editorToolbarBg: string;
   editorToolbarBorderColor: string;
   editorToolbarDividerColor: string;
+  editorToolbarActiveBg: string;
+  editorToolbarActiveColor: string;
 
   // Dialog Header
   dialogHeaderBg: string;

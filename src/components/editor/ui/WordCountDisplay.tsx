@@ -36,7 +36,7 @@ export const WordCountDisplay = ({
       flexWrap="wrap"
       {...props}
     >
-      <Text fontWeight="medium" whiteSpace="nowrap">
+      <Text fontWeight="medium" whiteSpace="nowrap" css={{ fontVariantNumeric: 'tabular-nums' }}>
         {currentWordCount.toLocaleString()}
         {hasTarget && <Text as="span"> / {parsedTargetCount.toLocaleString()}</Text>}
         &nbsp;{t('editor.words') || 'words'}
@@ -52,6 +52,7 @@ export const WordCountDisplay = ({
           py={0.5}
           borderRadius="full"
           whiteSpace="nowrap"
+          transition="all 0.3s ease"
         >
           {Math.round(completion * 100)}% {t('editor.complete') || 'complete'}
         </Box>

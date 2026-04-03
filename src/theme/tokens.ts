@@ -261,6 +261,8 @@ type SharedComponentTokens = {
   };
   editorToolbar: {
     dividerColor: string;
+    activeBg: string;
+    activeColor: string;
   };
   policy: {
     textColor: string;
@@ -488,6 +490,8 @@ const sharedComponentTokens: SharedComponentTokens = {
   },
   editorToolbar: {
     dividerColor: palette.neutral[200],
+    activeBg: 'rgba(49, 151, 149, 0.12)',
+    activeColor: palette.primary[700],
   },
   policy: {
     textColor: palette.neutral[700],
@@ -863,6 +867,8 @@ export const tokens = {
         bg: palette.neutral[50],
         borderColor: palette.neutral[200],
         dividerColor: sharedComponentTokens.editorToolbar.dividerColor,
+        activeBg: sharedComponentTokens.editorToolbar.activeBg,
+        activeColor: sharedComponentTokens.editorToolbar.activeColor,
       },
       icon: {
         bg: sharedComponentTokens.icon.bg,
@@ -1100,6 +1106,8 @@ export const tokens = {
         bg: palette.neutral[800],
         borderColor: palette.neutral[700],
         dividerColor: sharedComponentTokens.editorToolbar.dividerColor,
+        activeBg: 'rgba(79, 209, 197, 0.15)',
+        activeColor: palette.primary[200],
       },
       icon: {
         bg: sharedComponentTokens.icon.bg,

@@ -34,6 +34,7 @@ export const ChapterMetadata = ({
       bg={colors.subHeaderBg}
       position="relative"
       zIndex="3"
+      css={{ animation: 'slideDown 0.2s ease' }}
       {...props}
     >
       <VStack gap={4} p={2} align="stretch">

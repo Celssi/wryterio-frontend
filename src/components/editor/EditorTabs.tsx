@@ -227,10 +227,12 @@ export const EditorTabs = observer(
                         onClick={(e: ReactMouseEvent) => handleCloseTab(e, chapter.id)}
                         ml={{ base: 2, sm: 3 }}
                         p={1}
-                        opacity={0.6}
+                        opacity={0.4}
+                        transform="scale(0.9)"
                         _hover={{
                           opacity: 1,
                           bg: colors.closeButtonHoverBg,
+                          transform: 'scale(1)',
                         }}
                         lineHeight={1}
                         borderRadius="full"
@@ -288,9 +290,11 @@ export const EditorTabs = observer(
           </Flex>
           <Tabs.Indicator
             mt="-1.5px"
-            height="2px"
+            height="2.5px"
             bg={colors.tabIndicatorColor}
             borderRadius="1px"
+            boxShadow={`0 0 6px ${colors.tabIndicatorColor}40`}
+            transition="all 0.25s cubic-bezier(0.4, 0, 0.2, 1)"
           />
         </Tabs.Root>
       </Box>

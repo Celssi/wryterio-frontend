@@ -101,9 +101,9 @@ export const ChapterEditor = observer(
 
           <Box
             bg={colors.editorContainerBg}
-            borderWidth="1px"
+            borderWidth="thin"
             borderColor={colors.inputBorderColor}
-            borderRadius="md"
+            borderRadius="lg"
             h={
               isFullscreen
                 ? '100%'

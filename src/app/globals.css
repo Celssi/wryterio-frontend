@@ -4,6 +4,7 @@
   --foreground-rgb: 0, 0, 0;
   --background-start-rgb: 214, 219, 220;
   --background-end-rgb: 255, 255, 255;
+  --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Light mode scrollbar colors */
   --scrollbar-thumb: rgba(79, 209, 197, 0.2);
@@ -98,4 +99,26 @@ a {
 .dark ::selection {
   background-color: rgba(79, 209, 197, 0.4); /* Slightly more opaque in dark mode */
   color: var(--foreground);
+}
+
+/* Global focus-visible ring for accessibility */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[role='tab']:focus-visible {
+  outline: 2px solid rgba(79, 209, 197, 0.6);
+  outline-offset: 2px;
+}
+
+/* Settings bar slide-down animation */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

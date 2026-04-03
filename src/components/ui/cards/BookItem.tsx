@@ -95,14 +95,28 @@ export const BookItem = observer(
           color={isActive ? colors.cardActiveColor : colors.textColor}
           _hover={{
             bg: isActive ? colors.cardActiveHoverBg : colors.inactiveItemHoverBg,
-            transform: isActive ? 'none' : 'translateX(5px)',
+            transform: isActive ? 'none' : 'translateX(3px)',
           }}
+          _before={
+            isActive
+              ? {
+                  content: '""',
+                  position: 'absolute',
+                  left: 0,
+                  top: '15%',
+                  bottom: '15%',
+                  width: '3px',
+                  borderRadius: '0 4px 4px 0',
+                  bg: colors.accentColor,
+                }
+              : undefined
+          }
           position="relative"
           overflow="hidden"
           textOverflow="ellipsis"
           whiteSpace="nowrap"
           boxShadow={isActive ? colors.cardBoxShadow : 'none'}
-          transition="all 0.2s"
+          transition="all 0.2s cubic-bezier(0.4, 0, 0.2, 1)"
           className="book-item"
           disabled={isSelecting}
         >
@@ -194,8 +208,6 @@ export const BookItem = observer(
             pl={{ base: 0, md: 2 }}
             mt={{ base: 2, md: 2 }}
             mb={2}
-            borderLeft="1px"
-            borderColor={colors.borderColor}
             maxWidth="100%"
             overflow="hidden"
           >
