@@ -24,6 +24,9 @@ export function setCookieConsentStatus(status: 'accepted' | 'rejected'): void {
   localStorage.setItem('cookie-consent', status);
 }
 
+/** Dispatched on `window` to open the cookie consent UI from any client component */
+export const OPEN_COOKIE_SETTINGS_EVENT = 'wryterio:open-cookie-settings';
+
 /**
  * Open the cookie settings dialog by resetting status to pending
  */
@@ -32,6 +35,14 @@ export function openCookieSettings(): void {
   // Don't fully remove consent - just set it to pending to reshow dialog
   localStorage.setItem('cookie-consent-reopened', 'true');
   localStorage.setItem('consent-shown', 'true');
+}
+
+/**
+ * Ask the mounted CookieConsent to show the banner (same effect as the former footer control).
+ */
+export function dispatchOpenCookieSettings(): void {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(new CustomEvent(OPEN_COOKIE_SETTINGS_EVENT));
 }
 
 /**

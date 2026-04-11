@@ -20,17 +20,7 @@ import {
   Text,
   useBreakpointValue,
 } from '@chakra-ui/react';
-import {
-  BookOpen,
-  ChevronDown,
-  Clock,
-  FileDown,
-  FileUp,
-  Menu,
-  Plus,
-  Skull,
-  User,
-} from 'lucide-react';
+import { BookOpen, ChevronDown, Clock, FileDown, FileUp, Plus, Skull, User } from 'lucide-react';
 import { observer } from 'mobx-react';
 
 import { usePomodoro } from './hooks/usePomodoro';
@@ -216,17 +206,6 @@ export const BookHeader = observer(
           direction={{ base: 'column', md: 'row' }}
         >
           <Flex w="full" align="center" gap={2} minW={0} flexWrap={{ base: 'wrap', md: 'nowrap' }}>
-            <Button
-              display={{ base: 'inline-flex', md: 'none' }}
-              variant="ghost"
-              size="sm"
-              p={2}
-              aria-label={t('editor.books')}
-              onClick={() => toggleNavigation()}
-            >
-              <Menu size={24} color={colors.iconColor} />
-            </Button>
-
             {navTitleControl}
 
             <IconButton
@@ -335,24 +314,58 @@ export const BookHeader = observer(
                   display="flex"
                   flexDirection="column"
                 >
-                  <Drawer.Header
+                  <Flex
+                    flexShrink={0}
+                    align="center"
+                    justifyContent="space-between"
+                    gap={3}
+                    pt="calc(env(safe-area-inset-top, 0px) + 10px)"
+                    pb={2}
+                    px={3}
+                    minH="48px"
+                  >
+                    <Flex align="center" minW={0} flex="1" gap={2}>
+                      <Drawer.Title
+                        as="h2"
+                        fontWeight="bold"
+                        fontSize="md"
+                        color={colors.secondaryAccent}
+                        letterSpacing="wide"
+                        textTransform="uppercase"
+                        flexShrink={0}
+                        lineClamp={1}
+                        css={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
+                      >
+                        {t('editor.yourBooks')}
+                      </Drawer.Title>
+                      <Box flex="1" minW={2} height="1px" bgGradient={colors.accentGradient} />
+                    </Flex>
+                    <CloseButton
+                      size="lg"
+                      flexShrink={0}
+                      onClick={() => setNavigationOpen(false)}
+                      aria-label={t('editor.closeBookList')}
+                    />
+                  </Flex>
+                  <Box
+                    flexShrink={0}
                     borderBottomWidth="1px"
                     borderColor={colors.borderColor}
+                    w="100%"
+                  />
+                  <Drawer.Body
+                    flex="1"
+                    minH={0}
+                    overflow="hidden"
+                    p={4}
+                    borderTopWidth={0}
                     display="flex"
-                    alignItems="center"
-                    justifyContent="space-between"
-                    gap={2}
-                    py={3}
+                    flexDirection="column"
                   >
-                    <Drawer.Title fontWeight="bold" fontSize="md">
-                      {t('editor.yourBooks')}
-                    </Drawer.Title>
-                    <Drawer.CloseTrigger asChild>
-                      <CloseButton size="sm" />
-                    </Drawer.CloseTrigger>
-                  </Drawer.Header>
-                  <Drawer.Body flex="1" overflow="hidden" p={4}>
-                    <EditorNavigationPanelBody />
+                    <EditorNavigationPanelBody
+                      hideYourBooksHeading
+                      onAfterBookSelect={() => setNavigationOpen(false)}
+                    />
                   </Drawer.Body>
                 </Drawer.Content>
               </Drawer.Positioner>

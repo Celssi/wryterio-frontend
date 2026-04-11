@@ -25,7 +25,7 @@ const eslintConfig = [
   {
     rules: {
       'react-hooks/exhaustive-deps': 'warn',
-      // React Compiler–style rules from eslint-plugin-react-hooks 7+: keep off until the codebase opts in.
+      // React Compiler-style rules from eslint-plugin-react-hooks 7+: keep off until the codebase opts in.
       'react-hooks/refs': 'off',
       'react-hooks/set-state-in-effect': 'off',
       'react-hooks/static-components': 'off',

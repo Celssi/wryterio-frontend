@@ -156,14 +156,6 @@ define(['./workbox-4754cb34'], function (e) {
           revision: 'bf266b2814400961',
         },
         {
-          url: '/_next/static/chunks/app/changelog/layout-ef7584ad4a1a9eee.js',
-          revision: 'ef7584ad4a1a9eee',
-        },
-        {
-          url: '/_next/static/chunks/app/changelog/page-1477edbc989c7a08.js',
-          revision: '1477edbc989c7a08',
-        },
-        {
           url: '/_next/static/chunks/app/cookie-policy/page-209f7918e17860b4.js',
           revision: '209f7918e17860b4',
         },

@@ -147,7 +147,7 @@ export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => 
               onHideBookMetadata={() => setBookMetadataVisible(false)}
             />
 
-            {/* Editor Main Content — scroll only inside chapter editor / metadata panes */}
+            {/* Editor Main Content: scroll only inside chapter editor / metadata panes */}
             <Box
               flex="1"
               minH={0}

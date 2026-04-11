@@ -1,8 +1,9 @@
 'use client';
 
-import { useThemeValues } from '@/components/ui';
+import { Button, useThemeValues } from '@/components/ui';
 import { PageContainer, Section } from '@/components/ui/base';
 import { useLocalization } from '@/hooks';
+import { dispatchOpenCookieSettings } from '@/utils/cookieUtils';
 import { Box, Text } from '@chakra-ui/react';
 import React from 'react';
 
@@ -85,6 +86,9 @@ export default function CookiePolicy() {
           <Text color={colors.policyTextColor}>
             {t('policyPages.cookie.managingCookies.content')}
           </Text>
+          <Button variant="secondary" size="sm" mt={4} onClick={() => dispatchOpenCookieSettings()}>
+            {t('nav.cookieSettings')}
+          </Button>
         </Box>
 
         <Box mb={8}>

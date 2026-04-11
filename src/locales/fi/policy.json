@@ -1,0 +1,89 @@
+{
+  "policyPages": {
+    "common": {
+      "lastUpdated": "Viimeksi päivitetty"
+    },
+    "cookie": {
+      "title": "Evästekäytäntö",
+      "introduction": {
+        "heading": "Johdanto",
+        "content": "Tämä evästekäytäntö kuvaa, miten Wryterio (\"me\", \"meitä\") käyttää evästeitä ja vastaavia tekniikoita, kun käytät verkkosivustoamme ja palveluitamme. Lue se yhdessä tietosuojakäytäntömme kanssa."
+      },
+      "whatAreCookies": {
+        "heading": "Mitä evästeet ovat?",
+        "content": "Evästeet ovat pieniä tekstitiedostoja, jotka tallennetaan laitteellesi vieraillessasi verkkosivustolla. Niitä käytetään laajasti, jotta sivustot toimivat sujuvammin, asetukset muistetaan ja ymmärretään, miten kävijät käyttävät palvelua."
+      },
+      "typeOfCookies": {
+        "heading": "Käyttämämme evästetyypit",
+        "content": "Saatamme käyttää alla kuvattuja evästekategorioita. Kaikki kategoriat eivät välttämättä ole käytössä jokaisella vierailulla; se riippuu käyttämistäsi ominaisuuksista ja valinnoistasi."
+      },
+      "essentialCookies": {
+        "heading": "Välttämättömät evästeet",
+        "content": "Nämä evästeet ovat tarpeen palvelun toiminnalle, esimerkiksi kirjautumisen ylläpitämiseen, turvallisuuteen, sivujen oikeaan latautumiseen tai toiminnan kannalta välttämättömien perusasetusten muistamiseen. Et voi kieltäytyä näistä evästekyselyssämme, jos ne ovat ehdottoman välttämättömiä."
+      },
+      "performanceCookies": {
+        "heading": "Suorituskyky- ja analytiikkaevästeet",
+        "content": "Nämä evästeet auttavat ymmärtämään, miten kävijät käyttävät Wryteriota, esimerkiksi mitä sivuja vieraillaan, likimääräistä sijaintia tai teknisiä virheitä. Käytämme tietoja palvelun ja käyttökokemuksen parantamiseen. Lain vaatiessa pyydämme suostumuksen ennen kuin käytämme ei-välttämättömiä analytiikkaevästeitä."
+      },
+      "functionalityCookies": {
+        "heading": "Toiminnallisuusevästeet",
+        "content": "Nämä evästeet mahdollistavat sen, että palvelu muistaa tekemäsi valinnat, kuten kielen, teeman tai näyttöasetukset, jotta sinun ei tarvitse asettaa niitä uudelleen jokaisella vierailulla."
+      },
+      "targetingCookies": {
+        "heading": "Kohdentamis- tai mainontaevästeet",
+        "content": "Näitä evästeitä voidaan käyttää relevantin sisällön tarjoamiseen tai kampanjoiden tehokkuuden mittaamiseen. Käytämme tätä kategoriaa vain, jos tarjoamme tällaisia ominaisuuksia ja lain vaatiessa vasta suostumuksesi jälkeen."
+      },
+      "managingCookies": {
+        "heading": "Evästeiden hallinta",
+        "content": "Voit hallita tai poistaa evästeitä selaimesi asetuksista. Evästeiden estäminen tai poistaminen voi vaikuttaa siihen, miten Wryterion osat toimivat. Voit myös käyttää evästeasetuksiamme (jos saatavilla) säätääksesi ei-välttämättömiä evästeitä."
+      },
+      "changes": {
+        "heading": "Muutokset tähän käytäntöön",
+        "content": "Saatamme päivittää tätä evästekäytäntöä ajoittain. \"Viimeksi päivitetty\" -päivämäärä tämän sivun yläosassa päivitetään, kun teemme olennaisia muutoksia. Suosittelemme tarkistamaan tämän sivun säännöllisesti."
+      },
+      "contact": {
+        "heading": "Yhteystiedot",
+        "content": "Jos sinulla on kysymyksiä evästeiden käytöstämme, ota yhteyttä palvelussa tai verkkosivustollamme tarjottujen yhteystapojen kautta."
+      }
+    },
+    "privacy": {
+      "title": "Tietosuojakäytäntö",
+      "introduction": {
+        "heading": "Johdanto",
+        "content": "Wryterio (\"me\", \"meitä\") kunnioittaa yksityisyyttäsi. Tämä tietosuojakäytäntö kuvaa, miten keräämme, käytämme, tallennamme ja suojaamme henkilötietoja, kun käytät kirjoitussovellustamme ja siihen liittyviä palveluita."
+      },
+      "informationWeCollect": {
+        "heading": "Keräämämme tiedot",
+        "content": "Saatamme kerätä tietoja, jotka annat suoraan, esimerkiksi tilitiedot, profiilitiedot ja sovelluksessa luomasi sisältö. Saatamme myös kerätä teknisiä tietoja, kuten laitetyyppi, selain, IP-osoitteesta johdettu likimääräinen sijainti ja käyttölokit, joita tarvitaan palvelun pyörittämiseen ja turvaamiseen."
+      },
+      "howWeUseInformation": {
+        "heading": "Miten käytämme tietojasi",
+        "content": "Käytämme henkilötietoja Wryterion tarjoamiseen ja kehittämiseen, käyttäjien tunnistamiseen, työsi synkronointiin, viestintään palvelusta, lakisääteisten velvoitteiden täyttämiseen sekä alustamme turvallisuuden ja eheyden suojaamiseen."
+      },
+      "cookies": {
+        "heading": "Evästeet",
+        "content": "Käytämme evästeitä ja vastaavia tekniikoita kuten evästekäytännössämme on kuvattu. Voit hallita tiettyjä ei-välttämättömiä evästeitä selaimesi tai evästeasetustemme kautta, kun ne ovat käytettävissä."
+      },
+      "dataSharing": {
+        "heading": "Tietojen jakaminen",
+        "content": "Emme myy henkilötietojasi. Saatamme jakaa tietoja palveluntarjoajien kanssa, jotka auttavat meitä isännöinnissä, analytiikassa, sähköpostin toimituksessa tai maksujen käsittelyssä, sopimusten nojalla jotka velvoittavat suojaamaan tietosi. Saatamme myös luovuttaa tietoja lain vaatiessa tai oikeuksien ja turvallisuuden suojaamiseksi."
+      },
+      "dataSecurity": {
+        "heading": "Tietoturva",
+        "content": "Soveltamme asianmukaisia teknisiä ja organisatorisia toimenpiteitä henkilötietojesi suojaamiseksi. Mikään tiedonsiirtotapa internetissä ei ole täysin turvallinen; suosittelemme vahvan salasanan käyttöä ja tunnustietojen pitämistä luottamuksellisina."
+      },
+      "yourRights": {
+        "heading": "Oikeutesi",
+        "content": "Asuinpaikastasi riippuen sinulla voi olla oikeus saada pääsy tietoihisi, oikaista tai poistaa niitä, rajoittaa käsittelyä tai vastustaa tiettyä käsittelyä. Sinulla voi myös olla oikeus tehdä valitus valvontaviranomaiselle. Ota yhteyttä käyttääksesi näitä oikeuksia soveltuvin osin."
+      },
+      "changes": {
+        "heading": "Muutokset tähän käytäntöön",
+        "content": "Saatamme päivittää tätä tietosuojakäytäntöä ajoittain. Julkaisemme päivitetyn käytännön tällä sivulla ja päivitämme \"Viimeksi päivitetty\" -päivämäärän. Olennaisista muutoksista voidaan tiedottaa palvelun tai sähköpostin kautta tarvittaessa."
+      },
+      "contact": {
+        "heading": "Yhteystiedot",
+        "content": "Jos sinulla on kysymyksiä tästä tietosuojakäytännöstä tai tietojenkäsittelystämme, ota yhteyttä palvelussa tai verkkosivustollamme tarjottujen yhteystapojen kautta."
+      }
+    }
+  }
+}

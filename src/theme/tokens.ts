@@ -1100,7 +1100,7 @@ export const tokens = {
       tiptap: sharedComponentTokens.tiptap.dark,
       policy: {
         headingColor: palette.neutral[100],
-        textColor: sharedComponentTokens.policy.textColor,
+        textColor: palette.neutral[300],
       },
       editorToolbar: {
         bg: palette.neutral[800],

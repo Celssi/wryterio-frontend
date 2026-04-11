@@ -1,6 +1,5 @@
 'use client';
 
-import { CookieConsentRef } from '@/components/cookies';
 import { Footer } from '@/components/layout';
 import { Navbar } from '@/components/ui';
 import { pageEnterTransition } from '@/lib/motion';
@@ -8,7 +7,7 @@ import { WithChildren } from '@/models';
 import { motion } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { type CSSProperties, useCallback, useRef } from 'react';
+import { type CSSProperties, useCallback } from 'react';
 
 // Dynamically import CookieConsent to avoid SSR issues with localStorage
 const CookieConsent = dynamic(() => import('@/components/cookies/CookieConsent'), { ssr: false });
@@ -22,12 +21,7 @@ const PricingDialogManager = dynamic(
 );
 
 export default function ClientLayout({ children }: WithChildren) {
-  const cookieConsentRef = useRef<CookieConsentRef>(null);
   const pathname = usePathname();
-
-  const handleOpenCookieSettings = useCallback(() => {
-    cookieConsentRef.current?.openSettings();
-  }, []);
 
   const handleAcceptCookies = useCallback(() => {
     // Dispatch a custom event to notify other components about consent change
@@ -87,12 +81,8 @@ export default function ClientLayout({ children }: WithChildren) {
       >
         {children}
       </motion.main>
-      <Footer onOpenCookieSettings={handleOpenCookieSettings} />
-      <CookieConsent
-        ref={cookieConsentRef}
-        onAccept={handleAcceptCookies}
-        onReject={handleRejectCookies}
-      />
+      <Footer />
+      <CookieConsent onAccept={handleAcceptCookies} onReject={handleRejectCookies} />
       <PricingDialogManager />
     </div>
   );

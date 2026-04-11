@@ -5,34 +5,29 @@ import {
   clearConsentNavigationFlags,
   getCookieConsentStatus,
   markConsentShown,
+  OPEN_COOKIE_SETTINGS_EVENT,
   openCookieSettings,
   setCookieConsentStatus,
 } from '@/utils/cookieUtils';
-import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useState } from 'react';
-
-export interface CookieConsentRef {
-  openSettings: () => void;
-}
+import React, { useCallback, useEffect, useState } from 'react';
 
 interface CookieConsentProps {
   onAccept: () => void;
   onReject: () => void;
 }
 
-const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, ref) => {
-  const { onAccept, onReject } = props;
+export default function CookieConsent({ onAccept, onReject }: CookieConsentProps) {
   const [visible, setVisible] = useState(false);
 
-  // Callback to reopen the cookie settings dialog
   const handleOpenSettings = useCallback(() => {
     openCookieSettings();
     setVisible(true);
   }, []);
 
-  // Expose the openSettings method to parent components
-  useImperativeHandle(ref, () => ({
-    openSettings: handleOpenSettings,
-  }));
+  useEffect(() => {
+    window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, handleOpenSettings);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, handleOpenSettings);
+  }, [handleOpenSettings]);
 
   // Handle back/forward browser navigation
   useEffect(() => {
@@ -105,8 +100,4 @@ const CookieConsent = forwardRef<CookieConsentRef, CookieConsentProps>((props, r
       onPolicyLinkClickAction={handlePolicyLinkClick}
     />
   );
-});
-
-CookieConsent.displayName = 'CookieConsent';
-
-export default CookieConsent;
+}

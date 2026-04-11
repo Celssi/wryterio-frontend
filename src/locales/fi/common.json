@@ -4,7 +4,7 @@
   },
   "errorPage": {
     "title": "Jotain meni pieleen",
-    "description": "Tapahtui odottamaton virhe. Tekstisi pitäisi olla tallessa—yritä ladata näkymä uudelleen.",
+    "description": "Tapahtui odottamaton virhe. Tekstisi pitäisi olla tallessa; yritä ladata näkymä uudelleen.",
     "tryAgain": "Yritä uudelleen",
     "backHome": "Etusivulle"
   }

@@ -7,7 +7,7 @@ import { Book } from '@/models';
 import { dialogService } from '@/services';
 import { TranslationFunction } from '@/services/toastService';
 import { useBookListStore, useChapterOperationsStore } from '@/stores';
-import { Badge, Box, Button, Flex, Separator, Text, VStack } from '@chakra-ui/react';
+import { Box, Button, Flex, Separator, Text, VStack } from '@chakra-ui/react';
 import { Plus } from 'lucide-react';
 import { observer } from 'mobx-react';
 import React from 'react';
@@ -20,14 +20,29 @@ interface BookListProps {
   currentBookId: string | null;
   currentChapterId: string | null;
   expandedBookIds: Record<string, boolean>;
+  onAfterBookSelect?: () => void;
+  /** When true, skip the "Your books" heading (shown elsewhere, e.g. drawer header). */
+  hideYourBooksHeading?: boolean;
 }
 
 export const BookList = observer(
-  ({ books, currentBookId, currentChapterId, expandedBookIds }: BookListProps) => {
+  ({
+    books,
+    currentBookId,
+    currentChapterId,
+    expandedBookIds,
+    onAfterBookSelect,
+    hideYourBooksHeading = false,
+  }: BookListProps) => {
     const { colors } = useThemeValues();
     const { t } = useLocalization();
     const bookListStore = useBookListStore();
     const chapterOperationsStore = useChapterOperationsStore();
+
+    const handleBookSelect = async (bookId: string) => {
+      await bookListStore.switchBook(bookId);
+      onAfterBookSelect?.();
+    };
 
     if (books.length === 0) {
       return null;
@@ -35,32 +50,23 @@ export const BookList = observer(
 
     return (
       <>
-        <Flex align="center" mt={2}>
-          <Text
-            fontWeight="bold"
-            fontSize="md"
-            color={colors.secondaryAccent}
-            letterSpacing="wide"
-            textTransform="uppercase"
-            flexShrink={0}
-          >
-            {t('editor.yourBooks')}
-          </Text>
-          <Box flex="1" height="1px" bgGradient={colors.accentGradient} ml={3} />
-          <Badge
-            bg={colors.featureIconBg}
-            color={colors.iconColor}
-            fontSize="xs"
-            px={2}
-            py={1}
-            borderRadius="full"
-            letterSpacing="0.5px"
-          >
-            {books.length}
-          </Badge>
-        </Flex>
+        {!hideYourBooksHeading && (
+          <Flex align="center" mt={2}>
+            <Text
+              fontWeight="bold"
+              fontSize="md"
+              color={colors.secondaryAccent}
+              letterSpacing="wide"
+              textTransform="uppercase"
+              flexShrink={0}
+            >
+              {t('editor.yourBooks')}
+            </Text>
+            <Box flex="1" height="1px" bgGradient={colors.accentGradient} ml={3} />
+          </Flex>
+        )}
 
-        <VStack align="stretch" gap={2} mt={2}>
+        <VStack align="stretch" gap={2} mt={hideYourBooksHeading ? 0 : 2}>
           {books.map((book, index) => (
             <React.Fragment key={book.id}>
               {index > 0 && <Separator my={2} borderColor={colors.inputBorderColor} />}
@@ -69,7 +75,7 @@ export const BookList = observer(
                 title={book.title}
                 isActive={currentBookId === book.id}
                 isExpanded={expandedBookIds[book.id] || false}
-                onSelect={bookListStore.switchBook}
+                onSelect={handleBookSelect}
                 onToggleExpand={bookListStore.toggleBookExpand}
                 onDelete={() => dialogService.openDialog('deleteBook', book)}
                 chapters={book.chapters}

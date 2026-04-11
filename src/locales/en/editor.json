@@ -5,6 +5,7 @@
     "books": "Books",
     "myBooks": "My Books",
     "yourBooks": "Your Books",
+    "closeBookList": "Close book list",
     "chapters": "Chapters",
     "noBooks": "No books yet. Create your first book to start writing.",
     "loadingBooks": "Loading your books...",
