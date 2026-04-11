@@ -10,15 +10,16 @@ export default function NotFound() {
   const { colors } = useThemeValues();
 
   return (
-    <PageContainer title="Page not found" subtitle="The page you're looking for doesn't exist.">
+    <PageContainer title="Page not found" subtitle={"The page you're looking for doesn't exist."}>
       <Flex justify="center" align="center" minH="40vh">
         <VStack gap={6} align="center">
           <Text fontSize="6xl" fontWeight="bold" color={colors.accentColor}>
             404
           </Text>
           <Text fontSize="lg" color={colors.textColor} textAlign="center" maxW="md">
-            The page you're looking for might have been removed, had its name changed, or is
-            temporarily unavailable.
+            {
+              "The page you're looking for might have been removed, had its name changed, or is temporarily unavailable."
+            }
           </Text>
           <Box mt={4}>
             <Link href="/">

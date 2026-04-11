@@ -39,20 +39,8 @@ export const BookItem = observer(
     const { colors } = useThemeValues();
     const [isSelecting, setIsSelecting] = useState(false);
 
-    const calculateTotalWords = (items: any[] = []) => {
-      let total = 0;
-
-      const countItemWords = (item: any) => {
-        total += countWords(item.content || '');
-
-        if (item.subchapters && item.subchapters.length > 0) {
-          item.subchapters.forEach(countItemWords);
-        }
-      };
-
-      items.forEach(countItemWords);
-      return total;
-    };
+    const calculateTotalWords = (items: any[] = []) =>
+      items.reduce((sum, item) => sum + countWords(item.content || ''), 0);
 
     const getIconColor = () => {
       const wordCount = calculateTotalWords(chapters);
@@ -82,6 +70,7 @@ export const BookItem = observer(
         <Button
           variant={isActive ? 'solid' : 'ghost'}
           justifyContent="space-between"
+          alignItems="center"
           onClick={handleSelect}
           size="md"
           py={{ base: 3, md: 2 }}
@@ -95,7 +84,6 @@ export const BookItem = observer(
           color={isActive ? colors.cardActiveColor : colors.textColor}
           _hover={{
             bg: isActive ? colors.cardActiveHoverBg : colors.inactiveItemHoverBg,
-            transform: isActive ? 'none' : 'translateX(3px)',
           }}
           _before={
             isActive
@@ -116,7 +104,7 @@ export const BookItem = observer(
           textOverflow="ellipsis"
           whiteSpace="nowrap"
           boxShadow={isActive ? colors.cardBoxShadow : 'none'}
-          transition="all 0.2s cubic-bezier(0.4, 0, 0.2, 1)"
+          transition="background-color 0.15s ease, box-shadow 0.15s ease"
           className="book-item"
           disabled={isSelecting}
         >
@@ -140,7 +128,7 @@ export const BookItem = observer(
             </Text>
           </Flex>
 
-          <Flex>
+          <Flex alignItems="center" flexShrink={0}>
             {onDelete && (
               <Box
                 onClick={e => {

@@ -3,25 +3,22 @@
 import { SidebarItem, SidebarItemProps } from '@/components';
 import { getStatusHexColor } from '@/utils/statusColorUtils';
 import { countWords } from '@/utils/wordCountUtils';
-import { Book, File, FileText } from 'lucide-react';
+import { Book, FileText } from 'lucide-react';
 import { useState } from 'react';
 
 export interface DocumentItemProps extends Omit<SidebarItemProps, 'icon' | 'childItems'> {
-  type: 'book' | 'chapter' | 'subchapter';
+  type: 'book' | 'chapter';
   hasSubItems?: boolean;
   subItems?: DocumentSubItem[];
   content?: string;
   targetWordCount?: string | number;
-  // For book items to calculate total word count across chapters and subchapters
   chapters?: any[];
-  // For chapter items that might have subchapters
-  subchapters?: any[];
 }
 
 export interface DocumentSubItem {
   id: string;
   title: string;
-  type: 'chapter' | 'subchapter';
+  type: 'chapter';
   hasSubItems?: boolean;
   subItems?: DocumentSubItem[];
   isActive?: boolean;
@@ -42,7 +39,6 @@ export const DocumentItem = ({
   content = '',
   targetWordCount,
   chapters = [],
-  subchapters = [],
   ...props
 }: DocumentItemProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
@@ -54,55 +50,30 @@ export const DocumentItem = ({
     }
   };
 
-  // Calculate total word count for books by recursively counting words in chapters and subchapters
-  const calculateTotalWords = (items: any[] = []) => {
-    let total = 0;
-
-    const countItemWords = (item: any) => {
-      // Count words in this item
-      total += countWords(item.content || '');
-
-      // Recursively count words in subchapters/subitems
-      if (item.subchapters && item.subchapters.length > 0) {
-        item.subchapters.forEach(countItemWords);
+  const calculateTotalWords = (items: any[] = []) =>
+    items.reduce((sum, item) => {
+      let s = sum + countWords(item.content || '');
+      if (item.subItems?.length) {
+        s += calculateTotalWords(item.subItems);
       }
-      if (item.subItems && item.subItems.length > 0) {
-        item.subItems.forEach(countItemWords);
-      }
-    };
-
-    items.forEach(countItemWords);
-    return total;
-  };
+      return s;
+    }, 0);
 
   const getIconColor = () => {
     let wordCount = 0;
     let itemHasContent = false;
 
     if (type === 'book') {
-      wordCount = calculateTotalWords(chapters);
+      wordCount = chapters.reduce((sum, ch) => sum + countWords(ch.content || ''), 0);
       itemHasContent = wordCount > 0;
     } else if (type === 'chapter') {
-      // First add the chapter's own content
       wordCount = countWords(content || '');
-
-      // Then add content from subchapters if they exist
       if (subItems && subItems.length > 0) {
         wordCount += calculateTotalWords(subItems);
       }
-
-      // Also check for subchapters property which might be used instead of subItems
-      if (subchapters && subchapters.length > 0) {
-        wordCount += calculateTotalWords(subchapters);
-      }
-
       itemHasContent = !!content || wordCount > 0;
-    } else if (type === 'subchapter') {
-      wordCount = countWords(content || '');
-      itemHasContent = !!content;
     }
 
-    // Return hex color based on status
     return getStatusHexColor(
       wordCount,
       targetWordCount,
@@ -120,10 +91,8 @@ export const DocumentItem = ({
         return <Book size={18} color={iconColor} />;
       case 'chapter':
         return <FileText size={18} color={iconColor} />;
-      case 'subchapter':
-        return <File size={16} color={iconColor} />;
       default:
-        return <File size={16} color={iconColor} />;
+        return <FileText size={18} color={iconColor} />;
     }
   };
 

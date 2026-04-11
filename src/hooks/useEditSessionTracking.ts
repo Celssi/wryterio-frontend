@@ -27,7 +27,6 @@ export const useEditSessionTracking = (
     loggingService.trackFeatureUsage('editor', 'edit_session_started', {
       chapterId,
       initialWordCount: initialWordCountRef.current,
-      isSubchapter: chapterId.includes('subchapter_'), // Basic check - this may need adjustment
     });
 
     // Track session metrics when component unmounts

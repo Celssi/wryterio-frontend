@@ -1,22 +1,13 @@
 {
   "languages": {
     "en": "English",
-    "fi": "Finnish",
-    "de": "German",
-    "fr": "French",
-    "es": "Spanish",
-    "sv": "Swedish",
-    "no": "Norwegian",
-    "et": "Estonian",
-    "it": "Italian",
-    "pl": "Polish",
-    "ru": "Russian",
-    "uk": "Ukrainian"
+    "fi": "Finnish"
   },
   "languageSelector": {
     "label": "Select language"
   },
   "theme": {
+    "label": "Theme",
     "light": "Light",
     "dark": "Dark",
     "lightMode": "Light mode",

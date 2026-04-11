@@ -17,12 +17,17 @@ export function ClientBlogPage({ initialPosts }: ClientBlogPageProps) {
   const { t } = useLocalization();
 
   return (
-    <PageContainer title={t('blog.title')} subtitle={t('blog.subtitle')} titleLink="/">
+    <PageContainer
+      title={t('blog.title')}
+      subtitle={t('blog.subtitle')}
+      titleLink="/"
+      px={{ base: 0, md: 4 }}
+    >
       <Section
         accentColor={colors.accentColor}
         maxW="960px"
         mx="auto"
-        px={{ base: 4, md: 10 }}
+        px={{ base: 0, md: 10 }}
         py={{ base: 6, md: 10 }}
       >
         {/* Blog list CTA */}

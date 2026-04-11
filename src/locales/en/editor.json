@@ -202,8 +202,7 @@
       "underTarget": "Getting closer! You're between 10-20% under your target word count.",
       "overTarget": "You've exceeded your target by 10-20%. Great work!",
       "farUnderTarget": "You're more than 20% below your target word count.",
-      "farOverTarget": "You've exceeded your target by more than 20%. Excellent!",
-      "includesSubchapters": "Includes subchapters"
+      "farOverTarget": "You've exceeded your target by more than 20%. Excellent!"
     },
     "actions": {
       "createBook": "Create Book",
@@ -233,11 +232,6 @@
         "message": "Are you sure you want to delete {title}? This action cannot be undone.",
         "confirmButton": "Delete Chapter"
       },
-      "deleteSubchapter": {
-        "title": "Delete Subchapter",
-        "message": "Are you sure you want to delete {title}? This action cannot be undone.",
-        "confirmButton": "Delete Subchapter"
-      },
       "confirm": "Confirm",
       "cancel": "Cancel",
       "delete": "Delete",
@@ -259,14 +253,6 @@
       "bookDeleted": {
         "title": "Success!",
         "message": "Book deleted successfully"
-      },
-      "subchapterCreated": {
-        "title": "Success!",
-        "message": "Subchapter created successfully"
-      },
-      "subchapterDeleted": {
-        "title": "Success!",
-        "message": "Subchapter deleted successfully"
       }
     },
     "dangerMode": {
@@ -331,7 +317,7 @@
       "browseFile": "Click to browse for a file",
       "importButton": "Import Book",
       "tip": "Tip:",
-      "tipDescription": "Use ## for chapters and ### for subchapters. Add front-matter at the top with title, author, and description.",
+      "tipDescription": "Each heading in the file starts a new chapter (in order). Add front-matter at the top with title, author, and description.",
       "errors": {
         "invalidFileType": "Invalid file type",
         "invalidFileTypeMessage": "Please select a Markdown file (.md or .markdown)",
@@ -344,8 +330,6 @@
       }
     },
     "addBook": "Add Book",
-    "subchapter": "Subchapter",
-    "addSubchapter": "Add Subchapter",
     "saveStatus": {
       "saving": "Saving...",
       "saved": "Saved",

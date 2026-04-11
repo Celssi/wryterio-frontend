@@ -1,4 +1,4 @@
-import { useColorMode, useThemeValues } from '@/components/ui';
+import { useThemeValues } from '@/components/ui';
 import { Box, BoxProps, Flex } from '@chakra-ui/react';
 import { X } from 'lucide-react';
 import { ReactNode } from 'react';
@@ -10,8 +10,7 @@ export interface SidebarProps extends BoxProps {
 }
 
 export const Sidebar = ({ children, isOpen = true, onClose, ...props }: SidebarProps) => {
-  const { colors, elementStyles } = useThemeValues();
-  const { colorMode } = useColorMode();
+  const { colors, elementStyles, colorMode } = useThemeValues();
   const isDark = colorMode === 'dark';
 
   return (

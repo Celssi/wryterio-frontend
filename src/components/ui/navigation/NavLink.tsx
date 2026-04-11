@@ -4,12 +4,12 @@ import { useThemeValues } from '@/components/ui/providers';
 import { Link as ChakraLink } from '@chakra-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ReactNode } from 'react';
+import { MouseEvent, ReactNode } from 'react';
 
 interface NavLinkProps {
   href: string;
   children: ReactNode;
-  onClick?: () => void;
+  onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
   variant?: 'primary' | 'secondary' | 'minimal';
   fontSize?: string;
   textTransform?: string;
@@ -60,11 +60,18 @@ export const NavLink = ({
     },
   };
 
+  const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (href === '#') {
+      e.preventDefault();
+    }
+    onClick?.(e);
+  };
+
   return (
     <ChakraLink
       as={isExternal ? 'a' : Link}
       href={href}
-      onClick={onClick}
+      onClick={handleClick}
       fontWeight={isActive ? 'bold' : 'normal'}
       fontSize={fontSize}
       textTransform={textTransform}

@@ -1,12 +1,10 @@
-import { useColorMode, useThemeValues } from '@/components/ui';
+import { useThemeValues } from '@/components/ui';
 
 /**
- * A utility hook that combines color mode and theme values functionality
- * Used across multiple editor components to avoid repeating the same code
+ * Combines theme token access with common color-mode helpers for editor UI.
  */
 export const useColorModeHelpers = () => {
-  const { colorMode } = useColorMode();
-  const { colors, elementStyles } = useThemeValues();
+  const { colorMode, colors, elementStyles } = useThemeValues();
   const isDark = colorMode === 'dark';
 
   return {

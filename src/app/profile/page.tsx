@@ -1,9 +1,18 @@
 'use client';
 
-import { Button, ConfirmationDialog, Input, useThemeValues } from '@/components/ui';
+import {
+  Button,
+  ColorModeButton,
+  ConfirmationDialog,
+  Input,
+  LanguageSelector,
+  useThemeValues,
+} from '@/components/ui';
 import { PageContainer, Section } from '@/components/ui/base';
+import { AuthInlineAlert } from '@/components/ui/feedback';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/useToast';
+import { validatePasswordStrength } from '@/lib/validatePassword';
 import { SubscriptionStatus, UserSubscription } from '@/models';
 import { generateApiToken, subscriptionService } from '@/services';
 import { Box, Field, Flex, Heading, Text, VStack } from '@chakra-ui/react';
@@ -165,33 +174,9 @@ export default function ProfilePage() {
       return;
     }
 
-    // Check password length (min 8 characters)
-    if (newPassword.length < 8) {
-      setErrorMessage(t('errors.passwordTooShort'));
-      return;
-    }
-
-    // Check for uppercase letter
-    if (!/[A-Z]/.test(newPassword)) {
-      setErrorMessage(t('errors.passwordRequiresUppercase'));
-      return;
-    }
-
-    // Check for lowercase letter
-    if (!/[a-z]/.test(newPassword)) {
-      setErrorMessage(t('errors.passwordRequiresLowercase'));
-      return;
-    }
-
-    // Check for number
-    if (!/\d/.test(newPassword)) {
-      setErrorMessage(t('errors.passwordRequiresNumber'));
-      return;
-    }
-
-    // Check for special character
-    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(newPassword)) {
-      setErrorMessage(t('errors.passwordRequiresSpecial'));
+    const passwordCheck = validatePasswordStrength(newPassword);
+    if (passwordCheck !== true) {
+      setErrorMessage(t(`errors.${passwordCheck}`));
       return;
     }
 
@@ -328,6 +313,28 @@ export default function ProfilePage() {
         <Section>
           <VStack gap={4} align="stretch">
             <Heading size="md" color={colors.headingColor} mb={2}>
+              {t('languageTitle')}
+            </Heading>
+            <Box bg={colors.wordCountBg} borderRadius="lg" p={1.5} width="fit-content" maxW="100%">
+              <LanguageSelector />
+            </Box>
+          </VStack>
+        </Section>
+
+        <Section>
+          <VStack gap={4} align="stretch">
+            <Heading size="md" color={colors.headingColor} mb={2}>
+              {t('themeTitle')}
+            </Heading>
+            <Box bg={colors.wordCountBg} borderRadius="lg" p={1.5} width="fit-content" maxW="100%">
+              <ColorModeButton variant="outline" borderRadius="md" minWidth="unset" />
+            </Box>
+          </VStack>
+        </Section>
+
+        <Section>
+          <VStack gap={4} align="stretch">
+            <Heading size="md" color={colors.headingColor} mb={2}>
               {t('subscription.title')}
             </Heading>
 
@@ -343,8 +350,7 @@ export default function ProfilePage() {
                     {getSubscriptionStatusText(subscription)}
                   </Text>
                   <Text mt={2} fontSize="sm" color={colors.mutedTextColor}>
-                    Subscriptions are handled via Patreon. You can upgrade or manage your membership
-                    on Patreon.
+                    {t('subscription.patreonNotice')}
                   </Text>
                 </Box>
 
@@ -454,17 +460,7 @@ export default function ProfilePage() {
                 {t('passwordSection')}
               </Heading>
 
-              {errorMessage && (
-                <Box
-                  p={3}
-                  bg={colors.authErrorBg}
-                  color={colors.authErrorColor}
-                  mb={4}
-                  borderRadius="md"
-                >
-                  {errorMessage}
-                </Box>
-              )}
+              {errorMessage && <AuthInlineAlert variant="error">{errorMessage}</AuthInlineAlert>}
 
               <form onSubmit={handleUpdatePassword}>
                 <VStack gap={4} align="stretch">

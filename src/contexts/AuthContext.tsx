@@ -62,10 +62,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   // Track login attempts for analytics
   const loginAttemptsRef = useRef<number>(0);
   const lastLoginAttemptRef = useRef<number>(0);
+  const previousUserIdRef = useRef<string | null>(null);
+  const isFirstAuthCallbackRef = useRef(true);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, user => {
-      const prevUserId = user?.uid;
+      const priorUserId = previousUserIdRef.current;
+      const isFirstCallback = isFirstAuthCallbackRef.current;
+      if (isFirstCallback) {
+        isFirstAuthCallbackRef.current = false;
+      }
+
       setUser(user);
       setLoading(false);
 
@@ -77,8 +84,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         // Set user ID in logging service
         loggingService.setUserId(user.uid);
 
-        if (!prevUserId) {
-          // New login - track user metadata for analytics
+        if (!isFirstCallback && !priorUserId) {
+          // Transition: logged out → logged in
           const authMethod = user.providerData[0]?.providerId || 'unknown';
           const isNewUser = user.metadata.creationTime === user.metadata.lastSignInTime;
 
@@ -99,12 +106,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             loggingService.trackFeatureUsage('user_lifecycle', 'returning_user');
           }
         }
+
+        previousUserIdRef.current = user.uid;
       } else {
         loggingService.setUserId(null);
-        if (prevUserId) {
+        if (!isFirstCallback && priorUserId) {
           loggingService.info('User signed out', LogCategory.USER_ACTION);
           loggingService.trackFeatureUsage('authentication', 'sign_out');
         }
+        previousUserIdRef.current = null;
       }
     });
 

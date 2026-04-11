@@ -53,7 +53,6 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       id: uuidv4(),
       title,
       content: htmlContent,
-      subchapters: [],
       ...(isMeaningfulContent(description) && { description: description! }),
       ...(isMeaningfulContent(targetWordCount) && { targetWordCount: targetWordCount! }),
     };

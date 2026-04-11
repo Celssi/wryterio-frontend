@@ -5,20 +5,12 @@ import { Tooltip } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useChapterOperationsStore } from '@/stores';
 import { Box, Flex, Text } from '@chakra-ui/react';
-import { keyframes } from '@emotion/react';
+import { motion } from 'framer-motion';
 import { Check, Loader2, Save, XCircle } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useEffect, useState } from 'react';
 
-const spinAnimation = keyframes`
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-`;
-
-const pulseAnimation = keyframes`
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-`;
+const MotionBox = motion.create(Box);
 
 export const SaveStatusIndicator = observer(() => {
   const { t } = useLocalization();
@@ -77,15 +69,14 @@ export const SaveStatusIndicator = observer(() => {
           fontSize="sm"
           cursor="default"
         >
-          <Box
+          <MotionBox
             as="span"
             display="inline-flex"
-            css={{
-              animation: `${spinAnimation} 1s linear infinite`,
-            }}
+            animate={{ rotate: 360 }}
+            transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
           >
             <Loader2 size={14} />
-          </Box>
+          </MotionBox>
           <Text>{t('editor.saveStatus.saving')}</Text>
         </Flex>
       </Tooltip>
@@ -129,16 +120,15 @@ export const SaveStatusIndicator = observer(() => {
               fontSize="sm"
               cursor="default"
             >
-              <Box
+              <MotionBox
                 as="span"
                 w={2}
                 h={2}
                 borderRadius="full"
                 bg="orange.500"
                 display="inline-block"
-                css={{
-                  animation: `${pulseAnimation} 2s infinite`,
-                }}
+                animate={{ opacity: [1, 0.5, 1] }}
+                transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
               />
               <Text>{t('editor.saveStatus.unsaved')}</Text>
             </Flex>

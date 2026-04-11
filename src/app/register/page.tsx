@@ -2,8 +2,10 @@
 
 import { Button, Input, useThemeValues } from '@/components/ui';
 import { PageContainer, Section } from '@/components/ui/base';
+import { AuthInlineAlert, FullPageLoading } from '@/components/ui/feedback';
 import { useAuth } from '@/contexts/AuthContext';
-import { Box, Container, Flex, Text, VStack } from '@chakra-ui/react';
+import { validatePasswordStrength } from '@/lib/validatePassword';
+import { Box, Flex, Text, VStack } from '@chakra-ui/react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -51,33 +53,9 @@ export default function RegisterPage() {
       return;
     }
 
-    // Check password length (min 8 characters)
-    if (password.length < 8) {
-      setErrorMessage(t('errors.passwordTooShort'));
-      return;
-    }
-
-    // Check for uppercase letter
-    if (!/[A-Z]/.test(password)) {
-      setErrorMessage(t('errors.passwordRequiresUppercase'));
-      return;
-    }
-
-    // Check for lowercase letter
-    if (!/[a-z]/.test(password)) {
-      setErrorMessage(t('errors.passwordRequiresLowercase'));
-      return;
-    }
-
-    // Check for number
-    if (!/\d/.test(password)) {
-      setErrorMessage(t('errors.passwordRequiresNumber'));
-      return;
-    }
-
-    // Check for special character
-    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) {
-      setErrorMessage(t('errors.passwordRequiresSpecial'));
+    const passwordCheck = validatePasswordStrength(password);
+    if (passwordCheck !== true) {
+      setErrorMessage(t(`errors.${passwordCheck}`));
       return;
     }
 
@@ -99,30 +77,13 @@ export default function RegisterPage() {
   };
 
   if (loading) {
-    // Initial loading state
-    return (
-      <Container
-        centerContent
-        height="100vh"
-        display="flex"
-        alignItems="center"
-        justifyContent="center"
-      >
-        <Text fontSize="xl" color={colors.textColor}>
-          {t('loading')}
-        </Text>
-      </Container>
-    );
+    return <FullPageLoading fillViewport showSpinner={false} message={t('loading')} />;
   }
 
   return (
     <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="600px">
       <Section accentColor={colors.accentColor}>
-        {errorMessage && (
-          <Box p={3} bg={colors.authErrorBg} color={colors.authErrorColor} mb={4} borderRadius="md">
-            {errorMessage}
-          </Box>
-        )}
+        {errorMessage && <AuthInlineAlert variant="error">{errorMessage}</AuthInlineAlert>}
 
         <form onSubmit={handleRegister}>
           <VStack gap={4}>

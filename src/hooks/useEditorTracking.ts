@@ -45,7 +45,6 @@ export const useEditorTracking = (
       loggingService.trackFeatureUsage('editor', 'chapter_selected', {
         chapterId: currentChapter.id,
         chapterTitle: currentChapter.title,
-        hasParent: !!currentChapter.parentId,
       });
     }
   }, [currentChapter]);

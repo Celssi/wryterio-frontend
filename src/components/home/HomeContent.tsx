@@ -1,22 +1,19 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components';
+import { useThemeValues } from '@/components';
 import { KeyFeaturesSection } from '@/components/features';
 import { Button } from '@/components/ui';
 import { PageContainer, Section } from '@/components/ui/base';
 import { useLocalization } from '@/hooks';
+import { homeCtaTransition, homeCtaVariants } from '@/lib/motion';
 import { Box, Flex, Text } from '@chakra-ui/react';
-import { keyframes } from '@emotion/react';
+import { motion } from 'framer-motion';
 import Link from 'next/link';
 
-const fadeInAnimation = keyframes`
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-`;
+const MotionFlex = motion.create(Flex);
 
 export default function HomeContent() {
-  const { colors } = useThemeValues();
-  const { colorMode } = useColorMode();
+  const { colors, colorMode } = useThemeValues();
   const { t } = useLocalization();
   const isDark = colorMode === 'dark';
 
@@ -31,13 +28,16 @@ export default function HomeContent() {
         gap={{ base: 6, md: 10 }}
       >
         {/* CTA buttons */}
-        <Flex
+        <MotionFlex
           gap={{ base: 2, md: 8 }}
           mb={10}
           m={4}
           justify="center"
-          animation={`${fadeInAnimation} 1.6s ease-out`}
           direction={{ base: 'column', md: 'row' }}
+          variants={homeCtaVariants}
+          initial="initial"
+          animate="animate"
+          transition={homeCtaTransition}
         >
           <Link href="/editor">
             <Button as="span" variant="primary" size="lg" w="100%" cursor="pointer">
@@ -45,12 +45,12 @@ export default function HomeContent() {
             </Button>
           </Link>
 
-          <Link href="/about">
+          <Link href="/blog">
             <Button as="span" variant="outline" size="lg" w="100%" cursor="pointer">
               {t('home.learnMore')}
             </Button>
           </Link>
-        </Flex>
+        </MotionFlex>
 
         {/* Key Features Section */}
         <KeyFeaturesSection />

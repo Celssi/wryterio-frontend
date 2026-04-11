@@ -1,4 +1,5 @@
 import { Book, Chapter } from '@/models';
+import { normalizeBookChapters } from '@/utils/chapterUtils';
 import { collection, deleteDoc, doc, getDoc, getDocs, setDoc } from 'firebase/firestore';
 
 import { errorService } from './errorService';
@@ -86,7 +87,7 @@ export class FirestoreService {
       booksSnap.forEach(docSnapshot => {
         const data = docSnapshot.data();
         if (isValidBook(data)) {
-          books.push(data);
+          books.push(normalizeBookChapters(data));
         } else {
           console.error('Invalid book data structure:', docSnapshot.id);
         }

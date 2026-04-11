@@ -1,6 +1,12 @@
 'use client';
 
-import { Button, Container, Text, VStack } from '@chakra-ui/react';
+import { Button, EmptyState, useThemeValues } from '@/components/ui';
+import { PageContainer } from '@/components/ui/base';
+import { Box, Flex, VStack } from '@chakra-ui/react';
+import { AlertTriangle } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import Link from 'next/link';
+import { useEffect } from 'react';
 
 export default function Error({
   error,
@@ -9,19 +15,52 @@ export default function Error({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useTranslations('errorPage');
+  const { colors } = useThemeValues();
+
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+
   return (
-    <Container centerContent py={20} maxW="md">
-      <VStack gap={6} align="stretch">
-        <Text fontSize="xl" fontWeight="bold" textAlign="center">
-          Something went wrong
-        </Text>
-        <Text fontSize="sm" color="gray.500" textAlign="center">
-          An unexpected error occurred. Please try again.
-        </Text>
-        <Button onClick={reset} colorScheme="blue" width="full">
-          Try again
-        </Button>
-      </VStack>
-    </Container>
+    <PageContainer showSettings maxW="720px">
+      <Flex
+        justify="center"
+        align="center"
+        minH={{ base: 'min(70vh, 640px)', md: 'min(60vh, 560px)' }}
+        py={{ base: 10, md: 14 }}
+      >
+        <VStack gap={8} w="full" maxW="md" align="center">
+          <Box w="full">
+            <EmptyState
+              icon={AlertTriangle}
+              title={t('title')}
+              description={t('description')}
+              actionText={t('tryAgain')}
+              onAction={reset}
+              iconSize={44}
+            />
+          </Box>
+          <Link href="/">
+            <Button as="span" variant="secondary" size="md" display="inline-flex" cursor="pointer">
+              {t('backHome')}
+            </Button>
+          </Link>
+          {process.env.NODE_ENV === 'development' && error.digest && (
+            <Box
+              as="code"
+              fontSize="xs"
+              color={colors.mutedTextColor}
+              opacity={0.85}
+              textAlign="center"
+              wordBreak="break-all"
+              px={2}
+            >
+              {error.digest}
+            </Box>
+          )}
+        </VStack>
+      </Flex>
+    </PageContainer>
   );
 }

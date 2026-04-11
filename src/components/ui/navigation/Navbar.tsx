@@ -1,12 +1,6 @@
 'use client';
 
-import {
-  ColorModeButton,
-  LanguageSelector,
-  NavLink,
-  useColorMode,
-  useThemeValues,
-} from '@/components/ui';
+import { ColorModeButton, LanguageSelector, NavLink, useThemeValues } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLocalization } from '@/hooks';
 import { Box, Button, Link as ChakraLink, Flex } from '@chakra-ui/react';
@@ -19,8 +13,7 @@ export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user } = useAuth();
   const { t } = useLocalization();
-  const { colorMode } = useColorMode();
-  const { colors } = useThemeValues();
+  const { colorMode, colors } = useThemeValues();
   const isDark = colorMode === 'dark';
   const pathname = usePathname();
 
@@ -31,8 +24,6 @@ export const Navbar = () => {
 
   const navItems = [
     { href: '/home', label: t('nav.home') },
-    { href: '/guide', label: t('nav.guide') },
-    { href: '/about', label: t('nav.about') },
     { href: '/blog', label: t('nav.blog') },
     ...(user
       ? [

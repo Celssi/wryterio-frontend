@@ -1,4 +1,4 @@
-import { useColorMode, useThemeValues } from '@/components/ui';
+import { useThemeValues } from '@/components/ui';
 import { ThemeAnimations, ThemeColors, ThemeElementStyles } from '@/models';
 import { Button as ChakraButton, ButtonProps as ChakraButtonProps } from '@chakra-ui/react';
 import { ReactNode } from 'react';
@@ -112,8 +112,7 @@ const getSizeProps = (size: ChakraButtonProps['size']) => {
 };
 
 export const Button = ({ variant = 'primary', children, ...props }: ButtonProps) => {
-  const { colorMode } = useColorMode();
-  const { colors, elementStyles, animations } = useThemeValues();
+  const { colorMode, colors, elementStyles, animations } = useThemeValues();
 
   // Get size-specific props based on the button size
   const sizeProps = getSizeProps(props.size);

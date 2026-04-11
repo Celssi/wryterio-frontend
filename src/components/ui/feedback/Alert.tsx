@@ -1,12 +1,15 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components';
+import { useThemeValues } from '@/components';
+import { fadeInUpAlertTransition, fadeInUpAlertVariants } from '@/lib/motion';
 import { AlertContextType, AlertData, AlertType } from '@/models';
 import { Box, CloseButton, Flex, Portal } from '@chakra-ui/react';
-import { keyframes } from '@emotion/react';
+import { motion } from 'framer-motion';
 import { createContext, ReactNode, useContext, useState } from 'react';
 
 import { AlertIcon, useAlertStyles } from './AlertIcon';
+
+const MotionBox = motion.create(Box);
 
 const AlertContext = createContext<AlertContextType | undefined>(undefined);
 
@@ -20,21 +23,14 @@ export const useAlert = () => {
 
 // Alert component that displays a single alert
 const AlertItem = ({ alert, onDismiss }: { alert: AlertData; onDismiss: (id: string) => void }) => {
-  const { colorMode } = useColorMode();
-  const { colors } = useThemeValues();
+  const { colorMode, colors } = useThemeValues();
   const isDark = colorMode === 'dark';
   const { id, type, title, message } = alert;
   const styles = useAlertStyles();
   const style = styles[type];
 
-  // Animation for alert entry
-  const fadeInUpAnimation = keyframes`
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  `;
-
   return (
-    <Box
+    <MotionBox
       p={4}
       borderRadius="md"
       bg={style.bg}
@@ -46,9 +42,11 @@ const AlertItem = ({ alert, onDismiss }: { alert: AlertData; onDismiss: (id: str
       borderColor={style.borderColor}
       maxWidth="sm"
       width="full"
-      transition="all 0.3s"
-      animation={`${fadeInUpAnimation} 0.3s ease-out`}
-      _hover={{ transform: 'translateY(-2px)', boxShadow: 'lg' }}
+      variants={fadeInUpAlertVariants}
+      initial="initial"
+      animate="animate"
+      transition={fadeInUpAlertTransition}
+      whileHover={{ y: -2 }}
     >
       <CloseButton
         size="sm"
@@ -75,7 +73,7 @@ const AlertItem = ({ alert, onDismiss }: { alert: AlertData; onDismiss: (id: str
           </Box>
         </Box>
       </Flex>
-    </Box>
+    </MotionBox>
   );
 };
 

@@ -196,8 +196,7 @@ export class BookStateStore implements IBookStateStore {
   async selectChapter(chapterId: string) {
     if (!this.currentBook) return;
 
-    // Use findChapterOrSubchapterById instead of directly checking currentBook.chapters
-    const chapter = this.findChapterOrSubchapterById(chapterId);
+    const chapter = this.findChapterInCurrentBook(chapterId);
     if (!chapter) return;
 
     runInAction(() => {
@@ -217,14 +216,6 @@ export class BookStateStore implements IBookStateStore {
     });
 
     await this.saveState();
-  }
-
-  /**
-   * Select a subchapter
-   */
-  async selectSubchapter(subchapterId: string): Promise<void> {
-    // This is the same as selecting a chapter
-    await this.selectChapter(subchapterId);
   }
 
   /**
@@ -314,28 +305,9 @@ export class BookStateStore implements IBookStateStore {
     return findChapterById(this.books, chapterId);
   }
 
-  /**
-   * Find a chapter or subchapter by ID
-   */
-  findChapterOrSubchapterById(chapterId: string): Chapter | null {
+  findChapterInCurrentBook(chapterId: string): Chapter | null {
     if (!this.currentBook) return null;
-
-    // Helper function to find a chapter by ID in a nested structure
-    const findChapterRecursive = (chapters: Chapter[]): Chapter | null => {
-      for (const chapter of chapters) {
-        if (chapter.id === chapterId) {
-          return chapter;
-        }
-
-        if (chapter.subchapters && chapter.subchapters.length > 0) {
-          const found = findChapterRecursive(chapter.subchapters);
-          if (found) return found;
-        }
-      }
-      return null;
-    };
-
-    return findChapterRecursive(this.currentBook.chapters);
+    return this.currentBook.chapters.find(c => c.id === chapterId) ?? null;
   }
 
   /**

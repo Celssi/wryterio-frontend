@@ -1,7 +1,6 @@
 'use client';
 
 import { TiptapToolbar, useColorModeHelpers } from '@/components/editor';
-import { useThemeValues } from '@/components/ui';
 import { Box } from '@chakra-ui/react';
 import Placeholder from '@tiptap/extension-placeholder';
 import Underline from '@tiptap/extension-underline';
@@ -20,8 +19,7 @@ export const TiptapEditor = ({
   placeholder = 'Start writing here...',
   onChangeAction,
 }: TiptapEditorProps) => {
-  const { isDark } = useColorModeHelpers();
-  const { colors } = useThemeValues();
+  const { isDark, colors } = useColorModeHelpers();
 
   const editor = useEditor({
     extensions: [

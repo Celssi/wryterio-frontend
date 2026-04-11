@@ -1,56 +1,86 @@
 'use client';
 
 import { useLocalization } from '@/hooks';
+import type { ThemeAnimations, ThemeColors, ThemeElementStyles } from '@/models';
 import theme from '@/theme/colors';
 import { Box, Button, ButtonProps, Text } from '@chakra-ui/react';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import React, { useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-export function useColorMode() {
+export type ColorThemeContextValue = {
+  colorMode: string;
+  toggleColorMode: () => void;
+  mounted: boolean;
+  colors: ThemeColors;
+  elementStyles: ThemeElementStyles;
+  animations: ThemeAnimations;
+};
+
+const ColorThemeContext = createContext<ColorThemeContextValue | null>(null);
+
+export function ColorThemeProvider({ children }: { children: React.ReactNode }) {
   const [mounted, setMounted] = useState(false);
   const { resolvedTheme, theme: nextTheme, setTheme } = useTheme();
 
-  // Only access the theme on the client side after mounting
   const colorMode = mounted ? resolvedTheme || nextTheme || 'light' : 'light';
 
-  // Set mounted state once component is mounted on client
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const toggleColorMode = () => {
-    if (mounted) {
-      setTheme(colorMode === 'dark' ? 'light' : 'dark');
-    }
-  };
+  const toggleColorMode = useCallback(() => {
+    if (!mounted) return;
+    setTheme(colorMode === 'dark' ? 'light' : 'dark');
+  }, [mounted, colorMode, setTheme]);
 
+  const value = useMemo((): ColorThemeContextValue => {
+    const themeValues = colorMode === 'dark' ? theme.dark : theme.light;
+    return {
+      colorMode,
+      toggleColorMode,
+      mounted,
+      colors: mounted ? themeValues.colors : theme.colors,
+      elementStyles: mounted ? themeValues.elementStyles : theme.elementStyles,
+      animations: theme.animations,
+    };
+  }, [colorMode, toggleColorMode, mounted]);
+
+  return <ColorThemeContext.Provider value={value}>{children}</ColorThemeContext.Provider>;
+}
+
+function useColorThemeContext(): ColorThemeContextValue {
+  const ctx = useContext(ColorThemeContext);
+  if (!ctx) {
+    throw new Error('useColorMode and useThemeValues require ColorThemeProvider');
+  }
+  return ctx;
+}
+
+/** Full color theme context; prefer `useColorMode` / `useThemeValues` when you need a subset. */
+export function useColorTheme() {
+  return useColorThemeContext();
+}
+
+export function useColorMode() {
+  const { colorMode, toggleColorMode, mounted } = useColorThemeContext();
   return { colorMode, toggleColorMode, mounted };
 }
 
 export function useThemeValues() {
-  const { colorMode, mounted } = useColorMode();
-
-  const themeValues = colorMode === 'dark' ? theme.dark : theme.light;
-
-  return {
-    colors: mounted ? themeValues.colors : theme.colors,
-    elementStyles: mounted ? themeValues.elementStyles : theme.elementStyles,
-    animations: theme.animations,
-  };
+  const { colors, elementStyles, animations, colorMode, mounted } = useColorThemeContext();
+  return { colors, elementStyles, animations, colorMode, mounted };
 }
 
 export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
-  const { colorMode, toggleColorMode, mounted } = useColorMode();
-  const { colors } = useThemeValues();
+  const { colorMode, toggleColorMode, mounted, colors } = useColorTheme();
   const isDark = colorMode === 'dark';
   const { t } = useLocalization();
 
-  // Use a simpler button during SSR to prevent hydration mismatches
   if (!mounted) {
     return (
       <Button ref={ref} {...props}>
-        Theme
+        {t('theme.label')}
       </Button>
     );
   }

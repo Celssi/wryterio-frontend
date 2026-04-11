@@ -8,12 +8,12 @@ This is a markdown file without any front-matter metadata. When imported:
 
 ### Section 1.1: Getting Started
 
-This demonstrates that the import works even without YAML front-matter at the top of the file.
+Each heading starts a new chapter in order, so this becomes its own chapter after the previous section.
 
 ## Chapter 2: Continuing the Journey
 
-The second chapter shows that multiple chapters are properly parsed.
+The second top-level heading starts the next chapter.
 
 ### Section 2.1: Details
 
-And subchapters work as expected too!
+Another heading, another chapter in the flat list.

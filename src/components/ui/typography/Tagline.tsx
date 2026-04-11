@@ -1,9 +1,8 @@
-import { useColorMode, useThemeValues } from '@/components/ui/providers';
+import { useThemeValues } from '@/components/ui/providers';
 import { Text } from '@chakra-ui/react';
 
 export const Tagline = ({ visible, subtitle }: { visible: boolean; subtitle: string }) => {
-  const { colorMode } = useColorMode();
-  const { colors } = useThemeValues();
+  const { colorMode, colors } = useThemeValues();
 
   return visible ? (
     <Text

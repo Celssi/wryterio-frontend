@@ -2,7 +2,6 @@
 
 import { useColorModeHelpers } from '@/components/editor/hooks';
 import { IconButton } from '@/components/editor/ui';
-import { useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { Chapter } from '@/models';
 import { useBookStateStore, useEditorStateStore } from '@/stores';
@@ -31,8 +30,7 @@ export const EditorTabs = observer(
     const editorStateStore = useEditorStateStore();
     const bookStateStore = useBookStateStore();
 
-    const { isDark } = useColorModeHelpers();
-    const { colors } = useThemeValues();
+    const { isDark, colors } = useColorModeHelpers();
     const { t } = useLocalization();
 
     // Add ESC key handler for fullscreen
@@ -71,7 +69,7 @@ export const EditorTabs = observer(
         onShowBookMetadata();
       } else {
         bookStateStore.selectChapter(value);
-        // Ensure book metadata is not visible when selecting a chapter/subchapter
+        // Ensure book metadata is not visible when selecting a chapter
         if (isBookMetadataVisible && onHideBookMetadata) {
           onHideBookMetadata();
         }
@@ -100,7 +98,8 @@ export const EditorTabs = observer(
           <Flex justify="space-between" width="100%">
             <Box
               flex="1"
-              overflow="hidden"
+              minW={0}
+              overflow={{ base: 'hidden', md: 'visible' }}
               w="full"
               position="relative"
               maxWidth={isBookMetadataVisible ? '100%' : 'calc(100% - 70px)'}
@@ -108,11 +107,12 @@ export const EditorTabs = observer(
               <Tabs.List
                 css={{
                   display: 'flex',
-                  overflowX: 'auto',
-                  overflowY: 'hidden',
                   width: '100%',
                   paddingBottom: '6px',
                   paddingTop: '6px',
+                  flexWrap: 'nowrap',
+                  overflowX: 'auto',
+                  overflowY: 'hidden',
                   '&::-webkit-scrollbar': {
                     width: '6px',
                     height: '6px',
@@ -125,7 +125,14 @@ export const EditorTabs = observer(
                   scrollbarWidth: 'thin',
                   scrollbarColor: colors.tabScrollbarColor,
                   msOverflowStyle: 'none',
-                  flexWrap: 'nowrap',
+                  '@media (min-width: 48rem)': {
+                    flexWrap: 'wrap',
+                    alignContent: 'flex-start',
+                    rowGap: '4px',
+                    overflowX: 'visible',
+                    overflowY: 'visible',
+                    msOverflowStyle: 'auto',
+                  },
                 }}
               >
                 {/* Book Metadata Tab */}

@@ -7,9 +7,13 @@ interface DialogHeaderProps {
   title: string;
   icon?: LucideIcon;
   iconSize?: number;
+  /** Lucide stroke color; defaults to white when omitted. */
+  iconColor?: string;
   color?: string;
   bg?: string;
   iconBg?: string;
+  /** Overrides theme `dialogHeaderBorderColor` when set. */
+  borderBottomColor?: string;
   onClose?: () => void;
   cancelRef?: RefObject<HTMLButtonElement | null>;
   closeButtonLabel?: string;
@@ -22,9 +26,11 @@ export const DialogHeader = ({
   title,
   icon: Icon,
   iconSize = 18,
+  iconColor,
   color,
   bg,
   iconBg,
+  borderBottomColor: headerBorderBottomColor,
   onClose,
   cancelRef,
 }: DialogHeaderProps) => {
@@ -43,7 +49,7 @@ export const DialogHeader = ({
       bg={bg || defaultBg}
       p={4}
       borderBottomWidth="1px"
-      borderBottomColor={colors.dialogHeaderBorderColor}
+      borderBottomColor={headerBorderBottomColor ?? colors.dialogHeaderBorderColor}
       position="relative"
     >
       <Flex align="center" gap={3}>
@@ -56,7 +62,7 @@ export const DialogHeader = ({
             alignItems="center"
             justifyContent="center"
           >
-            <Icon size={iconSize} color="white" />
+            <Icon size={iconSize} color={iconColor ?? 'white'} />
           </Box>
         )}
         <Dialog.Title fontWeight="bold" fontSize="xl" color={color || defaultColor}>

@@ -30,9 +30,8 @@
     },
     "v020": {
       "added": {
-        "subchapters": "Alaluvut-ominaisuus parempaan sisällön organisointiin",
         "richText": "Rikas tekstieditori muotoiluvaihtoehtojen kanssa",
-        "dragDrop": "Vedä ja pudota -organisointi luvuille ja alaluvuille"
+        "dragDrop": "Lukujen järjestäminen vetämällä ja pudottamalla"
       },
       "changed": {
         "ui": "Parannettu käyttöliittymä editorikokemukseen",
@@ -46,7 +45,7 @@
         "darkMode": "Tumma ja vaalea tila",
         "textEditor": "Perus tekstieditori",
         "authentication": "Käyttäjätilit ja todentaminen",
-        "languages": "Monikielinen tuki"
+        "languages": "Englannin ja suomen kielituki"
       }
     }
   }

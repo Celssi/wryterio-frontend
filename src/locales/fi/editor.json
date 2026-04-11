@@ -202,8 +202,7 @@
       "underTarget": "Lähestyt! Olet 10-20% alle tavoitesanamäärästäsi.",
       "overTarget": "Olet ylittänyt tavoitteesi 10-20%. Hienoa työtä!",
       "farUnderTarget": "Olet yli 20% alle tavoitesanamääräsi.",
-      "farOverTarget": "Olet ylittänyt tavoitteesi yli 20%. Erinomaista!",
-      "includesSubchapters": "Sisältää alaluvut"
+      "farOverTarget": "Olet ylittänyt tavoitteesi yli 20%. Erinomaista!"
     },
     "actions": {
       "createBook": "Luo kirja",
@@ -233,11 +232,6 @@
         "message": "Haluatko varmasti poistaa luvun {title}? Tätä toimintoa ei voi kumota.",
         "confirmButton": "Poista luku"
       },
-      "deleteSubchapter": {
-        "title": "Poista alaluku",
-        "message": "Haluatko varmasti poistaa alaluvun {title}? Tätä toimintoa ei voi kumota.",
-        "confirmButton": "Poista alaluku"
-      },
       "confirm": "Vahvista",
       "cancel": "Peruuta",
       "delete": "Poista",
@@ -259,14 +253,6 @@
       "bookDeleted": {
         "title": "Onnistui!",
         "message": "Kirja poistettu onnistuneesti"
-      },
-      "subchapterCreated": {
-        "title": "Onnistui!",
-        "message": "Alaluku luotu onnistuneesti"
-      },
-      "subchapterDeleted": {
-        "title": "Onnistui!",
-        "message": "Alaluku poistettu onnistuneesti"
       }
     },
     "dangerMode": {
@@ -331,7 +317,7 @@
       "browseFile": "Napsauta selataksesi tiedostoa",
       "importButton": "Tuo kirja",
       "tip": "Vinkki:",
-      "tipDescription": "Käytä ## luvuille ja ### alaluvuille. Lisää tiedoston alkuun front-matter otsikolla, kirjailijalla ja kuvauksella.",
+      "tipDescription": "Jokainen otsikko tiedostossa aloittaa uuden luvun järjestyksessä. Lisää tiedoston alkuun front-matter otsikolla, kirjailijalla ja kuvauksella.",
       "errors": {
         "invalidFileType": "Virheellinen tiedostotyyppi",
         "invalidFileTypeMessage": "Valitse Markdown-tiedosto (.md tai .markdown)",
@@ -344,8 +330,6 @@
       }
     },
     "addBook": "Lisää kirja",
-    "subchapter": "Alaluku",
-    "addSubchapter": "Lisää alaluku",
     "saveStatus": {
       "saving": "Tallennetaan...",
       "saved": "Tallennettu",

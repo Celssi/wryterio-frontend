@@ -30,9 +30,8 @@
     },
     "v020": {
       "added": {
-        "subchapters": "Subchapters feature for better content organization",
         "richText": "Rich text editor with formatting options",
-        "dragDrop": "Drag and drop organization for chapters and subchapters"
+        "dragDrop": "Drag and drop to reorder chapters"
       },
       "changed": {
         "ui": "Improved user interface for the editor experience",
@@ -46,7 +45,7 @@
         "darkMode": "Dark and light mode",
         "textEditor": "Basic text editor",
         "authentication": "User accounts and authentication",
-        "languages": "Multi-language support"
+        "languages": "English and Finnish language support"
       }
     }
   }

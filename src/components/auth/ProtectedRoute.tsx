@@ -1,7 +1,7 @@
 'use client';
 
+import { FullPageLoading } from '@/components/ui/feedback';
 import { useAuth } from '@/contexts/AuthContext';
-import { Box, Container, Spinner } from '@chakra-ui/react';
 import { useRouter } from 'next/navigation';
 import { FC, ReactNode, useEffect } from 'react';
 
@@ -20,13 +20,7 @@ export const ProtectedRoute: FC<ProtectedRouteProps> = ({ children }) => {
   }, [user, loading, router]);
 
   if (loading) {
-    return (
-      <Container centerContent py={20}>
-        <Box textAlign="center">
-          <Spinner size="xl" color="blue.500" mb={4} />
-        </Box>
-      </Container>
-    );
+    return <FullPageLoading />;
   }
 
   if (!user) {

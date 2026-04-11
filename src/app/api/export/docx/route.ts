@@ -20,32 +20,21 @@ const formatContent = (content: string): string => {
   return sanitizeHtml(formatted);
 };
 
-/**
- * Converts a chapter to HTML, including any subchapters
- */
 const chapterToHtml = (
-  chapter: { title: string; content: string; description?: string; subchapters?: any[] },
+  chapter: { title: string; content: string; description?: string },
   level: number = 2
 ): string => {
-  // Sanitize title and content
   const sanitizedTitle = sanitizeText(chapter.title);
   const sanitizedContent = formatContent(chapter.content);
 
   let html = `<h${level} style="margin-top: 20px;">${sanitizedTitle}</h${level}>`;
 
-  // Add chapter description if available
   if (chapter.description) {
     const sanitizedDescription = sanitizeText(chapter.description);
     html += `<p style="font-style: italic; color: #666;">${sanitizedDescription}</p>`;
   }
 
   html += `<div>${sanitizedContent}</div>`;
-
-  if (chapter.subchapters && chapter.subchapters.length > 0) {
-    chapter.subchapters.forEach(subchapter => {
-      html += chapterToHtml(subchapter, level + 1);
-    });
-  }
 
   return html;
 };

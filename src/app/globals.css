@@ -69,27 +69,6 @@ a {
   background-color: var(--scrollbar-thumb-hover);
 }
 
-/* Dialog animations */
-@keyframes dialogIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Page Transition */
-.page-transition-enter {
-  opacity: 0;
-}
-.page-transition-enter-active {
-  opacity: 1;
-  transition: opacity 200ms ease-in-out;
-}
-
 /* Text selection styling */
 ::selection {
   background-color: rgba(79, 209, 197, 0.3); /* Teal color with opacity */
@@ -109,16 +88,4 @@ select:focus-visible,
 [role='tab']:focus-visible {
   outline: 2px solid rgba(79, 209, 197, 0.6);
   outline-offset: 2px;
-}
-
-/* Settings bar slide-down animation */
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }

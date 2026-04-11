@@ -1,15 +1,14 @@
 'use client';
 
 import { PageContainer, Section } from '@/components';
-import { useColorMode, useThemeValues } from '@/components/ui/providers';
+import { useThemeValues } from '@/components/ui/providers';
 import { SectionHeading } from '@/components/ui/typography';
 import { useLocalization } from '@/hooks';
 import { Box, Heading } from '@chakra-ui/react';
 import React from 'react';
 
 export default function Changelog() {
-  const { colorMode } = useColorMode();
-  const { colors } = useThemeValues();
+  const { colorMode, colors } = useThemeValues();
   const { t } = useLocalization();
 
   return (
@@ -139,9 +138,6 @@ export default function Changelog() {
             {t('changelog.added')}
           </Heading>
           <Box as="ul" mb={6} pl={6} listStyleType="disc" listStylePosition="outside" ml={4} p={2}>
-            <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
-              {t('changelog.v020.added.subchapters')}
-            </Box>
             <Box as="li" color={colors.textColor} mb={2} fontSize="md" lineHeight="tall" pl={2}>
               {t('changelog.v020.added.richText')}
             </Box>

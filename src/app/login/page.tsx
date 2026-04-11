@@ -2,6 +2,7 @@
 
 import { Button, Input, useThemeValues } from '@/components/ui';
 import { PageContainer, Section } from '@/components/ui/base';
+import { AuthInlineAlert } from '@/components/ui/feedback';
 import { useAuth } from '@/contexts/AuthContext';
 import { Box, Flex, Text, VStack } from '@chakra-ui/react';
 import { useTranslations } from 'next-intl';
@@ -91,35 +92,13 @@ export default function LoginPage() {
     <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="600px">
       <Section accentColor={colors.accentColor}>
         {isAccountDeletion && (
-          <Box
-            p={3}
-            bg={colors.authDeleteWarningBg}
-            color={colors.authDeleteWarningColor}
-            mb={4}
-            borderRadius="md"
-            borderLeftWidth="4px"
-            borderLeftColor={colors.authDeleteWarningBorder}
-          >
-            {t('sessionExpiredSignIn')}
-          </Box>
+          <AuthInlineAlert variant="warning">{t('sessionExpiredSignIn')}</AuthInlineAlert>
         )}
 
-        {errorMessage && (
-          <Box p={3} bg={colors.authErrorBg} color={colors.authErrorColor} mb={4} borderRadius="md">
-            {errorMessage}
-          </Box>
-        )}
+        {errorMessage && <AuthInlineAlert variant="error">{errorMessage}</AuthInlineAlert>}
 
         {isResetEmailSent && (
-          <Box
-            p={3}
-            bg={colors.alertSuccessBg}
-            color={colors.alertSuccessIconColor}
-            mb={4}
-            borderRadius="md"
-          >
-            {t('resetEmailSent')}
-          </Box>
+          <AuthInlineAlert variant="success">{t('resetEmailSent')}</AuthInlineAlert>
         )}
 
         <form onSubmit={handleLogin}>

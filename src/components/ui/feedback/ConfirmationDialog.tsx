@@ -1,4 +1,3 @@
-import { useColorMode } from '@/components';
 import { DialogActionButton, DialogHeader, DialogWrapper } from '@/components/ui/dialog';
 import { useThemeValues } from '@/components/ui/providers';
 import { useLocalization } from '@/hooks';
@@ -30,8 +29,7 @@ export const ConfirmationDialog = ({
   isDestructive = false,
   additionalMessage,
 }: ConfirmationDialogProps) => {
-  const { colors } = useThemeValues();
-  const { colorMode } = useColorMode();
+  const { colors, colorMode } = useThemeValues();
   const { t } = useLocalization();
 
   // Default confirm button text if not provided

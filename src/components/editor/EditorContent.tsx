@@ -26,7 +26,11 @@ import { EditorTabs } from './EditorTabs';
 import { ExportModal } from './ExportModal';
 import { PomodoroModal } from './PomodoroModal';
 
-export const EditorContent = observer(() => {
+export interface EditorContentProps {
+  onOpenImport?: () => void;
+}
+
+export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => {
   const { t } = useLocalization();
   const editorStateStore = useEditorStateStore();
   const bookStateStore = useBookStateStore();
@@ -37,7 +41,7 @@ export const EditorContent = observer(() => {
   const currentBook = bookStateStore.currentBook;
   const openChapters = bookStateStore.openChapters;
   const currentChapter = bookStateStore.currentChapter
-    ? bookStateStore.findChapterOrSubchapterById(bookStateStore.currentChapter.id)
+    ? bookStateStore.findChapterInCurrentBook(bookStateStore.currentChapter.id)
     : null;
 
   // Use EditorStateStore for settings bar and fullscreen
@@ -124,7 +128,7 @@ export const EditorContent = observer(() => {
     if (!currentBook) return;
     const chapterTitle = `${t('editor.newChapter')} ${currentBook.chapters.length ? currentBook.chapters.length + 1 : 1}`;
     await bookOperationsService.addChapterWithToast(chapterTitle, t as TranslationFunction);
-    editorStateStore.closeSidebarOnMobile();
+    editorStateStore.closeNavigationPanel();
   };
 
   // Render empty state when no book is selected
@@ -133,7 +137,7 @@ export const EditorContent = observer(() => {
       <Box position="relative" width="100%" height="100%">
         <Flex direction="column" overflow="hidden" h="100%">
           {/* Book Header */}
-          <BookHeader />
+          <BookHeader onOpenImport={onOpenImport} />
 
           <EmptyStateContainer>
             <Box textAlign="center">
@@ -154,7 +158,7 @@ export const EditorContent = observer(() => {
     <Box position="relative" width="100%" height="100%">
       <Flex direction="column" overflow="hidden" h="100%">
         {/* Book Header */}
-        <BookHeader bookTitle={currentBook.title} book={currentBook} />
+        <BookHeader bookTitle={currentBook.title} book={currentBook} onOpenImport={onOpenImport} />
 
         {openChapters.length > 0 || isBookMetadataVisible ? (
           <Flex direction="column" flex="1" w="100%" overflow="hidden">
@@ -167,17 +171,30 @@ export const EditorContent = observer(() => {
               onHideBookMetadata={() => setBookMetadataVisible(false)}
             />
 
-            {/* Editor Main Content */}
-            <Box flex="1" position="relative" overflowY="auto" id="editor-scroll-container">
+            {/* Editor Main Content — scroll only inside chapter editor / metadata panes */}
+            <Box
+              flex="1"
+              minH={0}
+              position="relative"
+              overflow="hidden"
+              display="flex"
+              flexDirection="column"
+              id="editor-scroll-container"
+            >
               {/* Show Book Metadata if selected */}
-              {isBookMetadataVisible && <BookMetadata />}
+              {isBookMetadataVisible && (
+                <Box flex="1" minH={0} h="100%" overflowY="auto">
+                  <BookMetadata />
+                </Box>
+              )}
 
               {/* Show Chapter Editor if a chapter is selected */}
               {currentChapter && !isBookMetadataVisible && (
                 <Flex
                   direction="column"
-                  h={isFullscreen ? '100vh' : undefined}
-                  minH={isFullscreen ? '100vh' : undefined}
+                  flex="1"
+                  minH={isFullscreen ? '100vh' : 0}
+                  h={isFullscreen ? '100vh' : '100%'}
                   position={isFullscreen ? 'fixed' : 'relative'}
                   left={isFullscreen ? 0 : undefined}
                   top={isFullscreen ? 0 : undefined}
@@ -224,32 +241,18 @@ export const EditorContent = observer(() => {
                       onTitleChangeAction={title =>
                         chapterOperationsStore.updateChapterTitle(currentChapter.id, title)
                       }
-                      onDescriptionChangeAction={description => {
-                        if (currentChapter.parentId) {
-                          chapterOperationsStore.updateSubchapterDescription(
-                            currentChapter.id,
-                            description
-                          );
-                        } else {
-                          chapterOperationsStore.updateChapterDescription(
-                            currentChapter.id,
-                            description
-                          );
-                        }
-                      }}
-                      onTargetWordCountChangeAction={wordCount => {
-                        if (currentChapter.parentId) {
-                          chapterOperationsStore.updateSubchapterTargetWordCount(
-                            currentChapter.id,
-                            wordCount
-                          );
-                        } else {
-                          chapterOperationsStore.updateChapterTargetWordCount(
-                            currentChapter.id,
-                            wordCount
-                          );
-                        }
-                      }}
+                      onDescriptionChangeAction={description =>
+                        chapterOperationsStore.updateChapterDescription(
+                          currentChapter.id,
+                          description
+                        )
+                      }
+                      onTargetWordCountChangeAction={wordCount =>
+                        chapterOperationsStore.updateChapterTargetWordCount(
+                          currentChapter.id,
+                          wordCount
+                        )
+                      }
                     />
                   )}
 

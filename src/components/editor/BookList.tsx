@@ -89,12 +89,6 @@ export const BookList = observer(
                   onChaptersReorderAction={reorderedIds =>
                     chapterOperationsStore.reorderChapters(reorderedIds)
                   }
-                  onCreateSubchapterAction={parentId =>
-                    bookListStore.createSubchapter(parentId, t as TranslationFunction)
-                  }
-                  onSubchapterSelectAction={bookListStore.switchChapter}
-                  onSubchapterDeleteAction={bookListStore.deleteSubchapter}
-                  onSubchaptersReorderAction={bookListStore.reorderSubchapters}
                 />
 
                 <Box textAlign="center" mt={2} px={2}>

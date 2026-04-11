@@ -59,30 +59,14 @@ const bookToHtml = (book: Book): string => {
   return html;
 };
 
-/**
- * Converts a chapter to HTML, including any subchapters
- *
- * @param chapter The chapter to convert
- * @param level The heading level (increases for subchapters)
- * @returns HTML string representation of the chapter
- */
 const chapterToHtml = (chapter: Chapter, level: number = 2): string => {
   let html = `<h${level} style="margin-top: 20px;">${chapter.title}</h${level}>`;
 
-  // Add chapter description if available
   if (chapter.description) {
     html += `<p style="font-style: italic; color: #666;">${chapter.description}</p>`;
   }
 
-  // Add chapter content
   html += `<div>${formatContent(chapter.content)}</div>`;
-
-  // Add subchapters if any
-  if (chapter.subchapters && chapter.subchapters.length > 0) {
-    chapter.subchapters.forEach(subchapter => {
-      html += chapterToHtml(subchapter, level + 1);
-    });
-  }
 
   return html;
 };
@@ -186,37 +170,18 @@ const htmlToPlainText = (html: string): string => {
   return text;
 };
 
-/**
- * Converts a chapter to Markdown, including any subchapters
- *
- * @param chapter The chapter to convert
- * @param level The heading level (increases for subchapters)
- * @returns Markdown string representation of the chapter
- */
 const chapterToMarkdown = (chapter: Chapter, level: number = 2): string => {
-  // Create heading with appropriate number of # symbols
   let markdown = `${'#'.repeat(level)} ${chapter.title}\n\n`;
 
-  // Add chapter description if available
   if (chapter.description) {
     markdown += `*${chapter.description}*\n\n`;
   }
 
-  // Add chapter content - convert HTML to plain text if needed
   const content = chapter.content || '';
   if (content.includes('<')) {
-    // If content contains HTML tags, convert to plain text
     markdown += `${htmlToPlainText(content)}\n\n`;
   } else {
-    // Otherwise use content as is
     markdown += `${content}\n\n`;
-  }
-
-  // Add subchapters if any
-  if (chapter.subchapters && chapter.subchapters.length > 0) {
-    chapter.subchapters.forEach(subchapter => {
-      markdown += chapterToMarkdown(subchapter, level + 1);
-    });
   }
 
   return markdown;

@@ -1,5 +1,11 @@
 {
   "common": {
     "untitledBook": "Untitled Book"
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "description": "An unexpected glitch occurred. Your writing should still be safe—try reloading this part of the app.",
+    "tryAgain": "Try again",
+    "backHome": "Back to home"
   }
 }

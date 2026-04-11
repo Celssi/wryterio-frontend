@@ -48,6 +48,7 @@ export const metadata: Metadata = {
     canonical: 'https://wryterio.com',
     languages: {
       'en-US': 'https://wryterio.com',
+      'fi-FI': 'https://wryterio.com',
     },
   },
   robots: {

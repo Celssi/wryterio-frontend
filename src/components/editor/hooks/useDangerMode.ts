@@ -5,7 +5,6 @@ import { useToast } from '@/hooks/useToast';
 import { useBookStateStore, useChapterOperationsStore, useEditorStateStore } from '@/stores';
 import { playSound, stopSound } from '@/utils/soundUtils';
 import { countWords } from '@/utils/wordCountUtils';
-import { keyframes } from '@emotion/react';
 import { useEffect, useRef, useState } from 'react';
 
 export const useDangerMode = (currentChapterId?: string) => {
@@ -32,25 +31,6 @@ export const useDangerMode = (currentChapterId?: string) => {
   const goalCheckerRef = useRef<NodeJS.Timeout | null>(null);
   const countdownIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const lastSoundPlayedRef = useRef<number>(0);
-
-  // Define animations for danger mode
-  const pulseAnimation = keyframes`
-    0% { box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.4); }
-    70% { box-shadow: 0 0 0 10px rgba(229, 62, 62, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(229, 62, 62, 0); }
-  `;
-
-  const bgPulseAnimation = keyframes`
-    0% { background-color: rgba(229, 62, 62, 0); }
-    50% { background-color: rgba(229, 62, 62, 0.1); }
-    100% { background-color: rgba(229, 62, 62, 0); }
-  `;
-
-  const extremeBgPulseAnimation = keyframes`
-    0% { background-color: rgba(229, 62, 62, 0); }
-    50% { background-color: rgba(229, 62, 62, 0.2); }
-    100% { background-color: rgba(229, 62, 62, 0); }
-  `;
 
   // Function to handle danger sound with rate limiting
   const playDangerSound = async () => {
@@ -299,10 +279,5 @@ export const useDangerMode = (currentChapterId?: string) => {
     dangerExtremeMode,
     extremeModeTimeRemaining,
     handleDangerModeTyping,
-    animations: {
-      pulseAnimation,
-      bgPulseAnimation,
-      extremeBgPulseAnimation,
-    },
   };
 };

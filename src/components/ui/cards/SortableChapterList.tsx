@@ -11,10 +11,6 @@ interface SortableChapterListProps {
   onChapterSelectAction: (id: string) => Promise<void>;
   onChapterDeleteAction?: (id: string) => void;
   onChaptersReorderAction: (reorderedChapterIds: string[]) => Promise<void>;
-  onCreateSubchapterAction?: (parentId: string) => Promise<void>;
-  onSubchapterSelectAction?: (id: string) => Promise<void>;
-  onSubchapterDeleteAction?: (id: string) => Promise<void>;
-  onSubchaptersReorderAction?: (parentId: string, reorderedIds: string[]) => Promise<void>;
 }
 
 export const SortableChapterList: React.FC<SortableChapterListProps> = ({
@@ -23,12 +19,7 @@ export const SortableChapterList: React.FC<SortableChapterListProps> = ({
   onChapterSelectAction,
   onChapterDeleteAction,
   onChaptersReorderAction,
-  onCreateSubchapterAction,
-  onSubchapterSelectAction,
-  onSubchapterDeleteAction,
-  onSubchaptersReorderAction,
 }) => {
-  // Render function for individual chapter items
   const renderChapterItem = (chapter: Chapter) => (
     <SortableChapterItem
       key={chapter.id}
@@ -36,23 +27,16 @@ export const SortableChapterList: React.FC<SortableChapterListProps> = ({
       title={chapter.title}
       content={chapter.content}
       targetWordCount={chapter.targetWordCount}
-      subchapters={chapter.subchapters}
       isActive={currentChapterId === chapter.id}
-      currentChapterId={currentChapterId}
       onSelectAction={onChapterSelectAction}
       onDeleteAction={
         chapters.length > 1 && onChapterDeleteAction
           ? () => onChapterDeleteAction(chapter.id)
           : undefined
       }
-      onCreateSubchapterAction={onCreateSubchapterAction}
-      onSubchapterSelectAction={onSubchapterSelectAction}
-      onSubchapterDeleteAction={onSubchapterDeleteAction}
-      onSubchaptersReorderAction={onSubchaptersReorderAction}
     />
   );
 
-  // Use the base sortable list component
   return (
     <SortableListBase
       items={chapters}

@@ -14,24 +14,18 @@ The markdown import feature supports:
 - _Italic text_
 - Multiple paragraphs
 
-### Chapter 1.1: A Subsection
+### Former subsection as its own chapter
 
-This is a subchapter nested under Chapter 1. Subchapters are created using ### (three hashes).
-
-You can have as much content as you want here.
+Each heading in the file (any level) starts a new chapter in order. This block used to be a subsection; it is now imported as a separate chapter.
 
 ## Chapter 2: The Middle
 
-This is the second chapter. Each ## heading creates a new top-level chapter.
+This is the second chapter. Each heading starts the next chapter in the list.
 
-### Chapter 2.1: Another Subsection
+### Another titled section
 
-More subsection content here.
-
-### Chapter 2.2: Yet Another Subsection
-
-And even more content in this subsection.
+This becomes its own chapter after the previous heading's content.
 
 ## Chapter 3: The End
 
-This is the final chapter of the sample book. When you import this markdown file, it will be converted into a book with chapters and subchapters.
+When you import this markdown file, each heading creates the next chapter in a flat list.

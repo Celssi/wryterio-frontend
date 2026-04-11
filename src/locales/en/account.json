@@ -73,6 +73,8 @@
       "successMessage": "Password successfully updated",
       "accountActions": "Account Actions",
       "logout": "Logout",
+      "languageTitle": "Language",
+      "themeTitle": "Theme",
       "deleteAccount": "Delete Account",
       "deleteAccountConfirmation": "Delete Account",
       "deleteAccountWarning": "Are you sure you want to delete your account? This action cannot be undone and all your data will be permanently removed.",
@@ -108,7 +110,8 @@
         "viewPricingButton": "View Pricing Details",
         "manageButton": "Manage Subscription",
         "reactivateButton": "Reactivate Subscription",
-        "loadingSubscription": "Loading subscription information..."
+        "loadingSubscription": "Loading subscription information...",
+        "patreonNotice": "Subscriptions are handled via Patreon. You can upgrade or manage your membership on Patreon."
       },
       "errors": {
         "allFieldsRequired": "All fields are required",

@@ -2,7 +2,6 @@
   "nav": {
     "home": "Etusivu",
     "editor": "Editori",
-    "about": "Tietoa",
     "profile": "Profiili",
     "pricing": "Hinnoittelu",
     "blog": "Blogi",
@@ -16,7 +15,6 @@
     "main": "Päävalikko",
     "account": "Tili",
     "legal": "Lakitiedot",
-    "guide": "Käyttöopas",
     "toggleMenu": "Vaihda valikko",
     "otherProjects": "Muut projektit"
   }

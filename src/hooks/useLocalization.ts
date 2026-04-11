@@ -21,18 +21,6 @@ export function useLocalization() {
     flags: {
       en: '🇬🇧',
       fi: '🇫🇮',
-      de: '🇩🇪',
-      fr: '🇫🇷',
-      es: '🇪🇸',
-      sv: '🇸🇪',
-      no: '🇳🇴',
-      et: '🇪🇪',
-      it: '🇮🇹',
-      pl: '🇵🇱',
-      ru: '🇷🇺',
-      uk: '🇺🇦',
-      da: '🇩🇰',
-      pt: '🇵🇹',
     } as Record<SupportedLocale, string>,
   };
 }

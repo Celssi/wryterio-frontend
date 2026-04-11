@@ -22,7 +22,6 @@ export interface IBookStateStore {
   // State operations
   selectBook(bookId: string): Promise<void>;
   selectChapter(chapterId: string): Promise<void>;
-  selectSubchapter(subchapterId: string): Promise<void>;
   closeChapter(chapterId: string): Promise<void>;
   clearCurrentChapter(): void;
   isChapterOpen(chapterId: string): boolean;
@@ -34,7 +33,7 @@ export interface IBookStateStore {
   // Utility methods
   findBookById(bookId: string): Book | undefined;
   findChapterById(chapterId: string): { book: Book; chapter: Chapter } | undefined;
-  findChapterOrSubchapterById(chapterId: string): Chapter | null;
+  findChapterInCurrentBook(chapterId: string): Chapter | null;
   updateOpenChapter(updatedChapter: Chapter | null): void;
   updateBookInState(updatedBook: Book): void;
 }

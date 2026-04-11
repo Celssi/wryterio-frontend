@@ -10,8 +10,8 @@ export class EditorStateStore {
   // Whether the settings bar is visible
   showSettingsBar: boolean = false;
 
-  // Whether the sidebar is open (especially important for mobile)
-  isSidebarOpen: boolean = false;
+  /** Books/chapters navigation panel (popover on desktop, drawer on mobile). */
+  isNavigationOpen: boolean = false;
 
   // Whether book metadata is visible
   isBookMetadataVisible: boolean = false;
@@ -46,11 +46,11 @@ export class EditorStateStore {
     makeAutoObservable(this);
 
     // Bind methods to ensure proper 'this' context when used as callbacks
-    this.toggleSidebar = this.toggleSidebar.bind(this);
+    this.toggleNavigation = this.toggleNavigation.bind(this);
     this.toggleSettingsBar = this.toggleSettingsBar.bind(this);
-    this.closeSidebarOnMobile = this.closeSidebarOnMobile.bind(this);
+    this.closeNavigationPanel = this.closeNavigationPanel.bind(this);
     this.setFullscreen = this.setFullscreen.bind(this);
-    this.setSidebarOpen = this.setSidebarOpen.bind(this);
+    this.setNavigationOpen = this.setNavigationOpen.bind(this);
     this.toggleDangerMode = this.toggleDangerMode.bind(this);
     this.setDangerGoalType = this.setDangerGoalType.bind(this);
     this.setDangerGoalValue = this.setDangerGoalValue.bind(this);
@@ -84,19 +84,17 @@ export class EditorStateStore {
   }
 
   /**
-   * Toggle sidebar visibility
+   * Toggle books/chapters navigation panel
    */
-  toggleSidebar() {
-    this.isSidebarOpen = !this.isSidebarOpen;
+  toggleNavigation() {
+    this.isNavigationOpen = !this.isNavigationOpen;
   }
 
   /**
-   * Close sidebar (typically used on mobile when selecting an item)
+   * Close navigation after picking a book/chapter (popover or drawer).
    */
-  closeSidebarOnMobile() {
-    if (window.innerWidth < 768) {
-      this.isSidebarOpen = false;
-    }
+  closeNavigationPanel() {
+    this.isNavigationOpen = false;
   }
 
   /**
@@ -114,10 +112,10 @@ export class EditorStateStore {
   }
 
   /**
-   * Set sidebar visibility explicitly
+   * Set navigation panel open state
    */
-  setSidebarOpen(isOpen: boolean) {
-    this.isSidebarOpen = isOpen;
+  setNavigationOpen(isOpen: boolean) {
+    this.isNavigationOpen = isOpen;
   }
 
   /**

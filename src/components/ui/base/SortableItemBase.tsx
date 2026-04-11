@@ -1,6 +1,6 @@
 'use client';
 
-import { useColorMode, useThemeValues } from '@/components/ui/providers';
+import { useThemeValues } from '@/components/ui/providers';
 import { getStatusHexColor } from '@/utils/statusColorUtils';
 import { countWords } from '@/utils/wordCountUtils';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
@@ -15,16 +15,12 @@ export interface SortableItemBaseProps {
   isActive: boolean;
   content?: string;
   targetWordCount?: string | number;
-  subchapters?: any[];
   onSelectAction: (id: string) => Promise<void>;
   onDeleteAction?: (id: string) => Promise<void>;
   className?: string;
   style?: React.CSSProperties;
   rightActions?: React.ReactNode;
   leftMargin?: string | Record<string, string>;
-  width?: Record<string, string>;
-  indentLevel?: number;
-  isSubchapter?: boolean;
 }
 
 export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
@@ -33,17 +29,13 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
   isActive,
   content = '',
   targetWordCount,
-  subchapters = [],
   onSelectAction,
   onDeleteAction,
   rightActions,
   leftMargin = 1,
-  width = { base: 'calc(100% - 76px)', md: '163px', lg: '263px' },
-  isSubchapter = false,
   ...props
 }) => {
-  const { colorMode } = useColorMode();
-  const { colors } = useThemeValues();
+  const { colorMode, colors } = useThemeValues();
   const [isSelecting, setIsSelecting] = useState(false);
 
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
@@ -60,39 +52,7 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
   } as React.CSSProperties;
 
   const getIconColor = () => {
-    let wordCount = 0;
-
-    // For subchapters, just count the content
-    if (isSubchapter) {
-      wordCount = countWords(content || '');
-    }
-    // For chapters, count content plus all subchapter content
-    else {
-      // First add the chapter's own content
-      wordCount = countWords(content || '');
-
-      // Then add content from subchapters if they exist
-      if (subchapters && subchapters.length > 0) {
-        // Recursive function to count words in subchapters
-        const countSubchapterWords = (items: any[] = []) => {
-          let total = 0;
-
-          for (const item of items) {
-            total += countWords(item.content || '');
-
-            if (item.subchapters && item.subchapters.length > 0) {
-              total += countSubchapterWords(item.subchapters);
-            }
-          }
-
-          return total;
-        };
-
-        wordCount += countSubchapterWords(subchapters);
-      }
-    }
-
-    // Use the hex color version for the icon without considering active state
+    const wordCount = countWords(content || '');
     return getStatusHexColor(wordCount, targetWordCount, true, colorMode === 'dark', !!content);
   };
 
@@ -102,7 +62,7 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
     try {
       await onSelectAction(id);
     } catch (error) {
-      console.error(`Error selecting ${isSubchapter ? 'subchapter' : 'chapter'}:`, error);
+      console.error('Error selecting chapter:', error);
     } finally {
       setIsSelecting(false);
     }
@@ -119,7 +79,6 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
       overflow="hidden"
       {...attributes}
     >
-      {/* Drag handle */}
       <Box
         {...listeners}
         display="inline-flex"
@@ -145,7 +104,6 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
         <GripVertical size={15} />
       </Box>
 
-      {/* Item button */}
       <Button
         variant={isActive ? 'solid' : 'ghost'}
         justifyContent="flex-start"
@@ -156,7 +114,8 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
         px="3"
         height="48px"
         minHeight="48px"
-        w={width}
+        flex={1}
+        minW={0}
         borderRadius="md"
         fontWeight={isActive ? 'medium' : 'normal'}
         fontSize={{ base: 'xs', md: 'sm' }}
@@ -199,17 +158,13 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
             {title}
           </Text>
 
-          {/* Delete button */}
           {onDeleteAction && (
             <Box
               onClick={e => {
                 e.stopPropagation();
                 if (onDeleteAction) {
                   onDeleteAction(id).catch(error => {
-                    console.error(
-                      `Error deleting ${isSubchapter ? 'subchapter' : 'chapter'}:`,
-                      error
-                    );
+                    console.error('Error deleting chapter:', error);
                   });
                 }
               }}
@@ -237,7 +192,6 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
         </Flex>
       </Button>
 
-      {/* Optional right actions */}
       {rightActions}
     </Flex>
   );

@@ -73,6 +73,8 @@
       "successMessage": "Salasana päivitetty onnistuneesti",
       "accountActions": "Tilin toiminnot",
       "logout": "Kirjaudu ulos",
+      "languageTitle": "Kieli",
+      "themeTitle": "Teema",
       "deleteAccount": "Poista tili",
       "deleteAccountConfirmation": "Poista tili",
       "deleteAccountWarning": "Haluatko varmasti poistaa tilisi? Tätä toimintoa ei voi kumota, ja kaikki tietosi poistetaan pysyvästi.",
@@ -108,7 +110,8 @@
         "viewPricingButton": "Näytä hintatiedot",
         "manageButton": "Hallitse tilausta",
         "reactivateButton": "Aktivoi tilaus uudelleen",
-        "loadingSubscription": "Ladataan tilaustietoja..."
+        "loadingSubscription": "Ladataan tilaustietoja...",
+        "patreonNotice": "Tilaukset hoidetaan Patreonin kautta. Voit päivittää jäsenyyttäsi tai hallita sitä Patreonissa."
       },
       "errors": {
         "allFieldsRequired": "Kaikki kentät vaaditaan",

@@ -2,7 +2,7 @@
 
 import { Button } from '@/components';
 import { DialogActionButton, DialogHeader, DialogWrapper } from '@/components/ui/dialog';
-import { useColorMode, useThemeValues } from '@/components/ui/providers';
+import { useThemeValues } from '@/components/ui/providers';
 import { useAuth } from '@/contexts/AuthContext';
 import { SubscriptionStatus } from '@/models';
 import { subscriptionService, toastService } from '@/services';
@@ -27,8 +27,7 @@ export const PricingDialog = ({
   limitType,
   source = 'limit',
 }: PricingDialogProps) => {
-  const { colorMode } = useColorMode();
-  const { colors } = useThemeValues();
+  const { colorMode, colors } = useThemeValues();
   const router = useRouter();
   const { user } = useAuth();
   const [subscription, setSubscription] = useState<{ status: SubscriptionStatus } | null>(null);

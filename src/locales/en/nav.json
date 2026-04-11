@@ -2,7 +2,6 @@
   "nav": {
     "home": "Home",
     "editor": "Editor",
-    "about": "About",
     "profile": "Profile",
     "pricing": "Pricing",
     "blog": "Blog",
@@ -16,7 +15,6 @@
     "main": "Main",
     "account": "Account",
     "legal": "Legal",
-    "guide": "User Guide",
     "toggleMenu": "Toggle menu",
     "otherProjects": "Other Projects"
   }
