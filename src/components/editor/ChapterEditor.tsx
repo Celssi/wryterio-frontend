@@ -6,7 +6,7 @@ import {
   useDangerMode,
   WordCountDisplay,
 } from '@/components/editor';
-import { useEditSessionTracking, useLocalization } from '@/hooks';
+import { useLocalization } from '@/hooks';
 import {
   dangerBgPulse,
   dangerExtremeBgPulse,
@@ -41,8 +41,10 @@ export const ChapterEditor = observer(
   }: ChapterEditorProps) => {
     const { elementStyles, colors } = useColorModeHelpers();
     const { t } = useLocalization();
-    // Use the edit session tracking hook instead of inline tracking logic
-    const { handleEditorChange } = useEditSessionTracking(chapterId, content, onContentChange);
+
+    const handleEditorChange = (newContent: string) => {
+      onContentChange(newContent, chapterId);
+    };
 
     // Use our new danger mode hook
     const { isDangerMode, dangerIsIdle, dangerExtremeMode, handleDangerModeTyping } =

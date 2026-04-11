@@ -3,7 +3,7 @@
 import { EditorContent, ImportModal } from '@/components/editor';
 import { ConfirmationDialog, useThemeValues } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
-import { useEditorTracking, useLocalization } from '@/hooks';
+import { useLocalization } from '@/hooks';
 import { Book, Chapter } from '@/models';
 import { bookOperationsService, dialogService, TranslationFunction } from '@/services';
 import { useBookStateStore, useUIStateStore } from '@/stores';
@@ -14,12 +14,9 @@ import React, { RefObject, useEffect, useRef, useState } from 'react';
 const EditorPage = observer(() => {
   const bookStateStore = useBookStateStore();
   const uiStateStore = useUIStateStore();
-  const { books, currentBook, currentChapter } = bookStateStore;
 
   const { colors, elementStyles } = useThemeValues();
   const { t } = useLocalization();
-
-  const { expandedBookIds } = uiStateStore;
 
   const isDeleteBookDialogOpen = dialogService.isDialogOpen('deleteBook');
   const isDeleteChapterDialogOpen = dialogService.isDialogOpen('deleteChapter');
@@ -31,8 +28,6 @@ const EditorPage = observer(() => {
   const { user, loading: authLoading } = useAuth();
 
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
-
-  useEditorTracking(books, currentBook, currentChapter, expandedBookIds);
 
   useEffect(() => {
     const initializeBooks = async () => {

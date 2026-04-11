@@ -12,9 +12,6 @@ export const playSound = async (soundName: 'danger' | 'pomodoro', loop: boolean 
       audio.src = `/${soundName}.mp3`; // Remove 'sounds/' from path since files are in root of public
       audioCache[soundName] = audio;
 
-      // Log the attempted URL
-      console.log(`Loading sound from: ${audio.src}`);
-
       // Wait for audio to be loaded
       await new Promise((resolve, reject) => {
         audio.addEventListener('canplaythrough', resolve, { once: true });
@@ -41,14 +38,6 @@ export const playSound = async (soundName: 'danger' | 'pomodoro', loop: boolean 
     }
   } catch (error) {
     console.error(`Failed to play ${soundName} sound:`, error);
-    // Log more details about the error
-    if (error instanceof Error) {
-      console.error('Error details:', {
-        message: error.message,
-        stack: error.stack,
-        name: error.name,
-      });
-    }
   }
 };
 

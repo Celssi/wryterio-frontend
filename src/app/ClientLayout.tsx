@@ -3,11 +3,8 @@
 import { CookieConsentRef } from '@/components/cookies';
 import { Footer } from '@/components/layout';
 import { Navbar } from '@/components/ui';
-import { useApplicationTracking } from '@/hooks';
 import { pageEnterTransition } from '@/lib/motion';
 import { WithChildren } from '@/models';
-import { LogCategory } from '@/services';
-import { trackFunction, usePageNavigationTracking } from '@/utils/tracking';
 import { motion } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
@@ -28,20 +25,9 @@ export default function ClientLayout({ children }: WithChildren) {
   const cookieConsentRef = useRef<CookieConsentRef>(null);
   const pathname = usePathname();
 
-  // Use the application tracking hook
-  useApplicationTracking();
-
-  // Use the new hook for tracking page navigation automatically
-  usePageNavigationTracking();
-
-  // Use tracked functions for cookie related callbacks
-  const handleOpenCookieSettings = trackFunction(
-    () => {
-      cookieConsentRef.current?.openSettings();
-    },
-    'cookie_settings_open',
-    LogCategory.USER_ACTION
-  );
+  const handleOpenCookieSettings = useCallback(() => {
+    cookieConsentRef.current?.openSettings();
+  }, []);
 
   const handleAcceptCookies = useCallback(() => {
     // Dispatch a custom event to notify other components about consent change

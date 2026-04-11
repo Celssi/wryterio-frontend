@@ -10,7 +10,6 @@ import {
 import { IconButton } from '@/components/editor/ui';
 import { GradientTitle, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
-import { loggingService } from '@/services';
 import { bookOperationsService } from '@/services/bookOperationsService';
 import { TranslationFunction } from '@/services/toastService';
 import { useBookStateStore, useChapterOperationsStore, useEditorStateStore } from '@/stores';
@@ -75,13 +74,6 @@ export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => 
     }
   }, [currentBook, openChapters, currentChapter, setBookMetadataVisible]);
 
-  // Track editor settings bar usage
-  useEffect(() => {
-    if (showSettingsBar) {
-      loggingService.trackFeatureUsage('editor', 'settings_bar_opened');
-    }
-  }, [showSettingsBar]);
-
   // Handle showing book metadata
   const handleShowBookMetadata = () => {
     setBookMetadataVisible(true);
@@ -105,22 +97,6 @@ export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => 
 
   const handleChapterContentUpdate = (content: string) => {
     if (!currentChapter) return;
-
-    // Get word count before and after the update
-    const previousContent = currentChapter.content || '';
-    const previousWordCount = countWords(previousContent);
-    const newWordCount = countWords(content);
-    const wordCountDelta = newWordCount - previousWordCount;
-
-    // Track significant content updates
-    if (Math.abs(wordCountDelta) > 10) {
-      loggingService.trackFeatureUsage('editor', 'significant_content_update', {
-        chapterId: currentChapter.id,
-        wordCountDelta,
-        newWordCount,
-      });
-    }
-
     chapterOperationsStore.updateChapterContent(currentChapter.id, content);
   };
 

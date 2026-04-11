@@ -1,9 +1,29 @@
-import { Book, Chapter } from '@/models';
+import { Book } from '@/models';
 import { normalizeBookChapters } from '@/utils/chapterUtils';
-import { collection, deleteDoc, doc, getDoc, getDocs, setDoc } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDoc, getDocs, setDoc, Timestamp } from 'firebase/firestore';
 
 import { errorService } from './errorService';
 import { db } from './firebase';
+
+/**
+ * Firestore rejects `undefined` anywhere in document data. Recursively omit those fields
+ * while preserving `null`, primitives, Timestamps, and Dates.
+ */
+function stripUndefinedDeep(value: unknown): unknown {
+  if (value === undefined) return value;
+  if (value === null || typeof value !== 'object') return value;
+  if (value instanceof Timestamp) return value;
+  if (value instanceof Date) return value;
+  if (Array.isArray(value)) {
+    return value.map(stripUndefinedDeep);
+  }
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+    if (v === undefined) continue;
+    out[k] = stripUndefinedDeep(v);
+  }
+  return out;
+}
 
 /**
  * Validate that data has the required Book structure
@@ -52,7 +72,7 @@ export class FirestoreService {
   async saveBook(userId: string, book: Book): Promise<void> {
     try {
       const bookRef = doc(db, 'users', userId, 'books', book.id);
-      await setDoc(bookRef, book);
+      await setDoc(bookRef, stripUndefinedDeep(book) as Record<string, unknown>);
     } catch (error) {
       const errorDetails = errorService.formatDatabaseError(error, 'save book');
       errorService.handleError(errorDetails);
@@ -122,7 +142,7 @@ export class FirestoreService {
   async saveBookState(userId: string, state: BookStoreState): Promise<void> {
     try {
       const stateRef = doc(db, 'users', userId, 'state', 'bookState');
-      await setDoc(stateRef, state);
+      await setDoc(stateRef, stripUndefinedDeep(state) as Record<string, unknown>);
     } catch (error) {
       const errorDetails = errorService.formatDatabaseError(error, 'save state');
       errorService.handleError(errorDetails);

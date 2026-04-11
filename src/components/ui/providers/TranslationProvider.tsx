@@ -17,10 +17,7 @@ export const TranslationProvider: React.FC<{ children: React.ReactNode }> = ({ c
     try {
       // Attempt to get the translation
       return t(key);
-    } catch (error) {
-      // If translation fails, return the fallback or the key itself
-      console.warn(error);
-      console.warn(`Translation key not found: ${key}`);
+    } catch {
       return fallback || key;
     }
   };

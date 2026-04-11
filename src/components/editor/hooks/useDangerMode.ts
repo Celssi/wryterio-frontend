@@ -64,8 +64,6 @@ export const useDangerMode = (currentChapterId?: string) => {
           countdownIntervalRef.current = null;
 
           if (currentChapterId) {
-            // Delete the chapter
-            console.log('Danger mode: Executing direct chapter deletion', currentChapterId);
             await chapterOperationsStore.deleteChapter(currentChapterId, true);
 
             // Turn off danger mode

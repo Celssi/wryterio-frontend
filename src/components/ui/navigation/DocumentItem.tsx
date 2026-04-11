@@ -112,8 +112,8 @@ export const DocumentItem = ({
             subItems={item.subItems}
             content={item.content}
             targetWordCount={item.targetWordCount}
-            onSelect={() => console.log(`Selected ${item.title}`)}
-            onDelete={() => console.log(`Delete ${item.title}`)}
+            onSelect={undefined}
+            onDelete={undefined}
           />
         ))}
       </>

@@ -19,13 +19,14 @@ export function flattenChaptersTree(chapters: LegacyChapter[]): Chapter[] {
   const out: Chapter[] = [];
   for (const c of chapters) {
     const { subchapters, parentId: _p, ...rest } = c;
-    out.push({
+    const chapter: Chapter = {
       id: rest.id,
       title: rest.title,
       content: rest.content,
-      description: rest.description,
-      targetWordCount: rest.targetWordCount,
-    });
+    };
+    if (rest.description !== undefined) chapter.description = rest.description;
+    if (rest.targetWordCount !== undefined) chapter.targetWordCount = rest.targetWordCount;
+    out.push(chapter);
     if (subchapters?.length) {
       out.push(...flattenChaptersTree(subchapters));
     }
