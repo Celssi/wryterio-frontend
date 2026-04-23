@@ -11,7 +11,7 @@ export const maxDuration = 60;
 /**
  * POST /api/books/[id]/chapters
  * Add a new chapter.
- * Body: { title, content? } (content as markdown)
+ * Body: { title, content?, description?, targetWordCount? } — `content` is markdown; all fields except `title` are optional.
  * Auth: Bearer token (Wryterio API token or Firebase ID token)
  */
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {

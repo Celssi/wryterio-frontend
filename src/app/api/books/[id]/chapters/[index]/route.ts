@@ -10,7 +10,15 @@ export const maxDuration = 60;
 
 /**
  * PUT /api/books/[id]/chapters/[index]
- * Update a chapter. Body: { title?, content } (content as markdown).
+ * Partially update a chapter. Send only the fields you want to change; omitted fields are left unchanged.
+ *
+ * Body (at least one required; all optional):
+ *   - title?: string
+ *   - content?: string — chapter body as **markdown**; converted to stored HTML. Omit this field entirely to keep existing body text.
+ *   - description?: string — chapter summary / synopsis. Safe to set without sending content.
+ *   - targetWordCount?: string
+ *
+ * Updating metadata only: e.g. `{ "description": "..." }` does not require or clear `content`.
  * Auth: Bearer token (Wryterio API token or Firebase ID token)
  */
 export async function PUT(
@@ -107,7 +115,7 @@ export async function PUT(
 
 /**
  * GET /api/books/[id]/chapters/[index]
- * Export a single chapter. Default: markdown. Use ?format=json for full metadata (title, description, targetWordCount, content).
+ * Read a single chapter. Default: markdown body. Use `?format=json` for `{ index, id, title, description, targetWordCount, content }` (content as markdown).
  * Auth: Bearer token (Wryterio API token or Firebase ID token)
  */
 export async function GET(
