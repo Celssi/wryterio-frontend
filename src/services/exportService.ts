@@ -62,10 +62,6 @@ const bookToHtml = (book: Book): string => {
 const chapterToHtml = (chapter: Chapter, level: number = 2): string => {
   let html = `<h${level} style="margin-top: 20px;">${chapter.title}</h${level}>`;
 
-  if (chapter.description) {
-    html += `<p style="font-style: italic; color: #666;">${chapter.description}</p>`;
-  }
-
   html += `<div>${formatContent(chapter.content)}</div>`;
 
   return html;
@@ -172,10 +168,6 @@ const htmlToPlainText = (html: string): string => {
 
 const chapterToMarkdown = (chapter: Chapter, level: number = 2): string => {
   let markdown = `${'#'.repeat(level)} ${chapter.title}\n\n`;
-
-  if (chapter.description) {
-    markdown += `*${chapter.description}*\n\n`;
-  }
 
   const content = chapter.content || '';
   if (content.includes('<')) {

@@ -29,11 +29,6 @@ const chapterToHtml = (
 
   let html = `<h${level} style="margin-top: 20px;">${sanitizedTitle}</h${level}>`;
 
-  if (chapter.description) {
-    const sanitizedDescription = sanitizeText(chapter.description);
-    html += `<p style="font-style: italic; color: #666;">${sanitizedDescription}</p>`;
-  }
-
   html += `<div>${sanitizedContent}</div>`;
 
   return html;

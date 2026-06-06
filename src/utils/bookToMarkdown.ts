@@ -12,12 +12,6 @@ export function chapterToMarkdown(chapter: Chapter, level: number = 2): string {
   const headingPrefix = '#'.repeat(level);
   let md = `${headingPrefix} ${chapter.title}\n\n`;
 
-  if (chapter.description) {
-    md += `*${chapter.description}*\n\n`;
-  }
-  if (chapter.targetWordCount) {
-    md += `Target: ${chapter.targetWordCount} words\n\n`;
-  }
   if (chapter.content) {
     const contentMd = turndown.turndown(chapter.content);
     md += contentMd.trim() + '\n\n';
