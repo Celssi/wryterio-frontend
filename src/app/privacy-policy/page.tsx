@@ -1,93 +1,12 @@
-'use client';
+import type { Metadata } from 'next';
 
-import { useThemeValues } from '@/components/ui';
-import { PageContainer, Section } from '@/components/ui/base';
-import { useLocalization } from '@/hooks';
-import { Box, Text } from '@chakra-ui/react';
-import React from 'react';
+import { ClientPrivacyPolicyPage } from './ClientPrivacyPolicyPage';
 
-export default function PrivacyPolicy() {
-  const { colors } = useThemeValues();
-  const { t } = useLocalization();
+export const metadata: Metadata = {
+  title: 'Privacy Policy | Wryterio',
+  description: 'Read how Wryterio collects, uses, and protects your personal data.',
+};
 
-  return (
-    <PageContainer
-      title={t('policyPages.privacy.title')}
-      subtitle={`${t('policyPages.common.lastUpdated')}: ${new Date().toLocaleDateString()}`}
-      maxWidth="960px"
-    >
-      <Section px={8} py={6}>
-        <Box mb={8}>
-          <Box as="h2" fontSize="xl" mb={3} fontWeight="semibold" color={colors.policyHeadingColor}>
-            {t('policyPages.privacy.introduction.heading')}
-          </Box>
-          <Text color={colors.policyTextColor}>
-            {t('policyPages.privacy.introduction.content')}
-          </Text>
-        </Box>
-
-        <Box mb={8}>
-          <Box as="h2" fontSize="xl" mb={3} fontWeight="semibold" color={colors.policyHeadingColor}>
-            {t('policyPages.privacy.informationWeCollect.heading')}
-          </Box>
-          <Text color={colors.policyTextColor}>
-            {t('policyPages.privacy.informationWeCollect.content')}
-          </Text>
-        </Box>
-
-        <Box mb={8}>
-          <Box as="h2" fontSize="xl" mb={3} fontWeight="semibold" color={colors.policyHeadingColor}>
-            {t('policyPages.privacy.howWeUseInformation.heading')}
-          </Box>
-          <Text color={colors.policyTextColor}>
-            {t('policyPages.privacy.howWeUseInformation.content')}
-          </Text>
-        </Box>
-
-        <Box mb={8}>
-          <Box as="h2" fontSize="xl" mb={3} fontWeight="semibold" color={colors.policyHeadingColor}>
-            {t('policyPages.privacy.cookies.heading')}
-          </Box>
-          <Text color={colors.policyTextColor}>{t('policyPages.privacy.cookies.content')}</Text>
-        </Box>
-
-        <Box mb={8}>
-          <Box as="h2" fontSize="xl" mb={3} fontWeight="semibold" color={colors.policyHeadingColor}>
-            {t('policyPages.privacy.dataSharing.heading')}
-          </Box>
-          <Text color={colors.policyTextColor}>{t('policyPages.privacy.dataSharing.content')}</Text>
-        </Box>
-
-        <Box mb={8}>
-          <Box as="h2" fontSize="xl" mb={3} fontWeight="semibold" color={colors.policyHeadingColor}>
-            {t('policyPages.privacy.dataSecurity.heading')}
-          </Box>
-          <Text color={colors.policyTextColor}>
-            {t('policyPages.privacy.dataSecurity.content')}
-          </Text>
-        </Box>
-
-        <Box mb={8}>
-          <Box as="h2" fontSize="xl" mb={3} fontWeight="semibold" color={colors.policyHeadingColor}>
-            {t('policyPages.privacy.yourRights.heading')}
-          </Box>
-          <Text color={colors.policyTextColor}>{t('policyPages.privacy.yourRights.content')}</Text>
-        </Box>
-
-        <Box mb={8}>
-          <Box as="h2" fontSize="xl" mb={3} fontWeight="semibold" color={colors.policyHeadingColor}>
-            {t('policyPages.privacy.changes.heading')}
-          </Box>
-          <Text color={colors.policyTextColor}>{t('policyPages.privacy.changes.content')}</Text>
-        </Box>
-
-        <Box mb={8}>
-          <Box as="h2" fontSize="xl" mb={3} fontWeight="semibold" color={colors.policyHeadingColor}>
-            {t('policyPages.privacy.contact.heading')}
-          </Box>
-          <Text color={colors.policyTextColor}>{t('policyPages.privacy.contact.content')}</Text>
-        </Box>
-      </Section>
-    </PageContainer>
-  );
+export default function PrivacyPolicyPage() {
+  return <ClientPrivacyPolicyPage />;
 }

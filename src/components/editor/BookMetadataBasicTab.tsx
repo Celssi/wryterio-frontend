@@ -216,6 +216,7 @@ export const BookMetadataBasicTab = observer(() => {
             type="file"
             accept="image/jpeg,image/png,image/webp"
             onChange={handleCoverUpload}
+            aria-label={t('editor.cover.upload')}
             style={{ display: 'none' }}
           />
         </Box>

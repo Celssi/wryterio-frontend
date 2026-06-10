@@ -7,7 +7,7 @@ import { Chapter } from '@/models';
 import { useBookStateStore, useEditorStateStore } from '@/stores';
 import { countWords, getStatusHexColor } from '@/utils';
 import { Box, Flex, Tabs, Text } from '@chakra-ui/react';
-import { Book, FileText, Maximize2, Minimize2, Settings, X } from 'lucide-react';
+import { Book, FileText, Maximize2, Settings, X } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { MouseEvent as ReactMouseEvent, useEffect } from 'react';
 

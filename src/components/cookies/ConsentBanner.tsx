@@ -6,7 +6,7 @@ import { Box, Container, Flex, Text } from '@chakra-ui/react';
 import Link from 'next/link';
 import React from 'react';
 
-import { Button } from '../ui';
+import { Button } from '../ui/buttons/Button';
 
 interface ConsentBannerProps {
   onAcceptAction: () => void;

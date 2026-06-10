@@ -65,7 +65,7 @@ const FIREBASE_AUTH_ERROR_MAP: Record<string, { message: string; category: Error
 /**
  * Service for centralized error handling
  */
-export class ErrorService {
+class ErrorService {
   // Track last shown toast to avoid rapid duplicates
   private lastToast: {
     message: string;

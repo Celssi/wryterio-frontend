@@ -7,14 +7,15 @@ import {
   parseCssDurationToSeconds,
 } from '@/lib/motion';
 import { Box, type BoxProps, Dialog, Portal } from '@chakra-ui/react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { ReactNode } from 'react';
 
-const MotionBox = motion.create(Box);
+const MotionBox = m.create(Box);
 
 interface DialogWrapperProps {
   isOpen: boolean;
   onClose: () => void;
+  onOpen?: () => void;
   children: ReactNode;
   maxW?: string;
   /** Top padding for the positioner; supports responsive values (e.g. `{ base: '2vh', md: '10vh' }`). */
@@ -32,6 +33,7 @@ interface DialogWrapperProps {
 export const DialogWrapper = ({
   isOpen,
   onClose,
+  onOpen,
   children,
   maxW = '420px',
   pt = '10vh',
@@ -45,7 +47,16 @@ export const DialogWrapper = ({
   const enterTransition = dialogEnterTransition(durationSec, animation.timingFunction);
 
   return (
-    <Dialog.Root open={isOpen} onOpenChange={e => e?.open === false && onClose()}>
+    <Dialog.Root
+      open={isOpen}
+      onOpenChange={e => {
+        if (e.open) {
+          onOpen?.();
+        } else {
+          onClose();
+        }
+      }}
+    >
       <Portal>
         <Dialog.Backdrop
           bg="blackAlpha.600"

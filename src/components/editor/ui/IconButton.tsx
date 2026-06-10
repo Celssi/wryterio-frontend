@@ -2,7 +2,7 @@
 
 import { useColorModeHelpers } from '@/components/editor/hooks';
 import { Button, ButtonProps, Text } from '@chakra-ui/react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 
@@ -55,7 +55,7 @@ export const IconButton = ({
       {...props}
     >
       {isPulsing ? (
-        <motion.span
+        <m.span
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -65,7 +65,7 @@ export const IconButton = ({
           transition={{ duration: 1, repeat: Infinity, ease: 'easeInOut' }}
         >
           {inner}
-        </motion.span>
+        </m.span>
       ) : (
         inner
       )}

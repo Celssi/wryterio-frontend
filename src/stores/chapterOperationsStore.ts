@@ -1,4 +1,4 @@
-import { Chapter } from '@/models';
+import { Book, Chapter } from '@/models';
 import { bookService } from '@/services';
 import { debounceAsync } from '@/utils/debounce';
 import { makeAutoObservable, runInAction } from 'mobx';
@@ -18,7 +18,7 @@ export class ChapterOperationsStore implements IChapterOperationsStore {
   lastSaveTime: number | null = null;
   lastSaveError: Error | null = null;
   private pendingSavePromise: Promise<void> | null = null;
-  private debouncedSave: ((chapterId: string, updatedBook: any) => Promise<void>) | null = null;
+  private debouncedSave: ((chapterId: string, updatedBook: Book) => Promise<void>) | null = null;
   private readonly AUTOSAVE_DELAY = 2000; // 2 seconds debounce
   private readonly MAX_RETRIES = 3;
   private readonly RETRY_DELAY = 1000; // 1 second between retries
@@ -26,7 +26,7 @@ export class ChapterOperationsStore implements IChapterOperationsStore {
   constructor() {
     makeAutoObservable(this);
     // Initialize debounced save function
-    this.debouncedSave = debounceAsync(async (chapterId: string, updatedBook: any) => {
+    this.debouncedSave = debounceAsync(async (chapterId: string, updatedBook: Book) => {
       await this.performSave(chapterId, updatedBook);
     }, this.AUTOSAVE_DELAY);
   }
@@ -34,7 +34,7 @@ export class ChapterOperationsStore implements IChapterOperationsStore {
   /**
    * Perform the actual save operation with retry logic
    */
-  private async performSave(chapterId: string, updatedBook: any, retryCount = 0): Promise<void> {
+  private async performSave(chapterId: string, updatedBook: Book, retryCount = 0): Promise<void> {
     runInAction(() => {
       this.saveStatus = 'saving';
       this.lastSaveError = null;
@@ -104,7 +104,7 @@ export class ChapterOperationsStore implements IChapterOperationsStore {
   /**
    * Helper method to handle chapter updates with debounced autosave
    */
-  private async handleChapterUpdate(chapterId: string, updatedBook: any, immediate = false) {
+  private async handleChapterUpdate(chapterId: string, updatedBook: Book, immediate = false) {
     runInAction(() => {
       bookStateStore.updateBookInState(updatedBook);
       bookStateStore.currentBook = updatedBook;
@@ -136,7 +136,7 @@ export class ChapterOperationsStore implements IChapterOperationsStore {
    * Helper method to update the current book and save it to storage
    * @param updatedBook The updated book to save
    */
-  private async updateAndSaveBook(updatedBook: any): Promise<void> {
+  private async updateAndSaveBook(updatedBook: Book): Promise<void> {
     runInAction(() => {
       bookStateStore.updateBookInState(updatedBook);
       bookStateStore.currentBook = updatedBook;

@@ -17,8 +17,7 @@ function mapToResponse(el: StoryElement) {
  */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const userId = await getApiUserId(request);
-    const { id } = await params;
+    const [userId, { id }] = await Promise.all([getApiUserId(request), params]);
 
     const bookRef = adminDb.collection('users').doc(userId).collection('books').doc(id);
     const bookDoc = await bookRef.get();
@@ -31,8 +30,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const storyElements: StoryElement[] = data?.storyElements ?? [];
 
     return NextResponse.json(storyElements.map(mapToResponse));
-  } catch (error: any) {
-    if (error.message === 'Unauthorized') {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error listing story elements:', error);
@@ -47,8 +46,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
  */
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const userId = await getApiUserId(request);
-    const { id } = await params;
+    const [userId, { id }] = await Promise.all([getApiUserId(request), params]);
 
     const body = await request.json();
     const name = typeof body?.name === 'string' ? body.name.trim() : '';
@@ -88,8 +86,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     await bookRef.update({ storyElements });
 
     return NextResponse.json({ ok: true, ...mapToResponse(newElement) });
-  } catch (error: any) {
-    if (error.message === 'Unauthorized') {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error adding story element:', error);

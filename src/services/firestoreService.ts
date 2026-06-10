@@ -28,26 +28,26 @@ function stripUndefinedDeep(value: unknown): unknown {
 /**
  * Validate that data has the required Book structure
  */
-function isValidBook(data: any): data is Book {
+function isValidBook(data: unknown): data is Book {
+  if (!data || typeof data !== 'object') return false;
+  const record = data as Record<string, unknown>;
   return (
-    data &&
-    typeof data === 'object' &&
-    typeof data.id === 'string' &&
-    typeof data.title === 'string' &&
-    Array.isArray(data.chapters)
+    typeof record.id === 'string' &&
+    typeof record.title === 'string' &&
+    Array.isArray(record.chapters)
   );
 }
 
 /**
  * Validate that data has the required BookStoreState structure
  */
-function isValidBookStoreState(data: any): boolean {
+function isValidBookStoreState(data: unknown): boolean {
+  if (!data || typeof data !== 'object') return false;
+  const record = data as Record<string, unknown>;
   return (
-    data &&
-    typeof data === 'object' &&
-    (data.currentBookId === null || typeof data.currentBookId === 'string') &&
-    (data.currentChapterId === null || typeof data.currentChapterId === 'string') &&
-    Array.isArray(data.openChapterIds)
+    (record.currentBookId === null || typeof record.currentBookId === 'string') &&
+    (record.currentChapterId === null || typeof record.currentChapterId === 'string') &&
+    Array.isArray(record.openChapterIds)
   );
 }
 
@@ -65,7 +65,7 @@ export type BookStoreState = {
 /**
  * Service for handling Firestore database operations for books
  */
-export class FirestoreService {
+class FirestoreService {
   /**
    * Save a book to Firestore
    */

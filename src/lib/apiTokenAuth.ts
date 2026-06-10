@@ -1,6 +1,6 @@
 import { adminDb } from '@/lib/firebase-admin';
 import { createHash } from 'crypto';
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
 import { v4 as uuidv4 } from 'uuid';
 
 const API_TOKEN_PREFIX = 'wrt_';
@@ -15,7 +15,7 @@ function hashToken(token: string): string {
 /**
  * Generate a new API token
  */
-export function generateApiToken(): string {
+function generateApiToken(): string {
   return `${API_TOKEN_PREFIX}${uuidv4().replace(/-/g, '')}`;
 }
 
@@ -49,7 +49,7 @@ export async function createAndStoreApiToken(userId: string): Promise<string> {
 /**
  * Verify API token and return userId if valid
  */
-export async function verifyApiToken(token: string): Promise<string | null> {
+async function verifyApiToken(token: string): Promise<string | null> {
   if (!token || !token.startsWith(API_TOKEN_PREFIX)) {
     return null;
   }
@@ -65,7 +65,7 @@ export async function verifyApiToken(token: string): Promise<string | null> {
 /**
  * Verify Bearer token - supports both Firebase ID token and Wryterio API token
  */
-export async function verifyBearerToken(request: NextRequest): Promise<string | null> {
+async function verifyBearerToken(request: NextRequest): Promise<string | null> {
   const authHeader = request.headers.get('authorization');
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     return null;
@@ -86,17 +86,6 @@ export async function verifyBearerToken(request: NextRequest): Promise<string | 
 
   // Wryterio API token (wrt_xxx format)
   return verifyApiToken(token);
-}
-
-/**
- * Require API auth - returns NextResponse with error if unauthorized
- */
-export async function requireApiAuth(request: NextRequest): Promise<NextResponse | null> {
-  const userId = await verifyBearerToken(request);
-  if (!userId) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-  }
-  return null;
 }
 
 /**

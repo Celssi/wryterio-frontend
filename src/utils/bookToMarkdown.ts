@@ -8,7 +8,7 @@ export function htmlContentToMarkdown(html: string): string {
   return turndown.turndown(html).trim();
 }
 
-export function chapterToMarkdown(chapter: Chapter, level: number = 2): string {
+function chapterToMarkdown(chapter: Chapter, level: number = 2): string {
   const headingPrefix = '#'.repeat(level);
   let md = `${headingPrefix} ${chapter.title}\n\n`;
 

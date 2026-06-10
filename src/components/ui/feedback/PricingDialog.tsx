@@ -10,7 +10,7 @@ import { Box, Dialog, Flex, Heading, Text } from '@chakra-ui/react';
 import { CheckIcon, CrownIcon, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { RefObject, useEffect, useState } from 'react';
+import { RefObject, useCallback, useState } from 'react';
 
 export interface PricingDialogProps {
   isOpen: boolean;
@@ -35,22 +35,16 @@ export const PricingDialog = ({
   const t = useTranslations('pricing');
   const isDark = colorMode === 'dark';
 
-  useEffect(() => {
-    const fetchSubscription = async () => {
-      if (user) {
-        try {
-          const userSubscription = await subscriptionService.getUserSubscription(user.uid);
-          setSubscription(userSubscription);
-        } catch (error) {
-          console.error('Error fetching subscription:', error);
-        }
-      }
-    };
+  const loadSubscription = useCallback(async () => {
+    if (!user) return;
 
-    if (isOpen) {
-      fetchSubscription();
+    try {
+      const userSubscription = await subscriptionService.getUserSubscription(user.uid);
+      setSubscription(userSubscription);
+    } catch (error) {
+      console.error('Error fetching subscription:', error);
     }
-  }, [user, isOpen]);
+  }, [user]);
 
   const handleSubscribe = async () => {
     if (!user) {
@@ -103,6 +97,7 @@ export const PricingDialog = ({
     <DialogWrapper
       isOpen={isOpen}
       onClose={onCloseAction}
+      onOpen={() => void loadSubscription()}
       maxW="600px"
       animation={{
         duration: '0.3s',

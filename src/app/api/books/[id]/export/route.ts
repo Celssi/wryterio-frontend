@@ -47,8 +47,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
         'Content-Type': 'text/markdown; charset=utf-8',
       },
     });
-  } catch (error: any) {
-    if (error.message === 'Unauthorized') {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error exporting book:', error);

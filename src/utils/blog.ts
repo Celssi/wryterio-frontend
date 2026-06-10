@@ -24,25 +24,24 @@ const getBlogPosts = async (): Promise<BlogMeta[]> => {
 
   try {
     const fileNames = await fs.readdir(postsDirectory);
+    const markdownFiles = fileNames.filter(fileName => fileName.endsWith('.md'));
     const posts = await Promise.all(
-      fileNames
-        .filter(fileName => fileName.endsWith('.md'))
-        .map(async fileName => {
-          const slug = fileName.replace(/\.md$/, '');
-          const fullPath = path.join(postsDirectory, fileName);
-          const fileContents = await fs.readFile(fullPath, 'utf8');
-          const { data, content } = matter(fileContents);
+      markdownFiles.map(async fileName => {
+        const slug = fileName.replace(/\.md$/, '');
+        const fullPath = path.join(postsDirectory, fileName);
+        const fileContents = await fs.readFile(fullPath, 'utf8');
+        const { data, content } = matter(fileContents);
 
-          // Calculate reading metrics for the post
-          const { wordCount, readingTime } = calculateReadingMetrics(content);
+        // Calculate reading metrics for the post
+        const { wordCount, readingTime } = calculateReadingMetrics(content);
 
-          return {
-            slug,
-            ...(data as Omit<BlogMeta, 'slug'>),
-            wordCount,
-            readingTime,
-          };
-        })
+        return {
+          slug,
+          ...(data as Omit<BlogMeta, 'slug'>),
+          wordCount,
+          readingTime,
+        };
+      })
     );
 
     return posts.sort((a, b) => (a.date < b.date ? 1 : -1));

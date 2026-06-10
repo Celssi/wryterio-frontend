@@ -7,10 +7,10 @@ import { PageContainer, Section } from '@/components/ui/base';
 import { useLocalization } from '@/hooks';
 import { homeCtaTransition, homeCtaVariants } from '@/lib/motion';
 import { Box, Flex, Text } from '@chakra-ui/react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import Link from 'next/link';
 
-const MotionFlex = motion.create(Flex);
+const MotionFlex = m.create(Flex);
 
 export default function HomeContent() {
   const { colors, colorMode } = useThemeValues();

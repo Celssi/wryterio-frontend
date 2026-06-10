@@ -23,19 +23,23 @@ export const LanguageSelector = observer(() => {
     supportedLocales: SupportedLocale[];
     changeLocale: (locale: SupportedLocale) => void;
     flags: Record<SupportedLocale, string>;
-    t: any;
   } = useLocalization();
 
-  // Update position when button is clicked
-  useEffect(() => {
-    if (isOpen && buttonRef.current) {
-      const rect = buttonRef.current.getBoundingClientRect();
-      setPosition({
-        top: rect.bottom + window.scrollY + 5, // 5px gap
-        left: rect.right - 125 + window.scrollX, // Align to right edge - menu width
-      });
+  const updateMenuPosition = () => {
+    if (!buttonRef.current) return;
+    const rect = buttonRef.current.getBoundingClientRect();
+    setPosition({
+      top: rect.bottom + window.scrollY + 5,
+      left: rect.right - 125 + window.scrollX,
+    });
+  };
+
+  const handleToggleMenu = () => {
+    if (!isOpen) {
+      updateMenuPosition();
     }
-  }, [isOpen]);
+    setIsOpen(!isOpen);
+  };
 
   // Close menu when clicking outside
   useEffect(() => {
@@ -77,7 +81,7 @@ export const LanguageSelector = observer(() => {
         display="flex"
         alignItems="center"
         justifyContent="center"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={handleToggleMenu}
         ref={buttonRef}
       >
         <Flex alignItems="center">

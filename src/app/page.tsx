@@ -1,26 +1,13 @@
-'use client';
+import type { Metadata } from 'next';
 
-import HomeContent from '@/components/home/HomeContent';
-import { FullPageLoading } from '@/components/ui/feedback';
-import { useAuth } from '@/contexts/AuthContext';
-import { usePathname, useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { ClientHomePage } from './ClientHomePage';
+
+export const metadata: Metadata = {
+  title: 'Wryterio - A Writing App for Authors',
+  description:
+    'Wryterio is a modern writing app that helps authors organize and write books with multiple chapters.',
+};
 
 export default function Home() {
-  const { user, loading } = useAuth();
-  const router = useRouter();
-  const pathname = usePathname();
-
-  // Redirect only if we're at the root path '/' and user is logged in
-  useEffect(() => {
-    if (!loading && user && pathname === '/') {
-      router.push('/editor');
-    }
-  }, [user, loading, router, pathname]);
-
-  if (loading) {
-    return <FullPageLoading />;
-  }
-
-  return <HomeContent />;
+  return <ClientHomePage />;
 }

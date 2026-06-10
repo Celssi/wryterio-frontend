@@ -5,12 +5,12 @@ import { Tooltip } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useChapterOperationsStore } from '@/stores';
 import { Box, Flex, Text } from '@chakra-ui/react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Check, Loader2, Save, XCircle } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useEffect, useState } from 'react';
 
-const MotionBox = motion.create(Box);
+const MotionBox = m.create(Box);
 
 export const SaveStatusIndicator = observer(() => {
   const { t } = useLocalization();

@@ -4,7 +4,7 @@ import { Input, MarkdownTextarea, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { slideDownTransition, slideDownVariants } from '@/lib/motion';
 import { Box, BoxProps, Field, Flex, VStack } from '@chakra-ui/react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 interface ChapterMetadataProps extends BoxProps {
   title: string;
@@ -28,7 +28,7 @@ export const ChapterMetadata = ({
   const { colors } = useThemeValues();
 
   return (
-    <motion.div
+    <m.div
       style={{ width: '100%' }}
       variants={slideDownVariants}
       initial="initial"
@@ -75,6 +75,6 @@ export const ChapterMetadata = ({
           </Field.Root>
         </VStack>
       </Box>
-    </motion.div>
+    </m.div>
   );
 };

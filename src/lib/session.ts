@@ -1,7 +1,7 @@
 import { getIronSession, SessionOptions } from 'iron-session';
 import { cookies } from 'next/headers';
 
-export interface SessionData {
+interface SessionData {
   isLoggedIn: boolean;
   isPatron: boolean;
   patreonUserId?: string;
@@ -11,7 +11,7 @@ export interface SessionData {
   tokenExpiresAt?: number;
 }
 
-export const sessionOptions: SessionOptions = {
+const sessionOptions: SessionOptions = {
   password: process.env.SESSION_SECRET!,
   cookieName: 'patreon_session',
   cookieOptions: {
@@ -22,7 +22,7 @@ export const sessionOptions: SessionOptions = {
   },
 };
 
-export const defaultSession: SessionData = {
+const defaultSession: SessionData = {
   isLoggedIn: false,
   isPatron: false,
 };

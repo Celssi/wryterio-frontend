@@ -28,8 +28,8 @@ export async function POST(request: NextRequest) {
     });
 
     return NextResponse.json({ id, title });
-  } catch (error: any) {
-    if (error.message === 'Unauthorized') {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error creating book:', error);
@@ -51,17 +51,17 @@ export async function GET(request: NextRequest) {
     const booksRef = adminDb.collection('users').doc(userId).collection('books');
     const snapshot = await booksRef.get();
 
-    const books = snapshot.docs
-      .map(doc => {
-        const data = doc.data();
-        if (!data.id || !data.title || !Array.isArray(data.chapters)) return null;
-        return {
+    const books = snapshot.docs.flatMap(doc => {
+      const data = doc.data();
+      if (!data.id || !data.title || !Array.isArray(data.chapters)) return [];
+      return [
+        {
           id: data.id,
           name: data.title,
           chapterCount: data.chapters?.length ?? 0,
-        };
-      })
-      .filter(Boolean) as { id: string; name: string; chapterCount: number }[];
+        },
+      ];
+    });
 
     let filtered = books;
     if (searchQuery) {
@@ -69,8 +69,8 @@ export async function GET(request: NextRequest) {
     }
 
     return NextResponse.json(filtered);
-  } catch (error: any) {
-    if (error.message === 'Unauthorized') {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error listing books:', error);

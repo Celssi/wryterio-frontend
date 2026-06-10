@@ -1,6 +1,6 @@
 'use client';
 
-import { MarkdownTextarea, useThemeValues } from '@/components/ui';
+import { MarkdownTextarea } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useBookMetadataStore, useBookStateStore } from '@/stores';
 import { Box, Field, VStack } from '@chakra-ui/react';
@@ -8,7 +8,6 @@ import { observer } from 'mobx-react';
 
 export const BookMetadataBookPlanTab = observer(() => {
   const { t } = useLocalization();
-  const { colors } = useThemeValues();
   const { currentBook } = useBookStateStore();
   const { updateBookPlan } = useBookMetadataStore();
 

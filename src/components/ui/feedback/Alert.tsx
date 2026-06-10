@@ -4,17 +4,17 @@ import { useThemeValues } from '@/components';
 import { fadeInUpAlertTransition, fadeInUpAlertVariants } from '@/lib/motion';
 import { AlertContextType, AlertData, AlertType } from '@/models';
 import { Box, CloseButton, Flex, Portal } from '@chakra-ui/react';
-import { motion } from 'framer-motion';
-import { createContext, ReactNode, useContext, useState } from 'react';
+import { m } from 'framer-motion';
+import { createContext, ReactNode, use, useCallback, useMemo, useState } from 'react';
 
 import { AlertIcon, useAlertStyles } from './AlertIcon';
 
-const MotionBox = motion.create(Box);
+const MotionBox = m.create(Box);
 
 const AlertContext = createContext<AlertContextType | undefined>(undefined);
 
 export const useAlert = () => {
-  const context = useContext(AlertContext);
+  const context = use(AlertContext);
   if (!context) {
     throw new Error('useAlert must be used within an AlertProvider');
   }
@@ -80,30 +80,30 @@ const AlertItem = ({ alert, onDismiss }: { alert: AlertData; onDismiss: (id: str
 export const AlertProvider = ({ children }: { children: ReactNode }) => {
   const [alerts, setAlerts] = useState<AlertData[]>([]);
 
-  const showAlert = (
-    message: string,
-    type: AlertType = 'info',
-    title?: string,
-    duration: number = 5000
-  ) => {
-    const id = Math.random().toString(36).substring(2, 9);
-    const newAlert: AlertData = { id, message, type, title, duration };
-
-    setAlerts(prevAlerts => [...prevAlerts, newAlert]);
-
-    if (duration > 0) {
-      setTimeout(() => {
-        dismissAlert(id);
-      }, duration);
-    }
-  };
-
-  const dismissAlert = (id: string) => {
+  const dismissAlert = useCallback((id: string) => {
     setAlerts(prevAlerts => prevAlerts.filter(alert => alert.id !== id));
-  };
+  }, []);
+
+  const showAlert = useCallback(
+    (message: string, type: AlertType = 'info', title?: string, duration: number = 5000) => {
+      const id = Math.random().toString(36).substring(2, 9);
+      const newAlert: AlertData = { id, message, type, title, duration };
+
+      setAlerts(prevAlerts => [...prevAlerts, newAlert]);
+
+      if (duration > 0) {
+        setTimeout(() => {
+          dismissAlert(id);
+        }, duration);
+      }
+    },
+    [dismissAlert]
+  );
+
+  const contextValue = useMemo(() => ({ showAlert }), [showAlert]);
 
   return (
-    <AlertContext.Provider value={{ showAlert }}>
+    <AlertContext.Provider value={contextValue}>
       {children}
 
       <Portal>

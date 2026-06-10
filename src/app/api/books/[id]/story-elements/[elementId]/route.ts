@@ -16,8 +16,7 @@ export async function PUT(
   { params }: { params: Promise<{ id: string; elementId: string }> }
 ) {
   try {
-    const userId = await getApiUserId(request);
-    const { id, elementId } = await params;
+    const [userId, { id, elementId }] = await Promise.all([getApiUserId(request), params]);
 
     const body = await request.json();
     const name = typeof body?.name === 'string' ? body.name.trim() : undefined;
@@ -74,8 +73,8 @@ export async function PUT(
     await bookRef.update({ storyElements });
 
     return NextResponse.json({ ok: true, id: elementId });
-  } catch (error: any) {
-    if (error.message === 'Unauthorized') {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error updating story element:', error);
@@ -93,8 +92,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string; elementId: string }> }
 ) {
   try {
-    const userId = await getApiUserId(request);
-    const { id, elementId } = await params;
+    const [userId, { id, elementId }] = await Promise.all([getApiUserId(request), params]);
 
     const bookRef = adminDb.collection('users').doc(userId).collection('books').doc(id);
     const bookDoc = await bookRef.get();
@@ -115,8 +113,8 @@ export async function DELETE(
     await bookRef.update({ storyElements });
 
     return NextResponse.json({ ok: true, deleted: elementId });
-  } catch (error: any) {
-    if (error.message === 'Unauthorized') {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error deleting story element:', error);

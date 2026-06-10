@@ -10,7 +10,7 @@ import { useBookMetadataStore, useBookStateStore } from '@/stores';
 import { Badge, Box, Field, Flex, IconButton, Text, VStack } from '@chakra-ui/react';
 import { Edit2, Plus, Sparkles, Trash2, X } from 'lucide-react';
 import { observer } from 'mobx-react';
-import { RefObject, useEffect, useRef, useState } from 'react';
+import { RefObject, useRef, useState } from 'react';
 
 const getActLabel = (act: number | string): string => {
   if (typeof act === 'string') return act;
@@ -29,6 +29,8 @@ const getActLabel = (act: number | string): string => {
       return 'Custom';
   }
 };
+
+const PREDEFINED_ACTS = ['1', '2', '3', '4', '0'];
 
 const getActColor = (act: number | string): string => {
   if (typeof act === 'string') return 'gray';
@@ -112,7 +114,6 @@ export const BookMetadataPlotTimelineTab = observer(() => {
   );
 
   // Sort acts: 1, 2, 3, 4 first (Save the Cat), then 0 (Custom), then custom acts alphabetically
-  const PREDEFINED_ACTS = ['1', '2', '3', '4', '0'];
   const sortedActs = Object.keys(pointsByAct).sort((a, b) => {
     const aIdx = PREDEFINED_ACTS.indexOf(a);
     const bIdx = PREDEFINED_ACTS.indexOf(b);
@@ -122,15 +123,13 @@ export const BookMetadataPlotTimelineTab = observer(() => {
     return a.localeCompare(b);
   });
 
-  // Set edit fields when a point is selected
-  useEffect(() => {
-    if (selectedPoint) {
-      setEditName(selectedPoint.name);
-      setEditDescription(selectedPoint.description);
-      setEditNotes(selectedPoint.notes || '');
-      setEditAct(selectedPoint.act);
-    }
-  }, [selectedPoint]);
+  const handleSelectPoint = (point: PlotTimelinePoint) => {
+    setSelectedPoint(point);
+    setEditName(point.name);
+    setEditDescription(point.description);
+    setEditNotes(point.notes || '');
+    setEditAct(point.act);
+  };
 
   const handleUpdatePoint = () => {
     if (selectedPoint) {
@@ -604,7 +603,7 @@ export const BookMetadataPlotTimelineTab = observer(() => {
                             _hover={{ bg: colors.dialogPrimaryHoverBg }}
                             _active={{ bg: colors.dialogPrimaryActiveBg }}
                             boxShadow={colors.dialogPrimaryBoxShadow}
-                            onClick={() => setSelectedPoint(point)}
+                            onClick={() => handleSelectPoint(point)}
                             p={2}
                             minW="32px"
                             h="32px"

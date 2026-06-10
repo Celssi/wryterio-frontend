@@ -93,7 +93,7 @@ export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => 
     if (currentChapter) {
       chapterOperationsStore.resetSaveStatus();
     }
-  }, [currentChapter?.id]);
+  }, [currentChapter, chapterOperationsStore]);
 
   const handleChapterContentUpdate = (content: string) => {
     if (!currentChapter) return;

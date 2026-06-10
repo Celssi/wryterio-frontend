@@ -8,6 +8,10 @@ import { BookMarked, ChevronRight, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 import { ReactNode, useState } from 'react';
 
+function calculateBookItemWordTotal(items: { content?: string }[] = []) {
+  return items.reduce((sum, item) => sum + countWords(item.content || ''), 0);
+}
+
 export interface BookItemProps {
   id: string;
   title: string;
@@ -17,7 +21,7 @@ export interface BookItemProps {
   onToggleExpand: (id: string) => void;
   onDelete?: (id: string) => void;
   children?: ReactNode;
-  chapters?: any[];
+  chapters?: { content?: string }[];
   targetWordCount?: string | number;
   coverImageUrl?: string;
 }
@@ -39,11 +43,8 @@ export const BookItem = observer(
     const { colors } = useThemeValues();
     const [isSelecting, setIsSelecting] = useState(false);
 
-    const calculateTotalWords = (items: any[] = []) =>
-      items.reduce((sum, item) => sum + countWords(item.content || ''), 0);
-
     const getIconColor = () => {
-      const wordCount = calculateTotalWords(chapters);
+      const wordCount = calculateBookItemWordTotal(chapters);
       const hasContent = wordCount > 0;
 
       return getStatusHexColor(

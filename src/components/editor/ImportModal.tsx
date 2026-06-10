@@ -3,7 +3,7 @@
 import { DialogActionButton, DialogHeader, DialogWrapper, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useToast } from '@/hooks/useToast';
-import { importService } from '@/services';
+import { importFromMarkdown, readFileAsText } from '@/services/importService';
 import { useBookOperationsStore } from '@/stores';
 import { Box, Dialog, Flex, Input, Text } from '@chakra-ui/react';
 import { FileUp, Upload } from 'lucide-react';
@@ -49,8 +49,8 @@ export const ImportModal = observer(({ isOpen, onClose }: ImportModalProps) => {
 
     setIsImporting(true);
     try {
-      const fileContent = await importService.readFileAsText(selectedFile);
-      const book = await importService.importFromMarkdown(fileContent, selectedFile.name);
+      const fileContent = await readFileAsText(selectedFile);
+      const book = await importFromMarkdown(fileContent, selectedFile.name);
       await bookOperationsStore.importBook(book);
 
       toast.success(

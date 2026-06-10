@@ -14,8 +14,7 @@ const MAX_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
  */
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const userId = await getApiUserId(request);
-    const { id: bookId } = await params;
+    const [userId, { id: bookId }] = await Promise.all([getApiUserId(request), params]);
 
     const bookRef = adminDb.collection('users').doc(userId).collection('books').doc(bookId);
     const bookDoc = await bookRef.get();
@@ -55,9 +54,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     // Delete existing cover files before uploading new one
     const coverPrefix = `users/${userId}/books/${bookId}/cover`;
     const [existingFiles] = await bucket.getFiles({ prefix: coverPrefix });
-    for (const f of existingFiles) {
-      await f.delete();
-    }
+    await Promise.all(existingFiles.map(f => f.delete()));
 
     const fileRef = bucket.file(storagePath);
     await fileRef.save(buffer, {
@@ -72,8 +69,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     await bookRef.update({ coverImageUrl });
 
     return NextResponse.json({ ok: true, coverImageUrl });
-  } catch (error: any) {
-    if (error.message === 'Unauthorized') {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error uploading cover:', error);
@@ -91,11 +88,16 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const userId = await getApiUserId(request);
-    const { id: bookId } = await params;
+    const [userId, { id: bookId }] = await Promise.all([getApiUserId(request), params]);
 
     const bookRef = adminDb.collection('users').doc(userId).collection('books').doc(bookId);
-    const bookDoc = await bookRef.get();
+    const bucket = getStorage().bucket(process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET);
+    const storagePath = `users/${userId}/books/${bookId}/cover`;
+
+    const [bookDoc, [files]] = await Promise.all([
+      bookRef.get(),
+      bucket.getFiles({ prefix: storagePath }),
+    ]);
 
     if (!bookDoc.exists) {
       return NextResponse.json({ error: 'Book not found' }, { status: 404 });
@@ -107,19 +109,13 @@ export async function DELETE(
     if (!coverImageUrl) {
       return NextResponse.json({ error: 'No cover to remove' }, { status: 400 });
     }
-
-    const bucket = getStorage().bucket(process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET);
-    const storagePath = `users/${userId}/books/${bookId}/cover`;
-    const [files] = await bucket.getFiles({ prefix: storagePath });
-    for (const file of files) {
-      await file.delete();
-    }
+    await Promise.all(files.map(file => file.delete()));
 
     await bookRef.update({ coverImageUrl: null });
 
     return NextResponse.json({ ok: true });
-  } catch (error: any) {
-    if (error.message === 'Unauthorized') {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error deleting cover:', error);

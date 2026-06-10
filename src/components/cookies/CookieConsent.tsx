@@ -9,27 +9,53 @@ import {
   openCookieSettings,
   setCookieConsentStatus,
 } from '@/utils/cookieUtils';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+
+function onPolicyLinkClick() {
+  if (getCookieConsentStatus() === 'pending') {
+    markConsentShown();
+  }
+}
 
 interface CookieConsentProps {
   onAccept: () => void;
   onReject: () => void;
 }
 
-export default function CookieConsent({ onAccept, onReject }: CookieConsentProps) {
-  const [visible, setVisible] = useState(false);
+function getInitialVisible(): boolean {
+  if (typeof window === 'undefined') return false;
+  const reopened = localStorage.getItem('cookie-consent-reopened') === 'true';
+  if (reopened) {
+    localStorage.removeItem('cookie-consent-reopened');
+    return true;
+  }
+  return getCookieConsentStatus() === 'pending';
+}
 
-  const handleOpenSettings = useCallback(() => {
+export default function CookieConsent({ onAccept, onReject }: CookieConsentProps) {
+  const [visible, setVisible] = useState(getInitialVisible);
+  const onAcceptRef = useRef(onAccept);
+  const onRejectRef = useRef(onReject);
+
+  onAcceptRef.current = onAccept;
+  onRejectRef.current = onReject;
+
+  const openSettingsRef = useRef(() => {
     openCookieSettings();
     setVisible(true);
-  }, []);
+  });
+
+  openSettingsRef.current = () => {
+    openCookieSettings();
+    setVisible(true);
+  };
 
   useEffect(() => {
+    const handleOpenSettings = () => openSettingsRef.current();
     window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, handleOpenSettings);
     return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, handleOpenSettings);
-  }, [handleOpenSettings]);
+  }, []);
 
-  // Handle back/forward browser navigation
   useEffect(() => {
     const handlePopState = () => {
       const status = getCookieConsentStatus();
@@ -48,28 +74,14 @@ export default function CookieConsent({ onAccept, onReject }: CookieConsentProps
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Initialize consent dialog based on stored preferences
   useEffect(() => {
-    // Check if consent already given
     const status = getCookieConsentStatus();
-    const reopened = localStorage.getItem('cookie-consent-reopened') === 'true';
-
-    // If the settings were manually reopened, show the dialog
-    if (reopened) {
-      setVisible(true);
-      localStorage.removeItem('cookie-consent-reopened');
-      return;
-    }
-
-    if (status === 'pending') {
-      // Show the consent dialog if needed
-      setVisible(true);
-    } else if (status === 'accepted') {
-      onAccept();
+    if (status === 'accepted') {
+      onAcceptRef.current();
     } else if (status === 'rejected') {
-      onReject();
+      onRejectRef.current();
     }
-  }, [onAccept, onReject]);
+  }, []);
 
   const handleAccept = () => {
     setCookieConsentStatus('accepted');
@@ -85,19 +97,13 @@ export default function CookieConsent({ onAccept, onReject }: CookieConsentProps
     setVisible(false);
   };
 
-  const handlePolicyLinkClick = () => {
-    if (getCookieConsentStatus() === 'pending') {
-      markConsentShown();
-    }
-  };
-
   if (!visible) return null;
 
   return (
     <ConsentBanner
       onAcceptAction={handleAccept}
       onRejectAction={handleReject}
-      onPolicyLinkClickAction={handlePolicyLinkClick}
+      onPolicyLinkClickAction={onPolicyLinkClick}
     />
   );
 }

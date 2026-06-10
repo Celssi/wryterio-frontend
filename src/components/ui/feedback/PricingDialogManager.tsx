@@ -13,6 +13,10 @@ export interface PricingDialogData {
   source?: 'profile' | 'limit';
 }
 
+function closePricingDialog() {
+  dialogService.closeDialog('pricing');
+}
+
 /**
  * Component to manage the pricing dialog state
  * This connects the dialog service with the actual dialog component
@@ -26,15 +30,10 @@ export const PricingDialogManager = observer(() => {
     source: 'limit',
   };
 
-  // Handle closing the dialog
-  const handleClose = () => {
-    dialogService.closeDialog('pricing');
-  };
-
   return (
     <PricingDialog
       isOpen={isOpen}
-      onCloseAction={handleClose}
+      onCloseAction={closePricingDialog}
       cancelRef={cancelButtonRef}
       limitType={dialogData?.limitType}
       source={dialogData?.source}

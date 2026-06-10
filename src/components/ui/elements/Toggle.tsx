@@ -24,6 +24,9 @@ const Toggle: FC<ToggleProps> = ({
   textColor,
 }) => {
   const { colors } = useThemeValues();
+  const trackBackground = checked
+    ? activeColor || colors.accentColor
+    : inactiveColor || colors.borderColor;
 
   return (
     <Flex justify="space-between" align="center">
@@ -48,38 +51,28 @@ const Toggle: FC<ToggleProps> = ({
           id={id}
           checked={checked}
           onChange={onChange}
-          style={{ display: 'none' }}
+          aria-label={label || description || id}
         />
-        <label
-          htmlFor={id}
-          style={{
-            display: 'inline-block',
-            width: '36px',
-            height: '20px',
-            position: 'relative',
-            borderRadius: '20px',
-            background: checked
-              ? activeColor || colors.accentColor
-              : inactiveColor || colors.borderColor,
-            cursor: 'pointer',
-            transition: 'background-color 0.3s',
-            marginLeft: '8px',
-            flexShrink: 0,
+        <span
+          className={`toggle-switch__track${checked ? ' toggle-switch__track--checked' : ''}`}
+          style={{ background: trackBackground }}
+          onClick={() => {
+            onChange({
+              target: { checked: !checked },
+            } as ChangeEvent<HTMLInputElement>);
           }}
+          onKeyDown={event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              onChange({
+                target: { checked: !checked },
+              } as ChangeEvent<HTMLInputElement>);
+            }
+          }}
+          role="presentation"
         >
-          <span
-            style={{
-              position: 'absolute',
-              top: '2px',
-              left: checked ? '18px' : '2px',
-              width: '16px',
-              height: '16px',
-              borderRadius: '50%',
-              transition: 'left 0.3s',
-              background: 'white',
-            }}
-          />
-        </label>
+          <span className="toggle-switch__thumb" />
+        </span>
       </div>
     </Flex>
   );

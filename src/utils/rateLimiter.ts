@@ -69,13 +69,13 @@ class RateLimiter {
 
 // Create rate limiters for different endpoints
 export const apiRateLimiter = new RateLimiter(20, 60000); // 20 requests per minute
-export const authRateLimiter = new RateLimiter(5, 60000); // 5 requests per minute for auth endpoints
+const _authRateLimiter = new RateLimiter(5, 60000); // reserved for auth endpoints
 export const exportRateLimiter = new RateLimiter(10, 60000); // 10 requests per minute for exports
 
 /**
  * Get client identifier from request (IP address or user ID)
  */
-export function getClientIdentifier(request: NextRequest, userId?: string): string {
+function getClientIdentifier(request: NextRequest, userId?: string): string {
   // Prefer user ID if available (more accurate for authenticated users)
   if (userId) {
     return `user:${userId}`;

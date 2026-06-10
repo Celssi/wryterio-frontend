@@ -11,7 +11,7 @@ import { Box, Field, Flex, IconButton, Text, VStack } from '@chakra-ui/react';
 import { Timestamp } from 'firebase-admin/firestore';
 import { Edit2, Plus, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react';
-import { RefObject, useEffect, useRef, useState } from 'react';
+import { RefObject, useRef, useState } from 'react';
 
 const getDateString = (date: Timestamp) => {
   const fireBaseTime = new Date(date.seconds * 1000 + date.nanoseconds / 1000000);
@@ -42,12 +42,10 @@ export const BookMetadataNotesTab = observer(() => {
     }
   };
 
-  // Set edit content when a note is selected
-  useEffect(() => {
-    if (selectedNote) {
-      setEditNoteContent(selectedNote.content);
-    }
-  }, [selectedNote]);
+  const handleSelectNote = (note: Note) => {
+    setSelectedNote(note);
+    setEditNoteContent(note.content);
+  };
 
   const handleUpdateNote = () => {
     if (selectedNote && editNoteContent.trim()) {
@@ -127,7 +125,7 @@ export const BookMetadataNotesTab = observer(() => {
                     _hover={{ bg: colors.dialogPrimaryHoverBg }}
                     _active={{ bg: colors.dialogPrimaryActiveBg }}
                     boxShadow={colors.dialogPrimaryBoxShadow}
-                    onClick={() => setSelectedNote(note)}
+                    onClick={() => handleSelectNote(note)}
                     p={2}
                     minW="32px"
                     h="32px"

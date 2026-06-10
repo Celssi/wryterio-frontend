@@ -80,6 +80,133 @@ a {
   color: var(--foreground);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Toggle switch */
+.toggle-switch input {
+  display: none;
+}
+
+.toggle-switch__track {
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  position: relative;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.toggle-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  transition: left 0.3s;
+  background: white;
+}
+
+.toggle-switch__track--checked .toggle-switch__thumb {
+  left: 18px;
+}
+
+.tiptap-editor-surface {
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  padding: 1rem;
+  font-family: Georgia, serif;
+  line-height: 1.6rem;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  box-sizing: border-box;
+}
+
+/* Tiptap editor (theme via CSS variables set on wrapper) */
+.tiptap-editor-content {
+  min-height: 100%;
+  outline: none;
+  max-width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  padding-bottom: 1rem !important;
+}
+
+.tiptap-editor-content p {
+  margin-bottom: 1rem;
+}
+
+.tiptap-editor-content p:last-child {
+  margin-bottom: 0.5rem;
+}
+
+.tiptap-editor-content em {
+  font-style: italic;
+}
+
+.tiptap-editor-content blockquote {
+  border-left: 3px solid var(--tiptap-blockquote-border);
+  padding-left: 1rem;
+  font-style: italic;
+  color: var(--tiptap-blockquote-text);
+  margin: 1rem 0;
+}
+
+.tiptap-editor-content pre {
+  background: var(--tiptap-code-block-bg);
+  color: var(--tiptap-code-block-color);
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
+  padding: 0.75rem 1rem;
+  border-radius: 5px;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.tiptap-editor-content code {
+  background: var(--tiptap-code-inline-bg);
+  border-radius: 3px;
+  padding: 0.2rem 0.4rem;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', 'Consolas', 'source-code-pro', monospace;
+  font-size: 0.9em;
+}
+
+.tiptap-editor-content ul,
+.tiptap-editor-content ol {
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.tiptap-editor-content ul li,
+.tiptap-editor-content ol li {
+  margin-bottom: 0.5rem;
+}
+
+.tiptap-editor-content.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--tiptap-placeholder-color);
+  pointer-events: none;
+  height: 0;
+}
+
+.tiptap-editor-content hr {
+  height: 1px;
+  border: none;
+  background-color: var(--tiptap-hr-color);
+  margin: 1.5rem 0;
+}
+
 /* Global focus-visible ring for accessibility */
 button:focus-visible,
 input:focus-visible,

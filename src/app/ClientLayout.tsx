@@ -4,10 +4,26 @@ import { Footer } from '@/components/layout';
 import { Navbar } from '@/components/ui';
 import { pageEnterTransition } from '@/lib/motion';
 import { WithChildren } from '@/models';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
 import { type CSSProperties, useCallback } from 'react';
+
+const EDITOR_SHELL_STYLE: CSSProperties = {
+  display: 'flex',
+  flexDirection: 'column',
+  height: '100dvh',
+  maxHeight: '100dvh',
+  overflow: 'hidden',
+};
+
+const EDITOR_MAIN_STYLE: CSSProperties = {
+  flex: 1,
+  minHeight: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  overflow: 'hidden',
+};
 
 // Dynamically import CookieConsent to avoid SSR issues with localStorage
 const CookieConsent = dynamic(() => import('@/components/cookies/CookieConsent'), { ssr: false });
@@ -49,38 +65,22 @@ export default function ClientLayout({ children }: WithChildren) {
 
   const isEditorRoute = pathname?.startsWith('/editor') ?? false;
 
-  const editorShellStyle: CSSProperties = {
-    display: 'flex',
-    flexDirection: 'column',
-    height: '100dvh',
-    maxHeight: '100dvh',
-    overflow: 'hidden',
-  };
-
-  const editorMainStyle: CSSProperties = {
-    flex: 1,
-    minHeight: 0,
-    display: 'flex',
-    flexDirection: 'column',
-    overflow: 'hidden',
-  };
-
   return (
     <div
       className={isEditorRoute ? undefined : 'flex min-h-screen flex-col'}
-      style={isEditorRoute ? editorShellStyle : undefined}
+      style={isEditorRoute ? EDITOR_SHELL_STYLE : undefined}
     >
       <Navbar />
-      <motion.main
+      <m.main
         key={pathname}
         className={isEditorRoute ? undefined : 'mt-16 flex flex-grow flex-col'}
-        style={isEditorRoute ? editorMainStyle : undefined}
+        style={isEditorRoute ? EDITOR_MAIN_STYLE : undefined}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={pageEnterTransition}
       >
         {children}
-      </motion.main>
+      </m.main>
       <Footer />
       <CookieConsent onAccept={handleAcceptCookies} onReject={handleRejectCookies} />
       <PricingDialogManager />

@@ -15,10 +15,10 @@ import {
 } from '@/lib/motion';
 import { countWords } from '@/utils/wordCountUtils';
 import { Box, BoxProps, Flex } from '@chakra-ui/react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { observer } from 'mobx-react';
 
-const MotionBox = motion.create(Box);
+const MotionBox = m.create(Box);
 
 interface ChapterEditorProps extends BoxProps {
   chapterId: string;
@@ -132,6 +132,7 @@ export const ChapterEditor = observer(
             }
           >
             <TiptapEditor
+              key={chapterId}
               content={content}
               onChangeAction={handleEditorChangeWithDangerMode}
               placeholder={t('editor.placeholders.chapterContent')}

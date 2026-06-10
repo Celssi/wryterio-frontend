@@ -16,8 +16,7 @@ export const maxDuration = 60;
  */
 export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const userId = await getApiUserId(request);
-    const { id } = await params;
+    const [userId, { id }] = await Promise.all([getApiUserId(request), params]);
 
     const body = await request.json();
     const title = typeof body?.title === 'string' ? body.title.trim() : '';
@@ -66,8 +65,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       id: newChapter.id,
       title: newChapter.title,
     });
-  } catch (error: any) {
-    if (error.message === 'Unauthorized') {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error adding chapter:', error);
@@ -82,8 +81,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
  */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const userId = await getApiUserId(request);
-    const { id } = await params;
+    const [userId, { id }] = await Promise.all([getApiUserId(request), params]);
 
     const bookRef = adminDb.collection('users').doc(userId).collection('books').doc(id);
     const bookDoc = await bookRef.get();
@@ -108,8 +106,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     }));
 
     return NextResponse.json(list);
-  } catch (error: any) {
-    if (error.message === 'Unauthorized') {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error listing chapters:', error);

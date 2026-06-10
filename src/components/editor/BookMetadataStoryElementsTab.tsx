@@ -20,7 +20,7 @@ import {
 } from '@chakra-ui/react';
 import { Edit2, Plus, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react';
-import { RefObject, useEffect, useRef, useState } from 'react';
+import { RefObject, useRef, useState } from 'react';
 
 interface StoryElement {
   id: string;
@@ -80,16 +80,14 @@ export const BookMetadataStoryElementsTab = observer(() => {
     }
   };
 
-  // Set edit element content when an element is selected
-  useEffect(() => {
-    if (selectedElement) {
-      setEditElement({
-        name: selectedElement.name,
-        description: selectedElement.description,
-        type: selectedElement.type,
-      });
-    }
-  }, [selectedElement]);
+  const handleSelectElement = (element: StoryElement) => {
+    setSelectedElement(element);
+    setEditElement({
+      name: element.name,
+      description: element.description,
+      type: element.type,
+    });
+  };
 
   const handleUpdateElement = () => {
     if (editElement.name.trim() && selectedElement) {
@@ -368,7 +366,7 @@ export const BookMetadataStoryElementsTab = observer(() => {
                     _hover={{ bg: colors.dialogPrimaryHoverBg }}
                     _active={{ bg: colors.dialogPrimaryActiveBg }}
                     boxShadow={colors.dialogPrimaryBoxShadow}
-                    onClick={() => setSelectedElement(element)}
+                    onClick={() => handleSelectElement(element)}
                     p={2}
                     minW="32px"
                     h="32px"

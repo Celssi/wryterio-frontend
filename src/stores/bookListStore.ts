@@ -1,9 +1,10 @@
 import { bookOperationsService } from '@/services';
 import { TranslationFunction } from '@/services/toastService';
 
-import { bookStateStore, rootStore } from './index';
+import { bookStateStore } from './bookStateStore';
+import { rootStore } from './rootStore';
 
-export class BookListStore {
+class BookListStore {
   toggleBookExpand = (bookId: string) => {
     if (!rootStore.uiStateStore.isBookExpanded(bookId)) {
       const updatedExpandedState: Record<string, boolean> = {};

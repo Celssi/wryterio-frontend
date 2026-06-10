@@ -4,70 +4,6 @@ import { saveAs } from 'file-saver';
 import { auth } from './firebase';
 
 /**
- * Formats content to ensure proper HTML structure
- *
- * @param content The raw content
- * @returns Formatted HTML content
- */
-const formatContent = (content: string): string => {
-  if (!content) return '';
-
-  // Ensure paragraph tags exist
-  let formatted = content;
-  if (!formatted.includes('<p>')) {
-    formatted = '<p>' + formatted.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>') + '</p>';
-  }
-
-  return formatted;
-};
-
-/**
- * Converts book content to HTML format
- *
- * @param book The book to convert to HTML
- * @returns HTML string representation of the book
- */
-const bookToHtml = (book: Book): string => {
-  let html = `
-    <html>
-    <head>
-      <style>
-        body { font-family: 'Times New Roman', serif; }
-        h1, h2, h3, h4, h5, h6 { font-family: Arial, sans-serif; }
-        p { margin-bottom: 10px; }
-      </style>
-    </head>
-    <body>
-      <h1 style="text-align: center; margin-top: 100px;">${book.title}</h1>
-  `;
-
-  // Add author if available
-  if (book.author) {
-    html += `<p style="text-align: center; font-style: italic;">By ${book.author}</p>`;
-  }
-
-  // Add chapters
-  book.chapters.forEach(chapter => {
-    html += chapterToHtml(chapter);
-  });
-
-  html += `
-    </body>
-    </html>
-  `;
-
-  return html;
-};
-
-const chapterToHtml = (chapter: Chapter, level: number = 2): string => {
-  let html = `<h${level} style="margin-top: 20px;">${chapter.title}</h${level}>`;
-
-  html += `<div>${formatContent(chapter.content)}</div>`;
-
-  return html;
-};
-
-/**
  * Export book to DOCX format
  *
  * @param book The book to export
@@ -216,11 +152,3 @@ export const exportToMarkdown = async (book: Book): Promise<void> => {
     throw error;
   }
 };
-
-// Create a named constant for the export object
-const exportServiceObject = {
-  exportToDocx,
-  exportToMarkdown,
-};
-
-export default exportServiceObject;

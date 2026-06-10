@@ -15,7 +15,7 @@ interface LegacyChapter {
  * Flatten nested chapters (parent then children, depth-first) into a single list
  * without subchapters or parentId.
  */
-export function flattenChaptersTree(chapters: LegacyChapter[]): Chapter[] {
+function flattenChaptersTree(chapters: LegacyChapter[]): Chapter[] {
   const out: Chapter[] = [];
   for (const c of chapters) {
     const { subchapters, parentId: _p, ...rest } = c;
@@ -74,5 +74,8 @@ export function reorderChaptersById(chapters: Chapter[], orderedIds: string[]): 
     return map;
   }, {});
 
-  return orderedIds.map(id => chaptersMap[id]).filter(Boolean);
+  return orderedIds.flatMap(id => {
+    const chapter = chaptersMap[id];
+    return chapter ? [chapter] : [];
+  });
 }

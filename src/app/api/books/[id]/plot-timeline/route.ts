@@ -59,8 +59,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     const plotTimeline: PlotTimelinePoint[] = data?.plotTimeline ?? [];
 
     return NextResponse.json(plotTimeline);
-  } catch (error: any) {
-    if (error.message === 'Unauthorized') {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error fetching plot timeline:', error);
@@ -96,11 +96,9 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
           );
         }
       }
-    } catch (parseError: any) {
-      return NextResponse.json(
-        { error: 'Invalid JSON body', detail: parseError?.message },
-        { status: 400 }
-      );
+    } catch (parseError: unknown) {
+      const detail = parseError instanceof Error ? parseError.message : undefined;
+      return NextResponse.json({ error: 'Invalid JSON body', detail }, { status: 400 });
     }
 
     const plotTimeline: PlotTimelinePoint[] = [];
@@ -119,8 +117,8 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     await bookRef.update({ plotTimeline });
 
     return NextResponse.json({ ok: true, count: plotTimeline.length });
-  } catch (error: any) {
-    if (error.message === 'Unauthorized') {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error updating plot timeline:', error);

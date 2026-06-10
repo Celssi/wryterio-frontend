@@ -23,11 +23,11 @@ export async function GET() {
         await session.save();
       }
     } catch {
-      // Token refresh failed, user needs to re-authenticate
-      session.destroy();
+      // Token refresh failed — return logged out without mutating session in GET
       return NextResponse.json({
         isLoggedIn: false,
         isPatron: false,
+        sessionInvalid: true,
       });
     }
   }
@@ -50,4 +50,11 @@ export async function GET() {
     isPatron: session.isPatron,
     userName: session.patreonUserName,
   });
+}
+
+export async function POST() {
+  const session = await getSession();
+  session.destroy();
+
+  return NextResponse.json({ success: true });
 }

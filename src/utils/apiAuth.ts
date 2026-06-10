@@ -69,19 +69,3 @@ export async function verifyUserAccess(
 
   return null;
 }
-
-/**
- * Gets the authenticated user ID from the request
- * @param request - Next.js request object
- * @returns The authenticated user ID
- * @throws Error if user is not authenticated
- */
-export async function getAuthenticatedUserId(request: NextRequest): Promise<string> {
-  const userId = await verifyAuth(request);
-
-  if (!userId) {
-    throw new Error('User not authenticated');
-  }
-
-  return userId;
-}

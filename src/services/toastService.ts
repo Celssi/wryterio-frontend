@@ -1,7 +1,7 @@
 /**
  * Service for managing toast notifications throughout the application
  */
-export class ToastService {
+class ToastService {
   private showToastFn: ((title: string, message: string, type: ToastType) => void) | null = null;
 
   /**

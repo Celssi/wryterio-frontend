@@ -2,13 +2,13 @@
  * Creates a debounced function that delays invoking func until after wait milliseconds
  * have elapsed since the last time the debounced function was invoked.
  */
-export function debounce<T extends (...args: any[]) => any>(
-  func: T,
+function _debounce<Args extends unknown[], R>(
+  func: (...args: Args) => R,
   wait: number
-): (...args: Parameters<T>) => void {
+): (...args: Args) => void {
   let timeout: NodeJS.Timeout | null = null;
 
-  return function executedFunction(...args: Parameters<T>) {
+  return function executedFunction(...args: Args) {
     const later = () => {
       timeout = null;
       func(...args);
@@ -26,16 +26,16 @@ export function debounce<T extends (...args: any[]) => any>(
  * The promise resolves after the debounce delay.
  * If called again before the delay expires, the previous promise is rejected with a cancellation error.
  */
-export function debounceAsync<T extends (...args: any[]) => Promise<any>>(
-  func: T,
+export function debounceAsync<Args extends unknown[], R>(
+  func: (...args: Args) => Promise<R>,
   wait: number
-): (...args: Parameters<T>) => Promise<Awaited<ReturnType<T>>> {
+): (...args: Args) => Promise<R> {
   let timeout: NodeJS.Timeout | null = null;
-  let pendingResolve: ((value: Awaited<ReturnType<T>>) => void) | null = null;
-  let pendingReject: ((error: any) => void) | null = null;
-  let currentArgs: Parameters<T> | null = null;
+  let pendingResolve: ((value: R) => void) | null = null;
+  let pendingReject: ((error: unknown) => void) | null = null;
+  let currentArgs: Args | null = null;
 
-  return function executedFunction(...args: Parameters<T>): Promise<Awaited<ReturnType<T>>> {
+  return function executedFunction(...args: Args): Promise<R> {
     return new Promise((resolve, reject) => {
       // Cancel previous pending promise
       if (pendingReject) {

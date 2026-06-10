@@ -54,7 +54,7 @@ export function getWordCountStatusColor(
  * @param hasContent Whether the item has content
  * @returns The appropriate color for the current state
  */
-export function getStatusColor(
+function getStatusColor(
   currentWordCount: number,
   targetWordCount: number | string | undefined | null,
   isActive: boolean,

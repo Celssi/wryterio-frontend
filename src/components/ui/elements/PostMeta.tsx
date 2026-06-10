@@ -10,6 +10,21 @@ interface PostMetaProps extends Omit<FlexProps, 'children'> {
   readingTime?: string;
 }
 
+const POST_META_SIZE_CONFIG = {
+  sm: {
+    fontSize: 'sm',
+    fontWeight: 'normal',
+  },
+  md: {
+    fontSize: 'md',
+    fontWeight: 'normal',
+  },
+  lg: {
+    fontSize: 'lg',
+    fontWeight: 'medium',
+  },
+} as const;
+
 export const PostMeta: React.FC<PostMetaProps> = ({
   author,
   date,
@@ -19,22 +34,6 @@ export const PostMeta: React.FC<PostMetaProps> = ({
   ...flexProps
 }) => {
   const { colors } = useThemeValues();
-
-  // Size configurations
-  const sizeConfig = {
-    sm: {
-      fontSize: 'sm',
-      fontWeight: 'normal',
-    },
-    md: {
-      fontSize: 'md',
-      fontWeight: 'normal',
-    },
-    lg: {
-      fontSize: 'lg',
-      fontWeight: 'medium',
-    },
-  };
 
   let formattedDate = 'Invalid Date';
 
@@ -53,16 +52,16 @@ export const PostMeta: React.FC<PostMetaProps> = ({
 
   return (
     <Flex gap={4} color={colors.textColor} alignItems="center" {...flexProps} flexWrap="wrap">
-      <Text {...sizeConfig[size]}>{formattedDate}</Text>
-      <Text fontSize={sizeConfig[size].fontSize}>•</Text>
-      <Text {...sizeConfig[size]}>{author}</Text>
+      <Text {...POST_META_SIZE_CONFIG[size]}>{formattedDate}</Text>
+      <Text fontSize={POST_META_SIZE_CONFIG[size].fontSize}>•</Text>
+      <Text {...POST_META_SIZE_CONFIG[size]}>{author}</Text>
 
       {wordCount && readingTime && (
         <>
-          <Text fontSize={sizeConfig[size].fontSize}>•</Text>
-          <Text {...sizeConfig[size]}>{wordCount.toLocaleString()} words</Text>
-          <Text fontSize={sizeConfig[size].fontSize}>•</Text>
-          <Text {...sizeConfig[size]}>{readingTime}</Text>
+          <Text fontSize={POST_META_SIZE_CONFIG[size].fontSize}>•</Text>
+          <Text {...POST_META_SIZE_CONFIG[size]}>{wordCount.toLocaleString()} words</Text>
+          <Text fontSize={POST_META_SIZE_CONFIG[size].fontSize}>•</Text>
+          <Text {...POST_META_SIZE_CONFIG[size]}>{readingTime}</Text>
         </>
       )}
     </Flex>

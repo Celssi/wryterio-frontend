@@ -5,7 +5,7 @@ import { v4 as uuidv4 } from 'uuid';
 /**
  * Service for handling book operations
  */
-export class BookService {
+class BookService {
   createBook(title: string): Book {
     return {
       id: uuidv4(),

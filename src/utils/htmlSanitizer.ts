@@ -37,7 +37,7 @@ const ALLOWED_TAGS = [
   'div',
   'span',
 ];
-const ALLOWED_ATTRIBUTES = ['style'];
+const _ALLOWED_ATTRIBUTES = ['style'];
 
 /**
  * Removes all HTML tags except allowed ones

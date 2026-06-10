@@ -1,12 +1,13 @@
 'use client';
 
 import { useLocalization } from '@/hooks';
+import { useMounted } from '@/lib/useMounted';
 import type { ThemeAnimations, ThemeColors, ThemeElementStyles } from '@/models';
 import theme from '@/theme/colors';
 import { Box, Button, ButtonProps, Text } from '@chakra-ui/react';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, use, useCallback, useMemo } from 'react';
 
 export type ColorThemeContextValue = {
   colorMode: string;
@@ -20,14 +21,10 @@ export type ColorThemeContextValue = {
 const ColorThemeContext = createContext<ColorThemeContextValue | null>(null);
 
 export function ColorThemeProvider({ children }: { children: React.ReactNode }) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const { resolvedTheme, theme: nextTheme, setTheme } = useTheme();
 
   const colorMode = mounted ? resolvedTheme || nextTheme || 'light' : 'light';
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const toggleColorMode = useCallback(() => {
     if (!mounted) return;
@@ -50,7 +47,7 @@ export function ColorThemeProvider({ children }: { children: React.ReactNode }) 
 }
 
 function useColorThemeContext(): ColorThemeContextValue {
-  const ctx = useContext(ColorThemeContext);
+  const ctx = use(ColorThemeContext);
   if (!ctx) {
     throw new Error('useColorMode and useThemeValues require ColorThemeProvider');
   }
@@ -72,7 +69,10 @@ export function useThemeValues() {
   return { colors, elementStyles, animations, colorMode, mounted };
 }
 
-export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
+export function ColorModeButton({
+  ref,
+  ...props
+}: ButtonProps & { ref?: React.Ref<HTMLButtonElement> }) {
   const { colorMode, toggleColorMode, mounted, colors } = useColorTheme();
   const isDark = colorMode === 'dark';
   const { t } = useLocalization();
@@ -130,6 +130,4 @@ export const ColorModeButton = React.forwardRef<HTMLButtonElement, ButtonProps>(
       </Text>
     </Button>
   );
-});
-
-ColorModeButton.displayName = 'ColorModeButton';
+}

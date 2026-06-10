@@ -31,11 +31,13 @@ export interface SortableListBaseProps<T extends { id: string }> extends BoxProp
   };
 }
 
+const DEFAULT_LIST_STYLES = {};
+
 export function SortableListBase<T extends { id: string }>({
   items,
   onReorderAction,
   renderItemAction,
-  listStyles = {},
+  listStyles = DEFAULT_LIST_STYLES,
   ...props
 }: SortableListBaseProps<T>) {
   // Configure drag sensors

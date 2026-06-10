@@ -1,41 +1,18 @@
 'use client';
 
-import { createContext, useContext } from 'react';
+import { createContext, use } from 'react';
 
 import { bookListStore } from './bookListStore';
-import { bookMetadataStore, BookMetadataStore } from './bookMetadataStore';
-import { bookOperationsStore, BookOperationsStore } from './bookOperationsStore';
-import { bookStateStore, BookStateStore } from './bookStateStore';
-import { chapterOperationsStore, ChapterOperationsStore } from './chapterOperationsStore';
+import { BookMetadataStore } from './bookMetadataStore';
+import { BookOperationsStore } from './bookOperationsStore';
+import { BookStateStore } from './bookStateStore';
+import { ChapterOperationsStore } from './chapterOperationsStore';
 import { EditorStateStore } from './editorStateStore';
-import { LanguageStore } from './languageStore';
+import { RootStore, rootStore } from './rootStore';
 import { UIStateStore } from './uiStateStore';
 
-/**
- * Root store interface
- */
-export interface RootStore {
-  bookStateStore: BookStateStore;
-  bookOperationsStore: BookOperationsStore;
-  chapterOperationsStore: ChapterOperationsStore;
-  languageStore: LanguageStore;
-  editorStateStore: EditorStateStore;
-  uiStateStore: UIStateStore;
-  bookMetadataStore: BookMetadataStore;
-}
-
-/**
- * Root store containing all application stores
- */
-export const rootStore: RootStore = {
-  bookStateStore,
-  bookOperationsStore,
-  chapterOperationsStore,
-  languageStore: new LanguageStore(),
-  editorStateStore: new EditorStateStore(),
-  uiStateStore: new UIStateStore(),
-  bookMetadataStore,
-};
+export type { RootStore };
+export { rootStore };
 
 /**
  * React context for providing stores
@@ -46,7 +23,7 @@ export const StoreContext = createContext<RootStore | null>(null);
  * Hook to use stores in components
  */
 export function useStores(): RootStore {
-  const context = useContext(StoreContext);
+  const context = use(StoreContext);
   if (context === null) {
     throw new Error('useStores must be used within a StoreProvider');
   }

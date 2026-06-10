@@ -148,8 +148,9 @@ export class BookStateStore implements IBookStateStore {
 
       // Find all last opened chapters that still exist
       if (lastChapterIds.length > 0) {
+        const chapterById = new Map(book.chapters.map(chapter => [chapter.id, chapter]));
         for (const chapterId of lastChapterIds) {
-          const chapter = book.chapters.find(c => c.id === chapterId);
+          const chapter = chapterById.get(chapterId);
           if (chapter) {
             chaptersToOpen.push(chapter);
           }

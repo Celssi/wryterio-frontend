@@ -37,8 +37,8 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       coverImageUrl: data.coverImageUrl ?? null,
       plotTimelineCustomActs: data.plotTimelineCustomActs ?? [],
     });
-  } catch (error: any) {
-    if (error.message === 'Unauthorized') {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error fetching book:', error);
@@ -110,8 +110,8 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     await bookRef.update(updates);
 
     return NextResponse.json({ ok: true, updated: Object.keys(updates) });
-  } catch (error: any) {
-    if (error.message === 'Unauthorized') {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === 'Unauthorized') {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
     console.error('Error updating book:', error);

@@ -140,5 +140,3 @@ export const DangerModeModal = observer(
     );
   }
 );
-
-export default DangerModeModal;

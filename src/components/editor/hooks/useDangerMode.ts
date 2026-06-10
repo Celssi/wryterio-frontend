@@ -42,65 +42,56 @@ export const useDangerMode = (currentChapterId?: string) => {
     }
   };
 
+  const isCountingDown =
+    isDangerMode && dangerExtremeMode && dangerIsIdle && dangerLastTypingTime > 0;
+  const displayExtremeModeTimeRemaining = isCountingDown ? extremeModeTimeRemaining : 10;
+
   // Update countdown timer when in extreme danger mode and idle
   useEffect(() => {
-    if (isDangerMode && dangerExtremeMode && dangerIsIdle && dangerLastTypingTime > 0) {
-      // Create a countdown interval
-      const intervalId = setInterval(async () => {
-        const idleTime = Math.floor((Date.now() - dangerLastTypingTime) / 1000);
-        // Idle time is 10 seconds, after which we start the 10-second countdown to deletion (total 20s)
-        const deletionTimeRemaining = Math.max(0, 10 - (idleTime - 10));
-
-        // Execute deletion when timer reaches zero
-        if (deletionTimeRemaining === 0 && extremeModeTimeRemaining > 0) {
-          // Clear any existing delete timer as we're handling it directly
-          if (deleteTimerRef.current) {
-            clearTimeout(deleteTimerRef.current);
-            deleteTimerRef.current = null;
-          }
-
-          // Stop this interval to prevent multiple deletions
-          clearInterval(intervalId);
-          countdownIntervalRef.current = null;
-
-          if (currentChapterId) {
-            await chapterOperationsStore.deleteChapter(currentChapterId, true);
-
-            // Turn off danger mode
-            editorStateStore.toggleDangerMode();
-
-            // Show notification
-            toast.error(t('editor.dangerMode.deletedTitle'), t('editor.dangerMode.deletedMessage'));
-          }
-        }
-
-        setExtremeModeTimeRemaining(deletionTimeRemaining);
-      }, 100);
-
-      countdownIntervalRef.current = intervalId;
-
-      return () => {
-        clearInterval(intervalId);
-      };
-    } else {
-      // Reset timer when not in danger idle mode
-      setExtremeModeTimeRemaining(10);
-
+    if (!isCountingDown) {
       if (countdownIntervalRef.current) {
         clearInterval(countdownIntervalRef.current);
         countdownIntervalRef.current = null;
       }
+      return;
     }
+
+    const intervalId = setInterval(async () => {
+      const idleTime = Math.floor((Date.now() - dangerLastTypingTime) / 1000);
+      const deletionTimeRemaining = Math.max(0, 10 - (idleTime - 10));
+
+      if (deletionTimeRemaining === 0) {
+        if (deleteTimerRef.current) {
+          clearTimeout(deleteTimerRef.current);
+          deleteTimerRef.current = null;
+        }
+
+        clearInterval(intervalId);
+        countdownIntervalRef.current = null;
+
+        if (currentChapterId) {
+          await chapterOperationsStore.deleteChapter(currentChapterId, true);
+          editorStateStore.toggleDangerMode();
+          toast.error(t('editor.dangerMode.deletedTitle'), t('editor.dangerMode.deletedMessage'));
+        }
+        return;
+      }
+
+      setExtremeModeTimeRemaining(deletionTimeRemaining);
+    }, 100);
+
+    countdownIntervalRef.current = intervalId;
+
+    return () => {
+      clearInterval(intervalId);
+    };
   }, [
-    isDangerMode,
-    dangerExtremeMode,
-    dangerIsIdle,
+    isCountingDown,
     dangerLastTypingTime,
     currentChapterId,
     t,
     chapterOperationsStore,
     editorStateStore,
-    extremeModeTimeRemaining,
     toast,
   ]);
 
@@ -230,11 +221,10 @@ export const useDangerMode = (currentChapterId?: string) => {
     dangerGoalValue,
   ]);
 
-  // Make sure to stop the danger sound and clean up timers when danger mode is turned off
+  // Stop danger sound and clean up timers when danger mode is turned off or on unmount
   useEffect(() => {
     if (!isDangerMode) {
       stopSound('danger');
-      // Clean up all timers when danger mode is turned off
       if (idleTimerRef.current) {
         clearTimeout(idleTimerRef.current);
         idleTimerRef.current = null;
@@ -247,35 +237,27 @@ export const useDangerMode = (currentChapterId?: string) => {
         clearInterval(countdownIntervalRef.current);
         countdownIntervalRef.current = null;
       }
-      // Reset idle state
       editorStateStore.setDangerIdleState(false);
     }
-  }, [isDangerMode, editorStateStore]);
 
-  // Clean up timers and sounds on unmount
-  useEffect(() => {
     return () => {
       stopSound('danger');
-      if (idleTimerRef.current) {
-        clearTimeout(idleTimerRef.current);
-      }
-      if (deleteTimerRef.current) {
-        clearTimeout(deleteTimerRef.current);
-      }
-      if (goalCheckerRef.current) {
-        clearInterval(goalCheckerRef.current);
-      }
-      if (countdownIntervalRef.current) {
-        clearInterval(countdownIntervalRef.current);
-      }
+      const idleTimer = idleTimerRef.current;
+      const deleteTimer = deleteTimerRef.current;
+      const goalChecker = goalCheckerRef.current;
+      const countdownInterval = countdownIntervalRef.current;
+      if (idleTimer) clearTimeout(idleTimer);
+      if (deleteTimer) clearTimeout(deleteTimer);
+      if (goalChecker) clearInterval(goalChecker);
+      if (countdownInterval) clearInterval(countdownInterval);
     };
-  }, []);
+  }, [isDangerMode, editorStateStore]);
 
   return {
     isDangerMode,
     dangerIsIdle,
     dangerExtremeMode,
-    extremeModeTimeRemaining,
+    extremeModeTimeRemaining: displayExtremeModeTimeRemaining,
     handleDangerModeTyping,
   };
 };

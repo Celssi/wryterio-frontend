@@ -5,6 +5,7 @@ import Script from 'next/script';
 import ClientLayout from './ClientLayout';
 import './globals.css';
 import { metadata } from './metadata';
+import { viewport } from './viewport';
 
 // Script for early theme detection to prevent flickering
 const themeDetectionScript = `
@@ -49,7 +50,7 @@ const languageAttributeScript = `
 `;
 
 // Export the metadata to be used by Next.js
-export { metadata };
+export { metadata, viewport };
 
 export default function RootLayout({ children }: WithChildren) {
   return (

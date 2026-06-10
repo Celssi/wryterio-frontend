@@ -1,5 +1,6 @@
 'use client';
 
+import { clearSessionCookie, syncSessionCookie } from '@/lib/sessionCookie';
 import { loggingService } from '@/services';
 import {
   auth,
@@ -22,9 +23,10 @@ import { useRouter } from 'next/navigation';
 import {
   createContext,
   ReactNode,
+  use,
   useCallback,
-  useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react';
@@ -46,7 +48,7 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export const useAuth = () => {
-  const context = useContext(AuthContext);
+  const context = use(AuthContext);
   if (!context) {
     throw new Error('useAuth must be used within an AuthProvider');
   }
@@ -62,13 +64,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const loginAttemptsRef = useRef<number>(0);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, user => {
-      setUser(user);
+    const unsubscribe = onAuthStateChanged(auth, async nextUser => {
+      setUser(nextUser);
       setLoading(false);
 
-      if (user) {
+      if (nextUser) {
         loginAttemptsRef.current = 0;
-        loggingService.setUserId(user.uid);
+        loggingService.setUserId(nextUser.uid);
+        await syncSessionCookie(nextUser);
       } else {
         loggingService.setUserId(null);
       }
@@ -77,60 +80,63 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return () => unsubscribe();
   }, []);
 
-  const login = async (email: string, password: string) => {
-    try {
-      loginAttemptsRef.current += 1;
+  const login = useCallback(
+    async (email: string, password: string) => {
+      try {
+        loginAttemptsRef.current += 1;
 
-      setError(null);
-      setLoading(true);
+        setError(null);
+        setLoading(true);
 
-      await signIn(email, password);
+        await signIn(email, password);
+        router.push('/editor');
+      } catch (err: Error | unknown) {
+        const errorMessage = err instanceof Error ? err.message : 'Failed to login';
+        setError(errorMessage);
 
-      router.push('/editor');
-    } catch (err: Error | unknown) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to login';
-      setError(errorMessage);
+        const errorCode = (err as { code?: string })?.code || 'unknown_error';
 
-      const errorCode = (err as { code?: string })?.code || 'unknown_error';
+        loggingService.error('Login failed', {
+          error: errorMessage,
+          errorCode: errorCode,
+          email,
+          loginAttempts: loginAttemptsRef.current,
+        });
+      } finally {
+        setLoading(false);
+      }
+    },
+    [router]
+  );
 
-      loggingService.error('Login failed', {
-        error: errorMessage,
-        errorCode: errorCode,
-        email,
-        loginAttempts: loginAttemptsRef.current,
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
+  const register = useCallback(
+    async (email: string, password: string) => {
+      try {
+        setError(null);
+        setLoading(true);
 
-  const register = async (email: string, password: string) => {
-    try {
-      setError(null);
-      setLoading(true);
+        await signUp(email, password);
+        router.push('/editor');
+      } catch (err: Error | unknown) {
+        const errorMessage = err instanceof Error ? err.message : 'Failed to register';
+        setError(errorMessage);
+        loggingService.error('Registration failed', {
+          error: errorMessage,
+          email,
+        });
+      } finally {
+        setLoading(false);
+      }
+    },
+    [router]
+  );
 
-      await signUp(email, password);
-
-      router.push('/editor');
-    } catch (err: Error | unknown) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to register';
-      setError(errorMessage);
-      loggingService.error('Registration failed', {
-        error: errorMessage,
-        email,
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const googleLogin = async () => {
+  const googleLogin = useCallback(async () => {
     try {
       setError(null);
       setLoading(true);
 
       await signInWithGoogle();
-
       router.push('/editor');
     } catch (err: Error | unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to login with Google';
@@ -141,12 +147,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [router]);
 
-  const logout = async () => {
+  const logout = useCallback(async () => {
     try {
       setLoading(true);
 
+      await clearSessionCookie();
       await signOut();
       bookStateStore.resetState();
       router.push('/login');
@@ -159,87 +166,94 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [router]);
 
-  const updatePassword = async (currentPassword: string, newPassword: string) => {
-    try {
-      setError(null);
-      setLoading(true);
-      if (!user) {
-        throw new Error('No user logged in');
+  const updatePassword = useCallback(
+    async (currentPassword: string, newPassword: string) => {
+      try {
+        setError(null);
+        setLoading(true);
+        if (!user) {
+          throw new Error('No user logged in');
+        }
+
+        await updateUserPassword(user, currentPassword, newPassword);
+
+        return true;
+      } catch (err: Error | unknown) {
+        const errorMessage = err instanceof Error ? err.message : 'Failed to update password';
+        setError(errorMessage);
+
+        loggingService.error('Password update failed', {
+          error: errorMessage,
+          userId: user?.uid,
+        });
+
+        return false;
+      } finally {
+        setLoading(false);
       }
+    },
+    [user]
+  );
 
-      await updateUserPassword(user, currentPassword, newPassword);
+  const deleteAccount = useCallback(
+    async (password?: string) => {
+      try {
+        setError(null);
+        setLoading(true);
+        if (!user) {
+          throw new Error('No user logged in');
+        }
 
-      return true;
-    } catch (err: Error | unknown) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to update password';
-      setError(errorMessage);
+        const authMethod = user.providerData[0]?.providerId || 'unknown';
 
-      loggingService.error('Password update failed', {
-        error: errorMessage,
-        userId: user?.uid,
-      });
+        if (authMethod === 'google.com') {
+          await deleteUserAccount(user, '');
+        } else if (!password) {
+          throw new Error('Password is required to delete account');
+        } else {
+          const credential = EmailAuthProvider.credential(user.email!, password);
+          await reauthenticateWithCredential(user, credential);
+          await deleteUserAccount(user, password);
+        }
 
-      return false;
-    } finally {
-      setLoading(false);
-    }
-  };
+        const response = await fetch('/api/users', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            action: 'deleteUser',
+            userId: user.uid,
+          }),
+        });
 
-  const deleteAccount = async (password?: string) => {
-    try {
-      setError(null);
-      setLoading(true);
-      if (!user) {
-        throw new Error('No user logged in');
+        if (!response.ok) {
+          throw new Error('Failed to delete user data');
+        }
+
+        await clearSessionCookie();
+        router.push('/login');
+        return true;
+      } catch (err: Error | unknown) {
+        const errorMessage = err instanceof Error ? err.message : 'Failed to delete account';
+        setError(errorMessage);
+
+        loggingService.error('Account deletion failed', {
+          error: errorMessage,
+          userId: user?.uid,
+        });
+
+        return false;
+      } finally {
+        setLoading(false);
       }
+    },
+    [user, router]
+  );
 
-      const authMethod = user.providerData[0]?.providerId || 'unknown';
-
-      if (authMethod === 'google.com') {
-        await deleteUserAccount(user, '');
-      } else if (!password) {
-        throw new Error('Password is required to delete account');
-      } else {
-        const credential = EmailAuthProvider.credential(user.email!, password);
-        await reauthenticateWithCredential(user, credential);
-        await deleteUserAccount(user, password);
-      }
-
-      const response = await fetch('/api/users', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          action: 'deleteUser',
-          userId: user.uid,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to delete user data');
-      }
-
-      router.push('/login');
-      return true;
-    } catch (err: Error | unknown) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to delete account';
-      setError(errorMessage);
-
-      loggingService.error('Account deletion failed', {
-        error: errorMessage,
-        userId: user?.uid,
-      });
-
-      return false;
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const resetPassword = async (email: string) => {
+  const resetPassword = useCallback(async (email: string) => {
     try {
       setError(null);
       setLoading(true);
@@ -261,27 +275,38 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   const clearError = useCallback(() => setError(null), []);
 
-  return (
-    <AuthContext.Provider
-      value={{
-        user,
-        loading,
-        error,
-        login,
-        register,
-        logout,
-        googleLogin,
-        updatePassword,
-        deleteAccount,
-        resetPassword,
-        clearError,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
+  const value = useMemo(
+    () => ({
+      user,
+      loading,
+      error,
+      login,
+      register,
+      logout,
+      googleLogin,
+      updatePassword,
+      deleteAccount,
+      resetPassword,
+      clearError,
+    }),
+    [
+      user,
+      loading,
+      error,
+      login,
+      register,
+      logout,
+      googleLogin,
+      updatePassword,
+      deleteAccount,
+      resetPassword,
+      clearError,
+    ]
   );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

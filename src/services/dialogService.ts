@@ -10,7 +10,7 @@ type DialogDataType = string | number | boolean | object | null | undefined;
 /**
  * Service for managing dialog visibility and state
  */
-export class DialogService {
+class DialogService {
   // Track which dialogs are open
   private openDialogs: Record<DialogType, boolean> = {
     deleteBook: false,

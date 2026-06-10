@@ -1,0 +1,15 @@
+{
+  "lint": true,
+  "ignore": [
+    "public/**",
+    "public/register-sw.js",
+    "public/workbox-*.js",
+    "public/worker-configuration.js"
+  ],
+  "rules": {
+    "react-doctor/async-await-in-loop": "off",
+    "react-doctor/unused-file": "off",
+    "deslop/unused-file": "off",
+    "deslop/unused-dev-dependency": "off"
+  }
+}

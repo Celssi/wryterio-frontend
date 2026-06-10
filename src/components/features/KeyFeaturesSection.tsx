@@ -53,9 +53,9 @@ export function KeyFeaturesSection() {
           maxW="960px"
           width="100%"
         >
-          {features.map((feature, index) => (
+          {features.map(feature => (
             <FeatureBox
-              key={index}
+              key={feature.iconName}
               title={feature.title}
               description={feature.description}
               iconName={feature.iconName}

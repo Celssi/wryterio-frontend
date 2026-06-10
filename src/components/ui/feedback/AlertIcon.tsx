@@ -56,33 +56,31 @@ interface AlertIconProps {
   size?: 'sm' | 'md' | 'lg';
 }
 
+const ALERT_ICON_SIZE_CONFIG = {
+  sm: {
+    width: '24px',
+    height: '24px',
+    iconSize: '14px',
+    marginRight: 1.5,
+  },
+  md: {
+    width: '32px',
+    height: '32px',
+    iconSize: '18px',
+    marginRight: 2,
+  },
+  lg: {
+    width: '40px',
+    height: '40px',
+    iconSize: '22px',
+    marginRight: 3,
+  },
+} as const;
+
 export const AlertIcon: React.FC<AlertIconProps> = ({ type, size = 'md' }) => {
   const styles = useAlertStyles();
   const style = styles[type];
-
-  // Size configurations
-  const sizeConfig = {
-    sm: {
-      width: '24px',
-      height: '24px',
-      iconSize: '14px',
-      marginRight: 1.5,
-    },
-    md: {
-      width: '32px',
-      height: '32px',
-      iconSize: '18px',
-      marginRight: 2,
-    },
-    lg: {
-      width: '40px',
-      height: '40px',
-      iconSize: '22px',
-      marginRight: 3,
-    },
-  };
-
-  const { width, height, iconSize, marginRight } = sizeConfig[size];
+  const { width, height, iconSize, marginRight } = ALERT_ICON_SIZE_CONFIG[size];
 
   return (
     <Flex

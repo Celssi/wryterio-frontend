@@ -7,7 +7,7 @@ import { ErrorCategory, errorService } from './errorService';
 /**
  * Service for handling subscription-related operations
  */
-export class SubscriptionService {
+class SubscriptionService {
   /**
    * Get a user's subscription status
    */
@@ -33,7 +33,12 @@ export class SubscriptionService {
         throw new Error('Failed to fetch Patreon status');
       }
 
-      const data: { isPatron?: boolean } = await response.json();
+      const data: { isPatron?: boolean; sessionInvalid?: boolean } = await response.json();
+
+      if (data.sessionInvalid) {
+        await fetch('/api/auth/status', { method: 'POST' });
+      }
+
       const isPatron = !!data.isPatron;
 
       const subscription: UserSubscription = {

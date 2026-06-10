@@ -74,7 +74,7 @@ export const DialogHeader = ({
         <Button
           variant="ghost"
           size="sm"
-          ref={cancelRef as any}
+          ref={cancelRef as React.Ref<HTMLButtonElement>}
           color={colors.dialogCloseButtonColor}
           minW="auto"
           h="auto"

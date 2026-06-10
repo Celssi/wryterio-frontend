@@ -2,13 +2,14 @@ import { Book } from '@/models';
 import { auth } from '@/services';
 import { bookOperationsStore, bookStateStore, chapterOperationsStore } from '@/stores';
 
-import { dialogService, subscriptionService } from './index';
+import { dialogService } from './dialogService';
+import { subscriptionService } from './subscriptionService';
 import { toastService, TranslationFunction } from './toastService';
 
 /**
  * Service for handling book operations with UI-level logic
  */
-export class BookOperationsService {
+class BookOperationsService {
   /**
    * Helper method to show a toast notification using a translation key
    *

@@ -6,6 +6,12 @@ import { useEditorStateStore } from '@/stores';
 import { playSound } from '@/utils/soundUtils';
 import { useEffect, useRef } from 'react';
 
+function formatPomodoroTime(seconds: number): string {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+}
+
 export const usePomodoro = () => {
   const toast = useToast();
   const editorStateStore = useEditorStateStore();
@@ -20,13 +26,6 @@ export const usePomodoro = () => {
 
   // Timer reference
   const timerIntervalRef = useRef<NodeJS.Timeout | null>(null);
-
-  // Format seconds to MM:SS
-  const formatTime = (seconds: number): string => {
-    const mins = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  };
 
   // Update timer and handle phase transitions
   useEffect(() => {
@@ -75,8 +74,9 @@ export const usePomodoro = () => {
       }, 1000);
 
       return () => {
-        if (timerIntervalRef.current) {
-          clearInterval(timerIntervalRef.current);
+        const intervalId = timerIntervalRef.current;
+        if (intervalId) {
+          clearInterval(intervalId);
         }
       };
     }
@@ -90,15 +90,6 @@ export const usePomodoro = () => {
     t,
     toast,
   ]);
-
-  // Clean up on unmount
-  useEffect(() => {
-    return () => {
-      if (timerIntervalRef.current) {
-        clearInterval(timerIntervalRef.current);
-      }
-    };
-  }, []);
 
   // Get current phase information
   const getCurrentPhaseInfo = () => {
@@ -128,7 +119,7 @@ export const usePomodoro = () => {
     pomodoroPhase,
     pomodoroTimeRemaining,
     pomodoroCycleCount,
-    formatTime,
+    formatTime: formatPomodoroTime,
     getCurrentPhaseInfo,
   };
 };

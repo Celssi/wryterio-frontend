@@ -1,22 +1,14 @@
 'use client';
 
-import { getCookieConsentStatus } from '@/utils';
+import { useCookieConsentAccepted } from '@/lib/useCookieConsent';
 import { GoogleAnalytics as ThirdPartyGA } from '@next/third-parties/google';
-import { useEffect, useState } from 'react';
 
 interface GoogleAnalyticsProps {
   gaId: string;
 }
 
 export function GoogleAnalytics({ gaId }: GoogleAnalyticsProps) {
-  const [consentGiven, setConsentGiven] = useState(false);
-
-  // Check for consent status
-  useEffect(() => {
-    const consentStatus = getCookieConsentStatus();
-    const hasConsent = consentStatus === 'accepted';
-    setConsentGiven(hasConsent);
-  }, []);
+  const consentGiven = useCookieConsentAccepted();
 
   if (!consentGiven) {
     return null;
@@ -24,5 +16,3 @@ export function GoogleAnalytics({ gaId }: GoogleAnalyticsProps) {
 
   return <ThirdPartyGA gaId={gaId} />;
 }
-
-export default GoogleAnalytics;

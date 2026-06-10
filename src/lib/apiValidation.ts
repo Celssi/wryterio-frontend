@@ -3,7 +3,7 @@
  * Exceeding this returns a clear error. Firestore doc limit is 1MB; this allows
  * headroom for JSON/HTML before storage.
  */
-export const MAX_CONTENT_BYTES = 4 * 1024 * 1024;
+const MAX_CONTENT_BYTES = 4 * 1024 * 1024;
 
 /**
  * Rejects placeholder/null values that would overwrite real content with garbage.

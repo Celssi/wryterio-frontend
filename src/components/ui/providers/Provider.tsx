@@ -9,7 +9,7 @@ import { TranslationProvider } from '@/components/ui/providers/TranslationProvid
 import { AuthProvider } from '@/contexts/AuthContext';
 import { WithChildren } from '@/models';
 import { ChakraProvider, defaultSystem } from '@chakra-ui/react';
-import { domAnimation, LazyMotion } from 'framer-motion';
+import { domAnimation, LazyMotion, MotionConfig } from 'framer-motion';
 import { ThemeProvider as NextThemeProvider } from 'next-themes';
 import React from 'react';
 
@@ -34,20 +34,22 @@ export function Provider({ children }: WithChildren) {
     <NextThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="theme">
       <ColorThemeProvider>
         <ChakraProvider value={defaultSystem}>
-          <LazyMotion features={domAnimation}>
-            <StoreProvider>
-              <LanguageProvider>
-                <TranslationProvider>
-                  <AlertProvider>
-                    <AuthProvider>
-                      {children}
-                      <AnalyticsProvider gaId={gaId} />
-                    </AuthProvider>
-                  </AlertProvider>
-                </TranslationProvider>
-              </LanguageProvider>
-            </StoreProvider>
-          </LazyMotion>
+          <MotionConfig reducedMotion="user">
+            <LazyMotion features={domAnimation}>
+              <StoreProvider>
+                <LanguageProvider>
+                  <TranslationProvider>
+                    <AlertProvider>
+                      <AuthProvider>
+                        {children}
+                        <AnalyticsProvider gaId={gaId} />
+                      </AuthProvider>
+                    </AlertProvider>
+                  </TranslationProvider>
+                </LanguageProvider>
+              </StoreProvider>
+            </LazyMotion>
+          </MotionConfig>
         </ChakraProvider>
       </ColorThemeProvider>
     </NextThemeProvider>

@@ -68,9 +68,10 @@ async function handleDeleteUser(userId: string) {
     // Try to delete user from Firebase Auth, but don't fail if user doesn't exist
     try {
       await adminAuth.deleteUser(userId);
-    } catch (authError: any) {
+    } catch (authError: unknown) {
       // If the error is about user not existing, we can ignore it since the user is already gone
-      if (authError.code !== 'auth/user-not-found') {
+      const firebaseError = authError as { code?: string };
+      if (firebaseError.code !== 'auth/user-not-found') {
         throw authError;
       }
     }

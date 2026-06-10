@@ -6,7 +6,7 @@ import { MarkdownRenderer } from '@/components/ui/typography/MarkdownRenderer';
 import { useLocalization } from '@/hooks';
 import { Box, Button, Flex, VStack } from '@chakra-ui/react';
 import { Edit2, Eye } from 'lucide-react';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 
 export interface MarkdownTextareaProps {
   value: string;
@@ -29,12 +29,9 @@ export const MarkdownTextarea: React.FC<MarkdownTextareaProps> = ({
 }) => {
   const { t } = useLocalization();
   const { colors } = useThemeValues();
-  const [isEditing, setIsEditing] = useState(!value.trim());
+  const [isEditingOverride, setIsEditingOverride] = useState<boolean | null>(null);
   const hasContent = value.trim().length > 0;
-
-  useEffect(() => {
-    if (!value.trim()) setIsEditing(true);
-  }, [value]);
+  const isEditing = isEditingOverride ?? !hasContent;
 
   return (
     <VStack gap={3} alignItems="stretch" w="full">
@@ -45,7 +42,7 @@ export const MarkdownTextarea: React.FC<MarkdownTextareaProps> = ({
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => setIsEditing(false)}
+                onClick={() => setIsEditingOverride(false)}
                 display="flex"
                 alignItems="center"
                 gap={2}
@@ -74,7 +71,7 @@ export const MarkdownTextarea: React.FC<MarkdownTextareaProps> = ({
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => setIsEditing(true)}
+              onClick={() => setIsEditingOverride(true)}
               display="flex"
               alignItems="center"
               gap={2}
@@ -103,7 +100,7 @@ export const MarkdownTextarea: React.FC<MarkdownTextareaProps> = ({
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => setIsEditing(true)}
+                onClick={() => setIsEditingOverride(true)}
                 color={colors.inputPlaceholderColor}
                 fontSize="sm"
                 textAlign="left"

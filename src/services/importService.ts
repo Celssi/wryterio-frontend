@@ -47,14 +47,17 @@ const parseMarkdownSections = (markdown: string): MarkdownSection[] => {
 const sectionsToChapters = async (sections: MarkdownSection[]): Promise<Chapter[]> => {
   const chapters: Chapter[] = [];
 
-  for (const section of sections) {
-    const htmlContent = await marked(section.content.trim());
-    chapters.push({
-      id: uuidv4(),
-      title: section.title,
-      content: htmlContent,
-    });
-  }
+  const chapterResults = await Promise.all(
+    sections.map(async section => {
+      const htmlContent = await marked(section.content.trim());
+      return {
+        id: uuidv4(),
+        title: section.title,
+        content: htmlContent,
+      };
+    })
+  );
+  chapters.push(...chapterResults);
 
   return chapters;
 };
@@ -94,10 +97,3 @@ export const readFileAsText = (file: File): Promise<string> => {
     reader.readAsText(file);
   });
 };
-
-const importServiceObject = {
-  importFromMarkdown,
-  readFileAsText,
-};
-
-export default importServiceObject;

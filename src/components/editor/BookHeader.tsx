@@ -25,12 +25,16 @@ import { observer } from 'mobx-react';
 
 import { usePomodoro } from './hooks/usePomodoro';
 import { SaveStatusIndicator } from './SaveStatusIndicator';
-import { IconButton } from './ui';
+import { IconButton } from './ui/IconButton';
 
 interface BookHeaderProps extends BoxProps {
   bookTitle?: string;
   book?: Book;
   onOpenImport?: () => void;
+}
+
+function calculateChapterWordTotal(chapters: Book['chapters'] = []) {
+  return chapters.reduce((sum, chapter) => sum + countWords(chapter.content || ''), 0);
 }
 
 export const BookHeader = observer(
@@ -62,10 +66,7 @@ export const BookHeader = observer(
 
     const displayTitle = bookTitle || t('editor.yourBooks');
 
-    const calculateTotalWords = (chapters: Book['chapters'] = []) =>
-      chapters.reduce((sum, ch) => sum + countWords(ch.content || ''), 0);
-
-    const totalWordCount = book ? calculateTotalWords(book.chapters) : 0;
+    const totalWordCount = book ? calculateChapterWordTotal(book.chapters) : 0;
 
     let dangerButtonLabel = undefined;
     if (isDangerMode) {

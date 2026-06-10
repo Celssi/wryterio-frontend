@@ -3,7 +3,7 @@
 import { DialogActionButton, DialogHeader, DialogWrapper, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useToast } from '@/hooks/useToast';
-import { exportService } from '@/services';
+import { exportToDocx, exportToMarkdown } from '@/services/exportService';
 import { useBookStateStore } from '@/stores';
 import { Box, Dialog, Flex, Stack, Text } from '@chakra-ui/react';
 import { Download, FileDown } from 'lucide-react';
@@ -35,9 +35,9 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
     setIsExporting(true);
     try {
       if (format === 'docx') {
-        await exportService.exportToDocx(bookStateStore.currentBook);
+        await exportToDocx(bookStateStore.currentBook);
       } else if (format === 'markdown') {
-        await exportService.exportToMarkdown(bookStateStore.currentBook);
+        await exportToMarkdown(bookStateStore.currentBook);
       }
 
       toast.success(t('editor.export.downloadReady'), 'Your book has been exported successfully');
@@ -82,6 +82,7 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
                   value="docx"
                   checked={format === 'docx'}
                   onChange={() => setFormat('docx')}
+                  aria-label={t('editor.export.formatDocx')}
                   style={{ marginRight: '8px' }}
                 />
                 <Text>{t('editor.export.formatDocx')}</Text>
@@ -93,6 +94,7 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
                   value="markdown"
                   checked={format === 'markdown'}
                   onChange={() => setFormat('markdown')}
+                  aria-label={t('editor.export.formatMarkdown')}
                   style={{ marginRight: '8px' }}
                 />
                 <Text>{t('editor.export.formatMarkdown')}</Text>
