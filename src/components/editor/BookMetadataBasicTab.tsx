@@ -61,7 +61,7 @@ export const BookMetadataBasicTab = observer(() => {
       if (!token) throw new Error('Not authenticated');
       const formData = new FormData();
       formData.append('file', file);
-      const res = await fetch(`/api/books/${currentBook.id}/cover`, {
+      const res = await fetch(`/api/cover/${currentBook.id}`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
         body: formData,
@@ -90,7 +90,7 @@ export const BookMetadataBasicTab = observer(() => {
     try {
       const token = await auth.currentUser?.getIdToken();
       if (!token) throw new Error('Not authenticated');
-      const res = await fetch(`/api/books/${currentBook.id}/cover`, {
+      const res = await fetch(`/api/cover/${currentBook.id}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });

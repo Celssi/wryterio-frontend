@@ -1,5 +1,5 @@
-import { getApiUserId } from '@/lib/apiTokenAuth';
 import { adminDb } from '@/lib/firebase-admin';
+import { verifyAuth } from '@/utils/apiAuth';
 import { getStorage } from 'firebase-admin/storage';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -7,14 +7,19 @@ const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 
 /**
- * POST /api/books/[id]/cover
+ * POST /api/cover/[bookId]
  * Upload a book cover image.
  * Body: multipart/form-data with "file" field
- * Auth: Bearer token (Wryterio API token or Firebase ID token)
  */
-export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ bookId: string }> }
+) {
   try {
-    const [userId, { id: bookId }] = await Promise.all([getApiUserId(request), params]);
+    const [userId, { bookId }] = await Promise.all([verifyAuth(request), params]);
+    if (!userId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
 
     const bookRef = adminDb.collection('users').doc(userId).collection('books').doc(bookId);
     const bookDoc = await bookRef.get();
@@ -51,7 +56,6 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
     const bucket = getStorage().bucket(process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET);
 
-    // Delete existing cover files before uploading new one
     const coverPrefix = `users/${userId}/books/${bookId}/cover`;
     const [existingFiles] = await bucket.getFiles({ prefix: coverPrefix });
     await Promise.all(existingFiles.map(f => f.delete()));
@@ -70,25 +74,24 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
     return NextResponse.json({ ok: true, coverImageUrl });
   } catch (error: unknown) {
-    if (error instanceof Error && error.message === 'Unauthorized') {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
     console.error('Error uploading cover:', error);
     return NextResponse.json({ error: 'Failed to upload cover' }, { status: 500 });
   }
 }
 
 /**
- * DELETE /api/books/[id]/cover
+ * DELETE /api/cover/[bookId]
  * Remove the book cover image.
- * Auth: Bearer token (Wryterio API token or Firebase ID token)
  */
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ bookId: string }> }
 ) {
   try {
-    const [userId, { id: bookId }] = await Promise.all([getApiUserId(request), params]);
+    const [userId, { bookId }] = await Promise.all([verifyAuth(request), params]);
+    if (!userId) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
 
     const bookRef = adminDb.collection('users').doc(userId).collection('books').doc(bookId);
     const bucket = getStorage().bucket(process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET);
@@ -115,9 +118,6 @@ export async function DELETE(
 
     return NextResponse.json({ ok: true });
   } catch (error: unknown) {
-    if (error instanceof Error && error.message === 'Unauthorized') {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
     console.error('Error deleting cover:', error);
     return NextResponse.json({ error: 'Failed to delete cover' }, { status: 500 });
   }

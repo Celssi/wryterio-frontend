@@ -82,16 +82,6 @@
       "cancel": "Peruuta",
       "confirmDelete": "Poista tili",
       "accountDeleted": "Tilisi on poistettu onnistuneesti",
-      "apiToken": {
-        "title": "API-avain",
-        "description": "Luo API-avain yhdistääksesi Wryterion ChatDM:ään tai muihin työkaluihin. Käytä avainta MCP-konfiguraatiossasi (X-Wryterio-Token -otsikko). Avain näytetään vain kerran; kopioi se nyt.",
-        "generateButton": "Luo API-avain",
-        "generatingButton": "Luodaan...",
-        "tokenLabel": "Uusi avain (kopioi nyt; sitä ei näytetä uudelleen):",
-        "copyButton": "Kopioi leikepöydälle",
-        "copied": "Kopioitu!",
-        "closeButton": "Sulje"
-      },
       "subscription": {
         "title": "Tilaus",
         "status": "Tila:",

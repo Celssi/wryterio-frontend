@@ -5,7 +5,7 @@ import { Section } from '@/components/ui/base';
 import { AuthInlineAlert } from '@/components/ui/feedback';
 import { SubscriptionStatus, UserSubscription } from '@/models';
 import { Box, Field, Flex, Heading, Text, VStack } from '@chakra-ui/react';
-import { Copy, Key, Trash2 } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import React, { FormEvent } from 'react';
 
@@ -136,75 +136,6 @@ export function ProfileSubscriptionSection({
               </Button>
             )}
           </>
-        )}
-      </VStack>
-    </Section>
-  );
-}
-
-export function ProfileApiTokenSection({
-  colors,
-  apiToken,
-  isGeneratingToken,
-  onGenerate,
-  onCopy,
-  onClose,
-}: SectionProps & {
-  apiToken: string | null;
-  isGeneratingToken: boolean;
-  onGenerate: () => void;
-  onCopy: () => void;
-  onClose: () => void;
-}) {
-  const t = useTranslations('auth.profile');
-
-  return (
-    <Section>
-      <VStack gap={4} align="stretch">
-        <Heading size="md" color={colors.headingColor} mb={2}>
-          {t('apiToken.title')}
-        </Heading>
-        <Text color={colors.mutedTextColor}>{t('apiToken.description')}</Text>
-        {apiToken ? (
-          <VStack gap={2} align="stretch" width="100%">
-            <Text color={colors.textColor} fontWeight="medium" fontSize="sm">
-              {t('apiToken.tokenLabel')}
-            </Text>
-            <Flex gap={2} align="center">
-              <Box
-                flex={1}
-                p={3}
-                bg={colors.inputBg}
-                borderRadius="md"
-                fontFamily="mono"
-                fontSize="sm"
-                overflow="hidden"
-                textOverflow="ellipsis"
-              >
-                {apiToken}
-              </Box>
-              <Button variant="outline" size="sm" onClick={onCopy}>
-                <Copy size={16} />
-              </Button>
-            </Flex>
-            <Button variant="outline" width="fit-content" onClick={onClose}>
-              {t('apiToken.closeButton')}
-            </Button>
-          </VStack>
-        ) : (
-          <Button
-            variant="outline"
-            width="fit-content"
-            onClick={onGenerate}
-            disabled={isGeneratingToken}
-          >
-            <Flex align="center" gap={2}>
-              <Key size={16} />
-              <Text>
-                {isGeneratingToken ? t('apiToken.generatingButton') : t('apiToken.generateButton')}
-              </Text>
-            </Flex>
-          </Button>
         )}
       </VStack>
     </Section>

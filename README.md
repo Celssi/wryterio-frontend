@@ -89,18 +89,6 @@ The project is set up for deployment with Docker and Google Cloud Build (see `Do
 5. **Switch Between Books**: Use the sidebar to navigate between different books
 6. **Dark/Light Mode**: Toggle between dark and light mode as preferred
 
-## ChatDM API (for AI integration)
-
-The app exposes a REST API for ChatDM and other integrations. Use a Bearer token (Wryterio API token `wrt_...` or Firebase ID token).
-
-**Chapter updates (important for tools and agents):** `PUT /api/books/{id}/chapters/{index}` supports **partial updates**. You may send e.g. only `{ "description": "…" }` to set the chapter summary; omit `content` to **preserve** the existing chapter text. `content` is accepted as markdown. `GET` the same path with `?format=json` to read `title`, `description`, `targetWordCount`, and markdown `content` before or after editing.
-
-**Limits:**
-
-- Chapter content and book plan: max 4MB per field (413 error if exceeded)
-- Request body: 8MB (see `next.config.ts`)
-- Firestore document limit: 1MB (very long books may need splitting)
-
 ## Future Improvements
 
 - Advanced formatting options

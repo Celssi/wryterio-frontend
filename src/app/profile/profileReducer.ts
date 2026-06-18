@@ -11,8 +11,6 @@ export type ProfileState = {
   errorMessage: string | null;
   subscription: UserSubscription | null;
   isLoadingSubscription: boolean;
-  apiToken: string | null;
-  isGeneratingToken: boolean;
 };
 
 export const initialProfileState: ProfileState = {
@@ -26,8 +24,6 @@ export const initialProfileState: ProfileState = {
   errorMessage: null,
   subscription: null,
   isLoadingSubscription: false,
-  apiToken: null,
-  isGeneratingToken: false,
 };
 
 export type ProfileAction =

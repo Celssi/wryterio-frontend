@@ -5,7 +5,7 @@ import { PageContainer, Section } from '@/components/ui/base';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/useToast';
 import { validatePasswordStrength } from '@/lib/validatePassword';
-import { generateApiToken, subscriptionService } from '@/services';
+import { subscriptionService } from '@/services';
 import { Box, Flex, Text, VStack } from '@chakra-ui/react';
 import { useTranslations } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -15,7 +15,6 @@ import { clearLocalStoragePreservingCookieConsent } from './profileHelpers';
 import { initialProfileState, profileReducer } from './profileReducer';
 import {
   ProfileAccountSection,
-  ProfileApiTokenSection,
   ProfileDeleteSection,
   ProfileLanguageSection,
   ProfilePasswordSection,
@@ -155,19 +154,6 @@ export function ClientProfilePage() {
     }
   };
 
-  const handleGenerateToken = async () => {
-    dispatch({ type: 'patch', patch: { isGeneratingToken: true } });
-    try {
-      const token = await generateApiToken();
-      dispatch({ type: 'patch', patch: { apiToken: token } });
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Failed to generate token';
-      toast.error('Error', message);
-    } finally {
-      dispatch({ type: 'patch', patch: { isGeneratingToken: false } });
-    }
-  };
-
   if (loading || state.isDeleting) {
     return (
       <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="800px">
@@ -198,19 +184,6 @@ export function ClientProfilePage() {
           colors={colors}
           subscription={state.subscription}
           isLoadingSubscription={state.isLoadingSubscription}
-        />
-        <ProfileApiTokenSection
-          colors={colors}
-          apiToken={state.apiToken}
-          isGeneratingToken={state.isGeneratingToken}
-          onGenerate={handleGenerateToken}
-          onCopy={async () => {
-            if (state.apiToken) {
-              await navigator.clipboard.writeText(state.apiToken);
-              toast.success(t('apiToken.copied'), '');
-            }
-          }}
-          onClose={() => dispatch({ type: 'patch', patch: { apiToken: null } })}
         />
         {!isGoogleUser && (
           <ProfilePasswordSection
