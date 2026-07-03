@@ -101,7 +101,11 @@ export const ClientEditorPage = observer(() => {
         isDestructive={true}
       />
 
-      <ImportModal isOpen={isImportModalOpen} onClose={() => setIsImportModalOpen(false)} />
+      <ImportModal
+        isOpen={isImportModalOpen}
+        onClose={() => setIsImportModalOpen(false)}
+        currentBook={bookStateStore.currentBook}
+      />
     </Flex>
   );
 });

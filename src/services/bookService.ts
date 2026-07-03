@@ -14,17 +14,28 @@ class BookService {
     };
   }
 
-  createChapter(book: Book, title: string): Book {
+  createChapter(book: Book, title: string, content = ''): Book {
     const newChapter: Chapter = {
       id: uuidv4(),
       title,
-      content: '',
+      content,
     };
 
     return {
       ...book,
       chapters: [...book.chapters, newChapter],
     };
+  }
+
+  insertChapter(book: Book, chapter: Chapter, index: number): Book {
+    const chapters = [...book.chapters];
+    const safeIndex = Math.max(0, Math.min(index, chapters.length));
+    chapters.splice(safeIndex, 0, chapter);
+    return { ...book, chapters };
+  }
+
+  replaceBook(book: Book, updatedBook: Book): Book {
+    return { ...updatedBook, id: book.id };
   }
 
   updateChapterContent(book: Book, chapterId: string, content: string): Book {

@@ -1,4 +1,5 @@
-import { Book, Chapter } from '@/models/content';
+import { Book } from '@/models/content';
+import { bookToMarkdown } from '@/utils/bookToMarkdown';
 import { saveAs } from 'file-saver';
 
 import { auth } from './firebase';
@@ -45,107 +46,14 @@ export const exportToDocx = async (book: Book): Promise<void> => {
 };
 
 /**
- * Convert HTML content to markdown-formatted text
- *
- * @param html HTML content to convert
- * @returns Markdown-formatted text with preserved paragraph breaks
- */
-const htmlToPlainText = (html: string): string => {
-  if (!html) return '';
-
-  let text = html;
-
-  // Convert paragraph tags to double newlines for proper markdown paragraph separation
-  text = text.replace(/<\/p>\s*<p>/gi, '\n\n');
-  text = text.replace(/<p[^>]*>/gi, '');
-  text = text.replace(/<\/p>/gi, '\n\n');
-
-  // Convert line breaks to single newlines
-  text = text.replace(/<br\s*\/?>/gi, '\n');
-
-  // Convert strong/bold tags to markdown bold
-  text = text.replace(/<strong[^>]*>(.*?)<\/strong>/gi, '**$1**');
-  text = text.replace(/<b[^>]*>(.*?)<\/b>/gi, '**$1**');
-
-  // Convert em/italic tags to markdown italic
-  text = text.replace(/<em[^>]*>(.*?)<\/em>/gi, '*$1*');
-  text = text.replace(/<i[^>]*>(.*?)<\/i>/gi, '*$1*');
-
-  // Convert unordered lists
-  text = text.replace(/<ul[^>]*>/gi, '\n');
-  text = text.replace(/<\/ul>/gi, '\n');
-  text = text.replace(/<li[^>]*>/gi, '- ');
-  text = text.replace(/<\/li>/gi, '\n');
-
-  // Convert ordered lists
-  text = text.replace(/<ol[^>]*>/gi, '\n');
-  text = text.replace(/<\/ol>/gi, '\n');
-
-  // Convert blockquotes
-  text = text.replace(/<blockquote[^>]*>/gi, '\n> ');
-  text = text.replace(/<\/blockquote>/gi, '\n');
-
-  // Remove any remaining HTML tags
-  text = text.replace(/<[^>]+>/g, '');
-
-  // Decode HTML entities
-  const tempEl = document.createElement('div');
-  tempEl.innerHTML = text;
-  text = tempEl.textContent || tempEl.innerText || '';
-
-  // Clean up excessive newlines (more than 2 consecutive)
-  text = text.replace(/\n{3,}/g, '\n\n');
-
-  // Trim whitespace from start and end
-  text = text.trim();
-
-  return text;
-};
-
-const chapterToMarkdown = (chapter: Chapter, level: number = 2): string => {
-  let markdown = `${'#'.repeat(level)} ${chapter.title}\n\n`;
-
-  const content = chapter.content || '';
-  if (content.includes('<')) {
-    markdown += `${htmlToPlainText(content)}\n\n`;
-  } else {
-    markdown += `${content}\n\n`;
-  }
-
-  return markdown;
-};
-
-/**
- * Export book to Markdown format
+ * Export book to Markdown format (Wryterio round-trip format)
  *
  * @param book The book to export
  */
 export const exportToMarkdown = async (book: Book): Promise<void> => {
   try {
-    let markdown = `# ${book.title}\n\n`;
-
-    // Add author if available
-    if (book.author) {
-      markdown += `*By ${book.author}*\n\n`;
-    }
-
-    // Add description if available
-    if (book.description) {
-      markdown += `${book.description}\n\n`;
-    }
-
-    // Add a separator
-    markdown += `---\n\n`;
-
-    // Add chapters
-    book.chapters.forEach(chapter => {
-      markdown += chapterToMarkdown(chapter);
-    });
-
-    // Create a Blob from the markdown text
+    const markdown = bookToMarkdown(book);
     const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
-
-    // Save the file
     saveAs(blob, `${book.title.replace(/\s+/g, '_')}.md`);
   } catch (error) {
     console.error('Error exporting to Markdown:', error);

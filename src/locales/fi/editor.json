@@ -317,17 +317,41 @@
       "selectFile": "Valitse tiedosto",
       "browseFile": "Napsauta selataksesi tiedostoa",
       "importButton": "Tuo kirja",
+      "modeLabel": "Tuontitila",
+      "modeNew": "Tuo uutena kirjana",
+      "modeUpdate": "Päivitä nykyinen kirja: \"{title}\"",
       "tip": "Vinkki:",
       "tipDescription": "Jokainen otsikko tiedostossa aloittaa uuden luvun järjestyksessä. Lisää tiedoston alkuun front-matter otsikolla, kirjailijalla ja kuvauksella.",
+      "tipDescriptionUpdate": "Muutokset vertaillaan yksi kerrallaan. Voit hyväksyä tai hylätä jokaisen eron ennen kuin se otetaan käyttöön nykyisessä kirjassa.",
       "errors": {
         "invalidFileType": "Virheellinen tiedostotyyppi",
         "invalidFileTypeMessage": "Valitse Markdown-tiedosto (.md tai .markdown)",
         "importFailed": "Tuonti epäonnistui",
-        "importFailedMessage": "Markdown-tiedostosi tuonnissa tapahtui virhe"
+        "importFailedMessage": "Markdown-tiedostosi tuonnissa tapahtui virhe",
+        "noCurrentBook": "Kirjaa ei ole valittu",
+        "noCurrentBookMessage": "Valitse kirja ennen päivittämistä markdownista"
       },
       "success": {
         "title": "Tuonti onnistui",
         "message": "\"{title}\" on tuotu onnistuneesti"
+      },
+      "review": {
+        "title": "Tarkista tuonnin muutokset",
+        "startButton": "Vertaa ja tuo",
+        "progress": "Muutos {current} / {total}",
+        "current": "Nykyinen",
+        "imported": "Tuotu",
+        "emptyValue": "(tyhjä)",
+        "emptyCurrent": "(ei nykyisessä kirjassa)",
+        "emptyImported": "(poistetaan)",
+        "accept": "Hyväksy",
+        "reject": "Hylkää",
+        "acceptAllRemaining": "Hyväksy kaikki jäljellä olevat",
+        "rejectAllRemaining": "Hylkää kaikki jäljellä olevat",
+        "noChangesTitle": "Muutoksia ei löytynyt",
+        "noChangesMessage": "Markdown-tiedosto vastaa nykyistä kirjaasi.",
+        "successTitle": "Tuonnin tarkistus valmis",
+        "successMessage": "{count} muutosta otettu käyttöön kirjassasi"
       }
     },
     "addBook": "Lisää kirja",

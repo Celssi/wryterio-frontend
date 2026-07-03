@@ -9,7 +9,76 @@ interface MarkdownSection {
   content: string;
 }
 
-const parseMarkdownSections = (markdown: string): MarkdownSection[] => {
+interface ParsedBookMetadata {
+  title?: string;
+  author?: string;
+  content: string;
+}
+
+const AUTHOR_LINE_PATTERN = /^\*By\s+(.+?)\*\s*$/i;
+
+/**
+ * Supports Wryterio-style markdown:
+ *   # Book title
+ *   *By Author Name*
+ *   ---
+ *   ## Chapter one
+ */
+export function extractBookMetadataFromMarkdown(content: string): ParsedBookMetadata {
+  let remaining = content.trim();
+  let title: string | undefined;
+  let author: string | undefined;
+
+  const lines = remaining.split('\n');
+  let lineIndex = 0;
+
+  const h1Match = lines[lineIndex]?.match(/^#\s+(.+)$/);
+  if (h1Match) {
+    title = h1Match[1].trim();
+    lineIndex += 1;
+
+    while (lineIndex < lines.length && lines[lineIndex].trim() === '') {
+      lineIndex += 1;
+    }
+
+    const authorMatch = lines[lineIndex]?.match(AUTHOR_LINE_PATTERN);
+    if (authorMatch) {
+      author = authorMatch[1].trim();
+      lineIndex += 1;
+    }
+
+    while (lineIndex < lines.length && lines[lineIndex].trim() === '') {
+      lineIndex += 1;
+    }
+
+    if (lines[lineIndex]?.trim() === '---') {
+      lineIndex += 1;
+    }
+
+    remaining = lines.slice(lineIndex).join('\n').trim();
+  }
+
+  return { title, author, content: remaining };
+}
+
+function detectChapterHeadingLevel(markdown: string): number {
+  const levels = markdown
+    .split('\n')
+    .map(line => line.match(/^(#{1,6})\s+.+$/))
+    .filter((match): match is RegExpMatchArray => Boolean(match))
+    .map(match => match[1].length);
+
+  if (levels.length === 0) {
+    return 1;
+  }
+
+  return Math.min(...levels);
+}
+
+const parseMarkdownSections = (
+  markdown: string,
+  chapterHeadingLevel: number
+): MarkdownSection[] => {
   const lines = markdown.split('\n');
   const sections: MarkdownSection[] = [];
   let currentSection: MarkdownSection | null = null;
@@ -18,15 +87,22 @@ const parseMarkdownSections = (markdown: string): MarkdownSection[] => {
     const headingMatch = line.match(/^(#{1,6})\s+(.+)$/);
 
     if (headingMatch) {
+      const level = headingMatch[1].length;
+
+      if (level !== chapterHeadingLevel) {
+        if (currentSection) {
+          currentSection.content += line + '\n';
+        }
+        continue;
+      }
+
       if (currentSection) {
         sections.push(currentSection);
       }
 
-      const level = headingMatch[1].length;
-      const title = headingMatch[2].trim();
       currentSection = {
         level,
-        title,
+        title: headingMatch[2].trim(),
         content: '',
       };
     } else if (currentSection) {
@@ -42,11 +118,9 @@ const parseMarkdownSections = (markdown: string): MarkdownSection[] => {
 };
 
 /**
- * Each markdown heading starts a new top-level chapter (flat list, document order).
+ * Each markdown heading at the chapter level starts a new chapter (flat list, document order).
  */
 const sectionsToChapters = async (sections: MarkdownSection[]): Promise<Chapter[]> => {
-  const chapters: Chapter[] = [];
-
   const chapterResults = await Promise.all(
     sections.map(async section => {
       const htmlContent = await marked(section.content.trim());
@@ -57,21 +131,24 @@ const sectionsToChapters = async (sections: MarkdownSection[]): Promise<Chapter[
       };
     })
   );
-  chapters.push(...chapterResults);
 
-  return chapters;
+  return chapterResults;
 };
 
 export const importFromMarkdown = async (fileContent: string, fileName: string): Promise<Book> => {
   try {
     const { data: frontMatter, content } = matter(fileContent);
+    const extracted = extractBookMetadataFromMarkdown(content);
 
-    const title = frontMatter.title || fileName.replace(/\.md$/, '').replace(/\.markdown$/, '');
+    const fallbackTitle = fileName
+      .replace(/\.md$/, '')
+      .replace(/\.markdown$/, '')
+      .replace(/_/g, ' ');
+    const title = frontMatter.title || extracted.title || fallbackTitle;
+    const author = frontMatter.author || extracted.author || '-';
 
-    const author = frontMatter.author || '-';
-
-    const sections = parseMarkdownSections(content);
-
+    const chapterHeadingLevel = detectChapterHeadingLevel(extracted.content);
+    const sections = parseMarkdownSections(extracted.content, chapterHeadingLevel);
     const chapters = await sectionsToChapters(sections);
 
     const book: Book = {

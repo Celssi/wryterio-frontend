@@ -317,17 +317,41 @@
       "selectFile": "Select File",
       "browseFile": "Click to browse for a file",
       "importButton": "Import Book",
+      "modeLabel": "Import mode",
+      "modeNew": "Import as a new book",
+      "modeUpdate": "Update current book: \"{title}\"",
       "tip": "Tip:",
       "tipDescription": "Each heading in the file starts a new chapter (in order). Add front-matter at the top with title, author, and description.",
+      "tipDescriptionUpdate": "Changes are compared one by one. You can accept or reject each difference before it is applied to your current book.",
       "errors": {
         "invalidFileType": "Invalid file type",
         "invalidFileTypeMessage": "Please select a Markdown file (.md or .markdown)",
         "importFailed": "Import failed",
-        "importFailedMessage": "There was an error importing your markdown file"
+        "importFailedMessage": "There was an error importing your markdown file",
+        "noCurrentBook": "No book selected",
+        "noCurrentBookMessage": "Select a book before updating from markdown"
       },
       "success": {
         "title": "Import successful",
         "message": "\"{title}\" has been imported successfully"
+      },
+      "review": {
+        "title": "Review Import Changes",
+        "startButton": "Compare & Import",
+        "progress": "Change {current} of {total}",
+        "current": "Current",
+        "imported": "Imported",
+        "emptyValue": "(empty)",
+        "emptyCurrent": "(not in current book)",
+        "emptyImported": "(will be removed)",
+        "accept": "Accept",
+        "reject": "Reject",
+        "acceptAllRemaining": "Accept all remaining",
+        "rejectAllRemaining": "Reject all remaining",
+        "noChangesTitle": "No changes found",
+        "noChangesMessage": "The markdown file matches your current book.",
+        "successTitle": "Import review complete",
+        "successMessage": "{count} change(s) applied to your book"
       }
     },
     "addBook": "Add Book",
