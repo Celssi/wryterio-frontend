@@ -353,6 +353,28 @@
         "copyToCurrent": "Kopioi omaan versioon",
         "currentPlaceholder": "Oma versiosi (muokattavissa)",
         "importedPlaceholder": "Tuotu versio (muokattavissa)",
+        "editCurrent": "Muokkaa omaa versiota",
+        "editImported": "Muokkaa tuotua versiota",
+        "legendRemoved": "Poistettu tai muuttunut omassa versiossa",
+        "legendAdded": "Lisätty tai muuttunut tuodussa versiossa",
+        "changeTypes": {
+          "bookTitle": "Otsikko",
+          "bookAuthor": "Tekijä",
+          "bookDescription": "Kuvaus",
+          "chapterTitle": "Luvun otsikko",
+          "chapterContent": "Luvun sisältö",
+          "chapterAdd": "Uusi luku",
+          "chapterRemove": "Poista luku"
+        },
+        "changeLabels": {
+          "bookTitle": "Kirjan otsikko",
+          "bookAuthor": "Tekijä",
+          "bookDescription": "Kuvaus",
+          "chapterTitle": "Luvun otsikko: {title}",
+          "chapterContent": "Luvun sisältö: {title}",
+          "chapterAdd": "Uusi luku: {title}",
+          "chapterRemove": "Poista luku: {title}"
+        },
         "noChangesTitle": "Muutoksia ei löytynyt",
         "noChangesMessage": "Markdown-tiedosto vastaa nykyistä kirjaasi.",
         "successTitle": "Tuonnin tarkistus valmis",

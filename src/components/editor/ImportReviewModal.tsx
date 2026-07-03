@@ -5,14 +5,17 @@ import { useLocalization } from '@/hooks';
 import { Book } from '@/models';
 import {
   createInitialReviewEdits,
-  formatChangeType,
   ImportChange,
+  ImportChangeType,
   ImportReviewEdits,
   ImportReviewResult,
 } from '@/services/importDiffService';
+import { diffTextSideBySide } from '@/utils/textDiff';
 import { Badge, Box, Button, Dialog, Flex, Progress, Text, Textarea } from '@chakra-ui/react';
 import { Check, FileDiff, X } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+
+import { ImportDiffHighlight } from './ImportDiffHighlight';
 
 interface ImportReviewModalProps {
   isOpen: boolean;
@@ -22,83 +25,119 @@ interface ImportReviewModalProps {
   onComplete: (result: ImportReviewResult) => Promise<void>;
 }
 
-const EditableComparisonPanel = ({
+const PANEL_HEADER_HEIGHT = '28px';
+
+function getChangeTypeKey(type: ImportChangeType): string {
+  switch (type) {
+    case 'book-title':
+      return 'bookTitle';
+    case 'book-author':
+      return 'bookAuthor';
+    case 'book-description':
+      return 'bookDescription';
+    case 'chapter-title':
+      return 'chapterTitle';
+    case 'chapter-content':
+      return 'chapterContent';
+    case 'chapter-add':
+      return 'chapterAdd';
+    case 'chapter-remove':
+      return 'chapterRemove';
+  }
+}
+
+function getChangeLabelKey(type: ImportChangeType): string {
+  switch (type) {
+    case 'book-title':
+      return 'bookTitle';
+    case 'book-author':
+      return 'bookAuthor';
+    case 'book-description':
+      return 'bookDescription';
+    case 'chapter-title':
+      return 'chapterTitle';
+    case 'chapter-content':
+      return 'chapterContent';
+    case 'chapter-add':
+      return 'chapterAdd';
+    case 'chapter-remove':
+      return 'chapterRemove';
+  }
+}
+
+const ComparisonColumn = ({
   label,
+  accentColor,
+  diffParts,
+  diffSide,
+  diffEmptyLabel,
   value,
   onChange,
   editable,
   emptyLabel,
-  accentColor,
-  bg,
-  borderColor,
-  textColor,
+  editLabel,
+  panelBg,
+  panelBorder,
+  panelText,
   placeholder,
+  isDark,
 }: {
   label: string;
+  accentColor: string;
+  diffParts: ReturnType<typeof diffTextSideBySide>['oldParts'];
+  diffSide: 'old' | 'new';
+  diffEmptyLabel: string;
   value: string;
   onChange: (value: string) => void;
   editable: boolean;
   emptyLabel: string;
-  accentColor: string;
-  bg: string;
-  borderColor: string;
-  textColor: string;
+  editLabel: string;
+  panelBg: string;
+  panelBorder: string;
+  panelText: string;
   placeholder?: string;
+  isDark: boolean;
 }) => (
   <Box flex="1" minW={0} display="flex" flexDirection="column">
-    <Text
-      fontSize="xs"
-      fontWeight="semibold"
-      textTransform="uppercase"
-      letterSpacing="wide"
-      mb={2}
-      color={accentColor}
-    >
-      {label}
-    </Text>
-    {editable ? (
-      <Textarea
-        value={value}
-        onChange={event => onChange(event.target.value)}
-        placeholder={placeholder || emptyLabel}
-        flex="1"
-        minH="220px"
-        maxH="320px"
-        resize="vertical"
-        p={3}
-        bg={bg}
-        borderWidth="1px"
-        borderColor={borderColor}
-        borderRadius="md"
-        fontSize="sm"
-        fontFamily="mono"
-        color={textColor}
-        whiteSpace="pre-wrap"
-      />
-    ) : (
-      <Box
-        flex="1"
-        minH="220px"
-        maxH="320px"
-        overflowY="auto"
-        p={3}
-        bg={bg}
-        borderWidth="1px"
-        borderColor={borderColor}
-        borderRadius="md"
+    <Flex h={PANEL_HEADER_HEIGHT} align="center" mb={2}>
+      <Text
+        fontSize="xs"
+        fontWeight="semibold"
+        textTransform="uppercase"
+        letterSpacing="wide"
+        color={accentColor}
       >
-        <Text
-          as="pre"
-          whiteSpace="pre-wrap"
-          wordBreak="break-word"
+        {label}
+      </Text>
+    </Flex>
+
+    <ImportDiffHighlight parts={diffParts} side={diffSide} emptyLabel={diffEmptyLabel} />
+
+    {editable ? (
+      <Box mt={3}>
+        <Text fontSize="xs" fontWeight="medium" mb={1} color={isDark ? 'gray.400' : 'gray.600'}>
+          {editLabel}
+        </Text>
+        <Textarea
+          value={value}
+          onChange={event => onChange(event.target.value)}
+          placeholder={placeholder || emptyLabel}
+          minH="120px"
+          maxH="180px"
+          resize="vertical"
+          p={3}
+          bg={panelBg}
+          borderWidth="1px"
+          borderColor={panelBorder}
+          borderRadius="md"
           fontSize="sm"
           fontFamily="mono"
-          color={textColor}
-          m={0}
-        >
-          {value || emptyLabel}
-        </Text>
+          color={panelText}
+          whiteSpace="pre-wrap"
+        />
       </Box>
+    ) : (
+      <Box mt={3} minH="148px" aria-hidden />
     )}
   </Box>
 );
@@ -147,6 +186,21 @@ export const ImportReviewModal = ({
         imported: currentChange.newValue,
       })
     : { current: '', imported: '' };
+
+  const { current: currentValue, imported: importedValue } = currentPanelEdits;
+
+  const diffParts = useMemo(
+    () => diffTextSideBySide(currentValue, importedValue),
+    [currentValue, importedValue]
+  );
+
+  const getLocalizedChangeType = (type: ImportChangeType) =>
+    t(`editor.import.review.changeTypes.${getChangeTypeKey(type)}`);
+
+  const getLocalizedChangeLabel = (change: ImportChange) => {
+    const params = change.contextTitle ? { title: change.contextTitle } : undefined;
+    return t(`editor.import.review.changeLabels.${getChangeLabelKey(change.type)}`, params);
+  };
 
   const updatePanelEdit = useCallback(
     (side: 'current' | 'imported', value: string) => {
@@ -249,7 +303,7 @@ export const ImportReviewModal = ({
               })}
             </Text>
             <Badge colorPalette="blue" variant="subtle">
-              {formatChangeType(currentChange.type)}
+              {getLocalizedChangeType(currentChange.type)}
             </Badge>
           </Flex>
 
@@ -260,46 +314,80 @@ export const ImportReviewModal = ({
           </Progress.Root>
 
           <Text fontWeight="semibold" fontSize="md">
-            {currentChange.label}
+            {getLocalizedChangeLabel(currentChange)}
           </Text>
+
+          <Flex gap={3} flexWrap="wrap" fontSize="xs" color={isDark ? 'gray.400' : 'gray.600'}>
+            <Flex align="center" gap={1.5}>
+              <Box
+                w="3"
+                h="3"
+                borderRadius="sm"
+                bg={isDark ? 'rgba(254, 178, 178, 0.35)' : 'red.200'}
+              />
+              {t('editor.import.review.legendRemoved')}
+            </Flex>
+            <Flex align="center" gap={1.5}>
+              <Box
+                w="3"
+                h="3"
+                borderRadius="sm"
+                bg={isDark ? 'rgba(167, 243, 208, 0.35)' : 'green.200'}
+              />
+              {t('editor.import.review.legendAdded')}
+            </Flex>
+          </Flex>
 
           <Text fontSize="sm" color={isDark ? 'gray.400' : 'gray.600'}>
             {t('editor.import.review.editHint')}
           </Text>
 
+          {!canEditImported ? <Box minH={PANEL_HEADER_HEIGHT} mb={2} aria-hidden /> : null}
+
+          {canEditImported && (
+            <Flex minH={PANEL_HEADER_HEIGHT} align="center" mb={2}>
+              <Button size="xs" variant="ghost" color={headerText} onClick={copyImportedToCurrent}>
+                {t('editor.import.review.copyToCurrent')}
+              </Button>
+            </Flex>
+          )}
+
           <Flex direction={{ base: 'column', md: 'row' }} gap={4} align="stretch">
-            <Box flex="1" minW={0} display="flex" flexDirection="column">
-              {canEditImported && (
-                <Button
-                  alignSelf="flex-start"
-                  size="xs"
-                  variant="ghost"
-                  mb={2}
-                  color={headerText}
-                  onClick={copyImportedToCurrent}
-                >
-                  {t('editor.import.review.copyToCurrent')}
-                </Button>
-              )}
-              <EditableComparisonPanel
-                label={t('editor.import.review.current')}
-                value={currentPanelEdits.current}
-                onChange={value => updatePanelEdit('current', value)}
-                editable={canEditCurrent}
-                emptyLabel={
-                  isAddition
-                    ? t('editor.import.review.emptyCurrent')
-                    : t('editor.import.review.emptyValue')
-                }
-                accentColor={isRemoval ? removedAccent : headerText}
-                bg={panelBg}
-                borderColor={panelBorder}
-                textColor={panelText}
-                placeholder={t('editor.import.review.currentPlaceholder')}
-              />
-            </Box>
-            <EditableComparisonPanel
+            <ComparisonColumn
+              label={t('editor.import.review.current')}
+              accentColor={isRemoval ? removedAccent : headerText}
+              diffParts={diffParts.oldParts}
+              diffSide="old"
+              diffEmptyLabel={
+                isAddition
+                  ? t('editor.import.review.emptyCurrent')
+                  : t('editor.import.review.emptyValue')
+              }
+              value={currentPanelEdits.current}
+              onChange={value => updatePanelEdit('current', value)}
+              editable={canEditCurrent}
+              emptyLabel={
+                isAddition
+                  ? t('editor.import.review.emptyCurrent')
+                  : t('editor.import.review.emptyValue')
+              }
+              editLabel={t('editor.import.review.editCurrent')}
+              panelBg={panelBg}
+              panelBorder={panelBorder}
+              panelText={panelText}
+              placeholder={t('editor.import.review.currentPlaceholder')}
+              isDark={isDark}
+            />
+            <ComparisonColumn
               label={t('editor.import.review.imported')}
+              accentColor={isAddition ? addedAccent : headerText}
+              diffParts={diffParts.newParts}
+              diffSide="new"
+              diffEmptyLabel={
+                isRemoval
+                  ? t('editor.import.review.emptyImported')
+                  : t('editor.import.review.emptyValue')
+              }
               value={currentPanelEdits.imported}
               onChange={value => updatePanelEdit('imported', value)}
               editable={canEditImported}
@@ -308,11 +396,12 @@ export const ImportReviewModal = ({
                   ? t('editor.import.review.emptyImported')
                   : t('editor.import.review.emptyValue')
               }
-              accentColor={isAddition ? addedAccent : headerText}
-              bg={panelBg}
-              borderColor={panelBorder}
-              textColor={panelText}
+              editLabel={t('editor.import.review.editImported')}
+              panelBg={panelBg}
+              panelBorder={panelBorder}
+              panelText={panelText}
               placeholder={t('editor.import.review.importedPlaceholder')}
+              isDark={isDark}
             />
           </Flex>
         </Dialog.Body>

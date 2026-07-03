@@ -353,6 +353,28 @@
         "copyToCurrent": "Copy to my version",
         "currentPlaceholder": "Your version (editable)",
         "importedPlaceholder": "Imported version (editable)",
+        "editCurrent": "Edit your version",
+        "editImported": "Edit imported version",
+        "legendRemoved": "Removed or changed in your version",
+        "legendAdded": "Added or changed in import",
+        "changeTypes": {
+          "bookTitle": "Title",
+          "bookAuthor": "Author",
+          "bookDescription": "Description",
+          "chapterTitle": "Chapter title",
+          "chapterContent": "Chapter content",
+          "chapterAdd": "New chapter",
+          "chapterRemove": "Remove chapter"
+        },
+        "changeLabels": {
+          "bookTitle": "Book title",
+          "bookAuthor": "Author",
+          "bookDescription": "Description",
+          "chapterTitle": "Chapter title: {title}",
+          "chapterContent": "Chapter content: {title}",
+          "chapterAdd": "New chapter: {title}",
+          "chapterRemove": "Remove chapter: {title}"
+        },
         "noChangesTitle": "No changes found",
         "noChangesMessage": "The markdown file matches your current book.",
         "successTitle": "Import review complete",

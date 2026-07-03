@@ -29,6 +29,7 @@ export interface ImportChange {
   id: string;
   type: ImportChangeType;
   label: string;
+  contextTitle?: string;
   chapterId?: string;
   importedChapterIndex?: number;
   insertAtIndex?: number;
@@ -159,6 +160,7 @@ export function computeImportDiff(existingBook: Book, importedBook: Book): Impor
         id: uuidv4(),
         type: 'chapter-title',
         label: `Chapter title: ${existingChapter.title}`,
+        contextTitle: existingChapter.title,
         chapterId: existingChapter.id,
         importedChapterIndex: match.importedIndex,
         oldValue: existingChapter.title,
@@ -174,6 +176,7 @@ export function computeImportDiff(existingBook: Book, importedBook: Book): Impor
         id: uuidv4(),
         type: 'chapter-content',
         label: `Chapter content: ${importedChapter.title}`,
+        contextTitle: importedChapter.title,
         chapterId: existingChapter.id,
         importedChapterIndex: match.importedIndex,
         oldValue: contentToDisplay(existingChapter.content),
@@ -189,6 +192,7 @@ export function computeImportDiff(existingBook: Book, importedBook: Book): Impor
       id: uuidv4(),
       type: 'chapter-add',
       label: `New chapter: ${importedChapter.title}`,
+      contextTitle: importedChapter.title,
       importedChapterIndex: importedIndex,
       insertAtIndex: importedIndex,
       oldValue: '',
@@ -203,6 +207,7 @@ export function computeImportDiff(existingBook: Book, importedBook: Book): Impor
       id: uuidv4(),
       type: 'chapter-remove',
       label: `Remove chapter: ${existingChapter.title}`,
+      contextTitle: existingChapter.title,
       chapterId: existingChapter.id,
       oldValue: `${existingChapter.title}\n\n${contentToDisplay(existingChapter.content)}`.trim(),
       newValue: '',
