@@ -41,6 +41,7 @@ export const ImportModal = observer(({ isOpen, onClose, currentBook }: ImportMod
   const [importedBookForReview, setImportedBookForReview] = useState<Book | null>(null);
   const [isReviewOpen, setIsReviewOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const skipImportDialogCloseRef = useRef(false);
   const toast = useToast();
 
   const resetState = () => {
@@ -57,6 +58,19 @@ export const ImportModal = observer(({ isOpen, onClose, currentBook }: ImportMod
   const handleClose = () => {
     resetState();
     onClose();
+  };
+
+  const handleImportDialogClose = () => {
+    if (skipImportDialogCloseRef.current) {
+      skipImportDialogCloseRef.current = false;
+      return;
+    }
+
+    handleClose();
+  };
+
+  const handleReviewDialogClose = () => {
+    setIsReviewOpen(false);
   };
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -112,6 +126,7 @@ export const ImportModal = observer(({ isOpen, onClose, currentBook }: ImportMod
           return;
         }
 
+        skipImportDialogCloseRef.current = true;
         setReviewChanges(changes);
         setImportedBookForReview(importedBook);
         setIsReviewOpen(true);
@@ -164,13 +179,13 @@ export const ImportModal = observer(({ isOpen, onClose, currentBook }: ImportMod
     <>
       <DialogWrapper
         isOpen={isOpen && !isReviewOpen}
-        onClose={handleClose}
+        onClose={handleImportDialogClose}
         pt={{ base: '2vh', md: '10vh' }}
       >
         <DialogHeader
           title={t('editor.import.title')}
           icon={FileUp}
-          onClose={handleClose}
+          onClose={handleImportDialogClose}
           bg={headerBg}
           iconBg={headerAccent}
           iconColor={headerText}
@@ -297,7 +312,7 @@ export const ImportModal = observer(({ isOpen, onClose, currentBook }: ImportMod
       {importedBookForReview && reviewChanges && (
         <ImportReviewModal
           isOpen={isReviewOpen}
-          onClose={() => setIsReviewOpen(false)}
+          onClose={handleReviewDialogClose}
           changes={reviewChanges}
           importedBook={importedBookForReview}
           onComplete={handleReviewComplete}
