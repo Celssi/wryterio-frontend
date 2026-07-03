@@ -130,12 +130,21 @@ export const ImportModal = observer(({ isOpen, onClose, currentBook }: ImportMod
     }
   };
 
-  const handleReviewComplete = async (decisions: Record<string, 'accept' | 'reject'>) => {
+  const handleReviewComplete = async (
+    result: import('@/services/importDiffService').ImportReviewResult
+  ) => {
     if (!importedBookForReview || !reviewChanges) return;
 
-    const acceptedCount = reviewChanges.filter(change => decisions[change.id] === 'accept').length;
+    const acceptedCount = reviewChanges.filter(
+      change => result.decisions[change.id] === 'accept'
+    ).length;
 
-    await bookOperationsStore.applyImportChanges(reviewChanges, decisions, importedBookForReview);
+    await bookOperationsStore.applyImportChanges(
+      reviewChanges,
+      result.decisions,
+      importedBookForReview,
+      result.edits
+    );
 
     toast.success(
       t('editor.import.review.successTitle'),

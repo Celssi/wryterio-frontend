@@ -1,6 +1,13 @@
 import { Book } from '@/models';
 import { auth, bookService, firestoreService } from '@/services';
-import { ImportChange, ImportChangeDecision } from '@/services/importDiffService';
+import {
+  getImportChangeEdits,
+  ImportChange,
+  ImportChangeDecision,
+  ImportReviewEdits,
+  parseChapterAddMarkdown,
+} from '@/services/importDiffService';
+import { markdownToHtml } from '@/utils/markdownToHtml';
 import { makeAutoObservable, runInAction } from 'mobx';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -67,26 +74,35 @@ export class BookOperationsStore implements IBookOperationsStore {
   async applyImportChanges(
     changes: ImportChange[],
     decisions: Record<string, ImportChangeDecision>,
-    importedBook: Book
+    _importedBook: Book,
+    edits: ImportReviewEdits = {}
   ) {
     if (!bookStateStore.currentBook) return;
 
     let updatedBook = { ...bookStateStore.currentBook };
     const acceptedChanges = changes.filter(change => decisions[change.id] === 'accept');
+    const rejectedChanges = changes.filter(change => decisions[change.id] === 'reject');
 
-    const applyBookField = (
-      type: Extract<ImportChange['type'], 'book-title' | 'book-author' | 'book-description'>,
-      field: 'title' | 'author' | 'description'
-    ) => {
-      const change = acceptedChanges.find(item => item.type === type);
-      if (change) {
-        updatedBook = { ...updatedBook, [field]: change.newValue };
-      }
+    const applyBookField = (field: 'title' | 'author' | 'description', value: string) => {
+      updatedBook = { ...updatedBook, [field]: value };
     };
 
-    applyBookField('book-title', 'title');
-    applyBookField('book-author', 'author');
-    applyBookField('book-description', 'description');
+    for (const change of acceptedChanges) {
+      if (
+        change.type === 'book-title' ||
+        change.type === 'book-author' ||
+        change.type === 'book-description'
+      ) {
+        const { imported } = getImportChangeEdits(change, edits);
+        const field =
+          change.type === 'book-title'
+            ? 'title'
+            : change.type === 'book-author'
+              ? 'author'
+              : 'description';
+        applyBookField(field, imported);
+      }
+    }
 
     const removeChanges = acceptedChanges
       .filter(change => change.type === 'chapter-remove' && change.chapterId)
@@ -104,26 +120,17 @@ export class BookOperationsStore implements IBookOperationsStore {
 
     for (const change of acceptedChanges) {
       if (change.type === 'chapter-title' && change.chapterId) {
-        updatedBook = bookService.updateChapterTitle(
-          updatedBook,
-          change.chapterId,
-          change.newValue
-        );
+        const { imported } = getImportChangeEdits(change, edits);
+        updatedBook = bookService.updateChapterTitle(updatedBook, change.chapterId, imported);
       }
 
-      if (
-        change.type === 'chapter-content' &&
-        change.chapterId &&
-        change.importedChapterIndex !== undefined
-      ) {
-        const importedChapter = importedBook.chapters[change.importedChapterIndex];
-        if (importedChapter) {
-          updatedBook = bookService.updateChapterContent(
-            updatedBook,
-            change.chapterId,
-            importedChapter.content
-          );
-        }
+      if (change.type === 'chapter-content' && change.chapterId) {
+        const { imported } = getImportChangeEdits(change, edits);
+        updatedBook = bookService.updateChapterContent(
+          updatedBook,
+          change.chapterId,
+          await markdownToHtml(imported)
+        );
       }
     }
 
@@ -136,15 +143,13 @@ export class BookOperationsStore implements IBookOperationsStore {
       );
 
     for (const change of addChanges) {
-      if (change.importedChapterIndex === undefined) continue;
-
-      const importedChapter = importedBook.chapters[change.importedChapterIndex];
-      if (!importedChapter) continue;
+      const { imported } = getImportChangeEdits(change, edits);
+      const { title, contentMarkdown } = parseChapterAddMarkdown(imported);
 
       const newChapter = {
         id: uuidv4(),
-        title: importedChapter.title,
-        content: importedChapter.content,
+        title,
+        content: await markdownToHtml(contentMarkdown),
       };
 
       updatedBook = bookService.insertChapter(
@@ -152,6 +157,47 @@ export class BookOperationsStore implements IBookOperationsStore {
         newChapter,
         change.insertAtIndex ?? updatedBook.chapters.length
       );
+    }
+
+    for (const change of rejectedChanges) {
+      const { current } = getImportChangeEdits(change, edits);
+      if (current === change.oldValue) continue;
+
+      if (
+        change.type === 'book-title' ||
+        change.type === 'book-author' ||
+        change.type === 'book-description'
+      ) {
+        const field =
+          change.type === 'book-title'
+            ? 'title'
+            : change.type === 'book-author'
+              ? 'author'
+              : 'description';
+        applyBookField(field, current);
+      }
+
+      if (change.type === 'chapter-title' && change.chapterId) {
+        updatedBook = bookService.updateChapterTitle(updatedBook, change.chapterId, current);
+      }
+
+      if (change.type === 'chapter-content' && change.chapterId) {
+        updatedBook = bookService.updateChapterContent(
+          updatedBook,
+          change.chapterId,
+          await markdownToHtml(current)
+        );
+      }
+
+      if (change.type === 'chapter-remove' && change.chapterId) {
+        const { title, contentMarkdown } = parseChapterAddMarkdown(current);
+        updatedBook = bookService.updateChapterTitle(updatedBook, change.chapterId, title);
+        updatedBook = bookService.updateChapterContent(
+          updatedBook,
+          change.chapterId,
+          await markdownToHtml(contentMarkdown)
+        );
+      }
     }
 
     const removedChapterIds = removeChanges

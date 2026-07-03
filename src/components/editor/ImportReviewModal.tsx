@@ -3,8 +3,14 @@
 import { DialogActionButton, DialogHeader, DialogWrapper, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { Book } from '@/models';
-import { formatChangeType, ImportChange } from '@/services/importDiffService';
-import { Badge, Box, Dialog, Flex, Progress, Text } from '@chakra-ui/react';
+import {
+  createInitialReviewEdits,
+  formatChangeType,
+  ImportChange,
+  ImportReviewEdits,
+  ImportReviewResult,
+} from '@/services/importDiffService';
+import { Badge, Box, Button, Dialog, Flex, Progress, Text, Textarea } from '@chakra-ui/react';
 import { Check, FileDiff, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 
@@ -13,25 +19,31 @@ interface ImportReviewModalProps {
   onClose: () => void;
   changes: ImportChange[];
   importedBook: Book;
-  onComplete: (decisions: Record<string, 'accept' | 'reject'>) => Promise<void>;
+  onComplete: (result: ImportReviewResult) => Promise<void>;
 }
 
-const ComparisonPanel = ({
+const EditableComparisonPanel = ({
   label,
   value,
+  onChange,
+  editable,
   emptyLabel,
   accentColor,
   bg,
   borderColor,
   textColor,
+  placeholder,
 }: {
   label: string;
   value: string;
+  onChange: (value: string) => void;
+  editable: boolean;
   emptyLabel: string;
   accentColor: string;
   bg: string;
   borderColor: string;
   textColor: string;
+  placeholder?: string;
 }) => (
   <Box flex="1" minW={0} display="flex" flexDirection="column">
     <Text
@@ -44,29 +56,50 @@ const ComparisonPanel = ({
     >
       {label}
     </Text>
-    <Box
-      flex="1"
-      minH="220px"
-      maxH="320px"
-      overflowY="auto"
-      p={3}
-      bg={bg}
-      borderWidth="1px"
-      borderColor={borderColor}
-      borderRadius="md"
-    >
-      <Text
-        as="pre"
-        whiteSpace="pre-wrap"
-        wordBreak="break-word"
+    {editable ? (
+      <Textarea
+        value={value}
+        onChange={event => onChange(event.target.value)}
+        placeholder={placeholder || emptyLabel}
+        flex="1"
+        minH="220px"
+        maxH="320px"
+        resize="vertical"
+        p={3}
+        bg={bg}
+        borderWidth="1px"
+        borderColor={borderColor}
+        borderRadius="md"
         fontSize="sm"
         fontFamily="mono"
         color={textColor}
-        m={0}
+        whiteSpace="pre-wrap"
+      />
+    ) : (
+      <Box
+        flex="1"
+        minH="220px"
+        maxH="320px"
+        overflowY="auto"
+        p={3}
+        bg={bg}
+        borderWidth="1px"
+        borderColor={borderColor}
+        borderRadius="md"
       >
-        {value || emptyLabel}
-      </Text>
-    </Box>
+        <Text
+          as="pre"
+          whiteSpace="pre-wrap"
+          wordBreak="break-word"
+          fontSize="sm"
+          fontFamily="mono"
+          color={textColor}
+          m={0}
+        >
+          {value || emptyLabel}
+        </Text>
+      </Box>
+    )}
   </Box>
 );
 
@@ -91,12 +124,14 @@ export const ImportReviewModal = ({
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [decisions, setDecisions] = useState<Record<string, 'accept' | 'reject'>>({});
+  const [panelEdits, setPanelEdits] = useState<ImportReviewEdits>({});
   const [isApplying, setIsApplying] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
       setCurrentIndex(0);
       setDecisions({});
+      setPanelEdits(createInitialReviewEdits(changes));
       setIsApplying(false);
     }
   }, [isOpen, changes]);
@@ -106,17 +141,47 @@ export const ImportReviewModal = ({
   const reviewedCount = Object.keys(decisions).length;
   const progressValue = totalChanges > 0 ? (reviewedCount / totalChanges) * 100 : 0;
 
+  const currentPanelEdits = currentChange
+    ? (panelEdits[currentChange.id] ?? {
+        current: currentChange.oldValue,
+        imported: currentChange.newValue,
+      })
+    : { current: '', imported: '' };
+
+  const updatePanelEdit = useCallback(
+    (side: 'current' | 'imported', value: string) => {
+      if (!currentChange) return;
+
+      setPanelEdits(previous => ({
+        ...previous,
+        [currentChange.id]: {
+          ...(previous[currentChange.id] ?? {
+            current: currentChange.oldValue,
+            imported: currentChange.newValue,
+          }),
+          [side]: value,
+        },
+      }));
+    },
+    [currentChange]
+  );
+
+  const copyImportedToCurrent = () => {
+    if (!currentChange) return;
+    updatePanelEdit('current', currentPanelEdits.imported);
+  };
+
   const finishReview = useCallback(
     async (finalDecisions: Record<string, 'accept' | 'reject'>) => {
       setIsApplying(true);
       try {
-        await onComplete(finalDecisions);
+        await onComplete({ decisions: finalDecisions, edits: panelEdits });
         onClose();
       } finally {
         setIsApplying(false);
       }
     },
-    [onComplete, onClose]
+    [onComplete, onClose, panelEdits]
   );
 
   const advanceWithDecision = useCallback(
@@ -158,6 +223,8 @@ export const ImportReviewModal = ({
 
   const isRemoval = currentChange.type === 'chapter-remove';
   const isAddition = currentChange.type === 'chapter-add';
+  const canEditCurrent = !isAddition;
+  const canEditImported = !isRemoval;
 
   return (
     <DialogWrapper isOpen={isOpen} onClose={onClose} maxW="860px" pt={{ base: '2vh', md: '6vh' }}>
@@ -196,23 +263,46 @@ export const ImportReviewModal = ({
             {currentChange.label}
           </Text>
 
+          <Text fontSize="sm" color={isDark ? 'gray.400' : 'gray.600'}>
+            {t('editor.import.review.editHint')}
+          </Text>
+
           <Flex direction={{ base: 'column', md: 'row' }} gap={4} align="stretch">
-            <ComparisonPanel
-              label={t('editor.import.review.current')}
-              value={currentChange.oldValue}
-              emptyLabel={
-                isAddition
-                  ? t('editor.import.review.emptyCurrent')
-                  : t('editor.import.review.emptyValue')
-              }
-              accentColor={isRemoval ? removedAccent : headerText}
-              bg={panelBg}
-              borderColor={panelBorder}
-              textColor={panelText}
-            />
-            <ComparisonPanel
+            <Box flex="1" minW={0} display="flex" flexDirection="column">
+              {canEditImported && (
+                <Button
+                  alignSelf="flex-start"
+                  size="xs"
+                  variant="ghost"
+                  mb={2}
+                  color={headerText}
+                  onClick={copyImportedToCurrent}
+                >
+                  {t('editor.import.review.copyToCurrent')}
+                </Button>
+              )}
+              <EditableComparisonPanel
+                label={t('editor.import.review.current')}
+                value={currentPanelEdits.current}
+                onChange={value => updatePanelEdit('current', value)}
+                editable={canEditCurrent}
+                emptyLabel={
+                  isAddition
+                    ? t('editor.import.review.emptyCurrent')
+                    : t('editor.import.review.emptyValue')
+                }
+                accentColor={isRemoval ? removedAccent : headerText}
+                bg={panelBg}
+                borderColor={panelBorder}
+                textColor={panelText}
+                placeholder={t('editor.import.review.currentPlaceholder')}
+              />
+            </Box>
+            <EditableComparisonPanel
               label={t('editor.import.review.imported')}
-              value={currentChange.newValue}
+              value={currentPanelEdits.imported}
+              onChange={value => updatePanelEdit('imported', value)}
+              editable={canEditImported}
               emptyLabel={
                 isRemoval
                   ? t('editor.import.review.emptyImported')
@@ -222,6 +312,7 @@ export const ImportReviewModal = ({
               bg={panelBg}
               borderColor={panelBorder}
               textColor={panelText}
+              placeholder={t('editor.import.review.importedPlaceholder')}
             />
           </Flex>
         </Dialog.Body>
@@ -258,7 +349,7 @@ export const ImportReviewModal = ({
               onClick={() => advanceWithDecision('reject')}
               disabled={isApplying}
             >
-              {t('editor.import.review.reject')}
+              {t('editor.import.review.keepCurrent')}
             </DialogActionButton>
             <DialogActionButton
               icon={Check}

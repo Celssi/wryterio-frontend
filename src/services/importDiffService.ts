@@ -13,6 +13,18 @@ export type ImportChangeType =
 
 export type ImportChangeDecision = 'accept' | 'reject';
 
+export interface ImportChangePanelEdits {
+  current: string;
+  imported: string;
+}
+
+export type ImportReviewEdits = Record<string, ImportChangePanelEdits>;
+
+export interface ImportReviewResult {
+  decisions: Record<string, ImportChangeDecision>;
+  edits: ImportReviewEdits;
+}
+
 export interface ImportChange {
   id: string;
   type: ImportChangeType;
@@ -217,4 +229,34 @@ export function formatChangeType(type: ImportChangeType): string {
     case 'chapter-remove':
       return 'Remove chapter';
   }
+}
+
+export function createInitialReviewEdits(changes: ImportChange[]): ImportReviewEdits {
+  return Object.fromEntries(
+    changes.map(change => [change.id, { current: change.oldValue, imported: change.newValue }])
+  );
+}
+
+export function getImportChangeEdits(
+  change: ImportChange,
+  edits: ImportReviewEdits | undefined
+): ImportChangePanelEdits {
+  return edits?.[change.id] ?? { current: change.oldValue, imported: change.newValue };
+}
+
+export function parseChapterAddMarkdown(value: string): { title: string; contentMarkdown: string } {
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return { title: 'Untitled chapter', contentMarkdown: '' };
+  }
+
+  const separatorIndex = trimmed.indexOf('\n');
+  if (separatorIndex === -1) {
+    return { title: trimmed, contentMarkdown: '' };
+  }
+
+  return {
+    title: trimmed.slice(0, separatorIndex).trim() || 'Untitled chapter',
+    contentMarkdown: trimmed.slice(separatorIndex).trim(),
+  };
 }
