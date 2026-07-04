@@ -13,9 +13,22 @@ import {
 import { diffTextSideBySide } from '@/utils/textDiff';
 import { Badge, Box, Button, Dialog, Flex, Progress, Text, Textarea } from '@chakra-ui/react';
 import { Check, FileDiff, X } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { type RefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { ImportDiffHighlight } from './ImportDiffHighlight';
+
+function syncScrollPosition(source: HTMLElement, target: HTMLElement) {
+  const sourceScrollable = source.scrollHeight - source.clientHeight;
+  const targetScrollable = target.scrollHeight - target.clientHeight;
+
+  if (sourceScrollable <= 0) {
+    target.scrollTop = 0;
+    return;
+  }
+
+  const ratio = source.scrollTop / sourceScrollable;
+  target.scrollTop = ratio * Math.max(targetScrollable, 0);
+}
 
 interface ImportReviewModalProps {
   isOpen: boolean;
@@ -81,6 +94,10 @@ const ComparisonColumn = ({
   panelText,
   placeholder,
   isDark,
+  previewRef,
+  partnerPreviewRef,
+  scrollLockRef,
+  resetKey,
 }: {
   label: string;
   accentColor: string;
@@ -97,50 +114,110 @@ const ComparisonColumn = ({
   panelText: string;
   placeholder?: string;
   isDark: boolean;
-}) => (
-  <Box flex="1" minW={0} display="flex" flexDirection="column">
-    <Flex h={PANEL_HEADER_HEIGHT} align="center" mb={2}>
-      <Text
-        fontSize="xs"
-        fontWeight="semibold"
-        textTransform="uppercase"
-        letterSpacing="wide"
-        color={accentColor}
-      >
-        {label}
-      </Text>
-    </Flex>
+  previewRef: RefObject<HTMLDivElement | null>;
+  partnerPreviewRef: RefObject<HTMLDivElement | null>;
+  scrollLockRef: RefObject<boolean>;
+  resetKey: string;
+}) => {
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-    <ImportDiffHighlight parts={diffParts} side={diffSide} emptyLabel={diffEmptyLabel} />
+  useEffect(() => {
+    previewRef.current?.scrollTo({ top: 0 });
+    textareaRef.current?.scrollTo({ top: 0 });
+  }, [resetKey, previewRef]);
 
-    {editable ? (
-      <Box mt={3}>
-        <Text fontSize="xs" fontWeight="medium" mb={1} color={isDark ? 'gray.400' : 'gray.600'}>
-          {editLabel}
+  const runSyncedScroll = useCallback(
+    (fn: () => void) => {
+      if (scrollLockRef.current) return;
+
+      scrollLockRef.current = true;
+      fn();
+      requestAnimationFrame(() => {
+        scrollLockRef.current = false;
+      });
+    },
+    [scrollLockRef]
+  );
+
+  const handlePreviewScroll = useCallback(() => {
+    const preview = previewRef.current;
+    if (!preview) return;
+
+    runSyncedScroll(() => {
+      if (textareaRef.current) {
+        syncScrollPosition(preview, textareaRef.current);
+      }
+
+      if (partnerPreviewRef.current) {
+        syncScrollPosition(preview, partnerPreviewRef.current);
+      }
+    });
+  }, [partnerPreviewRef, previewRef, runSyncedScroll]);
+
+  const handleTextareaScroll = useCallback(() => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+
+    runSyncedScroll(() => {
+      if (previewRef.current) {
+        syncScrollPosition(textarea, previewRef.current);
+      }
+    });
+  }, [previewRef, runSyncedScroll]);
+
+  return (
+    <Box flex="1" minW={0} display="flex" flexDirection="column">
+      <Flex h={PANEL_HEADER_HEIGHT} align="center" mb={2}>
+        <Text
+          fontSize="xs"
+          fontWeight="semibold"
+          textTransform="uppercase"
+          letterSpacing="wide"
+          color={accentColor}
+        >
+          {label}
         </Text>
-        <Textarea
-          value={value}
-          onChange={event => onChange(event.target.value)}
-          placeholder={placeholder || emptyLabel}
-          minH="120px"
-          maxH="180px"
-          resize="vertical"
-          p={3}
-          bg={panelBg}
-          borderWidth="1px"
-          borderColor={panelBorder}
-          borderRadius="md"
-          fontSize="sm"
-          fontFamily="mono"
-          color={panelText}
-          whiteSpace="pre-wrap"
-        />
-      </Box>
-    ) : (
-      <Box mt={3} minH="148px" aria-hidden />
-    )}
-  </Box>
-);
+      </Flex>
+
+      <ImportDiffHighlight
+        ref={previewRef}
+        parts={diffParts}
+        side={diffSide}
+        emptyLabel={diffEmptyLabel}
+        onScroll={handlePreviewScroll}
+      />
+
+      {editable ? (
+        <Box mt={3}>
+          <Text fontSize="xs" fontWeight="medium" mb={1} color={isDark ? 'gray.400' : 'gray.600'}>
+            {editLabel}
+          </Text>
+          <Textarea
+            ref={textareaRef}
+            value={value}
+            onChange={event => onChange(event.target.value)}
+            onScroll={handleTextareaScroll}
+            placeholder={placeholder || emptyLabel}
+            minH="120px"
+            maxH="180px"
+            resize="vertical"
+            p={3}
+            bg={panelBg}
+            borderWidth="1px"
+            borderColor={panelBorder}
+            borderRadius="md"
+            fontSize="sm"
+            fontFamily="mono"
+            color={panelText}
+            whiteSpace="pre-wrap"
+          />
+        </Box>
+      ) : (
+        <Box mt={3} minH="148px" aria-hidden />
+      )}
+    </Box>
+  );
+};
 
 export const ImportReviewModal = ({
   isOpen,
@@ -165,6 +242,9 @@ export const ImportReviewModal = ({
   const [decisions, setDecisions] = useState<Record<string, 'accept' | 'reject'>>({});
   const [panelEdits, setPanelEdits] = useState<ImportReviewEdits>({});
   const [isApplying, setIsApplying] = useState(false);
+  const leftPreviewRef = useRef<HTMLDivElement>(null);
+  const rightPreviewRef = useRef<HTMLDivElement>(null);
+  const scrollLockRef = useRef(false);
 
   useEffect(() => {
     if (isOpen) {
@@ -377,6 +457,10 @@ export const ImportReviewModal = ({
               panelText={panelText}
               placeholder={t('editor.import.review.currentPlaceholder')}
               isDark={isDark}
+              previewRef={leftPreviewRef}
+              partnerPreviewRef={rightPreviewRef}
+              scrollLockRef={scrollLockRef}
+              resetKey={currentChange.id}
             />
             <ComparisonColumn
               label={t('editor.import.review.imported')}
@@ -402,6 +486,10 @@ export const ImportReviewModal = ({
               panelText={panelText}
               placeholder={t('editor.import.review.importedPlaceholder')}
               isDark={isDark}
+              previewRef={rightPreviewRef}
+              partnerPreviewRef={leftPreviewRef}
+              scrollLockRef={scrollLockRef}
+              resetKey={currentChange.id}
             />
           </Flex>
         </Dialog.Body>
