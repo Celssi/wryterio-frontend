@@ -3,7 +3,7 @@
 import { useThemeValues } from '@/components/ui';
 import { DiffPart } from '@/utils/textDiff';
 import { Box, Text } from '@chakra-ui/react';
-import { forwardRef, type UIEvent } from 'react';
+import { forwardRef } from 'react';
 
 interface ImportDiffHighlightProps {
   parts: DiffPart[];
@@ -11,11 +11,11 @@ interface ImportDiffHighlightProps {
   emptyLabel: string;
   minH?: string;
   maxH?: string;
-  onScroll?: (event: UIEvent<HTMLDivElement>) => void;
+  embedded?: boolean;
 }
 
 export const ImportDiffHighlight = forwardRef<HTMLDivElement, ImportDiffHighlightProps>(
-  ({ parts, side, emptyLabel, minH = '220px', maxH = '320px', onScroll }, ref) => {
+  ({ parts, side, emptyLabel, minH = '220px', maxH = '320px', embedded = false }, ref) => {
     const { colorMode } = useThemeValues();
     const isDark = colorMode === 'dark';
 
@@ -32,15 +32,14 @@ export const ImportDiffHighlight = forwardRef<HTMLDivElement, ImportDiffHighligh
     return (
       <Box
         ref={ref}
-        onScroll={onScroll}
-        minH={minH}
-        maxH={maxH}
-        overflowY="auto"
+        minH={embedded ? undefined : minH}
+        maxH={embedded ? undefined : maxH}
+        overflowY={embedded ? undefined : 'auto'}
         p={3}
         bg={panelBg}
-        borderWidth="1px"
+        borderWidth={embedded ? 0 : '1px'}
         borderColor={panelBorder}
-        borderRadius="md"
+        borderRadius={embedded ? undefined : 'md'}
       >
         <Text
           as="pre"

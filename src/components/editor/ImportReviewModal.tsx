@@ -13,22 +13,9 @@ import {
 import { diffTextSideBySide } from '@/utils/textDiff';
 import { Badge, Box, Button, Dialog, Flex, Progress, Text, Textarea } from '@chakra-ui/react';
 import { Check, FileDiff, X } from 'lucide-react';
-import { type RefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { ImportDiffHighlight } from './ImportDiffHighlight';
-
-function syncScrollPosition(source: HTMLElement, target: HTMLElement) {
-  const sourceScrollable = source.scrollHeight - source.clientHeight;
-  const targetScrollable = target.scrollHeight - target.clientHeight;
-
-  if (sourceScrollable <= 0) {
-    target.scrollTop = 0;
-    return;
-  }
-
-  const ratio = source.scrollTop / sourceScrollable;
-  target.scrollTop = ratio * Math.max(targetScrollable, 0);
-}
 
 interface ImportReviewModalProps {
   isOpen: boolean;
@@ -38,7 +25,14 @@ interface ImportReviewModalProps {
   onComplete: (result: ImportReviewResult) => Promise<void>;
 }
 
+export interface ImportReviewContentProps {
+  changes: ImportChange[];
+  onComplete: (result: ImportReviewResult) => Promise<void>;
+  onClose: () => void;
+}
+
 const PANEL_HEADER_HEIGHT = '28px';
+const COLUMN_SCROLL_MAX_H = '380px';
 
 function getChangeTypeKey(type: ImportChangeType): string {
   switch (type) {
@@ -94,9 +88,6 @@ const ComparisonColumn = ({
   panelText,
   placeholder,
   isDark,
-  previewRef,
-  partnerPreviewRef,
-  scrollLockRef,
   resetKey,
 }: {
   label: string;
@@ -114,56 +105,15 @@ const ComparisonColumn = ({
   panelText: string;
   placeholder?: string;
   isDark: boolean;
-  previewRef: RefObject<HTMLDivElement | null>;
-  partnerPreviewRef: RefObject<HTMLDivElement | null>;
-  scrollLockRef: RefObject<boolean>;
   resetKey: string;
 }) => {
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    previewRef.current?.scrollTo({ top: 0 });
-    textareaRef.current?.scrollTo({ top: 0 });
-  }, [resetKey, previewRef]);
-
-  const runSyncedScroll = useCallback(
-    (fn: () => void) => {
-      if (scrollLockRef.current) return;
-
-      scrollLockRef.current = true;
-      fn();
-      requestAnimationFrame(() => {
-        scrollLockRef.current = false;
-      });
-    },
-    [scrollLockRef]
-  );
-
-  const handlePreviewScroll = useCallback(() => {
-    const preview = previewRef.current;
-    if (!preview) return;
-
-    runSyncedScroll(() => {
-      if (textareaRef.current) {
-        syncScrollPosition(preview, textareaRef.current);
-      }
-
-      if (partnerPreviewRef.current) {
-        syncScrollPosition(preview, partnerPreviewRef.current);
-      }
-    });
-  }, [partnerPreviewRef, previewRef, runSyncedScroll]);
-
-  const handleTextareaScroll = useCallback(() => {
-    const textarea = textareaRef.current;
-    if (!textarea) return;
-
-    runSyncedScroll(() => {
-      if (previewRef.current) {
-        syncScrollPosition(textarea, previewRef.current);
-      }
-    });
-  }, [previewRef, runSyncedScroll]);
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTop = 0;
+    }
+  }, [resetKey]);
 
   return (
     <Box flex="1" minW={0} display="flex" flexDirection="column">
@@ -179,52 +129,54 @@ const ComparisonColumn = ({
         </Text>
       </Flex>
 
-      <ImportDiffHighlight
-        ref={previewRef}
-        parts={diffParts}
-        side={diffSide}
-        emptyLabel={diffEmptyLabel}
-        onScroll={handlePreviewScroll}
-      />
+      <Box
+        ref={scrollContainerRef}
+        minH="220px"
+        maxH={COLUMN_SCROLL_MAX_H}
+        overflowY="auto"
+        bg={panelBg}
+        borderWidth="1px"
+        borderColor={panelBorder}
+        borderRadius="md"
+      >
+        <ImportDiffHighlight
+          embedded
+          parts={diffParts}
+          side={diffSide}
+          emptyLabel={diffEmptyLabel}
+        />
 
-      {editable ? (
-        <Box mt={3}>
-          <Text fontSize="xs" fontWeight="medium" mb={1} color={isDark ? 'gray.400' : 'gray.600'}>
-            {editLabel}
-          </Text>
-          <Textarea
-            ref={textareaRef}
-            value={value}
-            onChange={event => onChange(event.target.value)}
-            onScroll={handleTextareaScroll}
-            placeholder={placeholder || emptyLabel}
-            minH="120px"
-            maxH="180px"
-            resize="vertical"
-            p={3}
-            bg={panelBg}
-            borderWidth="1px"
-            borderColor={panelBorder}
-            borderRadius="md"
-            fontSize="sm"
-            fontFamily="mono"
-            color={panelText}
-            whiteSpace="pre-wrap"
-          />
-        </Box>
-      ) : (
-        <Box mt={3} minH="148px" aria-hidden />
-      )}
+        {editable ? (
+          <Box px={3} pb={3} pt={2}>
+            <Text fontSize="xs" fontWeight="medium" mb={1} color={isDark ? 'gray.400' : 'gray.600'}>
+              {editLabel}
+            </Text>
+            <Textarea
+              value={value}
+              onChange={event => onChange(event.target.value)}
+              placeholder={placeholder || emptyLabel}
+              minH="120px"
+              resize="vertical"
+              p={3}
+              bg={panelBg}
+              borderWidth="1px"
+              borderColor={panelBorder}
+              borderRadius="md"
+              fontSize="sm"
+              fontFamily="mono"
+              color={panelText}
+              whiteSpace="pre-wrap"
+            />
+          </Box>
+        ) : (
+          <Box minH="148px" aria-hidden />
+        )}
+      </Box>
     </Box>
   );
 };
 
-export const ImportReviewModal = ({
-  isOpen,
-  onClose,
-  changes,
-  onComplete,
-}: ImportReviewModalProps) => {
+export const ImportReviewContent = ({ changes, onComplete, onClose }: ImportReviewContentProps) => {
   const { t } = useLocalization();
   const { colorMode } = useThemeValues();
   const isDark = colorMode === 'dark';
@@ -242,18 +194,13 @@ export const ImportReviewModal = ({
   const [decisions, setDecisions] = useState<Record<string, 'accept' | 'reject'>>({});
   const [panelEdits, setPanelEdits] = useState<ImportReviewEdits>({});
   const [isApplying, setIsApplying] = useState(false);
-  const leftPreviewRef = useRef<HTMLDivElement>(null);
-  const rightPreviewRef = useRef<HTMLDivElement>(null);
-  const scrollLockRef = useRef(false);
 
   useEffect(() => {
-    if (isOpen) {
-      setCurrentIndex(0);
-      setDecisions({});
-      setPanelEdits(createInitialReviewEdits(changes));
-      setIsApplying(false);
-    }
-  }, [isOpen, changes]);
+    setCurrentIndex(0);
+    setDecisions({});
+    setPanelEdits(createInitialReviewEdits(changes));
+    setIsApplying(false);
+  }, [changes]);
 
   const currentChange = changes[currentIndex];
   const totalChanges = changes.length;
@@ -361,7 +308,7 @@ export const ImportReviewModal = ({
   const canEditImported = !isRemoval;
 
   return (
-    <DialogWrapper isOpen={isOpen} onClose={onClose} maxW="860px" pt={{ base: '2vh', md: '6vh' }}>
+    <>
       <DialogHeader
         title={t('editor.import.review.title')}
         icon={FileDiff}
@@ -457,9 +404,6 @@ export const ImportReviewModal = ({
               panelText={panelText}
               placeholder={t('editor.import.review.currentPlaceholder')}
               isDark={isDark}
-              previewRef={leftPreviewRef}
-              partnerPreviewRef={rightPreviewRef}
-              scrollLockRef={scrollLockRef}
               resetKey={currentChange.id}
             />
             <ComparisonColumn
@@ -486,9 +430,6 @@ export const ImportReviewModal = ({
               panelText={panelText}
               placeholder={t('editor.import.review.importedPlaceholder')}
               isDark={isDark}
-              previewRef={rightPreviewRef}
-              partnerPreviewRef={leftPreviewRef}
-              scrollLockRef={scrollLockRef}
               resetKey={currentChange.id}
             />
           </Flex>
@@ -539,6 +480,19 @@ export const ImportReviewModal = ({
           </Flex>
         </Dialog.Footer>
       </Box>
+    </>
+  );
+};
+
+export const ImportReviewModal = ({
+  isOpen,
+  onClose,
+  changes,
+  onComplete,
+}: ImportReviewModalProps) => {
+  return (
+    <DialogWrapper isOpen={isOpen} onClose={onClose} maxW="860px" pt={{ base: '2vh', md: '6vh' }}>
+      <ImportReviewContent changes={changes} onComplete={onComplete} onClose={onClose} />
     </DialogWrapper>
   );
 };

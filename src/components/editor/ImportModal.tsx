@@ -12,7 +12,7 @@ import { FileUp, Upload } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useRef, useState } from 'react';
 
-import { ImportReviewModal } from './ImportReviewModal';
+import { ImportReviewContent } from './ImportReviewModal';
 
 type ImportMode = 'new' | 'update';
 
@@ -41,7 +41,6 @@ export const ImportModal = observer(({ isOpen, onClose, currentBook }: ImportMod
   const [importedBookForReview, setImportedBookForReview] = useState<Book | null>(null);
   const [isReviewOpen, setIsReviewOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const skipImportDialogCloseRef = useRef(false);
   const toast = useToast();
 
   const resetState = () => {
@@ -60,17 +59,10 @@ export const ImportModal = observer(({ isOpen, onClose, currentBook }: ImportMod
     onClose();
   };
 
-  const handleImportDialogClose = () => {
-    if (skipImportDialogCloseRef.current) {
-      skipImportDialogCloseRef.current = false;
-      return;
-    }
-
-    handleClose();
-  };
-
-  const handleReviewDialogClose = () => {
+  const handleBackToImport = () => {
     setIsReviewOpen(false);
+    setReviewChanges(null);
+    setImportedBookForReview(null);
   };
 
   const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -126,7 +118,6 @@ export const ImportModal = observer(({ isOpen, onClose, currentBook }: ImportMod
           return;
         }
 
-        skipImportDialogCloseRef.current = true;
         setReviewChanges(changes);
         setImportedBookForReview(importedBook);
         setIsReviewOpen(true);
@@ -174,150 +165,150 @@ export const ImportModal = observer(({ isOpen, onClose, currentBook }: ImportMod
   };
 
   const canUpdateCurrentBook = Boolean(currentBook);
+  const showReview = isReviewOpen && reviewChanges && importedBookForReview;
 
   return (
-    <>
-      <DialogWrapper
-        isOpen={isOpen && !isReviewOpen}
-        onClose={handleImportDialogClose}
-        pt={{ base: '2vh', md: '10vh' }}
-      >
-        <DialogHeader
-          title={t('editor.import.title')}
-          icon={FileUp}
-          onClose={handleImportDialogClose}
-          bg={headerBg}
-          iconBg={headerAccent}
-          iconColor={headerText}
-          color={headerText}
-          borderBottomColor={headerAccent}
+    <DialogWrapper
+      isOpen={isOpen}
+      onClose={handleClose}
+      maxW={showReview ? '860px' : '420px'}
+      pt={{ base: '2vh', md: showReview ? '6vh' : '10vh' }}
+    >
+      {showReview ? (
+        <ImportReviewContent
+          changes={reviewChanges}
+          onComplete={handleReviewComplete}
+          onClose={handleBackToImport}
         />
+      ) : (
+        <>
+          <DialogHeader
+            title={t('editor.import.title')}
+            icon={FileUp}
+            onClose={handleClose}
+            bg={headerBg}
+            iconBg={headerAccent}
+            iconColor={headerText}
+            color={headerText}
+            borderBottomColor={headerAccent}
+          />
 
-        <Box px={6} py={5}>
-          <Dialog.Body p={0} mb={5} gap={4} display="flex" flexDirection="column">
-            <Text fontWeight="medium" fontSize="md" mb={4}>
-              {t('editor.import.description')}
-            </Text>
+          <Box px={6} py={5}>
+            <Dialog.Body p={0} mb={5} gap={4} display="flex" flexDirection="column">
+              <Text fontWeight="medium" fontSize="md" mb={4}>
+                {t('editor.import.description')}
+              </Text>
 
-            {canUpdateCurrentBook && (
+              {canUpdateCurrentBook && (
+                <Box>
+                  <Text fontWeight="medium" mb={2}>
+                    {t('editor.import.modeLabel')}
+                  </Text>
+                  <Stack direction="column" gap={2}>
+                    <Box display="flex" alignItems="center">
+                      <input
+                        type="radio"
+                        name="importMode"
+                        value="new"
+                        checked={importMode === 'new'}
+                        onChange={() => setImportMode('new')}
+                        aria-label={t('editor.import.modeNew')}
+                        style={{ marginRight: '8px' }}
+                      />
+                      <Text>{t('editor.import.modeNew')}</Text>
+                    </Box>
+                    <Box display="flex" alignItems="center">
+                      <input
+                        type="radio"
+                        name="importMode"
+                        value="update"
+                        checked={importMode === 'update'}
+                        onChange={() => setImportMode('update')}
+                        aria-label={t('editor.import.modeUpdate')}
+                        style={{ marginRight: '8px' }}
+                      />
+                      <Text>
+                        {t('editor.import.modeUpdate', { title: currentBook?.title ?? '' })}
+                      </Text>
+                    </Box>
+                  </Stack>
+                </Box>
+              )}
+
               <Box>
                 <Text fontWeight="medium" mb={2}>
-                  {t('editor.import.modeLabel')}
+                  {t('editor.import.selectFile')}
                 </Text>
-                <Stack direction="column" gap={2}>
-                  <Box display="flex" alignItems="center">
-                    <input
-                      type="radio"
-                      name="importMode"
-                      value="new"
-                      checked={importMode === 'new'}
-                      onChange={() => setImportMode('new')}
-                      aria-label={t('editor.import.modeNew')}
-                      style={{ marginRight: '8px' }}
-                    />
-                    <Text>{t('editor.import.modeNew')}</Text>
-                  </Box>
-                  <Box display="flex" alignItems="center">
-                    <input
-                      type="radio"
-                      name="importMode"
-                      value="update"
-                      checked={importMode === 'update'}
-                      onChange={() => setImportMode('update')}
-                      aria-label={t('editor.import.modeUpdate')}
-                      style={{ marginRight: '8px' }}
-                    />
-                    <Text>
-                      {t('editor.import.modeUpdate', { title: currentBook?.title ?? '' })}
+
+                <Input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".md,.markdown"
+                  onChange={handleFileSelect}
+                  display="none"
+                />
+
+                <Box
+                  onClick={handleBrowseClick}
+                  p={4}
+                  borderWidth="2px"
+                  borderStyle="dashed"
+                  borderColor={isDark ? '#4A5568' : '#CBD5E0'}
+                  borderRadius="md"
+                  bg={isDark ? 'whiteAlpha.50' : 'gray.50'}
+                  cursor="pointer"
+                  _hover={{
+                    bg: isDark ? 'whiteAlpha.100' : 'gray.100',
+                    borderColor: isDark ? '#718096' : '#A0AEC0',
+                  }}
+                  transition="all 0.2s"
+                >
+                  <Flex direction="column" align="center" gap={2}>
+                    <Upload size={24} color={headerText} />
+                    <Text fontSize="sm" color={isDark ? 'gray.300' : 'gray.600'}>
+                      {selectedFile ? selectedFile.name : t('editor.import.browseFile')}
                     </Text>
-                  </Box>
-                </Stack>
+                    {selectedFile && (
+                      <Text fontSize="xs" color={isDark ? 'gray.400' : 'gray.500'}>
+                        {(selectedFile.size / 1024).toFixed(2)} KB
+                      </Text>
+                    )}
+                  </Flex>
+                </Box>
               </Box>
-            )}
-
-            <Box>
-              <Text fontWeight="medium" mb={2}>
-                {t('editor.import.selectFile')}
-              </Text>
-
-              <Input
-                ref={fileInputRef}
-                type="file"
-                accept=".md,.markdown"
-                onChange={handleFileSelect}
-                display="none"
-              />
 
               <Box
-                onClick={handleBrowseClick}
-                p={4}
-                borderWidth="2px"
-                borderStyle="dashed"
-                borderColor={isDark ? '#4A5568' : '#CBD5E0'}
+                p={3}
+                bg={headerBg}
                 borderRadius="md"
-                bg={isDark ? 'whiteAlpha.50' : 'gray.50'}
-                cursor="pointer"
-                _hover={{
-                  bg: isDark ? 'whiteAlpha.100' : 'gray.100',
-                  borderColor: isDark ? '#718096' : '#A0AEC0',
-                }}
-                transition="all 0.2s"
+                borderLeftWidth="4px"
+                borderLeftStyle="solid"
+                borderLeftColor={headerText}
+                my={4}
               >
-                <Flex direction="column" align="center" gap={2}>
-                  <Upload size={24} color={headerText} />
-                  <Text fontSize="sm" color={isDark ? 'gray.300' : 'gray.600'}>
-                    {selectedFile ? selectedFile.name : t('editor.import.browseFile')}
-                  </Text>
-                  {selectedFile && (
-                    <Text fontSize="xs" color={isDark ? 'gray.400' : 'gray.500'}>
-                      {(selectedFile.size / 1024).toFixed(2)} KB
-                    </Text>
-                  )}
-                </Flex>
+                <Text fontSize="sm" color={isDark ? 'gray.300' : 'gray.700'}>
+                  <strong>{t('editor.import.tip')}</strong>{' '}
+                  {importMode === 'update'
+                    ? t('editor.import.tipDescriptionUpdate')
+                    : t('editor.import.tipDescription')}
+                </Text>
               </Box>
-            </Box>
+            </Dialog.Body>
 
-            <Box
-              p={3}
-              bg={headerBg}
-              borderRadius="md"
-              borderLeftWidth="4px"
-              borderLeftStyle="solid"
-              borderLeftColor={headerText}
-              my={4}
-            >
-              <Text fontSize="sm" color={isDark ? 'gray.300' : 'gray.700'}>
-                <strong>{t('editor.import.tip')}</strong>{' '}
+            <Dialog.Footer gap={3} p={0} display="flex" justifyContent="flex-end" mt={4}>
+              <DialogActionButton
+                onClick={handleImport}
+                loading={isImporting}
+                disabled={!selectedFile || isImporting}
+              >
                 {importMode === 'update'
-                  ? t('editor.import.tipDescriptionUpdate')
-                  : t('editor.import.tipDescription')}
-              </Text>
-            </Box>
-          </Dialog.Body>
-
-          <Dialog.Footer gap={3} p={0} display="flex" justifyContent="flex-end" mt={4}>
-            <DialogActionButton
-              onClick={handleImport}
-              loading={isImporting}
-              disabled={!selectedFile || isImporting}
-            >
-              {importMode === 'update'
-                ? t('editor.import.review.startButton')
-                : t('editor.import.importButton')}
-            </DialogActionButton>
-          </Dialog.Footer>
-        </Box>
-      </DialogWrapper>
-
-      {importedBookForReview && reviewChanges && (
-        <ImportReviewModal
-          isOpen={isReviewOpen}
-          onClose={handleReviewDialogClose}
-          changes={reviewChanges}
-          importedBook={importedBookForReview}
-          onComplete={handleReviewComplete}
-        />
+                  ? t('editor.import.review.startButton')
+                  : t('editor.import.importButton')}
+              </DialogActionButton>
+            </Dialog.Footer>
+          </Box>
+        </>
       )}
-    </>
+    </DialogWrapper>
   );
 });
