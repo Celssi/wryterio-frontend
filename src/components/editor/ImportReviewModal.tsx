@@ -31,8 +31,25 @@ export interface ImportReviewContentProps {
   onClose: () => void;
 }
 
+export const IMPORT_REVIEW_MODAL_MAX_W = 'min(1280px, 96vw)';
+export const IMPORT_REVIEW_MODAL_PT = { base: '1vh', md: '2vh' } as const;
+
 const PANEL_HEADER_HEIGHT = '28px';
-const COLUMN_SCROLL_MAX_H = '380px';
+const PREVIEW_PANEL_HEIGHT = 'min(320px, 32vh)';
+const EDIT_PANEL_HEIGHT = 'min(240px, 24vh)';
+
+function syncScrollPosition(source: HTMLElement, target: HTMLElement) {
+  const sourceScrollable = source.scrollHeight - source.clientHeight;
+  const targetScrollable = target.scrollHeight - target.clientHeight;
+
+  if (sourceScrollable <= 0) {
+    target.scrollTop = 0;
+    return;
+  }
+
+  const ratio = source.scrollTop / sourceScrollable;
+  target.scrollTop = ratio * Math.max(targetScrollable, 0);
+}
 
 function getChangeTypeKey(type: ImportChangeType): string {
   switch (type) {
@@ -107,27 +124,40 @@ const ComparisonColumn = ({
   isDark: boolean;
   resetKey: string;
 }) => {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const scrollLockRef = useRef(false);
 
-  const autoResizeTextarea = useCallback(() => {
-    const textarea = textareaRef.current;
-    if (!textarea) return;
+  useEffect(() => {
+    previewRef.current?.scrollTo({ top: 0 });
+    textareaRef.current?.scrollTo({ top: 0 });
+  }, [resetKey]);
 
-    textarea.style.height = 'auto';
-    textarea.style.height = `${textarea.scrollHeight}px`;
+  const runSyncedScroll = useCallback((fn: () => void) => {
+    if (scrollLockRef.current) return;
+
+    scrollLockRef.current = true;
+    fn();
+    requestAnimationFrame(() => {
+      scrollLockRef.current = false;
+    });
   }, []);
 
-  useEffect(() => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollTop = 0;
-    }
-    autoResizeTextarea();
-  }, [resetKey, autoResizeTextarea]);
+  const handlePreviewScroll = useCallback(() => {
+    const preview = previewRef.current;
+    const textarea = textareaRef.current;
+    if (!preview || !textarea || !editable) return;
 
-  useEffect(() => {
-    autoResizeTextarea();
-  }, [value, autoResizeTextarea]);
+    runSyncedScroll(() => syncScrollPosition(preview, textarea));
+  }, [editable, runSyncedScroll]);
+
+  const handleTextareaScroll = useCallback(() => {
+    const preview = previewRef.current;
+    const textarea = textareaRef.current;
+    if (!preview || !textarea) return;
+
+    runSyncedScroll(() => syncScrollPosition(textarea, preview));
+  }, [runSyncedScroll]);
 
   return (
     <Box flex="1" minW={0} display="flex" flexDirection="column">
@@ -143,44 +173,45 @@ const ComparisonColumn = ({
         </Text>
       </Flex>
 
-      <Box ref={scrollContainerRef} minH="220px" maxH={COLUMN_SCROLL_MAX_H} overflowY="auto">
-        <Box p={3} bg={panelBg} borderWidth="1px" borderColor={panelBorder} borderRadius="md">
-          <ImportDiffHighlight
-            embedded
-            parts={diffParts}
-            side={diffSide}
-            emptyLabel={diffEmptyLabel}
+      <ImportDiffHighlight
+        ref={previewRef}
+        parts={diffParts}
+        side={diffSide}
+        emptyLabel={diffEmptyLabel}
+        minH={PREVIEW_PANEL_HEIGHT}
+        maxH={PREVIEW_PANEL_HEIGHT}
+        onScroll={editable ? handlePreviewScroll : undefined}
+      />
+
+      {editable ? (
+        <Box mt={3}>
+          <Text fontSize="xs" fontWeight="medium" mb={1} color={isDark ? 'gray.400' : 'gray.600'}>
+            {editLabel}
+          </Text>
+          <Textarea
+            ref={textareaRef}
+            value={value}
+            onChange={event => onChange(event.target.value)}
+            onScroll={handleTextareaScroll}
+            placeholder={placeholder || emptyLabel}
+            minH={EDIT_PANEL_HEIGHT}
+            maxH={EDIT_PANEL_HEIGHT}
+            resize="none"
+            overflowY="auto"
+            p={3}
+            bg={panelBg}
+            borderWidth="1px"
+            borderColor={panelBorder}
+            borderRadius="md"
+            fontSize="sm"
+            fontFamily="mono"
+            color={panelText}
+            whiteSpace="pre-wrap"
           />
         </Box>
-
-        {editable ? (
-          <Box mt={3}>
-            <Text fontSize="xs" fontWeight="medium" mb={1} color={isDark ? 'gray.400' : 'gray.600'}>
-              {editLabel}
-            </Text>
-            <Textarea
-              ref={textareaRef}
-              value={value}
-              onChange={event => onChange(event.target.value)}
-              placeholder={placeholder || emptyLabel}
-              minH="120px"
-              resize="none"
-              overflow="hidden"
-              p={3}
-              bg={panelBg}
-              borderWidth="1px"
-              borderColor={panelBorder}
-              borderRadius="md"
-              fontSize="sm"
-              fontFamily="mono"
-              color={panelText}
-              whiteSpace="pre-wrap"
-            />
-          </Box>
-        ) : (
-          <Box mt={3} minH="148px" aria-hidden />
-        )}
-      </Box>
+      ) : (
+        <Box mt={3} minH={`calc(${EDIT_PANEL_HEIGHT} + 24px)`} aria-hidden />
+      )}
     </Box>
   );
 };
@@ -500,7 +531,12 @@ export const ImportReviewModal = ({
   onComplete,
 }: ImportReviewModalProps) => {
   return (
-    <DialogWrapper isOpen={isOpen} onClose={onClose} maxW="860px" pt={{ base: '2vh', md: '6vh' }}>
+    <DialogWrapper
+      isOpen={isOpen}
+      onClose={onClose}
+      maxW={IMPORT_REVIEW_MODAL_MAX_W}
+      pt={IMPORT_REVIEW_MODAL_PT}
+    >
       <ImportReviewContent changes={changes} onComplete={onComplete} onClose={onClose} />
     </DialogWrapper>
   );

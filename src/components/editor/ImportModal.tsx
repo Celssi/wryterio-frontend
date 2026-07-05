@@ -12,7 +12,11 @@ import { FileUp, Upload } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useRef, useState } from 'react';
 
-import { ImportReviewContent } from './ImportReviewModal';
+import {
+  IMPORT_REVIEW_MODAL_MAX_W,
+  IMPORT_REVIEW_MODAL_PT,
+  ImportReviewContent,
+} from './ImportReviewModal';
 
 type ImportMode = 'new' | 'update';
 
@@ -171,8 +175,8 @@ export const ImportModal = observer(({ isOpen, onClose, currentBook }: ImportMod
     <DialogWrapper
       isOpen={isOpen}
       onClose={handleClose}
-      maxW={showReview ? '860px' : '420px'}
-      pt={{ base: '2vh', md: showReview ? '6vh' : '10vh' }}
+      maxW={showReview ? IMPORT_REVIEW_MODAL_MAX_W : '420px'}
+      pt={showReview ? IMPORT_REVIEW_MODAL_PT : { base: '2vh', md: '10vh' }}
     >
       {showReview ? (
         <ImportReviewContent
