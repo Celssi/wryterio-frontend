@@ -108,12 +108,26 @@ const ComparisonColumn = ({
   resetKey: string;
 }) => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const autoResizeTextarea = useCallback(() => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+
+    textarea.style.height = 'auto';
+    textarea.style.height = `${textarea.scrollHeight}px`;
+  }, []);
 
   useEffect(() => {
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTop = 0;
     }
-  }, [resetKey]);
+    autoResizeTextarea();
+  }, [resetKey, autoResizeTextarea]);
+
+  useEffect(() => {
+    autoResizeTextarea();
+  }, [value, autoResizeTextarea]);
 
   return (
     <Box flex="1" minW={0} display="flex" flexDirection="column">
@@ -129,34 +143,29 @@ const ComparisonColumn = ({
         </Text>
       </Flex>
 
-      <Box
-        ref={scrollContainerRef}
-        minH="220px"
-        maxH={COLUMN_SCROLL_MAX_H}
-        overflowY="auto"
-        bg={panelBg}
-        borderWidth="1px"
-        borderColor={panelBorder}
-        borderRadius="md"
-      >
-        <ImportDiffHighlight
-          embedded
-          parts={diffParts}
-          side={diffSide}
-          emptyLabel={diffEmptyLabel}
-        />
+      <Box ref={scrollContainerRef} minH="220px" maxH={COLUMN_SCROLL_MAX_H} overflowY="auto">
+        <Box p={3} bg={panelBg} borderWidth="1px" borderColor={panelBorder} borderRadius="md">
+          <ImportDiffHighlight
+            embedded
+            parts={diffParts}
+            side={diffSide}
+            emptyLabel={diffEmptyLabel}
+          />
+        </Box>
 
         {editable ? (
-          <Box px={3} pb={3} pt={2}>
+          <Box mt={3}>
             <Text fontSize="xs" fontWeight="medium" mb={1} color={isDark ? 'gray.400' : 'gray.600'}>
               {editLabel}
             </Text>
             <Textarea
+              ref={textareaRef}
               value={value}
               onChange={event => onChange(event.target.value)}
               placeholder={placeholder || emptyLabel}
               minH="120px"
-              resize="vertical"
+              resize="none"
+              overflow="hidden"
               p={3}
               bg={panelBg}
               borderWidth="1px"
@@ -169,7 +178,7 @@ const ComparisonColumn = ({
             />
           </Box>
         ) : (
-          <Box minH="148px" aria-hidden />
+          <Box mt={3} minH="148px" aria-hidden />
         )}
       </Box>
     </Box>
