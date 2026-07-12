@@ -1,4 +1,5 @@
 import { Provider } from '@/components';
+import { APPLE_SPLASH_SCREENS } from '@/lib/brandAssets';
 import { WithChildren } from '@/models';
 import Script from 'next/script';
 
@@ -63,6 +64,13 @@ export default function RootLayout({ children }: WithChildren) {
           {languageAttributeScript}
         </Script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="Wryterio" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        {APPLE_SPLASH_SCREENS.map(({ href, media }) => (
+          <link key={href} rel="apple-touch-startup-image" media={media} href={href} />
+        ))}
         <title>Wryterio.com | Writing App for Authors</title>
       </head>
       <body>

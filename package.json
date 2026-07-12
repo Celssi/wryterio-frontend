@@ -11,6 +11,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
+    "generate:brand": "python3 scripts/generate-brand-assets.py",
     "doctor": "npx react-doctor@latest"
   },
   "dependencies": {

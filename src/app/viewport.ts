@@ -1,7 +1,10 @@
 import { Viewport } from 'next';
 
 export const viewport: Viewport = {
-  themeColor: '#4FD1C5',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#0F766E' },
+    { media: '(prefers-color-scheme: dark)', color: '#042F2E' },
+  ],
   width: 'device-width',
   initialScale: 1,
   maximumScale: 1,

@@ -1,3 +1,4 @@
+import { SOCIAL_IMAGE } from '@/lib/brandAssets';
 import { getBlogPost, getBlogPosts } from '@/utils/blog';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -39,26 +40,12 @@ export async function generateMetadata(props: {
     openGraph: {
       title: `${post.title} | ${post.readingTime} | Wryterio.com`,
       description: enhancedDescription,
-      images: [
-        {
-          url: '/icons/icon-512x512.png',
-          alt: 'Wryterio',
-          width: 512,
-          height: 512,
-        },
-      ],
+      images: [SOCIAL_IMAGE],
     },
     twitter: {
       title: `${post.title} | ${post.readingTime} | Wryterio.com`,
       description: enhancedDescription,
-      images: [
-        {
-          url: '/icons/icon-512x512.png',
-          alt: 'Wryterio',
-          width: 512,
-          height: 512,
-        },
-      ],
+      images: [SOCIAL_IMAGE],
     },
   };
 }
