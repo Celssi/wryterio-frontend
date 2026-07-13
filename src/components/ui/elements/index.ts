@@ -1,3 +1,4 @@
+export * from './Icon';
 export * from './WryterioMark';
 export * from './TagList';
 export * from './PostMeta';

@@ -1,8 +1,8 @@
 'use client';
 
 import { useColorModeHelpers, useDangerMode, WordCountDisplay } from '@/components';
-import { WryterioMark } from '@/components/ui/elements/WryterioMark';
 import { EditorNavigationPanelBody } from '@/components/editor/EditorBookNavigation';
+import { WryterioMark } from '@/components/ui/elements/WryterioMark';
 import { useLocalization } from '@/hooks';
 import { Book } from '@/models';
 import { bookOperationsService } from '@/services/bookOperationsService';
