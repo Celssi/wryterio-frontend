@@ -1,4 +1,4 @@
-export * from './Icon';
+export * from './WryterioMark';
 export * from './TagList';
 export * from './PostMeta';
 export { default as Input } from './Input';

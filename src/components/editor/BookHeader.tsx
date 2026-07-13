@@ -1,6 +1,7 @@
 'use client';
 
 import { useColorModeHelpers, useDangerMode, WordCountDisplay } from '@/components';
+import { WryterioMark } from '@/components/ui/elements/WryterioMark';
 import { EditorNavigationPanelBody } from '@/components/editor/EditorBookNavigation';
 import { useLocalization } from '@/hooks';
 import { Book } from '@/models';
@@ -20,7 +21,7 @@ import {
   Text,
   useBreakpointValue,
 } from '@chakra-ui/react';
-import { BookOpen, ChevronDown, Clock, FileDown, FileUp, Plus, Skull, User } from 'lucide-react';
+import { ChevronDown, Clock, FileDown, FileUp, Plus, Skull, User } from 'lucide-react';
 import { observer } from 'mobx-react';
 
 import { usePomodoro } from './hooks/usePomodoro';
@@ -120,7 +121,7 @@ export const BookHeader = observer(
             _active={{ bg: 'transparent' }}
             _expanded={{ bg: 'transparent' }}
           >
-            <BookOpen size={18} color={colors.iconColor} style={{ flexShrink: 0 }} />
+            <WryterioMark size={18} color={colors.iconColor} />
             <Text
               as="span"
               fontWeight="bold"
@@ -176,7 +177,7 @@ export const BookHeader = observer(
         _active={{ bg: 'transparent' }}
         _expanded={{ bg: 'transparent' }}
       >
-        <BookOpen size={18} color={colors.iconColor} style={{ flexShrink: 0 }} />
+        <WryterioMark size={18} color={colors.iconColor} />
         <Text
           as="span"
           fontWeight="bold"
