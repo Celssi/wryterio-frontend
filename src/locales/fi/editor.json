@@ -42,6 +42,18 @@
       "plotTimeline": "Juonen aikajana",
       "bookPlan": "Kirjan suunnitelma"
     },
+    "bookLanguage": {
+      "label": "Kirjan kieli",
+      "placeholder": "Valitse kieli",
+      "fi": "Suomi",
+      "en": "Englanti",
+      "hint": "Määrittää luku- ja sisällysluettelotekstit julkaisuexporteissa (PDF, EPUB, Word)."
+    },
+    "dedication": {
+      "label": "Omistuskirjoitus",
+      "placeholder": "Kirjoita omistuskirjoitus tähän...",
+      "hint": "Näkyy julkaisuexporteissa erillisellä sivulla. Voit käyttää *kursiivia* korostukseen."
+    },
     "bookPlan": {
       "label": "Kirjan suunnitelma / hahmotelma",
       "placeholder": "Liitä tai kirjoita kirjan suunnitelmasi tähän...\n\nEsim. rakenne:\n## LOGLINE\n...\n## HAHMOT\n...\n## SAVE THE CAT -RAKENNE\n..."
@@ -303,9 +315,11 @@
     },
     "export": {
       "title": "VIE KIRJA",
-      "description": "Vie kirjasi sisältö eri muodoissa käytettäväksi muissa sovelluksissa tai julkaisua varten.",
+      "description": "Vie kirjasi julkaisuvalmiissa muodoissa tai Markdownina Wryterion round-trip -muodossa.",
       "formatLabel": "Valitse muoto:",
-      "formatDocx": "Word-dokumentti (.docx)",
+      "formatDocx": "Word-käsikirjoitus (.docx)",
+      "formatPdf": "PDF-kirja (.pdf)",
+      "formatEpub": "EPUB e-kirja (.epub)",
       "formatMarkdown": "Markdown-dokumentti (.md)",
       "exportButton": "Vie Kirja",
       "downloadReady": "Vientisi on valmis ladattavaksi"

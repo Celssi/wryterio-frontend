@@ -15,7 +15,7 @@ import { initialRegisterState, registerReducer } from './registerReducer';
 
 export function ClientRegisterPage() {
   const [state, dispatch] = useReducer(registerReducer, initialRegisterState);
-  const { register, googleLogin, error, clearError, loading } = useAuth();
+  const { register, googleLogin, error, clearError, loading, user } = useAuth();
   const { colors } = useThemeValues();
   const t = useTranslations('auth.register');
 
@@ -62,7 +62,7 @@ export function ClientRegisterPage() {
     }
   };
 
-  if (loading) {
+  if (loading || user) {
     return <FullPageLoading fillViewport showSpinner={false} message={t('loading')} />;
   }
 

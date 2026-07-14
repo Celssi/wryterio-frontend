@@ -1,4 +1,4 @@
-import { Book } from '@/models';
+import { Book, BookLanguage } from '@/models';
 
 /**
  * Interface for the BookOperationsStore
@@ -12,5 +12,7 @@ export interface IBookOperationsStore {
   updateBookAuthor(author: string): Promise<void>;
   updateBookDescription(description: string): Promise<void>;
   updateBookTargetWordCount(targetWordCount: string): Promise<void>;
+  updateBookDedication(dedication: string): Promise<void>;
+  updateBookLang(lang: BookLanguage | ''): Promise<void>;
   saveToStorage(): Promise<void>;
 }

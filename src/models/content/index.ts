@@ -39,6 +39,11 @@ export interface PlotTimelinePoint {
 }
 
 /**
+ * Book language used for publishing exports (chapter labels, TOC, etc.)
+ */
+export type BookLanguage = 'fi' | 'en';
+
+/**
  * Represents a chapter within a book
  */
 export interface Chapter {
@@ -65,4 +70,6 @@ export interface Book {
   plotTimelineCustomActs?: string[];
   bookPlan?: string;
   coverImageUrl?: string;
+  dedication?: string;
+  lang?: BookLanguage;
 }

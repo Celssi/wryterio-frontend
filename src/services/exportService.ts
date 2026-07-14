@@ -4,41 +4,41 @@ import { saveAs } from 'file-saver';
 
 import { auth } from './firebase';
 
+type BooklerFormat = 'docx' | 'pdf' | 'epub';
+
+async function exportWithBookler(book: Book, format: BooklerFormat): Promise<void> {
+  const user = auth.currentUser;
+  if (!user) {
+    throw new Error('User must be logged in to export');
+  }
+
+  const token = await user.getIdToken();
+
+  const response = await fetch(`/api/export/${format}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ book }),
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || `Failed to export ${format.toUpperCase()}`);
+  }
+
+  const blob = await response.blob();
+  const fileName = `${book.title.replace(/\s+/g, '_')}.${format}`;
+  saveAs(blob, fileName);
+}
+
 /**
- * Export book to DOCX format
- *
- * @param book The book to export
+ * Export book to DOCX format (Bookler manuscript layout)
  */
 export const exportToDocx = async (book: Book): Promise<void> => {
   try {
-    // Get the current user's auth token
-    const user = auth.currentUser;
-    if (!user) {
-      throw new Error('User must be logged in to export');
-    }
-    const token = await user.getIdToken();
-
-    // Call the server-side API route to generate DOCX (avoids Node.js dependencies in browser)
-    const response = await fetch('/api/export/docx', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(book),
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(errorData.error || 'Failed to export DOCX');
-    }
-
-    // Get the file blob from the response
-    const blob = await response.blob();
-    const fileName = `${book.title.replace(/\s+/g, '_')}.docx`;
-
-    // Save the file
-    saveAs(blob, fileName);
+    await exportWithBookler(book, 'docx');
   } catch (error) {
     console.error('Error exporting to DOCX:', error);
     throw error;
@@ -46,9 +46,31 @@ export const exportToDocx = async (book: Book): Promise<void> => {
 };
 
 /**
+ * Export book to PDF format (Bookler book layout)
+ */
+export const exportToPdf = async (book: Book): Promise<void> => {
+  try {
+    await exportWithBookler(book, 'pdf');
+  } catch (error) {
+    console.error('Error exporting to PDF:', error);
+    throw error;
+  }
+};
+
+/**
+ * Export book to EPUB format (Bookler e-book layout)
+ */
+export const exportToEpub = async (book: Book): Promise<void> => {
+  try {
+    await exportWithBookler(book, 'epub');
+  } catch (error) {
+    console.error('Error exporting to EPUB:', error);
+    throw error;
+  }
+};
+
+/**
  * Export book to Markdown format (Wryterio round-trip format)
- *
- * @param book The book to export
  */
 export const exportToMarkdown = async (book: Book): Promise<void> => {
   try {

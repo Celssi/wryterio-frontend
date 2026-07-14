@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "oxlint .",
     "lint:fix": "oxlint . --fix",
@@ -12,6 +12,7 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "generate:brand": "python3 scripts/generate-brand-assets.py",
+    "setup:bookler": "bash scripts/setup-bookler.sh",
     "doctor": "npx react-doctor@latest"
   },
   "dependencies": {
@@ -28,7 +29,6 @@
     "@tiptap/pm": "^3.26.0",
     "@tiptap/react": "^3.26.0",
     "@tiptap/starter-kit": "^3.26.0",
-    "@turbodocx/html-to-docx": "^1.21.0",
     "file-saver": "^2.0.5",
     "firebase": "^12.14.0",
     "firebase-admin": "^14.0.0",

@@ -26,6 +26,12 @@ export function bookToMarkdown(book: Book): string {
   if (book.author) {
     md += `*By ${book.author}*\n\n`;
   }
+  if (book.lang) {
+    md += `### Language\n${book.lang}\n\n`;
+  }
+  if (book.dedication) {
+    md += `### Dedication\n${book.dedication.trim()}\n\n`;
+  }
   if (book.description) {
     md += `### Description\n${book.description}\n\n`;
   }

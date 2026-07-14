@@ -200,17 +200,17 @@ export class BookOperationsStore implements IBookOperationsStore {
       }
     }
 
-    const removedChapterIds = removeChanges
-      .map(change => change.chapterId)
-      .filter((id): id is string => Boolean(id));
+    const removedChapterIds = new Set(
+      removeChanges.map(change => change.chapterId).filter((id): id is string => Boolean(id))
+    );
 
     runInAction(() => {
       bookStateStore.updateBookInState(updatedBook);
       bookStateStore.currentBook = updatedBook;
 
-      if (removedChapterIds.length > 0) {
+      if (removedChapterIds.size > 0) {
         bookStateStore.openChapters = bookStateStore.openChapters.filter(
-          chapter => !removedChapterIds.includes(chapter.id)
+          chapter => !removedChapterIds.has(chapter.id)
         );
       }
 
@@ -347,6 +347,38 @@ export class BookOperationsStore implements IBookOperationsStore {
     const updatedBook = {
       ...bookStateStore.currentBook,
       coverImageUrl: coverImageUrl ?? undefined,
+    };
+    bookStateStore.updateBookInState(updatedBook);
+    bookStateStore.currentBook = updatedBook;
+
+    await this.saveToStorage();
+  }
+
+  /**
+   * Update the dedication of the current book
+   */
+  async updateBookDedication(dedication: string) {
+    if (!bookStateStore.currentBook) return;
+
+    const updatedBook = {
+      ...bookStateStore.currentBook,
+      dedication: dedication || undefined,
+    };
+    bookStateStore.updateBookInState(updatedBook);
+    bookStateStore.currentBook = updatedBook;
+
+    await this.saveToStorage();
+  }
+
+  /**
+   * Update the publishing language of the current book
+   */
+  async updateBookLang(lang: 'fi' | 'en' | '') {
+    if (!bookStateStore.currentBook) return;
+
+    const updatedBook = {
+      ...bookStateStore.currentBook,
+      lang: lang || undefined,
     };
     bookStateStore.updateBookInState(updatedBook);
     bookStateStore.currentBook = updatedBook;

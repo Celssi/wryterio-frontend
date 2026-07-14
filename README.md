@@ -8,6 +8,7 @@ Wryterio is a modern writing application designed for authors to organize and wr
 - **Chapter Organization**: Organize your writing into chapters and easily navigate between them
 - **Distraction-Free Writing**: Clean, minimalist interface focused on writing
 - **Rich Text Editing**: Powered by TipTap editor for a smooth writing experience
+- **Publishing Exports**: Export books as Word manuscript, PDF, EPUB, or Markdown via Bookler
 - **Drag and Drop Organization**: Easily reorder chapters with intuitive drag-and-drop functionality
 - **Dark & Light Mode**: Choose the visual theme that works for your environment
 - **Internationalization**: Multi-language support via next-intl
@@ -34,6 +35,7 @@ Wryterio is a modern writing application designed for authors to organize and wr
 ### Prerequisites
 
 - Node.js 18.0.0 or later
+- Python 3 for publishing exports (DOCX, PDF, EPUB)
 
 ### Installation
 
@@ -50,17 +52,30 @@ cd wryterio
 npm install
 ```
 
-3. Set up environment variables
+3. Set up Bookler export dependencies (required for DOCX/PDF/EPUB export in local dev)
+
+```bash
+npm run setup:bookler
+export BOOKLER_PYTHON="$HOME/.cache/wryterio-bookler-venv/bin/python"
+```
+
+On macOS, install WeasyPrint system libraries first if PDF export fails:
+
+```bash
+brew install pango
+```
+
+4. Set up environment variables
 
 Create a `.env.local` file with necessary configuration (see `.env.local.example` if available)
 
-4. Run the development server
+5. Run the development server
 
 ```bash
 npm run dev
 ```
 
-5. Open [http://localhost:3000](http://localhost:3000) in your browser
+6. Open [http://localhost:3000](http://localhost:3000) in your browser
 
 ## Development Commands
 
@@ -80,6 +95,8 @@ npm run dev
 
 The project is set up for deployment with Docker and Google Cloud Build (see `Dockerfile` and `cloudbuild.yaml`).
 
+The production container bundles both the Next.js app and Bookler's Python export stack in a single Cloud Run service. PDF export uses WeasyPrint with Debian system libraries installed in the image.
+
 ## Usage
 
 1. **Create a Book**: Sign up/log in and create your first book
@@ -94,7 +111,6 @@ The project is set up for deployment with Docker and Google Cloud Build (see `Do
 - Advanced formatting options
 - Word count goals and statistics
 - Collaboration features
-- Additional export formats
 
 ## License
 

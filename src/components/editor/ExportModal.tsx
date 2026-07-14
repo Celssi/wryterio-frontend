@@ -3,7 +3,12 @@
 import { DialogActionButton, DialogHeader, DialogWrapper, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useToast } from '@/hooks/useToast';
-import { exportToDocx, exportToMarkdown } from '@/services/exportService';
+import {
+  exportToDocx,
+  exportToEpub,
+  exportToMarkdown,
+  exportToPdf,
+} from '@/services/exportService';
 import { useBookStateStore } from '@/stores';
 import { Box, Dialog, Flex, Stack, Text } from '@chakra-ui/react';
 import { Download, FileDown } from 'lucide-react';
@@ -15,6 +20,8 @@ interface ExportModalProps {
   onClose: () => void;
 }
 
+type ExportFormat = 'docx' | 'pdf' | 'epub' | 'markdown';
+
 export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
   const bookStateStore = useBookStateStore();
   const { t } = useLocalization();
@@ -25,7 +32,7 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
   const headerAccent = isDark ? '#2C5282' : '#BEE3F8';
   const headerText = isDark ? '#90CDF4' : '#3182CE';
 
-  const [format, setFormat] = useState<string>('docx');
+  const [format, setFormat] = useState<ExportFormat>('docx');
   const [isExporting, setIsExporting] = useState(false);
   const toast = useToast();
 
@@ -34,10 +41,16 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
 
     setIsExporting(true);
     try {
+      const book = bookStateStore.currentBook;
+
       if (format === 'docx') {
-        await exportToDocx(bookStateStore.currentBook);
+        await exportToDocx(book);
+      } else if (format === 'pdf') {
+        await exportToPdf(book);
+      } else if (format === 'epub') {
+        await exportToEpub(book);
       } else if (format === 'markdown') {
-        await exportToMarkdown(bookStateStore.currentBook);
+        await exportToMarkdown(book);
       }
 
       toast.success(t('editor.export.downloadReady'), 'Your book has been exported successfully');
@@ -50,6 +63,13 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
       setIsExporting(false);
     }
   };
+
+  const formatOptions: { value: ExportFormat; label: string }[] = [
+    { value: 'docx', label: t('editor.export.formatDocx') },
+    { value: 'pdf', label: t('editor.export.formatPdf') },
+    { value: 'epub', label: t('editor.export.formatEpub') },
+    { value: 'markdown', label: t('editor.export.formatMarkdown') },
+  ];
 
   return (
     <DialogWrapper isOpen={isOpen} onClose={onClose} pt={{ base: '2vh', md: '10vh' }}>
@@ -75,30 +95,20 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
               {t('editor.export.formatLabel')}
             </Text>
             <Stack direction="column" gap={2}>
-              <Box display="flex" alignItems="center">
-                <input
-                  type="radio"
-                  name="format"
-                  value="docx"
-                  checked={format === 'docx'}
-                  onChange={() => setFormat('docx')}
-                  aria-label={t('editor.export.formatDocx')}
-                  style={{ marginRight: '8px' }}
-                />
-                <Text>{t('editor.export.formatDocx')}</Text>
-              </Box>
-              <Box display="flex" alignItems="center">
-                <input
-                  type="radio"
-                  name="format"
-                  value="markdown"
-                  checked={format === 'markdown'}
-                  onChange={() => setFormat('markdown')}
-                  aria-label={t('editor.export.formatMarkdown')}
-                  style={{ marginRight: '8px' }}
-                />
-                <Text>{t('editor.export.formatMarkdown')}</Text>
-              </Box>
+              {formatOptions.map(option => (
+                <Box key={option.value} display="flex" alignItems="center">
+                  <input
+                    type="radio"
+                    name="format"
+                    value={option.value}
+                    checked={format === option.value}
+                    onChange={() => setFormat(option.value)}
+                    aria-label={option.label}
+                    style={{ marginRight: '8px' }}
+                  />
+                  <Text>{option.label}</Text>
+                </Box>
+              ))}
             </Stack>
           </Box>
 

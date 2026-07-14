@@ -63,22 +63,35 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const loginAttemptsRef = useRef<number>(0);
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async nextUser => {
-      setUser(nextUser);
-      setLoading(false);
+  const completeSignIn = useCallback(
+    async (authenticatedUser: User) => {
+      await syncSessionCookie(authenticatedUser);
+      router.push('/editor');
+    },
+    [router]
+  );
 
-      if (nextUser) {
-        loginAttemptsRef.current = 0;
-        loggingService.setUserId(nextUser.uid);
-        await syncSessionCookie(nextUser);
-      } else {
-        loggingService.setUserId(null);
-      }
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, nextUser => {
+      setUser(() => nextUser);
+      setLoading(() => false);
     });
 
     return () => unsubscribe();
   }, []);
+
+  useEffect(() => {
+    if (user) {
+      loginAttemptsRef.current = 0;
+      loggingService.setUserId(user.uid);
+      void syncSessionCookie(user);
+      return;
+    }
+
+    if (!loading) {
+      loggingService.setUserId(null);
+    }
+  }, [user, loading]);
 
   const login = useCallback(
     async (email: string, password: string) => {
@@ -88,8 +101,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setError(null);
         setLoading(true);
 
-        await signIn(email, password);
-        router.push('/editor');
+        const authenticatedUser = await signIn(email, password);
+        await completeSignIn(authenticatedUser);
       } catch (err: Error | unknown) {
         const errorMessage = err instanceof Error ? err.message : 'Failed to login';
         setError(errorMessage);
@@ -106,7 +119,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setLoading(false);
       }
     },
-    [router]
+    [completeSignIn]
   );
 
   const register = useCallback(
@@ -115,8 +128,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setError(null);
         setLoading(true);
 
-        await signUp(email, password);
-        router.push('/editor');
+        const authenticatedUser = await signUp(email, password);
+        await completeSignIn(authenticatedUser);
       } catch (err: Error | unknown) {
         const errorMessage = err instanceof Error ? err.message : 'Failed to register';
         setError(errorMessage);
@@ -128,7 +141,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setLoading(false);
       }
     },
-    [router]
+    [completeSignIn]
   );
 
   const googleLogin = useCallback(async () => {
@@ -136,8 +149,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setError(null);
       setLoading(true);
 
-      await signInWithGoogle();
-      router.push('/editor');
+      const authenticatedUser = await signInWithGoogle();
+      await completeSignIn(authenticatedUser);
     } catch (err: Error | unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to login with Google';
       setError(errorMessage);
@@ -147,7 +160,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     } finally {
       setLoading(false);
     }
-  }, [router]);
+  }, [completeSignIn]);
 
   const logout = useCallback(async () => {
     try {

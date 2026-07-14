@@ -42,6 +42,18 @@
       "plotTimeline": "Plot Timeline",
       "bookPlan": "Book Plan"
     },
+    "bookLanguage": {
+      "label": "Book language",
+      "placeholder": "Select language",
+      "fi": "Finnish",
+      "en": "English",
+      "hint": "Controls chapter and table of contents labels in publishing exports (PDF, EPUB, Word)."
+    },
+    "dedication": {
+      "label": "Dedication",
+      "placeholder": "Write your dedication here...",
+      "hint": "Appears on its own page in publishing exports. You can use *italics* for emphasis."
+    },
     "bookPlan": {
       "label": "Book Plan / Outline",
       "placeholder": "Paste or write your book plan here...\n\nExample structure:\n## LOGLINE\n...\n## CHARACTERS\n...\n## SAVE THE CAT STRUCTURE\n..."
@@ -303,10 +315,12 @@
     },
     "export": {
       "title": "EXPORT BOOK",
-      "description": "Export your book content in different formats to use in other applications or for publishing.",
+      "description": "Export your book in publishing-ready formats or as Markdown for Wryterio round-trip.",
       "formatLabel": "Select format:",
-      "formatDocx": "Word Document (.docx)",
-      "formatMarkdown": "Markdown Document (.md)",
+      "formatDocx": "Word manuscript (.docx)",
+      "formatPdf": "PDF book (.pdf)",
+      "formatEpub": "EPUB e-book (.epub)",
+      "formatMarkdown": "Markdown document (.md)",
       "exportButton": "Export Book",
       "downloadReady": "Your export is ready for download"
     },

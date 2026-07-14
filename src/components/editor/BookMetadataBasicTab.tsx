@@ -1,8 +1,9 @@
 'use client';
 
-import { Button, Input, MarkdownTextarea, useThemeValues } from '@/components/ui';
+import { Button, Input, MarkdownTextarea, Textarea, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useToast } from '@/hooks/useToast';
+import { BookLanguage } from '@/models';
 import { auth } from '@/services';
 import { useBookOperationsStore, useBookStateStore } from '@/stores';
 import { getWordCountStatusColor } from '@/utils/statusColorUtils';
@@ -124,6 +125,41 @@ export const BookMetadataBasicTab = observer(() => {
         placeholder={t('editor.placeholders.bookAuthor')}
         label={t('editor.placeholders.bookAuthor')}
         textOverflow="ellipsis"
+      />
+
+      <Field.Root>
+        <Field.Label htmlFor="book-language">{t('editor.bookLanguage.label')}</Field.Label>
+        <select
+          id="book-language"
+          aria-label={t('editor.bookLanguage.label')}
+          value={currentBook.lang || ''}
+          onChange={e => bookOperationsStore.updateBookLang(e.target.value as BookLanguage | '')}
+          style={{
+            width: '100%',
+            padding: '10px 12px',
+            background: colors.inputBg,
+            border: `1px solid ${colors.inputBorderColor}`,
+            borderRadius: '6px',
+            color: colors.textColor,
+            fontSize: '16px',
+          }}
+        >
+          <option value="">{t('editor.bookLanguage.placeholder')}</option>
+          <option value="fi">{t('editor.bookLanguage.fi')}</option>
+          <option value="en">{t('editor.bookLanguage.en')}</option>
+        </select>
+        <Text fontSize="sm" color={colors.mutedTextColor} mt={2}>
+          {t('editor.bookLanguage.hint')}
+        </Text>
+      </Field.Root>
+
+      <Textarea
+        value={currentBook.dedication || ''}
+        onChange={e => bookOperationsStore.updateBookDedication(e.target.value)}
+        placeholder={t('editor.dedication.placeholder')}
+        label={t('editor.dedication.label')}
+        helperText={t('editor.dedication.hint')}
+        minHeight="100px"
       />
 
       <Field.Root>

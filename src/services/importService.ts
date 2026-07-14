@@ -12,6 +12,8 @@ interface MarkdownSection {
 interface ParsedBookMetadata {
   title?: string;
   author?: string;
+  lang?: 'fi' | 'en';
+  dedication?: string;
   content: string;
 }
 
@@ -28,6 +30,8 @@ export function extractBookMetadataFromMarkdown(content: string): ParsedBookMeta
   let remaining = content.trim();
   let title: string | undefined;
   let author: string | undefined;
+  let lang: 'fi' | 'en' | undefined;
+  let dedication: string | undefined;
 
   const lines = remaining.split('\n');
   let lineIndex = 0;
@@ -47,6 +51,55 @@ export function extractBookMetadataFromMarkdown(content: string): ParsedBookMeta
       lineIndex += 1;
     }
 
+    while (lineIndex < lines.length) {
+      while (lineIndex < lines.length && lines[lineIndex].trim() === '') {
+        lineIndex += 1;
+      }
+
+      const line = lines[lineIndex]?.trim();
+      if (!line) {
+        break;
+      }
+
+      if (line === '---') {
+        lineIndex += 1;
+        break;
+      }
+
+      if (line === '### Language') {
+        lineIndex += 1;
+        const langLine = lines[lineIndex]?.trim();
+        if (langLine === 'fi' || langLine === 'en') {
+          lang = langLine;
+        }
+        lineIndex += 1;
+        continue;
+      }
+
+      if (line === '### Dedication') {
+        lineIndex += 1;
+        const dedicationLines: string[] = [];
+        while (lineIndex < lines.length) {
+          const dedicationLine = lines[lineIndex];
+          const trimmed = dedicationLine.trim();
+          if (
+            trimmed === '---' ||
+            trimmed.startsWith('### ') ||
+            trimmed.startsWith('## ') ||
+            trimmed.startsWith('# ')
+          ) {
+            break;
+          }
+          dedicationLines.push(dedicationLine);
+          lineIndex += 1;
+        }
+        dedication = dedicationLines.join('\n').trim() || undefined;
+        continue;
+      }
+
+      break;
+    }
+
     while (lineIndex < lines.length && lines[lineIndex].trim() === '') {
       lineIndex += 1;
     }
@@ -58,7 +111,7 @@ export function extractBookMetadataFromMarkdown(content: string): ParsedBookMeta
     remaining = lines.slice(lineIndex).join('\n').trim();
   }
 
-  return { title, author, content: remaining };
+  return { title, author, lang, dedication, content: remaining };
 }
 
 function detectChapterHeadingLevel(markdown: string): number {
@@ -157,6 +210,8 @@ export const importFromMarkdown = async (fileContent: string, fileName: string):
       chapters,
       author,
       ...(frontMatter.description && { description: frontMatter.description }),
+      ...(extracted.lang && { lang: extracted.lang }),
+      ...(extracted.dedication && { dedication: extracted.dedication }),
     };
 
     return book;

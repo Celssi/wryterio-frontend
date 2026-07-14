@@ -2,7 +2,7 @@
 
 import { Button, Input, useThemeValues } from '@/components/ui';
 import { PageContainer, Section } from '@/components/ui/base';
-import { AuthInlineAlert } from '@/components/ui/feedback';
+import { AuthInlineAlert, FullPageLoading } from '@/components/ui/feedback';
 import { useAuth } from '@/contexts/AuthContext';
 import { Box, Flex, Text, VStack } from '@chakra-ui/react';
 import { useTranslations } from 'next-intl';
@@ -15,7 +15,7 @@ import { initialLoginState, loginReducer } from './loginReducer';
 
 export function ClientLoginPage() {
   const [state, dispatch] = useReducer(loginReducer, initialLoginState);
-  const { login, googleLogin, error, clearError, resetPassword } = useAuth();
+  const { login, googleLogin, error, clearError, resetPassword, user, loading } = useAuth();
   const searchParams = useSearchParams();
   const isAccountDeletion = searchParams.get('action') === 'delete';
   const { colors } = useThemeValues();
@@ -27,6 +27,10 @@ export function ClientLoginPage() {
       clearError();
     }
   }, [error, clearError]);
+
+  if (loading || user) {
+    return <FullPageLoading fillViewport showSpinner={false} message={t('loading')} />;
+  }
 
   const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
