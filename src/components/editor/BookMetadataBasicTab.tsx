@@ -8,7 +8,7 @@ import { auth } from '@/services';
 import { useBookOperationsStore, useBookStateStore } from '@/stores';
 import { getWordCountStatusColor } from '@/utils/statusColorUtils';
 import { countBookWords } from '@/utils/wordCountUtils';
-import { Box, Field, Flex, Image, Separator, Text, VStack } from '@chakra-ui/react';
+import { Box, createListCollection, Field, Flex, Image, Portal, Select, Separator, Text, VStack } from '@chakra-ui/react';
 import { ImagePlus, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useRef, useState } from 'react';
@@ -41,6 +41,18 @@ export const BookMetadataBasicTab = observer(() => {
     currentBook.targetWordCount || '',
     colors.activeTabColor
   );
+
+  const bookLanguages = createListCollection({
+    items: [
+      { label: t('editor.bookLanguage.placeholder'), value: '' },
+      { label: t('editor.bookLanguage.fi'), value: 'fi' },
+      { label: t('editor.bookLanguage.en'), value: 'en' },
+    ],
+  });
+
+  const selectedBookLanguage =
+    bookLanguages.items.find(item => item.value === (currentBook.lang || ''))?.label ||
+    t('editor.bookLanguage.placeholder');
 
   const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -128,26 +140,75 @@ export const BookMetadataBasicTab = observer(() => {
       />
 
       <Field.Root>
-        <Field.Label htmlFor="book-language">{t('editor.bookLanguage.label')}</Field.Label>
-        <select
-          id="book-language"
-          aria-label={t('editor.bookLanguage.label')}
-          value={currentBook.lang || ''}
-          onChange={e => bookOperationsStore.updateBookLang(e.target.value as BookLanguage | '')}
-          style={{
-            width: '100%',
-            padding: '10px 12px',
-            background: colors.inputBg,
-            border: `1px solid ${colors.inputBorderColor}`,
-            borderRadius: '6px',
-            color: colors.textColor,
-            fontSize: '16px',
-          }}
+        <Field.Label>{t('editor.bookLanguage.label')}</Field.Label>
+        <Select.Root
+          collection={bookLanguages}
+          size="md"
+          value={[currentBook.lang || '']}
+          onValueChange={e =>
+            bookOperationsStore.updateBookLang(e.value[0] as BookLanguage | '')
+          }
         >
-          <option value="">{t('editor.bookLanguage.placeholder')}</option>
-          <option value="fi">{t('editor.bookLanguage.fi')}</option>
-          <option value="en">{t('editor.bookLanguage.en')}</option>
-        </select>
+          <Select.HiddenSelect aria-label={t('editor.bookLanguage.label')} />
+          <Select.Control
+            w="full"
+            bg={colors.inputBg}
+            border="1px"
+            borderColor={colors.inputBorderColor}
+            boxShadow={colors.inputBoxShadow}
+            _hover={{ bg: colors.textareaHoverBg }}
+            _focusWithin={{
+              boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
+              bg: colors.textareaHoverBg,
+              borderColor: colors.inputFocusBorderColor,
+              outline: 'none',
+            }}
+            borderRadius="md"
+            fontSize="md"
+            fontWeight="medium"
+          >
+            <Select.Trigger>
+              <Select.ValueText
+                p="2"
+                color={colors.textColor}
+                _placeholder={{
+                  color: colors.inputPlaceholderColor,
+                  opacity: 0.8,
+                }}
+              >
+                {selectedBookLanguage}
+              </Select.ValueText>
+            </Select.Trigger>
+            <Select.IndicatorGroup p="2" pl={{ base: 1.5, md: 3 }}>
+              <Select.Indicator />
+            </Select.IndicatorGroup>
+          </Select.Control>
+          <Portal>
+            <Select.Positioner style={{ zIndex: 2000 }}>
+              <Select.Content
+                w="full"
+                bg={colors.contentBgColor}
+                border="1px"
+                borderColor={colors.borderColor}
+                borderRadius="md"
+                boxShadow={elementStyles.boxShadowMd}
+                overflow="hidden"
+              >
+                {bookLanguages.items.map(language => (
+                  <Select.Item
+                    item={language}
+                    key={language.value || 'unset'}
+                    p="2"
+                    _hover={{ bg: colors.textareaHoverBg }}
+                  >
+                    {language.label}
+                    <Select.ItemIndicator />
+                  </Select.Item>
+                ))}
+              </Select.Content>
+            </Select.Positioner>
+          </Portal>
+        </Select.Root>
         <Text fontSize="sm" color={colors.mutedTextColor} mt={2}>
           {t('editor.bookLanguage.hint')}
         </Text>
