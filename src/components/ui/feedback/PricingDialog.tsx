@@ -7,7 +7,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { SubscriptionStatus } from '@/models';
 import { subscriptionService, toastService } from '@/services';
 import { Box, Dialog, Flex, Heading, Text } from '@chakra-ui/react';
-import { CheckIcon, CrownIcon, X } from 'lucide-react';
+import { CheckIcon, CrownIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
 import { RefObject, useCallback, useState } from 'react';
@@ -234,18 +234,6 @@ export const PricingDialog = ({
         </Dialog.Body>
 
         <Dialog.Footer gap={3} p={0} display="flex" justifyContent="flex-end" mt={8}>
-          <Dialog.CloseTrigger
-            position="absolute"
-            top="12px"
-            right="12px"
-            zIndex="1"
-            p="2"
-            borderRadius="full"
-            _hover={{ bg: isDark ? 'whiteAlpha.200' : 'blackAlpha.50' }}
-          >
-            <X size={18} color={isDark ? 'white' : '#718096'} />
-          </Dialog.CloseTrigger>
-
           <Flex w="100%" justifyContent="space-between" gap={4}>
             <Button variant="outline" onClick={onCloseAction}>
               {t('dialog.maybeLater')}

@@ -8,7 +8,18 @@ import { auth } from '@/services';
 import { useBookOperationsStore, useBookStateStore } from '@/stores';
 import { getWordCountStatusColor } from '@/utils/statusColorUtils';
 import { countBookWords } from '@/utils/wordCountUtils';
-import { Box, createListCollection, Field, Flex, Image, Portal, Select, Separator, Text, VStack } from '@chakra-ui/react';
+import {
+  Box,
+  createListCollection,
+  Field,
+  Flex,
+  Image,
+  Portal,
+  Select,
+  Separator,
+  Text,
+  VStack,
+} from '@chakra-ui/react';
 import { ImagePlus, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useRef, useState } from 'react';
@@ -145,9 +156,7 @@ export const BookMetadataBasicTab = observer(() => {
           collection={bookLanguages}
           size="md"
           value={[currentBook.lang || '']}
-          onValueChange={e =>
-            bookOperationsStore.updateBookLang(e.value[0] as BookLanguage | '')
-          }
+          onValueChange={e => bookOperationsStore.updateBookLang(e.value[0] as BookLanguage | '')}
         >
           <Select.HiddenSelect aria-label={t('editor.bookLanguage.label')} />
           <Select.Control
