@@ -17,4 +17,5 @@ def dedication_lines(text: str) -> list[str]:
 def dedication_inline_to_html(text: str) -> str:
     text = html.escape(text)
     text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
+    text = re.sub(r"_(.+?)_", r"<em>\1</em>", text)
     return text

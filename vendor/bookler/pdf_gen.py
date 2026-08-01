@@ -237,8 +237,11 @@ def _md_inline_to_html(text: str) -> str:
     """Convert markdown inline formatting to HTML."""
     text = html.escape(text)
     text = re.sub(r"\*\*\*(.+?)\*\*\*", r"<strong><em>\1</em></strong>", text)
+    text = re.sub(r"___(.+?)___", r"<strong><em>\1</em></strong>", text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"__(.+?)__", r"<strong>\1</strong>", text)
     text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
+    text = re.sub(r"_(.+?)_", r"<em>\1</em>", text)
     text = re.sub(r"&amp;mdash;", "—", text)
     return text
 

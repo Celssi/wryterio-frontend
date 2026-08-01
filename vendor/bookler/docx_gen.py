@@ -92,15 +92,30 @@ def _make_body_paragraph(doc: Document, text: str, *, indent: bool = True) -> No
 
 
 def _add_formatted_runs(p, text: str) -> None:
-    parts = re.split(r"(\*\*\*.*?\*\*\*|\*\*.*?\*\*|\*.*?\*)", text, flags=re.DOTALL)
+    parts = re.split(
+        r"(\*\*\*.*?\*\*\*|___.*?___|\*\*.*?\*\*|__.*?__|\*.*?\*|_.*?_)",
+        text,
+        flags=re.DOTALL,
+    )
     for part in parts:
         if part.startswith("***") and part.endswith("***"):
             run = p.add_run(part[3:-3])
+            run.bold = True
+            run.italic = True
+        elif part.startswith("___") and part.endswith("___"):
+            run = p.add_run(part[3:-3])
+            run.bold = True
             run.italic = True
         elif part.startswith("**") and part.endswith("**"):
             run = p.add_run(part[2:-2])
-            run.italic = True
+            run.bold = True
+        elif part.startswith("__") and part.endswith("__"):
+            run = p.add_run(part[2:-2])
+            run.bold = True
         elif part.startswith("*") and part.endswith("*"):
+            run = p.add_run(part[1:-1])
+            run.italic = True
+        elif part.startswith("_") and part.endswith("_"):
             run = p.add_run(part[1:-1])
             run.italic = True
         else:
