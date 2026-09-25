@@ -1,26 +1,31 @@
 'use client';
 
 import { TiptapToolbar, useColorModeHelpers } from '@/components/editor';
+import { readWritingPlace, writeWritingPlace } from '@/lib/resumeWriting';
 import { Box } from '@chakra-ui/react';
 import Placeholder from '@tiptap/extension-placeholder';
 import Underline from '@tiptap/extension-underline';
 import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 interface TiptapEditorProps {
+  chapterId: string;
   content: string;
   placeholder?: string;
   onChangeAction: (content: string) => void;
 }
 
 export const TiptapEditor = ({
+  chapterId,
   content,
   placeholder = 'Start writing here...',
   onChangeAction,
 }: TiptapEditorProps) => {
   const { isDark, colors } = useColorModeHelpers();
   const onChangeRef = useRef(onChangeAction);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   onChangeRef.current = onChangeAction;
 
   const editor = useEditor(
@@ -39,13 +44,60 @@ export const TiptapEditor = ({
           class: 'tiptap-editor-content',
         },
       },
+      onCreate: ({ editor: activeEditor }) => {
+        const place = readWritingPlace(chapterId);
+        if (!place) return;
+        const max = activeEditor.state.doc.content.size;
+        const from = Math.min(Math.max(place.from, 0), max);
+        const to = Math.min(Math.max(place.to, from), max);
+        activeEditor.commands.setTextSelection({ from, to });
+        requestAnimationFrame(() => {
+          const scroller = scrollRef.current;
+          if (scroller) scroller.scrollTop = place.scrollTop;
+          activeEditor.commands.focus();
+        });
+      },
       onUpdate: ({ editor: activeEditor }) => {
         onChangeRef.current(activeEditor.getHTML());
       },
+      onSelectionUpdate: ({ editor: activeEditor }) => {
+        const { from, to } = activeEditor.state.selection;
+        if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+        saveTimerRef.current = setTimeout(() => {
+          writeWritingPlace(chapterId, {
+            from,
+            to,
+            scrollTop: scrollRef.current?.scrollTop ?? 0,
+          });
+        }, 200);
+      },
       immediatelyRender: false,
     },
-    [placeholder]
+    [chapterId, placeholder]
   );
+
+  useEffect(() => {
+    const scroller = scrollRef.current;
+    if (!scroller || !editor) return;
+    const onScroll = () => {
+      const { from, to } = editor.state.selection;
+      writeWritingPlace(chapterId, {
+        from,
+        to,
+        scrollTop: scroller.scrollTop,
+      });
+    };
+    scroller.addEventListener('scroll', onScroll, { passive: true });
+    return () => scroller.removeEventListener('scroll', onScroll);
+  }, [chapterId, editor]);
+
+  useEffect(() => {
+    const timerRef = saveTimerRef;
+    return () => {
+      const timer = timerRef.current;
+      if (timer) clearTimeout(timer);
+    };
+  }, []);
 
   return (
     <Box
@@ -67,6 +119,7 @@ export const TiptapEditor = ({
       <TiptapToolbar editor={editor} />
 
       <Box
+        ref={scrollRef}
         h="calc(100% - 50px)"
         overflowY="auto"
         bg={isDark ? 'transparent' : colors.editorBgColor}

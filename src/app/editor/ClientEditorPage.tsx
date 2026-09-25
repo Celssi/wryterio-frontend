@@ -4,6 +4,7 @@ import { EditorContent, ImportModal } from '@/components/editor';
 import { ConfirmationDialog, useThemeValues } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLocalization } from '@/hooks';
+import { forgetWriting, rememberWriting } from '@/lib/resumeWriting';
 import { Book, Chapter } from '@/models';
 import { bookOperationsService, dialogService, TranslationFunction } from '@/services';
 import { useBookStateStore, useUIStateStore } from '@/stores';
@@ -28,6 +29,22 @@ export const ClientEditorPage = observer(() => {
   const { user, loading: authLoading } = useAuth();
 
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (bookStateStore.currentChapter) rememberWriting();
+  }, [bookStateStore.currentChapter]);
+
+  useEffect(() => {
+    let unloading = false;
+    const onPageHide = () => {
+      unloading = true;
+    };
+    window.addEventListener('pagehide', onPageHide);
+    return () => {
+      window.removeEventListener('pagehide', onPageHide);
+      if (!unloading) forgetWriting();
+    };
+  }, []);
 
   useEffect(() => {
     const initializeBooks = async () => {

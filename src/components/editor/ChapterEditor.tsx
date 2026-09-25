@@ -133,6 +133,7 @@ export const ChapterEditor = observer(
           >
             <TiptapEditor
               key={chapterId}
+              chapterId={chapterId}
               content={content}
               onChangeAction={handleEditorChangeWithDangerMode}
               placeholder={t('editor.placeholders.chapterContent')}
