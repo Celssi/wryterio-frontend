@@ -24,6 +24,7 @@ export const TiptapEditor = ({
 }: TiptapEditorProps) => {
   const { isDark, colors } = useColorModeHelpers();
   const onChangeRef = useRef(onChangeAction);
+  const lastEmittedContentRef = useRef(content);
   const scrollRef = useRef<HTMLDivElement>(null);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   onChangeRef.current = onChangeAction;
@@ -45,6 +46,7 @@ export const TiptapEditor = ({
         },
       },
       onCreate: ({ editor: activeEditor }) => {
+        lastEmittedContentRef.current = activeEditor.getHTML();
         const place = readWritingPlace(chapterId);
         if (!place) return;
         const max = activeEditor.state.doc.content.size;
@@ -58,7 +60,9 @@ export const TiptapEditor = ({
         });
       },
       onUpdate: ({ editor: activeEditor }) => {
-        onChangeRef.current(activeEditor.getHTML());
+        const html = activeEditor.getHTML();
+        lastEmittedContentRef.current = html;
+        onChangeRef.current(html);
       },
       onSelectionUpdate: ({ editor: activeEditor }) => {
         const { from, to } = activeEditor.state.selection;
@@ -75,6 +79,19 @@ export const TiptapEditor = ({
     },
     [chapterId, placeholder]
   );
+
+  // Keep TipTap in sync when chapter content changes externally (e.g. import update).
+  useEffect(() => {
+    if (!editor) return;
+    if (content === lastEmittedContentRef.current) return;
+    if (content === editor.getHTML()) {
+      lastEmittedContentRef.current = content;
+      return;
+    }
+
+    editor.commands.setContent(content, { emitUpdate: false });
+    lastEmittedContentRef.current = content;
+  }, [content, editor]);
 
   useEffect(() => {
     const scroller = scrollRef.current;

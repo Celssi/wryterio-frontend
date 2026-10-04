@@ -1,4 +1,4 @@
-import { Book } from '@/models';
+import { Book, Chapter } from '@/models';
 import { auth, bookService, firestoreService } from '@/services';
 import {
   getImportChangeEdits,
@@ -208,11 +208,10 @@ export class BookOperationsStore implements IBookOperationsStore {
       bookStateStore.updateBookInState(updatedBook);
       bookStateStore.currentBook = updatedBook;
 
-      if (removedChapterIds.size > 0) {
-        bookStateStore.openChapters = bookStateStore.openChapters.filter(
-          chapter => !removedChapterIds.has(chapter.id)
-        );
-      }
+      const refreshedOpenChapters = bookStateStore.openChapters
+        .filter(chapter => !removedChapterIds.has(chapter.id))
+        .map(chapter => updatedBook.chapters.find(updated => updated.id === chapter.id))
+        .filter((chapter): chapter is Chapter => Boolean(chapter));
 
       if (bookStateStore.currentChapter) {
         const stillExists = updatedBook.chapters.some(
@@ -227,14 +226,15 @@ export class BookOperationsStore implements IBookOperationsStore {
           const refreshedChapter = updatedBook.chapters.find(
             chapter => chapter.id === bookStateStore.currentChapter?.id
           );
-          if (refreshedChapter) {
-            bookStateStore.currentChapter = refreshedChapter;
-            bookStateStore.updateOpenChapter(refreshedChapter);
-          }
+          bookStateStore.currentChapter = refreshedChapter ?? null;
+          bookStateStore.openChapters = refreshedOpenChapters;
         }
       } else if (updatedBook.chapters[0]) {
         bookStateStore.currentChapter = updatedBook.chapters[0];
-        bookStateStore.openChapters = [updatedBook.chapters[0]];
+        bookStateStore.openChapters =
+          refreshedOpenChapters.length > 0 ? refreshedOpenChapters : [updatedBook.chapters[0]];
+      } else {
+        bookStateStore.openChapters = refreshedOpenChapters;
       }
     });
 
