@@ -51,7 +51,6 @@ h2 {
     margin-top: 30%;
     margin-bottom: 0.5em;
     letter-spacing: 0.05em;
-    page-break-before: always;
 }
 
 .separator {
