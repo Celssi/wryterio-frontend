@@ -148,9 +148,15 @@ export function computeImportDiff(existingBook: Book, importedBook: Book): Impor
   const matches = matchChapters(existingBook.chapters, importedBook.chapters);
   const matchedExistingIds = new Set(matches.map(match => match.existingId));
   const matchedImportedIndices = new Set(matches.map(match => match.importedIndex));
+  const existingChaptersById = new Map<string, Book['chapters'][number]>();
+  for (const chapter of existingBook.chapters) {
+    if (!existingChaptersById.has(chapter.id)) {
+      existingChaptersById.set(chapter.id, chapter);
+    }
+  }
 
   for (const match of matches) {
-    const existingChapter = existingBook.chapters.find(chapter => chapter.id === match.existingId);
+    const existingChapter = existingChaptersById.get(match.existingId);
     const importedChapter = importedBook.chapters[match.importedIndex];
 
     if (!existingChapter || !importedChapter) continue;

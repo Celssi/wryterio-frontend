@@ -70,7 +70,7 @@ export const PricingDialog = ({
 
     setIsLoading(true);
     try {
-      window.open('https://www.patreon.com/StoriesbyLauri', '_blank');
+      window.open('https://www.patreon.com/StoriesbyLauri', '_blank', 'noopener,noreferrer');
     } catch (error) {
       console.error('Error opening Patreon manage page:', error);
       toastService.error(t('errors.title'), t('errors.cancellationFailed'));

@@ -42,6 +42,7 @@ export function openCookieSettings(): void {
  */
 export function dispatchOpenCookieSettings(): void {
   if (typeof window === 'undefined') return;
+  openCookieSettings();
   window.dispatchEvent(new CustomEvent(OPEN_COOKIE_SETTINGS_EVENT));
 }
 
@@ -59,4 +60,20 @@ export function markConsentShown(): void {
 export function clearConsentNavigationFlags(): void {
   if (typeof window === 'undefined') return;
   localStorage.removeItem('consent-shown');
+  localStorage.removeItem('cookie-consent-reopened');
+}
+
+export function isCookieConsentBannerVisible(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (localStorage.getItem('cookie-consent-reopened') === 'true') return true;
+  return getCookieConsentStatus() === 'pending';
+}
+
+export function subscribeCookieConsentBanner(onStoreChange: () => void): () => void {
+  window.addEventListener('storage', onStoreChange);
+  window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, onStoreChange);
+  return () => {
+    window.removeEventListener('storage', onStoreChange);
+    window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, onStoreChange);
+  };
 }

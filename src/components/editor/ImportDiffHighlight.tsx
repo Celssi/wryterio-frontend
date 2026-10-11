@@ -5,6 +5,15 @@ import { DiffPart } from '@/utils/textDiff';
 import { Box, Text } from '@chakra-ui/react';
 import { forwardRef, type UIEvent } from 'react';
 
+function diffPartKey(parts: DiffPart[], index: number) {
+  let offset = 0;
+  for (let cursor = 0; cursor < index; cursor += 1) {
+    offset += Math.max(parts[cursor]?.text.length ?? 0, 1);
+  }
+  const part = parts[index];
+  return `${offset}:${part?.changed ? 'changed' : 'same'}:${part?.text ?? ''}`;
+}
+
 interface ImportDiffHighlightProps {
   parts: DiffPart[];
   side: 'old' | 'new';
@@ -57,14 +66,16 @@ export const ImportDiffHighlight = forwardRef<HTMLDivElement, ImportDiffHighligh
         >
           {hasContent
             ? parts.map((part, index) => {
+                const key = diffPartKey(parts, index);
+
                 if (!part.changed) {
-                  return <span key={index}>{part.text}</span>;
+                  return <span key={key}>{part.text}</span>;
                 }
 
                 return (
                   <Box
                     as="span"
-                    key={index}
+                    key={key}
                     bg={side === 'old' ? removedBg : addedBg}
                     color={side === 'old' ? removedColor : addedColor}
                     borderRadius="sm"

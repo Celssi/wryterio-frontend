@@ -5,6 +5,107 @@ import { Box, Button, ButtonProps, Flex, FlexProps, IconButton, Text } from '@ch
 import { ChevronDown, ChevronRight, Trash2 } from 'lucide-react';
 import { ReactNode, useState } from 'react';
 
+function sidebarButtonStyles(
+  isActive: boolean,
+  colors: ReturnType<typeof useThemeValues>['colors']
+): ButtonProps {
+  return {
+    variant: 'ghost',
+    height: 'auto',
+    width: '100%',
+    px: 3,
+    py: 2,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderRadius: 'md',
+    position: 'relative',
+    cursor: 'pointer',
+    transition: 'all 0.2s',
+    bg: isActive ? colors.sidebarItemActiveBg : 'transparent',
+    color: isActive ? colors.sidebarItemActiveColor : colors.textColor,
+    _hover: {
+      bg: isActive ? colors.sidebarItemActiveHoverBg : colors.sidebarItemInactiveHoverBg,
+      transform: 'none',
+    },
+    _before: {
+      content: isActive ? '""' : 'none',
+      position: 'absolute',
+      left: 0,
+      top: '10%',
+      bottom: '10%',
+      width: '3px',
+      borderRadius: '0 4px 4px 0',
+      bg: colors.accentColor,
+      boxShadow: colors.sidebarItemActiveIndicatorShadow,
+    },
+  };
+}
+
+function SidebarItemActions({
+  hasChildren,
+  isExpanded,
+  isHovered,
+  isActive,
+  onToggleExpand,
+  onDelete,
+  colors,
+}: {
+  hasChildren: boolean;
+  isExpanded: boolean;
+  isHovered: boolean;
+  isActive: boolean;
+  onToggleExpand?: () => void;
+  onDelete?: () => void;
+  colors: ReturnType<typeof useThemeValues>['colors'];
+}) {
+  return (
+    <Flex alignItems="center" opacity={isHovered || isActive ? 1 : 0.6} flexShrink={0}>
+      {hasChildren && onToggleExpand && (
+        <IconButton
+          variant="ghost"
+          size="xs"
+          minW="auto"
+          h="auto"
+          p={1}
+          onClick={e => {
+            e.stopPropagation();
+            onToggleExpand();
+          }}
+          color={colors.mutedTextColor}
+          _hover={{ bg: colors.expandButtonHoverBg }}
+        >
+          {isExpanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+        </IconButton>
+      )}
+
+      {onDelete && (
+        <IconButton
+          variant="ghost"
+          size="xs"
+          minW="auto"
+          h="auto"
+          p={1}
+          ml={1}
+          onClick={e => {
+            e.stopPropagation();
+            onDelete();
+          }}
+          color={colors.deleteButtonColor}
+          opacity={isHovered ? 0.8 : 0}
+          transition="opacity 0.2s"
+          _hover={{
+            bg: colors.deleteButtonHoverBg,
+            opacity: 1,
+          }}
+        >
+          <Trash2 size={16} />
+        </IconButton>
+      )}
+    </Flex>
+  );
+}
+
 export interface SidebarItemProps extends FlexProps {
   icon?: ReactNode;
   label: string;
@@ -38,38 +139,7 @@ export const SidebarItem = ({
   const handleMouseLeave = () => setIsHovered(false);
 
   const indent = level * 16;
-
-  const buttonStyles: ButtonProps = {
-    variant: 'ghost',
-    height: 'auto',
-    width: '100%',
-    px: 3,
-    py: 2,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    borderRadius: 'md',
-    position: 'relative',
-    cursor: 'pointer',
-    transition: 'all 0.2s',
-    bg: isActive ? colors.sidebarItemActiveBg : 'transparent',
-    color: isActive ? colors.sidebarItemActiveColor : colors.textColor,
-    _hover: {
-      bg: isActive ? colors.sidebarItemActiveHoverBg : colors.sidebarItemInactiveHoverBg,
-      transform: 'none', // Prevent any transform on hover
-    },
-    _before: {
-      content: isActive ? '""' : 'none',
-      position: 'absolute',
-      left: 0,
-      top: '10%',
-      bottom: '10%',
-      width: '3px',
-      borderRadius: '0 4px 4px 0',
-      bg: colors.accentColor,
-      boxShadow: colors.sidebarItemActiveIndicatorShadow,
-    },
-  };
+  const buttonStyles = sidebarButtonStyles(isActive, colors);
 
   return (
     <Flex direction="column" width="100%" overflow="hidden" position="relative" {...props}>
@@ -107,49 +177,15 @@ export const SidebarItem = ({
           </Text>
         </Flex>
 
-        <Flex alignItems="center" opacity={isHovered || isActive ? 1 : 0.6} flexShrink={0}>
-          {hasChildren && onToggleExpand && (
-            <IconButton
-              variant="ghost"
-              size="xs"
-              minW="auto"
-              h="auto"
-              p={1}
-              onClick={e => {
-                e.stopPropagation();
-                onToggleExpand();
-              }}
-              color={colors.mutedTextColor}
-              _hover={{ bg: colors.expandButtonHoverBg }}
-            >
-              {isExpanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
-            </IconButton>
-          )}
-
-          {onDelete && (
-            <IconButton
-              variant="ghost"
-              size="xs"
-              minW="auto"
-              h="auto"
-              p={1}
-              ml={1}
-              onClick={e => {
-                e.stopPropagation();
-                onDelete();
-              }}
-              color={colors.deleteButtonColor}
-              opacity={isHovered ? 0.8 : 0}
-              transition="opacity 0.2s"
-              _hover={{
-                bg: colors.deleteButtonHoverBg,
-                opacity: 1,
-              }}
-            >
-              <Trash2 size={16} />
-            </IconButton>
-          )}
-        </Flex>
+        <SidebarItemActions
+          hasChildren={hasChildren}
+          isExpanded={isExpanded}
+          isHovered={isHovered}
+          isActive={isActive}
+          onToggleExpand={onToggleExpand}
+          onDelete={onDelete}
+          colors={colors}
+        />
       </Button>
 
       {isExpanded && childItems && (

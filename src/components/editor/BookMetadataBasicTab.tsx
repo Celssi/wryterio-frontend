@@ -24,35 +24,85 @@ import { ImagePlus, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useRef, useState } from 'react';
 
-export const BookMetadataBasicTab = observer(() => {
+type ThemeColors = ReturnType<typeof useThemeValues>['colors'];
+type ThemeElementStyles = ReturnType<typeof useThemeValues>['elementStyles'];
+
+function bookProgress(totalWordCount: number, targetWordCount: string | undefined) {
+  const targetCount = Number.parseInt(targetWordCount || '0', 10);
+  if (Number.isNaN(targetCount) || targetCount <= 0) {
+    return { targetCount: 0, progressPercentage: 0, showBar: false };
+  }
+
+  return {
+    targetCount,
+    progressPercentage: Math.min(100, Math.round((totalWordCount / targetCount) * 100)),
+    showBar: Boolean(targetWordCount),
+  };
+}
+
+function wordCountBarColor(progressPercentage: number) {
+  if (progressPercentage >= 100) return 'green.500';
+  if (progressPercentage >= 75) return 'teal.500';
+  if (progressPercentage >= 50) return 'blue.500';
+  if (progressPercentage >= 25) return 'yellow.500';
+  return 'red.500';
+}
+
+function wordCountBarShadow(progressPercentage: number) {
+  if (progressPercentage < 75) return undefined;
+  if (progressPercentage >= 100) return '0 0 8px rgba(72, 187, 120, 0.3)';
+  return '0 0 8px rgba(56, 178, 172, 0.3)';
+}
+
+async function uploadBookCover(file: File, bookId: string) {
+  if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    return { errorKey: 'invalidType' as const };
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    return { errorKey: 'tooLarge' as const };
+  }
+
+  const token = await auth.currentUser?.getIdToken();
+  if (!token) throw new Error('Not authenticated');
+
+  const formData = new FormData();
+  formData.append('file', file);
+  const res = await fetch(`/api/cover/${bookId}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: formData,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Upload failed');
+  }
+
+  const { coverImageUrl } = (await res.json()) as { coverImageUrl: string };
+  return { coverImageUrl };
+}
+
+async function removeBookCover(bookId: string) {
+  const token = await auth.currentUser?.getIdToken();
+  if (!token) throw new Error('Not authenticated');
+  const res = await fetch(`/api/cover/${bookId}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error('Remove failed');
+}
+
+function BookLanguageField({
+  lang,
+  colors,
+  elementStyles,
+  onChange,
+}: {
+  lang: BookLanguage | '' | undefined;
+  colors: ThemeColors;
+  elementStyles: ThemeElementStyles;
+  onChange: (value: BookLanguage | '') => void;
+}) {
   const { t } = useLocalization();
-  const { colors, elementStyles } = useThemeValues();
-  const { currentBook } = useBookStateStore();
-  const bookOperationsStore = useBookOperationsStore();
-  const toast = useToast();
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [isUploading, setIsUploading] = useState(false);
-  const [isRemoving, setIsRemoving] = useState(false);
-
-  if (!currentBook) return null;
-
-  // Calculate total word count for the book
-  const totalWordCount = countBookWords(currentBook.chapters);
-
-  // Calculate percentage for progress bar
-  const targetCount = parseInt(currentBook.targetWordCount || '0', 10);
-  const progressPercentage =
-    !isNaN(targetCount) && targetCount > 0
-      ? Math.min(100, Math.round((totalWordCount / targetCount) * 100))
-      : 0;
-
-  // Get color for word count status
-  const wordCountColor = getWordCountStatusColor(
-    totalWordCount,
-    currentBook.targetWordCount || '',
-    colors.activeTabColor
-  );
-
   const bookLanguages = createListCollection({
     items: [
       { label: t('editor.bookLanguage.placeholder'), value: '' },
@@ -60,42 +110,119 @@ export const BookMetadataBasicTab = observer(() => {
       { label: t('editor.bookLanguage.en'), value: 'en' },
     ],
   });
-
   const selectedBookLanguage =
-    bookLanguages.items.find(item => item.value === (currentBook.lang || ''))?.label ||
+    bookLanguages.items.find(item => item.value === (lang || ''))?.label ||
     t('editor.bookLanguage.placeholder');
+
+  return (
+    <Field.Root>
+      <Field.Label>{t('editor.bookLanguage.label')}</Field.Label>
+      <Select.Root
+        collection={bookLanguages}
+        size="md"
+        value={[lang || '']}
+        onValueChange={e => onChange(e.value[0] as BookLanguage | '')}
+      >
+        <Select.HiddenSelect aria-label={t('editor.bookLanguage.label')} />
+        <Select.Control
+          w="full"
+          bg={colors.inputBg}
+          border="1px"
+          borderColor={colors.inputBorderColor}
+          boxShadow={colors.inputBoxShadow}
+          _hover={{ bg: colors.textareaHoverBg }}
+          _focusWithin={{
+            boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
+            bg: colors.textareaHoverBg,
+            borderColor: colors.inputFocusBorderColor,
+            outline: 'none',
+          }}
+          borderRadius="md"
+          fontSize="md"
+          fontWeight="medium"
+        >
+          <Select.Trigger>
+            <Select.ValueText
+              p="2"
+              color={colors.textColor}
+              _placeholder={{
+                color: colors.inputPlaceholderColor,
+                opacity: 0.8,
+              }}
+            >
+              {selectedBookLanguage}
+            </Select.ValueText>
+          </Select.Trigger>
+          <Select.IndicatorGroup p="2" pl={{ base: 1.5, md: 3 }}>
+            <Select.Indicator />
+          </Select.IndicatorGroup>
+        </Select.Control>
+        <Portal>
+          <Select.Positioner style={{ zIndex: 2000 }}>
+            <Select.Content
+              w="full"
+              bg={colors.contentBgColor}
+              border="1px"
+              borderColor={colors.borderColor}
+              borderRadius="md"
+              boxShadow={elementStyles.boxShadowMd}
+              overflow="hidden"
+            >
+              {bookLanguages.items.map(language => (
+                <Select.Item
+                  item={language}
+                  key={language.value || 'unset'}
+                  p="2"
+                  _hover={{ bg: colors.textareaHoverBg }}
+                >
+                  {language.label}
+                  <Select.ItemIndicator />
+                </Select.Item>
+              ))}
+            </Select.Content>
+          </Select.Positioner>
+        </Portal>
+      </Select.Root>
+      <Text fontSize="sm" color={colors.mutedTextColor} mt={2}>
+        {t('editor.bookLanguage.hint')}
+      </Text>
+    </Field.Root>
+  );
+}
+
+function BookCoverField({
+  bookId,
+  coverImageUrl,
+  colors,
+  elementStyles,
+}: {
+  bookId: string;
+  coverImageUrl?: string | null;
+  colors: ThemeColors;
+  elementStyles: ThemeElementStyles;
+}) {
+  const { t } = useLocalization();
+  const bookOperationsStore = useBookOperationsStore();
+  const toast = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [isUploading, setIsUploading] = useState(false);
+  const [isRemoving, setIsRemoving] = useState(false);
 
   const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file || !currentBook) return;
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      toast.error(
-        t('editor.cover.errors.invalidType'),
-        t('editor.cover.errors.invalidTypeMessage')
-      );
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error(t('editor.cover.errors.tooLarge'), t('editor.cover.errors.tooLargeMessage'));
-      return;
-    }
+    if (!file) return;
+
     setIsUploading(true);
     try {
-      const token = await auth.currentUser?.getIdToken();
-      if (!token) throw new Error('Not authenticated');
-      const formData = new FormData();
-      formData.append('file', file);
-      const res = await fetch(`/api/cover/${currentBook.id}`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${token}` },
-        body: formData,
-      });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.error || 'Upload failed');
+      const result = await uploadBookCover(file, bookId);
+      if ('errorKey' in result) {
+        toast.error(
+          t(`editor.cover.errors.${result.errorKey}`),
+          t(`editor.cover.errors.${result.errorKey}Message`)
+        );
+        return;
       }
-      const { coverImageUrl } = await res.json();
-      await bookOperationsStore.updateBookCoverImageUrl(coverImageUrl);
+      await bookOperationsStore.updateBookCoverImageUrl(result.coverImageUrl);
       toast.success(t('editor.cover.uploadSuccess'), t('editor.cover.uploadSuccessMessage'));
     } catch (err) {
       toast.error(
@@ -109,16 +236,10 @@ export const BookMetadataBasicTab = observer(() => {
   };
 
   const handleRemoveCover = async () => {
-    if (!currentBook?.coverImageUrl) return;
+    if (!coverImageUrl) return;
     setIsRemoving(true);
     try {
-      const token = await auth.currentUser?.getIdToken();
-      if (!token) throw new Error('Not authenticated');
-      const res = await fetch(`/api/cover/${currentBook.id}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!res.ok) throw new Error('Remove failed');
+      await removeBookCover(bookId);
       await bookOperationsStore.updateBookCoverImageUrl(null);
       toast.success(t('editor.cover.removeSuccess'), t('editor.cover.removeSuccessMessage'));
     } catch (err) {
@@ -130,6 +251,137 @@ export const BookMetadataBasicTab = observer(() => {
       setIsRemoving(false);
     }
   };
+
+  return (
+    <Field.Root w="full">
+      <Field.Label>{t('editor.cover.label')}</Field.Label>
+      <Box
+        mt={1}
+        p={{ base: 3, md: 4 }}
+        w="full"
+        border={coverImageUrl ? '1px solid' : '1px dashed'}
+        borderColor={colors.borderColor}
+        borderRadius="md"
+        bg={coverImageUrl ? colors.textareaHoverBg : colors.contentBgColor}
+        boxShadow={coverImageUrl ? elementStyles.boxShadowSm : undefined}
+      >
+        {coverImageUrl ? (
+          <VStack gap={3} align="start">
+            <Image
+              src={coverImageUrl}
+              alt={t('editor.cover.alt')}
+              maxH="120px"
+              maxW="80px"
+              objectFit="cover"
+              borderRadius="sm"
+            />
+            <Flex gap={2} wrap="wrap">
+              <Button
+                size="sm"
+                bg={colors.dialogPrimaryBg}
+                color="white"
+                _hover={{ bg: colors.dialogPrimaryHoverBg }}
+                _active={{ bg: colors.dialogPrimaryActiveBg }}
+                boxShadow={colors.dialogPrimaryBoxShadow}
+                onClick={() => fileInputRef.current?.click()}
+                disabled={isUploading}
+              >
+                <Flex align="center" gap={2}>
+                  <ImagePlus size={16} />
+                  <Text>{t('editor.cover.replace')}</Text>
+                </Flex>
+              </Button>
+              <Button
+                size="sm"
+                bg={colors.dialogDangerBg}
+                color="white"
+                _hover={{ bg: colors.dialogDangerHoverBg }}
+                _active={{ bg: colors.dialogDangerActiveBg }}
+                boxShadow={colors.dialogDangerBoxShadow}
+                onClick={handleRemoveCover}
+                disabled={isRemoving}
+              >
+                <Flex align="center" gap={2}>
+                  <Trash2 size={16} />
+                  <Text>{t('editor.cover.remove')}</Text>
+                </Flex>
+              </Button>
+            </Flex>
+          </VStack>
+        ) : (
+          <VStack gap={2} align="start">
+            <Button
+              size="sm"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={isUploading}
+              boxShadow={elementStyles.boxShadowSm}
+            >
+              <Flex align="center" gap={2}>
+                <ImagePlus size={16} />
+                <Text>{t('editor.cover.upload')}</Text>
+              </Flex>
+            </Button>
+            <Text fontSize="sm" color={colors.mutedTextColor}>
+              {t('editor.cover.hint')}
+            </Text>
+          </VStack>
+        )}
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          onChange={handleCoverUpload}
+          aria-label={t('editor.cover.upload')}
+          style={{ display: 'none' }}
+        />
+      </Box>
+    </Field.Root>
+  );
+}
+
+function BookWordCountProgress({
+  progressPercentage,
+  colors,
+}: {
+  progressPercentage: number;
+  colors: ThemeColors;
+}) {
+  const { t } = useLocalization();
+
+  return (
+    <Box mt={1} mb={3} w="full">
+      <Box width="full" height="6px" bg={colors.wordCountBg} borderRadius="full" overflow="hidden">
+        <Box
+          width={`${progressPercentage}%`}
+          height="100%"
+          borderRadius="full"
+          bg={wordCountBarColor(progressPercentage)}
+          boxShadow={wordCountBarShadow(progressPercentage)}
+          transition="width 0.5s ease-in-out, box-shadow 0.3s ease"
+        />
+      </Box>
+      <Text fontSize="sm" color={colors.mutedTextColor} mt={2}>
+        {progressPercentage}% {t('editor.complete')}
+      </Text>
+    </Box>
+  );
+}
+
+export const BookMetadataBasicTab = observer(() => {
+  const { t } = useLocalization();
+  const { colors, elementStyles } = useThemeValues();
+  const { currentBook } = useBookStateStore();
+  const bookOperationsStore = useBookOperationsStore();
+
+  if (!currentBook) return null;
+
+  const totalWordCount = countBookWords(currentBook.chapters);
+  const { progressPercentage, showBar } = bookProgress(totalWordCount, currentBook.targetWordCount);
+  const wordCountColor = getWordCountStatusColor(
+    totalWordCount,
+    currentBook.targetWordCount || '',
+    colors.activeTabColor
+  );
 
   return (
     <VStack gap={5} p={{ base: 2, md: 4 }} maxW="800px" w="full" alignSelf="stretch">
@@ -150,78 +402,12 @@ export const BookMetadataBasicTab = observer(() => {
         textOverflow="ellipsis"
       />
 
-      <Field.Root>
-        <Field.Label>{t('editor.bookLanguage.label')}</Field.Label>
-        <Select.Root
-          collection={bookLanguages}
-          size="md"
-          value={[currentBook.lang || '']}
-          onValueChange={e => bookOperationsStore.updateBookLang(e.value[0] as BookLanguage | '')}
-        >
-          <Select.HiddenSelect aria-label={t('editor.bookLanguage.label')} />
-          <Select.Control
-            w="full"
-            bg={colors.inputBg}
-            border="1px"
-            borderColor={colors.inputBorderColor}
-            boxShadow={colors.inputBoxShadow}
-            _hover={{ bg: colors.textareaHoverBg }}
-            _focusWithin={{
-              boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
-              bg: colors.textareaHoverBg,
-              borderColor: colors.inputFocusBorderColor,
-              outline: 'none',
-            }}
-            borderRadius="md"
-            fontSize="md"
-            fontWeight="medium"
-          >
-            <Select.Trigger>
-              <Select.ValueText
-                p="2"
-                color={colors.textColor}
-                _placeholder={{
-                  color: colors.inputPlaceholderColor,
-                  opacity: 0.8,
-                }}
-              >
-                {selectedBookLanguage}
-              </Select.ValueText>
-            </Select.Trigger>
-            <Select.IndicatorGroup p="2" pl={{ base: 1.5, md: 3 }}>
-              <Select.Indicator />
-            </Select.IndicatorGroup>
-          </Select.Control>
-          <Portal>
-            <Select.Positioner style={{ zIndex: 2000 }}>
-              <Select.Content
-                w="full"
-                bg={colors.contentBgColor}
-                border="1px"
-                borderColor={colors.borderColor}
-                borderRadius="md"
-                boxShadow={elementStyles.boxShadowMd}
-                overflow="hidden"
-              >
-                {bookLanguages.items.map(language => (
-                  <Select.Item
-                    item={language}
-                    key={language.value || 'unset'}
-                    p="2"
-                    _hover={{ bg: colors.textareaHoverBg }}
-                  >
-                    {language.label}
-                    <Select.ItemIndicator />
-                  </Select.Item>
-                ))}
-              </Select.Content>
-            </Select.Positioner>
-          </Portal>
-        </Select.Root>
-        <Text fontSize="sm" color={colors.mutedTextColor} mt={2}>
-          {t('editor.bookLanguage.hint')}
-        </Text>
-      </Field.Root>
+      <BookLanguageField
+        lang={currentBook.lang}
+        colors={colors}
+        elementStyles={elementStyles}
+        onChange={value => bookOperationsStore.updateBookLang(value)}
+      />
 
       <Textarea
         value={currentBook.dedication || ''}
@@ -244,89 +430,12 @@ export const BookMetadataBasicTab = observer(() => {
 
       <Separator w="full" my={1} />
 
-      <Field.Root w="full">
-        <Field.Label>{t('editor.cover.label')}</Field.Label>
-        <Box
-          mt={1}
-          p={{ base: 3, md: 4 }}
-          w="full"
-          border={currentBook.coverImageUrl ? '1px solid' : '1px dashed'}
-          borderColor={colors.borderColor}
-          borderRadius="md"
-          bg={currentBook.coverImageUrl ? colors.textareaHoverBg : colors.contentBgColor}
-          boxShadow={currentBook.coverImageUrl ? elementStyles.boxShadowSm : undefined}
-        >
-          {currentBook.coverImageUrl ? (
-            <VStack gap={3} align="start">
-              <Image
-                src={currentBook.coverImageUrl}
-                alt={t('editor.cover.alt')}
-                maxH="120px"
-                maxW="80px"
-                objectFit="cover"
-                borderRadius="sm"
-              />
-              <Flex gap={2} wrap="wrap">
-                <Button
-                  size="sm"
-                  bg={colors.dialogPrimaryBg}
-                  color="white"
-                  _hover={{ bg: colors.dialogPrimaryHoverBg }}
-                  _active={{ bg: colors.dialogPrimaryActiveBg }}
-                  boxShadow={colors.dialogPrimaryBoxShadow}
-                  onClick={() => fileInputRef.current?.click()}
-                  disabled={isUploading}
-                >
-                  <Flex align="center" gap={2}>
-                    <ImagePlus size={16} />
-                    <Text>{t('editor.cover.replace')}</Text>
-                  </Flex>
-                </Button>
-                <Button
-                  size="sm"
-                  bg={colors.dialogDangerBg}
-                  color="white"
-                  _hover={{ bg: colors.dialogDangerHoverBg }}
-                  _active={{ bg: colors.dialogDangerActiveBg }}
-                  boxShadow={colors.dialogDangerBoxShadow}
-                  onClick={handleRemoveCover}
-                  disabled={isRemoving}
-                >
-                  <Flex align="center" gap={2}>
-                    <Trash2 size={16} />
-                    <Text>{t('editor.cover.remove')}</Text>
-                  </Flex>
-                </Button>
-              </Flex>
-            </VStack>
-          ) : (
-            <VStack gap={2} align="start">
-              <Button
-                size="sm"
-                onClick={() => fileInputRef.current?.click()}
-                disabled={isUploading}
-                boxShadow={elementStyles.boxShadowSm}
-              >
-                <Flex align="center" gap={2}>
-                  <ImagePlus size={16} />
-                  <Text>{t('editor.cover.upload')}</Text>
-                </Flex>
-              </Button>
-              <Text fontSize="sm" color={colors.mutedTextColor}>
-                {t('editor.cover.hint')}
-              </Text>
-            </VStack>
-          )}
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            onChange={handleCoverUpload}
-            aria-label={t('editor.cover.upload')}
-            style={{ display: 'none' }}
-          />
-        </Box>
-      </Field.Root>
+      <BookCoverField
+        bookId={currentBook.id}
+        coverImageUrl={currentBook.coverImageUrl}
+        colors={colors}
+        elementStyles={elementStyles}
+      />
 
       <Separator w="full" my={1} />
 
@@ -348,44 +457,9 @@ export const BookMetadataBasicTab = observer(() => {
         </Field.Root>
       </Flex>
 
-      {currentBook.targetWordCount && !isNaN(targetCount) && targetCount > 0 && (
-        <Box mt={1} mb={3} w="full">
-          <Box
-            width="full"
-            height="6px"
-            bg={colors.wordCountBg}
-            borderRadius="full"
-            overflow="hidden"
-          >
-            <Box
-              width={`${progressPercentage}%`}
-              height="100%"
-              borderRadius="full"
-              bg={
-                progressPercentage >= 100
-                  ? 'green.500'
-                  : progressPercentage >= 75
-                    ? 'teal.500'
-                    : progressPercentage >= 50
-                      ? 'blue.500'
-                      : progressPercentage >= 25
-                        ? 'yellow.500'
-                        : 'red.500'
-              }
-              boxShadow={
-                progressPercentage >= 75
-                  ? `0 0 8px ${progressPercentage >= 100 ? 'rgba(72, 187, 120, 0.3)' : 'rgba(56, 178, 172, 0.3)'}`
-                  : undefined
-              }
-              transition="width 0.5s ease-in-out, box-shadow 0.3s ease"
-            />
-          </Box>
-
-          <Text fontSize="sm" color={colors.mutedTextColor} mt={2}>
-            {progressPercentage}% {t('editor.complete')}
-          </Text>
-        </Box>
-      )}
+      {showBar ? (
+        <BookWordCountProgress progressPercentage={progressPercentage} colors={colors} />
+      ) : null}
     </VStack>
   );
 });

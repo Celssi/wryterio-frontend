@@ -20,6 +20,69 @@ import { observer } from 'mobx-react';
 
 const MotionBox = m.create(Box);
 
+function chapterShell(isFullscreen: boolean) {
+  if (!isFullscreen) {
+    return {
+      overflowY: 'hidden' as const,
+      position: 'relative' as const,
+      h: '100%',
+      minH: 0,
+      w: '100%',
+      top: 'auto' as const,
+      left: 'auto' as const,
+      right: 'auto' as const,
+      bottom: 'auto' as const,
+      zIndex: 'auto' as const,
+      contentPt: { base: 4, md: 3 },
+      contentPb: { base: 6, md: 8 },
+      motionH: undefined,
+      motionMaxH: undefined,
+    };
+  }
+
+  return {
+    overflowY: 'auto' as const,
+    position: 'fixed' as const,
+    h: '100vh',
+    minH: '100vh',
+    w: '100vw',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 1200,
+    contentPt: { base: 4, md: 20 },
+    contentPb: 16,
+    motionH: '100%',
+    motionMaxH: '100%',
+  };
+}
+
+function dangerEditorMotion(
+  dangerIdleActive: boolean,
+  dangerExtremeMode: boolean,
+  restingShadow: string,
+  restingBackground: string
+) {
+  if (!dangerIdleActive) {
+    return {
+      animate: {
+        boxShadow: restingShadow,
+        backgroundColor: restingBackground,
+      },
+      transition: { duration: 0.25, ease: 'easeOut' as const },
+    };
+  }
+
+  return {
+    animate: {
+      boxShadow: [...dangerPulseBoxShadow],
+      backgroundColor: dangerExtremeMode ? [...dangerExtremeBgPulse] : [...dangerBgPulse],
+    },
+    transition: dangerIdleRepeatTransition,
+  };
+}
+
 interface ChapterEditorProps extends BoxProps {
   chapterId: string;
   content: string;
@@ -57,27 +120,33 @@ export const ChapterEditor = observer(
     };
 
     const wordCount = countWords(content);
-    const dangerIdleActive = isDangerMode && dangerIsIdle;
+    const shell = chapterShell(isFullscreen);
+    const motion = dangerEditorMotion(
+      isDangerMode && dangerIsIdle,
+      dangerExtremeMode,
+      elementStyles.editorShadow,
+      colors.editorContainerBg
+    );
 
     return (
       <Box
         flex={1}
-        overflowY={isFullscreen ? 'auto' : 'hidden'}
+        overflowY={shell.overflowY}
         p={0}
         bg={colors.editorBgColor}
-        position={isFullscreen ? 'fixed' : 'relative'}
+        position={shell.position}
         display="flex"
         flexDirection="column"
         alignItems="center"
         backgroundImage={elementStyles.editorGradient}
-        h={isFullscreen ? '100vh' : '100%'}
-        minH={isFullscreen ? '100vh' : 0}
-        w={isFullscreen ? '100vw' : '100%'}
-        top={isFullscreen ? 0 : 'auto'}
-        left={isFullscreen ? 0 : 'auto'}
-        right={isFullscreen ? 0 : 'auto'}
-        bottom={isFullscreen ? 0 : 'auto'}
-        zIndex={isFullscreen ? 1200 : 'auto'}
+        h={shell.h}
+        minH={shell.minH}
+        w={shell.w}
+        top={shell.top}
+        left={shell.left}
+        right={shell.right}
+        bottom={shell.bottom}
+        zIndex={shell.zIndex}
         transition="all 0.3s ease"
         {...props}
       >
@@ -86,13 +155,13 @@ export const ChapterEditor = observer(
           w="100%"
           flex={1}
           minH={0}
-          h={isFullscreen ? '100%' : '100%'}
+          h="100%"
           mx="auto"
           position="relative"
           display="flex"
           flexDirection="column"
-          pt={isFullscreen ? { base: 4, md: 20 } : { base: 4, md: 3 }}
-          pb={isFullscreen ? 16 : { base: 6, md: 8 }}
+          pt={shell.contentPt}
+          pb={shell.contentPb}
           px={4}
         >
           <Flex justifyContent="center" mb={{ base: 3, md: 2 }}>
@@ -106,30 +175,16 @@ export const ChapterEditor = observer(
             borderRadius="lg"
             flex={1}
             minH={0}
-            h={isFullscreen ? '100%' : undefined}
-            maxH={isFullscreen ? '100%' : undefined}
+            h={shell.motionH}
+            maxH={shell.motionMaxH}
             position="relative"
             boxShadow={elementStyles.editorShadow}
             overflow="hidden"
             display="flex"
             flexDirection="column"
             initial={false}
-            animate={
-              dangerIdleActive
-                ? {
-                    boxShadow: [...dangerPulseBoxShadow],
-                    backgroundColor: dangerExtremeMode
-                      ? [...dangerExtremeBgPulse]
-                      : [...dangerBgPulse],
-                  }
-                : {
-                    boxShadow: elementStyles.editorShadow,
-                    backgroundColor: colors.editorContainerBg,
-                  }
-            }
-            transition={
-              dangerIdleActive ? dangerIdleRepeatTransition : { duration: 0.25, ease: 'easeOut' }
-            }
+            animate={motion.animate}
+            transition={motion.transition}
           >
             <TiptapEditor
               key={chapterId}

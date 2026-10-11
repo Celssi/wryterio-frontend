@@ -10,6 +10,7 @@ import {
 import { IconButton } from '@/components/editor/ui';
 import { GradientTitle, useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
+import { Chapter } from '@/models';
 import { bookOperationsService } from '@/services/bookOperationsService';
 import { TranslationFunction } from '@/services/toastService';
 import { useBookStateStore, useChapterOperationsStore, useEditorStateStore } from '@/stores';
@@ -25,6 +26,120 @@ import { EditorTabs } from './EditorTabs';
 import { ExportModal } from './ExportModal';
 import { PomodoroModal } from './PomodoroModal';
 
+function editorSurfaceStyle(isFullscreen: boolean) {
+  if (!isFullscreen) {
+    return {
+      minH: 0,
+      h: '100%',
+      position: 'relative' as const,
+      left: undefined,
+      top: undefined,
+      right: undefined,
+      bottom: undefined,
+      zIndex: undefined,
+    };
+  }
+
+  return {
+    minH: '100vh',
+    h: '100vh',
+    position: 'fixed' as const,
+    left: 0,
+    top: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 1000,
+  };
+}
+
+const EditorOpenChapter = observer(
+  ({
+    chapter,
+    isFullscreen,
+    showSettingsBar,
+  }: {
+    chapter: Chapter;
+    isFullscreen: boolean;
+    showSettingsBar: boolean;
+  }) => {
+    const { colors } = useThemeValues();
+    const editorStateStore = useEditorStateStore();
+    const chapterOperationsStore = useChapterOperationsStore();
+    const surface = editorSurfaceStyle(isFullscreen);
+
+    const handleChapterContentUpdate = (content: string) => {
+      chapterOperationsStore.updateChapterContent(chapter.id, content);
+    };
+
+    return (
+      <Flex
+        direction="column"
+        flex="1"
+        minH={surface.minH}
+        h={surface.h}
+        position={surface.position}
+        left={surface.left}
+        top={surface.top}
+        right={surface.right}
+        bottom={surface.bottom}
+        zIndex={surface.zIndex}
+        bg={colors.bgColor}
+      >
+        {isFullscreen && (
+          <Box position="fixed" top={{ base: 4, md: 8 }} right={{ base: 4, md: 8 }} zIndex={10001}>
+            <IconButton
+              icon={Minimize2}
+              onClick={() => editorStateStore.setFullscreen(false)}
+              size="lg"
+              bg={colors.subHeaderBg}
+              borderColor={colors.borderColor}
+              _hover={{
+                bg: colors.tabHoverBg,
+                transform: 'scale(1.1)',
+              }}
+              css={{
+                '& svg': {
+                  width: '24px',
+                  height: '24px',
+                },
+              }}
+              aria-label="Exit fullscreen"
+            />
+          </Box>
+        )}
+
+        {showSettingsBar && (
+          <ChapterMetadata
+            title={chapter.title}
+            description={chapter.description}
+            targetWordCount={chapter.targetWordCount?.toString() || ''}
+            onTitleChangeAction={title =>
+              chapterOperationsStore.updateChapterTitle(chapter.id, title)
+            }
+            onDescriptionChangeAction={description =>
+              chapterOperationsStore.updateChapterDescription(chapter.id, description)
+            }
+            onTargetWordCountChangeAction={wordCount =>
+              chapterOperationsStore.updateChapterTargetWordCount(chapter.id, wordCount)
+            }
+          />
+        )}
+
+        <ChapterEditor
+          flex="1"
+          p="0"
+          chapterId={chapter.id}
+          content={chapter.content || ''}
+          targetWordCount={chapter.targetWordCount}
+          isFullscreen={isFullscreen}
+          showSettingsBar={showSettingsBar}
+          onContentChange={handleChapterContentUpdate}
+        />
+      </Flex>
+    );
+  }
+);
+
 export interface EditorContentProps {
   onOpenImport?: () => void;
 }
@@ -34,7 +149,6 @@ export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => 
   const editorStateStore = useEditorStateStore();
   const bookStateStore = useBookStateStore();
   const chapterOperationsStore = useChapterOperationsStore();
-  const { colors } = useThemeValues();
 
   // Retrieve data from stores
   const currentBook = bookStateStore.currentBook;
@@ -94,11 +208,6 @@ export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => 
       chapterOperationsStore.resetSaveStatus();
     }
   }, [currentChapter, chapterOperationsStore]);
-
-  const handleChapterContentUpdate = (content: string) => {
-    if (!currentChapter) return;
-    chapterOperationsStore.updateChapterContent(currentChapter.id, content);
-  };
 
   const handleCreateChapter = async () => {
     if (!currentBook) return;
@@ -164,86 +273,12 @@ export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => 
                 </Box>
               )}
 
-              {/* Show Chapter Editor if a chapter is selected */}
               {currentChapter && !isBookMetadataVisible && (
-                <Flex
-                  direction="column"
-                  flex="1"
-                  minH={isFullscreen ? '100vh' : 0}
-                  h={isFullscreen ? '100vh' : '100%'}
-                  position={isFullscreen ? 'fixed' : 'relative'}
-                  left={isFullscreen ? 0 : undefined}
-                  top={isFullscreen ? 0 : undefined}
-                  right={isFullscreen ? 0 : undefined}
-                  bottom={isFullscreen ? 0 : undefined}
-                  zIndex={isFullscreen ? 1000 : undefined}
-                  bg={colors.bgColor}
-                >
-                  {/* Fullscreen toggle button - only visible in fullscreen */}
-                  {isFullscreen && (
-                    <Box
-                      position="fixed"
-                      top={{ base: 4, md: 8 }}
-                      right={{ base: 4, md: 8 }}
-                      zIndex={10001}
-                    >
-                      <IconButton
-                        icon={Minimize2}
-                        onClick={() => editorStateStore.setFullscreen(false)}
-                        size="lg"
-                        bg={colors.subHeaderBg}
-                        borderColor={colors.borderColor}
-                        _hover={{
-                          bg: colors.tabHoverBg,
-                          transform: 'scale(1.1)',
-                        }}
-                        css={{
-                          '& svg': {
-                            width: '24px',
-                            height: '24px',
-                          },
-                        }}
-                        aria-label="Exit fullscreen"
-                      />
-                    </Box>
-                  )}
-
-                  {/* Chapter Metadata */}
-                  {showSettingsBar && (
-                    <ChapterMetadata
-                      title={currentChapter.title}
-                      description={currentChapter.description}
-                      targetWordCount={currentChapter.targetWordCount?.toString() || ''}
-                      onTitleChangeAction={title =>
-                        chapterOperationsStore.updateChapterTitle(currentChapter.id, title)
-                      }
-                      onDescriptionChangeAction={description =>
-                        chapterOperationsStore.updateChapterDescription(
-                          currentChapter.id,
-                          description
-                        )
-                      }
-                      onTargetWordCountChangeAction={wordCount =>
-                        chapterOperationsStore.updateChapterTargetWordCount(
-                          currentChapter.id,
-                          wordCount
-                        )
-                      }
-                    />
-                  )}
-
-                  {/* Chapter Content */}
-                  <ChapterEditor
-                    flex="1"
-                    p="0"
-                    chapterId={currentChapter.id}
-                    content={currentChapter.content || ''}
-                    targetWordCount={currentChapter.targetWordCount}
-                    isFullscreen={isFullscreen}
-                    showSettingsBar={showSettingsBar}
-                    onContentChange={handleChapterContentUpdate}
-                  />
-                </Flex>
+                <EditorOpenChapter
+                  chapter={currentChapter}
+                  isFullscreen={isFullscreen}
+                  showSettingsBar={showSettingsBar}
+                />
               )}
 
               {/* Show Empty State if there are chapters but none selected */}

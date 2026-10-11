@@ -44,6 +44,7 @@ export const PostMeta: React.FC<PostMetaProps> = ({
         year: 'numeric',
         month: 'long',
         day: 'numeric',
+        timeZone: 'UTC',
       });
     }
   } catch (error) {

@@ -13,14 +13,14 @@ import { Edit2, Plus, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { RefObject, useRef, useState } from 'react';
 
-const getDateString = (date: Timestamp) => {
+const getDateString = (date: Timestamp, locale: string) => {
   const fireBaseTime = new Date(date.seconds * 1000 + date.nanoseconds / 1000000);
 
-  return fireBaseTime.toLocaleDateString();
+  return fireBaseTime.toLocaleDateString(locale, { timeZone: 'UTC' });
 };
 
 export const BookMetadataNotesTab = observer(() => {
-  const { t } = useLocalization();
+  const { t, currentLocale } = useLocalization();
   const { colors, elementStyles } = useThemeValues();
   const { currentBook } = useBookStateStore();
   const { addNote, updateNote, deleteNote } = useBookMetadataStore();
@@ -150,7 +150,7 @@ export const BookMetadataNotesTab = observer(() => {
               </Flex>
               {note.createdAt && (
                 <Text fontSize="sm" color={colors.mutedTextColor} mt={2} fontStyle="italic">
-                  {getDateString(note.createdAt)}
+                  {getDateString(note.createdAt, currentLocale)}
                 </Text>
               )}
             </Box>

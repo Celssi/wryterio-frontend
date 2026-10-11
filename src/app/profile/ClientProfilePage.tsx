@@ -50,22 +50,31 @@ export function ClientProfilePage() {
   }, [error, clearError]);
 
   useEffect(() => {
-    const fetchSubscription = async () => {
-      if (!user) return;
+    if (!user) return;
 
+    let cancelled = false;
+
+    const fetchSubscription = async () => {
       try {
         dispatch({ type: 'patch', patch: { isLoadingSubscription: true } });
         const userSubscription = await subscriptionService.getUserSubscription(user.uid);
+        if (cancelled) return;
         dispatch({ type: 'patch', patch: { subscription: userSubscription } });
       } catch (fetchError) {
+        if (cancelled) return;
         console.error('Error fetching subscription:', fetchError);
         toast.error('Error', 'Failed to load subscription information');
       } finally {
-        dispatch({ type: 'patch', patch: { isLoadingSubscription: false } });
+        if (!cancelled) {
+          dispatch({ type: 'patch', patch: { isLoadingSubscription: false } });
+        }
       }
     };
 
     void fetchSubscription();
+    return () => {
+      cancelled = true;
+    };
   }, [user, toast]);
 
   const handleUpdatePassword = async (e: FormEvent) => {

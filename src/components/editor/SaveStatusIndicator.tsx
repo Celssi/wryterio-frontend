@@ -13,7 +13,7 @@ import { useEffect, useState } from 'react';
 const MotionBox = m.create(Box);
 
 export const SaveStatusIndicator = observer(() => {
-  const { t } = useLocalization();
+  const { t, currentLocale } = useLocalization();
   const { colors } = useColorModeHelpers();
   const chapterOperationsStore = useChapterOperationsStore();
   const { saveStatus, lastSaveTime, manualSave } = chapterOperationsStore;
@@ -44,7 +44,7 @@ export const SaveStatusIndicator = observer(() => {
     } else if (hours < 24) {
       return t('editor.saveStatus.hoursAgo', { count: hours });
     } else {
-      return new Date(timestamp).toLocaleTimeString();
+      return new Date(timestamp).toLocaleTimeString(currentLocale, { timeZone: 'UTC' });
     }
   };
 

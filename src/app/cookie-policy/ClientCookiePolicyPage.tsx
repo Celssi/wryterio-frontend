@@ -9,8 +9,8 @@ import React from 'react';
 
 export function ClientCookiePolicyPage() {
   const { colors } = useThemeValues();
-  const { t } = useLocalization();
-  const lastUpdated = new Date().toLocaleDateString();
+  const { t, currentLocale } = useLocalization();
+  const lastUpdated = new Date().toLocaleDateString(currentLocale, { timeZone: 'UTC' });
 
   return (
     <PageContainer

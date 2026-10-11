@@ -20,18 +20,23 @@ export function ClientPricingPage() {
   const { colors } = useThemeValues();
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchSubscription = async () => {
-      if (user) {
-        try {
-          const userSubscription = await subscriptionService.getUserSubscription(user.uid);
-          setSubscription(userSubscription);
-        } catch (error) {
-          console.error('Error fetching subscription:', error);
-        }
+      if (!user) return;
+
+      try {
+        const userSubscription = await subscriptionService.getUserSubscription(user.uid);
+        if (!cancelled) setSubscription(userSubscription);
+      } catch (error) {
+        if (!cancelled) console.error('Error fetching subscription:', error);
       }
     };
 
-    fetchSubscription();
+    void fetchSubscription();
+    return () => {
+      cancelled = true;
+    };
   }, [user]);
 
   const handleSubscribe = async () => {
@@ -57,7 +62,7 @@ export function ClientPricingPage() {
     setIsLoading(true);
     try {
       if (typeof window !== 'undefined') {
-        window.open('https://www.patreon.com/StoriesbyLauri', '_blank');
+        window.open('https://www.patreon.com/StoriesbyLauri', '_blank', 'noopener,noreferrer');
       }
     } finally {
       setIsLoading(false);

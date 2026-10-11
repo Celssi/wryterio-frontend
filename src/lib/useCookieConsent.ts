@@ -1,9 +1,13 @@
 'use client';
 
-import { getCookieConsentStatus } from '@/utils';
+import {
+  getCookieConsentStatus,
+  isCookieConsentBannerVisible,
+  subscribeCookieConsentBanner,
+} from '@/utils';
 import { useSyncExternalStore } from 'react';
 
-function subscribe(onStoreChange: () => void) {
+function subscribeAccepted(onStoreChange: () => void) {
   window.addEventListener('storage', onStoreChange);
   return () => window.removeEventListener('storage', onStoreChange);
 }
@@ -16,6 +20,18 @@ function getServerConsentSnapshot() {
   return false;
 }
 
+function getBannerSnapshot() {
+  return isCookieConsentBannerVisible();
+}
+
 export function useCookieConsentAccepted(): boolean {
-  return useSyncExternalStore(subscribe, getConsentSnapshot, getServerConsentSnapshot);
+  return useSyncExternalStore(subscribeAccepted, getConsentSnapshot, getServerConsentSnapshot);
+}
+
+export function useCookieConsentBannerVisible(): boolean {
+  return useSyncExternalStore(
+    subscribeCookieConsentBanner,
+    getBannerSnapshot,
+    getServerConsentSnapshot
+  );
 }

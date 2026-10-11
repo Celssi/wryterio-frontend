@@ -27,7 +27,10 @@ export const TiptapEditor = ({
   const lastEmittedContentRef = useRef(content);
   const scrollRef = useRef<HTMLDivElement>(null);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  onChangeRef.current = onChangeAction;
+
+  useEffect(() => {
+    onChangeRef.current = onChangeAction;
+  }, [onChangeAction]);
 
   const editor = useEditor(
     {

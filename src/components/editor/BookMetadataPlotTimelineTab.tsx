@@ -433,8 +433,10 @@ export const BookMetadataPlotTimelineTab = observer(() => {
             </Field.Root>
 
             <Field.Root flex="1" minW="120px">
-              <Field.Label>{t('editor.plotTimeline.act')}</Field.Label>
+              <Field.Label htmlFor="new-plot-point-act">{t('editor.plotTimeline.act')}</Field.Label>
               <select
+                id="new-plot-point-act"
+                aria-label={t('editor.plotTimeline.act')}
                 value={typeof newPointAct === 'number' ? String(newPointAct) : newPointAct}
                 onChange={e => {
                   const v = e.target.value;
@@ -689,8 +691,12 @@ export const BookMetadataPlotTimelineTab = observer(() => {
               </Field.Root>
 
               <Field.Root w="full">
-                <Field.Label>{t('editor.plotTimeline.act')}</Field.Label>
+                <Field.Label htmlFor="edit-plot-point-act">
+                  {t('editor.plotTimeline.act')}
+                </Field.Label>
                 <select
+                  id="edit-plot-point-act"
+                  aria-label={t('editor.plotTimeline.act')}
                   value={typeof editAct === 'number' ? String(editAct) : editAct}
                   onChange={e => {
                     const v = e.target.value;

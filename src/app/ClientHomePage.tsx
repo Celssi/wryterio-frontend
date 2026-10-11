@@ -4,19 +4,19 @@ import HomeContent from '@/components/home/HomeContent';
 import { FullPageLoading } from '@/components/ui/feedback';
 import { useAuth } from '@/contexts/AuthContext';
 import { shouldResumeWriting } from '@/lib/resumeWriting';
-import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+
+import { redirectToEditor } from './redirectToEditor';
 
 export function ClientHomePage() {
   const { user, loading } = useAuth();
-  const router = useRouter();
   const [resumeWriting] = useState(shouldResumeWriting);
 
   useEffect(() => {
     if (!loading && user && resumeWriting) {
-      router.replace('/editor');
+      void redirectToEditor();
     }
-  }, [loading, user, resumeWriting, router]);
+  }, [loading, user, resumeWriting]);
 
   if (loading || (user && resumeWriting)) {
     return <FullPageLoading />;
