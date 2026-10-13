@@ -3,11 +3,12 @@
 import { Footer } from '@/components/layout';
 import { Navbar } from '@/components/ui';
 import { pageEnterTransition } from '@/lib/motion';
+import { startPwaUpdates } from '@/lib/pwaUpdate';
 import { WithChildren } from '@/models';
 import { m } from 'framer-motion';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import { type CSSProperties, useCallback } from 'react';
+import { type CSSProperties, useCallback, useEffect } from 'react';
 
 const EDITOR_SHELL_STYLE: CSSProperties = {
   display: 'flex',
@@ -38,6 +39,11 @@ const PricingDialogManager = dynamic(
 
 export default function ClientLayout({ children }: WithChildren) {
   const pathname = usePathname();
+
+  useEffect(() => {
+    if (process.env.NODE_ENV !== 'production') return;
+    startPwaUpdates({ registerWorker: false });
+  }, []);
 
   const handleAcceptCookies = useCallback(() => {
     // Dispatch a custom event to notify other components about consent change
