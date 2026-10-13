@@ -80,6 +80,12 @@
         "removeFailedMessage": "Kansikuvan poisto epäonnistui."
       }
     },
+    "images": {
+      "uploadFailed": "Kuvan lataus epäonnistui",
+      "invalidTypeMessage": "Käytä JPEG-, PNG-, WebP- tai GIF-muotoa.",
+      "tooLargeMessage": "Maksimikoko on 5 MB.",
+      "uploadFailedMessage": "Kuvaa ei voitu ladata."
+    },
     "notes": {
       "addNew": "Lisää uusi muistiinpano",
       "placeholder": "Kirjoita muistiinpanosi tähän...",

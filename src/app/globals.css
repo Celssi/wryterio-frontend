@@ -207,6 +207,31 @@ a {
   margin: 1.5rem 0;
 }
 
+/* Sub-chapters (H3) and sub-headings (H4) export as ### and #### to Bookler */
+.tiptap-editor-content h3 {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.tiptap-editor-content h4 {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.tiptap-editor-content img {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  height: auto;
+  margin: 1rem auto;
+}
+
+.tiptap-editor-content img.ProseMirror-selectednode {
+  outline: 2px solid var(--tiptap-blockquote-border);
+}
+
 /* Global focus-visible ring for accessibility */
 button:focus-visible,
 input:focus-visible,

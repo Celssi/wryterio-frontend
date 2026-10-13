@@ -11,6 +11,7 @@ Rules:
 - Header: Last Name / TITLE / page number (right-aligned)
 - Chapter titles with Heading 1 style
 - Scene breaks: centered ***
+- Sub-chapters (###) as Heading 2, lists, quotes and images (blocks.py)
 """
 from __future__ import annotations
 
@@ -26,6 +27,7 @@ from docx.shared import Cm, Inches, Pt, RGBColor
 from parser import Book
 from dedication import dedication_lines
 from book_locale import BookLocale, get_locale
+from blocks import IMAGE_RE, parse_blocks, protect_escapes, restore_escapes
 
 INCH = Inches(1)
 HALF_INCH = Inches(0.5)
@@ -72,10 +74,10 @@ def _set_section_layout(section) -> None:
     section.orientation = WD_ORIENT.PORTRAIT
 
 
-def _make_body_paragraph(doc: Document, text: str, *, indent: bool = True) -> None:
+def _make_body_paragraph(doc: Document, text: str, *, indent: bool = True, book: Book | None = None) -> None:
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    _add_formatted_runs(p, text)
+    _add_formatted_runs(p, text, book)
 
     fmt = p.paragraph_format
     fmt.line_spacing = Pt(24)  # double-spaced for 12pt
@@ -91,7 +93,23 @@ def _make_body_paragraph(doc: Document, text: str, *, indent: bool = True) -> No
         run.font.size = Pt(12)
 
 
-def _add_formatted_runs(p, text: str) -> None:
+def _add_formatted_runs(p, text: str, book: Book | None = None) -> None:
+    text = protect_escapes(text)
+    first_run = len(p.runs)
+    pos = 0
+    for m in IMAGE_RE.finditer(text):  # inline images (icons) at line height
+        _add_runs(p, text[pos:m.start()])
+        path = _image_file(book, m.group(2)) if book else None
+        if path is not None:
+            p.add_run().add_picture(_picture(path), height=Cm(0.45))
+        pos = m.end()
+    _add_runs(p, text[pos:])
+    for run in p.runs[first_run:]:
+        if "\ue000" in run.text:
+            run.text = restore_escapes(run.text)
+
+
+def _add_runs(p, text: str) -> None:
     parts = re.split(
         r"(\*\*\*.*?\*\*\*|___.*?___|\*\*.*?\*\*|__.*?__|\*.*?\*|_.*?_)",
         text,
@@ -124,6 +142,96 @@ def _add_formatted_runs(p, text: str) -> None:
                 if i > 0:
                     p.add_run(" ")
                 p.add_run(line)
+
+
+def _set_spacing(p) -> None:
+    fmt = p.paragraph_format
+    fmt.line_spacing = Pt(24)
+    fmt.space_after = Pt(0)
+    fmt.space_before = Pt(0)
+
+
+def _style_runs(p, *, bold: bool | None = None, italic: bool | None = None) -> None:
+    for run in p.runs:
+        run.font.name = "Times New Roman"
+        run.font.size = Pt(12)
+        run.font.color.rgb = RGBColor(0, 0, 0)
+        if bold is not None:
+            run.font.bold = bold
+        if italic:
+            run.font.italic = True
+
+
+def _add_subheading(doc: Document, text: str, level: int) -> None:
+    """### -> Heading 2, #### -> Heading 3 … (chapter titles are Heading 1)."""
+    p = doc.add_heading("", level=min(level - 1, 9))
+    _add_formatted_runs(p, text)
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    _set_spacing(p)
+    p.paragraph_format.space_before = Pt(12)
+    _style_runs(p, bold=level <= 4, italic=level > 4)
+
+
+def _add_list(doc: Document, items: list[str], *, ordered: bool, start: int, book: Book | None = None) -> None:
+    for n, item in enumerate(items, start):
+        if ordered:
+            p = doc.add_paragraph()
+            p.paragraph_format.left_indent = HALF_INCH
+            p.paragraph_format.first_line_indent = -Inches(0.3)
+            p.add_run(f"{n}.\t")
+        else:
+            p = doc.add_paragraph(style="List Bullet")
+        _add_formatted_runs(p, item, book)
+        _set_spacing(p)
+        _style_runs(p)
+
+
+def _image_file(book: Book | None, src: str) -> Path | None:
+    if re.match(r"^(https?|data):", src):
+        print(f"  Varoitus: DOCX ei tue etäkuvia, ohitetaan: {src[:60]}")
+        return None
+    path = Path(src)
+    if not path.is_absolute() and book and book.source_dir:
+        path = book.source_dir / path
+    if not path.exists():
+        print(f"  Varoitus: kuvaa ei löydy: {src}")
+        return None
+    return path
+
+
+def _picture(path: Path):
+    """python-docx embeds JPEG, PNG, GIF, BMP and TIFF; convert anything else (WebP) to PNG."""
+    if path.suffix.lower() in (".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tif", ".tiff"):
+        return str(path)
+    import io
+    from PIL import Image
+
+    buf = io.BytesIO()
+    with Image.open(path) as im:
+        im.save(buf, format="PNG")
+    buf.seek(0)
+    return buf
+
+
+def _add_images(doc: Document, book: Book, images: list[tuple[str, str]]) -> None:
+    from PIL import Image
+
+    # Manuscript text width is 15.9 cm; keep pairs side by side and galleries in rows.
+    max_w, max_h = {1: (Cm(12), Cm(16)), 2: (Cm(7.5), Cm(12))}.get(len(images), (Cm(4.5), Cm(8)))
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    for _alt, src in images:
+        path = _image_file(book, src)
+        if path is None:
+            continue
+        with Image.open(path) as im:
+            w, h = im.size
+        run = p.add_run()
+        if h * max_w > w * max_h:
+            run.add_picture(_picture(path), height=max_h)
+        else:
+            run.add_picture(_picture(path), width=max_w)
+        p.add_run(" ")
 
 
 def _add_scene_break(doc: Document) -> None:
@@ -257,16 +365,30 @@ def generate_docx(book: Book, output: Path, *, cover_image: Path | None = None, 
         spacer.paragraph_format.space_before = Pt(0)
 
         # Body text
-        paragraphs = chapter.body.split("\n\n")
-        for para_text in paragraphs:
-            para_text = para_text.strip()
-            if not para_text:
-                continue
-
-            if para_text in ("---", "***", "* * *"):
+        indent = True
+        for block in parse_blocks(chapter.body):
+            if block.kind == "scene":
                 _add_scene_break(doc)
-                continue
-
-            _make_body_paragraph(doc, para_text, indent=True)
+                indent = True
+            elif block.kind == "p":
+                _make_body_paragraph(doc, block.text, indent=indent, book=book)
+                indent = True
+            elif block.kind == "heading":
+                _add_subheading(doc, block.text, block.level)
+                indent = False
+            elif block.kind == "list":
+                _add_list(doc, block.items, ordered=block.ordered, start=block.start, book=book)
+                indent = False
+            elif block.kind == "quote":
+                _make_body_paragraph(doc, block.text, indent=False)
+                quote = doc.paragraphs[-1]
+                quote.paragraph_format.left_indent = HALF_INCH
+                quote.paragraph_format.right_indent = HALF_INCH
+                for run in quote.runs:
+                    run.font.italic = True
+                indent = False
+            elif block.kind == "images":
+                _add_images(doc, book, block.images)
+                indent = False
 
     doc.save(str(output))

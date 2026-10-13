@@ -3,6 +3,7 @@
 import { TiptapToolbar, useColorModeHelpers } from '@/components/editor';
 import { readWritingPlace, writeWritingPlace } from '@/lib/resumeWriting';
 import { Box } from '@chakra-ui/react';
+import Image from '@tiptap/extension-image';
 import Placeholder from '@tiptap/extension-placeholder';
 import Underline from '@tiptap/extension-underline';
 import { EditorContent, useEditor } from '@tiptap/react';
@@ -14,6 +15,8 @@ interface TiptapEditorProps {
   content: string;
   placeholder?: string;
   onChangeAction: (content: string) => void;
+  /** Uploads an image for the chapter; enables the image button when given. */
+  onImageUpload?: (file: File) => Promise<string | null>;
 }
 
 export const TiptapEditor = ({
@@ -21,6 +24,7 @@ export const TiptapEditor = ({
   content,
   placeholder = 'Start writing here...',
   onChangeAction,
+  onImageUpload,
 }: TiptapEditorProps) => {
   const { isDark, colors } = useColorModeHelpers();
   const onChangeRef = useRef(onChangeAction);
@@ -37,6 +41,7 @@ export const TiptapEditor = ({
       extensions: [
         StarterKit,
         Underline,
+        Image.configure({ inline: false, allowBase64: false }),
         Placeholder.configure({
           placeholder,
           emptyEditorClass: 'is-editor-empty',
@@ -136,7 +141,7 @@ export const TiptapEditor = ({
         } as React.CSSProperties
       }
     >
-      <TiptapToolbar editor={editor} />
+      <TiptapToolbar editor={editor} onImageUpload={onImageUpload} />
 
       <Box
         ref={scrollRef}

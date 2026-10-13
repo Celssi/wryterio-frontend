@@ -1,7 +1,7 @@
 import { Book, BookLanguage, Chapter } from '@/models/content';
-import TurndownService from 'turndown';
+import { createChapterTurndown } from '@/utils/chapterTurndown';
 
-const turndown = new TurndownService({ headingStyle: 'atx' });
+const turndown = createChapterTurndown();
 
 function chapterToMarkdown(chapter: Chapter): string {
   let md = `## ${chapter.title}\n\n`;

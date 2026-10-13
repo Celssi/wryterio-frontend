@@ -80,6 +80,12 @@
         "removeFailedMessage": "Could not remove the cover."
       }
     },
+    "images": {
+      "uploadFailed": "Image upload failed",
+      "invalidTypeMessage": "Please use JPEG, PNG, WebP or GIF.",
+      "tooLargeMessage": "Maximum size is 5 MB.",
+      "uploadFailedMessage": "Could not upload the image."
+    },
     "notes": {
       "addNew": "Add a new note",
       "placeholder": "Enter your note here...",

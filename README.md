@@ -9,6 +9,7 @@ Wryterio is a modern writing application designed for authors to organize and wr
 - **Distraction-Free Writing**: Clean, minimalist interface focused on writing
 - **Rich Text Editing**: Powered by TipTap editor for a smooth writing experience
 - **Publishing Exports**: Export books as Word manuscript, PDF, EPUB, or Markdown via Bookler
+- **Sub-chapters and Images**: H3/H4 headings and uploaded images in chapters export to Bookler as sub-chapters (in the table of contents) and figures
 - **Drag and Drop Organization**: Easily reorder chapters with intuitive drag-and-drop functionality
 - **Dark & Light Mode**: Choose the visual theme that works for your environment
 - **Internationalization**: Multi-language support via next-intl

@@ -2,7 +2,7 @@ import { Book } from '@/models/content';
 import { bookToPublishingMarkdown, getBookExportLanguage } from '@/utils/bookToPublishingMarkdown';
 import { sanitizeFilename } from '@/utils/htmlSanitizer';
 import { spawn } from 'child_process';
-import { mkdtemp, readFile, rm, writeFile } from 'fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'fs/promises';
 import { tmpdir } from 'os';
 import path from 'path';
 
@@ -47,6 +47,64 @@ async function downloadCoverImage(url: string, workDir: string): Promise<string>
   const buffer = Buffer.from(await response.arrayBuffer());
   await writeFile(coverPath, buffer);
   return coverPath;
+}
+
+const IMAGE_PATTERN = /!\[([^\]]*)\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g;
+const IMAGE_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+const MAX_IMAGES = 300;
+
+/** Only chapter images uploaded to this app's storage bucket are fetched for exports. */
+function isOwnStorageImage(src: string): boolean {
+  const bucket = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET;
+  if (!bucket) return false;
+  try {
+    const url = new URL(src);
+    return (
+      url.protocol === 'https:' &&
+      url.hostname === 'storage.googleapis.com' &&
+      url.pathname.startsWith(`/${bucket}/users/`)
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Bookler reads images from local files next to the markdown. Download the book's
+ * own uploaded images into the work dir and point the markdown at them. Any other
+ * image (another host, data URI) is replaced by its alt text, so an export never
+ * makes the server fetch arbitrary URLs.
+ */
+async function localizeImages(markdown: string, workDir: string): Promise<string> {
+  const sources = [...new Set([...markdown.matchAll(IMAGE_PATTERN)].map(match => match[2]))];
+  const localPaths = new Map<string, string>();
+  const ownImages = sources.filter(isOwnStorageImage).slice(0, MAX_IMAGES);
+
+  if (ownImages.length > 0) {
+    await mkdir(path.join(workDir, 'images'), { recursive: true });
+  }
+
+  for (const [index, src] of ownImages.entries()) {
+    try {
+      const response = await fetch(src, { redirect: 'error' });
+      if (!response.ok) continue;
+      const buffer = Buffer.from(await response.arrayBuffer());
+      if (buffer.length > MAX_IMAGE_BYTES) continue;
+      const ext = path.extname(new URL(src).pathname).toLowerCase();
+      const safeExt = IMAGE_EXTENSIONS.includes(ext) ? ext : '.jpg';
+      const relativePath = `images/${String(index).padStart(3, '0')}${safeExt}`;
+      await writeFile(path.join(workDir, relativePath), buffer);
+      localPaths.set(src, relativePath);
+    } catch (error) {
+      console.warn('Image download failed, exporting without it:', error);
+    }
+  }
+
+  return markdown.replace(IMAGE_PATTERN, (_match, alt: string, src: string) => {
+    const local = localPaths.get(src);
+    return local ? `![${alt}](${local})` : alt;
+  });
 }
 
 function runBooklerExport(args: RunBooklerArgs): Promise<void> {
@@ -111,7 +169,7 @@ export async function exportBookWithBookler(
     const markdownPath = path.join(workDir, `${stem}.md`);
     const outputPath = path.join(workDir, `${stem}.${format}`);
     const lang = getBookExportLanguage(book);
-    const markdown = bookToPublishingMarkdown(book);
+    const markdown = await localizeImages(bookToPublishingMarkdown(book), workDir);
 
     await writeFile(markdownPath, markdown, 'utf-8');
 

@@ -7,18 +7,53 @@ import {
   WordCountDisplay,
 } from '@/components/editor';
 import { useLocalization } from '@/hooks';
+import { useToast } from '@/hooks/useToast';
 import {
   dangerBgPulse,
   dangerExtremeBgPulse,
   dangerIdleRepeatTransition,
   dangerPulseBoxShadow,
 } from '@/lib/motion';
+import { auth } from '@/services';
+import { useBookStateStore } from '@/stores';
 import { countWords } from '@/utils/wordCountUtils';
 import { Box, BoxProps, Flex } from '@chakra-ui/react';
 import { m } from 'framer-motion';
 import { observer } from 'mobx-react';
 
 const MotionBox = m.create(Box);
+
+const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
+type ImageUploadResult = { url: string } | { errorKey: 'invalidType' | 'tooLarge' };
+
+async function uploadChapterImage(file: File, bookId: string): Promise<ImageUploadResult> {
+  if (!IMAGE_TYPES.includes(file.type)) {
+    return { errorKey: 'invalidType' };
+  }
+  if (file.size > MAX_IMAGE_BYTES) {
+    return { errorKey: 'tooLarge' };
+  }
+
+  const token = await auth.currentUser?.getIdToken();
+  if (!token) throw new Error('Not authenticated');
+
+  const formData = new FormData();
+  formData.append('file', file);
+  const res = await fetch(`/api/images/${bookId}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: formData,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error || 'Upload failed');
+  }
+
+  const { url } = (await res.json()) as { url: string };
+  return { url };
+}
 
 function chapterShell(isFullscreen: boolean) {
   if (!isFullscreen) {
@@ -104,6 +139,29 @@ export const ChapterEditor = observer(
   }: ChapterEditorProps) => {
     const { elementStyles, colors } = useColorModeHelpers();
     const { t } = useLocalization();
+    const toast = useToast();
+    const bookId = useBookStateStore().currentBook?.id;
+
+    const handleImageUpload = async (file: File): Promise<string | null> => {
+      if (!bookId) return null;
+      try {
+        const result = await uploadChapterImage(file, bookId);
+        if ('errorKey' in result) {
+          toast.error(
+            t('editor.images.uploadFailed'),
+            t(`editor.images.${result.errorKey}Message`)
+          );
+          return null;
+        }
+        return result.url;
+      } catch (err) {
+        toast.error(
+          t('editor.images.uploadFailed'),
+          err instanceof Error ? err.message : t('editor.images.uploadFailedMessage')
+        );
+        return null;
+      }
+    };
 
     const handleEditorChange = (newContent: string) => {
       onContentChange(newContent, chapterId);
@@ -191,6 +249,7 @@ export const ChapterEditor = observer(
               chapterId={chapterId}
               content={content}
               onChangeAction={handleEditorChangeWithDangerMode}
+              onImageUpload={bookId ? handleImageUpload : undefined}
               placeholder={t('editor.placeholders.chapterContent')}
             />
           </MotionBox>

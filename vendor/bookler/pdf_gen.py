@@ -16,6 +16,8 @@ from cover_utils import normalize_cover_for_pdf
 from parser import Book
 from dedication import dedication_inline_to_html, dedication_lines
 from book_locale import BookLocale, get_locale
+from blocks import (image_class, parse_blocks, protect_escapes, restore_escapes,
+                    restore_inline_images, slugify, split_inline_images)
 
 CSS = """
 @page {
@@ -230,11 +232,98 @@ body {
     color: #888;
     letter-spacing: 0.5em;
 }
+
+/* Sub-chapters, lists, quotes and images (non-fiction) */
+.toc-page li.toc-sub {
+    margin: 0.15em 0 0.15em 1.2em;
+    font-size: 8.5pt;
+}
+
+.chapter h3, .chapter h4, .chapter h5, .chapter h6 {
+    text-align: left;
+    color: #1a1a1a;
+    page-break-after: avoid;
+    hyphens: none;
+}
+
+.chapter h3 {
+    font-size: 12.5pt;
+    font-weight: bold;
+    margin: 1.4em 0 0.6em 0;
+}
+
+.chapter h4 {
+    font-size: 10.5pt;
+    font-weight: bold;
+    margin: 1.1em 0 0.4em 0;
+}
+
+.chapter h5, .chapter h6 {
+    font-size: 10pt;
+    font-style: italic;
+    font-weight: normal;
+    margin: 0.9em 0 0.3em 0;
+}
+
+.chapter p.after-heading,
+.chapter p.after-block {
+    text-indent: 0;
+}
+
+.chapter ul, .chapter ol {
+    margin: 0.5em 0 0.7em 0;
+    padding-left: 1.4em;
+}
+
+.chapter li {
+    margin: 0.15em 0;
+    text-align: left;
+}
+
+.chapter blockquote {
+    margin: 0.8em 1.5em;
+    font-style: italic;
+}
+
+.chapter blockquote p {
+    text-indent: 0;
+}
+
+.chapter .images {
+    text-align: center;
+    margin: 1em 0;
+}
+
+.chapter .images img {
+    page-break-inside: avoid;
+}
+
+.chapter .images-1 img {
+    max-width: 100%;
+    max-height: 120mm;
+}
+
+.chapter .images-2 img {
+    max-width: 46%;
+    max-height: 95mm;
+    margin: 0 1.5%;
+}
+
+.chapter .images-many img {
+    width: 30%;
+    margin: 0 1% 0.8em 1%;
+}
+
+img.inline-image {
+    height: 1.1em;
+    vertical-align: middle;
+}
 """
 
 
-def _md_inline_to_html(text: str) -> str:
-    """Convert markdown inline formatting to HTML."""
+def _md_inline_to_html(text: str, book: Book | None = None) -> str:
+    """Convert markdown inline formatting to HTML. Inline images need the book for their path."""
+    text, images = split_inline_images(protect_escapes(text))
     text = html.escape(text)
     text = re.sub(r"\*\*\*(.+?)\*\*\*", r"<strong><em>\1</em></strong>", text)
     text = re.sub(r"___(.+?)___", r"<strong><em>\1</em></strong>", text)
@@ -243,7 +332,77 @@ def _md_inline_to_html(text: str) -> str:
     text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
     text = re.sub(r"_(.+?)_", r"<em>\1</em>", text)
     text = re.sub(r"&amp;mdash;", "—", text)
-    return text
+    if images:
+        text = restore_inline_images(text, images, lambda alt, src: (
+            f'<img class="inline-image" src="{html.escape(_image_src(book, src))}" alt="{html.escape(alt)}">'))
+    return restore_escapes(text, as_html=True)
+
+
+def _image_src(book: Book | None, src: str) -> str:
+    """Resolve a markdown image path relative to the manuscript."""
+    if re.match(r"^(https?|data|file):", src):
+        return src
+    path = Path(src)
+    if not path.is_absolute() and book and book.source_dir:
+        path = book.source_dir / path
+    if not path.exists():
+        print(f"  Varoitus: kuvaa ei löydy: {src}")
+    return path.resolve().as_uri()
+
+
+def _render_blocks(book: Book, body: str, idx: int) -> list[str]:
+    """Chapter body as HTML. Prose renders exactly as before blocks existed."""
+    out: list[str] = []
+    is_first = True
+    after: str | None = None  # "heading" or "block": next paragraph gets no indent
+    for block in parse_blocks(body):
+        if block.kind == "scene":
+            out.append('<div class="scene-break">* * *</div>')
+            is_first = True
+            after = None
+        elif block.kind == "p":
+            joined = " ".join(line.strip() for line in block.text.split("\n"))
+            content = _md_inline_to_html(joined, book)
+            if after:
+                out.append(f'<p class="after-{after}">{content}</p>')
+            elif is_first and content:
+                # Drop cap on the first visible character, not inside a leading tag or entity.
+                m = re.match(r"((?:<[^>]+>)*)(&[#\w]+;|.)", content, re.S)
+                lead, first = m.group(1), m.group(2)
+                rest = content[m.end():]
+                out.append(f'<p class="first">{lead}<span class="dropcap">{first}</span>{rest}</p>')
+            else:
+                out.append(f"<p>{content}</p>")
+            is_first = False
+            after = None
+        elif block.kind == "heading":
+            level = block.level
+            out.append(
+                f'<h{level} id="{_chapter_id(idx)}-{block.anchor}" class="h-{block.anchor}">'
+                f"{_md_inline_to_html(block.text, book)}</h{level}>"
+            )
+            is_first = False
+            after = "heading"
+        elif block.kind == "list":
+            tag = "ol" if block.ordered else "ul"
+            start = f' start="{block.start}"' if block.ordered and block.start != 1 else ""
+            items = "".join(f"<li>{_md_inline_to_html(item, book)}</li>" for item in block.items)
+            out.append(f"<{tag}{start}>{items}</{tag}>")
+            is_first = False
+            after = "block"
+        elif block.kind == "quote":
+            out.append(f"<blockquote><p>{_md_inline_to_html(block.text, book)}</p></blockquote>")
+            is_first = False
+            after = "block"
+        elif block.kind == "images":
+            imgs = "".join(
+                f'<img src="{html.escape(_image_src(book, src))}" alt="{html.escape(alt)}">'
+                for alt, src in block.images
+            )
+            out.append(f'<div class="{image_class(len(block.images))}">{imgs}</div>')
+            is_first = False
+            after = "block"
+    return out
 
 
 def _chapter_id(idx: int) -> str:
@@ -288,12 +447,18 @@ def _build_html(book: Book, cover_image: Path | None = None, dedication: str | N
             f'{html.escape(toc_label)}'
             f"</a></li>"
         )
+        for b in parse_blocks(ch.body):
+            if b.kind == "heading" and b.level == 3:
+                parts.append(
+                    f'<li class="toc-sub"><a href="#{_chapter_id(idx)}-{b.anchor}">'
+                    f"{_md_inline_to_html(b.text)}</a></li>"
+                )
     parts.append("</ul>")
     parts.append("</div>")
 
     # Chapters
     for idx, ch in enumerate(book.chapters):
-        parts.append(f'<div class="chapter" id="{_chapter_id(idx)}">')
+        parts.append(f'<div class="chapter chapter-{slugify(ch.display_name)}" id="{_chapter_id(idx)}">')
         if ch.number is not None:
             parts.append(f'<div class="chapter-label">{html.escape(loc.chapter_label.format(n=ch.number))}</div>')
             parts.append(f"<h2>{html.escape(ch.display_name)}</h2>")
@@ -301,29 +466,7 @@ def _build_html(book: Book, cover_image: Path | None = None, dedication: str | N
             parts.append(f'<h2 class="no-label">{html.escape(ch.title)}</h2>')
         parts.append('<div class="separator">* * *</div>')
 
-        paragraphs = ch.body.split("\n\n")
-        is_first = True
-        for para in paragraphs:
-            para = para.strip()
-            if not para:
-                continue
-
-            # Scene break
-            if para in ("---", "***", "* * *"):
-                parts.append('<div class="scene-break">* * *</div>')
-                is_first = True
-                continue
-
-            # Join lines within paragraph
-            joined = " ".join(line.strip() for line in para.split("\n"))
-            content = _md_inline_to_html(joined)
-            if is_first and content:
-                first_char = content[0]
-                rest = content[1:]
-                parts.append(f'<p class="first"><span class="dropcap">{first_char}</span>{rest}</p>')
-            else:
-                parts.append(f"<p>{content}</p>")
-            is_first = False
+        parts.extend(_render_blocks(book, ch.body, idx))
 
         parts.append("</div>")
 
@@ -333,7 +476,11 @@ def _build_html(book: Book, cover_image: Path | None = None, dedication: str | N
 
 def generate_pdf(book: Book, output: Path, *, cover_image: Path | None = None, dedication: str | None = None, locale: BookLocale | None = None) -> None:
     html_content = _build_html(book, cover_image, dedication, locale)
-    doc = weasyprint.HTML(string=html_content).write_pdf(
-        stylesheets=[weasyprint.CSS(string=CSS)],
+    stylesheets = [weasyprint.CSS(string=CSS)]
+    if book.extra_css:
+        stylesheets.append(weasyprint.CSS(string=book.extra_css))
+    base_url = str(book.source_dir) + "/" if book.source_dir else None
+    doc = weasyprint.HTML(string=html_content, base_url=base_url).write_pdf(
+        stylesheets=stylesheets,
     )
     output.write_bytes(doc)

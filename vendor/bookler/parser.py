@@ -25,6 +25,9 @@ class Book:
     author: str
     chapters: list[Chapter] = field(default_factory=list)
     lang: str = "fi"
+    source_dir: Path | None = None  # image paths in the markdown are relative to this
+    copyright: list[str] | None = None  # custom copyright page paragraphs (None = default text)
+    extra_css: str | None = None  # appended to the PDF stylesheet
 
 
 def parse_markdown(path: Path) -> Book:
@@ -92,4 +95,4 @@ def parse_markdown(path: Path) -> Book:
     if current_title is not None:
         chapters.append(_make_chapter(current_title, current_lines))
 
-    return Book(title=title, author=author, chapters=chapters, lang=lang)
+    return Book(title=title, author=author, chapters=chapters, lang=lang, source_dir=path.parent)

@@ -1,3 +1,5 @@
+'use client';
+
 import { useThemeValues } from '@/components/ui';
 import { Box, Button, ButtonProps, Flex, FlexProps } from '@chakra-ui/react';
 import { Editor } from '@tiptap/react';
@@ -5,6 +7,9 @@ import {
   Bold,
   Code as CodeIcon,
   FileCode,
+  Heading3,
+  Heading4,
+  ImagePlus,
   Italic,
   List,
   ListOrdered,
@@ -14,9 +19,12 @@ import {
   Redo,
   Undo,
 } from 'lucide-react';
+import { ChangeEvent, useRef, useState } from 'react';
 
 interface TiptapToolbarProps extends FlexProps {
   editor: Editor | null;
+  /** Uploads an image and returns its public URL, or null when the upload failed. */
+  onImageUpload?: (file: File) => Promise<string | null>;
 }
 
 const ToolbarDivider = ({ color }: { color: string }) => (
@@ -55,12 +63,31 @@ const ToolbarButton = ({
   </Button>
 );
 
-export const TiptapToolbar = ({ editor, ...props }: TiptapToolbarProps) => {
+export const TiptapToolbar = ({ editor, onImageUpload, ...props }: TiptapToolbarProps) => {
   const { colors } = useThemeValues();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [isUploading, setIsUploading] = useState(false);
 
   if (!editor) {
     return null;
   }
+
+  const handleImageSelected = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file || !onImageUpload) return;
+
+    setIsUploading(true);
+    try {
+      const src = await onImageUpload(file);
+      if (src) {
+        const alt = file.name.replace(/\.[^.]+$/, '');
+        editor.chain().focus().setImage({ src, alt }).run();
+      }
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   const btnProps = {
     activeBg: colors.editorToolbarActiveBg,
@@ -142,6 +169,24 @@ export const TiptapToolbar = ({ editor, ...props }: TiptapToolbarProps) => {
 
       <ToolbarDivider color={colors.editorToolbarDividerColor} />
 
+      {/* Sub-chapter headings: H3 = sub-chapter (### in exports), H4 = sub-heading */}
+      <ToolbarButton
+        icon={Heading3}
+        isActive={editor.isActive('heading', { level: 3 })}
+        onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
+        disabled={!editor.can().chain().focus().toggleHeading({ level: 3 }).run()}
+        {...btnProps}
+      />
+      <ToolbarButton
+        icon={Heading4}
+        isActive={editor.isActive('heading', { level: 4 })}
+        onClick={() => editor.chain().focus().toggleHeading({ level: 4 }).run()}
+        disabled={!editor.can().chain().focus().toggleHeading({ level: 4 }).run()}
+        {...btnProps}
+      />
+
+      <ToolbarDivider color={colors.editorToolbarDividerColor} />
+
       {/* Lists & structure group */}
       <ToolbarButton
         icon={List}
@@ -163,6 +208,23 @@ export const TiptapToolbar = ({ editor, ...props }: TiptapToolbarProps) => {
         disabled={!editor.can().chain().focus().setHorizontalRule().run()}
         {...btnProps}
       />
+      {onImageUpload && (
+        <>
+          <ToolbarButton
+            icon={ImagePlus}
+            onClick={() => fileInputRef.current?.click()}
+            disabled={isUploading}
+            {...btnProps}
+          />
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            hidden
+            onChange={handleImageSelected}
+          />
+        </>
+      )}
 
       <ToolbarDivider color={colors.editorToolbarDividerColor} />
 
