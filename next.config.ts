@@ -19,6 +19,9 @@ const pwaConfig = {
 };
 
 const nextConfig: NextConfig = {
+  // firebase-admin is external by default. Its Firestore and Storage clients are
+  // optional, so the production build cannot load them unless they are direct dependencies.
+  serverExternalPackages: ['@google-cloud/firestore', '@google-cloud/storage'],
   async headers() {
     return [
       {
