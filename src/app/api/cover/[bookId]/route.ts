@@ -1,5 +1,6 @@
 import { adminDb } from '@/lib/firebase-admin';
 import { verifyAuth } from '@/utils/apiAuth';
+import type { File as StorageFile } from '@google-cloud/storage';
 import { getStorage } from 'firebase-admin/storage';
 import { NextRequest, NextResponse } from 'next/server';
 
@@ -58,7 +59,8 @@ export async function POST(
 
     const coverPrefix = `users/${userId}/books/${bookId}/cover`;
     const [existingFiles] = await bucket.getFiles({ prefix: coverPrefix });
-    await Promise.all(existingFiles.map(f => f.delete()));
+    const covers: StorageFile[] = existingFiles;
+    await Promise.all(covers.map(cover => cover.delete()));
 
     const fileRef = bucket.file(storagePath);
     await fileRef.save(buffer, {
@@ -112,7 +114,8 @@ export async function DELETE(
     if (!coverImageUrl) {
       return NextResponse.json({ error: 'No cover to remove' }, { status: 400 });
     }
-    await Promise.all(files.map(file => file.delete()));
+    const storedCovers: StorageFile[] = files;
+    await Promise.all(storedCovers.map(cover => cover.delete()));
 
     await bookRef.update({ coverImageUrl: null });
 
