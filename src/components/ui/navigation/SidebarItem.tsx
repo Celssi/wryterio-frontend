@@ -1,8 +1,9 @@
 'use client';
 
 import { useThemeValues } from '@/components/ui';
+import { ItemOverflowMenu } from '@/components/ui/elements/ItemOverflowMenu';
 import { Box, Button, ButtonProps, Flex, FlexProps, IconButton, Text } from '@chakra-ui/react';
-import { ChevronDown, ChevronRight, Trash2 } from 'lucide-react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import { ReactNode, useState } from 'react';
 
 function sidebarButtonStyles(
@@ -80,27 +81,14 @@ function SidebarItemActions({
       )}
 
       {onDelete && (
-        <IconButton
-          variant="ghost"
-          size="xs"
-          minW="auto"
-          h="auto"
-          p={1}
+        <Box
           ml={1}
-          onClick={e => {
-            e.stopPropagation();
-            onDelete();
-          }}
-          color={colors.deleteButtonColor}
-          opacity={isHovered ? 0.8 : 0}
+          opacity={isHovered || isActive ? 1 : 0}
           transition="opacity 0.2s"
-          _hover={{
-            bg: colors.deleteButtonHoverBg,
-            opacity: 1,
-          }}
+          onClick={e => e.stopPropagation()}
         >
-          <Trash2 size={16} />
-        </IconButton>
+          <ItemOverflowMenu onDelete={onDelete} />
+        </Box>
       )}
     </Flex>
   );

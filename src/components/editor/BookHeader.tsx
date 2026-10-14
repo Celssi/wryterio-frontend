@@ -211,6 +211,8 @@ function BookHeaderToolbar({
   togglePomodoro: () => void;
   toggleDangerMode: (wordCount: number) => void;
 }) {
+  const { t } = useLocalization();
+
   return (
     <Flex flexShrink={0}>
       {hasCurrentChapter && (
@@ -229,15 +231,29 @@ function BookHeaderToolbar({
         />
       )}
 
-      <IconButton icon={User} href="/profile" aria-label="Profile" />
+      <IconButton
+        icon={User}
+        href="/profile"
+        aria-label={t('editor.tooltips.profile')}
+        title={t('editor.tooltips.profile')}
+      />
 
-      {book && <IconButton icon={FileDown} onClick={() => openExportModal()} aria-label="Export" />}
+      {book && (
+        <IconButton
+          icon={FileDown}
+          onClick={() => openExportModal()}
+          aria-label={t('editor.tooltips.export')}
+          title={t('editor.tooltips.export')}
+        />
+      )}
 
       {book && (
         <IconButton
           icon={Clock}
           isActive={isPomodoroActive}
           label={pomodoroButton.label}
+          aria-label={t('editor.tooltips.pomodoro')}
+          title={t('editor.tooltips.pomodoro')}
           onClick={() => {
             if (isPomodoroActive) {
               togglePomodoro();
@@ -258,6 +274,8 @@ function BookHeaderToolbar({
           icon={Skull}
           isActive={isDangerMode}
           label={dangerButton.label}
+          aria-label={t('editor.tooltips.dangerMode')}
+          title={t('editor.tooltips.dangerMode')}
           onClick={() => {
             if (isDangerMode) {
               toggleDangerMode(totalWordCount);
@@ -443,16 +461,16 @@ export const BookHeader = observer(
             <IconButton
               icon={Plus}
               onClick={handleCreateBook}
-              aria-label={t('editor.newBook')}
-              title={t('editor.newBook')}
+              aria-label={t('editor.tooltips.newBook')}
+              title={t('editor.tooltips.newBook')}
             />
 
             {onOpenImport && (
               <IconButton
                 icon={FileUp}
                 onClick={onOpenImport}
-                aria-label={t('editor.import.button')}
-                title={t('editor.import.button')}
+                aria-label={t('editor.tooltips.import')}
+                title={t('editor.tooltips.import')}
               />
             )}
           </Flex>

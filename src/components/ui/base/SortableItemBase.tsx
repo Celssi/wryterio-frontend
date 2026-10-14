@@ -1,12 +1,13 @@
 'use client';
 
+import { ItemOverflowMenu } from '@/components/ui/elements/ItemOverflowMenu';
 import { useThemeValues } from '@/components/ui/providers';
 import { getStatusHexColor } from '@/utils/statusColorUtils';
 import { countWords } from '@/utils/wordCountUtils';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { FileText, GripVertical, Trash2 } from 'lucide-react';
+import { FileText, GripVertical } from 'lucide-react';
 import React, { useState } from 'react';
 
 export interface SortableItemBaseProps {
@@ -159,34 +160,14 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
           </Text>
 
           {onDeleteAction && (
-            <Box
-              onClick={e => {
-                e.stopPropagation();
-                if (onDeleteAction) {
+            <Box ml={2} flexShrink={0} onClick={e => e.stopPropagation()}>
+              <ItemOverflowMenu
+                onDelete={() => {
                   onDeleteAction(id).catch(error => {
                     console.error('Error deleting chapter:', error);
                   });
-                }
-              }}
-              ml={2}
-              borderRadius="md"
-              _hover={{
-                bg: colors.deleteButtonHoverBg,
-                color: colors.deleteButtonColor,
-              }}
-              opacity={isActive ? 0.6 : 0.3}
-              _groupHover={{ opacity: 0.8 }}
-              transition="all 0.2s"
-              display="inline-flex"
-              alignItems="center"
-              justifyContent="center"
-              cursor="pointer"
-              p={2}
-              minWidth="32px"
-              minHeight="32px"
-              color={colors.deleteButtonColor}
-            >
-              <Trash2 size={14} />
+                }}
+              />
             </Box>
           )}
         </Flex>

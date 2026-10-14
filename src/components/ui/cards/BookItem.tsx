@@ -1,10 +1,11 @@
 'use client';
 
 import { useThemeValues } from '@/components/ui';
+import { ItemOverflowMenu } from '@/components/ui/elements/ItemOverflowMenu';
 import { getStatusHexColor } from '@/utils/statusColorUtils';
 import { countWords } from '@/utils/wordCountUtils';
 import { Box, Button, Flex, Image, Text } from '@chakra-ui/react';
-import { BookMarked, ChevronRight, Trash2 } from 'lucide-react';
+import { BookMarked, ChevronRight } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 import { ReactNode, useState } from 'react';
 
@@ -131,34 +132,8 @@ export const BookItem = observer(
               </Text>
             </Flex>
 
-            <Flex alignItems="center" flexShrink={0}>
-              {onDelete && (
-                <Box
-                  onClick={e => {
-                    e.stopPropagation();
-                    onDelete(id);
-                  }}
-                  p={{ base: 2.5, md: 2 }}
-                  minWidth={{ base: '40px', md: '36px' }}
-                  minHeight={{ base: '40px', md: '36px' }}
-                  borderRadius="md"
-                  _hover={{
-                    bg: colors.deleteButtonHoverBg,
-                    color: colors.deleteButtonColor,
-                  }}
-                  opacity={isActive ? 0.6 : 0.3}
-                  _groupHover={{ opacity: 0.8 }}
-                  transition="all 0.2s"
-                  display="inline-flex"
-                  alignItems="center"
-                  justifyContent="center"
-                  cursor="pointer"
-                  color={colors.deleteButtonColor}
-                  role="button"
-                >
-                  <Trash2 size={15} />
-                </Box>
-              )}
+            <Flex alignItems="center" flexShrink={0} gap={0.5}>
+              {onDelete && <ItemOverflowMenu onDelete={() => onDelete(id)} />}
               <Box
                 transform={isExpanded ? 'rotate(90deg)' : 'rotate(0)'}
                 transition="transform 0.2s"

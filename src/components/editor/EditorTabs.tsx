@@ -262,6 +262,8 @@ export const EditorTabs = observer(
                   icon={Settings}
                   onClick={editorStateStore.toggleSettingsBar}
                   size="sm"
+                  aria-label={t('editor.tooltips.settings')}
+                  title={t('editor.tooltips.settings')}
                   css={{
                     marginRight: '8px',
                     '&:hover': {
@@ -276,6 +278,8 @@ export const EditorTabs = observer(
                     icon={Maximize2}
                     onClick={() => editorStateStore.setFullscreen(!editorStateStore.isFullscreen)}
                     size="sm"
+                    aria-label={t('editor.tooltips.fullscreen')}
+                    title={t('editor.tooltips.fullscreen')}
                     css={{
                       transition: 'all 0.2s ease',
                       borderRadius: '8px',

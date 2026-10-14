@@ -7,5 +7,11 @@
     "description": "An unexpected glitch occurred. Your writing should still be safe; try reloading this part of the app.",
     "tryAgain": "Try again",
     "backHome": "Back to home"
+  },
+  "notFoundPage": {
+    "documentTitle": "Page not found | Wryterio",
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist or may have been moved.",
+    "backHome": "Back to home"
   }
 }
