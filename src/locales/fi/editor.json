@@ -16,6 +16,7 @@
     "bookMetadata": "Kirjan metatiedot",
     "bookWordCount": "Nykyinen sanamäärä",
     "complete": "valmis",
+    "goalReached": "Tavoite saavutettu ✓ {current} / {target}",
     "words": "sanaa",
     "by": "tekijä",
     "welcome": {
@@ -214,7 +215,14 @@
       "addChapter": "Lisää luku",
       "fullscreen": "Siirry koko näytön tilaan",
       "exitFullscreen": "Poistu koko näytön tilasta",
-      "settings": "Luvun asetukset"
+      "settings": "Luvun asetukset",
+      "profile": "Profiili",
+      "export": "Vie kirja",
+      "pomodoro": "Pomodoro-ajastin",
+      "dangerMode": "Vaaratila",
+      "newBook": "Uusi kirja",
+      "import": "Tuo kirja",
+      "moreActions": "Lisää toimintoja"
     },
     "wordCount": {
       "goodProgress": "Hyvää edistystä! Sanamääräsi on 10% sisällä tavoitteesta.",

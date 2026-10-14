@@ -16,6 +16,7 @@
     "bookMetadata": "Book Metadata",
     "bookWordCount": "Current Word Count",
     "complete": "complete",
+    "goalReached": "Goal reached ✓ {current} / {target}",
     "words": "words",
     "by": "by",
     "welcome": {
@@ -214,7 +215,14 @@
       "addChapter": "Add Chapter",
       "fullscreen": "Enter fullscreen mode",
       "exitFullscreen": "Exit fullscreen mode",
-      "settings": "Chapter settings"
+      "settings": "Chapter settings",
+      "profile": "Profile",
+      "export": "Export book",
+      "pomodoro": "Pomodoro timer",
+      "dangerMode": "Danger mode",
+      "newBook": "New book",
+      "import": "Import book",
+      "moreActions": "More actions"
     },
     "wordCount": {
       "goodProgress": "Good progress! Your word count is within 10% of the target.",

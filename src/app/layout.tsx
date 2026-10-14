@@ -71,7 +71,6 @@ export default function RootLayout({ children }: WithChildren) {
         {APPLE_SPLASH_SCREENS.map(({ href, media }) => (
           <link key={href} rel="apple-touch-startup-image" media={media} href={href} />
         ))}
-        <title>Wryterio.com | Writing App for Authors</title>
       </head>
       <body>
         <Provider>
