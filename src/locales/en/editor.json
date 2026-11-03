@@ -208,7 +208,12 @@
           "name": "Final Image",
           "description": "A mirror image of the opening image, showing how much the hero has changed"
         }
-      }
+      },
+      "newPointButton": "New plot point",
+      "rangeLabel": "Position in story",
+      "rangeError": "Use values 0–100, with start at or before end.",
+      "overview": "Plot overview",
+      "noCustomActs": "No custom acts yet."
     },
     "tooltips": {
       "newChapter": "New Chapter",

@@ -319,7 +319,7 @@ export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => 
             >
               {/* Show Book Metadata if selected */}
               {isBookMetadataVisible && (
-                <Box flex="1" minH={0} h="100%" overflowY="auto">
+                <Box flex="1" minH={0} minW={0} h="100%" overflowY="auto" overflowX="hidden">
                   <BookMetadata />
                 </Box>
               )}

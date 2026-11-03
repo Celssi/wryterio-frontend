@@ -75,7 +75,7 @@ export const ClientEditorPage = observer(() => {
       position="relative"
       backgroundImage={elementStyles.backgroundGradient}
     >
-      <Box flex={1} position="relative" minH={0} overflow="hidden" w="100%">
+      <Box flex={1} position="relative" minH={0} minW={0} overflow="hidden" w="100%">
         <EditorContent onOpenImport={() => setIsImportModalOpen(true)} />
       </Box>
 

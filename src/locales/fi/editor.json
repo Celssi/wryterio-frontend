@@ -208,7 +208,12 @@
           "name": "Loppukohtaus",
           "description": "Avauskohtauksen peilikuva, joka näyttää kuinka paljon sankari on muuttunut"
         }
-      }
+      },
+      "newPointButton": "Uusi juonipiste",
+      "rangeLabel": "Sijainti tarinassa",
+      "rangeError": "Käytä arvoja 0–100, ja alun on oltava ennen loppua tai sama.",
+      "overview": "Juonen yleiskuva",
+      "noCustomActs": "Ei vielä omia näytöksiä."
     },
     "tooltips": {
       "newChapter": "Uusi luku",

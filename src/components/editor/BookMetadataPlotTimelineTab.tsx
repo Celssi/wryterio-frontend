@@ -1,6 +1,6 @@
 'use client';
 
-import { Button, Input, MarkdownTextarea, Textarea, useThemeValues } from '@/components/ui';
+import { Button, MarkdownTextarea, Textarea, useThemeValues } from '@/components/ui';
 import { DialogActionButton, DialogHeader, DialogWrapper } from '@/components/ui/dialog';
 import { ConfirmationDialog } from '@/components/ui/feedback';
 import { MarkdownRenderer } from '@/components/ui/typography/MarkdownRenderer';
@@ -8,9 +8,15 @@ import { useLocalization } from '@/hooks';
 import type { PlotTimelinePoint } from '@/models/content';
 import { useBookMetadataStore, useBookStateStore } from '@/stores';
 import { Badge, Box, Field, Flex, IconButton, Text, VStack } from '@chakra-ui/react';
-import { Edit2, Plus, Sparkles, Trash2, X } from 'lucide-react';
+import { Edit2, Sparkles, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { RefObject, useRef, useState } from 'react';
+
+import {
+  CustomActsCard,
+  NewPlotPointForm,
+  TimelineOverview,
+} from './plotTimeline/PlotTimelineForms';
 
 const getActLabel = (act: number | string): string => {
   if (typeof act === 'string') return act;
@@ -73,14 +79,8 @@ export const BookMetadataPlotTimelineTab = observer(() => {
   const [editAct, setEditAct] = useState<number | string>(0);
 
   // New plot point form
-  const [newPointName, setNewPointName] = useState('');
-  const [newPointDescription, setNewPointDescription] = useState('');
-  const [newPointPercentageStart, setNewPointPercentageStart] = useState('0');
-  const [newPointPercentageEnd, setNewPointPercentageEnd] = useState('0');
-  const [newPointAct, setNewPointAct] = useState<number | string>(0);
 
   // Custom act management
-  const [newActName, setNewActName] = useState('');
 
   const cancelRef = useRef<HTMLButtonElement>(null) as RefObject<HTMLButtonElement>;
 
@@ -141,50 +141,6 @@ export const BookMetadataPlotTimelineTab = observer(() => {
         act: editAct,
       });
       setSelectedPoint(null);
-    }
-  };
-
-  const handleAddCustomAct = () => {
-    const trimmed = newActName.trim();
-    if (trimmed && !customActs.includes(trimmed)) {
-      addPlotTimelineCustomAct(trimmed);
-      setNewActName('');
-    }
-  };
-
-  const handleAddNewPoint = () => {
-    const percentageStart = parseInt(newPointPercentageStart);
-    const percentageEnd = parseInt(newPointPercentageEnd);
-
-    if (
-      newPointName.trim() &&
-      newPointDescription.trim() &&
-      !isNaN(percentageStart) &&
-      !isNaN(percentageEnd) &&
-      percentageStart >= 0 &&
-      percentageStart <= 100 &&
-      percentageEnd >= 0 &&
-      percentageEnd <= 100
-    ) {
-      const actValue =
-        typeof newPointAct === 'string' && ['0', '1', '2', '3', '4'].includes(newPointAct)
-          ? parseInt(newPointAct, 10)
-          : newPointAct;
-
-      addPlotTimelinePoint({
-        name: newPointName,
-        description: newPointDescription,
-        percentageStart,
-        percentageEnd,
-        act: actValue,
-      });
-
-      // Reset form
-      setNewPointName('');
-      setNewPointDescription('');
-      setNewPointPercentageStart('0');
-      setNewPointPercentageEnd('0');
-      setNewPointAct(0);
     }
   };
 
@@ -334,158 +290,17 @@ export const BookMetadataPlotTimelineTab = observer(() => {
         </Button>
       </Box>
 
-      {/* Custom Acts Management */}
-      <Box
-        w="full"
-        maxW="page"
-        p={4}
-        borderRadius="md"
-        border="1px solid"
-        borderColor={colors.borderColor}
-        bg={colors.contentBgColor}
-      >
-        <Text fontWeight="bold" mb={3} color={colors.textColor}>
-          {t('editor.plotTimeline.customActs')}
-        </Text>
-        <VStack gap={2} alignItems="start" w="full">
-          {customActs.map(actName => (
-            <Flex key={actName} align="center" gap={2} w="full">
-              <Text color={colors.textColor}>{actName}</Text>
-              <IconButton
-                size="xs"
-                variant="ghost"
-                colorPalette="red"
-                onClick={() => removePlotTimelineCustomAct(actName)}
-                aria-label={t('editor.plotTimeline.removeAct')}
-              >
-                <X size={14} />
-              </IconButton>
-            </Flex>
-          ))}
-          <Flex gap={2} w="full" maxW="300px">
-            <Input
-              value={newActName}
-              onChange={e => setNewActName(e.target.value)}
-              placeholder={t('editor.plotTimeline.addActPlaceholder')}
-              onKeyDown={e => e.key === 'Enter' && handleAddCustomAct()}
-            />
-            <Button size="sm" onClick={handleAddCustomAct} disabled={!newActName.trim()}>
-              {t('editor.plotTimeline.addCustomAct')}
-            </Button>
-          </Flex>
-        </VStack>
+      <CustomActsCard
+        customActs={customActs}
+        onAdd={addPlotTimelineCustomAct}
+        onRemove={removePlotTimelineCustomAct}
+      />
+
+      <Box w="full" maxW="page">
+        <NewPlotPointForm customActs={customActs} onAdd={addPlotTimelinePoint} />
       </Box>
 
-      {/* Add New Plot Point Form - always visible so user can start manually or add to existing */}
-      <Box
-        w="full"
-        maxW="page"
-        p={4}
-        borderRadius="md"
-        border="1px solid"
-        borderColor={colors.borderColor}
-        bg={colors.contentBgColor}
-      >
-        <Text fontWeight="bold" mb={3} color={colors.textColor}>
-          {t('editor.plotTimeline.addNewPoint')}
-        </Text>
-        <VStack gap={3} alignItems="start">
-          <Field.Root>
-            <Field.Label>{t('editor.plotTimeline.pointName')}</Field.Label>
-            <Input
-              value={newPointName}
-              onChange={e => setNewPointName(e.target.value)}
-              placeholder={t('editor.plotTimeline.pointNamePlaceholder')}
-            />
-          </Field.Root>
-
-          <Field.Root>
-            <Field.Label>{t('editor.plotTimeline.pointDescription')}</Field.Label>
-            <MarkdownTextarea
-              value={newPointDescription}
-              onChange={e => setNewPointDescription(e.target.value)}
-              placeholder={t('editor.plotTimeline.pointDescriptionPlaceholder')}
-              minHeight="80px"
-            />
-          </Field.Root>
-
-          <Flex gap={3} w="full" wrap="wrap">
-            <Field.Root flex="1" minW="120px">
-              <Field.Label>{t('editor.plotTimeline.percentageStart')}</Field.Label>
-              <Input
-                type="number"
-                min="0"
-                max="100"
-                value={newPointPercentageStart}
-                onChange={e => setNewPointPercentageStart(e.target.value)}
-              />
-            </Field.Root>
-
-            <Field.Root flex="1" minW="120px">
-              <Field.Label>{t('editor.plotTimeline.percentageEnd')}</Field.Label>
-              <Input
-                type="number"
-                min="0"
-                max="100"
-                value={newPointPercentageEnd}
-                onChange={e => setNewPointPercentageEnd(e.target.value)}
-              />
-            </Field.Root>
-
-            <Field.Root flex="1" minW="120px">
-              <Field.Label htmlFor="new-plot-point-act">{t('editor.plotTimeline.act')}</Field.Label>
-              <select
-                id="new-plot-point-act"
-                aria-label={t('editor.plotTimeline.act')}
-                value={typeof newPointAct === 'number' ? String(newPointAct) : newPointAct}
-                onChange={e => {
-                  const v = e.target.value;
-                  if (['0', '1', '2', '3', '4'].includes(v)) {
-                    setNewPointAct(parseInt(v, 10));
-                  } else {
-                    setNewPointAct(v);
-                  }
-                }}
-                style={{
-                  padding: '8px',
-                  borderRadius: '4px',
-                  border: `1px solid ${colors.borderColor}`,
-                  backgroundColor: colors.textareaHoverBg,
-                  color: colors.textColor,
-                  width: '100%',
-                }}
-              >
-                <option value="0">{t('editor.plotTimeline.actCustom')}</option>
-                <option value="1">Act 1</option>
-                <option value="2">Act 2A</option>
-                <option value="3">Act 2B</option>
-                <option value="4">Act 3</option>
-                {customActs.map(name => (
-                  <option key={name} value={name}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </Field.Root>
-          </Flex>
-
-          <Button
-            onClick={handleAddNewPoint}
-            disabled={
-              !newPointName.trim() ||
-              !newPointDescription.trim() ||
-              isNaN(parseInt(newPointPercentageStart)) ||
-              isNaN(parseInt(newPointPercentageEnd))
-            }
-            size="sm"
-          >
-            <Flex align="center" gap={2}>
-              <Plus size={14} />
-              <Text>{t('editor.plotTimeline.addPoint')}</Text>
-            </Flex>
-          </Button>
-        </VStack>
-      </Box>
+      {hasTimeline && <TimelineOverview points={plotTimeline} onSelect={handleSelectPoint} />}
 
       {/* Timeline Display */}
       {hasTimeline && (
@@ -571,9 +386,14 @@ export const BookMetadataPlotTimelineTab = observer(() => {
                       }}
                     >
                       <Flex justify="space-between" align="start" gap={4}>
-                        <Box flex="1">
-                          <Flex align="center" gap={2} mb={2}>
-                            <Text fontWeight="bold" color={colors.textColor} fontSize="lg">
+                        <Box flex="1" minW={0}>
+                          <Flex direction="column" align="start" gap={0.5} mb={2} minW={0}>
+                            <Text
+                              fontWeight="bold"
+                              color={colors.textColor}
+                              fontSize="lg"
+                              lineHeight="short"
+                            >
                               {point.name}
                             </Text>
                             <Text fontSize="sm" color={colors.mutedTextColor}>

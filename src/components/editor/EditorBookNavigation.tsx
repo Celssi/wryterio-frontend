@@ -94,12 +94,18 @@ function PanelHeader({
           <label htmlFor={searchId} className="sr-only">
             {t('editor.searchBooks')}
           </label>
-          <InputGroup startElement={<Search size={16} aria-hidden />}>
+          <InputGroup
+            startElement={<Search size={16} aria-hidden />}
+            startElementProps={{ ps: '13px', pe: 0, color: 'inkMuted', pointerEvents: 'none' }}
+          >
             <Input
               id={searchId}
               name="book-search"
               type="search"
               size="md"
+              h="42px"
+              ps="40px"
+              css={{ paddingInlineStart: '40px' }}
               value={query}
               onChange={e => onQueryChange(e.target.value)}
               placeholder={t('editor.searchBooks')}
