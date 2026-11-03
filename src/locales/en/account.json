@@ -101,7 +101,11 @@
         "manageButton": "Manage Subscription",
         "reactivateButton": "Reactivate Subscription",
         "loadingSubscription": "Loading subscription information...",
-        "patreonNotice": "Subscriptions are handled via Patreon. You can upgrade or manage your membership on Patreon."
+        "patreonNotice": "Subscriptions are handled via Patreon. You can upgrade or manage your membership on Patreon.",
+        "reconnectNotice": "Your Patreon connection has expired. Reconnect Patreon to keep your premium access.",
+        "connectNotice": "Already a patron? Connect Patreon in this browser to unlock premium.",
+        "connectButton": "Connect Patreon",
+        "yourPlan": "Your plan"
       },
       "errors": {
         "allFieldsRequired": "All fields are required",

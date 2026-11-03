@@ -33,17 +33,16 @@ class SubscriptionService {
         throw new Error('Failed to fetch Patreon status');
       }
 
-      const data: { isPatron?: boolean; sessionInvalid?: boolean } = await response.json();
-
-      if (data.sessionInvalid) {
-        await fetch('/api/auth/status', { method: 'POST' });
-      }
+      const data: { isLoggedIn?: boolean; isPatron?: boolean; needsReconnect?: boolean } =
+        await response.json();
 
       const isPatron = !!data.isPatron;
 
       const subscription: UserSubscription = {
         userId,
         status: isPatron ? SubscriptionStatus.ACTIVE : SubscriptionStatus.FREE,
+        patreonConnected: !!data.isLoggedIn,
+        needsReconnect: !!data.needsReconnect,
         createdAt: Date.now(),
         updatedAt: Date.now(),
       };

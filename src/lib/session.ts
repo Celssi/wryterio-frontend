@@ -9,7 +9,14 @@ interface SessionData {
   accessToken?: string;
   refreshToken?: string;
   tokenExpiresAt?: number;
+  /** Last time Patreon confirmed the membership (ms epoch). */
+  patronVerifiedAt?: number;
+  /** Set when the stored Patreon credentials stopped working and the user must reconnect. */
+  needsReconnect?: boolean;
 }
+
+/** Session lifetime; renewed on every status check (rolling). */
+export const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 180;
 
 const sessionOptions: SessionOptions = {
   password: process.env.SESSION_SECRET!,
@@ -18,7 +25,7 @@ const sessionOptions: SessionOptions = {
     secure: process.env.NODE_ENV === 'production',
     httpOnly: true,
     sameSite: 'lax',
-    maxAge: 60 * 60 * 24 * 30, // 30 days
+    maxAge: SESSION_MAX_AGE_SECONDS,
   },
 };
 

@@ -6,8 +6,8 @@ import { AuthInlineAlert } from '@/components/ui/feedback';
 import { useLocalization } from '@/hooks';
 import { SubscriptionStatus, UserSubscription } from '@/models';
 import { SupportedLocale } from '@/stores';
-import { Box, Flex, Heading, Skeleton, Text, VStack } from '@chakra-ui/react';
-import { LogOut, Monitor, Moon, Sun, Trash2 } from 'lucide-react';
+import { Badge, Box, Flex, Heading, Skeleton, Text, VStack } from '@chakra-ui/react';
+import { Crown, LogOut, Monitor, Moon, Sun, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { useSyncExternalStore } from 'react';
@@ -159,6 +159,10 @@ export function ProfileSubscriptionSection({
   isLoadingSubscription: boolean;
 }) {
   const t = useTranslations('auth.profile');
+  const isPremium = subscription?.status === SubscriptionStatus.ACTIVE;
+  const connectPatreon = () => {
+    window.location.href = '/api/auth/patreon';
+  };
 
   return (
     <ProfileCard title={t('subscription.title')}>
@@ -170,41 +174,53 @@ export function ProfileSubscriptionSection({
         </VStack>
       ) : (
         <>
-          <Box>
-            <Text color={colors.textColor} fontWeight="medium">
-              {t('subscription.status')}
-            </Text>
-            <Text color={colors.mutedTextColor}>{getSubscriptionStatusText(subscription, t)}</Text>
-            <Text mt={2} fontSize="sm" color={colors.mutedTextColor}>
-              {t('subscription.patreonNotice')}
-            </Text>
-          </Box>
-
-          {subscription && subscription.status === SubscriptionStatus.ACTIVE && (
-            <Button
-              variant="outline"
-              width="fit-content"
-              onClick={() => window.open('https://www.patreon.com/StoriesbyLauri', '_blank')}
-              disabled={isLoadingSubscription}
+          <Flex align="center" gap={3} wrap="wrap">
+            <Badge
+              bg={isPremium ? 'accent' : 'surfaceMuted'}
+              color={isPremium ? 'accentFg' : 'ink'}
+              borderRadius="full"
+              px={3}
+              py={1}
+              fontSize="sm"
             >
-              {t('subscription.manageButton')}
-            </Button>
-          )}
+              {isPremium && <Crown size={14} aria-hidden />}
+              {isPremium ? t('subscription.premiumPlan') : t('subscription.freePlan')}
+            </Badge>
+            <Text color={colors.mutedTextColor} fontSize="sm">
+              {getSubscriptionStatusText(subscription, t)}
+            </Text>
+          </Flex>
 
-          {(!subscription ||
-            subscription.status === SubscriptionStatus.CANCELED ||
-            subscription.status === SubscriptionStatus.FREE) && (
-            <Button
-              variant="primary"
-              width="fit-content"
-              onClick={() => {
-                window.location.href = '/api/auth/patreon';
-              }}
-              disabled={isLoadingSubscription}
-            >
-              {t('subscription.upgradeButton')}
-            </Button>
-          )}
+          {subscription?.needsReconnect ? (
+            <AuthInlineAlert variant="error">{t('subscription.reconnectNotice')}</AuthInlineAlert>
+          ) : null}
+
+          <Text fontSize="sm" color={colors.mutedTextColor}>
+            {isPremium || subscription?.patreonConnected
+              ? t('subscription.patreonNotice')
+              : t('subscription.connectNotice')}
+          </Text>
+
+          <Flex gap={3} wrap="wrap">
+            {(subscription?.needsReconnect || !isPremium) && (
+              <Button variant="primary" width="fit-content" onClick={connectPatreon}>
+                {subscription?.needsReconnect || !subscription?.patreonConnected
+                  ? t('subscription.connectButton')
+                  : t('subscription.upgradeButton')}
+              </Button>
+            )}
+            {isPremium && (
+              <Button
+                variant="outline"
+                width="fit-content"
+                onClick={() =>
+                  window.open('https://www.patreon.com/StoriesbyLauri', '_blank', 'noopener')
+                }
+              >
+                {t('subscription.manageButton')}
+              </Button>
+            )}
+          </Flex>
         </>
       )}
     </ProfileCard>

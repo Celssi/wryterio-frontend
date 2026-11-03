@@ -70,7 +70,9 @@
           "question": "Kuinka turvallisia maksutietoni ovat?",
           "answer": "Kaikki maksut käsitellään turvallisesti Stripen kautta, joka on PCI-yhteensopiva maksunkäsittelijä. Emme koskaan tallenna luottokorttitietojasi palvelimillemme."
         }
-      }
+      },
+      "yourPlan": "Oma tilauksesi",
+      "reconnect": "Oletko tukija, mutta näet ilmaisen version? Yhdistä Patreon uudelleen"
     }
   }
 }

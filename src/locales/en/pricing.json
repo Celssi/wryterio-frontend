@@ -70,7 +70,9 @@
           "question": "How secure is my payment information?",
           "answer": "All payments are handled securely through Patreon. We never store your payment details on our servers."
         }
-      }
+      },
+      "yourPlan": "Your plan",
+      "reconnect": "Already a patron but shown as Free? Reconnect Patreon"
     }
   }
 }

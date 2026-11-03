@@ -52,6 +52,8 @@ export async function GET(request: NextRequest) {
     session.accessToken = tokens.accessToken;
     session.refreshToken = tokens.refreshToken;
     session.tokenExpiresAt = Date.now() + tokens.expiresIn * 1000;
+    session.patronVerifiedAt = Date.now();
+    session.needsReconnect = false;
     await session.save();
 
     // Redirect back to profile

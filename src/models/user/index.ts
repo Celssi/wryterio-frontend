@@ -16,6 +16,10 @@ export interface UserSubscription {
   cancelAtPeriodEnd?: boolean;
   createdAt: number; // Unix timestamp
   updatedAt: number; // Unix timestamp
+  /** Patreon is linked in this browser. */
+  patreonConnected?: boolean;
+  /** Stored Patreon credentials stopped working; the user should reconnect. */
+  needsReconnect?: boolean;
 }
 
 /**

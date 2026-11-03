@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui';
 import { PageContainer } from '@/components/ui/base';
 import { useAuth } from '@/contexts/AuthContext';
-import { SubscriptionStatus } from '@/models';
+import { SubscriptionStatus, UserSubscription } from '@/models';
 import { subscriptionService, toastService } from '@/services';
 import { Badge, Box, Flex, Grid, Heading, Stack, Text } from '@chakra-ui/react';
 import { Check, ChevronDown } from 'lucide-react';
@@ -14,7 +14,7 @@ import { ReactNode, useEffect, useState } from 'react';
 export function ClientPricingPage() {
   const { user } = useAuth();
   const router = useRouter();
-  const [subscription, setSubscription] = useState<{ status: SubscriptionStatus } | null>(null);
+  const [subscription, setSubscription] = useState<UserSubscription | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const t = useTranslations('pricing');
 
@@ -69,7 +69,9 @@ export function ClientPricingPage() {
   };
 
   const isSubscribed = subscription?.status === SubscriptionStatus.ACTIVE;
-  const isUsingFreePlan = Boolean(user) && !isSubscribed;
+  // Only mark a plan as current once the status has loaded, so a premium member
+  // never briefly sees "Current plan" on Free.
+  const isUsingFreePlan = Boolean(user) && subscription !== null && !isSubscribed;
 
   return (
     <PageContainer
@@ -91,7 +93,7 @@ export function ClientPricingPage() {
           price="€0"
           perMonth={t('plans.perMonth')}
           description={t('plans.free.description')}
-          badge={isUsingFreePlan ? t('page.currentPlan') : undefined}
+          badge={isUsingFreePlan ? t('page.yourPlan') : undefined}
           features={[t('plans.free.oneBook'), t('plans.free.threeChapters'), t('plans.allTools')]}
           action={
             user === null ? (
@@ -108,7 +110,7 @@ export function ClientPricingPage() {
           price="€5"
           perMonth={t('plans.perMonth')}
           description={t('plans.premium.description')}
-          badge={isSubscribed ? t('page.currentPlan') : t('plans.recommended')}
+          badge={isSubscribed ? t('page.yourPlan') : t('plans.recommended')}
           footnote={t('taxDisclaimer')}
           features={[
             t('plans.premium.unlimitedBooks'),
@@ -128,6 +130,21 @@ export function ClientPricingPage() {
           }
         />
       </Grid>
+
+      {isUsingFreePlan ? (
+        <Box textAlign="center" mt={-6} mb={10}>
+          <Button
+            variant="ghost"
+            size="sm"
+            color="accent"
+            onClick={() => {
+              window.location.href = '/api/auth/patreon';
+            }}
+          >
+            {t('page.reconnect')}
+          </Button>
+        </Box>
+      ) : null}
 
       <Box as="section" maxW="prose" mx="auto" aria-labelledby="pricing-faq-title">
         <Heading

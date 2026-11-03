@@ -2,6 +2,26 @@ const PATREON_API_BASE = 'https://www.patreon.com/api/oauth2/v2';
 const PATREON_TOKEN_URL = 'https://www.patreon.com/api/oauth2/token';
 const PATREON_AUTH_URL = 'https://www.patreon.com/oauth2/authorize';
 
+/**
+ * Error from a Patreon API call. `permanent` means retrying with the same
+ * credentials cannot succeed (revoked/invalid token or refresh token), as
+ * opposed to a transient network or 5xx failure.
+ */
+export class PatreonApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly permanent: boolean
+  ) {
+    super(message);
+    this.name = 'PatreonApiError';
+  }
+}
+
+function isPermanentStatus(status: number) {
+  return status === 400 || status === 401 || status === 403;
+}
+
 export interface PatreonTokens {
   accessToken: string;
   refreshToken: string;
@@ -75,7 +95,11 @@ export async function refreshAccessToken(refreshToken: string): Promise<PatreonT
   });
 
   if (!response.ok) {
-    throw new Error('Failed to refresh token');
+    throw new PatreonApiError(
+      'Failed to refresh token',
+      response.status,
+      isPermanentStatus(response.status)
+    );
   }
 
   const data = await response.json();
@@ -104,7 +128,11 @@ export async function getPatreonUser(accessToken: string): Promise<PatreonUser> 
   });
 
   if (!response.ok) {
-    throw new Error('Failed to fetch Patreon user');
+    throw new PatreonApiError(
+      'Failed to fetch Patreon user',
+      response.status,
+      response.status === 401
+    );
   }
 
   const data = await response.json();
