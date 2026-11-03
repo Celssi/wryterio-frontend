@@ -13,7 +13,6 @@ import {
   Box,
   BoxProps,
   Button,
-  CloseButton,
   Drawer,
   Flex,
   Menu,
@@ -170,7 +169,8 @@ function BookHeaderNav({
             <Popover.Content
               w="min(400px, calc(100vw - 2rem))"
               maxW="400px"
-              p={4}
+              p={0}
+              overflow="hidden"
               bg={colors.sidebarBg}
               borderWidth="1px"
               borderColor={colors.borderColor}
@@ -333,7 +333,7 @@ function BookHeaderOverflowMenu({
   const moreLabel = t('editor.tooltips.moreActions');
 
   return (
-    <Menu.Root positioning={{ placement: 'bottom-end' }}>
+    <Menu.Root positioning={{ placement: 'bottom-end', gutter: 6 }}>
       <Menu.Trigger asChild>
         <Button
           variant="ghost"
@@ -351,31 +351,34 @@ function BookHeaderOverflowMenu({
       </Menu.Trigger>
       <Portal>
         <Menu.Positioner>
-          <Menu.Content minW="220px" bg="surface" borderColor="line" borderRadius="panel">
-            <Menu.Item value="new-book" onSelect={onCreateBook} minH="44px">
-              <Plus size={16} aria-hidden />
+          <Menu.Content>
+            <Menu.Item value="new-book" onSelect={onCreateBook}>
+              <Plus aria-hidden />
               {t('editor.tooltips.newBook')}
             </Menu.Item>
             {onOpenImport && (
-              <Menu.Item value="import" onSelect={onOpenImport} minH="44px">
-                <FileUp size={16} aria-hidden />
+              <Menu.Item value="import" onSelect={onOpenImport}>
+                <FileUp aria-hidden />
                 {t('editor.tooltips.import')}
               </Menu.Item>
             )}
             {hasBook && (
+              <Menu.Item value="export" onSelect={onExport}>
+                <FileDown aria-hidden />
+                {t('editor.tooltips.export')}
+              </Menu.Item>
+            )}
+            {hasBook && (
               <>
-                <Menu.Item value="export" onSelect={onExport} minH="44px">
-                  <FileDown size={16} aria-hidden />
-                  {t('editor.tooltips.export')}
-                </Menu.Item>
-                <Menu.Item value="pomodoro" onSelect={onPomodoro} minH="44px">
-                  <Clock size={16} aria-hidden />
+                <Menu.Separator />
+                <Menu.Item value="pomodoro" onSelect={onPomodoro}>
+                  <Clock aria-hidden />
                   {isPomodoroActive
                     ? t('editor.tooltips.stopPomodoro')
                     : t('editor.tooltips.pomodoro')}
                 </Menu.Item>
-                <Menu.Item value="danger" onSelect={onDanger} minH="44px">
-                  <Flame size={16} aria-hidden />
+                <Menu.Item value="danger" onSelect={onDanger}>
+                  <Flame aria-hidden />
                   {isDangerMode
                     ? t('editor.tooltips.stopDangerMode')
                     : t('editor.tooltips.dangerMode')}
@@ -383,9 +386,9 @@ function BookHeaderOverflowMenu({
               </>
             )}
             <Menu.Separator />
-            <Menu.Item value="profile" asChild minH="44px">
+            <Menu.Item value="profile" asChild>
               <Link href="/profile">
-                <User size={16} aria-hidden />
+                <User aria-hidden />
                 {t('editor.tooltips.profile')}
               </Link>
             </Menu.Item>
@@ -405,8 +408,6 @@ function BookHeaderMobileDrawer({
   colors: HeaderColors;
   setNavigationOpen: (open: boolean) => void;
 }) {
-  const { t } = useLocalization();
-
   return (
     <Drawer.Root
       open={isNavigationOpen}
@@ -426,51 +427,17 @@ function BookHeaderMobileDrawer({
             display="flex"
             flexDirection="column"
           >
-            <Flex
-              flexShrink={0}
-              align="center"
-              justifyContent="space-between"
-              gap={3}
-              pt="calc(env(safe-area-inset-top, 0px) + 10px)"
-              pb={2}
-              px={3}
-              minH="48px"
-            >
-              <Flex align="center" minW={0} flex="1" gap={2}>
-                <Drawer.Title
-                  as="h2"
-                  fontWeight="bold"
-                  fontSize="md"
-                  color={colors.secondaryAccent}
-                  letterSpacing="wide"
-                  textTransform="uppercase"
-                  flexShrink={0}
-                  lineClamp={1}
-                  css={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}
-                >
-                  {t('editor.yourBooks')}
-                </Drawer.Title>
-                <Box flex="1" minW={2} height="1px" bg={colors.accentGradient} />
-              </Flex>
-              <CloseButton
-                size="lg"
-                flexShrink={0}
-                onClick={() => setNavigationOpen(false)}
-                aria-label={t('editor.closeBookList')}
-              />
-            </Flex>
-            <Box flexShrink={0} borderBottomWidth="1px" borderColor={colors.borderColor} w="100%" />
             <Drawer.Body
               flex="1"
               minH={0}
               overflow="hidden"
-              p={4}
-              borderTopWidth={0}
+              p={0}
               display="flex"
               flexDirection="column"
             >
               <EditorNavigationPanelBody
-                hideYourBooksHeading
+                titleAs="drawer"
+                onClose={() => setNavigationOpen(false)}
                 onAfterBookSelect={() => setNavigationOpen(false)}
               />
             </Drawer.Body>

@@ -33,6 +33,7 @@ export const DialogActionButton = ({
         return {
           colorScheme: 'red',
           bg: colors.dialogDangerBg,
+          color: 'var(--wr-on-danger)',
           _hover: {
             bg: colors.dialogDangerHoverBg,
           },
@@ -56,6 +57,7 @@ export const DialogActionButton = ({
         return {
           colorScheme: 'blue',
           bg: colors.dialogPrimaryBg,
+          color: 'accentFg',
           _hover: {
             bg: colors.dialogPrimaryHoverBg,
           },

@@ -10,7 +10,7 @@ import { normalizeTargetWordCount } from './wordCountUtils';
  * @param currentWordCount The current word count
  * @param targetWordCount The target word count (string or number)
  * @param defaultColor The default color to return if no target is set or invalid
- * @returns A color value from the theme (green.500, yellow.500, red.500, or defaultColor)
+ * @returns A color value from the theme (accent, yellow.500, red.500, or defaultColor)
  */
 export function getWordCountStatusColor(
   currentWordCount: number,
@@ -22,7 +22,7 @@ export function getWordCountStatusColor(
 
   // Within 10% of target - good!
   if (currentWordCount >= targetCount * 0.9 && currentWordCount <= targetCount * 1.1) {
-    return 'green.500';
+    return 'accent';
   }
   // Between 80-90% of target - warning!
   else if (currentWordCount >= targetCount * 0.8 && currentWordCount < targetCount * 0.9) {

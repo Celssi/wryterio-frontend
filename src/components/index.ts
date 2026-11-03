@@ -18,6 +18,3 @@ export * from './analytics';
 
 // Cookies components
 export * from './cookies';
-
-// Blog components
-export * from './blog';

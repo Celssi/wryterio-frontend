@@ -224,7 +224,7 @@ function PlanCard({
       borderColor={highlighted ? 'accent' : 'line'}
       borderRadius="panel"
       boxShadow={highlighted ? 'lg' : 'sm'}
-      p={{ base: 6, md: 8 }}
+      p={{ base: 4, sm: 6, md: 8 }}
       gap={5}
     >
       <Flex justify="space-between" align="center" gap={3} minH="28px">

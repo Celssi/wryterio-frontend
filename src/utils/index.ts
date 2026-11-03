@@ -2,7 +2,6 @@
  * Utility function exports
  */
 
-export * from './blog';
 export * from './version';
 export * from './chapterUtils';
 export * from './colorUtils';

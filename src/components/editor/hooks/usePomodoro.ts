@@ -103,7 +103,7 @@ export const usePomodoro = () => {
         break;
       case 'shortBreak':
         label = t('editor.pomodoro.shortBreakPhase');
-        color = 'green.500';
+        color = 'accent';
         break;
       case 'longBreak':
         label = t('editor.pomodoro.longBreakPhase');

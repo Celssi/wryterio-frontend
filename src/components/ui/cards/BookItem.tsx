@@ -112,11 +112,15 @@ export const BookItem = observer(
         >
           <Flex flex="1" minW={0} w="100%" h="100%" align="center" justify="space-between" gap={2}>
             <Flex flex="1" align="center" overflow="hidden" minW={0}>
-              <Box display="inline-flex" alignItems="center" mr={2} flexShrink={0}>
+              <Box display="inline-flex" alignItems="center" mr={3} flexShrink={0}>
                 {coverImageUrl ? (
                   <Image
                     src={coverImageUrl}
                     alt=""
+                    htmlWidth={32}
+                    htmlHeight={40}
+                    loading="lazy"
+                    decoding="async"
                     w={{ base: '32px', md: '28px' }}
                     h={{ base: '40px', md: '36px' }}
                     objectFit="cover"
@@ -132,7 +136,7 @@ export const BookItem = observer(
               </Text>
             </Flex>
 
-            <Flex alignItems="center" flexShrink={0} gap={0.5}>
+            <Flex alignItems="center" flexShrink={0} gap={1} mr={-1}>
               {onDelete && <ItemOverflowMenu onDelete={() => onDelete(id)} />}
               <Box
                 transform={isExpanded ? 'rotate(90deg)' : 'rotate(0)'}
@@ -150,7 +154,6 @@ export const BookItem = observer(
                   }
                 }}
                 p={{ base: 2.5, md: 2 }}
-                ml={0.5}
                 minWidth={{ base: '40px', md: '36px' }}
                 minHeight={{ base: '40px', md: '36px' }}
                 flexShrink={0}
@@ -164,7 +167,7 @@ export const BookItem = observer(
                 }}
                 role="button"
               >
-                <ChevronRight size={15} />
+                <ChevronRight size={16} aria-hidden />
               </Box>
             </Flex>
           </Flex>

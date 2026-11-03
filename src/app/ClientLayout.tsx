@@ -29,7 +29,7 @@ const EDITOR_MAIN_STYLE: CSSProperties = {
 // Dynamically import CookieConsent to avoid SSR issues with localStorage
 const CookieConsent = dynamic(() => import('@/components/cookies/CookieConsent'), { ssr: false });
 
-// Lazily load PricingDialogManager to reduce initial JS on all routes (including blog)
+// Lazily load PricingDialogManager to reduce initial JS on all routes
 const PricingDialogManager = dynamic(
   () => import('@/components/ui').then(mod => mod.PricingDialogManager),
   {

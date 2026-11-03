@@ -195,9 +195,11 @@ function SubscriptionDetails({
     <>
       <Flex align="center" gap={3} wrap="wrap">
         <SubscriptionPlanBadge isPremium={view.isPremium} />
-        <Text color={colors.mutedTextColor} fontSize="sm">
-          {getSubscriptionStatusText(subscription, t)}
-        </Text>
+        {view.isPremium && (
+          <Text color={colors.mutedTextColor} fontSize="sm">
+            {getSubscriptionStatusText(subscription, t)}
+          </Text>
+        )}
       </Flex>
       {view.needsReconnect && (
         <AuthInlineAlert variant="error">{t('subscription.reconnectNotice')}</AuthInlineAlert>

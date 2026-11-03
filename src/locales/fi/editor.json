@@ -286,14 +286,14 @@
       }
     },
     "dangerMode": {
-      "title": "VAARATILA",
+      "title": "Vaaratila",
       "description": "Vaaratilassa sinun täytyy kirjoittaa jatkuvasti, kunnes saavutat tavoitteesi. Jos lopetat kirjoittamisen 10 sekunniksi, editori alkaa välkkyä punaisena muistuttaakseen sinua.",
       "setGoal": "Aseta tavoitteesi:",
       "timeBased": "Aikaperusteinen",
       "wordCountBased": "Sanamääräperusteinen",
       "minutesToWrite": "Kirjoitusminuutit:",
       "wordsToWrite": "Kirjoitettavat sanat:",
-      "extremeMode": "ÄÄRIMMÄINEN TILA",
+      "extremeMode": "Äärimmäinen tila",
       "warning": "VAROITUS",
       "extremeModeWarning": "Äärimmäisessä tilassa, jos lopetat kirjoittamisen 20 sekunniksi, koko luku POISTETAAN. Tätä toimintoa ei voi kumota.",
       "startButton": "Aloita vaaratila",

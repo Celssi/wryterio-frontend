@@ -19,6 +19,7 @@
   --wr-danger: #b42318;
   --wr-danger-hover: #912018;
   --wr-danger-subtle: #fbe5e0;
+  --wr-on-danger: #ffffff;
   --wr-success: #2f6b45;
   --wr-success-subtle: #e2f0e5;
   --wr-warning: #8a5a00;
@@ -60,6 +61,7 @@
   --wr-danger: #f28b7f;
   --wr-danger-hover: #f5a399;
   --wr-danger-subtle: #3a201d;
+  --wr-on-danger: #2a0f0b;
   --wr-success: #86cfa0;
   --wr-success-subtle: #193326;
   --wr-warning: #e8be63;
@@ -337,4 +339,104 @@ select:focus-visible,
   position: absolute;
   inset: 0;
   border-radius: inherit;
+}
+
+/* The writing surface relies on the caret; no focus ring on the editable itself. */
+.tiptap-editor-surface .ProseMirror,
+.tiptap-editor-surface .ProseMirror:focus,
+.tiptap-editor-surface .ProseMirror:focus-visible,
+.ProseMirror[contenteditable='true']:focus,
+.ProseMirror[contenteditable='true']:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Horizontally scrollable strips: hide the bar, keep scrolling, fade the edges. */
+.wr-scroll-strip {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 16px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 16px,
+    #000 calc(100% - 16px),
+    transparent 100%
+  );
+}
+.wr-scroll-strip::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .wr-scroll-strip--mobile-only {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* Menus: one polished panel style for every Chakra menu. */
+[data-scope='menu'][data-part='content'] {
+  min-width: 220px;
+  padding: 8px !important;
+  border-radius: 14px !important;
+  background: var(--wr-elevated) !important;
+  border: 1px solid var(--wr-border) !important;
+  box-shadow: var(--wr-shadow-lg) !important;
+  transform-origin: var(--transform-origin, top right);
+}
+[data-scope='menu'][data-part='content'][data-state='open'] {
+  animation: wr-menu-in 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes wr-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+[data-scope='menu'][data-part='item'] {
+  min-height: 44px;
+  padding: 0 12px !important;
+  gap: 12px;
+  border-radius: 10px !important;
+  font-size: 0.9375rem;
+}
+[data-scope='menu'][data-part='item'] > svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--wr-text-muted);
+}
+[data-scope='menu'][data-part='item'][data-highlighted],
+[data-scope='menu'][data-part='item']:active {
+  background: var(--wr-accent-subtle) !important;
+}
+[data-scope='menu'][data-part='item-group-label'] {
+  padding: 6px 12px 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--wr-text-muted);
+}
+[data-scope='menu'][data-part='separator'] {
+  margin: 6px 4px !important;
+  border-color: var(--wr-border) !important;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-scope='menu'][data-part='content'][data-state='open'] {
+    animation: none;
+  }
+}
+[data-scope='menu'][data-part='item'][data-value='delete'] > svg {
+  color: currentColor;
 }

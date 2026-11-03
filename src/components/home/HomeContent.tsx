@@ -44,7 +44,7 @@ export default function HomeContent() {
             </Button>
           </Link>
 
-          <Link href="/blog">
+          <Link href="/pricing">
             <Button as="span" variant="outline" size="lg" w="100%" cursor="pointer">
               {t('home.learnMore')}
             </Button>

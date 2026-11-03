@@ -144,13 +144,13 @@ export const PricingDialog = ({
                 </Text>
                 <Box>
                   <Flex align="center" mb={3}>
-                    <Box color="green.400">
+                    <Box color="accent">
                       <CheckIcon size={16} style={{ marginRight: '10px' }} />
                     </Box>
                     <Text fontSize="sm">{t('plans.free.oneBook')}</Text>
                   </Flex>
                   <Flex align="center" mb={3}>
-                    <Box color="green.400">
+                    <Box color="accent">
                       <CheckIcon size={16} style={{ marginRight: '10px' }} />
                     </Box>
                     <Text fontSize="sm">{t('plans.free.threeChapters')}</Text>
@@ -216,13 +216,13 @@ export const PricingDialog = ({
                 </Text>
                 <Box>
                   <Flex align="center" mb={3}>
-                    <Box color="green.400">
+                    <Box color="accent">
                       <CheckIcon size={16} style={{ marginRight: '10px' }} />
                     </Box>
                     <Text fontSize="sm">{t('plans.premium.unlimitedBooks')}</Text>
                   </Flex>
                   <Flex align="center" mb={3}>
-                    <Box color="green.400">
+                    <Box color="accent">
                       <CheckIcon size={16} style={{ marginRight: '10px' }} />
                     </Box>
                     <Text fontSize="sm">{t('plans.premium.unlimitedChapters')}</Text>

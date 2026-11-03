@@ -114,20 +114,10 @@ export const TiptapToolbar = ({ editor, onImageUpload, ...props }: TiptapToolbar
       borderTopRadius="md"
       wrap="nowrap"
       overflowX="auto"
+      className="wr-scroll-strip"
       overflowY="hidden"
       gap={{ base: 0.5, md: 1 }}
       css={{
-        '&::-webkit-scrollbar': {
-          height: '4px',
-        },
-        '&::-webkit-scrollbar-track': {
-          background: 'transparent',
-        },
-        '&::-webkit-scrollbar-thumb': {
-          background: colors.scrollbarThumbBg,
-          borderRadius: '24px',
-        },
-        scrollbarWidth: 'thin',
         '& svg': {
           width: '16px',
           height: '16px',

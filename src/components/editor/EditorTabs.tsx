@@ -105,6 +105,7 @@ export const EditorTabs = observer(
               maxWidth={isBookMetadataVisible ? '100%' : 'calc(100% - 70px)'}
             >
               <Tabs.List
+                className="wr-scroll-strip wr-scroll-strip--mobile-only"
                 css={{
                   display: 'flex',
                   width: '100%',
@@ -113,25 +114,12 @@ export const EditorTabs = observer(
                   flexWrap: 'nowrap',
                   overflowX: 'auto',
                   overflowY: 'hidden',
-                  '&::-webkit-scrollbar': {
-                    width: '6px',
-                    height: '6px',
-                    background: 'transparent',
-                  },
-                  '&::-webkit-scrollbar-thumb': {
-                    background: colors.tabScrollbarThumbBg,
-                    borderRadius: 'full',
-                  },
-                  scrollbarWidth: 'thin',
-                  scrollbarColor: colors.tabScrollbarColor,
-                  msOverflowStyle: 'none',
                   '@media (min-width: 48rem)': {
                     flexWrap: 'wrap',
                     alignContent: 'flex-start',
                     rowGap: '4px',
                     overflowX: 'visible',
                     overflowY: 'visible',
-                    msOverflowStyle: 'auto',
                   },
                 }}
               >

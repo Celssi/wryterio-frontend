@@ -25,7 +25,6 @@ export const Navbar = () => {
 
   const navItems = [
     { href: '/home', label: t('nav.home') },
-    { href: '/blog', label: t('nav.blog') },
     ...(user
       ? [
           { href: '/editor', label: t('nav.editor') },

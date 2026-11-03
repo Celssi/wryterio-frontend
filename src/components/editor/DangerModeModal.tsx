@@ -107,7 +107,8 @@ export const DangerModeModal = observer(
               borderRadius="md"
               borderLeft="4px solid"
               borderColor={colors.dangerHighlightBorderColor}
-              my={8}
+              mt={6}
+              mb={2}
             >
               <Flex align="center" mb={2} gap={2}>
                 <Skull color={colors.dangerTextColor} size={16} />
@@ -129,10 +130,11 @@ export const DangerModeModal = observer(
           </Dialog.Body>
 
           <Dialog.Footer gap={3} p={0} display="flex" justifyContent="flex-end" mt={4}>
+            <DialogActionButton variant="secondary" onClick={onClose}>
+              {t('editor.dialogs.cancel')}
+            </DialogActionButton>
             <DialogActionButton variant="danger" onClick={handleStartDangerMode}>
-              <Text as="span" color={colors.dangerIconColor}>
-                {t('editor.dangerMode.startButton')}
-              </Text>
+              {t('editor.dangerMode.startButton')}
             </DialogActionButton>
           </Dialog.Footer>
         </Box>

@@ -1,52 +1,40 @@
-import { getBlogPosts } from '@/utils/blog';
 import { MetadataRoute } from 'next';
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Fetch all blog posts
-  const posts = await getBlogPosts();
-
-  // Create blog sitemap entries
-  const blogEntries = posts.map(post => ({
-    url: `https://www.wryterio.com/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: 'monthly' as const,
-    priority: 0.8,
-  }));
-
+export default function sitemap(): MetadataRoute.Sitemap {
   // Static routes
   const routes = [
     {
-      url: 'https://www.wryterio.com',
+      url: 'https://wryterio.com',
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority: 1,
     },
     {
-      url: 'https://www.wryterio.com/pricing',
+      url: 'https://wryterio.com/pricing',
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
     {
-      url: 'https://www.wryterio.com/login',
+      url: 'https://wryterio.com/login',
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
     {
-      url: 'https://www.wryterio.com/register',
+      url: 'https://wryterio.com/register',
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
     {
-      url: 'https://www.wryterio.com/privacy-policy',
+      url: 'https://wryterio.com/privacy-policy',
       lastModified: new Date(),
       changeFrequency: 'yearly' as const,
       priority: 0.5,
     },
     {
-      url: 'https://www.wryterio.com/cookie-policy',
+      url: 'https://wryterio.com/cookie-policy',
       lastModified: new Date(),
       changeFrequency: 'yearly' as const,
       priority: 0.5,
@@ -54,6 +42,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Don't include editor, profile or api in sitemap since they are user interaction pages
   ];
 
-  // Combine static routes with blog entries
-  return [...routes, ...blogEntries];
+  return routes;
 }

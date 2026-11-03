@@ -27,8 +27,16 @@ const nextConfig: NextConfig = {
   // firebase-admin is external by default. Its Firestore and Storage clients are
   // optional, so the production build cannot load them unless they are direct dependencies.
   serverExternalPackages: ['@google-cloud/firestore', '@google-cloud/storage'],
+  async rewrites() {
+    // Older HTML and installed PWAs still request the previous manifest URL.
+    return [{ source: '/manifest.json', destination: '/manifest.webmanifest' }];
+  },
   async headers() {
     return [
+      {
+        source: '/manifest.webmanifest',
+        headers: [{ key: 'Content-Type', value: 'application/manifest+json' }],
+      },
       {
         source: '/sw.js',
         headers: [
@@ -102,6 +110,9 @@ const nextConfig: NextConfig = {
         destination: 'https://wryterio.com/:path*',
         permanent: true,
       },
+      // The blog was removed; send old links home permanently.
+      { source: '/blog', destination: '/', permanent: true },
+      { source: '/blog/:path*', destination: '/', permanent: true },
     ];
   },
 };

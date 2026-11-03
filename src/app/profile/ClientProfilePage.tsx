@@ -165,7 +165,7 @@ export function ClientProfilePage() {
   if (loading || state.isDeleting) {
     return (
       <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="prose">
-        <VStack gap={{ base: 4, md: 6 }} width="100%" align="stretch">
+        <VStack gap={{ base: 3, md: 6 }} width="100%" align="stretch">
           <span className="sr-only">{t('loading')}</span>
           {[0, 1, 2].map(i => (
             <Skeleton key={i} h="140px" borderRadius="panel" />
@@ -181,7 +181,7 @@ export function ClientProfilePage() {
 
   return (
     <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="prose">
-      <VStack gap={{ base: 4, md: 6 }} width="100%" align="stretch">
+      <VStack gap={{ base: 3, md: 6 }} width="100%" align="stretch">
         <ProfileAccountSection colors={colors} email={user.email ?? ''} onLogout={handleLogout} />
         <ProfilePreferencesSection />
         <ProfileSubscriptionSection

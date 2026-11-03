@@ -30,9 +30,9 @@ export const PageContainer = ({
       <ContentContainer>
         {showSettings && <SettingsButtons />}
 
-        <Box maxW={maxWidth} mx="auto" px={4} pb={20} {...rest}>
+        <Box maxW={maxWidth} mx="auto" px={{ base: 0, sm: 4 }} pb={{ base: 12, md: 20 }} {...rest}>
           {(title || customHeader) && (
-            <Box textAlign="center" mb={{ base: 12, md: 16 }} mt={{ base: 10, md: 24 }}>
+            <Box textAlign="center" mb={{ base: 8, md: 16 }} mt={{ base: 6, md: 24 }}>
               {customHeader || (
                 <Header
                   layout={headerLayout}

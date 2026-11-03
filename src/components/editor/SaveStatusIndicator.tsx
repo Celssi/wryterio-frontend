@@ -168,7 +168,7 @@ export const SaveStatusIndicator = observer(() => {
               px={2}
               py={1}
               borderRadius="md"
-              color="green.500"
+              color="accent"
               fontSize="sm"
               cursor="default"
             >

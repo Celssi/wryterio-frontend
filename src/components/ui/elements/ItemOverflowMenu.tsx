@@ -47,7 +47,7 @@ export function ItemOverflowMenu({ onDelete, deleteLabel }: ItemOverflowMenuProp
       </Menu.Trigger>
       <Portal>
         <Menu.Positioner onClick={stopRowActivation} onPointerDown={stopRowActivation}>
-          <Menu.Content minW="160px" bg={colors.contentBgColor} borderColor={colors.borderColor}>
+          <Menu.Content>
             <Menu.Item value="delete" color={colors.deleteButtonColor} onSelect={() => onDelete()}>
               <Trash2 size={14} />
               {resolvedDeleteLabel}

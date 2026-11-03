@@ -1,13 +1,12 @@
 'use client';
 
 import { BookItem, SortableChapterList } from '@/components/ui/cards';
-import { useThemeValues } from '@/components/ui/providers';
 import { useLocalization } from '@/hooks';
 import { Book } from '@/models';
 import { dialogService } from '@/services';
 import { TranslationFunction } from '@/services/toastService';
 import { useBookListStore, useChapterOperationsStore } from '@/stores';
-import { Box, Button, Flex, Text, VStack } from '@chakra-ui/react';
+import { Box, Button, Flex, VStack } from '@chakra-ui/react';
 import { Plus } from 'lucide-react';
 import { observer } from 'mobx-react';
 import React from 'react';
@@ -22,7 +21,6 @@ interface BookListProps {
   expandedBookIds: Record<string, boolean>;
   onAfterBookSelect?: () => void;
   /** When true, skip the "Your books" heading (shown elsewhere, e.g. drawer header). */
-  hideYourBooksHeading?: boolean;
 }
 
 export const BookList = observer(
@@ -32,9 +30,7 @@ export const BookList = observer(
     currentChapterId,
     expandedBookIds,
     onAfterBookSelect,
-    hideYourBooksHeading = false,
   }: BookListProps) => {
-    const { colors } = useThemeValues();
     const { t } = useLocalization();
     const bookListStore = useBookListStore();
     const chapterOperationsStore = useChapterOperationsStore();
@@ -50,23 +46,7 @@ export const BookList = observer(
 
     return (
       <>
-        {!hideYourBooksHeading && (
-          <Flex align="center" mt={2}>
-            <Text
-              fontWeight="bold"
-              fontSize="md"
-              color={colors.secondaryAccent}
-              letterSpacing="wide"
-              textTransform="uppercase"
-              flexShrink={0}
-            >
-              {t('editor.yourBooks')}
-            </Text>
-            <Box flex="1" height="1px" bg={colors.accentGradient} ml={3} />
-          </Flex>
-        )}
-
-        <VStack align="stretch" gap={1} mt={hideYourBooksHeading ? 0 : 2}>
+        <VStack align="stretch" gap={1}>
           {books.map(book => (
             <React.Fragment key={book.id}>
               <BookItem

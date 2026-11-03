@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     'writing software',
     'manuscript editor',
   ],
-  manifest: '/manifest.json',
+  manifest: '/manifest.webmanifest',
   metadataBase: new URL('https://wryterio.com'),
   appleWebApp: {
     capable: true,

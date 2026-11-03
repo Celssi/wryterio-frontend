@@ -53,9 +53,12 @@ export function SegmentedControl<T extends string>({
       borderWidth="1px"
       borderColor="line"
       borderRadius="control"
-      p={1}
-      gap={1}
-      w={{ base: 'full', sm: 'fit-content' }}
+      p="3px"
+      gap="3px"
+      w="full"
+      maxW={{ sm: '420px' }}
+      minW={0}
+      overflow="hidden"
     >
       {options.map((option, index) => {
         const isSelected = option.value === value;
@@ -71,15 +74,26 @@ export function SegmentedControl<T extends string>({
             tabIndex={index === selectedIndex ? 0 : -1}
             onClick={() => onChange(option.value)}
             onKeyDown={event => handleKeyDown(event, index)}
-            flex={{ base: 1, sm: 'initial' }}
+            flex="1 1 0"
+            minW={0}
             display="inline-flex"
             alignItems="center"
             justifyContent="center"
             gap={2}
             minH="40px"
-            px={4}
+            px={2}
+            py={1}
             borderRadius="calc(var(--chakra-radii-control) - 4px)"
             fontSize="sm"
+            css={{
+              '@media (max-width: 360px)': {
+                flexDirection: 'column',
+                gap: '2px',
+                fontSize: '0.75rem',
+              },
+            }}
+            lineHeight="short"
+            textAlign="center"
             fontWeight={isSelected ? 'semibold' : 'medium'}
             color={isSelected ? 'accentFg' : 'inkMuted'}
             bg={isSelected ? 'accent' : 'transparent'}
@@ -93,7 +107,9 @@ export function SegmentedControl<T extends string>({
                 {option.icon}
               </Box>
             ) : null}
-            {option.label}
+            <Box as="span" minW={0} maxW="full" truncate>
+              {option.label}
+            </Box>
           </chakra.button>
         );
       })}

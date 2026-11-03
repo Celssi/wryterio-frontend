@@ -41,9 +41,9 @@ function bookProgress(totalWordCount: number, targetWordCount: string | undefine
 }
 
 function wordCountBarColor(progressPercentage: number) {
-  if (progressPercentage >= 100) return 'green.500';
-  if (progressPercentage >= 75) return 'petrol.500';
-  if (progressPercentage >= 50) return 'petrol.500';
+  if (progressPercentage >= 100) return 'accent';
+  if (progressPercentage >= 75) return 'accent';
+  if (progressPercentage >= 50) return 'accent';
   if (progressPercentage >= 25) return 'yellow.500';
   return 'red.500';
 }
@@ -270,6 +270,8 @@ function BookCoverField({
             <Image
               src={coverImageUrl}
               alt={t('editor.cover.alt')}
+              htmlWidth={80}
+              htmlHeight={120}
               maxH="120px"
               maxW="80px"
               objectFit="cover"
