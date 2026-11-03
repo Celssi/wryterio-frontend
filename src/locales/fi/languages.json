@@ -11,6 +11,7 @@
     "light": "Vaalea",
     "dark": "Tumma",
     "lightMode": "Vaalea tila",
-    "darkMode": "Tumma tila"
+    "darkMode": "Tumma tila",
+    "system": "Järjestelmä"
   }
 }

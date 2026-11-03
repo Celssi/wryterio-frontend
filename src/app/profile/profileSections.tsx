@@ -1,12 +1,16 @@
 'use client';
 
-import { Button, ColorModeButton, Input, LanguageSelector, useThemeValues } from '@/components/ui';
+import { Button, Input, SegmentedControl, useThemeValues } from '@/components/ui';
 import { Section } from '@/components/ui/base';
 import { AuthInlineAlert } from '@/components/ui/feedback';
+import { useLocalization } from '@/hooks';
 import { SubscriptionStatus, UserSubscription } from '@/models';
-import { Box, Field, Flex, Heading, Text, VStack } from '@chakra-ui/react';
-import { Trash2 } from 'lucide-react';
+import { SupportedLocale } from '@/stores';
+import { Box, Flex, Heading, Skeleton, Text, VStack } from '@chakra-ui/react';
+import { LogOut, Monitor, Moon, Sun, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useTheme } from 'next-themes';
+import { useSyncExternalStore } from 'react';
 import React, { FormEvent } from 'react';
 
 import { getSubscriptionStatusText } from './profileHelpers';
@@ -16,6 +20,45 @@ type SectionProps = {
   colors: ReturnType<typeof useThemeValues>['colors'];
 };
 
+function ProfileCard({
+  title,
+  description,
+  children,
+  tone = 'default',
+}: {
+  title: string;
+  description?: string;
+  children: React.ReactNode;
+  tone?: 'default' | 'danger';
+}) {
+  return (
+    <Section
+      mb={0}
+      p={{ base: 4, md: 6 }}
+      borderRadius="panel"
+      showBorder={false}
+      borderWidth="1px"
+      borderStyle="solid"
+      borderColor={tone === 'danger' ? 'dangerFg' : 'line'}
+      boxShadow="sm"
+    >
+      <VStack gap={4} align="stretch">
+        <Box>
+          <Heading as="h2" size="md" color={tone === 'danger' ? 'dangerFg' : 'inkHeading'}>
+            {title}
+          </Heading>
+          {description ? (
+            <Text mt={1} fontSize="sm" color="inkMuted">
+              {description}
+            </Text>
+          ) : null}
+        </Box>
+        {children}
+      </VStack>
+    </Section>
+  );
+}
+
 export function ProfileAccountSection({
   colors,
   email,
@@ -24,56 +67,86 @@ export function ProfileAccountSection({
   const t = useTranslations('auth.profile');
 
   return (
-    <Section>
-      <VStack gap={4} align="stretch">
-        <Heading size="md" color={colors.headingColor} mb={2}>
-          {t('emailLabel')}
-        </Heading>
-        <Box>
-          <Text color={colors.textColor} fontWeight="medium">
+    <ProfileCard title={t('accountTitle')}>
+      <Flex
+        gap={4}
+        direction={{ base: 'column', sm: 'row' }}
+        align={{ base: 'stretch', sm: 'center' }}
+        justify="space-between"
+      >
+        <Box minW={0}>
+          <Text fontSize="sm" color={colors.mutedTextColor}>
             {t('emailLabel')}
           </Text>
-          <Text color={colors.mutedTextColor}>{email}</Text>
+          <Text color={colors.textColor} fontWeight="medium" overflowWrap="anywhere">
+            {email}
+          </Text>
         </Box>
-        <Button variant="outline" width="fit-content" onClick={onLogout}>
+        <Button variant="outline" width={{ base: 'full', sm: 'fit-content' }} onClick={onLogout}>
+          <LogOut size={16} aria-hidden />
           {t('logout')}
         </Button>
-      </VStack>
-    </Section>
+      </Flex>
+    </ProfileCard>
   );
 }
 
-export function ProfileLanguageSection({ colors }: SectionProps) {
-  const t = useTranslations('auth.profile');
+const subscribeNoop = () => () => {};
 
-  return (
-    <Section>
-      <VStack gap={4} align="stretch">
-        <Heading size="md" color={colors.headingColor} mb={2}>
-          {t('languageTitle')}
-        </Heading>
-        <Box bg={colors.wordCountBg} borderRadius="lg" p={1.5} width="fit-content" maxW="100%">
-          <LanguageSelector />
-        </Box>
-      </VStack>
-    </Section>
+export function ProfilePreferencesSection() {
+  const t = useTranslations('auth.profile');
+  const tTheme = useTranslations('theme');
+  const tLanguages = useTranslations('languages');
+  const { currentLocale, changeLocale, flags } = useLocalization();
+  const { theme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false
   );
-}
-
-export function ProfileThemeSection({ colors }: SectionProps) {
-  const t = useTranslations('auth.profile');
 
   return (
-    <Section>
-      <VStack gap={4} align="stretch">
-        <Heading size="md" color={colors.headingColor} mb={2}>
-          {t('themeTitle')}
-        </Heading>
-        <Box bg={colors.wordCountBg} borderRadius="lg" p={1.5} width="fit-content" maxW="100%">
-          <ColorModeButton variant="outline" borderRadius="md" minWidth="unset" />
+    <ProfileCard title={t('preferencesTitle')}>
+      <VStack gap={5} align="stretch">
+        <Box>
+          <Text fontWeight="medium" mb={2}>
+            {t('languageTitle')}
+          </Text>
+          <SegmentedControl<SupportedLocale>
+            label={t('languageTitle')}
+            value={currentLocale}
+            onChange={changeLocale}
+            options={(['fi', 'en'] as SupportedLocale[]).map(locale => ({
+              value: locale,
+              label: tLanguages(locale),
+              icon: <span>{flags[locale]}</span>,
+            }))}
+          />
+        </Box>
+        <Box>
+          <Text fontWeight="medium" mb={2}>
+            {t('themeTitle')}
+          </Text>
+          {mounted ? (
+            <SegmentedControl<'light' | 'dark' | 'system'>
+              label={t('themeTitle')}
+              value={(theme as 'light' | 'dark' | 'system' | undefined) ?? 'system'}
+              onChange={setTheme}
+              options={[
+                { value: 'light', label: tTheme('light'), icon: <Sun size={16} /> },
+                { value: 'dark', label: tTheme('dark'), icon: <Moon size={16} /> },
+                { value: 'system', label: tTheme('system'), icon: <Monitor size={16} /> },
+              ]}
+            />
+          ) : (
+            <Skeleton h="50px" w={{ base: 'full', sm: '320px' }} borderRadius="control" />
+          )}
+          <Text mt={2} fontSize="sm" color="inkMuted">
+            {t('themeHint')}
+          </Text>
         </Box>
       </VStack>
-    </Section>
+    </ProfileCard>
   );
 }
 
@@ -88,62 +161,57 @@ export function ProfileSubscriptionSection({
   const t = useTranslations('auth.profile');
 
   return (
-    <Section>
-      <VStack gap={4} align="stretch">
-        <Heading size="md" color={colors.headingColor} mb={2}>
-          {t('subscription.title')}
-        </Heading>
+    <ProfileCard title={t('subscription.title')}>
+      {isLoadingSubscription ? (
+        <VStack align="stretch" gap={2} aria-busy="true">
+          <span className="sr-only">{t('subscription.loadingSubscription')}</span>
+          <Skeleton h="5" w="40%" />
+          <Skeleton h="4" w="80%" />
+        </VStack>
+      ) : (
+        <>
+          <Box>
+            <Text color={colors.textColor} fontWeight="medium">
+              {t('subscription.status')}
+            </Text>
+            <Text color={colors.mutedTextColor}>{getSubscriptionStatusText(subscription, t)}</Text>
+            <Text mt={2} fontSize="sm" color={colors.mutedTextColor}>
+              {t('subscription.patreonNotice')}
+            </Text>
+          </Box>
 
-        {isLoadingSubscription ? (
-          <Text color={colors.textColor}>{t('subscription.loadingSubscription')}</Text>
-        ) : (
-          <>
-            <Box>
-              <Text color={colors.textColor} fontWeight="medium">
-                {t('subscription.status')}
-              </Text>
-              <Text color={colors.mutedTextColor}>
-                {getSubscriptionStatusText(subscription, t)}
-              </Text>
-              <Text mt={2} fontSize="sm" color={colors.mutedTextColor}>
-                {t('subscription.patreonNotice')}
-              </Text>
-            </Box>
+          {subscription && subscription.status === SubscriptionStatus.ACTIVE && (
+            <Button
+              variant="outline"
+              width="fit-content"
+              onClick={() => window.open('https://www.patreon.com/StoriesbyLauri', '_blank')}
+              disabled={isLoadingSubscription}
+            >
+              {t('subscription.manageButton')}
+            </Button>
+          )}
 
-            {subscription && subscription.status === SubscriptionStatus.ACTIVE && (
-              <Button
-                variant="outline"
-                width="fit-content"
-                onClick={() => window.open('https://www.patreon.com/StoriesbyLauri', '_blank')}
-                disabled={isLoadingSubscription}
-              >
-                {t('subscription.manageButton')}
-              </Button>
-            )}
-
-            {(!subscription ||
-              subscription.status === SubscriptionStatus.CANCELED ||
-              subscription.status === SubscriptionStatus.FREE) && (
-              <Button
-                variant="primary"
-                width="fit-content"
-                onClick={() => {
-                  window.location.href = '/api/auth/patreon';
-                }}
-                disabled={isLoadingSubscription}
-              >
-                {t('subscription.upgradeButton')}
-              </Button>
-            )}
-          </>
-        )}
-      </VStack>
-    </Section>
+          {(!subscription ||
+            subscription.status === SubscriptionStatus.CANCELED ||
+            subscription.status === SubscriptionStatus.FREE) && (
+            <Button
+              variant="primary"
+              width="fit-content"
+              onClick={() => {
+                window.location.href = '/api/auth/patreon';
+              }}
+              disabled={isLoadingSubscription}
+            >
+              {t('subscription.upgradeButton')}
+            </Button>
+          )}
+        </>
+      )}
+    </ProfileCard>
   );
 }
 
 export function ProfilePasswordSection({
-  colors,
   state,
   onSubmit,
   onFieldChange,
@@ -159,96 +227,53 @@ export function ProfilePasswordSection({
   const tRegister = useTranslations('auth.register');
 
   return (
-    <Section>
-      <VStack gap={4} align="stretch">
-        <Heading size="md" color={colors.headingColor} mb={2}>
-          {t('passwordSection')}
-        </Heading>
+    <ProfileCard title={t('passwordSection')}>
+      {state.errorMessage && (
+        <AuthInlineAlert variant="error">{state.errorMessage}</AuthInlineAlert>
+      )}
 
-        {state.errorMessage && (
-          <AuthInlineAlert variant="error">{state.errorMessage}</AuthInlineAlert>
-        )}
+      <form onSubmit={onSubmit}>
+        <VStack gap={4} align="stretch">
+          <Input
+            label={t('currentPasswordLabel')}
+            type="password"
+            value={state.currentPassword}
+            onChange={e => onFieldChange('currentPassword', e.target.value)}
+            placeholder={t('currentPasswordPlaceholder')}
+            autoComplete="current-password"
+            name="current-password"
+            required
+          />
 
-        <form onSubmit={onSubmit}>
-          <VStack gap={4} align="stretch">
-            <Field.Root>
-              <Field.Label color={colors.textColor} fontWeight="medium">
-                {t('currentPasswordLabel')}
-              </Field.Label>
-              <Input
-                type="password"
-                value={state.currentPassword}
-                onChange={e => onFieldChange('currentPassword', e.target.value)}
-                placeholder={t('currentPasswordPlaceholder')}
-                required
-                bg={colors.inputBg}
-                borderColor={colors.inputBorderColor}
-                p={2}
-                _focus={{
-                  borderColor: colors.inputFocusBorderColor,
-                  boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                }}
-                _hover={{ bg: colors.textareaHoverBg }}
-              />
-            </Field.Root>
+          <Input
+            label={t('newPasswordLabel')}
+            type="password"
+            value={state.newPassword}
+            onChange={e => onFieldChange('newPassword', e.target.value)}
+            placeholder={t('newPasswordPlaceholder')}
+            helperText={tRegister('passwordRequirements')}
+            autoComplete="new-password"
+            name="new-password"
+            required
+          />
 
-            <Field.Root>
-              <Field.Label color={colors.textColor} fontWeight="medium">
-                {t('newPasswordLabel')}
-              </Field.Label>
-              <Input
-                type="password"
-                value={state.newPassword}
-                onChange={e => onFieldChange('newPassword', e.target.value)}
-                placeholder={t('newPasswordPlaceholder')}
-                required
-                bg={colors.inputBg}
-                borderColor={colors.inputBorderColor}
-                p={2}
-                _focus={{
-                  borderColor: colors.inputFocusBorderColor,
-                  boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                }}
-                _hover={{ bg: colors.textareaHoverBg }}
-              />
-              <Text fontSize="xs" color={colors.mutedTextColor} mt={1}>
-                {tRegister('passwordRequirements')}
-              </Text>
-            </Field.Root>
+          <Input
+            label={t('confirmPasswordLabel')}
+            type="password"
+            value={state.confirmPassword}
+            onChange={e => onFieldChange('confirmPassword', e.target.value)}
+            placeholder={t('confirmPasswordPlaceholder')}
+            autoComplete="new-password"
+            name="confirm-password"
+            required
+          />
 
-            <Field.Root>
-              <Field.Label color={colors.textColor} fontWeight="medium">
-                {t('confirmPasswordLabel')}
-              </Field.Label>
-              <Input
-                type="password"
-                value={state.confirmPassword}
-                onChange={e => onFieldChange('confirmPassword', e.target.value)}
-                placeholder={t('confirmPasswordPlaceholder')}
-                required
-                bg={colors.inputBg}
-                borderColor={colors.inputBorderColor}
-                p={2}
-                _focus={{
-                  borderColor: colors.inputFocusBorderColor,
-                  boxShadow: `0 0 0 1px ${colors.inputFocusBorderColor}`,
-                }}
-                _hover={{ bg: colors.textareaHoverBg }}
-              />
-            </Field.Root>
-
-            <Button
-              type="submit"
-              variant="primary"
-              width="fit-content"
-              disabled={state.isSubmitting}
-            >
-              {state.isSubmitting ? t('updatingButton') : t('updateButton')}
-            </Button>
-          </VStack>
-        </form>
-      </VStack>
-    </Section>
+          <Button type="submit" variant="primary" width="fit-content" disabled={state.isSubmitting}>
+            {state.isSubmitting ? t('updatingButton') : t('updateButton')}
+          </Button>
+        </VStack>
+      </form>
+    </ProfileCard>
   );
 }
 
@@ -259,19 +284,29 @@ export function ProfileDeleteSection({
   const t = useTranslations('auth.profile');
 
   return (
-    <Section>
-      <Flex gap={8} direction="column">
-        <Heading size="md" color="red.500">
+    <ProfileCard title={t('dangerZoneTitle')} tone="danger">
+      <Flex
+        gap={4}
+        direction={{ base: 'column', sm: 'row' }}
+        align={{ base: 'stretch', sm: 'center' }}
+        justify="space-between"
+      >
+        <Box>
+          <Text fontWeight="medium">{t('deleteAccount')}</Text>
+          <Text fontSize="sm" color={colors.mutedTextColor}>
+            {t('deleteAccountShort')}
+          </Text>
+        </Box>
+        <Button
+          onClick={onOpenDeleteDialog}
+          w={{ base: 'full', sm: 'fit-content' }}
+          variant="danger"
+          flexShrink={0}
+        >
+          <Trash2 size={16} aria-hidden />
           {t('deleteAccount')}
-        </Heading>
-        <Text color={colors.mutedTextColor}>{t('deleteAccountWarning')}</Text>
-        <Button onClick={onOpenDeleteDialog} w="fit-content" variant="danger">
-          <Flex align="center" gap={2}>
-            <Trash2 size={16} />
-            <Text>{t('deleteAccount')}</Text>
-          </Flex>
         </Button>
       </Flex>
-    </Section>
+    </ProfileCard>
   );
 }

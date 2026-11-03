@@ -1,0 +1,102 @@
+'use client';
+
+import { Box, chakra, Flex } from '@chakra-ui/react';
+import { KeyboardEvent, ReactNode, useRef } from 'react';
+
+export interface SegmentedOption<T extends string> {
+  value: T;
+  label: string;
+  icon?: ReactNode;
+}
+
+interface SegmentedControlProps<T extends string> {
+  label: string;
+  value: T | undefined;
+  options: SegmentedOption<T>[];
+  onChange: (value: T) => void;
+}
+
+/**
+ * Accessible single-choice segmented control (radiogroup with roving focus).
+ */
+export function SegmentedControl<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: SegmentedControlProps<T>) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const selectedIndex = Math.max(
+    0,
+    options.findIndex(option => option.value === value)
+  );
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const delta =
+      event.key === 'ArrowRight' || event.key === 'ArrowDown'
+        ? 1
+        : event.key === 'ArrowLeft' || event.key === 'ArrowUp'
+          ? -1
+          : 0;
+    if (!delta) return;
+    event.preventDefault();
+    const next = (index + delta + options.length) % options.length;
+    onChange(options[next].value);
+    refs.current[next]?.focus();
+  };
+
+  return (
+    <Flex
+      role="radiogroup"
+      aria-label={label}
+      bg="canvas"
+      borderWidth="1px"
+      borderColor="line"
+      borderRadius="control"
+      p={1}
+      gap={1}
+      w={{ base: 'full', sm: 'fit-content' }}
+    >
+      {options.map((option, index) => {
+        const isSelected = option.value === value;
+        return (
+          <chakra.button
+            key={option.value}
+            ref={(el: HTMLButtonElement | null) => {
+              refs.current[index] = el;
+            }}
+            type="button"
+            role="radio"
+            aria-checked={isSelected}
+            tabIndex={index === selectedIndex ? 0 : -1}
+            onClick={() => onChange(option.value)}
+            onKeyDown={event => handleKeyDown(event, index)}
+            flex={{ base: 1, sm: 'initial' }}
+            display="inline-flex"
+            alignItems="center"
+            justifyContent="center"
+            gap={2}
+            minH="40px"
+            px={4}
+            borderRadius="calc(var(--chakra-radii-control) - 4px)"
+            fontSize="sm"
+            fontWeight={isSelected ? 'semibold' : 'medium'}
+            color={isSelected ? 'accentFg' : 'inkMuted'}
+            bg={isSelected ? 'accent' : 'transparent'}
+            boxShadow={isSelected ? 'sm' : undefined}
+            cursor="pointer"
+            transition="background 0.15s ease, color 0.15s ease"
+            _hover={isSelected ? undefined : { bg: 'surface', color: 'ink' }}
+          >
+            {option.icon ? (
+              <Box as="span" display="inline-flex" aria-hidden>
+                {option.icon}
+              </Box>
+            ) : null}
+            {option.label}
+          </chakra.button>
+        );
+      })}
+    </Flex>
+  );
+}

@@ -11,6 +11,7 @@
     "light": "Light",
     "dark": "Dark",
     "lightMode": "Light mode",
-    "darkMode": "Dark mode"
+    "darkMode": "Dark mode",
+    "system": "System"
   }
 }

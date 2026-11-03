@@ -330,3 +330,11 @@ select:focus-visible,
   white-space: nowrap;
   border: 0;
 }
+
+/* Makes a whole card clickable through its heading link. */
+.stretched-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}

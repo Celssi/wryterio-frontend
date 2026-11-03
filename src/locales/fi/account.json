@@ -115,8 +115,19 @@
         "wrongCurrentPassword": "Nykyinen salasana on virheellinen",
         "googleAuth": "Et voi vaihtaa salasanaasi, koska kirjauduit sisään Googlella",
         "logoutFailed": "Uloskirjautuminen epäonnistui",
-        "deleteFailed": "Tilin poistaminen epäonnistui"
-      }
+        "deleteFailed": "Tilin poistaminen epäonnistui",
+        "subscriptionLoadFailed": "Tilaustietojen lataaminen epäonnistui"
+      },
+      "accountTitle": "Tili",
+      "preferencesTitle": "Asetukset",
+      "themeHint": "Järjestelmä seuraa laitteesi vaaleaa tai tummaa asetusta.",
+      "dangerZoneTitle": "Vaaravyöhyke",
+      "deleteAccountShort": "Poista tilisi ja kaikki kirjasi pysyvästi.",
+      "reauthSuccessTitle": "Tunnistautuminen onnistui",
+      "reauthSuccessMessage": "Voit nyt poistaa tilisi",
+      "sessionExpiredTitle": "Istunto vanhentui",
+      "sessionExpiredMessage": "Kirjaudu uudelleen Googlella poistaaksesi tilisi",
+      "deleting": "Poistetaan…"
     }
   }
 }

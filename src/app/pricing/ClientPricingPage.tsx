@@ -1,15 +1,15 @@
 'use client';
 
-import { Button, SectionHeading, useThemeValues } from '@/components/ui';
-import { PageContainer, Section } from '@/components/ui/base';
+import { Button } from '@/components/ui';
+import { PageContainer } from '@/components/ui/base';
 import { useAuth } from '@/contexts/AuthContext';
 import { SubscriptionStatus } from '@/models';
 import { subscriptionService, toastService } from '@/services';
-import { Box, Flex, Text } from '@chakra-ui/react';
-import { CheckIcon } from 'lucide-react';
+import { Badge, Box, Flex, Grid, Heading, Stack, Text } from '@chakra-ui/react';
+import { Check, ChevronDown } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 
 export function ClientPricingPage() {
   const { user } = useAuth();
@@ -17,7 +17,6 @@ export function ClientPricingPage() {
   const [subscription, setSubscription] = useState<{ status: SubscriptionStatus } | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const t = useTranslations('pricing');
-  const { colors } = useThemeValues();
 
   useEffect(() => {
     let cancelled = false;
@@ -41,7 +40,7 @@ export function ClientPricingPage() {
 
   const handleSubscribe = async () => {
     if (!user) {
-      toastService.showToast(t('auth.login'), t('loginRequired'), 'info');
+      toastService.showToast(t('loginRequired'), '', 'info');
       router.push('/login');
       return;
     }
@@ -70,7 +69,7 @@ export function ClientPricingPage() {
   };
 
   const isSubscribed = subscription?.status === SubscriptionStatus.ACTIVE;
-  const isUsingFreePlan = user && !isSubscribed;
+  const isUsingFreePlan = Boolean(user) && !isSubscribed;
 
   return (
     <PageContainer
@@ -79,123 +78,45 @@ export function ClientPricingPage() {
       titleLink="/"
       maxWidth="page"
     >
-      <Flex
-        direction={{ base: 'column', md: 'row' }}
-        justify="center"
-        align="stretch"
-        gap={8}
-        mb={10}
+      <Grid
+        templateColumns={{ base: '1fr', md: 'repeat(2, minmax(0, 1fr))' }}
+        gap={{ base: 5, md: 6 }}
+        maxW="page"
+        mx="auto"
+        mb={{ base: 10, md: 14 }}
+        alignItems="stretch"
       >
-        {/* Free Plan */}
-        <Section accentColor="gray.500">
-          <Box position="relative">
-            {isUsingFreePlan && (
-              <Box bg="gray.500" px={4} py={1} width="100%" textAlign="center" borderRadius="md">
-                <Text fontSize="sm" fontWeight="bold" color="white">
-                  {t('page.currentPlan')}
-                </Text>
-              </Box>
-            )}
-            <Box py={6} px={6} borderBottomWidth="1px" borderColor={colors.borderColor}>
-              <SectionHeading color={colors.textColor} textAlign="center">
-                {t('plans.free.title')}
-              </SectionHeading>
-              <Text
-                fontSize="4xl"
-                fontWeight="bold"
-                textAlign="center"
-                mt={2}
-                color={colors.textColor}
-              >
-                €0
-                <Text as="span" fontSize="md" fontWeight="normal">
-                  {t('plans.perMonth')}
-                </Text>
-              </Text>
-            </Box>
-          </Box>
-          <Box
-            p={6}
-            minHeight="120px"
-            display="flex"
-            flexDirection="column"
-            justifyContent="center"
-          >
-            <Box mb={3} display="flex" alignItems="center">
-              <CheckIcon color="green" size={16} style={{ marginRight: '8px', minWidth: '16px' }} />
-              <Text color={colors.textColor}>{t('plans.free.oneBook')}</Text>
-            </Box>
-            <Box mb={3} display="flex" alignItems="center">
-              <CheckIcon color="green" size={16} style={{ marginRight: '8px', minWidth: '16px' }} />
-              <Text color={colors.textColor}>{t('plans.free.threeChapters')}</Text>
-            </Box>
-          </Box>
-          {user === null && (
-            <Box p={6} pt={0}>
+        <PlanCard
+          title={t('plans.free.title')}
+          price="€0"
+          perMonth={t('plans.perMonth')}
+          description={t('plans.free.description')}
+          badge={isUsingFreePlan ? t('page.currentPlan') : undefined}
+          features={[t('plans.free.oneBook'), t('plans.free.threeChapters'), t('plans.allTools')]}
+          action={
+            user === null ? (
               <Button variant="outline" width="full" onClick={() => router.push('/register')}>
-                {user ? t('page.currentPlan') : t('page.signUpFree')}
+                {t('page.signUpFree')}
               </Button>
-            </Box>
-          )}
-        </Section>
+            ) : null
+          }
+        />
 
-        {/* Premium Plan */}
-        <Section accentColor={colors.accentColor}>
-          <Box position="relative">
-            <Box
-              bg={colors.accentColor}
-              px={4}
-              py={1}
-              width="100%"
-              textAlign="center"
-              borderRadius="md"
-            >
-              <Text fontSize="sm" fontWeight="bold" color="white">
-                {t('plans.recommended')}
-              </Text>
-            </Box>
-            <Box py={6} px={6} borderBottomWidth="1px" borderColor={colors.borderColor}>
-              <SectionHeading color={colors.textColor} textAlign="center">
-                {t('plans.premium.title')}
-              </SectionHeading>
-              <Text
-                fontSize="4xl"
-                fontWeight="bold"
-                textAlign="center"
-                mt={2}
-                color={colors.textColor}
-              >
-                €5
-                <Text as="span" fontSize="md" fontWeight="normal">
-                  {t('plans.perMonth')}
-                </Text>
-              </Text>
-              <Text fontSize="xs" color={colors.textColor} opacity={0.7} mt={-1} mb={2}>
-                {t('taxDisclaimer')}
-              </Text>
-            </Box>
-          </Box>
-          <Box
-            p={6}
-            minHeight="120px"
-            display="flex"
-            flexDirection="column"
-            justifyContent="center"
-          >
-            <Box mb={3} display="flex" alignItems="center">
-              <CheckIcon color="green" size={16} style={{ marginRight: '8px', minWidth: '16px' }} />
-              <Text color={colors.textColor}>
-                <strong>{t('plans.premium.unlimitedBooks')}</strong>
-              </Text>
-            </Box>
-            <Box mb={3} display="flex" alignItems="center">
-              <CheckIcon color="green" size={16} style={{ marginRight: '8px', minWidth: '16px' }} />
-              <Text color={colors.textColor}>
-                <strong>{t('plans.premium.unlimitedChapters')}</strong>
-              </Text>
-            </Box>
-          </Box>
-          <Box p={6} pt={0}>
+        <PlanCard
+          highlighted
+          title={t('plans.premium.title')}
+          price="€5"
+          perMonth={t('plans.perMonth')}
+          description={t('plans.premium.description')}
+          badge={isSubscribed ? t('page.currentPlan') : t('plans.recommended')}
+          footnote={t('taxDisclaimer')}
+          features={[
+            t('plans.premium.unlimitedBooks'),
+            t('plans.premium.unlimitedChapters'),
+            t('plans.allTools'),
+            t('plans.premium.extras'),
+          ]}
+          action={
             <Button
               variant="primary"
               width="full"
@@ -204,9 +125,147 @@ export function ClientPricingPage() {
             >
               {isSubscribed ? t('page.manageSubscription') : t('page.subscribeNow')}
             </Button>
-          </Box>
-        </Section>
-      </Flex>
+          }
+        />
+      </Grid>
+
+      <Box as="section" maxW="prose" mx="auto" aria-labelledby="pricing-faq-title">
+        <Heading
+          id="pricing-faq-title"
+          as="h2"
+          size="xl"
+          fontFamily="manuscript"
+          color="inkHeading"
+          textAlign="center"
+          mb={6}
+        >
+          {t('page.faq.title')}
+        </Heading>
+        <Stack gap={3}>
+          {(['cancel', 'content', 'trial', 'security'] as const).map(key => (
+            <Box
+              key={key}
+              as="details"
+              bg="surface"
+              borderWidth="1px"
+              borderColor="line"
+              borderRadius="card"
+              px={5}
+              py={4}
+              css={{ '& summary::-webkit-details-marker': { display: 'none' } }}
+            >
+              <Box
+                as="summary"
+                cursor="pointer"
+                fontWeight="semibold"
+                color="inkHeading"
+                listStyleType="none"
+                display="flex"
+                justifyContent="space-between"
+                gap={4}
+              >
+                {t(`page.faq.${key}.question`)}
+                <ChevronDown size={18} aria-hidden style={{ flexShrink: 0 }} />
+              </Box>
+              <Text mt={3} color="inkMuted">
+                {t(`page.faq.${key}.answer`)}
+              </Text>
+            </Box>
+          ))}
+        </Stack>
+      </Box>
     </PageContainer>
+  );
+}
+
+function PlanCard({
+  title,
+  price,
+  perMonth,
+  description,
+  badge,
+  features,
+  footnote,
+  action,
+  highlighted = false,
+}: {
+  title: string;
+  price: string;
+  perMonth: string;
+  description: string;
+  badge?: string;
+  features: string[];
+  footnote?: string;
+  action?: ReactNode;
+  highlighted?: boolean;
+}) {
+  return (
+    <Flex
+      direction="column"
+      bg={highlighted ? 'elevated' : 'surface'}
+      borderWidth={highlighted ? '2px' : '1px'}
+      borderColor={highlighted ? 'accent' : 'line'}
+      borderRadius="panel"
+      boxShadow={highlighted ? 'lg' : 'sm'}
+      p={{ base: 6, md: 8 }}
+      gap={5}
+    >
+      <Flex justify="space-between" align="center" gap={3} minH="28px">
+        <Heading as="h2" size="lg" color="inkHeading">
+          {title}
+        </Heading>
+        {badge ? (
+          <Badge
+            bg={highlighted ? 'accent' : 'accentSubtle'}
+            color={highlighted ? 'accentFg' : 'accent'}
+            borderRadius="full"
+            px={3}
+            py={1}
+            fontSize="xs"
+            fontWeight="semibold"
+          >
+            {badge}
+          </Badge>
+        ) : null}
+      </Flex>
+      <Box>
+        <Text as="p" fontSize="5xl" fontWeight="bold" lineHeight="1" color="inkHeading">
+          {price}
+          <Text as="span" fontSize="md" fontWeight="normal" color="inkMuted" ml={1}>
+            {perMonth}
+          </Text>
+        </Text>
+        <Text mt={3} color="inkMuted">
+          {description}
+        </Text>
+      </Box>
+      <Stack as="ul" gap={3} listStyleType="none" m={0} p={0} flex="1">
+        {features.map(feature => (
+          <Flex as="li" key={feature} gap={3} align="flex-start">
+            <Box
+              as="span"
+              mt="2px"
+              display="inline-flex"
+              alignItems="center"
+              justifyContent="center"
+              boxSize="20px"
+              borderRadius="full"
+              bg="accentSubtle"
+              color="accent"
+              flexShrink={0}
+            >
+              <Check size={13} strokeWidth={3} aria-hidden />
+            </Box>
+            <Text color="ink">{feature}</Text>
+          </Flex>
+        ))}
+      </Stack>
+      {action}
+      {footnote ? (
+        <Text fontSize="xs" color="inkMuted">
+          {footnote}
+        </Text>
+      ) : null}
+    </Flex>
   );
 }

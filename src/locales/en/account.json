@@ -115,8 +115,19 @@
         "wrongCurrentPassword": "The current password is incorrect",
         "googleAuth": "You cannot change your password because you signed in with Google",
         "logoutFailed": "Failed to logout",
-        "deleteFailed": "Failed to delete account"
-      }
+        "deleteFailed": "Failed to delete account",
+        "subscriptionLoadFailed": "Failed to load subscription information"
+      },
+      "accountTitle": "Account",
+      "preferencesTitle": "Preferences",
+      "themeHint": "System follows your device's light or dark setting.",
+      "dangerZoneTitle": "Danger zone",
+      "deleteAccountShort": "Permanently delete your account and all of your books.",
+      "reauthSuccessTitle": "Re-authentication successful",
+      "reauthSuccessMessage": "You can now delete your account",
+      "sessionExpiredTitle": "Session expired",
+      "sessionExpiredMessage": "Please sign in with Google again to delete your account",
+      "deleting": "Deleting…"
     }
   }
 }

@@ -8,6 +8,10 @@
     "backToBlog": "Takaisin blogiin",
     "ctaTitle": "Piditkö tästä artikkelista?",
     "ctaSubtitle": "Kokeile Wryteriota ja tuo oma tarinasi eloon.",
-    "ctaButton": "Avaa editori"
+    "ctaButton": "Avaa editori",
+    "latest": "Uusin",
+    "readMore": "Lue",
+    "showing": "Näytetään {shown}/{total} kirjoitusta",
+    "loadMore": "Lataa {count} lisää"
   }
 }

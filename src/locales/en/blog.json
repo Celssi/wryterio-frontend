@@ -8,6 +8,10 @@
     "backToBlog": "Back to blog",
     "ctaTitle": "Enjoyed this article?",
     "ctaSubtitle": "Try Wryterio and bring your own story to life.",
-    "ctaButton": "Open the editor"
+    "ctaButton": "Open the editor",
+    "latest": "Latest",
+    "readMore": "Read",
+    "showing": "Showing {shown} of {total} posts",
+    "loadMore": "Load {count} more"
   }
 }

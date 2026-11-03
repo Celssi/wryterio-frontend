@@ -16,15 +16,19 @@
       "free": {
         "title": "Free Plan",
         "oneBook": "1 book",
-        "threeChapters": "3 chapters per book"
+        "threeChapters": "3 chapters per book",
+        "description": "Try Wryterio with a single book."
       },
       "premium": {
         "title": "Premium Plan",
         "unlimitedBooks": "Unlimited books",
-        "unlimitedChapters": "Unlimited chapters"
+        "unlimitedChapters": "Unlimited chapters",
+        "description": "For writers working on many books at once.",
+        "extras": "Journario and my stories at laurimukkala.com included"
       },
       "perMonth": "/month",
-      "recommended": "RECOMMENDED"
+      "recommended": "Recommended",
+      "allTools": "All writing tools: focus editor, export, Pomodoro and danger mode"
     },
     "errors": {
       "checkoutFailed": "Failed to start Patreon subscription flow",

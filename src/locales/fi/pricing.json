@@ -16,15 +16,19 @@
       "free": {
         "title": "Ilmainen versio",
         "oneBook": "1 kirja",
-        "threeChapters": "3 lukua per kirja"
+        "threeChapters": "3 lukua per kirja",
+        "description": "Kokeile Wryteriota yhdellä kirjalla."
       },
       "premium": {
         "title": "Premium-versio",
         "unlimitedBooks": "Rajoittamaton määrä kirjoja",
-        "unlimitedChapters": "Rajoittamaton määrä lukuja"
+        "unlimitedChapters": "Rajoittamaton määrä lukuja",
+        "description": "Kirjoittajille, joilla on monta kirjaa työn alla.",
+        "extras": "Sisältää Journarion ja tarinani osoitteessa laurimukkala.com"
       },
       "perMonth": "/kuukausi",
-      "recommended": "SUOSITELTU"
+      "recommended": "Suositeltu",
+      "allTools": "Kaikki kirjoitustyökalut: editori, vienti, Pomodoro ja vaaratila"
     },
     "errors": {
       "checkoutFailed": "Kassaistunnon luominen epäonnistui",

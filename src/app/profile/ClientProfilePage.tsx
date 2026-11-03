@@ -1,12 +1,12 @@
 'use client';
 
 import { ConfirmationDialog, Input, useThemeValues } from '@/components/ui';
-import { PageContainer, Section } from '@/components/ui/base';
+import { PageContainer } from '@/components/ui/base';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/useToast';
 import { validatePasswordStrength } from '@/lib/validatePassword';
 import { subscriptionService } from '@/services';
-import { Box, Flex, Text, VStack } from '@chakra-ui/react';
+import { Flex, Skeleton, Text, VStack } from '@chakra-ui/react';
 import { useTranslations } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
 import React, { FormEvent, useEffect, useReducer, useRef } from 'react';
@@ -16,10 +16,9 @@ import { initialProfileState, profileReducer } from './profileReducer';
 import {
   ProfileAccountSection,
   ProfileDeleteSection,
-  ProfileLanguageSection,
   ProfilePasswordSection,
+  ProfilePreferencesSection,
   ProfileSubscriptionSection,
-  ProfileThemeSection,
 } from './profileSections';
 
 export function ClientProfilePage() {
@@ -37,10 +36,10 @@ export function ClientProfilePage() {
   useEffect(() => {
     if (shouldContinueDelete && user) {
       dispatch({ type: 'open_delete_dialog' });
-      toast.success('Re-authentication successful', 'You can now delete your account');
+      toast.success(t('reauthSuccessTitle'), t('reauthSuccessMessage'));
       window.history.replaceState(null, '', '/profile');
     }
-  }, [shouldContinueDelete, user, toast]);
+  }, [shouldContinueDelete, user, toast, t]);
 
   useEffect(() => {
     if (error) {
@@ -63,7 +62,7 @@ export function ClientProfilePage() {
       } catch (fetchError) {
         if (cancelled) return;
         console.error('Error fetching subscription:', fetchError);
-        toast.error('Error', 'Failed to load subscription information');
+        toast.error(t('errors.subscriptionLoadFailed'), '');
       } finally {
         if (!cancelled) {
           dispatch({ type: 'patch', patch: { isLoadingSubscription: false } });
@@ -75,7 +74,7 @@ export function ClientProfilePage() {
     return () => {
       cancelled = true;
     };
-  }, [user, toast]);
+  }, [user, toast, t]);
 
   const handleUpdatePassword = async (e: FormEvent) => {
     e.preventDefault();
@@ -145,7 +144,7 @@ export function ClientProfilePage() {
           (errorMessage.includes('CREDENTIAL_TOO_OLD_LOGIN_AGAIN') ||
             errorMessage.includes('requires-recent-login'))
         ) {
-          toast.error('Session expired', 'Please sign in with Google again to delete your account');
+          toast.error(t('sessionExpiredTitle'), t('sessionExpiredMessage'));
           dispatch({ type: 'close_delete_dialog' });
 
           try {
@@ -166,14 +165,11 @@ export function ClientProfilePage() {
   if (loading || state.isDeleting) {
     return (
       <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="prose">
-        <VStack gap={8} width="100%" align="stretch">
-          <Section>
-            <Box textAlign="center" py={4}>
-              <Text fontSize="xl" color={colors.textColor}>
-                {t('loading')}
-              </Text>
-            </Box>
-          </Section>
+        <VStack gap={{ base: 4, md: 6 }} width="100%" align="stretch">
+          <span className="sr-only">{t('loading')}</span>
+          {[0, 1, 2].map(i => (
+            <Skeleton key={i} h="140px" borderRadius="panel" />
+          ))}
         </VStack>
       </PageContainer>
     );
@@ -185,10 +181,9 @@ export function ClientProfilePage() {
 
   return (
     <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="prose">
-      <VStack gap={8} width="100%" align="stretch">
+      <VStack gap={{ base: 4, md: 6 }} width="100%" align="stretch">
         <ProfileAccountSection colors={colors} email={user.email ?? ''} onLogout={handleLogout} />
-        <ProfileLanguageSection colors={colors} />
-        <ProfileThemeSection colors={colors} />
+        <ProfilePreferencesSection />
         <ProfileSubscriptionSection
           colors={colors}
           subscription={state.subscription}
@@ -229,7 +224,7 @@ export function ClientProfilePage() {
             )}
           </Flex>
         }
-        confirmButtonText={state.isDeleting ? 'Deleting...' : t('confirmDelete')}
+        confirmButtonText={state.isDeleting ? t('deleting') : t('confirmDelete')}
         cancelRef={cancelRef as React.RefObject<HTMLButtonElement>}
         isDestructive={true}
         additionalMessage={t('enterPasswordToConfirm')}
