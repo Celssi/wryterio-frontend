@@ -150,6 +150,83 @@ export function ProfilePreferencesSection() {
   );
 }
 
+function getSubscriptionView(subscription: UserSubscription | null) {
+  const isPremium = subscription?.status === SubscriptionStatus.ACTIVE;
+  const needsReconnect = Boolean(subscription?.needsReconnect);
+  const connected = isPremium || Boolean(subscription?.patreonConnected);
+  return {
+    isPremium,
+    needsReconnect,
+    showConnect: needsReconnect || !isPremium,
+    connectLabel: needsReconnect || !connected ? 'connectButton' : 'upgradeButton',
+    noticeKey: connected ? 'patreonNotice' : 'connectNotice',
+  } as const;
+}
+
+function connectPatreon() {
+  window.location.href = '/api/auth/patreon';
+}
+
+function SubscriptionPlanBadge({ isPremium }: { isPremium: boolean }) {
+  const t = useTranslations('auth.profile');
+  return (
+    <Badge
+      bg={isPremium ? 'accent' : 'surfaceMuted'}
+      color={isPremium ? 'accentFg' : 'ink'}
+      borderRadius="full"
+      px={3}
+      py={1}
+      fontSize="sm"
+    >
+      {isPremium && <Crown size={14} aria-hidden />}
+      {isPremium ? t('subscription.premiumPlan') : t('subscription.freePlan')}
+    </Badge>
+  );
+}
+
+function SubscriptionDetails({
+  colors,
+  subscription,
+}: SectionProps & { subscription: UserSubscription | null }) {
+  const t = useTranslations('auth.profile');
+  const view = getSubscriptionView(subscription);
+
+  return (
+    <>
+      <Flex align="center" gap={3} wrap="wrap">
+        <SubscriptionPlanBadge isPremium={view.isPremium} />
+        <Text color={colors.mutedTextColor} fontSize="sm">
+          {getSubscriptionStatusText(subscription, t)}
+        </Text>
+      </Flex>
+      {view.needsReconnect && (
+        <AuthInlineAlert variant="error">{t('subscription.reconnectNotice')}</AuthInlineAlert>
+      )}
+      <Text fontSize="sm" color={colors.mutedTextColor}>
+        {t(`subscription.${view.noticeKey}`)}
+      </Text>
+      <Flex gap={3} wrap="wrap">
+        {view.showConnect && (
+          <Button variant="primary" width="fit-content" onClick={connectPatreon}>
+            {t(`subscription.${view.connectLabel}`)}
+          </Button>
+        )}
+        {view.isPremium && (
+          <Button
+            variant="outline"
+            width="fit-content"
+            onClick={() =>
+              window.open('https://www.patreon.com/StoriesbyLauri', '_blank', 'noopener')
+            }
+          >
+            {t('subscription.manageButton')}
+          </Button>
+        )}
+      </Flex>
+    </>
+  );
+}
+
 export function ProfileSubscriptionSection({
   colors,
   subscription,
@@ -159,10 +236,6 @@ export function ProfileSubscriptionSection({
   isLoadingSubscription: boolean;
 }) {
   const t = useTranslations('auth.profile');
-  const isPremium = subscription?.status === SubscriptionStatus.ACTIVE;
-  const connectPatreon = () => {
-    window.location.href = '/api/auth/patreon';
-  };
 
   return (
     <ProfileCard title={t('subscription.title')}>
@@ -173,55 +246,7 @@ export function ProfileSubscriptionSection({
           <Skeleton h="4" w="80%" />
         </VStack>
       ) : (
-        <>
-          <Flex align="center" gap={3} wrap="wrap">
-            <Badge
-              bg={isPremium ? 'accent' : 'surfaceMuted'}
-              color={isPremium ? 'accentFg' : 'ink'}
-              borderRadius="full"
-              px={3}
-              py={1}
-              fontSize="sm"
-            >
-              {isPremium && <Crown size={14} aria-hidden />}
-              {isPremium ? t('subscription.premiumPlan') : t('subscription.freePlan')}
-            </Badge>
-            <Text color={colors.mutedTextColor} fontSize="sm">
-              {getSubscriptionStatusText(subscription, t)}
-            </Text>
-          </Flex>
-
-          {subscription?.needsReconnect ? (
-            <AuthInlineAlert variant="error">{t('subscription.reconnectNotice')}</AuthInlineAlert>
-          ) : null}
-
-          <Text fontSize="sm" color={colors.mutedTextColor}>
-            {isPremium || subscription?.patreonConnected
-              ? t('subscription.patreonNotice')
-              : t('subscription.connectNotice')}
-          </Text>
-
-          <Flex gap={3} wrap="wrap">
-            {(subscription?.needsReconnect || !isPremium) && (
-              <Button variant="primary" width="fit-content" onClick={connectPatreon}>
-                {subscription?.needsReconnect || !subscription?.patreonConnected
-                  ? t('subscription.connectButton')
-                  : t('subscription.upgradeButton')}
-              </Button>
-            )}
-            {isPremium && (
-              <Button
-                variant="outline"
-                width="fit-content"
-                onClick={() =>
-                  window.open('https://www.patreon.com/StoriesbyLauri', '_blank', 'noopener')
-                }
-              >
-                {t('subscription.manageButton')}
-              </Button>
-            )}
-          </Flex>
-        </>
+        <SubscriptionDetails colors={colors} subscription={subscription} />
       )}
     </ProfileCard>
   );
