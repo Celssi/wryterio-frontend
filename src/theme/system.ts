@@ -58,14 +58,46 @@ const config = defineConfig({
         slots: ['root', 'field', 'indicator'],
         base: {
           field: { ...fieldSurface, pe: '10', cursor: 'pointer' },
-          indicator: { color: 'var(--wr-text-muted)', insetEnd: '3' },
+          indicator: {
+            color: 'var(--wr-text-muted)',
+            position: 'absolute',
+            insetEnd: '13px',
+            top: '50%',
+            transform: 'translateY(-50%)',
+            width: '16px',
+            height: '16px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            pointerEvents: 'none',
+            '& svg': { width: '16px', height: '16px' },
+          },
         },
         variants: {
           variant: Object.fromEntries(
             Object.keys(fieldVariants).map(k => [k, { field: fieldSurface }])
           ),
           size: Object.fromEntries(
-            Object.keys(fieldSizes).map(k => [k, { field: { ...fieldSize, pe: '10' } }])
+            Object.keys(fieldSizes).map(k => [
+              k,
+              {
+                field: { ...fieldSize, pe: '40px' },
+                indicator: {
+                  color: 'var(--wr-text-muted)',
+                  position: 'absolute',
+                  insetEnd: '13px',
+                  top: '50%',
+                  transform: 'translateY(-50%)',
+                  width: '16px',
+                  height: '16px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  pointerEvents: 'none',
+                  '& svg': { width: '16px', height: '16px' },
+                },
+              },
+            ])
           ),
         },
       },
@@ -80,7 +112,22 @@ const config = defineConfig({
             _open: fieldSurface._focusVisible,
             _placeholderShown: { color: 'var(--wr-text-subtle)' },
           },
-          indicator: { color: 'var(--wr-text-muted)' },
+          indicator: {
+            color: 'var(--wr-text-muted)',
+            width: '16px',
+            height: '16px',
+            '& svg': { width: '16px', height: '16px' },
+          },
+          indicatorGroup: {
+            position: 'absolute',
+            insetEnd: '13px',
+            top: 0,
+            bottom: 0,
+            px: 0,
+            display: 'flex',
+            alignItems: 'center',
+            pointerEvents: 'none',
+          },
           content: {
             bg: 'var(--wr-elevated)',
             borderWidth: '1px',
@@ -104,9 +151,9 @@ const config = defineConfig({
             Object.keys(fieldSizes).map(k => [
               k,
               {
-                trigger: { ...fieldSize, pe: '10' },
+                trigger: { ...fieldSize, pe: '40px' },
                 item: { px: '3', py: '2', fontSize: 'md' },
-                indicatorGroup: { pe: '3' },
+                indicatorGroup: { insetEnd: '13px', px: 0 },
               },
             ])
           ),

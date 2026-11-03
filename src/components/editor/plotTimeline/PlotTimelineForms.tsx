@@ -194,9 +194,13 @@ function PercentInput({
       <Field.Label fontSize="sm" color="inkMuted">
         {label.replace(/\s*%$/, '')}
       </Field.Label>
-      <InputGroup endElement={<Text color="inkMuted">%</Text>}>
+      <InputGroup
+        endElement={<Text color="inkMuted">%</Text>}
+        endElementProps={{ pe: '13px', ps: 0, pointerEvents: 'none' }}
+      >
         <Input
           type="number"
+          pe="36px"
           inputMode="numeric"
           min={0}
           max={100}
