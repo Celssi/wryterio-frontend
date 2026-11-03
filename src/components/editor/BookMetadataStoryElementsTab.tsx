@@ -115,8 +115,8 @@ export const BookMetadataStoryElementsTab = observer(() => {
         <Field.Root mb={2}>
           <Field.Label>{t('editor.storyElements.addNew')}</Field.Label>
         </Field.Root>
-        <Flex gap={4} w="full">
-          <Box minWidth="200px">
+        <Flex gap={4} w="full" direction={{ base: 'column', sm: 'row' }}>
+          <Box w={{ base: 'full', sm: '200px' }} flexShrink={0}>
             <Field.Root>
               <Field.Label>{t('editor.storyElements.type')}</Field.Label>
               <Select.Root
@@ -131,57 +131,21 @@ export const BookMetadataStoryElementsTab = observer(() => {
                 }
               >
                 <Select.HiddenSelect />
-                <Select.Control
-                  w="full"
-                  bg={colors.inputBg}
-                  border="1px"
-                  borderColor={colors.inputBorderColor}
-                  boxShadow={colors.inputBoxShadow}
-                  _hover={{ bg: colors.textareaHoverBg }}
-                  _focusWithin={{
-                    boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
-                    bg: colors.textareaHoverBg,
-                    borderColor: colors.inputFocusBorderColor,
-                    outline: 'none',
-                  }}
-                  borderRadius="md"
-                  fontSize="md"
-                  fontWeight="medium"
-                >
+                <Select.Control w="full">
                   <Select.Trigger>
-                    <Select.ValueText
-                      p="2"
-                      color={colors.textColor}
-                      _placeholder={{
-                        color: colors.inputPlaceholderColor,
-                        opacity: 0.8,
-                      }}
-                    >
+                    <Select.ValueText>
                       {t(`editor.storyElements.${newElement.type}`) || newElement.type}
                     </Select.ValueText>
                   </Select.Trigger>
-                  <Select.IndicatorGroup p="2" pl={{ base: 1.5, md: 3 }}>
+                  <Select.IndicatorGroup>
                     <Select.Indicator />
                   </Select.IndicatorGroup>
                 </Select.Control>
                 <Portal>
                   <Select.Positioner style={{ zIndex: 2000 }}>
-                    <Select.Content
-                      w="200px"
-                      bg={colors.contentBgColor}
-                      border="1px"
-                      borderColor={colors.borderColor}
-                      borderRadius="md"
-                      boxShadow={elementStyles.boxShadowMd}
-                      overflow="hidden"
-                    >
+                    <Select.Content>
                       {elementTypes.items.map(type => (
-                        <Select.Item
-                          item={type}
-                          key={type.value}
-                          p="2"
-                          _hover={{ bg: colors.textareaHoverBg }}
-                        >
+                        <Select.Item item={type} key={type.value}>
                           {t(`editor.storyElements.${type.value}`) || type.label}
                           <Select.ItemIndicator />
                         </Select.Item>
@@ -233,51 +197,23 @@ export const BookMetadataStoryElementsTab = observer(() => {
             size="sm"
           >
             <Select.HiddenSelect />
-            <Select.Control
-              w={{ base: 'full', md: '200px' }}
-              bg={colors.inputBg}
-              border="1px"
-              borderColor={colors.inputBorderColor}
-              boxShadow={colors.inputBoxShadow}
-              _hover={{ bg: colors.textareaHoverBg }}
-              _focusWithin={{
-                boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
-                bg: colors.textareaHoverBg,
-                borderColor: colors.inputFocusBorderColor,
-                outline: 'none',
-              }}
-              borderRadius="md"
-              fontSize="sm"
-              fontWeight="medium"
-            >
+            <Select.Control w={{ base: 'full', md: '200px' }}>
               <Select.Trigger>
-                <Select.ValueText p="2" color={colors.textColor}>
+                <Select.ValueText>
                   {filterType === 'all'
                     ? t('editor.storyElements.all')
                     : t(`editor.storyElements.${filterType}`) || filterType}
                 </Select.ValueText>
               </Select.Trigger>
-              <Select.IndicatorGroup p="2">
+              <Select.IndicatorGroup>
                 <Select.Indicator />
               </Select.IndicatorGroup>
             </Select.Control>
             <Portal>
               <Select.Positioner style={{ zIndex: 2000 }}>
-                <Select.Content
-                  bg={colors.contentBgColor}
-                  border="1px"
-                  borderColor={colors.borderColor}
-                  borderRadius="md"
-                  boxShadow={elementStyles.boxShadowMd}
-                  overflow="hidden"
-                >
+                <Select.Content>
                   {filterTypes.items.map(item => (
-                    <Select.Item
-                      item={item}
-                      key={item.value}
-                      p="2"
-                      _hover={{ bg: colors.textareaHoverBg }}
-                    >
+                    <Select.Item item={item} key={item.value}>
                       {item.value === 'all'
                         ? t('editor.storyElements.all')
                         : t(`editor.storyElements.${item.value}`) || item.label}
@@ -423,57 +359,21 @@ export const BookMetadataStoryElementsTab = observer(() => {
                 }
               >
                 <Select.HiddenSelect />
-                <Select.Control
-                  w="full"
-                  bg={colors.inputBg}
-                  border="1px"
-                  borderColor={colors.inputBorderColor}
-                  boxShadow={colors.inputBoxShadow}
-                  _hover={{ bg: colors.textareaHoverBg }}
-                  _focusWithin={{
-                    boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
-                    bg: colors.textareaHoverBg,
-                    borderColor: colors.inputFocusBorderColor,
-                    outline: 'none',
-                  }}
-                  borderRadius="md"
-                  fontSize="md"
-                  fontWeight="medium"
-                >
+                <Select.Control w="full">
                   <Select.Trigger>
-                    <Select.ValueText
-                      p="2"
-                      color={colors.textColor}
-                      _placeholder={{
-                        color: colors.inputPlaceholderColor,
-                        opacity: 0.8,
-                      }}
-                    >
+                    <Select.ValueText>
                       {t(`editor.storyElements.${editElement.type}`) || editElement.type}
                     </Select.ValueText>
                   </Select.Trigger>
-                  <Select.IndicatorGroup p="2" pl={{ base: 1.5, md: 3 }}>
+                  <Select.IndicatorGroup>
                     <Select.Indicator />
                   </Select.IndicatorGroup>
                 </Select.Control>
                 <Portal>
                   <Select.Positioner style={{ zIndex: 2000 }}>
-                    <Select.Content
-                      w="200px"
-                      bg={colors.contentBgColor}
-                      border="1px"
-                      borderColor={colors.borderColor}
-                      borderRadius="md"
-                      boxShadow={elementStyles.boxShadowMd}
-                      overflow="hidden"
-                    >
+                    <Select.Content>
                       {elementTypes.items.map(type => (
-                        <Select.Item
-                          item={type}
-                          key={type.value}
-                          p="2"
-                          _hover={{ bg: colors.textareaHoverBg }}
-                        >
+                        <Select.Item item={type} key={type.value}>
                           {t(`editor.storyElements.${type.value}`) || type.label}
                           <Select.ItemIndicator />
                         </Select.Item>

@@ -48,23 +48,7 @@ function Input({
         ref={ref}
         placeholder={placeholder}
         size="md"
-        bg={colors.inputBg}
-        border="1px"
-        p="2"
-        borderColor={error ? colors.dangerBorderColor : colors.inputBorderColor}
-        boxShadow={colors.inputBoxShadow}
-        _hover={{ bg: colors.textareaHoverBg }}
-        _focus={{
-          boxShadow: `0 0 0 2px ${error ? colors.dangerBorderColor : colors.inputOutlineColor}`,
-          bg: colors.textareaHoverBg,
-          borderColor: error ? colors.dangerBorderColor : colors.inputFocusBorderColor,
-          outline: 'none',
-        }}
-        _placeholder={{
-          color: colors.inputPlaceholderColor,
-          opacity: 0.8,
-        }}
-        borderRadius="control"
+        aria-invalid={error ? true : undefined}
         required={isRequired}
         id={fieldId}
         name={props.name ?? fieldId}

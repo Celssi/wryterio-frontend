@@ -1,4 +1,3 @@
-import { useThemeValues } from '@/components/ui/providers';
 import {
   Box,
   chakra,
@@ -30,7 +29,6 @@ function Textarea({
   resize = 'vertical',
   ...props
 }: TextareaProps) {
-  const { colors } = useThemeValues();
   const generatedId = useId();
   const fieldId = id ?? generatedId;
 
@@ -49,27 +47,8 @@ function Textarea({
       <ChakraTextarea
         ref={ref}
         placeholder={placeholder}
-        fontWeight="normal"
-        fontSize="md"
         w="full"
-        p={{ base: 2, md: 3 }}
-        bg={colors.inputBg}
-        border="1px"
-        borderColor={error ? 'red.500' : colors.inputBorderColor}
-        boxShadow={colors.inputBoxShadow}
-        _hover={{ bg: colors.textareaHoverBg }}
-        _focus={{
-          boxShadow: `0 0 0 2px ${error ? 'red.500' : colors.inputOutlineColor}`,
-          bg: colors.textareaHoverBg,
-          borderColor: error ? 'red.500' : colors.inputFocusBorderColor,
-          outline: 'none',
-        }}
-        _placeholder={{
-          color: colors.inputPlaceholderColor,
-          opacity: 0.8,
-        }}
-        borderRadius="control"
-        color={colors.textColor}
+        aria-invalid={error ? true : undefined}
         minHeight={minHeight}
         resize={resize}
         required={isRequired}

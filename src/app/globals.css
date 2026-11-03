@@ -99,6 +99,23 @@ body {
   margin: 0;
 }
 
+/* The reset above outranks Chakra's layered recipes, so restore the shared
+   field padding (see theme/system.ts fieldSurface) at the same zero specificity. */
+:where(
+  input:not([type='checkbox'], [type='radio'], [type='range']),
+  textarea,
+  select,
+  [data-scope='select'][data-part='trigger']
+) {
+  padding-inline: 12px;
+}
+:where(textarea) {
+  padding-block: 10px;
+}
+:where(select, [data-scope='select'][data-part='trigger']) {
+  padding-inline-end: 40px;
+}
+
 a {
   color: inherit;
   text-decoration: none;

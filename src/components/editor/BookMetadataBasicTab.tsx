@@ -94,12 +94,10 @@ async function removeBookCover(bookId: string) {
 function BookLanguageField({
   lang,
   colors,
-  elementStyles,
   onChange,
 }: {
   lang: BookLanguage | '' | undefined;
   colors: ThemeColors;
-  elementStyles: ThemeElementStyles;
   onChange: (value: BookLanguage | '') => void;
 }) {
   const { t } = useLocalization();
@@ -124,57 +122,19 @@ function BookLanguageField({
         onValueChange={e => onChange(e.value[0] as BookLanguage | '')}
       >
         <Select.HiddenSelect aria-label={t('editor.bookLanguage.label')} />
-        <Select.Control
-          w="full"
-          bg={colors.inputBg}
-          border="1px"
-          borderColor={colors.inputBorderColor}
-          boxShadow={colors.inputBoxShadow}
-          _hover={{ bg: colors.textareaHoverBg }}
-          _focusWithin={{
-            boxShadow: `0 0 0 2px ${colors.inputOutlineColor}`,
-            bg: colors.textareaHoverBg,
-            borderColor: colors.inputFocusBorderColor,
-            outline: 'none',
-          }}
-          borderRadius="md"
-          fontSize="md"
-          fontWeight="medium"
-        >
+        <Select.Control w="full">
           <Select.Trigger>
-            <Select.ValueText
-              p="2"
-              color={colors.textColor}
-              _placeholder={{
-                color: colors.inputPlaceholderColor,
-                opacity: 0.8,
-              }}
-            >
-              {selectedBookLanguage}
-            </Select.ValueText>
+            <Select.ValueText>{selectedBookLanguage}</Select.ValueText>
           </Select.Trigger>
-          <Select.IndicatorGroup p="2" pl={{ base: 1.5, md: 3 }}>
+          <Select.IndicatorGroup>
             <Select.Indicator />
           </Select.IndicatorGroup>
         </Select.Control>
         <Portal>
           <Select.Positioner style={{ zIndex: 2000 }}>
-            <Select.Content
-              w="full"
-              bg={colors.contentBgColor}
-              border="1px"
-              borderColor={colors.borderColor}
-              borderRadius="md"
-              boxShadow={elementStyles.boxShadowMd}
-              overflow="hidden"
-            >
+            <Select.Content>
               {bookLanguages.items.map(language => (
-                <Select.Item
-                  item={language}
-                  key={language.value || 'unset'}
-                  p="2"
-                  _hover={{ bg: colors.textareaHoverBg }}
-                >
+                <Select.Item item={language} key={language.value || 'unset'}>
                   {language.label}
                   <Select.ItemIndicator />
                 </Select.Item>
@@ -416,7 +376,6 @@ export const BookMetadataBasicTab = observer(() => {
         <BookLanguageField
           lang={currentBook.lang}
           colors={colors}
-          elementStyles={elementStyles}
           onChange={value => bookOperationsStore.updateBookLang(value)}
         />
         <Flex gap={4} direction={{ base: 'column', md: 'row' }} w="full">

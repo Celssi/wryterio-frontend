@@ -18,14 +18,6 @@ import {
 import { Plus, X } from 'lucide-react';
 import { useState } from 'react';
 
-const fieldProps = {
-  h: '42px',
-  bg: 'var(--wr-elevated)',
-  borderColor: 'line',
-  borderRadius: 'control',
-  fontSize: 'md',
-} as const;
-
 const PREDEFINED_ACT_OPTIONS = [
   { value: '1', label: 'Act 1' },
   { value: '2', label: 'Act 2A' },
@@ -204,7 +196,6 @@ function PercentInput({
       </Field.Label>
       <InputGroup endElement={<Text color="inkMuted">%</Text>}>
         <Input
-          {...fieldProps}
           type="number"
           inputMode="numeric"
           min={0}
@@ -292,7 +283,6 @@ export function NewPlotPointForm({
             {t('editor.plotTimeline.pointName')}
           </Field.Label>
           <Input
-            {...fieldProps}
             value={name}
             onChange={ev => setName(ev.target.value)}
             placeholder={t('editor.plotTimeline.pointNamePlaceholder')}
@@ -366,11 +356,7 @@ export function NewPlotPointForm({
             {t('editor.plotTimeline.act')}
           </Field.Label>
           <NativeSelect.Root>
-            <NativeSelect.Field
-              {...fieldProps}
-              value={act}
-              onChange={ev => setAct(ev.target.value)}
-            >
+            <NativeSelect.Field value={act} onChange={ev => setAct(ev.target.value)}>
               <option value="0">{t('editor.plotTimeline.actCustom')}</option>
               {PREDEFINED_ACT_OPTIONS.map(o => (
                 <option key={o.value} value={o.value}>

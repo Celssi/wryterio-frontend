@@ -4,6 +4,35 @@ import { createSystem, defaultConfig, defineConfig } from '@chakra-ui/react';
  * Wryterio Chakra system: petrol brand palette, cream paper semantics,
  * soft radii and the three container widths (prose / page / wide).
  */
+/**
+ * One field recipe shared by Input, Textarea, NativeSelect and Select so every
+ * form control has the same surface, border, radius, height, type and focus ring.
+ */
+const fieldSurface = {
+  bg: 'var(--wr-elevated)',
+  color: 'var(--wr-text)',
+  borderWidth: '1px',
+  borderStyle: 'solid',
+  borderColor: 'var(--wr-border-strong)',
+  borderRadius: 'control',
+  fontSize: 'md',
+  fontWeight: 'normal',
+  boxShadow: 'none',
+  transition: 'background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease',
+  _placeholder: { color: 'var(--wr-text-subtle)', opacity: 1 },
+  _hover: { bg: 'var(--wr-surface-2)' },
+  _focusVisible: {
+    outline: 'none',
+    bg: 'var(--wr-surface-2)',
+    borderColor: 'var(--wr-accent)',
+    boxShadow: '0 0 0 2px var(--wr-focus)',
+  },
+  _invalid: { borderColor: 'var(--wr-danger)' },
+} as const;
+const fieldSize = { h: '42px', minH: '42px', px: '3', fontSize: 'md', textStyle: 'md' } as const;
+const fieldVariants = { outline: fieldSurface, subtle: fieldSurface, flushed: fieldSurface };
+const fieldSizes = { xs: fieldSize, sm: fieldSize, md: fieldSize, lg: fieldSize };
+
 const config = defineConfig({
   globalCss: {
     'html, body': {
@@ -12,6 +41,78 @@ const config = defineConfig({
     },
   },
   theme: {
+    recipes: {
+      input: { base: fieldSurface, variants: { variant: fieldVariants, size: fieldSizes } },
+      textarea: {
+        base: fieldSurface,
+        variants: {
+          variant: fieldVariants,
+          size: Object.fromEntries(
+            Object.keys(fieldSizes).map(k => [k, { px: '3', py: '2.5', fontSize: 'md' }])
+          ),
+        },
+      },
+    },
+    slotRecipes: {
+      nativeSelect: {
+        slots: ['root', 'field', 'indicator'],
+        base: {
+          field: { ...fieldSurface, pe: '10', cursor: 'pointer' },
+          indicator: { color: 'var(--wr-text-muted)', insetEnd: '3' },
+        },
+        variants: {
+          variant: Object.fromEntries(
+            Object.keys(fieldVariants).map(k => [k, { field: fieldSurface }])
+          ),
+          size: Object.fromEntries(
+            Object.keys(fieldSizes).map(k => [k, { field: { ...fieldSize, pe: '10' } }])
+          ),
+        },
+      },
+      select: {
+        slots: ['trigger', 'indicator', 'indicatorGroup', 'valueText', 'content', 'item'],
+        base: {
+          trigger: {
+            ...fieldSurface,
+            w: 'full',
+            cursor: 'pointer',
+            _focusVisible: fieldSurface._focusVisible,
+            _open: fieldSurface._focusVisible,
+            _placeholderShown: { color: 'var(--wr-text-subtle)' },
+          },
+          indicator: { color: 'var(--wr-text-muted)' },
+          content: {
+            bg: 'var(--wr-elevated)',
+            borderWidth: '1px',
+            borderColor: 'var(--wr-border)',
+            borderRadius: 'control',
+            boxShadow: 'var(--wr-shadow-md)',
+            zIndex: 2000,
+          },
+          item: {
+            minH: '40px',
+            fontSize: 'md',
+            borderRadius: '6px',
+            _highlighted: { bg: 'var(--wr-surface-2)' },
+          },
+        },
+        variants: {
+          variant: Object.fromEntries(
+            Object.keys(fieldVariants).map(k => [k, { trigger: fieldSurface }])
+          ),
+          size: Object.fromEntries(
+            Object.keys(fieldSizes).map(k => [
+              k,
+              {
+                trigger: { ...fieldSize, pe: '10' },
+                item: { px: '3', py: '2', fontSize: 'md' },
+                indicatorGroup: { pe: '3' },
+              },
+            ])
+          ),
+        },
+      },
+    },
     tokens: {
       colors: {
         petrol: {

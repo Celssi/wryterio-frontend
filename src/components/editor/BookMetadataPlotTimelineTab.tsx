@@ -7,7 +7,7 @@ import { MarkdownRenderer } from '@/components/ui/typography/MarkdownRenderer';
 import { useLocalization } from '@/hooks';
 import type { PlotTimelinePoint } from '@/models/content';
 import { useBookMetadataStore, useBookStateStore } from '@/stores';
-import { Badge, Box, Field, Flex, IconButton, Text, VStack } from '@chakra-ui/react';
+import { Badge, Box, Field, Flex, IconButton, NativeSelect, Text, VStack } from '@chakra-ui/react';
 import { Edit2, Sparkles, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { RefObject, useRef, useState } from 'react';
@@ -514,38 +514,33 @@ export const BookMetadataPlotTimelineTab = observer(() => {
                 <Field.Label htmlFor="edit-plot-point-act">
                   {t('editor.plotTimeline.act')}
                 </Field.Label>
-                <select
-                  id="edit-plot-point-act"
-                  aria-label={t('editor.plotTimeline.act')}
-                  value={typeof editAct === 'number' ? String(editAct) : editAct}
-                  onChange={e => {
-                    const v = e.target.value;
-                    if (['0', '1', '2', '3', '4'].includes(v)) {
-                      setEditAct(parseInt(v, 10));
-                    } else {
-                      setEditAct(v);
-                    }
-                  }}
-                  style={{
-                    padding: '8px',
-                    borderRadius: '4px',
-                    border: `1px solid ${colors.borderColor}`,
-                    backgroundColor: colors.textareaHoverBg,
-                    color: colors.textColor,
-                    width: '100%',
-                  }}
-                >
-                  <option value="0">{t('editor.plotTimeline.actCustom')}</option>
-                  <option value="1">Act 1</option>
-                  <option value="2">Act 2A</option>
-                  <option value="3">Act 2B</option>
-                  <option value="4">Act 3</option>
-                  {customActs.map(name => (
-                    <option key={name} value={name}>
-                      {name}
-                    </option>
-                  ))}
-                </select>
+                <NativeSelect.Root>
+                  <NativeSelect.Field
+                    id="edit-plot-point-act"
+                    aria-label={t('editor.plotTimeline.act')}
+                    value={typeof editAct === 'number' ? String(editAct) : editAct}
+                    onChange={e => {
+                      const v = e.target.value;
+                      if (['0', '1', '2', '3', '4'].includes(v)) {
+                        setEditAct(parseInt(v, 10));
+                      } else {
+                        setEditAct(v);
+                      }
+                    }}
+                  >
+                    <option value="0">{t('editor.plotTimeline.actCustom')}</option>
+                    <option value="1">Act 1</option>
+                    <option value="2">Act 2A</option>
+                    <option value="3">Act 2B</option>
+                    <option value="4">Act 3</option>
+                    {customActs.map(name => (
+                      <option key={name} value={name}>
+                        {name}
+                      </option>
+                    ))}
+                  </NativeSelect.Field>
+                  <NativeSelect.Indicator />
+                </NativeSelect.Root>
               </Field.Root>
             </VStack>
 
