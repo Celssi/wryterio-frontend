@@ -1,6 +1,5 @@
 'use client';
 
-import { useColorModeHelpers } from '@/components/editor/hooks';
 import { Tooltip } from '@/components/ui';
 import { Button, ButtonProps, Text } from '@chakra-ui/react';
 import { m } from 'framer-motion';
@@ -70,7 +69,6 @@ export const IconButton = ({
   'aria-label': ariaLabel,
   ...props
 }: IconButtonProps) => {
-  const { isDark } = useColorModeHelpers();
   const accessibleLabel = resolveAccessibleLabel(ariaLabel, title);
 
   const buttonContent = (
@@ -83,13 +81,13 @@ export const IconButton = ({
         mr={2}
         fontSize={props.size}
         borderRadius="full"
-        bg={isActive ? 'teal.500' : 'transparent'}
+        bg={isActive ? 'petrol.500' : 'transparent'}
         border="1px"
-        borderColor={isActive ? 'teal.500' : 'gray.300'}
+        borderColor={isActive ? 'petrol.500' : 'gray.300'}
         variant="ghost"
         aria-label={accessibleLabel}
         _hover={{
-          bg: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.05)',
+          bg: 'var(--wr-surface-2)',
         }}
         {...props}
       >

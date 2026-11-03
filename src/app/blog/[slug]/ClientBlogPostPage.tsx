@@ -18,7 +18,7 @@ export function ClientBlogPostPage({ post }: ClientBlogPostPageProps) {
   const { t } = useLocalization();
 
   return (
-    <PageContainer maxWidth="960px">
+    <PageContainer maxWidth="page">
       <Flex mb={6}>
         <Link href="/blog" passHref>
           <Button variant="outline">

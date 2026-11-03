@@ -286,9 +286,7 @@ export const EditorTabs = observer(
                       '&:hover': {
                         transform: 'scale(1.1)',
                         bg: colors.tabHoverBg,
-                        boxShadow: isDark
-                          ? '0 0 12px rgba(255, 255, 255, 0.1)'
-                          : '0 0 12px rgba(0, 0, 0, 0.1)',
+                        boxShadow: isDark ? 'var(--wr-shadow-sm)' : 'var(--wr-shadow-sm)',
                       },
                       '&:active': {
                         transform: 'scale(0.95)',

@@ -21,7 +21,7 @@ export const BookMetadataBookPlanTab = observer(() => {
 
   return (
     <VStack gap={4} p={4} alignItems="start" w="full">
-      <Box w="full" maxW="900px">
+      <Box w="full" maxW="page">
         <Field.Root>
           <Field.Label>{t('editor.bookPlan.label')}</Field.Label>
           <MarkdownTextarea

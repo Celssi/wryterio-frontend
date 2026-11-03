@@ -50,7 +50,7 @@ export function KeyFeaturesSection() {
         <Grid
           templateColumns={`repeat(${columnCount}, 1fr)`}
           gap={{ base: 6, md: 10 }}
-          maxW="960px"
+          maxW="page"
           width="100%"
         >
           {features.map(feature => (

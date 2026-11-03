@@ -217,11 +217,11 @@ function ImportReviewProgress({
             total: totalChanges,
           })}
         </Text>
-        <Badge colorPalette="blue" variant="subtle">
+        <Badge colorPalette="petrol" variant="subtle">
           {t(`editor.import.review.changeTypes.${getChangeI18nKey(changeType)}`)}
         </Badge>
       </Flex>
-      <Progress.Root value={progressValue} size="sm" colorPalette="blue">
+      <Progress.Root value={progressValue} size="sm" colorPalette="petrol">
         <Progress.Track borderRadius="full">
           <Progress.Range borderRadius="full" />
         </Progress.Track>
@@ -236,16 +236,11 @@ function ImportReviewLegend({ isDark }: { isDark: boolean }) {
   return (
     <Flex gap={3} flexWrap="wrap" fontSize="xs" color={isDark ? 'gray.400' : 'gray.600'}>
       <Flex align="center" gap={1.5}>
-        <Box w="3" h="3" borderRadius="sm" bg={isDark ? 'rgba(254, 178, 178, 0.35)' : 'red.200'} />
+        <Box w="3" h="3" borderRadius="sm" bg={'var(--wr-danger-subtle)'} />
         {t('editor.import.review.legendRemoved')}
       </Flex>
       <Flex align="center" gap={1.5}>
-        <Box
-          w="3"
-          h="3"
-          borderRadius="sm"
-          bg={isDark ? 'rgba(167, 243, 208, 0.35)' : 'green.200'}
-        />
+        <Box w="3" h="3" borderRadius="sm" bg={'var(--wr-success-subtle)'} />
         {t('editor.import.review.legendAdded')}
       </Flex>
     </Flex>
@@ -501,9 +496,9 @@ export function ImportReviewContent({ changes, onComplete, onClose }: ImportRevi
   const { t } = useLocalization();
   const { colorMode } = useThemeValues();
   const isDark = colorMode === 'dark';
-  const headerBg = isDark ? '#2A4365' : '#EBF8FF';
-  const headerAccent = isDark ? '#2C5282' : '#BEE3F8';
-  const headerText = isDark ? '#90CDF4' : '#3182CE';
+  const headerBg = 'var(--wr-accent-subtle)';
+  const headerAccent = 'var(--wr-accent-subtle-hover)';
+  const headerText = 'var(--wr-accent)';
   const review = useImportReviewState(changes, onComplete, onClose);
   const { currentChange, currentPanelEdits } = review;
   const currentValue = currentPanelEdits.current;

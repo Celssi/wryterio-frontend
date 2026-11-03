@@ -210,7 +210,7 @@ export const BookMetadataPlotTimelineTab = observer(() => {
   return (
     <VStack gap={4} p={4} alignItems="start" w="full">
       {/* Description and Generate Template - shown when empty or as option when has timeline */}
-      <Box w="full" maxW="900px" borderBottom={`1px solid ${colors.borderColor}`} pb={6}>
+      <Box w="full" maxW="page" borderBottom={`1px solid ${colors.borderColor}`} pb={6}>
         <Text mb={4} color={colors.textColor}>
           {t('editor.plotTimeline.description')}
         </Text>
@@ -337,7 +337,7 @@ export const BookMetadataPlotTimelineTab = observer(() => {
       {/* Custom Acts Management */}
       <Box
         w="full"
-        maxW="900px"
+        maxW="page"
         p={4}
         borderRadius="md"
         border="1px solid"
@@ -379,7 +379,7 @@ export const BookMetadataPlotTimelineTab = observer(() => {
       {/* Add New Plot Point Form - always visible so user can start manually or add to existing */}
       <Box
         w="full"
-        maxW="900px"
+        maxW="page"
         p={4}
         borderRadius="md"
         border="1px solid"
@@ -489,7 +489,7 @@ export const BookMetadataPlotTimelineTab = observer(() => {
 
       {/* Timeline Display */}
       {hasTimeline && (
-        <Box w="full" maxW="900px">
+        <Box w="full" maxW="page">
           {/* Actions Bar */}
           <Flex mb={4} gap={2} wrap="wrap">
             <Button
@@ -642,14 +642,14 @@ export const BookMetadataPlotTimelineTab = observer(() => {
         <DialogWrapper
           isOpen={!!selectedPoint}
           onClose={() => setSelectedPoint(null)}
-          maxW="700px"
+          maxW="prose"
           size="lg"
         >
           <DialogHeader
             title={t('editor.plotTimeline.editPoint')}
             onClose={() => setSelectedPoint(null)}
             icon={Edit2}
-            iconBg="blue.500"
+            iconBg="petrol.500"
           />
           <Box p={4}>
             <VStack gap={4} alignItems="start">

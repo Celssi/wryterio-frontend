@@ -23,7 +23,7 @@ export default function Error({
   }, [error]);
 
   return (
-    <PageContainer showSettings maxW="720px">
+    <PageContainer showSettings maxW="prose">
       <Flex
         justify="center"
         align="center"

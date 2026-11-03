@@ -53,7 +53,7 @@ export const ConfirmationDialog = ({
       ? 'white'
       : 'gray.800';
 
-  const iconBg = isDestructive ? 'red.500' : 'blue.500';
+  const iconBg = isDestructive ? 'red.500' : 'petrol.500';
 
   const handleConfirm = () => {
     onConfirm();

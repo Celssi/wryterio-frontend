@@ -5,7 +5,6 @@ import {
   DialogHeader,
   DialogWrapper,
   Input,
-  useThemeValues,
 } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useEditorStateStore } from '@/stores';
@@ -22,12 +21,10 @@ interface PomodoroModalProps {
 export const PomodoroModal = observer(({ isOpen, onClose }: PomodoroModalProps) => {
   const editorStateStore = useEditorStateStore();
   const { t } = useLocalization();
-  const { colorMode } = useThemeValues();
-  const isDark = colorMode === 'dark';
 
-  const headerBg = isDark ? '#2A4365' : '#EBF8FF';
-  const headerAccent = isDark ? '#2C5282' : '#BEE3F8';
-  const headerText = isDark ? '#90CDF4' : '#3182CE';
+  const headerBg = 'var(--wr-accent-subtle)';
+  const headerAccent = 'var(--wr-accent-subtle-hover)';
+  const headerText = 'var(--wr-accent)';
 
   const [workDuration, setWorkDuration] = useState<number>(
     editorStateStore.pomodoroWorkDuration || 25

@@ -8,7 +8,8 @@ import { StoreProvider } from '@/components/ui/providers/StoreProvider';
 import { TranslationProvider } from '@/components/ui/providers/TranslationProvider';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { WithChildren } from '@/models';
-import { ChakraProvider, defaultSystem } from '@chakra-ui/react';
+import { system } from '@/theme/system';
+import { ChakraProvider } from '@chakra-ui/react';
 import { domAnimation, LazyMotion, MotionConfig } from 'framer-motion';
 import { ThemeProvider as NextThemeProvider } from 'next-themes';
 import React from 'react';
@@ -33,7 +34,7 @@ export function Provider({ children }: WithChildren) {
   return (
     <NextThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="theme">
       <ColorThemeProvider>
-        <ChakraProvider value={defaultSystem}>
+        <ChakraProvider value={system}>
           <MotionConfig reducedMotion="user">
             <LazyMotion features={domAnimation}>
               <StoreProvider>

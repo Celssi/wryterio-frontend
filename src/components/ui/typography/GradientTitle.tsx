@@ -3,7 +3,7 @@ import { Text, TextProps } from '@chakra-ui/react';
 import { ReactNode } from 'react';
 
 /**
- * A title with a gradient background applied to the text
+ * Brand title (solid ink with the manuscript serif; the gradient was retired)
  */
 interface GradientTitleProps extends Omit<TextProps, 'bgGradient' | 'bgClip'> {
   children: ReactNode;
@@ -16,8 +16,8 @@ export const GradientTitle = ({ children, ...rest }: GradientTitleProps) => {
     <Text
       fontSize={{ base: '2xl', md: '3xl' }}
       fontWeight="bold"
-      bgGradient={colors.titleGradient}
-      bgClip="text"
+      color={colors.headingColor}
+      fontFamily="manuscript"
       textAlign="center"
       position="relative"
       zIndex={1}

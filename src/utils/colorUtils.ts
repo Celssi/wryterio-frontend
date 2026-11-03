@@ -9,7 +9,7 @@ export const getCompletionBgColor = (completion: number, isDark: boolean): strin
   if (completion >= 1) {
     return isDark ? 'green.800' : 'green.100';
   }
-  return isDark ? 'teal.800' : 'teal.100';
+  return isDark ? 'petrol.800' : 'petrol.100';
 };
 
 /**
@@ -28,7 +28,7 @@ export const getCompletionTextColor = (
   if (completion >= 1) {
     return isDark ? 'green.200' : 'green.800';
   }
-  return isDark ? 'teal.200' : 'teal.800';
+  return isDark ? 'petrol.200' : 'petrol.800';
 };
 
 /**
@@ -41,8 +41,7 @@ export const getCompletionTextColor = (
 export function chakraColorToHex(color: string, isDarkMode: boolean): string {
   // This is a simplified mapping - in a real app, you might get these from the theme
   const colorMap: { [key: string]: { dark: string; light: string } } = {
-    'teal.500': { dark: '#38B2AC', light: '#319795' },
-    'blue.500': { dark: '#4299E1', light: '#3182CE' },
+    'petrol.500': { dark: '#5FB3BF', light: '#0F5F6E' },
     'green.500': { dark: '#48BB78', light: '#38A169' },
     'yellow.500': { dark: '#ECC94B', light: '#D69E2E' },
     'red.500': { dark: '#F56565', light: '#E53E3E' },

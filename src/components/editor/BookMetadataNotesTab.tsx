@@ -56,7 +56,7 @@ export const BookMetadataNotesTab = observer(() => {
 
   return (
     <VStack gap={4} p={4} alignItems="start">
-      <Box w="full" maxW="800px" borderBottom={`1px solid ${colors.borderColor}`} pb={8}>
+      <Box w="full" maxW="prose" borderBottom={`1px solid ${colors.borderColor}`} pb={8}>
         <Field.Root>
           <Field.Label>{t('editor.notes.addNew')}</Field.Label>
           <MarkdownTextarea
@@ -111,7 +111,7 @@ export const BookMetadataNotesTab = observer(() => {
               }}
               transition="all 0.2s"
               w="full"
-              maxW="800px"
+              maxW="prose"
             >
               <Flex justify="space-between" align="start" gap={4}>
                 <Box flex="1">
@@ -163,14 +163,14 @@ export const BookMetadataNotesTab = observer(() => {
         <DialogWrapper
           isOpen={!!selectedNote}
           onClose={() => setSelectedNote(null)}
-          maxW="600px"
+          maxW="prose"
           size="lg"
         >
           <DialogHeader
             title={t('editor.notes.editNote')}
             onClose={() => setSelectedNote(null)}
             icon={Edit2}
-            iconBg="blue.500"
+            iconBg="petrol.500"
           />
           <Box p={4}>
             <Field.Root mb={4}>

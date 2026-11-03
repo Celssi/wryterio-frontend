@@ -34,7 +34,7 @@ export interface BulletListProps extends Omit<BoxProps, 'children'> {
 
 export const BulletList = ({
   children,
-  maxWidth = '960px',
+  maxWidth = 'page',
   mb = 4,
   pl = 4,
   ...rest

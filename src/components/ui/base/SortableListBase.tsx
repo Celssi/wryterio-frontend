@@ -79,7 +79,7 @@ export function SortableListBase<T extends { id: string }>({
     padding = { base: 1, md: 3 },
     margin = { base: 2, md: 3 },
     borderStyle = { base: '1px solid', md: '2px solid' },
-    borderColor = { base: 'rgba(160, 174, 192, 0.3)', md: 'rgba(160, 174, 192, 0.35)' },
+    borderColor = 'var(--wr-border)',
   } = listStyles;
 
   return (

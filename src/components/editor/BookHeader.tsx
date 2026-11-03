@@ -349,7 +349,7 @@ function BookHeaderMobileDrawer({
                 >
                   {t('editor.yourBooks')}
                 </Drawer.Title>
-                <Box flex="1" minW={2} height="1px" bgGradient={colors.accentGradient} />
+                <Box flex="1" minW={2} height="1px" bg={colors.accentGradient} />
               </Flex>
               <CloseButton
                 size="lg"

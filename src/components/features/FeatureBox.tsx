@@ -13,7 +13,7 @@ export function FeatureBox({ title, description, iconName }: FeatureBoxProps) {
   const { colors } = useThemeValues();
 
   return (
-    <Box borderTop="4px solid #DAA" borderColor={colors.accentColor} borderRadius="xl">
+    <Box borderTop="4px solid" borderColor={colors.accentColor} borderRadius="xl">
       <Card
         p={8}
         variant="hover-effect"

@@ -62,7 +62,7 @@ function Input({
           color: colors.inputPlaceholderColor,
           opacity: 0.8,
         }}
-        borderRadius="md"
+        borderRadius="control"
         required={isRequired}
         id={id}
         {...props}

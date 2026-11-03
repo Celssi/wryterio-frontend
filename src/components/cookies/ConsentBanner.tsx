@@ -38,7 +38,7 @@ export function ConsentBanner({
       boxShadow="lg"
       py={4}
     >
-      <Container maxW="1200px" mx="auto" px={4}>
+      <Container maxW="wide" mx="auto" px={4}>
         <Flex
           direction={{ base: 'column', md: 'row' }}
           align={{ base: 'flex-start', md: 'center' }}

@@ -17,7 +17,7 @@ export function NotFoundContent() {
   }, [t]);
 
   return (
-    <PageContainer showSettings maxW="720px">
+    <PageContainer showSettings maxW="prose">
       <Flex
         justify="center"
         align="center"

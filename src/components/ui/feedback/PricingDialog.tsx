@@ -98,7 +98,7 @@ export const PricingDialog = ({
       isOpen={isOpen}
       onClose={onCloseAction}
       onOpen={() => void loadSubscription()}
-      maxW="600px"
+      maxW="prose"
       animation={{
         duration: '0.3s',
         timingFunction: 'ease-out',
@@ -179,7 +179,7 @@ export const PricingDialog = ({
                 p={5}
                 flex="1"
                 bg={colors.premiumPlanBg}
-                boxShadow="0 4px 12px rgba(66, 153, 225, 0.15)"
+                boxShadow="var(--wr-shadow-md)"
                 position="relative"
                 overflow="hidden"
               >

@@ -21,8 +21,7 @@ export interface ButtonProps extends Omit<ChakraButtonProps, 'variant'> {
 
 // Move variant styles to a separate function for better organization
 const getVariantStyles = (variant: ButtonVariant, themeProps: ThemeStyleProps) => {
-  const { colorMode, colors, elementStyles, animations } = themeProps;
-  const isDark = colorMode === 'dark';
+  const { colors, elementStyles, animations } = themeProps;
 
   // Define variant styles
   const variantStyles = {
@@ -51,18 +50,18 @@ const getVariantStyles = (variant: ButtonVariant, themeProps: ThemeStyleProps) =
       },
       boxShadow: elementStyles.boxShadowSm,
       backdropFilter: 'blur(5px)',
-      bg: isDark ? 'rgba(255, 255, 255, 0.3)' : 'transparent',
+      bg: 'transparent',
     },
     outline: {
       borderColor: colors.primaryButtonBorder,
-      bg: isDark ? 'rgba(0, 0, 0, 0.4)' : 'rgba(255, 255, 255, 0.4)',
+      bg: 'var(--wr-surface)',
       _hover: {
-        bg: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.02)',
+        bg: 'var(--wr-surface-2)',
       },
     },
     ghost: {
       _hover: {
-        bg: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.02)',
+        bg: 'var(--wr-surface-2)',
       },
     },
     danger: {

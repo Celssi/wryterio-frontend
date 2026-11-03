@@ -99,7 +99,7 @@ export const usePomodoro = () => {
     switch (pomodoroPhase) {
       case 'work':
         label = t('editor.pomodoro.workPhase');
-        color = 'blue.500';
+        color = 'petrol.500';
         break;
       case 'shortBreak':
         label = t('editor.pomodoro.shortBreakPhase');

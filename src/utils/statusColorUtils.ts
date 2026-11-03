@@ -34,7 +34,7 @@ export function getWordCountStatusColor(
   }
   // Over 10% but less than 20% over target - slightly over
   else if (currentWordCount > targetCount * 1.1 && currentWordCount <= targetCount * 1.2) {
-    return 'blue.500';
+    return 'petrol.500';
   }
   // More than 20% over target - way over
   else if (currentWordCount > targetCount * 1.2) {

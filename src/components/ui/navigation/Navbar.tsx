@@ -52,14 +52,7 @@ export const Navbar = () => {
       backdropFilter={isDark ? 'blur(10px)' : undefined}
       zIndex={1000}
     >
-      <Flex
-        maxW="1200px"
-        mx="auto"
-        px={4}
-        h="16"
-        alignItems="center"
-        justifyContent="space-between"
-      >
+      <Flex maxW="wide" mx="auto" px={4} h="16" alignItems="center" justifyContent="space-between">
         <ChakraLink
           as={Link}
           href="/home"

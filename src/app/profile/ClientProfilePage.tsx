@@ -165,7 +165,7 @@ export function ClientProfilePage() {
 
   if (loading || state.isDeleting) {
     return (
-      <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="800px">
+      <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="prose">
         <VStack gap={8} width="100%" align="stretch">
           <Section>
             <Box textAlign="center" py={4}>
@@ -184,7 +184,7 @@ export function ClientProfilePage() {
   }
 
   return (
-    <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="800px">
+    <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="prose">
       <VStack gap={8} width="100%" align="stretch">
         <ProfileAccountSection colors={colors} email={user.email ?? ''} onLogout={handleLogout} />
         <ProfileLanguageSection colors={colors} />

@@ -229,7 +229,7 @@ export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => 
               <Box position="relative" mb={8} width="100%">
                 <GradientTitle>{t('editor.noBookSelected')}</GradientTitle>
               </Box>
-              <Text fontSize="lg" mb={6} maxW="600px" textAlign="center">
+              <Text fontSize="lg" mb={6} maxW="prose" textAlign="center">
                 {t('editor.welcome.description')}
               </Text>
             </Box>

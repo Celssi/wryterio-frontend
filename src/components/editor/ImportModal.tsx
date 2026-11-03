@@ -36,17 +36,17 @@ function importChrome(isDark: boolean) {
   if (!isDark) {
     return {
       isDark: false,
-      headerBg: '#EBF8FF',
-      headerAccent: '#BEE3F8',
-      headerText: '#3182CE',
+      headerBg: 'var(--wr-accent-subtle)',
+      headerAccent: 'var(--wr-accent-subtle-hover)',
+      headerText: 'var(--wr-accent)',
     };
   }
 
   return {
     isDark: true,
-    headerBg: '#2A4365',
-    headerAccent: '#2C5282',
-    headerText: '#90CDF4',
+    headerBg: 'var(--wr-accent-subtle)',
+    headerAccent: 'var(--wr-accent-subtle-hover)',
+    headerText: 'var(--wr-accent)',
   };
 }
 
@@ -130,13 +130,13 @@ function ImportFileDropzone({
         p={4}
         borderWidth="2px"
         borderStyle="dashed"
-        borderColor={isDark ? '#4A5568' : '#CBD5E0'}
+        borderColor={'var(--wr-border-strong)'}
         borderRadius="md"
         bg={isDark ? 'whiteAlpha.50' : 'gray.50'}
         cursor="pointer"
         _hover={{
           bg: isDark ? 'whiteAlpha.100' : 'gray.100',
-          borderColor: isDark ? '#718096' : '#A0AEC0',
+          borderColor: 'var(--wr-accent)',
         }}
         transition="all 0.2s"
       >

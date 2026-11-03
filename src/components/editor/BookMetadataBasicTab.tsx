@@ -42,16 +42,16 @@ function bookProgress(totalWordCount: number, targetWordCount: string | undefine
 
 function wordCountBarColor(progressPercentage: number) {
   if (progressPercentage >= 100) return 'green.500';
-  if (progressPercentage >= 75) return 'teal.500';
-  if (progressPercentage >= 50) return 'blue.500';
+  if (progressPercentage >= 75) return 'petrol.500';
+  if (progressPercentage >= 50) return 'petrol.500';
   if (progressPercentage >= 25) return 'yellow.500';
   return 'red.500';
 }
 
 function wordCountBarShadow(progressPercentage: number) {
   if (progressPercentage < 75) return undefined;
-  if (progressPercentage >= 100) return '0 0 8px rgba(72, 187, 120, 0.3)';
-  return '0 0 8px rgba(56, 178, 172, 0.3)';
+  if (progressPercentage >= 100) return 'none';
+  return 'none';
 }
 
 async function uploadBookCover(file: File, bookId: string) {
@@ -384,7 +384,7 @@ export const BookMetadataBasicTab = observer(() => {
   );
 
   return (
-    <VStack gap={5} p={{ base: 2, md: 4 }} maxW="800px" w="full" alignSelf="stretch">
+    <VStack gap={5} p={{ base: 2, md: 4 }} maxW="prose" w="full" alignSelf="stretch">
       <Input
         value={currentBook.title}
         onChange={e => bookOperationsStore.updateBookTitle(e.target.value)}

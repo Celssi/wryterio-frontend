@@ -75,7 +75,7 @@ export function ClientLoginPage() {
   };
 
   return (
-    <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="600px">
+    <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="prose">
       <Section accentColor={colors.accentColor}>
         {isAccountDeletion && (
           <AuthInlineAlert variant="warning">{t('sessionExpiredSignIn')}</AuthInlineAlert>

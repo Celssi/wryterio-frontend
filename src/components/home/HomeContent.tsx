@@ -13,9 +13,8 @@ import Link from 'next/link';
 const MotionFlex = m.create(Flex);
 
 export default function HomeContent() {
-  const { colors, colorMode } = useThemeValues();
+  const { colors } = useThemeValues();
   const { t } = useLocalization();
-  const isDark = colorMode === 'dark';
 
   return (
     <PageContainer title={t('app.name')} subtitle={t('home.tagline')}>
@@ -84,7 +83,7 @@ export default function HomeContent() {
               borderWidth="1px"
               borderColor={colors.borderColor}
               bg={colors.contentBgColor}
-              boxShadow={isDark ? '0 4px 12px rgba(0, 0, 0, 0.3)' : '0 4px 12px rgba(0, 0, 0, 0.1)'}
+              boxShadow={'var(--wr-shadow-md)'}
               flex="1"
               maxW={{ base: 'full', md: '300px' }}
               position="relative"
@@ -135,9 +134,7 @@ export default function HomeContent() {
               borderWidth="2px"
               borderColor={colors.accentColor}
               bg={colors.contentBgColor}
-              boxShadow={
-                isDark ? '0 6px 18px rgba(0, 0, 0, 0.4)' : '0 8px 24px rgba(66, 153, 225, 0.15)'
-              }
+              boxShadow={'var(--wr-shadow-lg)'}
               flex="1"
               maxW={{ base: 'full', md: '300px' }}
               transform="scale(1)"

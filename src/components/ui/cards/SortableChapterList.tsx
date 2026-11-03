@@ -46,7 +46,7 @@ export const SortableChapterList: React.FC<SortableChapterListProps> = ({
         padding: { base: 1, md: 3 },
         margin: { base: 2, md: 3 },
         borderStyle: { base: '1px solid', md: '1px solid' },
-        borderColor: { base: 'rgba(160, 174, 192, 0.15)', md: 'rgba(160, 174, 192, 0.2)' },
+        borderColor: 'var(--wr-border)',
       }}
     />
   );

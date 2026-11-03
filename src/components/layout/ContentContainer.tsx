@@ -16,7 +16,7 @@ export const ContentContainer = ({
 
   return (
     <Container
-      maxW={props.maxW || '1200px'}
+      maxW={props.maxW || 'wide'}
       mx="auto"
       px={{ base: 4, md: 6, lg: 8 }}
       py={{ base: 4, md: 6 }}

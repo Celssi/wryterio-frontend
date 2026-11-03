@@ -1,6 +1,6 @@
 'use client';
 
-import { DialogActionButton, DialogHeader, DialogWrapper, useThemeValues } from '@/components/ui';
+import { DialogActionButton, DialogHeader, DialogWrapper } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useToast } from '@/hooks/useToast';
 import {
@@ -25,12 +25,10 @@ type ExportFormat = 'docx' | 'pdf' | 'epub' | 'markdown';
 export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
   const bookStateStore = useBookStateStore();
   const { t } = useLocalization();
-  const { colorMode } = useThemeValues();
-  const isDark = colorMode === 'dark';
 
-  const headerBg = isDark ? '#2A4365' : '#EBF8FF';
-  const headerAccent = isDark ? '#2C5282' : '#BEE3F8';
-  const headerText = isDark ? '#90CDF4' : '#3182CE';
+  const headerBg = 'var(--wr-accent-subtle)';
+  const headerAccent = 'var(--wr-accent-subtle-hover)';
+  const headerText = 'var(--wr-accent)';
 
   const [format, setFormat] = useState<ExportFormat>('docx');
   const [isExporting, setIsExporting] = useState(false);

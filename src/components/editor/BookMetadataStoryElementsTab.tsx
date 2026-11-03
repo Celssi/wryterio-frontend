@@ -106,7 +106,7 @@ export const BookMetadataStoryElementsTab = observer(() => {
     <VStack gap={4} p={4} w="full" alignItems="start">
       <VStack
         w="full"
-        maxW="800px"
+        maxW="prose"
         alignItems="start"
         gap={4}
         borderBottom={`1px solid ${colors.borderColor}`}
@@ -308,7 +308,7 @@ export const BookMetadataStoryElementsTab = observer(() => {
           </Text>
         </Box>
       ) : (
-        <VStack gap={4} w="full" maxW="800px" alignItems="flex-start">
+        <VStack gap={4} w="full" maxW="prose" alignItems="flex-start">
           {filteredElements.map(element => (
             <Box
               key={element.id}
@@ -399,14 +399,14 @@ export const BookMetadataStoryElementsTab = observer(() => {
         <DialogWrapper
           isOpen={!!selectedElement}
           onClose={() => setSelectedElement(null)}
-          maxW="600px"
+          maxW="prose"
           size="lg"
         >
           <DialogHeader
             title={t('editor.storyElements.editElement')}
             onClose={() => setSelectedElement(null)}
             icon={Edit2}
-            iconBg="blue.500"
+            iconBg="petrol.500"
           />
           <Box p={4}>
             <Field.Root mb={4}>

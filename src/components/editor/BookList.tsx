@@ -62,7 +62,7 @@ export const BookList = observer(
             >
               {t('editor.yourBooks')}
             </Text>
-            <Box flex="1" height="1px" bgGradient={colors.accentGradient} ml={3} />
+            <Box flex="1" height="1px" bg={colors.accentGradient} ml={3} />
           </Flex>
         )}
 

@@ -209,7 +209,7 @@ export const ChapterEditor = observer(
         {...props}
       >
         <Box
-          maxW="800px"
+          maxW="prose"
           w="100%"
           flex={1}
           minH={0}

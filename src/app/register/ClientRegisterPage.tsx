@@ -67,7 +67,7 @@ export function ClientRegisterPage() {
   }
 
   return (
-    <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="600px">
+    <PageContainer title={t('title')} subtitle={t('subtitle')} maxWidth="prose">
       <Section accentColor={colors.accentColor}>
         {state.errorMessage && (
           <AuthInlineAlert variant="error">{state.errorMessage}</AuthInlineAlert>

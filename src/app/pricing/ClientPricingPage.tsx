@@ -77,7 +77,7 @@ export function ClientPricingPage() {
       title={t('page.title')}
       subtitle={t('page.subtitle')}
       titleLink="/"
-      maxWidth="960px"
+      maxWidth="page"
     >
       <Flex
         direction={{ base: 'column', md: 'row' }}

@@ -32,8 +32,8 @@ export const ImportDiffHighlight = forwardRef<HTMLDivElement, ImportDiffHighligh
     const { colorMode } = useThemeValues();
     const isDark = colorMode === 'dark';
 
-    const removedBg = isDark ? 'rgba(254, 178, 178, 0.22)' : 'rgba(254, 202, 202, 0.85)';
-    const addedBg = isDark ? 'rgba(167, 243, 208, 0.22)' : 'rgba(187, 247, 208, 0.85)';
+    const removedBg = 'var(--wr-danger-subtle)';
+    const addedBg = 'var(--wr-success-subtle)';
     const removedColor = isDark ? 'red.100' : 'red.900';
     const addedColor = isDark ? 'green.100' : 'green.900';
     const textColor = isDark ? 'gray.200' : 'gray.800';

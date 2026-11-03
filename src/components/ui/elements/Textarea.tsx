@@ -65,7 +65,7 @@ function Textarea({
           color: colors.inputPlaceholderColor,
           opacity: 0.8,
         }}
-        borderRadius="md"
+        borderRadius="control"
         color={colors.textColor}
         minHeight={minHeight}
         resize={resize}

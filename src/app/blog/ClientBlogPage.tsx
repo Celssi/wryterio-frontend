@@ -25,7 +25,7 @@ export function ClientBlogPage({ initialPosts }: ClientBlogPageProps) {
     >
       <Section
         accentColor={colors.accentColor}
-        maxW="960px"
+        maxW="page"
         mx="auto"
         px={{ base: 0, md: 10 }}
         py={{ base: 6, md: 10 }}

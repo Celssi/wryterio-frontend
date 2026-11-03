@@ -24,5 +24,19 @@ export function initAdmin() {
   };
 }
 
-// Export singleton instances
-export const { db: adminDb, auth: adminAuth } = initAdmin();
+/**
+ * Lazily resolved singletons. Initialising at import time made `next build`
+ * require production credentials; the proxies defer it to the first real use.
+ */
+function lazy<T extends object>(resolve: () => T): T {
+  return new Proxy({} as T, {
+    get(_target, prop) {
+      const instance = resolve();
+      const value = Reflect.get(instance, prop, instance);
+      return typeof value === 'function' ? value.bind(instance) : value;
+    },
+  });
+}
+
+export const adminDb = lazy(() => initAdmin().db);
+export const adminAuth = lazy(() => initAdmin().auth);

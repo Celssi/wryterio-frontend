@@ -15,7 +15,7 @@ export function ClientPrivacyPolicyPage() {
     <PageContainer
       title={t('policyPages.privacy.title')}
       subtitle={`${t('policyPages.common.lastUpdated')}: ${lastUpdated}`}
-      maxWidth="960px"
+      maxWidth="page"
     >
       <Section px={8} py={6}>
         <Box mb={8}>

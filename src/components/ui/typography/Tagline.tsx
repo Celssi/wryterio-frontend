@@ -8,7 +8,6 @@ export const Tagline = ({ visible, subtitle }: { visible: boolean; subtitle: str
     <Text
       fontSize="lg"
       color={colors.taglineColor}
-      fontStyle="italic"
       textShadow={colors.taglineShadow}
       mt={4}
       mb={6}

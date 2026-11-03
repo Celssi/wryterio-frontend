@@ -19,7 +19,7 @@ export const PageContainer = ({
   subtitle,
   titleLink,
   children,
-  maxWidth = '960px',
+  maxWidth = 'page',
   showSettings = true,
   headerLayout = 'centered',
   customHeader,
