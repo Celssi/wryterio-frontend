@@ -6,7 +6,7 @@ import {
   Field,
   Text,
 } from '@chakra-ui/react';
-import { Ref } from 'react';
+import { Ref, useId } from 'react';
 
 export interface InputProps extends ChakraInputProps {
   label?: string;
@@ -29,11 +29,13 @@ function Input({
   ...props
 }: InputProps) {
   const { colors } = useThemeValues();
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
 
   return (
     <Field.Root width={isFullWidth ? 'full' : 'auto'}>
       {label && (
-        <Field.Label fontSize="sm" fontWeight="medium" display="block">
+        <Field.Label htmlFor={fieldId} fontSize="sm" fontWeight="medium" display="block">
           {label}
           {isRequired && (
             <Box as="span" color={colors.dangerBorderColor} ml={1}>
@@ -64,7 +66,8 @@ function Input({
         }}
         borderRadius="control"
         required={isRequired}
-        id={id}
+        id={fieldId}
+        name={props.name ?? fieldId}
         {...props}
       />
       {helperText && !error && (

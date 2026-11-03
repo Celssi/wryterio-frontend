@@ -16,13 +16,24 @@ import {
   CloseButton,
   Drawer,
   Flex,
+  Menu,
   Popover,
   Portal,
   Text,
   useBreakpointValue,
 } from '@chakra-ui/react';
-import { ChevronDown, Clock, FileDown, FileUp, Plus, Skull, User } from 'lucide-react';
+import {
+  ChevronDown,
+  Clock,
+  FileDown,
+  FileUp,
+  Flame,
+  MoreVertical,
+  Plus,
+  User,
+} from 'lucide-react';
 import { observer } from 'mobx-react';
+import Link from 'next/link';
 
 import { usePomodoro } from './hooks/usePomodoro';
 import { SaveStatusIndicator } from './SaveStatusIndicator';
@@ -233,6 +244,7 @@ function BookHeaderToolbar({
 
       <IconButton
         icon={User}
+        display={{ base: 'none', md: 'flex' }}
         href="/profile"
         aria-label={t('editor.tooltips.profile')}
         title={t('editor.tooltips.profile')}
@@ -241,6 +253,7 @@ function BookHeaderToolbar({
       {book && (
         <IconButton
           icon={FileDown}
+          display={{ base: 'none', md: 'flex' }}
           onClick={() => openExportModal()}
           aria-label={t('editor.tooltips.export')}
           title={t('editor.tooltips.export')}
@@ -250,6 +263,7 @@ function BookHeaderToolbar({
       {book && (
         <IconButton
           icon={Clock}
+          display={{ base: isPomodoroActive ? 'flex' : 'none', md: 'flex' }}
           isActive={isPomodoroActive}
           label={pomodoroButton.label}
           aria-label={t('editor.tooltips.pomodoro')}
@@ -271,11 +285,12 @@ function BookHeaderToolbar({
 
       {book && (
         <IconButton
-          icon={Skull}
+          icon={Flame}
+          display={{ base: isDangerMode ? 'flex' : 'none', md: 'flex' }}
           isActive={isDangerMode}
           label={dangerButton.label}
           aria-label={t('editor.tooltips.dangerMode')}
-          title={t('editor.tooltips.dangerMode')}
+          title={t('editor.tooltips.dangerModeHint')}
           onClick={() => {
             if (isDangerMode) {
               toggleDangerMode(totalWordCount);
@@ -292,6 +307,92 @@ function BookHeaderToolbar({
         />
       )}
     </Flex>
+  );
+}
+
+function BookHeaderOverflowMenu({
+  hasBook,
+  isPomodoroActive,
+  isDangerMode,
+  onCreateBook,
+  onOpenImport,
+  onExport,
+  onPomodoro,
+  onDanger,
+}: {
+  hasBook: boolean;
+  isPomodoroActive: boolean;
+  isDangerMode: boolean;
+  onCreateBook: () => void;
+  onOpenImport?: () => void;
+  onExport: () => void;
+  onPomodoro: () => void;
+  onDanger: () => void;
+}) {
+  const { t } = useLocalization();
+  const moreLabel = t('editor.tooltips.moreActions');
+
+  return (
+    <Menu.Root positioning={{ placement: 'bottom-end' }}>
+      <Menu.Trigger asChild>
+        <Button
+          variant="ghost"
+          size="sm"
+          minW="44px"
+          h="44px"
+          px={0}
+          borderRadius="full"
+          aria-label={moreLabel}
+          title={moreLabel}
+          flexShrink={0}
+        >
+          <MoreVertical size={20} aria-hidden />
+        </Button>
+      </Menu.Trigger>
+      <Portal>
+        <Menu.Positioner>
+          <Menu.Content minW="220px" bg="surface" borderColor="line" borderRadius="panel">
+            <Menu.Item value="new-book" onSelect={onCreateBook} minH="44px">
+              <Plus size={16} aria-hidden />
+              {t('editor.tooltips.newBook')}
+            </Menu.Item>
+            {onOpenImport && (
+              <Menu.Item value="import" onSelect={onOpenImport} minH="44px">
+                <FileUp size={16} aria-hidden />
+                {t('editor.tooltips.import')}
+              </Menu.Item>
+            )}
+            {hasBook && (
+              <>
+                <Menu.Item value="export" onSelect={onExport} minH="44px">
+                  <FileDown size={16} aria-hidden />
+                  {t('editor.tooltips.export')}
+                </Menu.Item>
+                <Menu.Item value="pomodoro" onSelect={onPomodoro} minH="44px">
+                  <Clock size={16} aria-hidden />
+                  {isPomodoroActive
+                    ? t('editor.tooltips.stopPomodoro')
+                    : t('editor.tooltips.pomodoro')}
+                </Menu.Item>
+                <Menu.Item value="danger" onSelect={onDanger} minH="44px">
+                  <Flame size={16} aria-hidden />
+                  {isDangerMode
+                    ? t('editor.tooltips.stopDangerMode')
+                    : t('editor.tooltips.dangerMode')}
+                </Menu.Item>
+              </>
+            )}
+            <Menu.Separator />
+            <Menu.Item value="profile" asChild minH="44px">
+              <Link href="/profile">
+                <User size={16} aria-hidden />
+                {t('editor.tooltips.profile')}
+              </Link>
+            </Menu.Item>
+          </Menu.Content>
+        </Menu.Positioner>
+      </Portal>
+    </Menu.Root>
   );
 }
 
@@ -446,9 +547,9 @@ export const BookHeader = observer(
           justifyContent="space-between"
           borderColor={colors.borderColor}
           bg={colors.headerBg}
-          direction={{ base: 'column', md: 'row' }}
+          direction="row"
         >
-          <Flex w="full" align="center" gap={2} minW={0} flexWrap={{ base: 'wrap', md: 'nowrap' }}>
+          <Flex flex="1" align="center" gap={2} minW={0}>
             <BookHeaderNav
               isDesktop={isDesktop}
               displayTitle={displayTitle}
@@ -460,6 +561,7 @@ export const BookHeader = observer(
 
             <IconButton
               icon={Plus}
+              display={{ base: 'none', md: 'flex' }}
               onClick={handleCreateBook}
               aria-label={t('editor.tooltips.newBook')}
               title={t('editor.tooltips.newBook')}
@@ -468,6 +570,7 @@ export const BookHeader = observer(
             {onOpenImport && (
               <IconButton
                 icon={FileUp}
+                display={{ base: 'none', md: 'flex' }}
                 onClick={onOpenImport}
                 aria-label={t('editor.tooltips.import')}
                 title={t('editor.tooltips.import')}
@@ -489,6 +592,21 @@ export const BookHeader = observer(
             togglePomodoro={togglePomodoro}
             toggleDangerMode={toggleDangerMode}
           />
+
+          {isDesktop ? null : (
+            <BookHeaderOverflowMenu
+              hasBook={Boolean(book)}
+              isPomodoroActive={isPomodoroActive}
+              isDangerMode={isDangerMode}
+              onCreateBook={handleCreateBook}
+              onOpenImport={onOpenImport}
+              onExport={openExportModal}
+              onPomodoro={() => (isPomodoroActive ? togglePomodoro() : openPomodoroModal())}
+              onDanger={() =>
+                isDangerMode ? toggleDangerMode(totalWordCount) : openDangerModeModal()
+              }
+            />
+          )}
         </Flex>
 
         {isDesktop ? null : (

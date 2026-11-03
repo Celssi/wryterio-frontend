@@ -13,10 +13,10 @@ import {
   createListCollection,
   Field,
   Flex,
+  Grid,
   Image,
   Portal,
   Select,
-  Separator,
   Text,
   VStack,
 } from '@chakra-ui/react';
@@ -254,7 +254,7 @@ function BookCoverField({
 
   return (
     <Field.Root w="full">
-      <Field.Label>{t('editor.cover.label')}</Field.Label>
+      <Field.Label htmlFor="book-cover-upload">{t('editor.cover.label')}</Field.Label>
       <Box
         mt={1}
         p={{ base: 3, md: 4 }}
@@ -328,6 +328,8 @@ function BookCoverField({
         )}
         <input
           ref={fileInputRef}
+          id="book-cover-upload"
+          name="book-cover"
           type="file"
           accept="image/jpeg,image/png,image/webp"
           onChange={handleCoverUpload}
@@ -384,82 +386,86 @@ export const BookMetadataBasicTab = observer(() => {
   );
 
   return (
-    <VStack gap={5} p={{ base: 2, md: 4 }} maxW="prose" w="full" alignSelf="stretch">
-      <Input
-        value={currentBook.title}
-        onChange={e => bookOperationsStore.updateBookTitle(e.target.value)}
-        placeholder={t('editor.placeholders.bookTitle')}
-        label={t('editor.placeholders.bookTitle')}
-        color={colors.headingColor}
-        textOverflow="ellipsis"
-      />
-
-      <Input
-        value={currentBook.author || ''}
-        onChange={e => bookOperationsStore.updateBookAuthor(e.target.value)}
-        placeholder={t('editor.placeholders.bookAuthor')}
-        label={t('editor.placeholders.bookAuthor')}
-        textOverflow="ellipsis"
-      />
-
-      <BookLanguageField
-        lang={currentBook.lang}
-        colors={colors}
-        elementStyles={elementStyles}
-        onChange={value => bookOperationsStore.updateBookLang(value)}
-      />
-
-      <Textarea
-        value={currentBook.dedication || ''}
-        onChange={e => bookOperationsStore.updateBookDedication(e.target.value)}
-        placeholder={t('editor.dedication.placeholder')}
-        label={t('editor.dedication.label')}
-        helperText={t('editor.dedication.hint')}
-        minHeight="100px"
-      />
-
-      <Field.Root>
-        <Field.Label>{t('editor.placeholders.bookDescription')}</Field.Label>
-        <MarkdownTextarea
-          value={currentBook.description || ''}
-          onChange={e => bookOperationsStore.updateBookDescription(e.target.value)}
-          placeholder={t('editor.placeholders.bookDescription')}
-          minHeight="120px"
-        />
-      </Field.Root>
-
-      <Separator w="full" my={1} />
-
-      <BookCoverField
-        bookId={currentBook.id}
-        coverImageUrl={currentBook.coverImageUrl}
-        colors={colors}
-        elementStyles={elementStyles}
-      />
-
-      <Separator w="full" my={1} />
-
-      <Flex gap={4} direction={{ base: 'column', md: 'row' }} w="full">
+    <Grid
+      templateColumns={{ base: '1fr', lg: 'minmax(0, 1fr) minmax(0, 1fr)' }}
+      gap={{ base: 5, lg: 10 }}
+      p={{ base: 2, md: 4 }}
+      maxW="wide"
+      w="full"
+      mx="auto"
+      alignItems="start"
+    >
+      <VStack gap={5} w="full" align="stretch">
         <Input
-          value={currentBook.targetWordCount || ''}
-          onChange={e => bookOperationsStore.updateBookTargetWordCount(e.target.value)}
-          placeholder={t('editor.placeholders.targetWordCount')}
-          label={t('editor.placeholders.targetWordCount')}
+          value={currentBook.title}
+          onChange={e => bookOperationsStore.updateBookTitle(e.target.value)}
+          placeholder={t('editor.placeholders.bookTitle')}
+          label={t('editor.placeholders.bookTitle')}
+          color={colors.headingColor}
           textOverflow="ellipsis"
-          type="number"
         />
+        <Input
+          value={currentBook.author || ''}
+          onChange={e => bookOperationsStore.updateBookAuthor(e.target.value)}
+          placeholder={t('editor.placeholders.bookAuthor')}
+          label={t('editor.placeholders.bookAuthor')}
+          textOverflow="ellipsis"
+        />
+        <BookLanguageField
+          lang={currentBook.lang}
+          colors={colors}
+          elementStyles={elementStyles}
+          onChange={value => bookOperationsStore.updateBookLang(value)}
+        />
+        <Flex gap={4} direction={{ base: 'column', md: 'row' }} w="full">
+          <Input
+            value={currentBook.targetWordCount || ''}
+            onChange={e => bookOperationsStore.updateBookTargetWordCount(e.target.value)}
+            placeholder={t('editor.placeholders.targetWordCount')}
+            label={t('editor.placeholders.targetWordCount')}
+            textOverflow="ellipsis"
+            type="number"
+          />
 
+          <Field.Root>
+            <Field.Label mb={2}>{t('editor.bookWordCount')}</Field.Label>
+            <Text fontWeight="bold" color={wordCountColor}>
+              {totalWordCount.toLocaleString()}
+            </Text>
+          </Field.Root>
+        </Flex>
+        {showBar ? (
+          <BookWordCountProgress progressPercentage={progressPercentage} colors={colors} />
+        ) : null}
+        <Textarea
+          value={currentBook.dedication || ''}
+          onChange={e => bookOperationsStore.updateBookDedication(e.target.value)}
+          placeholder={t('editor.dedication.placeholder')}
+          label={t('editor.dedication.label')}
+          helperText={t('editor.dedication.hint')}
+          minHeight="100px"
+        />
+      </VStack>
+      <VStack gap={5} w="full" align="stretch">
         <Field.Root>
-          <Field.Label mb={2}>{t('editor.bookWordCount')}</Field.Label>
-          <Text fontWeight="bold" color={wordCountColor}>
-            {totalWordCount.toLocaleString()}
-          </Text>
+          <Field.Label htmlFor="book-description">
+            {t('editor.placeholders.bookDescription')}
+          </Field.Label>
+          <MarkdownTextarea
+            id="book-description"
+            value={currentBook.description || ''}
+            onChange={e => bookOperationsStore.updateBookDescription(e.target.value)}
+            placeholder={t('editor.placeholders.bookDescription')}
+            minHeight="120px"
+          />
         </Field.Root>
-      </Flex>
-
-      {showBar ? (
-        <BookWordCountProgress progressPercentage={progressPercentage} colors={colors} />
-      ) : null}
-    </VStack>
+        <BookCoverField
+          bookId={currentBook.id}
+          coverImageUrl={currentBook.coverImageUrl}
+          colors={colors}
+          elementStyles={elementStyles}
+        />
+      </VStack>
+    </Grid>
   );
 });

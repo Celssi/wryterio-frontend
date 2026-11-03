@@ -169,7 +169,7 @@ export const EditorTabs = observer(
                         textOverflow="ellipsis"
                         overflow="hidden"
                         whiteSpace="nowrap"
-                        maxW={{ base: '80px', sm: '180px' }}
+                        maxW={{ base: '120px', sm: '180px' }}
                         fontWeight={isBookMetadataVisible ? 'medium' : 'normal'}
                       >
                         {t('editor.bookMetadata')}
@@ -222,6 +222,8 @@ export const EditorTabs = observer(
                           overflow="hidden"
                           whiteSpace="nowrap"
                           flex="1"
+                          maxW={{ base: '140px', sm: '220px' }}
+                          title={chapter.title}
                           fontWeight={currentChapter?.id === chapter.id ? 'medium' : 'normal'}
                         >
                           {chapter.title}

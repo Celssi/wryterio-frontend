@@ -1,3 +1,4 @@
+import { readLastOpened, writeLastOpened } from '@/lib/lastOpened';
 import { Book, Chapter } from '@/models';
 import { auth, errorService, firestoreService } from '@/services';
 import { ErrorCategory } from '@/services/errorService';
@@ -67,6 +68,7 @@ export class BookStateStore implements IBookStateStore {
 
         // Load state (current book, chapter, and open chapters)
         await this.loadState();
+        await this.restoreLastOpenedFromDevice(currentUser.uid);
       }
 
       runInAction(() => {
@@ -88,11 +90,26 @@ export class BookStateStore implements IBookStateStore {
   }
 
   /**
+   * Reopen the book and chapter last used on this device when the synced
+   * state did not restore one (e.g. it was never saved or failed to load).
+   */
+  private async restoreLastOpenedFromDevice(uid: string): Promise<void> {
+    if (this.currentBook) return;
+    const last = readLastOpened(uid);
+    if (!last || !this.books.some(book => book.id === last.bookId)) return;
+    await this.selectBook(last.bookId);
+    if (last.chapterId && this.findChapterInCurrentBook(last.chapterId)) {
+      await this.selectChapter(last.chapterId);
+    }
+  }
+
+  /**
    * Save the current state to Firestore
    */
   async saveState(): Promise<void> {
     const currentUser = auth.currentUser;
     if (currentUser) {
+      writeLastOpened(currentUser.uid, this.currentBook?.id, this.currentChapter?.id);
       const state = prepareStateForStorage(
         this.currentBook,
         this.currentChapter,

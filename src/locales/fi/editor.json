@@ -222,7 +222,10 @@
       "dangerMode": "Vaaratila",
       "newBook": "Uusi kirja",
       "import": "Tuo kirja",
-      "moreActions": "Lisää toimintoja"
+      "moreActions": "Lisää toimintoja",
+      "dangerModeHint": "Vaaratila: kirjoita pysähtymättä, kunnes saavutat tavoitteesi",
+      "stopPomodoro": "Pysäytä Pomodoro-ajastin",
+      "stopDangerMode": "Lopeta vaaratila"
     },
     "wordCount": {
       "goodProgress": "Hyvää edistystä! Sanamääräsi on 10% sisällä tavoitteesta.",
@@ -422,6 +425,29 @@
       "hoursAgo": "{count} tunti(a) sitten",
       "unsavedTooltip": "Sinulla on tallentamattomia muutoksia",
       "errorTooltip": "Klikkaa yrittääksesi tallentaa uudelleen"
+    },
+    "emptyState": {
+      "pickTitle": "Jatka siitä, mihin jäit",
+      "pickDescription": "Sinulla on {count} kirjaa. Avaa kirjalista ja valitse kirja tai aloita uusi.",
+      "openBooks": "Avaa kirjani"
+    },
+    "searchBooks": "Hae kirjoja ja lukuja",
+    "noSearchResults": "Haullasi ei löytynyt kirjoja tai lukuja.",
+    "toolbar": {
+      "label": "Muotoilu",
+      "bold": "Lihavointi (Ctrl+B)",
+      "italic": "Kursivointi (Ctrl+I)",
+      "code": "Koodi tekstissä",
+      "codeBlock": "Koodilohko",
+      "quote": "Lainaus",
+      "heading3": "Alaluvun otsikko",
+      "heading4": "Väliotsikko",
+      "bulletList": "Luettelo",
+      "orderedList": "Numeroitu luettelo",
+      "divider": "Kohtauksen vaihto",
+      "image": "Lisää kuva",
+      "undo": "Kumoa (Ctrl+Z)",
+      "redo": "Tee uudelleen (Ctrl+Shift+Z)"
     }
   }
 }

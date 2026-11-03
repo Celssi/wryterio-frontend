@@ -5,7 +5,6 @@ import { readWritingPlace, writeWritingPlace } from '@/lib/resumeWriting';
 import { Box } from '@chakra-ui/react';
 import Image from '@tiptap/extension-image';
 import Placeholder from '@tiptap/extension-placeholder';
-import Underline from '@tiptap/extension-underline';
 import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import React, { useEffect, useRef } from 'react';
@@ -39,8 +38,8 @@ export const TiptapEditor = ({
   const editor = useEditor(
     {
       extensions: [
+        // StarterKit v3 already bundles Underline (and Link); adding it again warns about a duplicate.
         StarterKit,
-        Underline,
         Image.configure({ inline: false, allowBase64: false }),
         Placeholder.configure({
           placeholder,

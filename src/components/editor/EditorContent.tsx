@@ -8,15 +8,16 @@ import {
   EmptyStateContainer,
 } from '@/components';
 import { IconButton } from '@/components/editor/ui';
-import { GradientTitle, useThemeValues } from '@/components/ui';
+import { useThemeValues } from '@/components/ui';
+import { WryterioMark } from '@/components/ui/elements/WryterioMark';
 import { useLocalization } from '@/hooks';
 import { Chapter } from '@/models';
 import { bookOperationsService } from '@/services/bookOperationsService';
 import { TranslationFunction } from '@/services/toastService';
 import { useBookStateStore, useChapterOperationsStore, useEditorStateStore } from '@/stores';
 import { countWords } from '@/utils/wordCountUtils';
-import { Box, Flex, Text } from '@chakra-ui/react';
-import { Minimize2 } from 'lucide-react';
+import { Box, Button, Flex, Heading, Skeleton, SkeletonText, Stack, Text } from '@chakra-ui/react';
+import { BookOpen, Minimize2, Plus } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useEffect } from 'react';
 
@@ -25,6 +26,65 @@ import { DangerModeModal } from './DangerModeModal';
 import { EditorTabs } from './EditorTabs';
 import { ExportModal } from './ExportModal';
 import { PomodoroModal } from './PomodoroModal';
+
+const NoBookSelectedState = observer(() => {
+  const { t } = useLocalization();
+  const bookStateStore = useBookStateStore();
+  const editorStateStore = useEditorStateStore();
+  const { books, initialized, isLoading } = bookStateStore;
+
+  if (!initialized || isLoading) {
+    return (
+      <Stack gap={4} p={{ base: 4, md: 8 }} maxW="prose" mx="auto" w="100%" aria-busy="true">
+        <span className="sr-only">{t('editor.loadingBooks')}</span>
+        <Skeleton height="10" width="60%" borderRadius="control" />
+        <SkeletonText noOfLines={6} gap={3} />
+      </Stack>
+    );
+  }
+
+  const handleCreateBook = () => {
+    bookOperationsService.createBookWithToast(
+      t('editor.placeholders.bookTitle'),
+      `${t('editor.newChapter')} 1`,
+      t as TranslationFunction
+    );
+  };
+
+  const hasBooks = books.length > 0;
+
+  return (
+    <EmptyStateContainer>
+      <Stack align="center" textAlign="center" gap={5} maxW="md" mx="auto" px={4}>
+        <WryterioMark size={96} />
+        <Heading as="h1" size="2xl" fontFamily="manuscript" color="inkHeading">
+          {hasBooks ? t('editor.emptyState.pickTitle') : t('editor.welcome.title')}
+        </Heading>
+        <Text fontSize="lg" color="inkMuted">
+          {hasBooks
+            ? t('editor.emptyState.pickDescription', { count: books.length })
+            : t('editor.welcome.description')}
+        </Text>
+        <Flex gap={3} wrap="wrap" justify="center">
+          {hasBooks && (
+            <Button colorPalette="petrol" onClick={() => editorStateStore.setNavigationOpen(true)}>
+              <BookOpen size={18} aria-hidden />
+              {t('editor.emptyState.openBooks')}
+            </Button>
+          )}
+          <Button
+            colorPalette="petrol"
+            variant={hasBooks ? 'outline' : 'solid'}
+            onClick={handleCreateBook}
+          >
+            <Plus size={18} aria-hidden />
+            {t('editor.newBook')}
+          </Button>
+        </Flex>
+      </Stack>
+    </EmptyStateContainer>
+  );
+});
 
 function editorSurfaceStyle(isFullscreen: boolean) {
   if (!isFullscreen) {
@@ -224,16 +284,7 @@ export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => 
           {/* Book Header */}
           <BookHeader onOpenImport={onOpenImport} />
 
-          <EmptyStateContainer>
-            <Box textAlign="center">
-              <Box position="relative" mb={8} width="100%">
-                <GradientTitle>{t('editor.noBookSelected')}</GradientTitle>
-              </Box>
-              <Text fontSize="lg" mb={6} maxW="prose" textAlign="center">
-                {t('editor.welcome.description')}
-              </Text>
-            </Box>
-          </EmptyStateContainer>
+          <NoBookSelectedState />
         </Flex>
       </Box>
     );

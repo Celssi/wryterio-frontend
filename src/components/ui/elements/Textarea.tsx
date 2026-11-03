@@ -1,11 +1,12 @@
 import { useThemeValues } from '@/components/ui/providers';
 import {
   Box,
+  chakra,
   Textarea as ChakraTextarea,
   TextareaProps as ChakraTextareaProps,
   Text,
 } from '@chakra-ui/react';
-import { Ref } from 'react';
+import { Ref, useId } from 'react';
 
 export interface TextareaProps extends ChakraTextareaProps {
   label?: string;
@@ -30,18 +31,20 @@ function Textarea({
   ...props
 }: TextareaProps) {
   const { colors } = useThemeValues();
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
 
   return (
     <Box width={isFullWidth ? 'full' : 'auto'} mb={3}>
       {label && (
-        <Text fontSize="sm" fontWeight="medium" mb={2} display="block">
+        <chakra.label htmlFor={fieldId} fontSize="sm" fontWeight="medium" mb={2} display="block">
           {label}
           {isRequired && (
             <Box as="span" color="red.500" ml={1}>
               *
             </Box>
           )}
-        </Text>
+        </chakra.label>
       )}
       <ChakraTextarea
         ref={ref}
@@ -70,16 +73,17 @@ function Textarea({
         minHeight={minHeight}
         resize={resize}
         required={isRequired}
-        id={id}
+        id={fieldId}
+        name={props.name ?? fieldId}
         {...props}
       />
       {helperText && !error && (
-        <Text fontSize="xs" mt={1} color="gray.500">
+        <Text fontSize="xs" mt={1} color="inkMuted">
           {helperText}
         </Text>
       )}
       {error && (
-        <Text fontSize="xs" mt={1} color="red.500">
+        <Text fontSize="xs" mt={1} color="dangerFg">
           {error}
         </Text>
       )}

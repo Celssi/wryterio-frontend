@@ -222,7 +222,10 @@
       "dangerMode": "Danger mode",
       "newBook": "New book",
       "import": "Import book",
-      "moreActions": "More actions"
+      "moreActions": "More actions",
+      "dangerModeHint": "Danger mode: write without stopping until you reach your goal",
+      "stopPomodoro": "Stop Pomodoro timer",
+      "stopDangerMode": "Stop danger mode"
     },
     "wordCount": {
       "goodProgress": "Good progress! Your word count is within 10% of the target.",
@@ -422,6 +425,29 @@
       "hoursAgo": "{count} hour(s) ago",
       "unsavedTooltip": "You have unsaved changes",
       "errorTooltip": "Click to retry saving"
+    },
+    "emptyState": {
+      "pickTitle": "Pick up where you left off",
+      "pickDescription": "You have {count} books. Open the book list to choose one, or start something new.",
+      "openBooks": "Open my books"
+    },
+    "searchBooks": "Search books and chapters",
+    "noSearchResults": "No books or chapters match your search.",
+    "toolbar": {
+      "label": "Formatting",
+      "bold": "Bold (Ctrl+B)",
+      "italic": "Italic (Ctrl+I)",
+      "code": "Inline code",
+      "codeBlock": "Code block",
+      "quote": "Quote",
+      "heading3": "Sub-chapter heading",
+      "heading4": "Sub-heading",
+      "bulletList": "Bulleted list",
+      "orderedList": "Numbered list",
+      "divider": "Scene break",
+      "image": "Insert image",
+      "undo": "Undo (Ctrl+Z)",
+      "redo": "Redo (Ctrl+Shift+Z)"
     }
   }
 }

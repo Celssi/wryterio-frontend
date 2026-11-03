@@ -3,8 +3,10 @@
 import { useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useBookStateStore, useUIStateStore } from '@/stores';
-import { Box, Flex, Spinner, Text } from '@chakra-ui/react';
+import { Box, Input, InputGroup, Skeleton, Stack, Text } from '@chakra-ui/react';
+import { Search } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
+import { useId, useState } from 'react';
 
 import { BookList } from './BookList';
 
@@ -26,6 +28,16 @@ export const EditorNavigationPanelBody = observer(
     const { expandedBookIds } = uiStateStore;
     const { colors } = useThemeValues();
     const { t } = useLocalization();
+    const [query, setQuery] = useState('');
+    const searchId = useId();
+    const needle = query.trim().toLocaleLowerCase();
+    const visibleBooks = needle
+      ? books.filter(
+          book =>
+            book.title.toLocaleLowerCase().includes(needle) ||
+            book.chapters.some(chapter => chapter.title.toLocaleLowerCase().includes(needle))
+        )
+      : books;
 
     return (
       <Box
@@ -52,21 +64,53 @@ export const EditorNavigationPanelBody = observer(
         }}
       >
         {isLoading && !initialized ? (
-          <Flex align="center" gap={2} p={4} color={colors.textColor}>
-            <Spinner size="sm" />
-            <Text fontSize="sm">{t('editor.loadingBooks')}</Text>
-          </Flex>
+          <Stack gap={3} p={2} aria-busy="true">
+            <span className="sr-only">{t('editor.loadingBooks')}</span>
+            {[0, 1, 2, 3].map(i => (
+              <Skeleton key={i} height="12" borderRadius="control" />
+            ))}
+          </Stack>
+        ) : books.length === 0 ? (
+          <Text fontSize="sm" color="inkMuted" p={3}>
+            {t('editor.noBooks')}
+          </Text>
         ) : (
-          books.length > 0 && (
-            <BookList
-              books={books}
-              currentBookId={currentBook?.id || null}
-              currentChapterId={currentChapter?.id || null}
-              expandedBookIds={expandedBookIds}
-              onAfterBookSelect={onAfterBookSelect}
-              hideYourBooksHeading={hideYourBooksHeading}
-            />
-          )
+          <>
+            {books.length > 3 && (
+              <Box position="sticky" top={0} zIndex={1} bg="surface" pb={2} pt={1}>
+                <label htmlFor={searchId} className="sr-only">
+                  {t('editor.searchBooks')}
+                </label>
+                <InputGroup startElement={<Search size={16} aria-hidden />}>
+                  <Input
+                    id={searchId}
+                    name="book-search"
+                    type="search"
+                    size="sm"
+                    value={query}
+                    onChange={e => setQuery(e.target.value)}
+                    placeholder={t('editor.searchBooks')}
+                    autoComplete="off"
+                    borderRadius="control"
+                  />
+                </InputGroup>
+              </Box>
+            )}
+            {visibleBooks.length === 0 ? (
+              <Text fontSize="sm" color="inkMuted" p={3}>
+                {t('editor.noSearchResults')}
+              </Text>
+            ) : (
+              <BookList
+                books={visibleBooks}
+                currentBookId={currentBook?.id || null}
+                currentChapterId={currentChapter?.id || null}
+                expandedBookIds={expandedBookIds}
+                onAfterBookSelect={onAfterBookSelect}
+                hideYourBooksHeading={hideYourBooksHeading}
+              />
+            )}
+          </>
         )}
       </Box>
     );

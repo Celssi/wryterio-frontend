@@ -7,7 +7,7 @@ import { Book } from '@/models';
 import { dialogService } from '@/services';
 import { TranslationFunction } from '@/services/toastService';
 import { useBookListStore, useChapterOperationsStore } from '@/stores';
-import { Box, Button, Flex, Separator, Text, VStack } from '@chakra-ui/react';
+import { Box, Button, Flex, Text, VStack } from '@chakra-ui/react';
 import { Plus } from 'lucide-react';
 import { observer } from 'mobx-react';
 import React from 'react';
@@ -66,10 +66,9 @@ export const BookList = observer(
           </Flex>
         )}
 
-        <VStack align="stretch" gap={2} mt={hideYourBooksHeading ? 0 : 2}>
-          {books.map((book, index) => (
+        <VStack align="stretch" gap={1} mt={hideYourBooksHeading ? 0 : 2}>
+          {books.map(book => (
             <React.Fragment key={book.id}>
-              {index > 0 && <Separator my={2} borderColor={colors.inputBorderColor} />}
               <BookItem
                 id={book.id}
                 title={book.title}
