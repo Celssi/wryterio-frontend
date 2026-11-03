@@ -46,3 +46,10 @@ next-env.d.ts
 
 .idea
 __pycache__/
+
+# next-pwa output (generated during `npm run build`, also inside the Docker build)
+public/sw.js
+public/sw.js.map
+public/workbox-*.js
+public/workbox-*.js.map
+public/fallback-*.js

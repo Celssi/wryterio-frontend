@@ -16,6 +16,11 @@ const pwaConfig = {
   register: true,
   skipWaiting: true,
   disable: process.env.NODE_ENV === 'development',
+  // App Router offline fallback for navigations that fail without a network.
+  fallbacks: { document: '/offline' },
+  // Keep the precache lean: the landing video, iOS splash screens and sounds load on demand.
+  publicExcludes: ['!noprecache/**/*', '!background.mov', '!splash/**/*', '!*.mp3', '!brand/**/*'],
+  buildExcludes: [/middleware-manifest\.json$/],
 };
 
 const nextConfig: NextConfig = {
