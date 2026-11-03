@@ -106,7 +106,7 @@ function BookHeaderTitleTrigger({
       _active={{ bg: 'transparent' }}
       _expanded={{ bg: 'transparent' }}
     >
-      <WryterioMark size={18} color={colors.iconColor} />
+      <WryterioMark size={26} />
       <Text
         as="span"
         fontWeight="bold"

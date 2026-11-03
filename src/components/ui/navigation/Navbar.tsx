@@ -1,6 +1,7 @@
 'use client';
 
 import { ColorModeButton, LanguageSelector, NavLink, useThemeValues } from '@/components/ui';
+import { WryterioMark } from '@/components/ui/elements/WryterioMark';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLocalization } from '@/hooks';
 import { Box, Button, Link as ChakraLink, Flex } from '@chakra-ui/react';
@@ -61,7 +62,12 @@ export const Navbar = () => {
           color={colors.navbarLogoColor}
           _hover={{ color: colors.navbarLogoHoverColor }}
           textDecoration="none"
+          display="inline-flex"
+          alignItems="center"
+          gap={2}
+          fontFamily="manuscript"
         >
+          <WryterioMark size={32} />
           {t('app.name')}
         </ChakraLink>
 

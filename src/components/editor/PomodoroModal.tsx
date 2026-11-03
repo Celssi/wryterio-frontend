@@ -1,11 +1,6 @@
 'use client';
 
-import {
-  DialogActionButton,
-  DialogHeader,
-  DialogWrapper,
-  Input,
-} from '@/components/ui';
+import { DialogActionButton, DialogHeader, DialogWrapper, Input } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useEditorStateStore } from '@/stores';
 import { Box, Dialog, Flex, Text } from '@chakra-ui/react';
