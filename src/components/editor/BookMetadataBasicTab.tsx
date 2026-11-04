@@ -6,7 +6,6 @@ import { useToast } from '@/hooks/useToast';
 import { BookLanguage } from '@/models';
 import { auth } from '@/services';
 import { useBookOperationsStore, useBookStateStore } from '@/stores';
-import { getWordCountStatusColor } from '@/utils/statusColorUtils';
 import { countBookWords } from '@/utils/wordCountUtils';
 import {
   Box,
@@ -41,14 +40,6 @@ function bookProgress(totalWordCount: number, targetWordCount: string | undefine
     progressPercentage: Math.min(100, Math.round((totalWordCount / targetCount) * 100)),
     showBar: Boolean(targetWordCount),
   };
-}
-
-function wordCountBarColor(progressPercentage: number) {
-  if (progressPercentage >= 100) return 'accent';
-  if (progressPercentage >= 75) return 'accent';
-  if (progressPercentage >= 50) return 'accent';
-  if (progressPercentage >= 25) return 'yellow.500';
-  return 'red.500';
 }
 
 function wordCountBarShadow(progressPercentage: number) {
@@ -337,7 +328,7 @@ function BookWordCountProgress({
           width={`${progressPercentage}%`}
           height="100%"
           borderRadius="full"
-          bg={wordCountBarColor(progressPercentage)}
+          bg="accent"
           boxShadow={wordCountBarShadow(progressPercentage)}
           transition="width 0.5s ease-in-out, box-shadow 0.3s ease"
         />
@@ -359,11 +350,8 @@ export const BookMetadataBasicTab = observer(() => {
 
   const totalWordCount = countBookWords(currentBook.chapters);
   const { progressPercentage, showBar } = bookProgress(totalWordCount, currentBook.targetWordCount);
-  const wordCountColor = getWordCountStatusColor(
-    totalWordCount,
-    currentBook.targetWordCount || '',
-    colors.activeTabColor
-  );
+  // Being under target is the normal writing state, so the count stays petrol.
+  const wordCountColor = colors.activeTabColor;
 
   return (
     <MetadataTabLayout>
