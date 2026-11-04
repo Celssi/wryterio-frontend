@@ -10,6 +10,7 @@ import { getWordCountStatusColor } from '@/utils/statusColorUtils';
 import { countBookWords } from '@/utils/wordCountUtils';
 import {
   Box,
+  chakra,
   createListCollection,
   Field,
   Flex,
@@ -20,9 +21,11 @@ import {
   Text,
   VStack,
 } from '@chakra-ui/react';
-import { ImagePlus, Trash2 } from 'lucide-react';
+import { BookOpen, Feather, ImageIcon, ImagePlus, Target, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useRef, useState } from 'react';
+
+import { MetadataSection, MetadataTabLayout } from './MetadataLayout';
 
 type ThemeColors = ReturnType<typeof useThemeValues>['colors'];
 type ThemeElementStyles = ReturnType<typeof useThemeValues>['elementStyles'];
@@ -212,94 +215,109 @@ function BookCoverField({
     }
   };
 
-  return (
-    <Field.Root w="full">
-      <Field.Label htmlFor="book-cover-upload">{t('editor.cover.label')}</Field.Label>
-      <Box
-        mt={1}
-        p={{ base: 3, md: 4 }}
+  const hiddenInput = (
+    <input
+      ref={fileInputRef}
+      id="book-cover-upload"
+      name="book-cover"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      onChange={handleCoverUpload}
+      aria-label={t('editor.cover.upload')}
+      style={{ display: 'none' }}
+    />
+  );
+
+  if (!coverImageUrl) {
+    return (
+      <chakra.button
+        type="button"
         w="full"
-        border={coverImageUrl ? '1px solid' : '1px dashed'}
-        borderColor={colors.borderColor}
-        borderRadius="md"
-        bg={coverImageUrl ? colors.textareaHoverBg : colors.contentBgColor}
-        boxShadow={coverImageUrl ? elementStyles.boxShadowSm : undefined}
+        onClick={() => fileInputRef.current?.click()}
+        disabled={isUploading}
+        border="1.5px dashed"
+        borderColor={colors.inputBorderColor}
+        borderRadius="control"
+        bg={colors.contentBgColor}
+        py={8}
+        px={4}
+        cursor="pointer"
+        transition="all 0.15s"
+        _hover={{ borderColor: colors.accentColor, bg: colors.activeItemBg }}
       >
-        {coverImageUrl ? (
-          <VStack gap={3} align="start">
-            <Image
-              src={coverImageUrl}
-              alt={t('editor.cover.alt')}
-              htmlWidth={80}
-              htmlHeight={120}
-              maxH="120px"
-              maxW="80px"
-              objectFit="cover"
-              borderRadius="sm"
-            />
-            <Flex gap={2} wrap="wrap">
-              <Button
-                size="sm"
-                bg={colors.dialogPrimaryBg}
-                color="white"
-                _hover={{ bg: colors.dialogPrimaryHoverBg }}
-                _active={{ bg: colors.dialogPrimaryActiveBg }}
-                boxShadow={colors.dialogPrimaryBoxShadow}
-                onClick={() => fileInputRef.current?.click()}
-                disabled={isUploading}
-              >
-                <Flex align="center" gap={2}>
-                  <ImagePlus size={16} />
-                  <Text>{t('editor.cover.replace')}</Text>
-                </Flex>
-              </Button>
-              <Button
-                size="sm"
-                bg={colors.dialogDangerBg}
-                color="white"
-                _hover={{ bg: colors.dialogDangerHoverBg }}
-                _active={{ bg: colors.dialogDangerActiveBg }}
-                boxShadow={colors.dialogDangerBoxShadow}
-                onClick={handleRemoveCover}
-                disabled={isRemoving}
-              >
-                <Flex align="center" gap={2}>
-                  <Trash2 size={16} />
-                  <Text>{t('editor.cover.remove')}</Text>
-                </Flex>
-              </Button>
+        <VStack gap={2}>
+          <Flex
+            w="44px"
+            h="44px"
+            align="center"
+            justify="center"
+            borderRadius="full"
+            bg={colors.activeItemBg}
+            color={colors.accentColor}
+          >
+            <ImagePlus size={20} />
+          </Flex>
+          <Text fontWeight="semibold" color={colors.headingColor}>
+            {t('editor.cover.upload')}
+          </Text>
+          <Text fontSize="sm" color={colors.mutedTextColor}>
+            {t('editor.cover.hint')}
+          </Text>
+        </VStack>
+        {hiddenInput}
+      </chakra.button>
+    );
+  }
+
+  return (
+    <Flex gap={4} align={{ base: 'start', sm: 'center' }} direction={{ base: 'column', sm: 'row' }}>
+      <Image
+        src={coverImageUrl}
+        alt={t('editor.cover.alt')}
+        htmlWidth={120}
+        htmlHeight={180}
+        w="120px"
+        h="180px"
+        flexShrink={0}
+        objectFit="cover"
+        borderRadius="md"
+        border="1px solid"
+        borderColor={colors.borderColor}
+        boxShadow={elementStyles.boxShadowMd}
+      />
+      <VStack align="start" gap={3} minW={0}>
+        <Text fontSize="sm" color={colors.mutedTextColor}>
+          {t('editor.cover.hint')}
+        </Text>
+        <Flex gap={2} wrap="wrap">
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={isUploading}
+          >
+            <Flex align="center" gap={2}>
+              <ImagePlus size={16} />
+              <Text>{t('editor.cover.replace')}</Text>
             </Flex>
-          </VStack>
-        ) : (
-          <VStack gap={2} align="start">
-            <Button
-              size="sm"
-              onClick={() => fileInputRef.current?.click()}
-              disabled={isUploading}
-              boxShadow={elementStyles.boxShadowSm}
-            >
-              <Flex align="center" gap={2}>
-                <ImagePlus size={16} />
-                <Text>{t('editor.cover.upload')}</Text>
-              </Flex>
-            </Button>
-            <Text fontSize="sm" color={colors.mutedTextColor}>
-              {t('editor.cover.hint')}
-            </Text>
-          </VStack>
-        )}
-        <input
-          ref={fileInputRef}
-          id="book-cover-upload"
-          name="book-cover"
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          onChange={handleCoverUpload}
-          aria-label={t('editor.cover.upload')}
-          style={{ display: 'none' }}
-        />
-      </Box>
-    </Field.Root>
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            color={colors.deleteButtonColor}
+            _hover={{ bg: colors.deleteButtonHoverBg }}
+            onClick={handleRemoveCover}
+            disabled={isRemoving}
+          >
+            <Flex align="center" gap={2}>
+              <Trash2 size={16} />
+              <Text>{t('editor.cover.remove')}</Text>
+            </Flex>
+          </Button>
+        </Flex>
+      </VStack>
+      {hiddenInput}
+    </Flex>
   );
 }
 
@@ -313,7 +331,7 @@ function BookWordCountProgress({
   const { t } = useLocalization();
 
   return (
-    <Box mt={1} mb={3} w="full">
+    <Box mt={4} w="full">
       <Box width="full" height="6px" bg={colors.wordCountBg} borderRadius="full" overflow="hidden">
         <Box
           width={`${progressPercentage}%`}
@@ -348,85 +366,124 @@ export const BookMetadataBasicTab = observer(() => {
   );
 
   return (
-    <Grid
-      templateColumns={{ base: '1fr', lg: 'minmax(0, 1fr) minmax(0, 1fr)' }}
-      gap={{ base: 5, lg: 10 }}
-      p={{ base: 2, md: 4 }}
-      maxW="wide"
-      w="full"
-      mx="auto"
-      alignItems="start"
-    >
-      <VStack gap={5} w="full" align="stretch">
-        <Input
-          value={currentBook.title}
-          onChange={e => bookOperationsStore.updateBookTitle(e.target.value)}
-          placeholder={t('editor.placeholders.bookTitle')}
-          label={t('editor.placeholders.bookTitle')}
-          color={colors.headingColor}
-          textOverflow="ellipsis"
-        />
-        <Input
-          value={currentBook.author || ''}
-          onChange={e => bookOperationsStore.updateBookAuthor(e.target.value)}
-          placeholder={t('editor.placeholders.bookAuthor')}
-          label={t('editor.placeholders.bookAuthor')}
-          textOverflow="ellipsis"
-        />
-        <BookLanguageField
-          lang={currentBook.lang}
-          colors={colors}
-          onChange={value => bookOperationsStore.updateBookLang(value)}
-        />
-        <Flex gap={4} direction={{ base: 'column', md: 'row' }} w="full">
-          <Input
-            value={currentBook.targetWordCount || ''}
-            onChange={e => bookOperationsStore.updateBookTargetWordCount(e.target.value)}
-            placeholder={t('editor.placeholders.targetWordCount')}
-            label={t('editor.placeholders.targetWordCount')}
-            textOverflow="ellipsis"
-            type="number"
+    <MetadataTabLayout>
+      <Grid
+        templateColumns={{ base: 'minmax(0, 1fr)', lg: 'minmax(0, 1.6fr) minmax(280px, 1fr)' }}
+        templateAreas={{
+          base: '"details" "goal" "cover" "dedication"',
+          lg: '"details goal" "details cover" "dedication cover"',
+        }}
+        templateRows={{ lg: 'auto auto 1fr' }}
+        gap={{ base: 4, md: 5 }}
+        w="full"
+        alignItems="start"
+      >
+        <MetadataSection
+          gridArea="details"
+          icon={BookOpen}
+          title={t('editor.metadataSections.details')}
+          description={t('editor.metadataSections.detailsHint')}
+        >
+          <VStack gap={5} w="full" align="stretch">
+            <Grid
+              templateColumns={{ base: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' }}
+              gap={5}
+            >
+              <Input
+                value={currentBook.title}
+                onChange={e => bookOperationsStore.updateBookTitle(e.target.value)}
+                placeholder={t('editor.placeholders.bookTitle')}
+                label={t('editor.placeholders.bookTitle')}
+                color={colors.headingColor}
+                textOverflow="ellipsis"
+              />
+              <Input
+                value={currentBook.author || ''}
+                onChange={e => bookOperationsStore.updateBookAuthor(e.target.value)}
+                placeholder={t('editor.placeholders.bookAuthor')}
+                label={t('editor.placeholders.bookAuthor')}
+                textOverflow="ellipsis"
+              />
+            </Grid>
+            <BookLanguageField
+              lang={currentBook.lang}
+              colors={colors}
+              onChange={value => bookOperationsStore.updateBookLang(value)}
+            />
+            <Field.Root>
+              <Field.Label htmlFor="book-description">
+                {t('editor.placeholders.bookDescription')}
+              </Field.Label>
+              <MarkdownTextarea
+                id="book-description"
+                value={currentBook.description || ''}
+                onChange={e => bookOperationsStore.updateBookDescription(e.target.value)}
+                placeholder={t('editor.placeholders.bookDescription')}
+                minHeight="140px"
+              />
+            </Field.Root>
+          </VStack>
+        </MetadataSection>
+        <MetadataSection
+          gridArea="dedication"
+          icon={Feather}
+          title={t('editor.metadataSections.dedication')}
+        >
+          <Textarea
+            value={currentBook.dedication || ''}
+            onChange={e => bookOperationsStore.updateBookDedication(e.target.value)}
+            placeholder={t('editor.dedication.placeholder')}
+            label={t('editor.dedication.label')}
+            helperText={t('editor.dedication.hint')}
+            minHeight="100px"
           />
-
-          <Field.Root>
-            <Field.Label mb={2}>{t('editor.bookWordCount')}</Field.Label>
-            <Text fontWeight="bold" color={wordCountColor}>
-              {totalWordCount.toLocaleString()}
-            </Text>
-          </Field.Root>
-        </Flex>
-        {showBar ? (
-          <BookWordCountProgress progressPercentage={progressPercentage} colors={colors} />
-        ) : null}
-        <Textarea
-          value={currentBook.dedication || ''}
-          onChange={e => bookOperationsStore.updateBookDedication(e.target.value)}
-          placeholder={t('editor.dedication.placeholder')}
-          label={t('editor.dedication.label')}
-          helperText={t('editor.dedication.hint')}
-          minHeight="100px"
-        />
-      </VStack>
-      <VStack gap={5} w="full" align="stretch">
-        <Field.Root>
-          <Field.Label htmlFor="book-description">
-            {t('editor.placeholders.bookDescription')}
-          </Field.Label>
-          <MarkdownTextarea
-            id="book-description"
-            value={currentBook.description || ''}
-            onChange={e => bookOperationsStore.updateBookDescription(e.target.value)}
-            placeholder={t('editor.placeholders.bookDescription')}
-            minHeight="120px"
+        </MetadataSection>
+        <MetadataSection
+          gridArea="goal"
+          icon={Target}
+          title={t('editor.metadataSections.goal')}
+          description={t('editor.metadataSections.goalHint')}
+        >
+          <Grid templateColumns="repeat(2, minmax(0, 1fr))" gap={4} alignItems="end">
+            <Input
+              value={currentBook.targetWordCount || ''}
+              onChange={e => bookOperationsStore.updateBookTargetWordCount(e.target.value)}
+              placeholder={t('editor.placeholders.targetWordCount')}
+              label={t('editor.placeholders.targetWordCount')}
+              textOverflow="ellipsis"
+              type="number"
+            />
+            <Field.Root>
+              <Field.Label>{t('editor.bookWordCount')}</Field.Label>
+              <Text
+                fontSize="2xl"
+                lineHeight="42px"
+                fontWeight="bold"
+                color={wordCountColor}
+                fontVariantNumeric="tabular-nums"
+              >
+                {totalWordCount.toLocaleString()}
+              </Text>
+            </Field.Root>
+          </Grid>
+          {showBar ? (
+            <BookWordCountProgress progressPercentage={progressPercentage} colors={colors} />
+          ) : null}
+        </MetadataSection>
+        <MetadataSection
+          gridArea="cover"
+          alignSelf="start"
+          icon={ImageIcon}
+          title={t('editor.metadataSections.cover')}
+        >
+          <BookCoverField
+            bookId={currentBook.id}
+            coverImageUrl={currentBook.coverImageUrl}
+            colors={colors}
+            elementStyles={elementStyles}
           />
-        </Field.Root>
-        <BookCoverField
-          bookId={currentBook.id}
-          coverImageUrl={currentBook.coverImageUrl}
-          colors={colors}
-          elementStyles={elementStyles}
-        />
-      </VStack>
-    </Grid>
+        </MetadataSection>
+      </Grid>
+    </MetadataTabLayout>
   );
 });

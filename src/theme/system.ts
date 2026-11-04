@@ -54,6 +54,25 @@ const config = defineConfig({
       },
     },
     slotRecipes: {
+      menu: {
+        slots: ['content', 'item'],
+        base: {
+          content: {
+            p: '1',
+            bg: 'var(--wr-elevated)',
+            borderWidth: '1px',
+            borderColor: 'var(--wr-border)',
+            borderRadius: 'control',
+            boxShadow: 'var(--wr-shadow-md)',
+          },
+          item: {
+            px: '3',
+            py: '2',
+            borderRadius: '6px',
+            _highlighted: { bg: 'var(--wr-accent-subtle)' },
+          },
+        },
+      },
       nativeSelect: {
         slots: ['root', 'field', 'indicator'],
         base: {
@@ -102,7 +121,15 @@ const config = defineConfig({
         },
       },
       select: {
-        slots: ['trigger', 'indicator', 'indicatorGroup', 'valueText', 'content', 'item'],
+        slots: [
+          'trigger',
+          'indicator',
+          'indicatorGroup',
+          'valueText',
+          'content',
+          'item',
+          'itemIndicator',
+        ],
         base: {
           trigger: {
             ...fieldSurface,
@@ -135,12 +162,32 @@ const config = defineConfig({
             borderRadius: 'control',
             boxShadow: 'var(--wr-shadow-md)',
             zIndex: 2000,
+            p: '1',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '2px',
           },
           item: {
             minH: '40px',
             fontSize: 'md',
+            px: '3',
+            py: '2',
+            gap: '3',
             borderRadius: '6px',
-            _highlighted: { bg: 'var(--wr-surface-2)' },
+            cursor: 'pointer',
+            color: 'var(--wr-text)',
+            _highlighted: { bg: 'var(--wr-accent-subtle)', color: 'var(--wr-heading)' },
+            _checked: {
+              bg: 'var(--wr-accent-subtle)',
+              color: 'var(--wr-accent)',
+              fontWeight: '600',
+            },
+            '&[data-state=checked][data-highlighted]': { bg: 'var(--wr-accent-subtle-hover)' },
+          },
+          itemIndicator: {
+            color: 'var(--wr-accent)',
+            ms: 'auto',
+            '& svg': { width: '16px', height: '16px' },
           },
         },
         variants: {

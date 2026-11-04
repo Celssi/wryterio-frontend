@@ -93,10 +93,14 @@ body {
   transition: background-color 0.2s ease-in-out; /* Smooth background transitions */
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+/* Kept in Chakra's lowest-priority `reset` layer so component recipes
+   (select/menu items, popovers, fields) can set their own padding. */
+@layer reset {
+  * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+  }
 }
 
 /* The reset above outranks Chakra's layered recipes, so restore the shared

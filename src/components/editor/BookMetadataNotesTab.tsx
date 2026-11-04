@@ -7,11 +7,13 @@ import { MarkdownRenderer } from '@/components/ui/typography/MarkdownRenderer';
 import { useLocalization } from '@/hooks';
 import { Note } from '@/models/content';
 import { useBookMetadataStore, useBookStateStore } from '@/stores';
-import { Box, Field, Flex, IconButton, Text, VStack } from '@chakra-ui/react';
+import { Box, Field, Flex, IconButton, Text } from '@chakra-ui/react';
 import { Timestamp } from 'firebase-admin/firestore';
-import { Edit2, Plus, Trash2 } from 'lucide-react';
+import { Edit2, Plus, StickyNote, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { RefObject, useRef, useState } from 'react';
+
+import { MetadataSection, MetadataTabLayout } from './MetadataLayout';
 
 const getDateString = (date: Timestamp, locale: string) => {
   const fireBaseTime = new Date(date.seconds * 1000 + date.nanoseconds / 1000000);
@@ -55,8 +57,13 @@ export const BookMetadataNotesTab = observer(() => {
   };
 
   return (
-    <VStack gap={4} p={4} alignItems="start">
-      <Box w="full" maxW="prose" borderBottom={`1px solid ${colors.borderColor}`} pb={8}>
+    <MetadataTabLayout>
+      <MetadataSection
+        maxW="prose"
+        icon={StickyNote}
+        title={t('editor.tabs.notes')}
+        description={t('editor.metadataSections.notesHint')}
+      >
         <Field.Root>
           <Field.Label>{t('editor.notes.addNew')}</Field.Label>
           <MarkdownTextarea
@@ -77,9 +84,9 @@ export const BookMetadataNotesTab = observer(() => {
             <Text>{t('editor.notes.addButton')}</Text>
           </Flex>
         </Button>
-      </Box>
+      </MetadataSection>
 
-      <Box mt={4}>
+      <Box w="full" maxW="prose">
         {notes.length === 0 ? (
           <Box
             textAlign="center"
@@ -102,7 +109,7 @@ export const BookMetadataNotesTab = observer(() => {
               border="1px"
               borderColor={colors.borderColor}
               borderRadius="md"
-              bg={colors.textareaHoverBg}
+              bg={colors.editorBgColor}
               mb={3}
               boxShadow={elementStyles.boxShadowSm}
               _hover={{
@@ -120,11 +127,10 @@ export const BookMetadataNotesTab = observer(() => {
                 <Flex gap={2}>
                   <IconButton
                     size="sm"
-                    bg={colors.dialogPrimaryBg}
-                    color="white"
-                    _hover={{ bg: colors.dialogPrimaryHoverBg }}
-                    _active={{ bg: colors.dialogPrimaryActiveBg }}
-                    boxShadow={colors.dialogPrimaryBoxShadow}
+                    variant="ghost"
+                    color={colors.mutedTextColor}
+                    _hover={{ bg: colors.activeItemBg, color: colors.accentColor }}
+                    aria-label={t('editor.notes.editNote')}
                     onClick={() => handleSelectNote(note)}
                     p={2}
                     minW="32px"
@@ -134,11 +140,10 @@ export const BookMetadataNotesTab = observer(() => {
                   </IconButton>
                   <IconButton
                     size="sm"
-                    bg={colors.dialogDangerBg}
-                    color="white"
-                    _hover={{ bg: colors.dialogDangerHoverBg }}
-                    _active={{ bg: colors.dialogDangerActiveBg }}
-                    boxShadow={colors.dialogDangerBoxShadow}
+                    variant="ghost"
+                    color={colors.mutedTextColor}
+                    _hover={{ bg: colors.deleteButtonHoverBg, color: colors.deleteButtonColor }}
+                    aria-label={t('editor.notes.deleteNote')}
                     onClick={() => setNoteToDelete(note)}
                     p={2}
                     minW="32px"
@@ -214,6 +219,6 @@ export const BookMetadataNotesTab = observer(() => {
         isDestructive={true}
         additionalMessage={t('editor.dialogs.noUndo')}
       />
-    </VStack>
+    </MetadataTabLayout>
   );
 });

@@ -3,8 +3,11 @@
 import { MarkdownTextarea } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { useBookMetadataStore, useBookStateStore } from '@/stores';
-import { Box, Field, VStack } from '@chakra-ui/react';
+import { Field } from '@chakra-ui/react';
+import { ClipboardList } from 'lucide-react';
 import { observer } from 'mobx-react';
+
+import { MetadataSection, MetadataTabLayout } from './MetadataLayout';
 
 export const BookMetadataBookPlanTab = observer(() => {
   const { t } = useLocalization();
@@ -20,10 +23,14 @@ export const BookMetadataBookPlanTab = observer(() => {
   };
 
   return (
-    <VStack gap={4} p={4} alignItems="start" w="full">
-      <Box w="full" maxW="page">
+    <MetadataTabLayout>
+      <MetadataSection
+        maxW="page"
+        icon={ClipboardList}
+        title={t('editor.bookPlan.label')}
+        description={t('editor.metadataSections.bookPlanHint')}
+      >
         <Field.Root>
-          <Field.Label>{t('editor.bookPlan.label')}</Field.Label>
           <MarkdownTextarea
             value={bookPlan}
             onChange={e => handleChange(e.target.value)}
@@ -31,7 +38,7 @@ export const BookMetadataBookPlanTab = observer(() => {
             minHeight="400px"
           />
         </Field.Root>
-      </Box>
-    </VStack>
+      </MetadataSection>
+    </MetadataTabLayout>
   );
 });

@@ -18,9 +18,11 @@ import {
   Text,
   VStack,
 } from '@chakra-ui/react';
-import { Edit2, Plus, Trash2 } from 'lucide-react';
+import { Edit2, Plus, Trash2, Users } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { RefObject, useRef, useState } from 'react';
+
+import { MetadataSection, MetadataTabLayout } from './MetadataLayout';
 
 interface StoryElement {
   id: string;
@@ -103,92 +105,89 @@ export const BookMetadataStoryElementsTab = observer(() => {
       : storyElements.filter(element => element.type === filterType);
 
   return (
-    <VStack gap={4} p={4} w="full" alignItems="start">
-      <VStack
-        w="full"
+    <MetadataTabLayout>
+      <MetadataSection
         maxW="prose"
-        alignItems="start"
-        gap={4}
-        borderBottom={`1px solid ${colors.borderColor}`}
-        pb={8}
+        icon={Users}
+        title={t('editor.tabs.storyElements')}
+        description={t('editor.metadataSections.storyElementsHint')}
       >
-        <Field.Root mb={2}>
-          <Field.Label>{t('editor.storyElements.addNew')}</Field.Label>
-        </Field.Root>
-        <Flex gap={4} w="full" direction={{ base: 'column', sm: 'row' }}>
-          <Box w={{ base: 'full', sm: '200px' }} flexShrink={0}>
-            <Field.Root>
-              <Field.Label>{t('editor.storyElements.type')}</Field.Label>
-              <Select.Root
-                collection={elementTypes}
-                size="md"
-                value={[newElement.type]}
-                onValueChange={e =>
-                  setNewElement({
-                    ...newElement,
-                    type: e.value[0] as StoryElement['type'],
-                  })
-                }
-              >
-                <Select.HiddenSelect />
-                <Select.Control w="full">
-                  <Select.Trigger>
-                    <Select.ValueText>
-                      {t(`editor.storyElements.${newElement.type}`) || newElement.type}
-                    </Select.ValueText>
-                  </Select.Trigger>
-                  <Select.IndicatorGroup>
-                    <Select.Indicator />
-                  </Select.IndicatorGroup>
-                </Select.Control>
-                <Portal>
-                  <Select.Positioner style={{ zIndex: 2000 }}>
-                    <Select.Content>
-                      {elementTypes.items.map(type => (
-                        <Select.Item item={type} key={type.value}>
-                          {t(`editor.storyElements.${type.value}`) || type.label}
-                          <Select.ItemIndicator />
-                        </Select.Item>
-                      ))}
-                    </Select.Content>
-                  </Select.Positioner>
-                </Portal>
-              </Select.Root>
-            </Field.Root>
-          </Box>
+        <VStack w="full" alignItems="start" gap={4}>
+          <Flex gap={4} w="full" direction={{ base: 'column', sm: 'row' }}>
+            <Box w={{ base: 'full', sm: '200px' }} flexShrink={0}>
+              <Field.Root>
+                <Field.Label>{t('editor.storyElements.type')}</Field.Label>
+                <Select.Root
+                  collection={elementTypes}
+                  size="md"
+                  value={[newElement.type]}
+                  onValueChange={e =>
+                    setNewElement({
+                      ...newElement,
+                      type: e.value[0] as StoryElement['type'],
+                    })
+                  }
+                >
+                  <Select.HiddenSelect />
+                  <Select.Control w="full">
+                    <Select.Trigger>
+                      <Select.ValueText>
+                        {t(`editor.storyElements.${newElement.type}`) || newElement.type}
+                      </Select.ValueText>
+                    </Select.Trigger>
+                    <Select.IndicatorGroup>
+                      <Select.Indicator />
+                    </Select.IndicatorGroup>
+                  </Select.Control>
+                  <Portal>
+                    <Select.Positioner style={{ zIndex: 2000 }}>
+                      <Select.Content>
+                        {elementTypes.items.map(type => (
+                          <Select.Item item={type} key={type.value}>
+                            {t(`editor.storyElements.${type.value}`) || type.label}
+                            <Select.ItemIndicator />
+                          </Select.Item>
+                        ))}
+                      </Select.Content>
+                    </Select.Positioner>
+                  </Portal>
+                </Select.Root>
+              </Field.Root>
+            </Box>
 
-          <Input
-            label={t('editor.storyElements.name')}
-            value={newElement.name}
-            onChange={e => setNewElement({ ...newElement, name: e.target.value })}
-            placeholder={t('editor.storyElements.namePlaceholder')}
-          />
-        </Flex>
-        <Field.Root>
-          <Field.Label>{t('editor.storyElements.description')}</Field.Label>
-          <MarkdownTextarea
-            value={newElement.description}
-            onChange={e => setNewElement({ ...newElement, description: e.target.value })}
-            placeholder={t('editor.storyElements.descriptionPlaceholder')}
-            minHeight="120px"
-          />
-        </Field.Root>
-        <Button onClick={handleAddStoryElement} disabled={!newElement.name.trim()}>
-          <Flex gap={2}>
-            <Plus size={16} />
-            <Text>
-              {newElement.type === 'character'
-                ? t('editor.storyElements.addCharacter')
-                : newElement.type === 'place'
-                  ? t('editor.storyElements.addPlace')
-                  : t('editor.storyElements.addItem')}
-            </Text>
+            <Input
+              label={t('editor.storyElements.name')}
+              value={newElement.name}
+              onChange={e => setNewElement({ ...newElement, name: e.target.value })}
+              placeholder={t('editor.storyElements.namePlaceholder')}
+            />
           </Flex>
-        </Button>
-      </VStack>
+          <Field.Root>
+            <Field.Label>{t('editor.storyElements.description')}</Field.Label>
+            <MarkdownTextarea
+              value={newElement.description}
+              onChange={e => setNewElement({ ...newElement, description: e.target.value })}
+              placeholder={t('editor.storyElements.descriptionPlaceholder')}
+              minHeight="120px"
+            />
+          </Field.Root>
+          <Button onClick={handleAddStoryElement} disabled={!newElement.name.trim()}>
+            <Flex gap={2}>
+              <Plus size={16} />
+              <Text>
+                {newElement.type === 'character'
+                  ? t('editor.storyElements.addCharacter')
+                  : newElement.type === 'place'
+                    ? t('editor.storyElements.addPlace')
+                    : t('editor.storyElements.addItem')}
+              </Text>
+            </Flex>
+          </Button>
+        </VStack>
+      </MetadataSection>
 
       {storyElements.length > 0 && (
-        <Flex my={4} gap={4} alignItems="center" w="full">
+        <Flex my={0} gap={4} alignItems="center" w="full">
           <Text fontWeight="medium">{t('editor.storyElements.filterBy')}:</Text>
           <Select.Root
             collection={filterTypes}
@@ -252,7 +251,7 @@ export const BookMetadataStoryElementsTab = observer(() => {
               border="1px"
               borderColor={colors.borderColor}
               borderRadius="md"
-              bg={colors.textareaHoverBg}
+              bg={colors.editorBgColor}
               boxShadow={elementStyles.boxShadowSm}
               _hover={{
                 borderColor: colors.accentColor,
@@ -297,11 +296,9 @@ export const BookMetadataStoryElementsTab = observer(() => {
                 <Flex gap={2}>
                   <IconButton
                     size="sm"
-                    bg={colors.dialogPrimaryBg}
-                    color="white"
-                    _hover={{ bg: colors.dialogPrimaryHoverBg }}
-                    _active={{ bg: colors.dialogPrimaryActiveBg }}
-                    boxShadow={colors.dialogPrimaryBoxShadow}
+                    variant="ghost"
+                    color={colors.mutedTextColor}
+                    _hover={{ bg: colors.activeItemBg, color: colors.accentColor }}
                     onClick={() => handleSelectElement(element)}
                     p={2}
                     minW="32px"
@@ -311,11 +308,9 @@ export const BookMetadataStoryElementsTab = observer(() => {
                   </IconButton>
                   <IconButton
                     size="sm"
-                    bg={colors.dialogDangerBg}
-                    color="white"
-                    _hover={{ bg: colors.dialogDangerHoverBg }}
-                    _active={{ bg: colors.dialogDangerActiveBg }}
-                    boxShadow={colors.dialogDangerBoxShadow}
+                    variant="ghost"
+                    color={colors.mutedTextColor}
+                    _hover={{ bg: colors.deleteButtonHoverBg, color: colors.deleteButtonColor }}
                     onClick={() => setElementToDelete(element)}
                     p={2}
                     minW="32px"
@@ -436,6 +431,6 @@ export const BookMetadataStoryElementsTab = observer(() => {
         isDestructive={true}
         additionalMessage={t('editor.dialogs.noUndo')}
       />
-    </VStack>
+    </MetadataTabLayout>
   );
 });

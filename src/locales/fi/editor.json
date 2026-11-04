@@ -453,6 +453,18 @@
       "image": "Lisää kuva",
       "undo": "Kumoa (Ctrl+Z)",
       "redo": "Tee uudelleen (Ctrl+Shift+Z)"
+    },
+    "metadataSections": {
+      "details": "Kirjan tiedot",
+      "detailsHint": "Nimi, kirjailija, kieli ja kuvaus.",
+      "goal": "Tavoite ja edistyminen",
+      "goalHint": "Aseta sanamäärätavoite ja seuraa etenemistä.",
+      "cover": "Kansikuva",
+      "dedication": "Omistuskirjoitus",
+      "notesHint": "Nopeat ajatukset, taustatyö ja muistutukset.",
+      "storyElementsHint": "Tarinasi henkilöt, paikat ja esineet.",
+      "plotTimelineHint": "Jäsennä juonen käänteet kirjan mittaan.",
+      "bookPlanHint": "Kirjan kokonaissuunnitelma."
     }
   }
 }

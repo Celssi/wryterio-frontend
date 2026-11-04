@@ -8,10 +8,11 @@ import { useLocalization } from '@/hooks';
 import type { PlotTimelinePoint } from '@/models/content';
 import { useBookMetadataStore, useBookStateStore } from '@/stores';
 import { Badge, Box, Field, Flex, IconButton, NativeSelect, Text, VStack } from '@chakra-ui/react';
-import { Edit2, Sparkles, Trash2 } from 'lucide-react';
+import { Edit2, Route, Sparkles, Trash2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { RefObject, useRef, useState } from 'react';
 
+import { MetadataSection, MetadataTabLayout } from './MetadataLayout';
 import {
   CustomActsCard,
   NewPlotPointForm,
@@ -164,9 +165,14 @@ export const BookMetadataPlotTimelineTab = observer(() => {
   };
 
   return (
-    <VStack gap={4} p={4} alignItems="start" w="full">
+    <MetadataTabLayout>
       {/* Description and Generate Template - shown when empty or as option when has timeline */}
-      <Box w="full" maxW="page" borderBottom={`1px solid ${colors.borderColor}`} pb={6}>
+      <MetadataSection
+        maxW="page"
+        icon={Route}
+        title={t('editor.tabs.plotTimeline')}
+        description={t('editor.metadataSections.plotTimelineHint')}
+      >
         <Text mb={4} color={colors.textColor}>
           {t('editor.plotTimeline.description')}
         </Text>
@@ -288,7 +294,7 @@ export const BookMetadataPlotTimelineTab = observer(() => {
             <Text>{t('editor.plotTimeline.generateTemplate')}</Text>
           </Flex>
         </Button>
-      </Box>
+      </MetadataSection>
 
       <CustomActsCard
         customActs={customActs}
@@ -362,7 +368,7 @@ export const BookMetadataPlotTimelineTab = observer(() => {
                       border="1px solid"
                       borderColor={colors.borderColor}
                       borderRadius="md"
-                      bg={colors.textareaHoverBg}
+                      bg={colors.editorBgColor}
                       boxShadow={elementStyles.boxShadowSm}
                       _hover={{
                         borderColor: colors.accentColor,
@@ -420,11 +426,9 @@ export const BookMetadataPlotTimelineTab = observer(() => {
                         <Flex gap={2}>
                           <IconButton
                             size="sm"
-                            bg={colors.dialogPrimaryBg}
-                            color="white"
-                            _hover={{ bg: colors.dialogPrimaryHoverBg }}
-                            _active={{ bg: colors.dialogPrimaryActiveBg }}
-                            boxShadow={colors.dialogPrimaryBoxShadow}
+                            variant="ghost"
+                            color={colors.mutedTextColor}
+                            _hover={{ bg: colors.activeItemBg, color: colors.accentColor }}
                             onClick={() => handleSelectPoint(point)}
                             p={2}
                             minW="32px"
@@ -434,11 +438,12 @@ export const BookMetadataPlotTimelineTab = observer(() => {
                           </IconButton>
                           <IconButton
                             size="sm"
-                            bg={colors.dialogDangerBg}
-                            color="white"
-                            _hover={{ bg: colors.dialogDangerHoverBg }}
-                            _active={{ bg: colors.dialogDangerActiveBg }}
-                            boxShadow={colors.dialogDangerBoxShadow}
+                            variant="ghost"
+                            color={colors.mutedTextColor}
+                            _hover={{
+                              bg: colors.deleteButtonHoverBg,
+                              color: colors.deleteButtonColor,
+                            }}
                             onClick={() => setPointToDelete(point)}
                             p={2}
                             minW="32px"
@@ -593,6 +598,6 @@ export const BookMetadataPlotTimelineTab = observer(() => {
         isDestructive={true}
         additionalMessage={t('editor.dialogs.noUndo')}
       />
-    </VStack>
+    </MetadataTabLayout>
   );
 });

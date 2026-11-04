@@ -453,6 +453,18 @@
       "image": "Insert image",
       "undo": "Undo (Ctrl+Z)",
       "redo": "Redo (Ctrl+Shift+Z)"
+    },
+    "metadataSections": {
+      "details": "Book details",
+      "detailsHint": "Title, author, language and description.",
+      "goal": "Goal & progress",
+      "goalHint": "Set a word count target and track it.",
+      "cover": "Cover",
+      "dedication": "Dedication",
+      "notesHint": "Quick thoughts, research and reminders.",
+      "storyElementsHint": "Characters, places and items in your story.",
+      "plotTimelineHint": "Structure your plot beats along the book.",
+      "bookPlanHint": "Your overall plan for the book."
     }
   }
 }
