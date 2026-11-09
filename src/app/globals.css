@@ -401,6 +401,11 @@ select:focus-visible,
   }
 }
 
+/* Popover: ensure floating positioner sits above page content. */
+[data-scope='popover'][data-part='positioner'] {
+  z-index: 1500 !important;
+}
+
 /* Menus: one polished panel style for every Chakra menu. */
 [data-scope='menu'][data-part='content'] {
   min-width: 220px;

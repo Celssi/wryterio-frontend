@@ -165,7 +165,7 @@ function BookHeaderNav({
           />
         </Popover.Trigger>
         <Portal>
-          <Popover.Positioner zIndex="popover">
+          <Popover.Positioner>
             <Popover.Content
               w="min(400px, calc(100vw - 2rem))"
               maxW="400px"
