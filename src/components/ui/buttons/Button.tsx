@@ -4,7 +4,8 @@ import { Button as ChakraButton, ButtonProps as ChakraButtonProps } from '@chakr
 import { ReactNode } from 'react';
 
 // Define our custom variant types
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+export type ButtonVariant =
+  'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'dangerOutline';
 
 // Separate interface for theme-dependent style props
 interface ThemeStyleProps {
@@ -77,6 +78,16 @@ const getVariantStyles = (variant: ButtonVariant, themeProps: ThemeStyleProps) =
       },
       boxShadow: elementStyles.boxShadowSm,
     },
+    // Same shape as `outline`, in danger colours: for destructive actions that
+    // sit next to an outline button (e.g. "Remove cover" beside "Replace").
+    dangerOutline: {
+      borderColor: colors.dangerBorderColor,
+      color: colors.deleteButtonColor,
+      bg: 'var(--wr-surface)',
+      _hover: {
+        bg: colors.deleteButtonHoverBg,
+      },
+    },
   };
 
   return variantStyles[variant];
@@ -89,6 +100,7 @@ const chakraVariantMap: Record<ButtonVariant, ChakraButtonProps['variant']> = {
   outline: 'outline',
   ghost: 'ghost',
   danger: 'solid',
+  dangerOutline: 'outline',
 };
 
 // Define minimum sizes that meet accessibility standards

@@ -276,11 +276,11 @@ function BookCoverField({
         borderColor={colors.borderColor}
         boxShadow={elementStyles.boxShadowMd}
       />
-      <VStack align="start" gap={3} minW={0}>
+      <VStack align="start" gap={3} minW={0} flex={1} w={{ base: 'full', sm: 'auto' }}>
         <Text fontSize="sm" color={colors.mutedTextColor}>
           {t('editor.cover.hint')}
         </Text>
-        <Flex gap={2} wrap="wrap">
+        <Flex gap={2} wrap="wrap" align="center">
           <Button
             size="sm"
             variant="outline"
@@ -288,20 +288,19 @@ function BookCoverField({
             disabled={isUploading}
           >
             <Flex align="center" gap={2}>
-              <ImagePlus size={16} />
+              <ImagePlus size={16} aria-hidden="true" />
               <Text>{t('editor.cover.replace')}</Text>
             </Flex>
           </Button>
           <Button
             size="sm"
-            variant="ghost"
-            color={colors.deleteButtonColor}
-            _hover={{ bg: colors.deleteButtonHoverBg }}
+            variant="dangerOutline"
             onClick={handleRemoveCover}
             disabled={isRemoving}
+            aria-busy={isRemoving || undefined}
           >
             <Flex align="center" gap={2}>
-              <Trash2 size={16} />
+              <Trash2 size={16} aria-hidden="true" />
               <Text>{t('editor.cover.remove')}</Text>
             </Flex>
           </Button>
