@@ -123,6 +123,7 @@ const EditorOpenChapter = observer(
     showSettingsBar: boolean;
   }) => {
     const { colors } = useThemeValues();
+    const { t } = useLocalization();
     const editorStateStore = useEditorStateStore();
     const chapterOperationsStore = useChapterOperationsStore();
     const surface = editorSurfaceStyle(isFullscreen);
@@ -163,7 +164,7 @@ const EditorOpenChapter = observer(
                   height: '24px',
                 },
               }}
-              aria-label="Exit fullscreen"
+              aria-label={t('editor.tooltips.exitFullscreen')}
             />
           </Box>
         )}
@@ -189,6 +190,7 @@ const EditorOpenChapter = observer(
           flex="1"
           p="0"
           chapterId={chapter.id}
+          chapterTitle={chapter.title}
           content={chapter.content || ''}
           targetWordCount={chapter.targetWordCount}
           isFullscreen={isFullscreen}

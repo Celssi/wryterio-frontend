@@ -85,20 +85,32 @@ export const Navbar = () => {
 
         {/* Mobile Navigation Toggle */}
         <Button
-          display={{ base: 'block', md: 'none' }}
+          display={{ base: 'inline-flex', md: 'none' }}
+          alignItems="center"
+          justifyContent="center"
           variant="ghost"
           onClick={toggleMobileMenu}
-          p={2}
-          minW="auto"
+          aria-label={isMobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-main-navigation"
+          p={0}
+          minW="44px"
+          w="44px"
+          h="44px"
           color={colors.navbarMobileMenuButtonColor}
           _hover={{ bg: colors.navbarMobileMenuButtonHoverBg }}
         >
-          {isMobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
+          {isMobileMenuOpen ? (
+            <FiX size={24} aria-hidden="true" />
+          ) : (
+            <FiMenu size={24} aria-hidden="true" />
+          )}
         </Button>
 
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
           <Box
+            id="mobile-main-navigation"
             display={{ base: 'block', md: 'none' }}
             position="fixed"
             top="16"

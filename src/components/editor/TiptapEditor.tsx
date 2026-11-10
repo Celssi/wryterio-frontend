@@ -16,6 +16,17 @@ interface TiptapEditorProps {
   onChangeAction: (content: string) => void;
   /** Uploads an image for the chapter; enables the image button when given. */
   onImageUpload?: (file: File) => Promise<string | null>;
+  /** Accessible name for the writing surface, e.g. "Chapter text: 18 – Title". */
+  ariaLabel?: string;
+}
+
+function editorAttributes(ariaLabel?: string): Record<string, string> {
+  return {
+    class: 'tiptap-editor-content',
+    role: 'textbox',
+    'aria-multiline': 'true',
+    ...(ariaLabel ? { 'aria-label': ariaLabel } : {}),
+  };
 }
 
 export const TiptapEditor = ({
@@ -24,6 +35,7 @@ export const TiptapEditor = ({
   placeholder = 'Start writing here...',
   onChangeAction,
   onImageUpload,
+  ariaLabel,
 }: TiptapEditorProps) => {
   const { isDark, colors } = useColorModeHelpers();
   const onChangeRef = useRef(onChangeAction);
@@ -48,9 +60,7 @@ export const TiptapEditor = ({
       ],
       content,
       editorProps: {
-        attributes: {
-          class: 'tiptap-editor-content',
-        },
+        attributes: editorAttributes(ariaLabel),
       },
       onCreate: ({ editor: activeEditor }) => {
         lastEmittedContentRef.current = activeEditor.getHTML();
@@ -86,6 +96,12 @@ export const TiptapEditor = ({
     },
     [chapterId, placeholder]
   );
+
+  // Keep the accessible name in sync when the chapter is renamed (without recreating the editor).
+  useEffect(() => {
+    if (!editor || editor.isDestroyed) return;
+    editor.setOptions({ editorProps: { attributes: editorAttributes(ariaLabel) } });
+  }, [editor, ariaLabel]);
 
   // Keep TipTap in sync when chapter content changes externally (e.g. import update).
   useEffect(() => {
@@ -128,6 +144,9 @@ export const TiptapEditor = ({
       width="100%"
       height="100%"
       position="relative"
+      display="flex"
+      flexDirection="column"
+      minH={0}
       style={
         {
           '--tiptap-blockquote-border': colors.editorBlockquoteBorderColor,
@@ -144,7 +163,8 @@ export const TiptapEditor = ({
 
       <Box
         ref={scrollRef}
-        h="calc(100% - 50px)"
+        flex="1"
+        minH={0}
         overflowY="auto"
         bg={isDark ? 'transparent' : colors.editorBgColor}
         borderRadius="md"

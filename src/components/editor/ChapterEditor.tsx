@@ -17,7 +17,7 @@ import {
 import { auth } from '@/services';
 import { useBookStateStore } from '@/stores';
 import { countWords } from '@/utils/wordCountUtils';
-import { Box, BoxProps, Flex } from '@chakra-ui/react';
+import { Box, BoxProps, Flex, Text } from '@chakra-ui/react';
 import { m } from 'framer-motion';
 import { observer } from 'mobx-react';
 
@@ -120,6 +120,7 @@ function dangerEditorMotion(
 
 interface ChapterEditorProps extends BoxProps {
   chapterId: string;
+  chapterTitle?: string;
   content: string;
   targetWordCount?: string;
   isFullscreen: boolean;
@@ -130,6 +131,7 @@ interface ChapterEditorProps extends BoxProps {
 export const ChapterEditor = observer(
   ({
     chapterId,
+    chapterTitle,
     content,
     targetWordCount,
     isFullscreen,
@@ -222,6 +224,24 @@ export const ChapterEditor = observer(
           pb={shell.contentPb}
           px={4}
         >
+          {chapterTitle && (
+            <Text
+              display={{ base: 'block', md: isFullscreen ? 'block' : 'none' }}
+              textAlign="center"
+              fontSize="sm"
+              fontWeight="semibold"
+              color={colors.headingColor}
+              truncate
+              mb={1}
+              px={2}
+              title={chapterTitle}
+            >
+              <Box as="span" className="sr-only">
+                {t('editor.a11y.currentChapter')}:{' '}
+              </Box>
+              {chapterTitle}
+            </Text>
+          )}
           <Flex justifyContent="center" mb={{ base: 3, md: 2 }}>
             <WordCountDisplay currentWordCount={wordCount} targetWordCount={targetWordCount} />
           </Flex>
@@ -251,6 +271,11 @@ export const ChapterEditor = observer(
               onChangeAction={handleEditorChangeWithDangerMode}
               onImageUpload={bookId ? handleImageUpload : undefined}
               placeholder={t('editor.placeholders.chapterContent')}
+              ariaLabel={
+                chapterTitle
+                  ? t('editor.a11y.chapterTextNamed', { title: chapterTitle })
+                  : t('editor.a11y.chapterText')
+              }
             />
           </MotionBox>
         </Box>

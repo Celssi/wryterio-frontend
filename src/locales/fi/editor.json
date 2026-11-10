@@ -343,8 +343,18 @@
       "formatPdf": "PDF-kirja (.pdf)",
       "formatEpub": "EPUB e-kirja (.epub)",
       "formatMarkdown": "Markdown-dokumentti (.md)",
-      "exportButton": "Vie Kirja",
-      "downloadReady": "Vientisi on valmis ladattavaksi"
+      "exportButton": "Vie kirja",
+      "downloadReady": "Vientisi on valmis ladattavaksi",
+      "statusIdle": "Valmis vietäväksi: {format}",
+      "statusExporting": "Luodaan tiedostoa: {format}…",
+      "statusSuccess": "Vienti valmis. Tiedosto ladattiin laitteellesi.",
+      "statusError": "Vienti epäonnistui. Yritä uudelleen.",
+      "successToastTitle": "Vienti valmis",
+      "successToastMessage": "Kirjasi vietiin onnistuneesti.",
+      "errorToastTitle": "Vienti epäonnistui",
+      "errorToastMessage": "Kirjan viennissä tapahtui virhe.",
+      "exportAgain": "Vie uudelleen",
+      "close": "Sulje"
     },
     "import": {
       "title": "Tuo kirja Markdownista",
@@ -465,6 +475,16 @@
       "storyElementsHint": "Tarinasi henkilöt, paikat ja esineet.",
       "plotTimelineHint": "Jäsennä juonen käänteet kirjan mittaan.",
       "bookPlanHint": "Kirjan kokonaissuunnitelma."
+    },
+    "a11y": {
+      "chapterText": "Luvun teksti",
+      "chapterTextNamed": "Luvun teksti: {title}",
+      "currentChapter": "Nykyinen luku"
+    },
+    "searchResults": {
+      "chapters": "{count, plural, one {# osuva luku} other {# osuvaa lukua}}",
+      "books": "Kirjat",
+      "summary": "Haullasi löytyi {chapters, plural, one {# luku} other {# lukua}} ja {books, plural, one {# kirja} other {# kirjaa}}."
     }
   }
 }

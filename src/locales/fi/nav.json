@@ -14,6 +14,8 @@
     "account": "Tili",
     "legal": "Lakitiedot",
     "toggleMenu": "Vaihda valikko",
-    "otherProjects": "Muut projektit"
+    "otherProjects": "Muut projektit",
+    "openMenu": "Avaa päävalikko",
+    "closeMenu": "Sulje päävalikko"
   }
 }

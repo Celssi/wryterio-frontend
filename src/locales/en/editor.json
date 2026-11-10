@@ -344,7 +344,17 @@
       "formatEpub": "EPUB e-book (.epub)",
       "formatMarkdown": "Markdown document (.md)",
       "exportButton": "Export Book",
-      "downloadReady": "Your export is ready for download"
+      "downloadReady": "Your export is ready for download",
+      "statusIdle": "Ready to export: {format}",
+      "statusExporting": "Creating your {format} file…",
+      "statusSuccess": "Export complete. The file was downloaded to your device.",
+      "statusError": "Export failed. Please try again.",
+      "successToastTitle": "Export complete",
+      "successToastMessage": "Your book has been exported successfully.",
+      "errorToastTitle": "Export failed",
+      "errorToastMessage": "There was an error exporting your book.",
+      "exportAgain": "Export again",
+      "close": "Close"
     },
     "import": {
       "title": "Import Book from Markdown",
@@ -465,6 +475,16 @@
       "storyElementsHint": "Characters, places and items in your story.",
       "plotTimelineHint": "Structure your plot beats along the book.",
       "bookPlanHint": "Your overall plan for the book."
+    },
+    "a11y": {
+      "chapterText": "Chapter text",
+      "chapterTextNamed": "Chapter text: {title}",
+      "currentChapter": "Current chapter"
+    },
+    "searchResults": {
+      "chapters": "{count, plural, one {# matching chapter} other {# matching chapters}}",
+      "books": "Books",
+      "summary": "{chapters, plural, one {# chapter} other {# chapters}} and {books, plural, one {# book} other {# books}} match your search."
     }
   }
 }
