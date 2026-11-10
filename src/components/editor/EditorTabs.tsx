@@ -2,14 +2,15 @@
 
 import { useColorModeHelpers } from '@/components/editor/hooks';
 import { IconButton } from '@/components/editor/ui';
-import { useLocalization } from '@/hooks';
+import { ScrollHintArrows } from '@/components/ui';
+import { scrollItemIntoStrip, useLocalization, useScrollHints } from '@/hooks';
 import { Chapter } from '@/models';
 import { useBookStateStore, useEditorStateStore } from '@/stores';
 import { countWords, getStatusHexColor } from '@/utils';
 import { Box, Flex, Tabs, Text } from '@chakra-ui/react';
 import { Book, FileText, Maximize2, Settings, X } from 'lucide-react';
 import { observer } from 'mobx-react';
-import { MouseEvent as ReactMouseEvent, useEffect } from 'react';
+import { MouseEvent as ReactMouseEvent, useEffect, useRef } from 'react';
 
 interface EditorTabsProps {
   openChapters: Chapter[];
@@ -32,6 +33,9 @@ export const EditorTabs = observer(
 
     const { isDark, colors } = useColorModeHelpers();
     const { t } = useLocalization();
+    const listRef = useRef<HTMLDivElement>(null);
+    const hasScrolledOnceRef = useRef(false);
+    const scrollHints = useScrollHints(listRef);
 
     // Add ESC key handler for fullscreen
     useEffect(() => {
@@ -62,6 +66,22 @@ export const EditorTabs = observer(
     const currentValue = isBookMetadataVisible
       ? 'book-metadata'
       : currentChapter?.id || openChapters[0]?.id || '';
+
+    // Keep the active tab visible inside the (mobile) horizontal tab strip when a
+    // book is opened, a chapter is switched or tabs are added/closed.
+    const openChapterCount = openChapters.length;
+    useEffect(() => {
+      const list = listRef.current;
+      if (!list || !currentValue) return;
+      const frame = requestAnimationFrame(() => {
+        const tab = Array.from(list.querySelectorAll<HTMLElement>('[data-tab-id]')).find(
+          el => el.dataset.tabId === currentValue
+        );
+        scrollItemIntoStrip(list, tab ?? null, hasScrolledOnceRef.current ? 'smooth' : 'auto');
+        hasScrolledOnceRef.current = true;
+      });
+      return () => cancelAnimationFrame(frame);
+    }, [currentValue, openChapterCount]);
 
     // Handle tab change
     const handleTabChange = (value: string) => {
@@ -102,9 +122,10 @@ export const EditorTabs = observer(
               overflow={{ base: 'hidden', md: 'visible' }}
               w="full"
               position="relative"
-              maxWidth={isBookMetadataVisible ? '100%' : 'calc(100% - 70px)'}
+              maxWidth="100%"
             >
               <Tabs.List
+                ref={listRef}
                 className="wr-scroll-strip wr-scroll-strip--mobile-only"
                 css={{
                   display: 'flex',
@@ -127,6 +148,7 @@ export const EditorTabs = observer(
                 {onShowBookMetadata && (
                   <Tabs.Trigger
                     value="book-metadata"
+                    data-tab-id="book-metadata"
                     py={2.5}
                     px={{ base: 3, sm: 4 }}
                     _selected={{
@@ -171,6 +193,7 @@ export const EditorTabs = observer(
                   <Tabs.Trigger
                     key={chapter.id}
                     value={chapter.id}
+                    data-tab-id={chapter.id}
                     py={2.5}
                     px={{ base: 3, sm: 4 }}
                     _selected={{
@@ -242,20 +265,30 @@ export const EditorTabs = observer(
                   </Tabs.Trigger>
                 ))}
               </Tabs.List>
+              <ScrollHintArrows targetRef={listRef} bg={colors.subHeaderBg} {...scrollHints} />
             </Box>
 
             {/* Tab Controls */}
             {!isBookMetadataVisible && (
-              <Flex align="center" mx={3} flexShrink={0} minWidth="65px" justify="flex-end">
+              <Flex
+                align="center"
+                mx={{ base: 2, md: 3 }}
+                flexShrink={0}
+                minWidth="65px"
+                justify="flex-end"
+              >
                 {/* Settings button */}
                 <IconButton
                   icon={Settings}
                   onClick={editorStateStore.toggleSettingsBar}
                   size="sm"
+                  minW={{ base: '44px', md: '36px' }}
+                  h={{ base: '44px', md: '36px' }}
                   aria-label={t('editor.tooltips.settings')}
+                  aria-pressed={editorStateStore.showSettingsBar}
                   title={t('editor.tooltips.settings')}
                   css={{
-                    marginRight: '8px',
+                    marginRight: '4px',
                     '&:hover': {
                       bg: colors.tabHoverBg,
                     },
@@ -268,6 +301,9 @@ export const EditorTabs = observer(
                     icon={Maximize2}
                     onClick={() => editorStateStore.setFullscreen(!editorStateStore.isFullscreen)}
                     size="sm"
+                    minW={{ base: '44px', md: '36px' }}
+                    h={{ base: '44px', md: '36px' }}
+                    mr={0}
                     aria-label={t('editor.tooltips.fullscreen')}
                     title={t('editor.tooltips.fullscreen')}
                     css={{

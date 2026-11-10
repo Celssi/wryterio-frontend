@@ -374,22 +374,32 @@ select:focus-visible,
 
 /* Horizontally scrollable strips: hide the bar, keep scrolling, fade the edges. */
 .wr-scroll-strip {
+  --wr-fade-start: 0px;
+  --wr-fade-end: 0px;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  scroll-padding-inline: 32px;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 16px,
-    #000 calc(100% - 16px),
+    #000 var(--wr-fade-start),
+    #000 calc(100% - var(--wr-fade-end)),
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0,
-    #000 16px,
-    #000 calc(100% - 16px),
+    #000 var(--wr-fade-start),
+    #000 calc(100% - var(--wr-fade-end)),
     transparent 100%
   );
+}
+/* Fade only the edge that actually hides content (set by useScrollHints). */
+.wr-scroll-strip[data-overflow-start] {
+  --wr-fade-start: 36px;
+}
+.wr-scroll-strip[data-overflow-end] {
+  --wr-fade-end: 36px;
 }
 .wr-scroll-strip::-webkit-scrollbar {
   display: none;
@@ -465,4 +475,19 @@ select:focus-visible,
 }
 [data-scope='menu'][data-part='item'][data-value='delete'] > svg {
   color: currentColor;
+}
+
+/* Small inline spinner (e.g. export status). */
+@keyframes wr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.wr-spin {
+  animation: wr-spin 0.9s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wr-spin {
+    animation-duration: 2.4s;
+  }
 }

@@ -1,6 +1,8 @@
 {
   "common": {
-    "untitledBook": "Nimetön kirja"
+    "untitledBook": "Nimetön kirja",
+    "scrollLeft": "Vieritä vasemmalle",
+    "scrollRight": "Vieritä oikealle"
   },
   "errorPage": {
     "title": "Jotain meni pieleen",

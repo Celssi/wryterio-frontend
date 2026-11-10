@@ -1,6 +1,8 @@
 {
   "common": {
-    "untitledBook": "Untitled Book"
+    "untitledBook": "Untitled Book",
+    "scrollLeft": "Scroll left",
+    "scrollRight": "Scroll right"
   },
   "errorPage": {
     "title": "Something went wrong",

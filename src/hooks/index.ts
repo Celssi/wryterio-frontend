@@ -4,3 +4,4 @@
 
 export * from './useLocalization';
 export * from './useToast';
+export * from './useScrollHints';

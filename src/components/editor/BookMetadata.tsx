@@ -7,8 +7,8 @@ import {
   BookMetadataPlotTimelineTab,
   BookMetadataStoryElementsTab,
 } from '@/components';
-import { useThemeValues } from '@/components/ui';
-import { useLocalization } from '@/hooks';
+import { ScrollHintArrows, useThemeValues } from '@/components/ui';
+import { useLocalization, useScrollHints } from '@/hooks';
 import { useBookStateStore } from '@/stores';
 import { Box, BoxProps, Tabs } from '@chakra-ui/react';
 import { observer } from 'mobx-react';
@@ -30,6 +30,7 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
   const [activeTab, setActiveTab] = useState(0);
   const listRef = useRef<HTMLDivElement>(null);
   const { currentBook } = useBookStateStore();
+  const scrollHints = useScrollHints(listRef, currentBook?.id);
 
   if (!currentBook) return null;
 
@@ -60,55 +61,58 @@ export const BookMetadata = observer(({ ...props }: BoxProps) => {
         borderBottom="1px"
         borderColor={colors.borderColor}
       >
-        <Tabs.List
-          ref={listRef}
-          className="wr-scroll-strip"
-          display="flex"
-          position="relative"
-          flexWrap="nowrap"
-          overflowX="auto"
-          overflowY="hidden"
-          w="full"
-          maxW="100%"
-          minW={0}
-          gap={0}
-          css={{ WebkitOverflowScrolling: 'touch', overscrollBehaviorX: 'contain' }}
-        >
-          {[
-            { value: '0', label: t('editor.tabs.basicInfo') },
-            { value: '1', label: t('editor.tabs.notes') },
-            { value: '2', label: t('editor.tabs.storyElements') },
-            { value: '3', label: t('editor.tabs.plotTimeline') },
-            { value: '4', label: t('editor.tabs.bookPlan') },
-          ].map(tab => (
-            <Tabs.Trigger
-              key={tab.value}
-              value={tab.value}
-              py={2.5}
-              px={{ base: 3, sm: 4 }}
-              fontSize="sm"
-              flexShrink={0}
-              whiteSpace="nowrap"
-              transition="all 0.15s ease"
-              _selected={{
-                color: colors.activeTabColor,
-                fontWeight: 'semibold',
-                borderColor: colors.activeTabColor,
-              }}
-              _hover={{ color: colors.headingColor }}
-            >
-              {tab.label}
-            </Tabs.Trigger>
-          ))}
-          <Tabs.Indicator
-            mt="-1.5px"
-            height="2.5px"
-            bg={colors.tabIndicatorColor}
-            borderRadius="1px"
-            boxShadow={`0 0 6px ${colors.tabIndicatorColor}40`}
-            transition="all 0.25s cubic-bezier(0.4, 0, 0.2, 1)"
-          />
-        </Tabs.List>
+        <Box position="relative" minW={0} maxW="100%">
+          <Tabs.List
+            ref={listRef}
+            className="wr-scroll-strip"
+            display="flex"
+            position="relative"
+            flexWrap="nowrap"
+            overflowX="auto"
+            overflowY="hidden"
+            w="full"
+            maxW="100%"
+            minW={0}
+            gap={0}
+            css={{ WebkitOverflowScrolling: 'touch', overscrollBehaviorX: 'contain' }}
+          >
+            {[
+              { value: '0', label: t('editor.tabs.basicInfo') },
+              { value: '1', label: t('editor.tabs.notes') },
+              { value: '2', label: t('editor.tabs.storyElements') },
+              { value: '3', label: t('editor.tabs.plotTimeline') },
+              { value: '4', label: t('editor.tabs.bookPlan') },
+            ].map(tab => (
+              <Tabs.Trigger
+                key={tab.value}
+                value={tab.value}
+                py={2.5}
+                px={{ base: 3, sm: 4 }}
+                fontSize="sm"
+                flexShrink={0}
+                whiteSpace="nowrap"
+                transition="all 0.15s ease"
+                _selected={{
+                  color: colors.activeTabColor,
+                  fontWeight: 'semibold',
+                  borderColor: colors.activeTabColor,
+                }}
+                _hover={{ color: colors.headingColor }}
+              >
+                {tab.label}
+              </Tabs.Trigger>
+            ))}
+            <Tabs.Indicator
+              mt="-1.5px"
+              height="2.5px"
+              bg={colors.tabIndicatorColor}
+              borderRadius="1px"
+              boxShadow={`0 0 6px ${colors.tabIndicatorColor}40`}
+              transition="all 0.25s cubic-bezier(0.4, 0, 0.2, 1)"
+            />
+          </Tabs.List>
+          <ScrollHintArrows targetRef={listRef} bg={colors.subHeaderBg} {...scrollHints} />
+        </Box>
 
         <Tabs.Content value="0" minW={0} maxW="100%">
           <BookMetadataBasicTab />

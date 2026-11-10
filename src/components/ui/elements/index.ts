@@ -9,3 +9,4 @@ export { default as Textarea } from './Textarea';
 export { MarkdownTextarea } from '../MarkdownTextarea';
 export * from './Tooltip';
 export * from './ItemOverflowMenu';
+export * from './ScrollHintArrows';
