@@ -3,10 +3,11 @@
 import { useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { Book } from '@/models';
-import { useBookStateStore, useUIStateStore } from '@/stores';
+import { useBookListStore, useBookStateStore, useUIStateStore } from '@/stores';
 import {
   Badge,
   Box,
+  chakra,
   CloseButton,
   Drawer,
   Flex,
@@ -16,9 +17,9 @@ import {
   Stack,
   Text,
 } from '@chakra-ui/react';
-import { Search } from 'lucide-react';
+import { FileText, Search } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
-import { useId, useState } from 'react';
+import { Fragment, useId, useState } from 'react';
 
 import { BookList } from './BookList';
 
@@ -121,6 +122,150 @@ function PanelHeader({
   );
 }
 
+interface ChapterHit {
+  bookId: string;
+  bookTitle: string;
+  chapterId: string;
+  chapterTitle: string;
+}
+
+const MAX_CHAPTER_HITS = 20;
+
+function findChapterHits(books: Book[], needle: string): ChapterHit[] {
+  if (!needle) return [];
+  const hits: ChapterHit[] = [];
+  for (const book of books) {
+    for (const chapter of book.chapters) {
+      if (chapter.title.toLocaleLowerCase().includes(needle)) {
+        hits.push({
+          bookId: book.id,
+          bookTitle: book.title,
+          chapterId: chapter.id,
+          chapterTitle: chapter.title,
+        });
+        if (hits.length >= MAX_CHAPTER_HITS) return hits;
+      }
+    }
+  }
+  return hits;
+}
+
+/** Wraps the first case-insensitive match of `needle` in <mark>. */
+function HighlightedText({ text, needle }: { text: string; needle: string }) {
+  const index = needle ? text.toLocaleLowerCase().indexOf(needle) : -1;
+  if (index < 0) return <>{text}</>;
+  return (
+    <Fragment>
+      {text.slice(0, index)}
+      <Box
+        as="mark"
+        bg="accentSubtle"
+        color="inherit"
+        borderRadius="2px"
+        px="1px"
+        fontWeight="semibold"
+      >
+        {text.slice(index, index + needle.length)}
+      </Box>
+      {text.slice(index + needle.length)}
+    </Fragment>
+  );
+}
+
+const ChapterSearchResults = observer(
+  ({
+    hits,
+    needle,
+    currentChapterId,
+    onAfterSelect,
+  }: {
+    hits: ChapterHit[];
+    needle: string;
+    currentChapterId: string | null;
+    onAfterSelect?: () => void;
+  }) => {
+    const { t } = useLocalization();
+    const bookListStore = useBookListStore();
+    const headingId = useId();
+    if (hits.length === 0) return null;
+
+    return (
+      <Box as="section" aria-labelledby={headingId} mb={3}>
+        <Text
+          id={headingId}
+          as="h3"
+          fontSize="xs"
+          fontWeight="semibold"
+          textTransform="uppercase"
+          letterSpacing="0.06em"
+          color="inkMuted"
+          px={2}
+          pt={1}
+          pb={1.5}
+        >
+          {t('editor.searchResults.chapters', { count: hits.length })}
+        </Text>
+        <Stack as="ul" gap={1} listStyleType="none" m={0} p={0}>
+          {hits.map(hit => {
+            const isCurrent = hit.chapterId === currentChapterId;
+            return (
+              <Box as="li" key={`${hit.bookId}-${hit.chapterId}`}>
+                <chakra.button
+                  type="button"
+                  w="full"
+                  minH="44px"
+                  display="flex"
+                  alignItems="center"
+                  gap={2.5}
+                  px={2.5}
+                  py={2}
+                  textAlign="left"
+                  borderRadius="control"
+                  borderWidth="1px"
+                  borderColor={isCurrent ? 'accent' : 'line'}
+                  bg={isCurrent ? 'accentSubtle' : 'canvas'}
+                  cursor="pointer"
+                  _hover={{ bg: 'accentSubtle' }}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  onClick={async () => {
+                    await bookListStore.openChapterInBook(hit.bookId, hit.chapterId);
+                    onAfterSelect?.();
+                  }}
+                >
+                  <Box flexShrink={0} color="accent">
+                    <FileText size={16} aria-hidden />
+                  </Box>
+                  <Box minW={0} flex="1">
+                    <Text fontSize="sm" color="inkHeading" lineClamp={2}>
+                      <HighlightedText text={hit.chapterTitle} needle={needle} />
+                    </Text>
+                    <Text fontSize="xs" color="inkMuted" truncate>
+                      {hit.bookTitle}
+                    </Text>
+                  </Box>
+                </chakra.button>
+              </Box>
+            );
+          })}
+        </Stack>
+        <Text
+          as="h3"
+          fontSize="xs"
+          fontWeight="semibold"
+          textTransform="uppercase"
+          letterSpacing="0.06em"
+          color="inkMuted"
+          px={2}
+          pt={4}
+          pb={1.5}
+        >
+          {t('editor.searchResults.books')}
+        </Text>
+      </Box>
+    );
+  }
+);
+
 function PanelListContent({
   isLoading,
   hasBooks,
@@ -129,7 +274,11 @@ function PanelListContent({
   currentChapterId,
   expandedBookIds,
   onAfterBookSelect,
+  chapterHits,
+  needle,
 }: {
+  chapterHits: ChapterHit[];
+  needle: string;
   isLoading: boolean;
   hasBooks: boolean;
   visibleBooks: Book[];
@@ -155,13 +304,29 @@ function PanelListContent({
       {t('editor.noSearchResults')}
     </Text>
   ) : (
-    <BookList
-      books={visibleBooks}
-      currentBookId={currentBookId}
-      currentChapterId={currentChapterId}
-      expandedBookIds={expandedBookIds}
-      onAfterBookSelect={onAfterBookSelect}
-    />
+    <>
+      {needle && (
+        <p className="sr-only" role="status">
+          {t('editor.searchResults.summary', {
+            chapters: chapterHits.length,
+            books: visibleBooks.length,
+          })}
+        </p>
+      )}
+      <ChapterSearchResults
+        hits={chapterHits}
+        needle={needle}
+        currentChapterId={currentChapterId}
+        onAfterSelect={onAfterBookSelect}
+      />
+      <BookList
+        books={visibleBooks}
+        currentBookId={currentBookId}
+        currentChapterId={currentChapterId}
+        expandedBookIds={expandedBookIds}
+        onAfterBookSelect={onAfterBookSelect}
+      />
+    </>
   );
 }
 
@@ -184,6 +349,7 @@ export const EditorNavigationPanelBody = observer(
             book.chapters.some(chapter => chapter.title.toLocaleLowerCase().includes(needle))
         )
       : books;
+    const chapterHits = findChapterHits(books, needle);
 
     const showSearch = initialized && books.length > 3;
 
@@ -229,6 +395,8 @@ export const EditorNavigationPanelBody = observer(
             currentChapterId={currentChapter?.id || null}
             expandedBookIds={expandedBookIds}
             onAfterBookSelect={onAfterBookSelect}
+            chapterHits={chapterHits}
+            needle={needle}
           />
         </Box>
       </Flex>

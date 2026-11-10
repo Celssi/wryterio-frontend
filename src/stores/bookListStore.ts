@@ -41,6 +41,14 @@ class BookListStore {
     rootStore.editorStateStore.closeNavigationPanel();
   };
 
+  /** Opens a chapter from any book (used by chapter search results). */
+  openChapterInBook = async (bookId: string, chapterId: string) => {
+    if (bookStateStore.currentBook?.id !== bookId) {
+      await this.switchBook(bookId);
+    }
+    await this.switchChapter(chapterId);
+  };
+
   createChapter = async (bookId: string, t: TranslationFunction) => {
     if (bookStateStore.currentBook?.id !== bookId) {
       await bookStateStore.selectBook(bookId);

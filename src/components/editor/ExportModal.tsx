@@ -11,7 +11,7 @@ import {
 } from '@/services/exportService';
 import { useBookStateStore } from '@/stores';
 import { Box, Dialog, Flex, Stack, Text } from '@chakra-ui/react';
-import { Download, FileDown } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Download, FileDown, Loader2 } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { useState } from 'react';
 
@@ -21,6 +21,22 @@ interface ExportModalProps {
 }
 
 type ExportFormat = 'docx' | 'pdf' | 'epub' | 'markdown';
+type ExportStatus = 'idle' | 'exporting' | 'success' | 'error';
+
+const STATUS_STYLE: Record<
+  ExportStatus,
+  { bg: string; accent: string; icon: typeof Download; spin?: boolean }
+> = {
+  idle: { bg: 'var(--wr-accent-subtle)', accent: 'var(--wr-accent)', icon: Download },
+  exporting: {
+    bg: 'var(--wr-accent-subtle)',
+    accent: 'var(--wr-accent)',
+    icon: Loader2,
+    spin: true,
+  },
+  success: { bg: 'var(--wr-success-subtle)', accent: 'var(--wr-success)', icon: CheckCircle2 },
+  error: { bg: 'var(--wr-danger-subtle)', accent: 'var(--wr-danger)', icon: AlertCircle },
+};
 
 export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
   const bookStateStore = useBookStateStore();
@@ -31,13 +47,20 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
   const headerText = 'var(--wr-accent)';
 
   const [format, setFormat] = useState<ExportFormat>('docx');
-  const [isExporting, setIsExporting] = useState(false);
+  const [status, setStatus] = useState<ExportStatus>('idle');
+  const isExporting = status === 'exporting';
   const toast = useToast();
+
+  const handleClose = () => {
+    if (isExporting) return;
+    setStatus('idle');
+    onClose();
+  };
 
   const handleExport = async () => {
     if (!bookStateStore.currentBook) return;
 
-    setIsExporting(true);
+    setStatus('exporting');
     try {
       const book = bookStateStore.currentBook;
 
@@ -51,14 +74,12 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
         await exportToMarkdown(book);
       }
 
-      toast.success(t('editor.export.downloadReady'), 'Your book has been exported successfully');
-
-      onClose();
+      setStatus('success');
+      toast.success(t('editor.export.successToastTitle'), t('editor.export.successToastMessage'));
     } catch (error) {
       console.error('Export error:', error);
-      toast.error('Export failed', 'There was an error exporting your book');
-    } finally {
-      setIsExporting(false);
+      setStatus('error');
+      toast.error(t('editor.export.errorToastTitle'), t('editor.export.errorToastMessage'));
     }
   };
 
@@ -68,13 +89,22 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
     { value: 'epub', label: t('editor.export.formatEpub') },
     { value: 'markdown', label: t('editor.export.formatMarkdown') },
   ];
+  const formatLabel = formatOptions.find(option => option.value === format)?.label ?? format;
+  const statusStyle = STATUS_STYLE[status];
+  const StatusIcon = statusStyle.icon;
+  const statusText = {
+    idle: t('editor.export.statusIdle', { format: formatLabel }),
+    exporting: t('editor.export.statusExporting', { format: formatLabel }),
+    success: t('editor.export.statusSuccess'),
+    error: t('editor.export.statusError'),
+  }[status];
 
   return (
-    <DialogWrapper isOpen={isOpen} onClose={onClose} pt={{ base: '2vh', md: '10vh' }}>
+    <DialogWrapper isOpen={isOpen} onClose={handleClose} pt={{ base: '2vh', md: '10vh' }}>
       <DialogHeader
         title={t('editor.export.title')}
         icon={FileDown}
-        onClose={onClose}
+        onClose={handleClose}
         bg={headerBg}
         iconBg={headerAccent}
         iconColor={headerText}
@@ -100,7 +130,11 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
                     name="format"
                     value={option.value}
                     checked={format === option.value}
-                    onChange={() => setFormat(option.value)}
+                    disabled={isExporting}
+                    onChange={() => {
+                      setFormat(option.value);
+                      setStatus('idle');
+                    }}
                     aria-label={option.label}
                     style={{ marginRight: '8px' }}
                   />
@@ -112,17 +146,27 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
 
           <Box
             p={3}
-            bg={headerBg}
+            bg={statusStyle.bg}
             borderRadius="md"
             borderLeftWidth="4px"
             borderLeftStyle="solid"
-            borderLeftColor={headerText}
+            borderLeftColor={statusStyle.accent}
             my={4}
+            role={status === 'error' ? 'alert' : 'status'}
+            aria-live={status === 'error' ? 'assertive' : 'polite'}
+            data-export-status={status}
           >
             <Flex align="center" gap={2}>
-              <Download size={16} color={headerText} />
-              <Text fontWeight="bold" fontSize="sm" color={headerText}>
-                {t('editor.export.downloadReady')}
+              <Box
+                as="span"
+                display="inline-flex"
+                flexShrink={0}
+                className={statusStyle.spin ? 'wr-spin' : undefined}
+              >
+                <StatusIcon size={16} color={statusStyle.accent} aria-hidden />
+              </Box>
+              <Text fontWeight="bold" fontSize="sm" color={statusStyle.accent}>
+                {statusText}
               </Text>
             </Flex>
           </Box>
@@ -134,7 +178,9 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
             loading={isExporting}
             disabled={!bookStateStore.currentBook || isExporting}
           >
-            {t('editor.export.exportButton')}
+            {status === 'success' || status === 'error'
+              ? t('editor.export.exportAgain')
+              : t('editor.export.exportButton')}
           </DialogActionButton>
         </Dialog.Footer>
       </Box>
