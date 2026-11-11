@@ -5,7 +5,8 @@ import { auth } from '@/services/firebase';
 import { ErrorCategory, errorService } from './errorService';
 
 /**
- * Service for handling subscription-related operations
+ * Service for handling subscription-related operations.
+ * Free-tier book/chapter caps are client-side; this repo has no firestore.rules.
  */
 class SubscriptionService {
   /**

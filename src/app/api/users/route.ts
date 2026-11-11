@@ -1,17 +1,20 @@
-import { adminAuth, adminDb } from '@/lib/firebase-admin';
+import { adminAuth, adminDb, initAdmin } from '@/lib/firebase-admin';
 import { verifyUserAccess } from '@/utils/apiAuth';
 import { apiRateLimiter, applyRateLimit } from '@/utils/rateLimiter';
+import type { QueryDocumentSnapshot } from 'firebase-admin/firestore';
+import { getStorage } from 'firebase-admin/storage';
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 
-// Enhanced validation schema for user ID
+const BATCH_SIZE = 100;
+const USER_SUBCOLLECTIONS = ['books', 'state'] as const;
+
 const userIdSchema = z
   .string()
   .min(1, 'User ID is required')
   .max(128, 'User ID is too long')
   .regex(/^[a-zA-Z0-9_-]+$/, 'Invalid user ID format');
 
-// Validation schema for user management request
 const userManagementSchema = z.object({
   action: z.enum(['cancelSubscription', 'deleteUser'], {
     message: 'Action must be either cancelSubscription or deleteUser',
@@ -21,7 +24,6 @@ const userManagementSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
-    // Apply rate limiting
     const rateLimitResponse = applyRateLimit(req, apiRateLimiter);
     if (rateLimitResponse) {
       return rateLimitResponse;
@@ -29,7 +31,6 @@ export async function POST(req: NextRequest) {
 
     const body = await req.json();
 
-    // Validate request body
     const result = userManagementSchema.safeParse(body);
     if (!result.success) {
       return NextResponse.json(
@@ -40,7 +41,6 @@ export async function POST(req: NextRequest) {
 
     const { action, userId } = result.data;
 
-    // Verify authentication and authorization
     const authResponse = await verifyUserAccess(req, userId);
     if (authResponse) {
       return authResponse;
@@ -48,7 +48,6 @@ export async function POST(req: NextRequest) {
 
     switch (action) {
       case 'cancelSubscription':
-        // Subscription cancellation via Stripe is no longer supported; respond success
         return NextResponse.json({ success: true });
       case 'deleteUser':
         return await handleDeleteUser(userId);
@@ -59,17 +58,50 @@ export async function POST(req: NextRequest) {
   }
 }
 
+async function deleteCollection(
+  collectionRef: ReturnType<typeof adminDb.collection>
+): Promise<void> {
+  const snapshot = await collectionRef.limit(BATCH_SIZE).get();
+  if (snapshot.empty) return;
+
+  const batch = adminDb.batch();
+  const docs: QueryDocumentSnapshot[] = snapshot.docs;
+  for (const docSnap of docs) {
+    batch.delete(docSnap.ref);
+  }
+  await batch.commit();
+
+  if (snapshot.docs.length >= BATCH_SIZE) {
+    await deleteCollection(collectionRef);
+  }
+}
+
+async function deleteUserStorage(userId: string): Promise<void> {
+  const bucketName = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET;
+  if (!bucketName) {
+    console.warn('Skipping storage delete: NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET is not set');
+    return;
+  }
+
+  initAdmin();
+  const bucket = getStorage().bucket(bucketName);
+  await bucket.deleteFiles({ prefix: `users/${userId}/` });
+}
+
 async function handleDeleteUser(userId: string) {
   try {
-    // Delete user data from Firestore
     const userRef = adminDb.collection('users').doc(userId);
+
+    await Promise.all([
+      ...USER_SUBCOLLECTIONS.map(subName => deleteCollection(userRef.collection(subName))),
+      deleteUserStorage(userId),
+    ]);
+
     await userRef.delete();
 
-    // Try to delete user from Firebase Auth, but don't fail if user doesn't exist
     try {
       await adminAuth.deleteUser(userId);
     } catch (authError: unknown) {
-      // If the error is about user not existing, we can ignore it since the user is already gone
       const firebaseError = authError as { code?: string };
       if (firebaseError.code !== 'auth/user-not-found') {
         throw authError;

@@ -2,11 +2,11 @@ import { FirebaseApp, getApps, initializeApp } from 'firebase/app';
 import {
   createUserWithEmailAndPassword,
   EmailAuthProvider,
-  deleteUser as firebaseDeleteUser,
   signOut as firebaseSignOut,
   getAuth,
   GoogleAuthProvider,
   reauthenticateWithCredential,
+  reauthenticateWithPopup,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
@@ -107,53 +107,27 @@ export const updateUserPassword = async (
   }
 };
 
-export const deleteUserAccount = async (user: User, password: string) => {
+export const reauthenticateForDeletion = async (user: User, password?: string) => {
+  if (user.providerData[0]?.providerId === 'google.com') {
+    await reauthenticateWithPopup(user, googleProvider);
+    return;
+  }
+
+  if (!password) {
+    throw new Error('Password is required to delete account');
+  }
+
   try {
-    // For Google-authenticated users, no password is needed
-    if (user.providerData[0]?.providerId === 'google.com') {
-      try {
-        // Delete the user account
-        await firebaseDeleteUser(user);
-        return true;
-      } catch (error: unknown) {
-        const authError = error as { code?: string; message?: string };
-        // Check if error is due to expired credentials
-        if (
-          authError.code === 'auth/requires-recent-login' ||
-          (authError.message && authError.message.includes('CREDENTIAL_TOO_OLD_LOGIN_AGAIN'))
-        ) {
-          // Re-authenticate with Google
-          const result = await signInWithPopup(auth, googleProvider);
-
-          // Try deletion again with fresh credentials
-          await firebaseDeleteUser(result.user);
-          return true;
-        }
-        throw error;
-      }
+    const credential = EmailAuthProvider.credential(user.email!, password);
+    await reauthenticateWithCredential(user, credential);
+  } catch (error: unknown) {
+    const authError = error as { code?: string };
+    if (authError.code === 'auth/wrong-password' || authError.code === 'auth/invalid-credential') {
+      throw new Error('Incorrect password. Please try again.');
     }
-
-    // For email/password users
-    try {
-      // Re-authenticate user before deletion
-      const credential = EmailAuthProvider.credential(user.email!, password);
-      await reauthenticateWithCredential(user, credential);
-    } catch (error: unknown) {
-      const authError = error as { code?: string };
-      // Handle credential errors separately
-      if (authError.code === 'auth/wrong-password') {
-        throw new Error('Incorrect password. Please try again.');
-      } else if (authError.code === 'auth/too-many-requests') {
-        throw new Error('Too many unsuccessful attempts. Please try again later.');
-      } else {
-        throw error;
-      }
+    if (authError.code === 'auth/too-many-requests') {
+      throw new Error('Too many unsuccessful attempts. Please try again later.');
     }
-
-    // Delete the user account
-    await firebaseDeleteUser(user);
-    return true;
-  } catch (error) {
     throw error;
   }
 };

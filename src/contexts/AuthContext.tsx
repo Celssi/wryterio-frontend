@@ -4,7 +4,7 @@ import { clearSessionCookie, syncSessionCookie } from '@/lib/sessionCookie';
 import { loggingService } from '@/services';
 import {
   auth,
-  deleteUserAccount,
+  reauthenticateForDeletion,
   sendPasswordReset,
   signIn,
   signInWithGoogle,
@@ -13,12 +13,7 @@ import {
   updateUserPassword,
 } from '@/services/firebase';
 import { bookStateStore } from '@/stores';
-import {
-  EmailAuthProvider,
-  onAuthStateChanged,
-  reauthenticateWithCredential,
-  User,
-} from 'firebase/auth';
+import { onAuthStateChanged, User } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import {
   createContext,
@@ -219,22 +214,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           throw new Error('No user logged in');
         }
 
-        const authMethod = user.providerData[0]?.providerId || 'unknown';
-
-        if (authMethod === 'google.com') {
-          await deleteUserAccount(user, '');
-        } else if (!password) {
-          throw new Error('Password is required to delete account');
-        } else {
-          const credential = EmailAuthProvider.credential(user.email!, password);
-          await reauthenticateWithCredential(user, credential);
-          await deleteUserAccount(user, password);
-        }
+        await reauthenticateForDeletion(user, password);
+        const token = await user.getIdToken();
 
         const response = await fetch('/api/users', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({
             action: 'deleteUser',
@@ -247,6 +234,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         }
 
         await clearSessionCookie();
+        bookStateStore.resetState();
         router.push('/login');
         return true;
       } catch (err: Error | unknown) {
