@@ -1,6 +1,6 @@
-import { Book, Chapter } from '@/models';
+import type { Book, Chapter } from '@/models';
 
-import { BookStoreState } from '../types/bookStoreTypes';
+import type { BookStoreState } from '../types/bookStoreTypes';
 
 export function findBookById(books: Book[], bookId: string): Book | undefined {
   return books.find(book => book.id === bookId);
@@ -23,6 +23,61 @@ export function findChapterById(
   return buildChapterLookup(books).get(chapterId);
 }
 
+export function chaptersInBook(book: Book, chapters: Chapter[]): Chapter[] {
+  const chapterById = new Map(book.chapters.map(chapter => [chapter.id, chapter]));
+  const seen = new Set<string>();
+  const result: Chapter[] = [];
+  for (const chapter of chapters) {
+    const match = chapterById.get(chapter.id);
+    if (match && !seen.has(match.id)) {
+      seen.add(match.id);
+      result.push(match);
+    }
+  }
+  return result;
+}
+
+/**
+ * Resolve which chapters should be open when selecting a book, using only
+ * chapters that still belong to that book. The last active chapter is added
+ * to the open set if it still exists.
+ */
+export function resolveOpenChaptersForBook(
+  book: Book,
+  lastOpenChapterIds: string[] | undefined,
+  lastActiveChapterId: string | undefined
+): { openChapters: Chapter[]; currentChapter: Chapter | null } {
+  const chapterById = new Map(book.chapters.map(chapter => [chapter.id, chapter]));
+  const openChapters: Chapter[] = [];
+  const seen = new Set<string>();
+
+  for (const chapterId of lastOpenChapterIds || []) {
+    const chapter = chapterById.get(chapterId);
+    if (chapter && !seen.has(chapter.id)) {
+      seen.add(chapter.id);
+      openChapters.push(chapter);
+    }
+  }
+
+  const lastActive = lastActiveChapterId ? (chapterById.get(lastActiveChapterId) ?? null) : null;
+  if (lastActive && !seen.has(lastActive.id)) {
+    openChapters.push(lastActive);
+  }
+
+  if (openChapters.length === 0 && book.chapters.length > 0) {
+    return { openChapters: [book.chapters[0]], currentChapter: book.chapters[0] };
+  }
+
+  if (openChapters.length === 0) {
+    return { openChapters: [], currentChapter: null };
+  }
+
+  return {
+    openChapters,
+    currentChapter: lastActive ?? openChapters[0],
+  };
+}
+
 export function prepareStateForStorage(
   currentBook: Book | null,
   currentChapter: Chapter | null,
@@ -30,10 +85,16 @@ export function prepareStateForStorage(
   lastOpenChapterByBookId: Record<string, string[]> = {},
   lastActiveChapterByBookId: Record<string, string> = {}
 ): BookStoreState {
+  const openInCurrentBook = currentBook ? chaptersInBook(currentBook, openChapters) : [];
+  const currentChapterInBook =
+    currentBook && currentChapter
+      ? (currentBook.chapters.find(chapter => chapter.id === currentChapter.id) ?? null)
+      : null;
+
   return {
     currentBookId: currentBook?.id || null,
-    currentChapterId: currentChapter?.id || null,
-    openChapterIds: openChapters.map(chapter => chapter.id),
+    currentChapterId: currentChapterInBook?.id || null,
+    openChapterIds: openInCurrentBook.map(chapter => chapter.id),
     lastOpenChapterByBookId,
     lastActiveChapterByBookId,
   };
@@ -49,30 +110,30 @@ export function restoreStateFromStorage(
   lastOpenChapterByBookId: Record<string, string[]>;
   lastActiveChapterByBookId: Record<string, string>;
 } {
-  let currentBook: Book | null = null;
-  let currentChapter: Chapter | null = null;
-  const openChapters: Chapter[] = [];
   const lastOpenChapterByBookId = state.lastOpenChapterByBookId || {};
   const lastActiveChapterByBookId = state.lastActiveChapterByBookId || {};
+  const currentBook = state.currentBookId ? findBookById(books, state.currentBookId) || null : null;
 
-  if (state.currentBookId) {
-    currentBook = findBookById(books, state.currentBookId) || null;
+  if (!currentBook) {
+    return {
+      currentBook: null,
+      currentChapter: null,
+      openChapters: [],
+      lastOpenChapterByBookId,
+      lastActiveChapterByBookId,
+    };
   }
 
-  if (state.currentChapterId && currentBook) {
-    currentChapter =
-      currentBook.chapters.find(chapter => chapter.id === state.currentChapterId) || null;
-  }
-
-  if (state.openChapterIds && state.openChapterIds.length > 0) {
-    const chapterLookup = buildChapterLookup(books);
-    for (const chapterId of state.openChapterIds) {
-      const result = chapterLookup.get(chapterId);
-      if (result) {
-        openChapters.push(result.chapter);
-      }
-    }
-  }
+  const rememberedOpenIds =
+    state.openChapterIds && state.openChapterIds.length > 0
+      ? state.openChapterIds
+      : lastOpenChapterByBookId[currentBook.id];
+  const rememberedActiveId = state.currentChapterId || lastActiveChapterByBookId[currentBook.id];
+  const { openChapters, currentChapter } = resolveOpenChaptersForBook(
+    currentBook,
+    rememberedOpenIds,
+    rememberedActiveId
+  );
 
   return {
     currentBook,

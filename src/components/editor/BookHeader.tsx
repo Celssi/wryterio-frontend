@@ -177,7 +177,7 @@ function BookHeaderNav({
               boxShadow="lg"
               borderRadius="lg"
             >
-              <EditorNavigationPanelBody />
+              <EditorNavigationPanelBody onAfterBookSelect={() => setNavigationOpen(false)} />
             </Popover.Content>
           </Popover.Positioner>
         </Portal>

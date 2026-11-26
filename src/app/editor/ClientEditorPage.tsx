@@ -46,7 +46,23 @@ export const ClientEditorPage = observer(() => {
     };
   }, []);
 
+  const initializedForUidRef = useRef<string | null>(null);
+
   useEffect(() => {
+    if (authLoading) return;
+
+    const uid = user?.uid ?? null;
+    if (!uid) {
+      initializedForUidRef.current = null;
+      return;
+    }
+    // Re-running initialize() reloads book state from Firestore and can
+    // overwrite a book the user just selected (e.g. after an auth refresh).
+    if (initializedForUidRef.current === uid && bookStateStore.initialized) {
+      return;
+    }
+    initializedForUidRef.current = uid;
+
     const initializeBooks = async () => {
       await bookStateStore.initialize();
 
@@ -60,10 +76,8 @@ export const ClientEditorPage = observer(() => {
       }
     };
 
-    if (!authLoading) {
-      initializeBooks();
-    }
-  }, [bookStateStore, uiStateStore, authLoading, user]);
+    void initializeBooks();
+  }, [bookStateStore, uiStateStore, authLoading, user?.uid]);
 
   return (
     <Flex

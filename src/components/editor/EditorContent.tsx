@@ -15,6 +15,7 @@ import { Chapter } from '@/models';
 import { bookOperationsService } from '@/services/bookOperationsService';
 import { TranslationFunction } from '@/services/toastService';
 import { useBookStateStore, useChapterOperationsStore, useEditorStateStore } from '@/stores';
+import { chaptersInBook } from '@/stores/utils/bookStoreUtils';
 import { countWords } from '@/utils/wordCountUtils';
 import { Box, Button, Flex, Heading, Skeleton, SkeletonText, Stack, Text } from '@chakra-ui/react';
 import { BookOpen, Minimize2, Plus } from 'lucide-react';
@@ -214,7 +215,7 @@ export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => 
 
   // Retrieve data from stores
   const currentBook = bookStateStore.currentBook;
-  const openChapters = bookStateStore.openChapters;
+  const openChapters = currentBook ? chaptersInBook(currentBook, bookStateStore.openChapters) : [];
   const currentChapter = bookStateStore.currentChapter
     ? bookStateStore.findChapterInCurrentBook(bookStateStore.currentChapter.id)
     : null;
@@ -236,19 +237,12 @@ export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => 
   // Get current word count for danger mode initialization
   const currentWordCount = currentChapter ? countWords(currentChapter.content || '') : 0;
 
-  // Set book metadata visibility to false when a chapter is selected
+  // Keep the metadata tab in sync with the selected book and chapter.
+  // A stale chapter from another book must not leave an empty editor.
   useEffect(() => {
-    if (currentChapter) {
-      setBookMetadataVisible(false);
-    }
-  }, [currentChapter, setBookMetadataVisible]);
-
-  // Show book metadata tab by default when there are no open chapters
-  useEffect(() => {
-    if (currentBook && (!openChapters || openChapters.length === 0 || !currentChapter)) {
-      setBookMetadataVisible(true);
-    }
-  }, [currentBook, openChapters, currentChapter, setBookMetadataVisible]);
+    if (!currentBook) return;
+    setBookMetadataVisible(!currentChapter);
+  }, [currentBook, currentChapter, setBookMetadataVisible]);
 
   // Handle showing book metadata
   const handleShowBookMetadata = () => {
@@ -256,13 +250,6 @@ export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => 
     // Clear the current chapter selection when showing book metadata
     bookStateStore.clearCurrentChapter();
   };
-
-  // Ensure book metadata isn't visible when a chapter is selected
-  useEffect(() => {
-    if (currentChapter && isBookMetadataVisible) {
-      setBookMetadataVisible(false);
-    }
-  }, [currentChapter, isBookMetadataVisible, setBookMetadataVisible]);
 
   // Reset save status when switching chapters
   useEffect(() => {
@@ -302,6 +289,7 @@ export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => 
           <Flex direction="column" flex="1" w="100%" overflow="hidden">
             {/* Custom Tabs */}
             <EditorTabs
+              key={currentBook.id}
               openChapters={openChapters}
               currentChapter={currentChapter || null}
               onShowBookMetadata={handleShowBookMetadata}
@@ -322,12 +310,13 @@ export const EditorContent = observer(({ onOpenImport }: EditorContentProps) => 
               {/* Show Book Metadata if selected */}
               {isBookMetadataVisible && (
                 <Box flex="1" minH={0} minW={0} h="100%" overflowY="auto" overflowX="hidden">
-                  <BookMetadata />
+                  <BookMetadata key={currentBook.id} />
                 </Box>
               )}
 
               {currentChapter && !isBookMetadataVisible && (
                 <EditorOpenChapter
+                  key={`${currentBook.id}:${currentChapter.id}`}
                   chapter={currentChapter}
                   isFullscreen={isFullscreen}
                   showSettingsBar={showSettingsBar}

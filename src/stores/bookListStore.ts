@@ -34,6 +34,9 @@ class BookListStore {
     Object.entries(updatedExpandedState).forEach(([id, isExpanded]) => {
       rootStore.uiStateStore.setBookExpanded(id, isExpanded);
     });
+
+    rootStore.editorStateStore.setBookMetadataVisible(!bookStateStore.currentChapter);
+    rootStore.editorStateStore.closeNavigationPanel();
   };
 
   switchChapter = async (chapterId: string) => {

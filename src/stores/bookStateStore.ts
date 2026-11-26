@@ -6,9 +6,11 @@ import { makeAutoObservable, runInAction } from 'mobx';
 
 import { IBookStateStore } from './types/bookStateTypes';
 import {
+  chaptersInBook,
   findBookById,
   findChapterById,
   prepareStateForStorage,
+  resolveOpenChaptersForBook,
   restoreStateFromStorage,
 } from './utils/bookStoreUtils';
 
@@ -156,52 +158,34 @@ export class BookStateStore implements IBookStateStore {
     if (!book) return;
 
     runInAction(() => {
+      const previousBook = this.currentBook;
+      if (previousBook && previousBook.id !== bookId) {
+        this.lastOpenChapterByBookId[previousBook.id] = chaptersInBook(
+          previousBook,
+          this.openChapters
+        ).map(chapter => chapter.id);
+        if (
+          this.currentChapter &&
+          previousBook.chapters.some(chapter => chapter.id === this.currentChapter?.id)
+        ) {
+          this.lastActiveChapterByBookId[previousBook.id] = this.currentChapter.id;
+        }
+      }
+
+      const { openChapters, currentChapter } = resolveOpenChaptersForBook(
+        book,
+        this.lastOpenChapterByBookId[bookId],
+        this.lastActiveChapterByBookId[bookId]
+      );
+
       this.currentBook = book;
-
-      // Check if there are last opened chapters for this book
-      const lastChapterIds = this.lastOpenChapterByBookId[bookId] || [];
-      const chaptersToOpen: Chapter[] = [];
-      let currentChapter: Chapter | null = null;
-
-      // Find all last opened chapters that still exist
-      if (lastChapterIds.length > 0) {
-        const chapterById = new Map(book.chapters.map(chapter => [chapter.id, chapter]));
-        for (const chapterId of lastChapterIds) {
-          const chapter = chapterById.get(chapterId);
-          if (chapter) {
-            chaptersToOpen.push(chapter);
-          }
-        }
-      }
-
-      // If no last opened chapters were found, or they don't exist anymore, use the first chapter
-      if (chaptersToOpen.length === 0 && book.chapters.length > 0) {
-        const firstChapter = book.chapters[0];
-        chaptersToOpen.push(firstChapter);
-        currentChapter = firstChapter;
-      } else if (chaptersToOpen.length > 0) {
-        // Try to set the current chapter to the last active one
-        const lastActiveChapterId = this.lastActiveChapterByBookId[bookId];
-        if (lastActiveChapterId) {
-          const activeChapter = book.chapters.find(c => c.id === lastActiveChapterId);
-          if (activeChapter) {
-            currentChapter = activeChapter;
-          } else {
-            // If the last active chapter no longer exists, use the first open chapter
-            currentChapter = chaptersToOpen[0];
-          }
-        } else {
-          // If no last active chapter is stored, use the first open chapter
-          currentChapter = chaptersToOpen[0];
-        }
-      }
-
-      if (chaptersToOpen.length > 0) {
-        this.currentChapter = currentChapter;
-        this.openChapters = chaptersToOpen;
+      this.openChapters = openChapters;
+      this.currentChapter = currentChapter;
+      this.lastOpenChapterByBookId[bookId] = openChapters.map(chapter => chapter.id);
+      if (currentChapter) {
+        this.lastActiveChapterByBookId[bookId] = currentChapter.id;
       } else {
-        this.currentChapter = null;
-        this.openChapters = [];
+        delete this.lastActiveChapterByBookId[bookId];
       }
     });
 

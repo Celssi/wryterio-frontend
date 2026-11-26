@@ -87,12 +87,13 @@ export const EditorTabs = observer(
     const handleTabChange = (value: string) => {
       if (value === 'book-metadata' && onShowBookMetadata) {
         onShowBookMetadata();
-      } else {
-        bookStateStore.selectChapter(value);
-        // Ensure book metadata is not visible when selecting a chapter
-        if (isBookMetadataVisible && onHideBookMetadata) {
-          onHideBookMetadata();
-        }
+        return;
+      }
+      // Ignore stale tabs that no longer belong to the current book.
+      if (!bookStateStore.findChapterInCurrentBook(value)) return;
+      bookStateStore.selectChapter(value);
+      if (isBookMetadataVisible && onHideBookMetadata) {
+        onHideBookMetadata();
       }
     };
 
