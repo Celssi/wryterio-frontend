@@ -5,7 +5,6 @@ import { PageContainer } from '@/components/ui/base';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/hooks/useToast';
 import { validatePasswordStrength } from '@/lib/validatePassword';
-import { subscriptionService } from '@/services';
 import { Flex, Skeleton, Text, VStack } from '@chakra-ui/react';
 import { useTranslations } from 'next-intl';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -18,7 +17,6 @@ import {
   ProfileDeleteSection,
   ProfilePasswordSection,
   ProfilePreferencesSection,
-  ProfileSubscriptionSection,
 } from './profileSections';
 
 export function ClientProfilePage() {
@@ -47,34 +45,6 @@ export function ClientProfilePage() {
       clearError();
     }
   }, [error, clearError]);
-
-  useEffect(() => {
-    if (!user) return;
-
-    let cancelled = false;
-
-    const fetchSubscription = async () => {
-      try {
-        dispatch({ type: 'patch', patch: { isLoadingSubscription: true } });
-        const userSubscription = await subscriptionService.getUserSubscription(user.uid);
-        if (cancelled) return;
-        dispatch({ type: 'patch', patch: { subscription: userSubscription } });
-      } catch (fetchError) {
-        if (cancelled) return;
-        console.error('Error fetching subscription:', fetchError);
-        toast.error(t('errors.subscriptionLoadFailed'), '');
-      } finally {
-        if (!cancelled) {
-          dispatch({ type: 'patch', patch: { isLoadingSubscription: false } });
-        }
-      }
-    };
-
-    void fetchSubscription();
-    return () => {
-      cancelled = true;
-    };
-  }, [user, toast, t]);
 
   const handleUpdatePassword = async (e: FormEvent) => {
     e.preventDefault();
@@ -184,11 +154,6 @@ export function ClientProfilePage() {
       <VStack gap={{ base: 3, md: 6 }} width="100%" align="stretch">
         <ProfileAccountSection colors={colors} email={user.email ?? ''} onLogout={handleLogout} />
         <ProfilePreferencesSection />
-        <ProfileSubscriptionSection
-          colors={colors}
-          subscription={state.subscription}
-          isLoadingSubscription={state.isLoadingSubscription}
-        />
         {!isGoogleUser && (
           <ProfilePasswordSection
             colors={colors}

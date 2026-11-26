@@ -5,7 +5,6 @@ import enEditor from '@/locales/en/editor.json';
 import enHome from '@/locales/en/home.json';
 import enLanguages from '@/locales/en/languages.json';
 import enNav from '@/locales/en/nav.json';
-import enPricing from '@/locales/en/pricing.json';
 import fiAccount from '@/locales/fi/account.json';
 import fiApp from '@/locales/fi/app.json';
 import fiCommon from '@/locales/fi/common.json';
@@ -13,7 +12,6 @@ import fiEditor from '@/locales/fi/editor.json';
 import fiHome from '@/locales/fi/home.json';
 import fiLanguages from '@/locales/fi/languages.json';
 import fiNav from '@/locales/fi/nav.json';
-import fiPricing from '@/locales/fi/pricing.json';
 
 import { getPolicyMessages } from './policyMessages';
 
@@ -26,7 +24,6 @@ const localeMessages = {
     home: enHome,
     editor: enEditor,
     account: enAccount,
-    pricing: enPricing,
   },
   fi: {
     app: fiApp,
@@ -36,7 +33,6 @@ const localeMessages = {
     home: fiHome,
     editor: fiEditor,
     account: fiAccount,
-    pricing: fiPricing,
   },
 } as const;
 
@@ -52,7 +48,6 @@ export async function loadMessages(locale: string) {
     ...files.home,
     ...files.editor,
     ...files.account,
-    ...files.pricing,
     ...policy,
   };
 }

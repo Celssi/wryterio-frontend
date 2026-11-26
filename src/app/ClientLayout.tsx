@@ -29,14 +29,6 @@ const EDITOR_MAIN_STYLE: CSSProperties = {
 // Dynamically import CookieConsent to avoid SSR issues with localStorage
 const CookieConsent = dynamic(() => import('@/components/cookies/CookieConsent'), { ssr: false });
 
-// Lazily load PricingDialogManager to reduce initial JS on all routes
-const PricingDialogManager = dynamic(
-  () => import('@/components/ui').then(mod => mod.PricingDialogManager),
-  {
-    ssr: false,
-  }
-);
-
 export default function ClientLayout({ children }: WithChildren) {
   const pathname = usePathname();
 
@@ -89,7 +81,6 @@ export default function ClientLayout({ children }: WithChildren) {
       </m.main>
       <Footer />
       <CookieConsent onAccept={handleAcceptCookies} onReject={handleRejectCookies} />
-      <PricingDialogManager />
     </div>
   );
 }

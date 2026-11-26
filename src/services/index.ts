@@ -12,7 +12,6 @@ export * from './dialogService';
 export { bookOperationsService } from './bookOperationsService';
 export { firestoreService } from './firestoreService';
 export * from './errorService';
-export * from './subscriptionService';
 export { loggingService } from './loggingService';
 // Export firebase auth for use across the app
 export { auth, db } from './firebase';

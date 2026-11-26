@@ -16,8 +16,8 @@ const userIdSchema = z
   .regex(/^[a-zA-Z0-9_-]+$/, 'Invalid user ID format');
 
 const userManagementSchema = z.object({
-  action: z.enum(['cancelSubscription', 'deleteUser'], {
-    message: 'Action must be either cancelSubscription or deleteUser',
+  action: z.enum(['deleteUser'], {
+    message: 'Action must be deleteUser',
   }),
   userId: userIdSchema,
 });
@@ -47,8 +47,6 @@ export async function POST(req: NextRequest) {
     }
 
     switch (action) {
-      case 'cancelSubscription':
-        return NextResponse.json({ success: true });
       case 'deleteUser':
         return await handleDeleteUser(userId);
     }

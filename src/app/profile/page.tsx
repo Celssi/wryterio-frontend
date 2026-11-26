@@ -6,7 +6,7 @@ import { ClientProfilePage } from './ClientProfilePage';
 
 export const metadata: Metadata = {
   title: 'Profile | Wryterio',
-  description: 'Manage your Wryterio account, subscription, and settings.',
+  description: 'Manage your Wryterio account and settings.',
 };
 
 export default function ProfilePage() {

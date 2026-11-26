@@ -17,5 +17,3 @@ export * from './theme';
 // Common utility types
 export * from './common';
 
-// User and subscription models
-export * from './user';

@@ -120,22 +120,6 @@ export interface ThemeColors {
   sidebarItemExpandedLineBg: string;
   sidebarItemActiveIndicatorShadow: string;
 
-  // Pricing Dialog
-  pricingHeaderBg: string;
-  pricingHeaderColor: string;
-  freePlanBg: string;
-  freePlanHeadingColor: string;
-  premiumPlanBg: string;
-  premiumPlanBorderColor: string;
-  premiumPlanTagBg: string;
-  premiumPlanHeadingColor: string;
-  premiumPlanTextColor: string;
-  premiumPlanPriceColor: string;
-  premiumPlanDisclaimerColor: string;
-  upgradeButtonGradient: string;
-  upgradeButtonHoverGradient: string;
-  upgradeButtonActiveGradient: string;
-
   // Title Link
   titleLinkColor: string;
   titleLinkShadow: string;

@@ -1,5 +1,3 @@
-import { UserSubscription } from '@/models';
-
 export type ProfileState = {
   currentPassword: string;
   newPassword: string;
@@ -9,8 +7,6 @@ export type ProfileState = {
   isDeleting: boolean;
   isDeleteDialogOpen: boolean;
   errorMessage: string | null;
-  subscription: UserSubscription | null;
-  isLoadingSubscription: boolean;
 };
 
 export const initialProfileState: ProfileState = {
@@ -22,8 +18,6 @@ export const initialProfileState: ProfileState = {
   isDeleting: false,
   isDeleteDialogOpen: false,
   errorMessage: null,
-  subscription: null,
-  isLoadingSubscription: false,
 };
 
 export type ProfileAction =
