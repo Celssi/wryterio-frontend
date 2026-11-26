@@ -13,6 +13,7 @@ import {
   Box,
   BoxProps,
   Button,
+  ButtonProps,
   Drawer,
   Flex,
   Menu,
@@ -89,13 +90,12 @@ function BookHeaderTitleTrigger({
   displayTitle,
   isNavigationOpen,
   colors,
-  onClick,
+  ...props
 }: {
   displayTitle: string;
   isNavigationOpen: boolean;
   colors: HeaderColors;
-  onClick?: () => void;
-}) {
+} & ButtonProps) {
   const { t } = useLocalization();
 
   return (
@@ -109,12 +109,14 @@ function BookHeaderTitleTrigger({
       maxW={{ base: '100%', md: 'min(280px, 40vw)' }}
       justifyContent="flex-start"
       borderRadius="md"
-      onClick={onClick}
       aria-expanded={isNavigationOpen}
       aria-label={t('editor.yourBooks')}
       _hover={{ bg: 'transparent' }}
       _active={{ bg: 'transparent' }}
       _expanded={{ bg: 'transparent' }}
+      // Popover trigger props (id, handlers, ref) must reach the DOM button.
+      // Without the trigger id, the desktop panel is positioned at -100vh.
+      {...props}
     >
       <WryterioMark size={26} />
       <Text
