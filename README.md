@@ -25,7 +25,6 @@ Wryterio is a modern writing application designed for authors to organize and wr
 - Chakra UI 3 with a custom design system (`src/theme/system.ts`, CSS variables in `src/app/globals.css`)
 - MobX for state management
 - Firebase (Authentication & Database)
-- Patreon OAuth for premium membership
 - TipTap for rich text editing
 - DnD Kit for drag-and-drop functionality
 - Next-Intl for internationalization
