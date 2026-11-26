@@ -14,7 +14,6 @@ Wryterio is a modern writing application designed for authors to organize and wr
 - **Dark & Light Mode**: Choose the visual theme that works for your environment
 - **Internationalization**: Multi-language support via next-intl
 - **User Authentication**: Secure user accounts and data with Firebase
-- **Premium via Patreon**: One Patreon membership unlocks unlimited books and chapters
 - **Progressive Web App**: Installable, with an offline fallback page
 
 ## Tech Stack
@@ -67,7 +66,7 @@ brew install pango
 
 4. Set up environment variables
 
-Copy `.env.example` to `.env.local` and fill in the Firebase, Patreon and storage values.
+Copy `.env.example` to `.env.local` and fill in the Firebase and storage values.
 
 5. Run the development server
 
