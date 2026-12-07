@@ -1,13 +1,13 @@
 'use client';
 
+import { ChapterStatusIcon } from '@/components/ui/elements/ChapterStatusIcon';
 import { ItemOverflowMenu } from '@/components/ui/elements/ItemOverflowMenu';
 import { useThemeValues } from '@/components/ui/providers';
-import { getStatusHexColor } from '@/utils/statusColorUtils';
 import { countWords } from '@/utils/wordCountUtils';
 import { Box, Button, Flex, Text } from '@chakra-ui/react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { FileText, GripVertical } from 'lucide-react';
+import { GripVertical } from 'lucide-react';
 import React, { useState } from 'react';
 
 export interface SortableItemBaseProps {
@@ -36,7 +36,7 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
   leftMargin = 1,
   ...props
 }) => {
-  const { colorMode, colors } = useThemeValues();
+  const { colors } = useThemeValues();
   const [isSelecting, setIsSelecting] = useState(false);
 
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
@@ -51,11 +51,6 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
     zIndex: isDragging ? 2 : 1,
     ...props.style,
   } as React.CSSProperties;
-
-  const getIconColor = () => {
-    const wordCount = countWords(content || '');
-    return getStatusHexColor(wordCount, targetWordCount, true, colorMode === 'dark', !!content);
-  };
 
   const handleSelect = async () => {
     if (isSelecting) return;
@@ -147,7 +142,12 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
       >
         <Flex align="center" width="100%">
           <Box display="inline-flex" mr={{ base: 1.5, md: 2 }} alignItems="center" flexShrink={0}>
-            <FileText size={14} color={getIconColor()} />
+            <ChapterStatusIcon
+              wordCount={countWords(content || '')}
+              targetWordCount={targetWordCount}
+              hasContent={!!content}
+              size={14}
+            />
           </Box>
           <Text
             flex="1"

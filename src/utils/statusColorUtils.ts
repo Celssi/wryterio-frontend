@@ -2,46 +2,35 @@
  * Utility functions for calculating and managing status colors
  */
 import { chakraColorToHex } from './colorUtils';
-import { normalizeTargetWordCount } from './wordCountUtils';
+import { getWordCountStatus, WordCountStatus } from './wordCountUtils';
+
+/**
+ * Theme colours for the word count statuses that carry a meaning of their own.
+ * `empty` and `noTarget` fall back to a neutral colour chosen by the caller.
+ * Red is intentionally not used: an unfinished chapter is not an error.
+ */
+const STATUS_COLORS: Partial<Record<WordCountStatus, string>> = {
+  inProgress: 'petrol.500',
+  nearGoal: 'yellow.500',
+  goalReached: 'green.500',
+  overGoal: 'purple.500',
+};
 
 /**
  * Calculate the status color based on current word count compared to target word count
  *
  * @param currentWordCount The current word count
  * @param targetWordCount The target word count (string or number)
- * @param defaultColor The default color to return if no target is set or invalid
- * @returns A color value from the theme (accent, yellow.500, red.500, or defaultColor)
+ * @param defaultColor The color to return if no target is set or invalid
+ * @returns A color value from the theme (petrol.500, yellow.500, green.500, purple.500 or defaultColor)
  */
 export function getWordCountStatusColor(
   currentWordCount: number,
   targetWordCount: number | string | undefined | null,
   defaultColor: string = 'inherit'
 ): string {
-  const targetCount = normalizeTargetWordCount(targetWordCount);
-  if (targetCount === null) return defaultColor;
-
-  // Within 10% of target - good!
-  if (currentWordCount >= targetCount * 0.9 && currentWordCount <= targetCount * 1.1) {
-    return 'accent';
-  }
-  // Between 80-90% of target - warning!
-  else if (currentWordCount >= targetCount * 0.8 && currentWordCount < targetCount * 0.9) {
-    return 'yellow.500';
-  }
-  // Less than 80% of target - behind!
-  else if (currentWordCount < targetCount * 0.8) {
-    return 'red.500';
-  }
-  // Over 10% but less than 20% over target - slightly over
-  else if (currentWordCount > targetCount * 1.1 && currentWordCount <= targetCount * 1.2) {
-    return 'petrol.500';
-  }
-  // More than 20% over target - way over
-  else if (currentWordCount > targetCount * 1.2) {
-    return 'purple.500';
-  }
-
-  return defaultColor;
+  const status = getWordCountStatus(currentWordCount, targetWordCount, true);
+  return STATUS_COLORS[status] ?? defaultColor;
 }
 
 /**
@@ -61,26 +50,20 @@ function getStatusColor(
   isDarkMode: boolean,
   hasContent: boolean = true
 ): string {
-  if (!hasContent) {
+  const status = getWordCountStatus(currentWordCount, targetWordCount, hasContent);
+
+  if (status === 'empty') {
     return isDarkMode ? 'gray.600' : 'gray.300';
   }
 
-  // If active, use a stronger highlight
-  if (isActive) {
-    // Use standard status color for active items
-    return getWordCountStatusColor(
-      currentWordCount,
-      targetWordCount,
-      isDarkMode ? 'gray.300' : 'gray.600'
-    );
-  }
+  const statusColor = STATUS_COLORS[status];
+  if (statusColor) return statusColor;
 
-  // For inactive items, use a more subtle status color
-  return getWordCountStatusColor(
-    currentWordCount,
-    targetWordCount,
-    isDarkMode ? 'gray.500' : 'gray.400'
-  );
+  // No target: neutral colour, stronger for the active item
+  if (isActive) {
+    return isDarkMode ? 'gray.300' : 'gray.600';
+  }
+  return isDarkMode ? 'gray.500' : 'gray.400';
 }
 
 /**

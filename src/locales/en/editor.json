@@ -16,6 +16,14 @@
     "bookMetadata": "Book Metadata",
     "bookWordCount": "Current Word Count",
     "complete": "complete",
+    "chapterStatus": {
+      "empty": "Empty chapter",
+      "noTarget": "No target word count",
+      "inProgress": "In progress: {percent}% of target",
+      "nearGoal": "Almost there: {percent}% of target",
+      "goalReached": "Target reached: {percent}% of target",
+      "overGoal": "Well over target: {percent}% of target"
+    },
     "goalReached": "Goal reached ✓ {current} / {target}",
     "words": "words",
     "by": "by",
