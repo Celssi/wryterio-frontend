@@ -16,6 +16,14 @@
     "bookMetadata": "Kirjan metatiedot",
     "bookWordCount": "Nykyinen sanamäärä",
     "complete": "valmis",
+    "chapterStatus": {
+      "empty": "Tyhjä luku",
+      "noTarget": "Ei tavoitesanamäärää",
+      "inProgress": "Kesken: {percent} % tavoitteesta",
+      "nearGoal": "Lähes valmis: {percent} % tavoitteesta",
+      "goalReached": "Tavoite saavutettu: {percent} % tavoitteesta",
+      "overGoal": "Tavoite reilusti ylitetty: {percent} % tavoitteesta"
+    },
     "goalReached": "Tavoite saavutettu ✓ {current} / {target}",
     "words": "sanaa",
     "by": "tekijä",

@@ -2,13 +2,13 @@
 
 import { useColorModeHelpers } from '@/components/editor/hooks';
 import { IconButton } from '@/components/editor/ui';
-import { ScrollHintArrows } from '@/components/ui';
+import { ChapterStatusIcon, ScrollHintArrows } from '@/components/ui';
 import { scrollItemIntoStrip, useLocalization, useScrollHints } from '@/hooks';
 import { Chapter } from '@/models';
 import { useBookStateStore, useEditorStateStore } from '@/stores';
-import { countWords, getStatusHexColor } from '@/utils';
+import { countWords } from '@/utils';
 import { Box, Flex, Tabs, Text } from '@chakra-ui/react';
-import { Book, FileText, Maximize2, Settings, X } from 'lucide-react';
+import { Book, Maximize2, Settings, X } from 'lucide-react';
 import { observer } from 'mobx-react';
 import { MouseEvent as ReactMouseEvent, useEffect, useRef } from 'react';
 
@@ -48,19 +48,6 @@ export const EditorTabs = observer(
       window.addEventListener('keydown', handleEscKey);
       return () => window.removeEventListener('keydown', handleEscKey);
     }, [editorStateStore.isFullscreen, editorStateStore]);
-
-    const getChapterIconColor = (chapter: Chapter): string => {
-      const isActive = currentChapter?.id === chapter.id;
-      const wordCount = countWords(chapter.content || '');
-
-      return getStatusHexColor(
-        wordCount,
-        chapter.targetWordCount,
-        isActive,
-        isDark,
-        !!chapter.content
-      );
-    };
 
     // Find the index of current chapter or book metadata
     const currentValue = isBookMetadataVisible
@@ -225,7 +212,12 @@ export const EditorTabs = observer(
                         overflow="hidden"
                       >
                         <Box flexShrink={0}>
-                          <FileText size={16} color={getChapterIconColor(chapter)} />
+                          <ChapterStatusIcon
+                            wordCount={countWords(chapter.content || '')}
+                            targetWordCount={chapter.targetWordCount}
+                            hasContent={!!chapter.content}
+                            isActive={currentChapter?.id === chapter.id}
+                          />
                         </Box>
                         <Text
                           fontSize="sm"

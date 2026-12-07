@@ -1,9 +1,10 @@
 'use client';
 
+import { ChapterStatusIcon } from '@/components/ui/elements/ChapterStatusIcon';
 import { SidebarItem, SidebarItemProps } from '@/components/ui/navigation/SidebarItem';
 import { getStatusHexColor } from '@/utils/statusColorUtils';
 import { countWords } from '@/utils/wordCountUtils';
-import { Book, FileText } from 'lucide-react';
+import { Book } from 'lucide-react';
 import { useState } from 'react';
 
 export interface DocumentItemProps extends Omit<SidebarItemProps, 'icon' | 'childItems'> {
@@ -39,41 +40,53 @@ function calculateTotalWords(items: DocumentSubItem[] = []): number {
   }, 0);
 }
 
-function getIconColor(
+function getDocumentWordCount(
   type: 'book' | 'chapter',
   content: string,
   subItems: DocumentSubItem[],
-  chapters: DocumentSubItem[],
-  targetWordCount?: string | number
-): string {
-  let wordCount = 0;
-  let itemHasContent = false;
-
+  chapters: DocumentSubItem[]
+): { wordCount: number; hasContent: boolean } {
   if (type === 'book') {
-    wordCount = chapters.reduce((sum, ch) => sum + countWords(ch.content || ''), 0);
-    itemHasContent = wordCount > 0;
-  } else {
-    wordCount = countWords(content || '');
-    if (subItems.length > 0) {
-      wordCount += calculateTotalWords(subItems);
-    }
-    itemHasContent = !!content || wordCount > 0;
+    const wordCount = chapters.reduce((sum, ch) => sum + countWords(ch.content || ''), 0);
+    return { wordCount, hasContent: wordCount > 0 };
   }
 
-  return getStatusHexColor(
-    wordCount,
-    targetWordCount,
-    true,
-    document.documentElement.dataset.theme === 'dark',
-    itemHasContent
-  );
+  let wordCount = countWords(content || '');
+  if (subItems.length > 0) {
+    wordCount += calculateTotalWords(subItems);
+  }
+  return { wordCount, hasContent: !!content || wordCount > 0 };
 }
 
-function DocumentTypeIcon({ type, iconColor }: { type: 'book' | 'chapter'; iconColor: string }) {
+function DocumentTypeIcon({
+  type,
+  wordCount,
+  hasContent,
+  targetWordCount,
+}: {
+  type: 'book' | 'chapter';
+  wordCount: number;
+  hasContent: boolean;
+  targetWordCount?: string | number;
+}) {
   if (type === 'book') {
+    const iconColor = getStatusHexColor(
+      wordCount,
+      targetWordCount,
+      true,
+      document.documentElement.dataset.theme === 'dark',
+      hasContent
+    );
     return <Book size={18} color={iconColor} />;
   }
-  return <FileText size={18} color={iconColor} />;
+  return (
+    <ChapterStatusIcon
+      wordCount={wordCount}
+      targetWordCount={targetWordCount}
+      hasContent={hasContent}
+      size={18}
+    />
+  );
 }
 
 function DocumentSubItemsList({ subItems, level }: { subItems: DocumentSubItem[]; level: number }) {
@@ -120,11 +133,18 @@ export const DocumentItem = ({
     onToggleExpand?.();
   };
 
-  const iconColor = getIconColor(type, content, subItems, chapters, targetWordCount);
+  const { wordCount, hasContent } = getDocumentWordCount(type, content, subItems, chapters);
 
   return (
     <SidebarItem
-      icon={<DocumentTypeIcon type={type} iconColor={iconColor} />}
+      icon={
+        <DocumentTypeIcon
+          type={type}
+          wordCount={wordCount}
+          hasContent={hasContent}
+          targetWordCount={targetWordCount}
+        />
+      }
       label={label}
       isActive={isActive}
       isExpanded={isExpanded}
