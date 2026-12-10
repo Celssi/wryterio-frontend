@@ -337,7 +337,13 @@ export const EditorNavigationPanelBody = observer(
   ({ onAfterBookSelect, onClose, titleAs = 'text' }: EditorNavigationPanelBodyProps = {}) => {
     const bookStateStore = useBookStateStore();
     const uiStateStore = useUIStateStore();
-    const { books, currentBook, currentChapter, isLoading, initialized } = bookStateStore;
+    const {
+      displayBooks: books,
+      currentBook,
+      currentChapter,
+      isLoading,
+      initialized,
+    } = bookStateStore;
     const { expandedBookIds } = uiStateStore;
     const { colors } = useThemeValues();
     const [query, setQuery] = useState('');

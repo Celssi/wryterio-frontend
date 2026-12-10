@@ -8,6 +8,7 @@ import {
   prepareStateForStorage,
   resolveOpenChaptersForBook,
   restoreStateFromStorage,
+  sortBooksForDisplay,
 } from './bookStoreUtils.ts';
 
 function chapter(id: string, title: string, content = `<p>${title}</p>`): Chapter {
@@ -94,6 +95,70 @@ describe('restoreStateFromStorage', () => {
       [prologueB.id, chB2.id]
     );
     assert.equal(restored.currentChapter?.id, chB2.id);
+  });
+});
+
+describe('sortBooksForDisplay', () => {
+  function bookWithOpenedAt(id: string, title: string, lastOpenedAt?: number): Book {
+    return { ...book(id, title, []), lastOpenedAt };
+  }
+
+  it('puts the most recently opened book first and sorts the rest alphabetically', () => {
+    const sorted = sortBooksForDisplay([
+      bookWithOpenedAt('b', 'Beta', 300),
+      bookWithOpenedAt('a', 'Alpha', 100),
+      bookWithOpenedAt('c', 'Gamma', 200),
+    ]);
+    assert.deepEqual(
+      sorted.map(b => b.id),
+      ['b', 'a', 'c']
+    );
+  });
+
+  it('keeps books without a timestamp in the alphabetical group', () => {
+    const sorted = sortBooksForDisplay([
+      bookWithOpenedAt('c', 'Cherry'),
+      bookWithOpenedAt('a', 'Apple'),
+      bookWithOpenedAt('b', 'Banana', 500),
+    ]);
+    assert.deepEqual(
+      sorted.map(b => b.id),
+      ['b', 'a', 'c']
+    );
+  });
+
+  it('sorts purely alphabetically when no book has been opened', () => {
+    const sorted = sortBooksForDisplay([
+      bookWithOpenedAt('c', 'Cherry'),
+      bookWithOpenedAt('a', 'Apple'),
+      bookWithOpenedAt('b', 'Banana'),
+    ]);
+    assert.deepEqual(
+      sorted.map(b => b.id),
+      ['a', 'b', 'c']
+    );
+  });
+
+  it('sorts by title in a locale-aware, case-insensitive way', () => {
+    const sorted = sortBooksForDisplay([
+      bookWithOpenedAt('c', 'zebra'),
+      bookWithOpenedAt('a', 'Älviä'),
+      bookWithOpenedAt('b', 'Banana'),
+    ]);
+    assert.deepEqual(
+      sorted.map(b => b.id),
+      ['a', 'b', 'c']
+    );
+  });
+
+  it('does not mutate the input array', () => {
+    const books = [bookWithOpenedAt('b', 'Beta', 100), bookWithOpenedAt('a', 'Alpha', 200)];
+    const sorted = sortBooksForDisplay(books);
+    assert.deepEqual(
+      books.map(b => b.id),
+      ['b', 'a']
+    );
+    assert.notEqual(sorted, books);
   });
 });
 

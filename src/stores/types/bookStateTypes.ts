@@ -7,6 +7,8 @@ import { Book, Chapter } from '@/models';
 export interface IBookStateStore {
   // State properties
   books: Book[];
+  /** Books ordered for display: most recently opened first, then alphabetical. */
+  displayBooks: Book[];
   currentBook: Book | null;
   currentChapter: Chapter | null;
   openChapters: Chapter[];

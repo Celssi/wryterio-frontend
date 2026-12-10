@@ -72,4 +72,9 @@ export interface Book {
   coverImageUrl?: string;
   dedication?: string;
   lang?: BookLanguage;
+  /**
+   * Epoch milliseconds of the last time the book was opened. Optional so
+   * older documents remain valid.
+   */
+  lastOpenedAt?: number;
 }
