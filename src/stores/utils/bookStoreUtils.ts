@@ -6,6 +6,26 @@ export function findBookById(books: Book[], bookId: string): Book | undefined {
   return books.find(book => book.id === bookId);
 }
 
+/**
+ * Orders books for display: the book that was opened most recently (the
+ * largest `lastOpenedAt`) first, followed by the remaining books sorted
+ * alphabetically by title. Books without a `lastOpenedAt` timestamp (e.g.
+ * documents created before the field existed) are treated as alphabetical.
+ */
+export function sortBooksForDisplay(books: Book[]): Book[] {
+  const mostRecent = books.reduce<Book | null>((latest, book) => {
+    if (book.lastOpenedAt === undefined) return latest;
+    if (latest === null) return book;
+    return book.lastOpenedAt > (latest.lastOpenedAt ?? -Infinity) ? book : latest;
+  }, null);
+
+  const rest = books
+    .filter(book => book.id !== mostRecent?.id)
+    .sort((a, b) => a.title.localeCompare(b.title));
+
+  return mostRecent ? [mostRecent, ...rest] : rest;
+}
+
 function buildChapterLookup(books: Book[]): Map<string, { book: Book; chapter: Chapter }> {
   const lookup = new Map<string, { book: Book; chapter: Chapter }>();
   for (const book of books) {

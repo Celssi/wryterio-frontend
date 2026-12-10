@@ -12,6 +12,7 @@ import {
   prepareStateForStorage,
   resolveOpenChaptersForBook,
   restoreStateFromStorage,
+  sortBooksForDisplay,
 } from './utils/bookStoreUtils';
 
 /**
@@ -29,6 +30,14 @@ export class BookStateStore implements IBookStateStore {
 
   constructor() {
     makeAutoObservable(this);
+  }
+
+  /**
+   * Books ordered for display: the most recently opened book first,
+   * the rest alphabetically by title.
+   */
+  get displayBooks(): Book[] {
+    return sortBooksForDisplay(this.books);
   }
 
   /**
@@ -187,6 +196,10 @@ export class BookStateStore implements IBookStateStore {
       } else {
         delete this.lastActiveChapterByBookId[bookId];
       }
+
+      // Record when this book was opened so the display order (most recently
+      // opened first) stays correct even when the same book is reselected.
+      book.lastOpenedAt = Date.now();
     });
 
     await this.saveState();
