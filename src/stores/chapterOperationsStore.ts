@@ -179,6 +179,39 @@ export class ChapterOperationsStore implements IChapterOperationsStore {
   }
 
   /**
+   * Duplicate a chapter: creates a copy right after the original and opens
+   * the copy for editing. The original chapter is left unchanged.
+   */
+  async duplicateChapter(sourceChapterId: string): Promise<Chapter | null> {
+    const sourceChapter = bookStateStore.currentBook?.chapters.find(
+      chapter => chapter.id === sourceChapterId
+    );
+    if (!sourceChapter) return null;
+
+    const updatedBook = bookService.duplicateChapter(bookStateStore.currentBook!, sourceChapterId);
+    const sourceIndex = updatedBook.chapters.findIndex(chapter => chapter.id === sourceChapterId);
+    const copyChapter = updatedBook.chapters[sourceIndex + 1] ?? null;
+
+    runInAction(() => {
+      bookStateStore.updateBookInState(updatedBook);
+      bookStateStore.currentBook = updatedBook;
+      bookStateStore.currentChapter = copyChapter;
+      if (copyChapter && !bookStateStore.isChapterOpen(copyChapter.id)) {
+        bookStateStore.openChapters = [...bookStateStore.openChapters, copyChapter];
+      }
+      if (copyChapter) {
+        bookStateStore.lastActiveChapterByBookId[updatedBook.id] = copyChapter.id;
+        bookStateStore.lastOpenChapterByBookId[updatedBook.id] = bookStateStore.openChapters.map(
+          chapter => chapter.id
+        );
+      }
+    });
+
+    await bookOperationsStore.saveToStorage();
+    return copyChapter;
+  }
+
+  /**
    * Update chapter content (uses debounced autosave)
    */
   async updateChapterContent(chapterId: string, content: string) {

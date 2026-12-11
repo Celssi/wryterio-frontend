@@ -1,5 +1,10 @@
 import { Book, Chapter } from '@/models';
-import { filterChaptersById, reorderChaptersById, updateBookChapter } from '@/utils';
+import {
+  filterChaptersById,
+  insertCopyAfter,
+  reorderChaptersById,
+  updateBookChapter,
+} from '@/utils';
 import { v4 as uuidv4 } from 'uuid';
 
 /**
@@ -70,6 +75,18 @@ class BookService {
     return {
       ...book,
       chapters: filterChaptersById(book.chapters, chapterId),
+    };
+  }
+
+  /**
+   * Creates a copy of a chapter right after the original. The copy gets a new
+   * id and the title "Kopio: " + original title; content, description and
+   * target word count are preserved. The original chapter is left unchanged.
+   */
+  duplicateChapter(book: Book, sourceChapterId: string): Book {
+    return {
+      ...book,
+      chapters: insertCopyAfter(book.chapters, sourceChapterId),
     };
   }
 

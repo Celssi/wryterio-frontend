@@ -18,6 +18,7 @@ export interface SortableItemBaseProps {
   targetWordCount?: string | number;
   onSelectAction: (id: string) => Promise<void>;
   onDeleteAction?: (id: string) => Promise<void>;
+  onDuplicateAction?: (id: string) => void;
   className?: string;
   style?: React.CSSProperties;
   rightActions?: React.ReactNode;
@@ -32,6 +33,7 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
   targetWordCount,
   onSelectAction,
   onDeleteAction,
+  onDuplicateAction,
   rightActions,
   leftMargin = 1,
   ...props
@@ -159,14 +161,16 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
             {title}
           </Text>
 
-          {onDeleteAction && (
+          {(onDeleteAction || onDuplicateAction) && (
             <Box ml={2} flexShrink={0} onClick={e => e.stopPropagation()}>
               <ItemOverflowMenu
                 onDelete={() => {
+                  if (!onDeleteAction) return;
                   onDeleteAction(id).catch(error => {
                     console.error('Error deleting chapter:', error);
                   });
                 }}
+                onDuplicate={onDuplicateAction ? () => onDuplicateAction(id) : undefined}
               />
             </Box>
           )}

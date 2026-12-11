@@ -10,6 +10,7 @@ interface SortableChapterListProps {
   currentChapterId: string | null;
   onChapterSelectAction: (id: string) => Promise<void>;
   onChapterDeleteAction?: (id: string) => void;
+  onChapterDuplicateAction?: (id: string) => void;
   onChaptersReorderAction: (reorderedChapterIds: string[]) => Promise<void>;
 }
 
@@ -18,6 +19,7 @@ export const SortableChapterList: React.FC<SortableChapterListProps> = ({
   currentChapterId,
   onChapterSelectAction,
   onChapterDeleteAction,
+  onChapterDuplicateAction,
   onChaptersReorderAction,
 }) => {
   const renderChapterItem = (chapter: Chapter) => (
@@ -33,6 +35,9 @@ export const SortableChapterList: React.FC<SortableChapterListProps> = ({
         chapters.length > 1 && onChapterDeleteAction
           ? () => onChapterDeleteAction(chapter.id)
           : undefined
+      }
+      onDuplicateAction={
+        onChapterDuplicateAction ? () => onChapterDuplicateAction(chapter.id) : undefined
       }
     />
   );

@@ -5,7 +5,12 @@ import { useLocalization } from '@/hooks';
 import { Book } from '@/models';
 import { dialogService } from '@/services';
 import { TranslationFunction } from '@/services/toastService';
-import { useBookListStore, useChapterOperationsStore } from '@/stores';
+import {
+  bookStateStore,
+  useBookListStore,
+  useChapterOperationsStore,
+  useEditorStateStore,
+} from '@/stores';
 import { Box, Button, Flex, VStack } from '@chakra-ui/react';
 import { Plus } from 'lucide-react';
 import { observer } from 'mobx-react';
@@ -34,6 +39,7 @@ export const BookList = observer(
     const { t } = useLocalization();
     const bookListStore = useBookListStore();
     const chapterOperationsStore = useChapterOperationsStore();
+    const editorStateStore = useEditorStateStore();
 
     const handleBookSelect = async (bookId: string) => {
       await bookListStore.switchBook(bookId);
@@ -70,6 +76,13 @@ export const BookList = observer(
                     if (chapter) {
                       dialogService.openDialog('deleteChapter', chapter);
                     }
+                  }}
+                  onChapterDuplicateAction={async chapterId => {
+                    if (bookStateStore.currentBook?.id !== book.id) {
+                      await bookStateStore.selectBook(book.id);
+                    }
+                    await chapterOperationsStore.duplicateChapter(chapterId);
+                    editorStateStore.closeNavigationPanel();
                   }}
                   onChaptersReorderAction={reorderedIds =>
                     chapterOperationsStore.reorderChapters(reorderedIds)
