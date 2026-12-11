@@ -1,4 +1,5 @@
-import { Book, Chapter } from '@/models';
+import type { Book, Chapter } from '@/models';
+import { v4 as uuidv4 } from 'uuid';
 
 /** Nested chapter shape from older Firestore documents */
 interface LegacyChapter {
@@ -78,4 +79,33 @@ export function reorderChaptersById(chapters: Chapter[], orderedIds: string[]): 
     const chapter = chaptersMap[id];
     return chapter ? [chapter] : [];
   });
+}
+
+/**
+ * Title of a duplicate chapter: "Kopio: " + original title.
+ * An empty original title produces "Kopio".
+ */
+export function duplicateChapterTitle(sourceTitle: string): string {
+  return sourceTitle.trim() === '' ? 'Kopio' : `Kopio: ${sourceTitle}`;
+}
+
+/**
+ * Inserts a copy of a chapter right after the source chapter. The copy gets
+ * a new id and the title "Kopio: " + original title; content, description and
+ * target word count are preserved. Later chapters shift down, the original
+ * keeps its position. Returns a new array; the input is not mutated. When the
+ * source id is not found, the same array is returned unchanged.
+ */
+export function insertCopyAfter(chapters: Chapter[], sourceId: string): Chapter[] {
+  const sourceIndex = chapters.findIndex(chapter => chapter.id === sourceId);
+  if (sourceIndex === -1) return chapters;
+
+  const source = chapters[sourceIndex];
+  const copy: Chapter = {
+    ...source,
+    id: uuidv4(),
+    title: duplicateChapterTitle(source.title),
+  };
+
+  return [...chapters.slice(0, sourceIndex + 1), copy, ...chapters.slice(sourceIndex + 1)];
 }

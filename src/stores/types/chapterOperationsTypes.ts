@@ -7,6 +7,7 @@ import { Chapter } from '@/models';
 export interface IChapterOperationsStore {
   createChapter(title: string): Promise<Chapter>;
   addChapter(title: string): Promise<Chapter | null>;
+  duplicateChapter(sourceChapterId: string): Promise<Chapter | null>;
   deleteChapter(chapterId: string, fromDangerMode?: boolean): Promise<void>;
   updateChapterContent(chapterId: string, content: string): Promise<void>;
   updateChapterTitle(chapterId: string, title: string): Promise<void>;

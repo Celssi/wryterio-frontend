@@ -12,6 +12,7 @@ export interface SortableChapterItemProps {
   targetWordCount?: string | number;
   onSelectAction: (id: string) => Promise<void>;
   onDeleteAction?: (id: string) => void;
+  onDuplicateAction?: (id: string) => void;
 }
 
 export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
@@ -22,6 +23,7 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
   targetWordCount,
   onSelectAction,
   onDeleteAction,
+  onDuplicateAction,
 }) => {
   const safeOnDelete = onDeleteAction
     ? async (chapterId: string) => {
@@ -40,6 +42,7 @@ export const SortableChapterItem: React.FC<SortableChapterItemProps> = ({
         targetWordCount={targetWordCount}
         onSelectAction={onSelectAction}
         onDeleteAction={safeOnDelete}
+        onDuplicateAction={onDuplicateAction}
       />
     </Box>
   );

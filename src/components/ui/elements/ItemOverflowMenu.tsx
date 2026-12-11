@@ -3,7 +3,7 @@
 import { useThemeValues } from '@/components/ui/providers';
 import { useLocalization } from '@/hooks';
 import { Box, Menu, Portal } from '@chakra-ui/react';
-import { MoreHorizontal, Trash2 } from 'lucide-react';
+import { Copy, MoreHorizontal, Trash2 } from 'lucide-react';
 import { MouseEvent, PointerEvent } from 'react';
 
 function stopRowActivation(event: MouseEvent | PointerEvent) {
@@ -13,13 +13,22 @@ function stopRowActivation(event: MouseEvent | PointerEvent) {
 export interface ItemOverflowMenuProps {
   onDelete: () => void;
   deleteLabel?: string;
+  /** When provided, a duplicate item is shown before the delete item. */
+  onDuplicate?: () => void;
+  duplicateLabel?: string;
 }
 
-export function ItemOverflowMenu({ onDelete, deleteLabel }: ItemOverflowMenuProps) {
+export function ItemOverflowMenu({
+  onDelete,
+  deleteLabel,
+  onDuplicate,
+  duplicateLabel,
+}: ItemOverflowMenuProps) {
   const { colors } = useThemeValues();
   const { t } = useLocalization();
   const moreLabel = t('editor.tooltips.moreActions');
   const resolvedDeleteLabel = deleteLabel || t('editor.actions.delete');
+  const resolvedDuplicateLabel = duplicateLabel || t('editor.actions.duplicate');
 
   return (
     <Menu.Root>
@@ -48,6 +57,12 @@ export function ItemOverflowMenu({ onDelete, deleteLabel }: ItemOverflowMenuProp
       <Portal>
         <Menu.Positioner onClick={stopRowActivation} onPointerDown={stopRowActivation}>
           <Menu.Content>
+            {onDuplicate && (
+              <Menu.Item value="duplicate" onSelect={() => onDuplicate()}>
+                <Copy size={14} />
+                {resolvedDuplicateLabel}
+              </Menu.Item>
+            )}
             <Menu.Item value="delete" color={colors.deleteButtonColor} onSelect={() => onDelete()}>
               <Trash2 size={14} />
               {resolvedDeleteLabel}

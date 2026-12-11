@@ -252,6 +252,7 @@
       "createChapter": "Create Chapter",
       "addChapter": "Add Chapter",
       "delete": "Delete",
+      "duplicate": "Copy",
       "save": "Save",
       "edit": "Edit"
     },
