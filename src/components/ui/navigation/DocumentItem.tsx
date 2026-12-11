@@ -2,6 +2,7 @@
 
 import { ChapterStatusIcon } from '@/components/ui/elements/ChapterStatusIcon';
 import { SidebarItem, SidebarItemProps } from '@/components/ui/navigation/SidebarItem';
+import { useThemeValues } from '@/components/ui/providers';
 import { getStatusHexColor } from '@/utils/statusColorUtils';
 import { countWords } from '@/utils/wordCountUtils';
 import { Book } from 'lucide-react';
@@ -69,12 +70,13 @@ function DocumentTypeIcon({
   hasContent: boolean;
   targetWordCount?: string | number;
 }) {
+  const { colorMode } = useThemeValues();
   if (type === 'book') {
     const iconColor = getStatusHexColor(
       wordCount,
       targetWordCount,
       true,
-      document.documentElement.dataset.theme === 'dark',
+      colorMode === 'dark',
       hasContent
     );
     return <Book size={18} color={iconColor} />;
