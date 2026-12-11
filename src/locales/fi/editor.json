@@ -492,6 +492,7 @@
     },
     "searchResults": {
       "chapters": "{count, plural, one {# osuva luku} other {# osuvaa lukua}}",
+      "textMatches": "{count, plural, one {# teksti-osuma} other {# teksti-osumaa}}",
       "books": "Kirjat",
       "summary": "Haullasi löytyi {chapters, plural, one {# luku} other {# lukua}} ja {books, plural, one {# kirja} other {# kirjaa}}."
     }

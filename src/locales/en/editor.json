@@ -492,6 +492,7 @@
     },
     "searchResults": {
       "chapters": "{count, plural, one {# matching chapter} other {# matching chapters}}",
+      "textMatches": "{count, plural, one {# matching passage} other {# matching passages}}",
       "books": "Books",
       "summary": "{chapters, plural, one {# chapter} other {# chapters}} and {books, plural, one {# book} other {# books}} match your search."
     }
