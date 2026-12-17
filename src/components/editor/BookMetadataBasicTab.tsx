@@ -6,7 +6,7 @@ import { useToast } from '@/hooks/useToast';
 import { BookLanguage } from '@/models';
 import { auth } from '@/services';
 import { useBookOperationsStore, useBookStateStore } from '@/stores';
-import { countBookWords } from '@/utils/wordCountUtils';
+import { countBookWords, normalizeTargetWordCount } from '@/utils/wordCountUtils';
 import {
   Box,
   chakra,
@@ -30,8 +30,8 @@ type ThemeColors = ReturnType<typeof useThemeValues>['colors'];
 type ThemeElementStyles = ReturnType<typeof useThemeValues>['elementStyles'];
 
 function bookProgress(totalWordCount: number, targetWordCount: string | undefined) {
-  const targetCount = Number.parseInt(targetWordCount || '0', 10);
-  if (Number.isNaN(targetCount) || targetCount <= 0) {
+  const targetCount = normalizeTargetWordCount(targetWordCount) ?? 0;
+  if (targetCount <= 0) {
     return { targetCount: 0, progressPercentage: 0, showBar: false };
   }
 
@@ -43,9 +43,7 @@ function bookProgress(totalWordCount: number, targetWordCount: string | undefine
 }
 
 function wordCountBarShadow(progressPercentage: number) {
-  if (progressPercentage < 75) return undefined;
-  if (progressPercentage >= 100) return 'none';
-  return 'none';
+  return progressPercentage < 75 ? undefined : 'none';
 }
 
 async function uploadBookCover(file: File, bookId: string) {

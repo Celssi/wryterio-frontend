@@ -1,6 +1,6 @@
 import { useColorModeHelpers } from '@/components/editor/hooks';
 import { useLocalization } from '@/hooks';
-import { getCompletionBgColor, getCompletionTextColor } from '@/utils';
+import { getCompletionBgColor, getCompletionTextColor, normalizeTargetWordCount } from '@/utils';
 import { Box, Flex, FlexProps, Text } from '@chakra-ui/react';
 
 interface WordCountDisplayProps extends FlexProps {
@@ -10,12 +10,9 @@ interface WordCountDisplayProps extends FlexProps {
   compact?: boolean;
 }
 
-function parseTargetWordCount(targetWordCount?: string | number) {
-  if (targetWordCount === undefined || targetWordCount === null || targetWordCount === '') {
-    return 0;
-  }
-  const parsed = parseInt(targetWordCount.toString(), 10);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+function parseTargetWordCount(targetWordCount?: string | number | null) {
+  const value = typeof targetWordCount === 'number' ? String(targetWordCount) : targetWordCount;
+  return normalizeTargetWordCount(value) ?? 0;
 }
 
 export const WordCountDisplay = ({
