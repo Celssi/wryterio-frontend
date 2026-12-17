@@ -4,6 +4,7 @@ import { useThemeValues } from '@/components/ui';
 import { useLocalization } from '@/hooks';
 import { Book } from '@/models';
 import { useBookListStore, useBookStateStore, useUIStateStore } from '@/stores';
+import { findChapterTextHits, MIN_TEXT_NEEDLE_LENGTH } from '@/utils/chapterSearch';
 import {
   Badge,
   Box,
@@ -127,6 +128,8 @@ interface ChapterHit {
   bookTitle: string;
   chapterId: string;
   chapterTitle: string;
+  /** Plain-text excerpt around a match in the chapter text (text hits only). */
+  excerpt?: string;
 }
 
 const MAX_CHAPTER_HITS = 20;
@@ -148,6 +151,23 @@ function findChapterHits(books: Book[], needle: string): ChapterHit[] {
     }
   }
   return hits;
+}
+
+/**
+ * Merges title hits and text hits, dropping text hits for chapters whose title
+ * already matched. Title hits keep the front of the list and do not count
+ * towards the text-hit quota.
+ */
+function mergeChapterHits(titleHits: ChapterHit[], textHits: ChapterHit[]): ChapterHit[] {
+  const titleHitKeys = new Set(titleHits.map(hit => `${hit.bookId}-${hit.chapterId}`));
+  const merged = [...titleHits];
+  for (const textHit of textHits) {
+    const key = `${textHit.bookId}-${textHit.chapterId}`;
+    if (titleHitKeys.has(key)) continue;
+    titleHitKeys.add(key);
+    merged.push(textHit);
+  }
+  return merged;
 }
 
 /** Wraps the first case-insensitive match of `needle` in <mark>. */
@@ -242,6 +262,11 @@ const ChapterSearchResults = observer(
                     <Text fontSize="xs" color="inkMuted" truncate>
                       {hit.bookTitle}
                     </Text>
+                    {hit.excerpt && (
+                      <Text fontSize="xs" color="inkMuted" lineClamp={2} mt={0.5}>
+                        <HighlightedText text={hit.excerpt} needle={needle} />
+                      </Text>
+                    )}
                   </Box>
                 </chakra.button>
               </Box>
@@ -275,9 +300,11 @@ function PanelListContent({
   expandedBookIds,
   onAfterBookSelect,
   chapterHits,
+  textHitCount,
   needle,
 }: {
   chapterHits: ChapterHit[];
+  textHitCount: number;
   needle: string;
   isLoading: boolean;
   hasBooks: boolean;
@@ -311,6 +338,11 @@ function PanelListContent({
             chapters: chapterHits.length,
             books: visibleBooks.length,
           })}
+        </p>
+      )}
+      {needle && textHitCount > 0 && (
+        <p className="sr-only" role="status">
+          {t('editor.searchResults.textMatches', { count: textHitCount })}
         </p>
       )}
       <ChapterSearchResults
@@ -348,14 +380,19 @@ export const EditorNavigationPanelBody = observer(
     const { colors } = useThemeValues();
     const [query, setQuery] = useState('');
     const needle = query.trim().toLocaleLowerCase();
+    const titleHits = findChapterHits(books, needle);
+    const textHits =
+      needle.length >= MIN_TEXT_NEEDLE_LENGTH ? findChapterTextHits(books, needle) : [];
+    const chapterHits = needle ? mergeChapterHits(titleHits, textHits) : [];
+    const matchedBookIds = new Set(chapterHits.map(hit => hit.bookId));
     const visibleBooks = needle
       ? books.filter(
           book =>
+            matchedBookIds.has(book.id) ||
             book.title.toLocaleLowerCase().includes(needle) ||
             book.chapters.some(chapter => chapter.title.toLocaleLowerCase().includes(needle))
         )
       : books;
-    const chapterHits = findChapterHits(books, needle);
 
     const showSearch = initialized && books.length > 3;
 
@@ -402,6 +439,7 @@ export const EditorNavigationPanelBody = observer(
             expandedBookIds={expandedBookIds}
             onAfterBookSelect={onAfterBookSelect}
             chapterHits={chapterHits}
+            textHitCount={textHits.length}
             needle={needle}
           />
         </Box>
