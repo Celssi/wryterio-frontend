@@ -471,7 +471,23 @@
       "divider": "Scene break",
       "image": "Insert image",
       "undo": "Undo (Ctrl+Z)",
-      "redo": "Redo (Ctrl+Shift+Z)"
+      "redo": "Redo (Ctrl+Shift+Z)",
+      "aiSuggestions": "Ask for correction suggestions"
+    },
+    "aiSuggestions": {
+      "title": "Correction suggestions",
+      "loading": "Fetching suggestions...",
+      "empty": "No correction suggestions for this text.",
+      "hint": "Accept a suggestion to apply it to the chapter. Nothing is saved automatically.",
+      "accept": "Accept",
+      "reject": "Reject",
+      "close": "Close",
+      "tooShort": "Text too short",
+      "tooShortMessage": "Select a longer passage or write more before asking for suggestions.",
+      "authRequired": "Sign in to use suggestions.",
+      "requestFailed": "Could not fetch suggestions.",
+      "applyFailed": "Could not apply suggestion",
+      "applyFailedMessage": "The original passage was no longer found in the text."
     },
     "metadataSections": {
       "details": "Book details",
