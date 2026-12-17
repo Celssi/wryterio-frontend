@@ -1,7 +1,16 @@
 'use client';
 
+import {
+  AiSuggestionItem,
+  AiSuggestionsModal,
+} from '@/components/editor/AiSuggestionsModal';
 import { ScrollHintArrows, Tooltip, useThemeValues } from '@/components/ui';
 import { useLocalization, useScrollHints } from '@/hooks';
+import { useToast } from '@/hooks/useToast';
+import { auth } from '@/services';
+import { applyTextReplacement } from '@/utils/applyTextReplacement';
+import { documentPlainText, selectedPlainText } from '@/utils/editorPlainText';
+import { MAX_SUGGESTION_TEXT_CHARS } from '@/lib/aiSuggestionsLimits';
 import { Box, Button, ButtonProps, Flex, FlexProps } from '@chakra-ui/react';
 import { Editor } from '@tiptap/react';
 import {
@@ -18,6 +27,7 @@ import {
   MinusSquare,
   Quote,
   Redo,
+  Sparkles,
   Undo,
 } from 'lucide-react';
 import { ChangeEvent, useRef, useState } from 'react';
@@ -75,8 +85,13 @@ const ToolbarButton = ({
 export const TiptapToolbar = ({ editor, onImageUpload, ...props }: TiptapToolbarProps) => {
   const { colors } = useThemeValues();
   const { t } = useLocalization();
+  const toast = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [aiOpen, setAiOpen] = useState(false);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
+  const [suggestions, setSuggestions] = useState<AiSuggestionItem[]>([]);
   const stripRef = useRef<HTMLDivElement>(null);
   const scrollHints = useScrollHints(stripRef, editor);
 
@@ -99,6 +114,73 @@ export const TiptapToolbar = ({ editor, onImageUpload, ...props }: TiptapToolbar
     } finally {
       setIsUploading(false);
     }
+  };
+
+  const requestAiSuggestions = async () => {
+    const selected = selectedPlainText(editor).trim();
+    const source = selected || documentPlainText(editor).trim();
+    const text = source.slice(0, MAX_SUGGESTION_TEXT_CHARS);
+
+    if (text.length < 2) {
+      toast.error(t('editor.aiSuggestions.tooShort'), t('editor.aiSuggestions.tooShortMessage'));
+      return;
+    }
+
+    setAiOpen(true);
+    setAiLoading(true);
+    setAiError(null);
+    setSuggestions([]);
+
+    try {
+      const token = await auth.currentUser?.getIdToken();
+      if (!token) throw new Error(t('editor.aiSuggestions.authRequired'));
+
+      const res = await fetch('/api/ai/suggestions', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ text }),
+      });
+
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(data.error || t('editor.aiSuggestions.requestFailed'));
+      }
+
+      const data = (await res.json()) as {
+        suggestions?: Omit<AiSuggestionItem, 'id'>[];
+      };
+
+      setSuggestions(
+        (data.suggestions ?? []).map(item => ({
+          ...item,
+          id: crypto.randomUUID(),
+        }))
+      );
+    } catch (err) {
+      setAiError(err instanceof Error ? err.message : t('editor.aiSuggestions.requestFailed'));
+    } finally {
+      setAiLoading(false);
+    }
+  };
+
+  const handleAccept = (index: number) => {
+    const item = suggestions[index];
+    if (!item) return;
+    const applied = applyTextReplacement(editor, item.original, item.replacement);
+    if (!applied) {
+      toast.error(
+        t('editor.aiSuggestions.applyFailed'),
+        t('editor.aiSuggestions.applyFailedMessage')
+      );
+    }
+    setSuggestions(prev => prev.filter((_, i) => i !== index));
+  };
+
+  const handleReject = (index: number) => {
+    setSuggestions(prev => prev.filter((_, i) => i !== index));
   };
 
   const btnProps = {
@@ -259,8 +341,27 @@ export const TiptapToolbar = ({ editor, onImageUpload, ...props }: TiptapToolbar
             />
           </>
         )}
+
+        <ToolbarDivider color={colors.editorToolbarDividerColor} />
+        <ToolbarButton
+          icon={Sparkles}
+          label={t('editor.toolbar.aiSuggestions')}
+          onClick={() => void requestAiSuggestions()}
+          disabled={aiLoading}
+          {...btnProps}
+        />
       </Flex>
       <ScrollHintArrows targetRef={stripRef} bg={colors.editorToolbarBg} {...scrollHints} />
+
+      <AiSuggestionsModal
+        isOpen={aiOpen}
+        onClose={() => setAiOpen(false)}
+        suggestions={suggestions}
+        isLoading={aiLoading}
+        error={aiError}
+        onAccept={handleAccept}
+        onReject={handleReject}
+      />
     </Box>
   );
 };

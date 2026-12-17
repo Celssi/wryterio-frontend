@@ -19,6 +19,7 @@ export * from './BookMetadataStoryElementsTab';
 export * from './ChapterEditor';
 export * from './ChapterMetadata';
 export * from './DangerModeModal';
+export * from './AiSuggestionsModal';
 export * from './EditorContent';
 export * from './EditorBookNavigation';
 export * from './EditorTabs';

@@ -471,7 +471,23 @@
       "divider": "Kohtauksen vaihto",
       "image": "Lisää kuva",
       "undo": "Kumoa (Ctrl+Z)",
-      "redo": "Tee uudelleen (Ctrl+Shift+Z)"
+      "redo": "Tee uudelleen (Ctrl+Shift+Z)",
+      "aiSuggestions": "Pyydä korjausehdotuksia"
+    },
+    "aiSuggestions": {
+      "title": "Korjausehdotukset",
+      "loading": "Haetaan ehdotuksia...",
+      "empty": "Ei korjausehdotuksia tälle tekstille.",
+      "hint": "Hyväksy ehdotus lisätäksesi sen lukuun. Mitään ei tallenneta automaattisesti.",
+      "accept": "Hyväksy",
+      "reject": "Hylkää",
+      "close": "Sulje",
+      "tooShort": "Liian lyhyt teksti",
+      "tooShortMessage": "Valitse pidempi kohta tai kirjoita lisää ennen ehdotusten hakua.",
+      "authRequired": "Kirjaudu sisään käyttääksesi ehdotuksia.",
+      "requestFailed": "Ehdotusten haku epäonnistui.",
+      "applyFailed": "Ehdotusta ei voitu soveltaa",
+      "applyFailedMessage": "Alkuperäistä kohtaa ei löytynyt enää tekstistä."
     },
     "metadataSections": {
       "details": "Kirjan tiedot",
