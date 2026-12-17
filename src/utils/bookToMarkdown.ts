@@ -1,5 +1,6 @@
-import { Book, Chapter } from '@/models/content';
-import { createChapterTurndown } from '@/utils/chapterTurndown';
+import type { Book, Chapter } from '@/models/content';
+
+import { createChapterTurndown } from './chapterTurndown';
 
 const turndown = createChapterTurndown();
 
@@ -8,13 +9,12 @@ export function htmlContentToMarkdown(html: string): string {
   return turndown.turndown(html).trim();
 }
 
-function chapterToMarkdown(chapter: Chapter, level: number = 2): string {
+export function chapterToMarkdown(chapter: Chapter, level: number = 2): string {
   const headingPrefix = '#'.repeat(level);
   let md = `${headingPrefix} ${chapter.title}\n\n`;
 
   if (chapter.content) {
-    const contentMd = turndown.turndown(chapter.content);
-    md += contentMd.trim() + '\n\n';
+    md += htmlContentToMarkdown(chapter.content) + '\n\n';
   }
 
   return md;

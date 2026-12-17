@@ -1,18 +1,6 @@
-import { Book, BookLanguage, Chapter } from '@/models/content';
-import { createChapterTurndown } from '@/utils/chapterTurndown';
+import type { Book, BookLanguage } from '@/models/content';
 
-const turndown = createChapterTurndown();
-
-function chapterToMarkdown(chapter: Chapter): string {
-  let md = `## ${chapter.title}\n\n`;
-
-  if (chapter.content) {
-    const contentMd = turndown.turndown(chapter.content);
-    md += contentMd.trim() + '\n\n';
-  }
-
-  return md;
-}
+import { chapterToMarkdown } from './bookToMarkdown';
 
 export function getBookExportLanguage(book: Book, fallback: BookLanguage = 'fi'): BookLanguage {
   return book.lang === 'fi' || book.lang === 'en' ? book.lang : fallback;
