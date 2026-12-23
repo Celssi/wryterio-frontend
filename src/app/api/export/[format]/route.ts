@@ -52,6 +52,10 @@ export async function POST(request: NextRequest, context: { params: Promise<{ fo
     });
   } catch (error) {
     console.error(`Error exporting to ${format}:`, error);
-    return NextResponse.json({ error: 'Failed to export book' }, { status: 500 });
+    const message =
+      error instanceof Error && error.message.trim()
+        ? error.message.trim()
+        : 'Failed to export book';
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

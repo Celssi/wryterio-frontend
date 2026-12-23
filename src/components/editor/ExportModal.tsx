@@ -10,6 +10,7 @@ import {
   exportToPdf,
 } from '@/services/exportService';
 import { useBookStateStore } from '@/stores';
+import { exportErrorMessage } from '@/utils/exportErrorMessage';
 import { Box, Dialog, Flex, Stack, Text } from '@chakra-ui/react';
 import { AlertCircle, CheckCircle2, Download, FileDown, Loader2 } from 'lucide-react';
 import { observer } from 'mobx-react';
@@ -48,12 +49,14 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
 
   const [format, setFormat] = useState<ExportFormat>('docx');
   const [status, setStatus] = useState<ExportStatus>('idle');
+  const [errorDetail, setErrorDetail] = useState<string | null>(null);
   const isExporting = status === 'exporting';
   const toast = useToast();
 
   const handleClose = () => {
     if (isExporting) return;
     setStatus('idle');
+    setErrorDetail(null);
     onClose();
   };
 
@@ -61,6 +64,7 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
     if (!bookStateStore.currentBook) return;
 
     setStatus('exporting');
+    setErrorDetail(null);
     try {
       const book = bookStateStore.currentBook;
 
@@ -78,8 +82,10 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
       toast.success(t('editor.export.successToastTitle'), t('editor.export.successToastMessage'));
     } catch (error) {
       console.error('Export error:', error);
+      const detail = exportErrorMessage(error, t('editor.export.errorToastMessage'));
+      setErrorDetail(detail);
       setStatus('error');
-      toast.error(t('editor.export.errorToastTitle'), t('editor.export.errorToastMessage'));
+      toast.error(t('editor.export.errorToastTitle'), detail);
     }
   };
 
@@ -96,7 +102,7 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
     idle: t('editor.export.statusIdle', { format: formatLabel }),
     exporting: t('editor.export.statusExporting', { format: formatLabel }),
     success: t('editor.export.statusSuccess'),
-    error: t('editor.export.statusError'),
+    error: errorDetail || t('editor.export.statusError'),
   }[status];
 
   return (
@@ -134,6 +140,7 @@ export const ExportModal = observer(({ isOpen, onClose }: ExportModalProps) => {
                     onChange={() => {
                       setFormat(option.value);
                       setStatus('idle');
+                      setErrorDetail(null);
                     }}
                     aria-label={option.label}
                     style={{ marginRight: '8px' }}

@@ -20,6 +20,9 @@ export function OfflineContent() {
         <Text color="inkMuted" fontSize="lg">
           {t('description')}
         </Text>
+        <Text color="inkMuted" fontSize="md">
+          {t('installHint')}
+        </Text>
         <Button variant="primary" size="lg" onClick={() => window.location.reload()}>
           <RefreshCw size={18} aria-hidden />
           {t('retry')}

@@ -2,9 +2,10 @@
 
 import { useThemeValues } from '@/components/ui';
 import { ItemOverflowMenu } from '@/components/ui/elements/ItemOverflowMenu';
+import { useLocalization } from '@/hooks';
 import { getStatusHexColor } from '@/utils/statusColorUtils';
 import { countWords } from '@/utils/wordCountUtils';
-import { Box, Button, Flex, Image, Text } from '@chakra-ui/react';
+import { Box, Button, chakra, Flex, Image, Text } from '@chakra-ui/react';
 import { BookMarked, ChevronRight } from 'lucide-react';
 import { observer } from 'mobx-react-lite';
 import { ReactNode, useState } from 'react';
@@ -42,6 +43,7 @@ export const BookItem = observer(
     coverImageUrl,
   }: BookItemProps) => {
     const { colors } = useThemeValues();
+    const { t } = useLocalization();
     const [isSelecting, setIsSelecting] = useState(false);
 
     const getIconColor = () => {
@@ -69,19 +71,13 @@ export const BookItem = observer(
 
     return (
       <Box>
-        <Button
-          variant={isActive ? 'solid' : 'ghost'}
-          justifyContent="stretch"
-          alignItems="stretch"
-          onClick={handleSelect}
-          size="md"
-          py={0}
-          px="3"
+        <Flex
+          className="book-item"
+          align="center"
           height={{ base: '56px', md: '48px' }}
           minHeight={{ base: '56px', md: '48px' }}
           width="100%"
           borderRadius="md"
-          fontWeight={isActive ? 'semibold' : 'normal'}
           bg={isActive ? colors.cardActiveBg : 'transparent'}
           color={isActive ? colors.cardActiveColor : colors.textColor}
           _hover={{
@@ -103,14 +99,32 @@ export const BookItem = observer(
           }
           position="relative"
           overflow="hidden"
-          textOverflow="ellipsis"
-          whiteSpace="nowrap"
           boxShadow={isActive ? colors.cardBoxShadow : 'none'}
           transition="background-color 0.15s ease, box-shadow 0.15s ease"
-          className="book-item"
-          disabled={isSelecting}
+          px="3"
         >
-          <Flex flex="1" minW={0} w="100%" h="100%" align="center" justify="space-between" gap={2}>
+          <Button
+            variant="ghost"
+            justifyContent="stretch"
+            alignItems="stretch"
+            onClick={handleSelect}
+            size="md"
+            py={0}
+            px={0}
+            height="100%"
+            minHeight="100%"
+            flex="1"
+            minW={0}
+            borderRadius="md"
+            fontWeight={isActive ? 'semibold' : 'normal'}
+            bg="transparent"
+            color="inherit"
+            _hover={{ bg: 'transparent' }}
+            overflow="hidden"
+            textOverflow="ellipsis"
+            whiteSpace="nowrap"
+            disabled={isSelecting}
+          >
             <Flex flex="1" align="center" overflow="hidden" minW={0}>
               <Box display="inline-flex" alignItems="center" mr={3} flexShrink={0}>
                 {coverImageUrl ? (
@@ -135,43 +149,45 @@ export const BookItem = observer(
                 {title}
               </Text>
             </Flex>
+          </Button>
 
-            <Flex alignItems="center" flexShrink={0} gap={1} mr={-1}>
-              {onDelete && <ItemOverflowMenu onDelete={() => onDelete(id)} />}
-              <Box
-                transform={isExpanded ? 'rotate(90deg)' : 'rotate(0)'}
-                transition="transform 0.2s"
-                onClick={async e => {
-                  e.stopPropagation();
-                  onToggleExpand(id);
-                  if (!isActive) {
-                    setIsSelecting(true);
-                    try {
-                      await onSelect(id);
-                    } finally {
-                      setIsSelecting(false);
-                    }
+          <Flex alignItems="center" flexShrink={0} gap={1} mr={-1}>
+            {onDelete && <ItemOverflowMenu onDelete={() => onDelete(id)} />}
+            <chakra.button
+              type="button"
+              aria-expanded={isExpanded}
+              aria-label={`${t('editor.chapters')}: ${title}`}
+              transform={isExpanded ? 'rotate(90deg)' : 'rotate(0)'}
+              transition="transform 0.2s"
+              onClick={async e => {
+                e.stopPropagation();
+                onToggleExpand(id);
+                if (!isActive) {
+                  setIsSelecting(true);
+                  try {
+                    await onSelect(id);
+                  } finally {
+                    setIsSelecting(false);
                   }
-                }}
-                p={{ base: 2.5, md: 2 }}
-                minWidth={{ base: '40px', md: '36px' }}
-                minHeight={{ base: '40px', md: '36px' }}
-                flexShrink={0}
-                display="inline-flex"
-                alignItems="center"
-                justifyContent="center"
-                cursor="pointer"
-                borderRadius="full"
-                _hover={{
-                  bg: colors.expandButtonHoverBg,
-                }}
-                role="button"
-              >
-                <ChevronRight size={16} aria-hidden />
-              </Box>
-            </Flex>
+                }
+              }}
+              p={{ base: 2.5, md: 2 }}
+              minWidth={{ base: '40px', md: '36px' }}
+              minHeight={{ base: '40px', md: '36px' }}
+              flexShrink={0}
+              display="inline-flex"
+              alignItems="center"
+              justifyContent="center"
+              cursor="pointer"
+              borderRadius="full"
+              _hover={{
+                bg: colors.expandButtonHoverBg,
+              }}
+            >
+              <ChevronRight size={16} aria-hidden />
+            </chakra.button>
           </Flex>
-        </Button>
+        </Flex>
 
         {isExpanded && (
           <Box

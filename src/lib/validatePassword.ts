@@ -1,5 +1,5 @@
 /** Same character class as legacy client-side checks (register / profile). */
-const SPECIAL_CHAR_RE = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/;
+const SPECIAL_CHAR_RE = /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/;
 
 export type PasswordStrengthErrorKey =
   | 'passwordTooShort'

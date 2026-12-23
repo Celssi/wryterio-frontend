@@ -1,4 +1,5 @@
 import { Book, Chapter } from '@/models/content';
+import { sanitizeHtml } from '@/utils/htmlSanitizer';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 import { v4 as uuidv4 } from 'uuid';
@@ -17,12 +18,12 @@ interface ParsedBookMetadata {
   content: string;
 }
 
-const AUTHOR_LINE_PATTERN = /^\*By\s+(.+?)\*\s*$/i;
+const AUTHOR_LINE_PATTERN = /^(?:\*|_)By\s+(.+?)(?:\*|_)\s*$/i;
 
 /**
  * Supports Wryterio-style markdown:
  *   # Book title
- *   *By Author Name*
+ *   _By Author Name_
  *   ---
  *   ## Chapter one
  */
@@ -68,6 +69,9 @@ export function extractBookMetadataFromMarkdown(content: string): ParsedBookMeta
 
       if (line === '### Language') {
         lineIndex += 1;
+        while (lineIndex < lines.length && lines[lineIndex].trim() === '') {
+          lineIndex += 1;
+        }
         const langLine = lines[lineIndex]?.trim();
         if (langLine === 'fi' || langLine === 'en') {
           lang = langLine;
@@ -176,7 +180,7 @@ const parseMarkdownSections = (
 const sectionsToChapters = async (sections: MarkdownSection[]): Promise<Chapter[]> => {
   const chapterResults = await Promise.all(
     sections.map(async section => {
-      const htmlContent = await marked(section.content.trim());
+      const htmlContent = sanitizeHtml(await marked(section.content.trim()));
       return {
         id: uuidv4(),
         title: section.title,
@@ -217,15 +221,17 @@ export const importFromMarkdown = async (fileContent: string, fileName: string):
     return book;
   } catch (error) {
     console.error('Error importing markdown:', error);
-    throw new Error('Failed to import markdown file. Please ensure it is a valid markdown file.');
+    throw new Error('Failed to import markdown file. Please ensure it is a valid markdown file.', {
+      cause: error,
+    });
   }
 };
 
 export const readFileAsText = (file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = () => reject(new Error('Failed to read file'));
+    reader.addEventListener('load', () => resolve(reader.result as string));
+    reader.addEventListener('error', () => reject(new Error('Failed to read file')));
     reader.readAsText(file);
   });
 };

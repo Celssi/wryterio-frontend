@@ -42,16 +42,11 @@ export function ChapterStatusIcon({
   const StatusIcon = isWordCountGoalMet(status) ? FileCheck : FileText;
 
   return (
-    <Box
-      as="span"
-      display="inline-flex"
-      alignItems="center"
-      role="img"
-      aria-label={label}
-      title={label}
-      data-status={status}
-    >
+    <Box as="span" display="inline-flex" alignItems="center" title={label} data-status={status}>
       <StatusIcon size={size} color={color} aria-hidden="true" />
+      <Box as="span" className="sr-only">
+        {label}
+      </Box>
     </Box>
   );
 }

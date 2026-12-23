@@ -7,10 +7,22 @@ import { dispatchOpenCookieSettings } from '@/utils/cookieUtils';
 import { Box, Text } from '@chakra-ui/react';
 import React from 'react';
 
+const POLICY_RENDERED_AT = Date.now();
+const POLICY_DATE_FORMATTERS = new Map<string, Intl.DateTimeFormat>();
+
+function formatPolicyDate(locale: string): string {
+  let formatter = POLICY_DATE_FORMATTERS.get(locale);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, { timeZone: 'UTC' });
+    POLICY_DATE_FORMATTERS.set(locale, formatter);
+  }
+  return formatter.format(POLICY_RENDERED_AT);
+}
+
 export function ClientCookiePolicyPage() {
   const { colors } = useThemeValues();
   const { t, currentLocale } = useLocalization();
-  const lastUpdated = new Date().toLocaleDateString(currentLocale, { timeZone: 'UTC' });
+  const lastUpdated = formatPolicyDate(currentLocale);
 
   return (
     <PageContainer

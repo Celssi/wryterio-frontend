@@ -4,9 +4,22 @@ const SESSION_COOKIE = 'wryterio-firebase-session';
 const PROTECTED_PATHS = ['/editor', '/profile'];
 const AUTH_PATHS = ['/login', '/register'];
 
-export function middleware(request: NextRequest) {
+async function sessionIsValid(request: NextRequest): Promise<boolean> {
+  const cookie = request.cookies.get(SESSION_COOKIE)?.value;
+  if (!cookie) return false;
+  try {
+    const response = await fetch(new URL('/api/auth/session', request.url), {
+      headers: { cookie: `${SESSION_COOKIE}=${cookie}` },
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const hasSession = Boolean(request.cookies.get(SESSION_COOKIE)?.value);
+  const hasSession = await sessionIsValid(request);
 
   if (pathname === '/' && hasSession) {
     return NextResponse.redirect(new URL('/editor', request.url));

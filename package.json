@@ -6,15 +6,17 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "oxlint .",
+    "lint": "oxlint . --deny-warnings",
     "lint:fix": "oxlint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
-    "test": "node --import ./scripts/resolve-ts.mjs --test --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/stores/utils/bookStoreUtils.test.ts src/utils/wordCountUtils.test.ts src/utils/chapterUtils.test.ts src/utils/chapterSearch.test.ts src/utils/bookMarkdown.test.ts",
+    "test": "node --import ./scripts/resolve-ts.mjs --test --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/stores/utils/bookStoreUtils.test.ts src/utils/wordCountUtils.test.ts src/utils/chapterUtils.test.ts src/utils/chapterSearch.test.ts src/utils/bookMarkdown.test.ts src/lib/ownStorage.test.ts src/utils/htmlSanitizer.test.ts src/utils/exportErrorMessage.test.ts",
     "generate:brand": "python3 scripts/generate-brand-assets.py",
     "setup:bookler": "bash scripts/setup-bookler.sh",
-    "doctor": "npx react-doctor@latest"
+    "doctor": "npx react-doctor@latest",
+    "ci": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "check": "npm run ci && npm run doctor"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.38.0",

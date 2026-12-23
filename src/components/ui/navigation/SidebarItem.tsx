@@ -2,16 +2,15 @@
 
 import { useThemeValues } from '@/components/ui';
 import { ItemOverflowMenu } from '@/components/ui/elements/ItemOverflowMenu';
-import { Box, Button, ButtonProps, Flex, FlexProps, IconButton, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, FlexProps, IconButton, Text } from '@chakra-ui/react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { ReactNode, useState } from 'react';
 
 function sidebarButtonStyles(
   isActive: boolean,
   colors: ReturnType<typeof useThemeValues>['colors']
-): ButtonProps {
+): FlexProps {
   return {
-    variant: 'ghost',
     height: 'auto',
     width: '100%',
     px: 3,
@@ -131,39 +130,51 @@ export const SidebarItem = ({
 
   return (
     <Flex direction="column" width="100%" overflow="hidden" position="relative" {...props}>
-      <Button
+      <Flex
         {...buttonStyles}
-        onClick={onSelect}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         marginInlineStart={`${indent}px`}
         marginRight="0"
-        transform="none !important"
       >
-        <Flex alignItems="center" overflow="hidden" flex="1">
-          {icon && (
-            <Box
-              mr={2}
-              color={isActive ? colors.accentColor : colors.mutedTextColor}
-              opacity={isActive ? 1 : 0.7}
-              flexShrink={0}
-            >
-              {icon}
-            </Box>
-          )}
+        <Button
+          variant="ghost"
+          height="auto"
+          flex="1"
+          minW={0}
+          px={0}
+          py={0}
+          justifyContent="flex-start"
+          bg="transparent"
+          color="inherit"
+          _hover={{ bg: 'transparent', transform: 'none' }}
+          onClick={onSelect}
+        >
+          <Flex alignItems="center" overflow="hidden" flex="1">
+            {icon && (
+              <Box
+                mr={2}
+                color={isActive ? colors.accentColor : colors.mutedTextColor}
+                opacity={isActive ? 1 : 0.7}
+                flexShrink={0}
+              >
+                {icon}
+              </Box>
+            )}
 
-          <Text
-            fontSize="sm"
-            fontWeight={isActive ? 'medium' : 'normal'}
-            overflow="hidden"
-            textOverflow="ellipsis"
-            whiteSpace="nowrap"
-            opacity={isActive ? 1 : 0.9}
-            transition="all 0.2s"
-          >
-            {label}
-          </Text>
-        </Flex>
+            <Text
+              fontSize="sm"
+              fontWeight={isActive ? 'medium' : 'normal'}
+              overflow="hidden"
+              textOverflow="ellipsis"
+              whiteSpace="nowrap"
+              opacity={isActive ? 1 : 0.9}
+              transition="all 0.2s"
+            >
+              {label}
+            </Text>
+          </Flex>
+        </Button>
 
         <SidebarItemActions
           hasChildren={hasChildren}
@@ -174,7 +185,7 @@ export const SidebarItem = ({
           onDelete={onDelete}
           colors={colors}
         />
-      </Button>
+      </Flex>
 
       {isExpanded && childItems && (
         <Box

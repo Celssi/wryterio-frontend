@@ -6,21 +6,29 @@ import { NextRequest, NextResponse } from 'next/server';
  * @param request - Next.js request object
  * @returns The authenticated user ID, or null if authentication fails
  */
+const SESSION_COOKIE = 'wryterio-firebase-session';
+
 export async function verifyAuth(request: NextRequest): Promise<string | null> {
   try {
     const authHeader = request.headers.get('authorization');
-
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return null;
+    if (authHeader?.startsWith('Bearer ')) {
+      try {
+        const decodedToken = await adminAuth.verifyIdToken(authHeader.substring(7));
+        return decodedToken.uid;
+      } catch (authError) {
+        console.error('Token verification failed:', authError);
+        return null;
+      }
     }
 
-    const token = authHeader.substring(7); // Remove 'Bearer ' prefix
-
+    const sessionCookie = request.cookies.get(SESSION_COOKIE)?.value;
+    if (!sessionCookie) {
+      return null;
+    }
     try {
-      const decodedToken = await adminAuth.verifyIdToken(token);
-      return decodedToken.uid;
-    } catch (authError) {
-      console.error('Token verification failed:', authError);
+      const decoded = await adminAuth.verifySessionCookie(sessionCookie, true);
+      return decoded.uid;
+    } catch {
       return null;
     }
   } catch (error) {

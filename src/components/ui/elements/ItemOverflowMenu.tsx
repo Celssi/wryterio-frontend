@@ -2,7 +2,7 @@
 
 import { useThemeValues } from '@/components/ui/providers';
 import { useLocalization } from '@/hooks';
-import { Box, Menu, Portal } from '@chakra-ui/react';
+import { chakra, Menu, Portal } from '@chakra-ui/react';
 import { Copy, MoreHorizontal, Trash2 } from 'lucide-react';
 import { MouseEvent, PointerEvent } from 'react';
 
@@ -33,10 +33,8 @@ export function ItemOverflowMenu({
   return (
     <Menu.Root>
       <Menu.Trigger asChild>
-        <Box
-          as="span"
-          role="button"
-          tabIndex={0}
+        <chakra.button
+          type="button"
           aria-label={moreLabel}
           title={moreLabel}
           color={colors.mutedTextColor}
@@ -52,7 +50,7 @@ export function ItemOverflowMenu({
           _hover={{ bg: colors.expandButtonHoverBg }}
         >
           <MoreHorizontal size={16} />
-        </Box>
+        </chakra.button>
       </Menu.Trigger>
       <Portal>
         <Menu.Positioner onClick={stopRowActivation} onPointerDown={stopRowActivation}>

@@ -1,4 +1,5 @@
 import { adminDb } from '@/lib/firebase-admin';
+import { mediaUrlForStoragePath } from '@/lib/ownStorage';
 import { verifyAuth } from '@/utils/apiAuth';
 import { getStorage } from 'firebase-admin/storage';
 import { NextRequest, NextResponse } from 'next/server';
@@ -67,8 +68,7 @@ export async function POST(
       },
     });
 
-    await fileRef.makePublic();
-    const url = `https://storage.googleapis.com/${bucket.name}/${storagePath}`;
+    const url = mediaUrlForStoragePath(storagePath);
 
     return NextResponse.json({ ok: true, url });
   } catch (error: unknown) {

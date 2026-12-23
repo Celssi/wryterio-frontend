@@ -21,7 +21,7 @@ export function sortBooksForDisplay(books: Book[]): Book[] {
 
   const rest = books
     .filter(book => book.id !== mostRecent?.id)
-    .sort((a, b) => a.title.localeCompare(b.title));
+    .toSorted((a, b) => a.title.localeCompare(b.title));
 
   return mostRecent ? [mostRecent, ...rest] : rest;
 }

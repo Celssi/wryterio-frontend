@@ -18,8 +18,9 @@
   },
   "offlinePage": {
     "title": "Olet offline-tilassa",
-    "description": "Siili ei juuri nyt tavoita internetiä. Tallennetut kirjasi ovat tallessa. Yhdistä uudelleen ja jatka kirjoittamista.",
+    "description": "Wryteriossa kirjoittaminen tarvitsee verkkoyhteyden. Tallennetut kirjat pysyvät tililläsi, mutta muokkausta ei voi jatkaa ennen kuin yhteys palaa. Voit silti asentaa Wryterion sovellukseksi tälle laitteelle.",
     "retry": "Yritä uudelleen",
+    "installHint": "Wryterion voi asentaa PWA-sovellukseksi. Kun yhteys palaa, käytä selaimen asennuskehotetta tai Lisää Koti-valikkoon.",
     "imageAlt": "Wryterion siili"
   }
 }
