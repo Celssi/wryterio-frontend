@@ -81,10 +81,6 @@ availableSecrets:
       env: NEXT_PUBLIC_FIREBASE_APP_ID
     - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_FIREBASE_MEASUREMENT_ID/versions/latest
       env: NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
-    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_FIREBASE_PRIVATE_KEY/versions/latest
-      env: FIREBASE_PRIVATE_KEY
-    - versionName: projects/$_AR_PROJECT_ID/secrets/WRYTERIO_FIREBASE_CLIENT_EMAIL/versions/latest
-      env: FIREBASE_CLIENT_EMAIL
 options:
   substitutionOption: ALLOW_LOOSE
   logging: CLOUD_LOGGING_ONLY
