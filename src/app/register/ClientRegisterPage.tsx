@@ -1,5 +1,6 @@
 'use client';
 
+import { SignedInRedirect } from '@/components/auth/SignedInRedirect';
 import { Button, Input, useThemeValues } from '@/components/ui';
 import { PageContainer, Section } from '@/components/ui/base';
 import { AuthInlineAlert, FullPageLoading } from '@/components/ui/feedback';
@@ -62,7 +63,11 @@ export function ClientRegisterPage() {
     }
   };
 
-  if (loading || user) {
+  if (user) {
+    return <SignedInRedirect user={user} destination="/editor" />;
+  }
+
+  if (loading) {
     return <FullPageLoading fillViewport showSpinner={false} message={t('loading')} />;
   }
 

@@ -1,9 +1,11 @@
 'use client';
 
+import { SignedInRedirect } from '@/components/auth/SignedInRedirect';
 import { Button, Input, useThemeValues } from '@/components/ui';
 import { PageContainer, Section } from '@/components/ui/base';
 import { AuthInlineAlert, FullPageLoading } from '@/components/ui/feedback';
 import { useAuth } from '@/contexts/AuthContext';
+import { signInDestination } from '@/lib/sessionCookie';
 import { Box, Flex, Text, VStack } from '@chakra-ui/react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
@@ -28,7 +30,13 @@ export function ClientLoginPage() {
     }
   }, [error, clearError]);
 
-  if (loading || user) {
+  if (user) {
+    return (
+      <SignedInRedirect user={user} destination={signInDestination(searchParams.get('from'))} />
+    );
+  }
+
+  if (loading) {
     return <FullPageLoading fillViewport showSpinner={false} message={t('loading')} />;
   }
 

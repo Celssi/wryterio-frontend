@@ -1,3 +1,4 @@
+import { adminAuth } from '@/lib/firebase-admin';
 import { NextRequest, NextResponse } from 'next/server';
 
 const SESSION_COOKIE = 'wryterio-firebase-session';
@@ -8,10 +9,10 @@ async function sessionIsValid(request: NextRequest): Promise<boolean> {
   const cookie = request.cookies.get(SESSION_COOKIE)?.value;
   if (!cookie) return false;
   try {
-    const response = await fetch(new URL('/api/auth/session', request.url), {
-      headers: { cookie: `${SESSION_COOKIE}=${cookie}` },
-    });
-    return response.ok;
+    // Verify here rather than calling our own API: behind Cloud Run request.url is
+    // https://0.0.0.0:3000, but the container only speaks plain HTTP.
+    await adminAuth.verifySessionCookie(cookie, true);
+    return true;
   } catch {
     return false;
   }

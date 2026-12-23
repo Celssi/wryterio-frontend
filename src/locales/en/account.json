@@ -19,8 +19,10 @@
       "loading": "Loading...",
       "errors": {
         "credentialsRequired": "Email and password are required",
-        "emailRequired": "Email is required for password reset"
+        "emailRequired": "Email is required for password reset",
+        "sessionFailed": "Your session could not be opened. Please try again."
       },
+      "retryButton": "Try again",
       "sessionExpiredSignIn": "Your session has expired. Sign in again to complete the account deletion process.",
       "signInToContinue": "Sign in to Continue",
       "continueWithGoogle": "Continue with Google"

@@ -19,8 +19,10 @@
       "loading": "Ladataan...",
       "errors": {
         "credentialsRequired": "Sähköposti ja salasana vaaditaan",
-        "emailRequired": "Sähköposti vaaditaan salasanan palautusta varten"
+        "emailRequired": "Sähköposti vaaditaan salasanan palautusta varten",
+        "sessionFailed": "Istunnon avaaminen epäonnistui. Yritä uudelleen."
       },
+      "retryButton": "Yritä uudelleen",
       "sessionExpiredSignIn": "Istuntosi on vanhentunut. Kirjaudu sisään uudelleen viimeistelläksesi tilin poistamisen.",
       "signInToContinue": "Kirjaudu sisään jatkaaksesi",
       "continueWithGoogle": "Jatka Googlella"
