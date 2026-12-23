@@ -1,3 +1,4 @@
+import { sanitizeHtml } from '@/utils/htmlSanitizer';
 import { marked } from 'marked';
 
 /**
@@ -8,5 +9,5 @@ export async function markdownToHtml(markdown: string): Promise<string> {
   if (!markdown || !markdown.trim()) {
     return '';
   }
-  return (await marked(markdown.trim())) as string;
+  return sanitizeHtml((await marked(markdown.trim())) as string);
 }

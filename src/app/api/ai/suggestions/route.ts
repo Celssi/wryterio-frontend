@@ -22,10 +22,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (!anthropicConfigured()) {
-      return NextResponse.json(
-        { error: 'AI-ehdotukset eivät ole käytössä.' },
-        { status: 503 }
-      );
+      return NextResponse.json({ error: 'AI-ehdotukset eivät ole käytössä.' }, { status: 503 });
     }
 
     const json = await request.json().catch(() => null);

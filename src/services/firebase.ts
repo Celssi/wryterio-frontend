@@ -123,10 +123,10 @@ export const reauthenticateForDeletion = async (user: User, password?: string) =
   } catch (error: unknown) {
     const authError = error as { code?: string };
     if (authError.code === 'auth/wrong-password' || authError.code === 'auth/invalid-credential') {
-      throw new Error('Incorrect password. Please try again.');
+      throw new Error('Incorrect password. Please try again.', { cause: error });
     }
     if (authError.code === 'auth/too-many-requests') {
-      throw new Error('Too many unsuccessful attempts. Please try again later.');
+      throw new Error('Too many unsuccessful attempts. Please try again later.', { cause: error });
     }
     throw error;
   }

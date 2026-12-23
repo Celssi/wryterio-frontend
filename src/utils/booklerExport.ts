@@ -1,7 +1,10 @@
+import { initAdmin } from '@/lib/firebase-admin';
+import { ownStoragePathFromUrl } from '@/lib/ownStorage';
 import { Book } from '@/models/content';
 import { bookToPublishingMarkdown, getBookExportLanguage } from '@/utils/bookToPublishingMarkdown';
 import { sanitizeFilename } from '@/utils/htmlSanitizer';
 import { spawn } from 'child_process';
+import { getStorage } from 'firebase-admin/storage';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'fs/promises';
 import { tmpdir } from 'os';
 import path from 'path';
@@ -31,21 +34,29 @@ function getBooklerPython(): string {
   return process.env.BOOKLER_PYTHON || 'python3';
 }
 
-async function downloadCoverImage(url: string, workDir: string): Promise<string> {
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`Failed to download cover image: ${response.status}`);
+async function downloadOwnStorageObject(src: string, destPath: string): Promise<void> {
+  const storagePath = ownStoragePathFromUrl(src);
+  if (!storagePath) {
+    throw new Error('Refusing to download an image that is not in this app storage');
   }
+  initAdmin();
+  const bucket = getStorage().bucket(process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET);
+  const [buffer] = await bucket.file(storagePath).download();
+  if (buffer.length > MAX_IMAGE_BYTES) {
+    throw new Error('Image is too large to export');
+  }
+  await writeFile(destPath, buffer);
+}
 
-  const contentType = response.headers.get('content-type') || '';
-  const extension = contentType.includes('png')
-    ? 'png'
-    : contentType.includes('webp')
-      ? 'webp'
-      : 'jpg';
-  const coverPath = path.join(workDir, `cover.${extension}`);
-  const buffer = Buffer.from(await response.arrayBuffer());
-  await writeFile(coverPath, buffer);
+async function downloadCoverImage(url: string, workDir: string): Promise<string> {
+  const storagePath = ownStoragePathFromUrl(url);
+  if (!storagePath) {
+    throw new Error('Cover image is not in this app storage');
+  }
+  const extension = path.extname(storagePath).toLowerCase();
+  const safeExt = IMAGE_EXTENSIONS.includes(extension) ? extension : '.jpg';
+  const coverPath = path.join(workDir, `cover${safeExt}`);
+  await downloadOwnStorageObject(url, coverPath);
   return coverPath;
 }
 
@@ -56,18 +67,7 @@ const MAX_IMAGES = 300;
 
 /** Only chapter images uploaded to this app's storage bucket are fetched for exports. */
 function isOwnStorageImage(src: string): boolean {
-  const bucket = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET;
-  if (!bucket) return false;
-  try {
-    const url = new URL(src);
-    return (
-      url.protocol === 'https:' &&
-      url.hostname === 'storage.googleapis.com' &&
-      url.pathname.startsWith(`/${bucket}/users/`)
-    );
-  } catch {
-    return false;
-  }
+  return ownStoragePathFromUrl(src) !== null;
 }
 
 /**
@@ -87,14 +87,12 @@ async function localizeImages(markdown: string, workDir: string): Promise<string
 
   for (const [index, src] of ownImages.entries()) {
     try {
-      const response = await fetch(src, { redirect: 'error' });
-      if (!response.ok) continue;
-      const buffer = Buffer.from(await response.arrayBuffer());
-      if (buffer.length > MAX_IMAGE_BYTES) continue;
-      const ext = path.extname(new URL(src).pathname).toLowerCase();
+      const storagePath = ownStoragePathFromUrl(src);
+      if (!storagePath) continue;
+      const ext = path.extname(storagePath).toLowerCase();
       const safeExt = IMAGE_EXTENSIONS.includes(ext) ? ext : '.jpg';
       const relativePath = `images/${String(index).padStart(3, '0')}${safeExt}`;
-      await writeFile(path.join(workDir, relativePath), buffer);
+      await downloadOwnStorageObject(src, path.join(workDir, relativePath));
       localPaths.set(src, relativePath);
     } catch (error) {
       console.warn('Image download failed, exporting without it:', error);

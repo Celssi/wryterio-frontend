@@ -98,11 +98,11 @@ describe('restoreStateFromStorage', () => {
   });
 });
 
-describe('sortBooksForDisplay', () => {
-  function bookWithOpenedAt(id: string, title: string, lastOpenedAt?: number): Book {
-    return { ...book(id, title, []), lastOpenedAt };
-  }
+function bookWithOpenedAt(id: string, title: string, lastOpenedAt?: number): Book {
+  return { ...book(id, title, []), lastOpenedAt };
+}
 
+describe('sortBooksForDisplay', () => {
   it('puts the most recently opened book first and sorts the rest alphabetically', () => {
     const sorted = sortBooksForDisplay([
       bookWithOpenedAt('b', 'Beta', 300),

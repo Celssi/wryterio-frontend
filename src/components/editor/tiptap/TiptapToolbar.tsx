@@ -1,16 +1,13 @@
 'use client';
 
-import {
-  AiSuggestionItem,
-  AiSuggestionsModal,
-} from '@/components/editor/AiSuggestionsModal';
+import { AiSuggestionItem, AiSuggestionsModal } from '@/components/editor/AiSuggestionsModal';
 import { ScrollHintArrows, Tooltip, useThemeValues } from '@/components/ui';
 import { useLocalization, useScrollHints } from '@/hooks';
 import { useToast } from '@/hooks/useToast';
+import { MAX_SUGGESTION_TEXT_CHARS } from '@/lib/aiSuggestionsLimits';
 import { auth } from '@/services';
 import { applyTextReplacement } from '@/utils/applyTextReplacement';
 import { documentPlainText, selectedPlainText } from '@/utils/editorPlainText';
-import { MAX_SUGGESTION_TEXT_CHARS } from '@/lib/aiSuggestionsLimits';
 import { Box, Button, ButtonProps, Flex, FlexProps } from '@chakra-ui/react';
 import { Editor } from '@tiptap/react';
 import {

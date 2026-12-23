@@ -333,17 +333,17 @@ function PanelListContent({
   ) : (
     <>
       {needle && (
-        <p className="sr-only" role="status">
+        <output className="sr-only">
           {t('editor.searchResults.summary', {
             chapters: chapterHits.length,
             books: visibleBooks.length,
           })}
-        </p>
+        </output>
       )}
       {needle && textHitCount > 0 && (
-        <p className="sr-only" role="status">
+        <output className="sr-only">
           {t('editor.searchResults.textMatches', { count: textHitCount })}
-        </p>
+        </output>
       )}
       <ChapterSearchResults
         hits={chapterHits}

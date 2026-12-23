@@ -1,5 +1,6 @@
 import { Book } from '@/models/content';
 import { bookToMarkdown } from '@/utils/bookToMarkdown';
+import { readExportApiError } from '@/utils/exportErrorMessage';
 import { saveAs } from 'file-saver';
 
 import { auth } from './firebase';
@@ -24,8 +25,8 @@ async function exportWithBookler(book: Book, format: BooklerFormat): Promise<voi
   });
 
   if (!response.ok) {
-    const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.error || `Failed to export ${format.toUpperCase()}`);
+    const apiError = await readExportApiError(response);
+    throw new Error(apiError || `Failed to export ${format.toUpperCase()}`);
   }
 
   const blob = await response.blob();

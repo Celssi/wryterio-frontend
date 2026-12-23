@@ -27,6 +27,7 @@ export function useScrollHints(
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // watchKey is a remount trigger so the strip can attach after it appears.
 
     let frame = 0;
     const measure = () => {
@@ -62,6 +63,7 @@ export function useScrollHints(
       resizeObserver?.disconnect();
       mutationObserver?.disconnect();
     };
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- remount trigger
   }, [ref, watchKey]);
 
   return state;

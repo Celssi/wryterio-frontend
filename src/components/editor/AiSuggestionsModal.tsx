@@ -45,12 +45,7 @@ export function AiSuggestionsModal({
   const headerText = 'var(--wr-accent)';
 
   return (
-    <DialogWrapper
-      isOpen={isOpen}
-      onClose={onClose}
-      maxW="560px"
-      pt={{ base: '2vh', md: '8vh' }}
-    >
+    <DialogWrapper isOpen={isOpen} onClose={onClose} maxW="560px" pt={{ base: '2vh', md: '8vh' }}>
       <DialogHeader
         title={t('editor.aiSuggestions.title')}
         icon={Sparkles}

@@ -15,10 +15,10 @@ export function bookToPublishingMarkdown(book: Book, fallbackLang: BookLanguage 
   let md = `# ${book.title}\n\n`;
 
   if (book.author) {
-    md += `*By ${book.author}*\n\n`;
+    md += `_By ${book.author}_\n\n`;
   }
 
-  md += `### Language\n${lang}\n\n`;
+  md += `### Language\n\n${lang}\n\n`;
   md += '---\n\n';
 
   book.chapters.forEach(chapter => {

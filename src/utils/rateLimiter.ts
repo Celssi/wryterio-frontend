@@ -69,7 +69,7 @@ class RateLimiter {
 
 // Create rate limiters for different endpoints
 export const apiRateLimiter = new RateLimiter(20, 60000); // 20 requests per minute
-const _authRateLimiter = new RateLimiter(5, 60000); // reserved for auth endpoints
+export const authRateLimiter = new RateLimiter(5, 60000); // reserved for auth endpoints
 export const exportRateLimiter = new RateLimiter(10, 60000); // 10 requests per minute for exports
 
 /**

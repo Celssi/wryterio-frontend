@@ -416,7 +416,7 @@ export function TimelineOverview({
   onSelect: (point: PlotTimelinePoint) => void;
 }) {
   const { t } = useLocalization();
-  const sorted = [...points].sort((a, b) => a.percentageStart - b.percentageStart);
+  const sorted = points.toSorted((a, b) => a.percentageStart - b.percentageStart);
   return (
     <Card title={t('editor.plotTimeline.overview')}>
       <Box position="relative" h="40px" mb={1}>

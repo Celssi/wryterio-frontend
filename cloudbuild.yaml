@@ -2,6 +2,18 @@
 # Create WRYTERIO_* secrets and grant Cloud Build + Cloud Run access
 
 steps:
+  # Format, lint, types, and tests must pass before the image is pushed.
+  # Doctor is skipped here: it needs a live network fetch and is run locally.
+  - name: node:24
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        set -euo pipefail
+        npm ci --no-audit --no-fund
+        npm run ci
+    id: Check
+    waitFor: ['-']
   - name: gcr.io/cloud-builders/docker
     entrypoint: bash
     args:
@@ -15,11 +27,10 @@ steps:
           --build-arg NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="$$NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID" \
           --build-arg NEXT_PUBLIC_FIREBASE_APP_ID="$$NEXT_PUBLIC_FIREBASE_APP_ID" \
           --build-arg NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID="$$NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID" \
-          --build-arg FIREBASE_PRIVATE_KEY="$$FIREBASE_PRIVATE_KEY" \
-          --build-arg FIREBASE_CLIENT_EMAIL="$$FIREBASE_CLIENT_EMAIL" \
           -t $_AR_HOSTNAME/$_AR_PROJECT_ID/$_AR_REPOSITORY/$_REPO_NAME/$_SERVICE_NAME:$COMMIT_SHA \
           -f Dockerfile .
     id: Build
+    waitFor: ['Check']
     secretEnv:
       - NEXT_PUBLIC_FIREBASE_API_KEY
       - NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
@@ -28,8 +39,6 @@ steps:
       - NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
       - NEXT_PUBLIC_FIREBASE_APP_ID
       - NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
-      - FIREBASE_PRIVATE_KEY
-      - FIREBASE_CLIENT_EMAIL
   - name: gcr.io/cloud-builders/docker
     args:
       - push

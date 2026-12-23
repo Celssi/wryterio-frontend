@@ -115,7 +115,7 @@ export const BookMetadataPlotTimelineTab = observer(() => {
   );
 
   // Sort acts: 1, 2, 3, 4 first (Save the Cat), then 0 (Custom), then custom acts alphabetically
-  const sortedActs = Object.keys(pointsByAct).sort((a, b) => {
+  const sortedActs = Object.keys(pointsByAct).toSorted((a, b) => {
     const aIdx = PREDEFINED_ACTS.indexOf(a);
     const bIdx = PREDEFINED_ACTS.indexOf(b);
     if (aIdx >= 0 && bIdx >= 0) return aIdx - bIdx;

@@ -3,11 +3,13 @@ import { useLocalization } from '@/hooks';
 import { APP_VERSION } from '@/utils/version';
 import { Box, Container, Flex, Text } from '@chakra-ui/react';
 
+const COPYRIGHT_YEAR = new Date().getFullYear();
+
 export const Footer = () => {
   const { t } = useLocalization();
   const { colors, elementStyles } = useThemeValues();
 
-  const year = new Date().getFullYear();
+  const year = COPYRIGHT_YEAR;
 
   return (
     <Box

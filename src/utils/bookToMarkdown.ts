@@ -24,38 +24,38 @@ export function bookToMarkdown(book: Book): string {
   let md = `# ${book.title}\n\n`;
 
   if (book.author) {
-    md += `*By ${book.author}*\n\n`;
+    md += `_By ${book.author}_\n\n`;
   }
   if (book.lang) {
-    md += `### Language\n${book.lang}\n\n`;
+    md += `### Language\n\n${book.lang}\n\n`;
   }
   if (book.dedication) {
-    md += `### Dedication\n${book.dedication.trim()}\n\n`;
+    md += `### Dedication\n\n${book.dedication.trim()}\n\n`;
   }
   if (book.description) {
-    md += `### Description\n${book.description}\n\n`;
+    md += `### Description\n\n${book.description}\n\n`;
   }
   if (book.targetWordCount) {
-    md += `### Target word count\n${book.targetWordCount}\n\n`;
+    md += `### Target word count\n\n${book.targetWordCount}\n\n`;
   }
   if (book.bookPlan) {
-    md += `### Book plan\n${book.bookPlan}\n\n`;
+    md += `### Book plan\n\n${book.bookPlan}\n\n`;
   }
   if (book.notes && book.notes.length > 0) {
-    md += `### Notes\n`;
+    md += `### Notes\n\n`;
     book.notes.forEach(n => {
       md += `- ${(n.content || '').replace(/\n/g, ' ').trim()}\n`;
     });
     md += '\n';
   }
   if (book.storyElements && book.storyElements.length > 0) {
-    md += `### Story elements\n`;
+    md += `### Story elements\n\n`;
     book.storyElements.forEach(el => {
       md += `**${el.type}: ${el.name}**\n${el.description || ''}\n\n`;
     });
   }
   if (book.plotTimeline && book.plotTimeline.length > 0) {
-    md += `### Plot timeline\n`;
+    md += `### Plot timeline\n\n`;
     book.plotTimeline.forEach(p => {
       const actLabel = typeof p.act === 'string' ? p.act : p.act === 0 ? 'Custom' : `Act ${p.act}`;
       md += `- **${p.name}** (${p.percentageStart}-${p.percentageEnd}%, ${actLabel})\n`;

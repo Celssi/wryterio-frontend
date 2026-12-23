@@ -1,7 +1,7 @@
 'use client';
 
 import { Box, chakra, Flex } from '@chakra-ui/react';
-import { KeyboardEvent, ReactNode, useRef } from 'react';
+import { KeyboardEvent, ReactNode, useId, useRef } from 'react';
 
 export interface SegmentedOption<T extends string> {
   value: T;
@@ -17,7 +17,7 @@ interface SegmentedControlProps<T extends string> {
 }
 
 /**
- * Accessible single-choice segmented control (radiogroup with roving focus).
+ * Accessible single-choice segmented control (native radios with roving focus).
  */
 export function SegmentedControl<T extends string>({
   label,
@@ -25,13 +25,14 @@ export function SegmentedControl<T extends string>({
   options,
   onChange,
 }: SegmentedControlProps<T>) {
-  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const groupName = useId();
+  const refs = useRef<(HTMLInputElement | null)[]>([]);
   const selectedIndex = Math.max(
     0,
     options.findIndex(option => option.value === value)
   );
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>, index: number) => {
     const delta =
       event.key === 'ArrowRight' || event.key === 'ArrowDown'
         ? 1
@@ -63,17 +64,8 @@ export function SegmentedControl<T extends string>({
       {options.map((option, index) => {
         const isSelected = option.value === value;
         return (
-          <chakra.button
+          <chakra.label
             key={option.value}
-            ref={(el: HTMLButtonElement | null) => {
-              refs.current[index] = el;
-            }}
-            type="button"
-            role="radio"
-            aria-checked={isSelected}
-            tabIndex={index === selectedIndex ? 0 : -1}
-            onClick={() => onChange(option.value)}
-            onKeyDown={event => handleKeyDown(event, index)}
             flex="1 1 0"
             minW={0}
             display="inline-flex"
@@ -102,6 +94,20 @@ export function SegmentedControl<T extends string>({
             transition="background 0.15s ease, color 0.15s ease"
             _hover={isSelected ? undefined : { bg: 'surface', color: 'ink' }}
           >
+            <input
+              ref={(el: HTMLInputElement | null) => {
+                refs.current[index] = el;
+              }}
+              className="sr-only"
+              type="radio"
+              name={groupName}
+              value={option.value}
+              aria-label={option.label}
+              checked={isSelected}
+              tabIndex={index === selectedIndex ? 0 : -1}
+              onChange={() => onChange(option.value)}
+              onKeyDown={event => handleKeyDown(event, index)}
+            />
             {option.icon ? (
               <Box as="span" display="inline-flex" aria-hidden>
                 {option.icon}
@@ -110,7 +116,7 @@ export function SegmentedControl<T extends string>({
             <Box as="span" minW={0} maxW="full" truncate>
               {option.label}
             </Box>
-          </chakra.button>
+          </chakra.label>
         );
       })}
     </Flex>

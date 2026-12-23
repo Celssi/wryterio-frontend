@@ -1,4 +1,5 @@
 import { adminDb } from '@/lib/firebase-admin';
+import { mediaUrlForStoragePath } from '@/lib/ownStorage';
 import { verifyAuth } from '@/utils/apiAuth';
 import type { File as StorageFile } from '@google-cloud/storage';
 import { getStorage } from 'firebase-admin/storage';
@@ -69,8 +70,7 @@ export async function POST(
       },
     });
 
-    await fileRef.makePublic();
-    const coverImageUrl = `https://storage.googleapis.com/${bucket.name}/${storagePath}`;
+    const coverImageUrl = mediaUrlForStoragePath(storagePath);
 
     await bookRef.update({ coverImageUrl });
 

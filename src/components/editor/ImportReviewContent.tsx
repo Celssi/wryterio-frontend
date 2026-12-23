@@ -113,6 +113,8 @@ function ComparisonColumn({
   useEffect(() => {
     previewRef.current?.scrollTo({ top: 0 });
     textareaRef.current?.scrollTo({ top: 0 });
+    // resetKey changes when a new import review opens.
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- reset trigger
   }, [resetKey]);
 
   const runSyncedScroll = useCallback((fn: () => void) => {

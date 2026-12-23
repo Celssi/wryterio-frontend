@@ -102,21 +102,13 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
         <GripVertical size={15} />
       </Box>
 
-      <Button
-        variant={isActive ? 'solid' : 'ghost'}
-        justifyContent="flex-start"
-        onClick={handleSelect}
-        role="group"
-        size="sm"
-        py={{ base: 2, md: 3 }}
-        px="3"
-        height="48px"
-        minHeight="48px"
+      <Flex
+        align="center"
         flex={1}
         minW={0}
+        height="48px"
+        minHeight="48px"
         borderRadius="md"
-        fontWeight={isActive ? 'medium' : 'normal'}
-        fontSize={{ base: 'xs', md: 'sm' }}
         bg={isActive ? colors.sortableItemActiveBg : 'transparent'}
         color={isActive ? colors.sortableItemActiveColor : colors.textColor}
         _hover={{
@@ -139,43 +131,64 @@ export const SortableItemBase: React.FC<SortableItemBaseProps> = ({
         position="relative"
         overflow="hidden"
         transition="all 0.2s cubic-bezier(0.4, 0, 0.2, 1)"
-        textAlign="left"
-        disabled={isSelecting}
+        px="3"
       >
-        <Flex align="center" width="100%">
-          <Box display="inline-flex" mr={{ base: 1.5, md: 2 }} alignItems="center" flexShrink={0}>
-            <ChapterStatusIcon
-              wordCount={countWords(content || '')}
-              targetWordCount={targetWordCount}
-              hasContent={!!content}
-              size={14}
-            />
-          </Box>
-          <Text
-            flex="1"
-            overflow="hidden"
-            textOverflow="ellipsis"
-            whiteSpace="nowrap"
-            fontSize={{ base: 'xs', md: 'sm' }}
-          >
-            {title}
-          </Text>
-
-          {(onDeleteAction || onDuplicateAction) && (
-            <Box ml={2} flexShrink={0} onClick={e => e.stopPropagation()}>
-              <ItemOverflowMenu
-                onDelete={() => {
-                  if (!onDeleteAction) return;
-                  onDeleteAction(id).catch(error => {
-                    console.error('Error deleting chapter:', error);
-                  });
-                }}
-                onDuplicate={onDuplicateAction ? () => onDuplicateAction(id) : undefined}
+        <Button
+          variant="ghost"
+          justifyContent="flex-start"
+          onClick={handleSelect}
+          size="sm"
+          py={{ base: 2, md: 3 }}
+          px={0}
+          height="100%"
+          minHeight="100%"
+          flex={1}
+          minW={0}
+          borderRadius="md"
+          fontWeight={isActive ? 'medium' : 'normal'}
+          fontSize={{ base: 'xs', md: 'sm' }}
+          bg="transparent"
+          color="inherit"
+          _hover={{ bg: 'transparent' }}
+          overflow="hidden"
+          textAlign="left"
+          disabled={isSelecting}
+        >
+          <Flex align="center" width="100%">
+            <Box display="inline-flex" mr={{ base: 1.5, md: 2 }} alignItems="center" flexShrink={0}>
+              <ChapterStatusIcon
+                wordCount={countWords(content || '')}
+                targetWordCount={targetWordCount}
+                hasContent={!!content}
+                size={14}
               />
             </Box>
-          )}
-        </Flex>
-      </Button>
+            <Text
+              flex="1"
+              overflow="hidden"
+              textOverflow="ellipsis"
+              whiteSpace="nowrap"
+              fontSize={{ base: 'xs', md: 'sm' }}
+            >
+              {title}
+            </Text>
+          </Flex>
+        </Button>
+
+        {(onDeleteAction || onDuplicateAction) && (
+          <Box ml={2} flexShrink={0}>
+            <ItemOverflowMenu
+              onDelete={() => {
+                if (!onDeleteAction) return;
+                onDeleteAction(id).catch(error => {
+                  console.error('Error deleting chapter:', error);
+                });
+              }}
+              onDuplicate={onDuplicateAction ? () => onDuplicateAction(id) : undefined}
+            />
+          </Box>
+        )}
+      </Flex>
 
       {rightActions}
     </Flex>

@@ -1,27 +1,4 @@
 /**
- * Creates a debounced function that delays invoking func until after wait milliseconds
- * have elapsed since the last time the debounced function was invoked.
- */
-function _debounce<Args extends unknown[], R>(
-  func: (...args: Args) => R,
-  wait: number
-): (...args: Args) => void {
-  let timeout: NodeJS.Timeout | null = null;
-
-  return function executedFunction(...args: Args) {
-    const later = () => {
-      timeout = null;
-      func(...args);
-    };
-
-    if (timeout) {
-      clearTimeout(timeout);
-    }
-    timeout = setTimeout(later, wait);
-  };
-}
-
-/**
  * Creates a debounced function that returns a promise resolving to the result of func.
  * The promise resolves after the debounce delay.
  * If called again before the delay expires, the previous promise is rejected with a cancellation error.

@@ -106,7 +106,7 @@ export class BookOperationsStore implements IBookOperationsStore {
 
     const removeChanges = acceptedChanges
       .filter(change => change.type === 'chapter-remove' && change.chapterId)
-      .sort((a, b) => {
+      .toSorted((a, b) => {
         const indexA = updatedBook.chapters.findIndex(chapter => chapter.id === a.chapterId);
         const indexB = updatedBook.chapters.findIndex(chapter => chapter.id === b.chapterId);
         return indexB - indexA;
@@ -136,7 +136,7 @@ export class BookOperationsStore implements IBookOperationsStore {
 
     const addChanges = acceptedChanges
       .filter(change => change.type === 'chapter-add')
-      .sort(
+      .toSorted(
         (a, b) =>
           (a.insertAtIndex ?? updatedBook.chapters.length) -
           (b.insertAtIndex ?? updatedBook.chapters.length)

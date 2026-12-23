@@ -18,8 +18,9 @@
   },
   "offlinePage": {
     "title": "You're offline",
-    "description": "The hedgehog can't reach the internet right now. Your saved books are safe; reconnect and try again to keep writing.",
+    "description": "Writing in Wryterio needs a network connection. Saved books stay on your account, but you cannot keep editing until you reconnect. You can still install Wryterio as an app on this device.",
     "retry": "Try again",
+    "installHint": "Wryterio is installable as a PWA. After you reconnect, use the browser install prompt or Add to Home Screen.",
     "imageAlt": "Wryterio hedgehog"
   }
 }
